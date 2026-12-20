@@ -1,5 +1,11 @@
 # MAKERVERSE Project Status
 
+## Public repository publication — 2026-12-20
+
+The [public repository](https://github.com/hruthik28/makerverse) was published on `main` at [`03a93c19b2f8b0304b1b003d2b730aacfee55fb6`](https://github.com/hruthik28/makerverse/commit/03a93c19b2f8b0304b1b003d2b730aacfee55fb6). GitHub reported public visibility and the remote branch matched the local commit. An anonymous Playwright session rendered the README and this document.
+
+Sealed evidence bundles containing private machine paths remain local and are excluded through `.gitignore`. Local logs are also excluded, so some historical evidence links and manifests require the original local files for full verification. Publication does not change product acceptance, release authorization or Paper activation gates.
+
 ## Documentation and launch preparation
 
 The user guides, local deployment and troubleshooting guides, legal drafts, landing preview, and metadata preparation script are available. The legal drafts remain unapproved. Public release remains blocked.
