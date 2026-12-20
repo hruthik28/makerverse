@@ -2,7 +2,7 @@
 
 ## Continuous integration
 
-The `CI` workflow runs on pull requests and pushes to `main`. It installs locked frontend dependencies, runs unit tests and the production build, and audits npm dependencies. The backend runs Maven verification and records its dependency tree. Pull requests also run GitHub dependency review.
+The `CI` workflow runs on pull requests and pushes to `main`. It installs locked frontend dependencies, runs unit tests and the production build, and audits npm dependencies. The backend runs Maven verification and records its dependency tree. The packaged image scan checks operating-system and Java library vulnerabilities. Optional GitHub dependency review runs on pull requests when the dependency graph is enabled and the repository variable `MAKERVERSE_DEPENDENCY_REVIEW_ENABLED` is true.
 
 The packaged job runs a uniquely named disposable PostgreSQL Compose project, verifies migrations and permissions, runs database-backed backend tests, builds the same-origin image, and executes Playwright against the packaged application. It then builds and scans the production image for high and critical vulnerabilities. Findings fail the scan. Review findings and document approved remediation before publishing.
 
