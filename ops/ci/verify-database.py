@@ -67,10 +67,14 @@ def main():
             for line in result.stdout.splitlines():
                 match = re.search(r"Tests run: \d+, Failures: \d+, Errors: \d+, Skipped: \d+(?:.*?<<< (?:FAILURE|ERROR)!)?", line)
                 if match and ("<<<" in line or "[ERROR] Tests run:" in line):
-                    print(match.group(0), flush=True)
+                    class_name = re.search(r"-- in ([A-Za-z0-9_.$]+)", line)
+                    print(match.group(0), class_name.group(1) if class_name else "", flush=True)
                 failure = re.search(r"\[ERROR\] (?:Failures|Errors): [0-9]+", line)
                 if failure:
                     print(failure.group(0), flush=True)
+                case = re.search(r"\[ERROR\]\s+([A-Za-z0-9_.$]+(?:\[[0-9]+\])?):[0-9]+.*?»\s+([A-Za-z0-9_.$]+)", line)
+                if case:
+                    print("Failed test", case.group(1), case.group(2), flush=True)
             if "BUILD FAILURE" in result.stdout:
                 print("Maven build failed.", flush=True)
             raise RuntimeError(f"{label} failed with exit code {result.returncode}; inspect in an isolated reproduction.")
