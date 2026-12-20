@@ -1,0 +1,20 @@
+spring:
+  flyway:
+    enabled: false
+  datasource:
+    url: ${MAKERVERSE_DATABASE_URL:}
+    username: ${MAKERVERSE_DATABASE_USER:}
+    password: ${MAKERVERSE_DATABASE_PASSWORD:}
+  web:
+    error:
+      include-message: never
+      include-stacktrace: never
+      include-binding-errors: never
+logging:
+  structured:
+    format:
+      console: logstash
+  level:
+    org.springframework.jdbc: WARN
+    org.springframework.web: WARN
+    org.postgresql: WARN

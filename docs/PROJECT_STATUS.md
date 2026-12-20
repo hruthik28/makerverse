@@ -606,3 +606,13 @@ The [reconciliation](V1_POST_QA_RECONCILIATION_20261219.md) records all 43 gates
 ## Current-source regression attempt — 2026-12-19
 
 The [attempt report](CURRENT_SOURCE_REGRESSION_ATTEMPT_20261219.md) records the canonical campaign. Source and automation identities remained stable, but Playwright passed 22 and failed 5. The repository rejected the incomplete regression. The visual index also requires reconciliation. No local gates transitioned and release remains blocked. The 18 external requests remain unchanged.
+
+## Production deployment preparation — 2026-12-20
+
+The [deployment plan](DEPLOYMENT.md), [configuration](PRODUCTION_CONFIGURATION.md), [CI/CD guide](CI_CD.md), [rollback plan](ROLLBACK_PLAN.md), [readiness checklist](RELEASE_READINESS.md) and [smoke procedure](PRODUCTION_SMOKE_TEST.md) describe the proposed deployment.
+
+Local frontend units and build passed. Maven verification reported 305 tests with 88 skipped on the host. The disposable Docker harness passed migration checks, PostgreSQL backend tests, packaged readiness and live Playwright smoke checks. The first disposable run failed with an outdated test cursor-key timestamp; the corrected run passed. Frontend dependency audit reported zero vulnerabilities at the time of execution.
+
+Hosted CI and production target evidence remain pending. No infrastructure was purchased, deployed or released. Existing authorization and acceptance gates remain unchanged.
+
+The isolated PR worktree also passed the frontend build, 19 frontend unit tests, migration checks, PostgreSQL backend tests, packaged startup and live Playwright smoke checks. Linux shell line endings are enforced for Docker-mounted scripts.
