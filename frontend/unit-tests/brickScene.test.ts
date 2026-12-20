@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildBrickScene, translatedBrickScene } from '../src/studios/brick/brickScene';
+import { buildBrickScene, editedBrickScene, translatedBrickScene } from '../src/studios/brick/brickScene';
 
 const parts = [{ partCode: 'P', sizeX: 3, sizeY: 2, sizeZ: 1, colors: ['red'],
   rotations: [0, 90], connectionClass: 'test', description: 'test' }];
@@ -8,6 +8,24 @@ const placement = (id: string, x = '0', rotationCode = '0') => ({
 });
 
 describe('Brick scene geometry', () => {
+  it('matches a full projection after a single coordinate edit', () => {
+    const initial = [placement('a', '-3'), placement('b', '4', '90'), placement('c', '8')];
+    const scene = buildBrickScene(initial, parts);
+    const next = initial.map(p => p.placementId === 'a' ? { ...p, x: '12' } : { ...p });
+    const edit = editedBrickScene(initial, next, scene);
+    expect(edit).toEqual(buildBrickScene(next, parts));
+    expect(edit?.shapes).toBe(scene.shapes);
+    expect(edit?.boxes.find(b => b.id === 'b')?.origin).toBe(scene.boxes.find(b => b.id === 'b')?.origin);
+    expect(edit?.boxes.find(b => b.id === 'b')?.placement).toBe(next[1]);
+    expect(editedBrickScene(initial, next.map(p => ({ ...p, color: 'blue' })), scene)).toBeNull();
+    expect(editedBrickScene(initial, next.map(p => ({ ...p, x: 'bad' })), scene)).toBeNull();
+  });
+  it('falls back to full projection for multiple coordinate changes', () => {
+    const initial = [placement('a', '-3'), placement('b', '4', '90')];
+    const scene = buildBrickScene(initial, parts);
+    expect(editedBrickScene(initial, [{ ...initial[0], x: '12', z: '2' }, initial[1]], scene)).toBeNull();
+    expect(editedBrickScene(initial, [{ ...initial[0], x: '12' }, { ...initial[1], y: '2' }], scene)).toBeNull();
+  });
   it('reuses geometry for a uniform translation and preserves the full projection bounds', () => {
     const initial = [placement('a', '-3'), placement('b', '4', '90')];
     const scene = buildBrickScene(initial, parts);

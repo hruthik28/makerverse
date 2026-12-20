@@ -79,3 +79,48 @@ export function translatedBrickScene(previous: DraftPlacement[], next: DraftPlac
   const offset=project(dx,dy,dz);
   return { scene, offset, viewBox:sceneViewBox(scene.extent,offset) };
 }
+
+/** Update one coordinate edit without rebuilding the other projected boxes. */
+export function editedBrickScene(previous: DraftPlacement[], next: DraftPlacement[],
+  scene: ReturnType<typeof buildBrickScene>) {
+  if (previous.length !== next.length || scene.boxes.length !== previous.length) return null;
+  let changed = -1;
+  for (let i = 0; i < previous.length; i++) {
+    const a = previous[i], b = next[i];
+    if (a.placementId !== b.placementId || a.partCode !== b.partCode ||
+        a.color !== b.color || a.rotationCode !== b.rotationCode) return null;
+    const coordinateChanges = Number(a.x !== b.x) + Number(a.y !== b.y) + Number(a.z !== b.z);
+    if (coordinateChanges) {
+      if (coordinateChanges !== 1 || changed !== -1 ||
+          ![b.x, b.y, b.z].every(v => Number.isSafeInteger(Number(v)))) return null;
+      changed = i;
+    }
+  }
+  if (changed < 0) return null;
+  const placement = next[changed];
+  const index = scene.boxes.findIndex(box => box.id === placement.placementId);
+  if (index < 0) return null;
+  const x = Number(placement.x), y = Number(placement.y), z = Number(placement.z);
+  const box = { ...scene.boxes[index], placement, origin: project(x, y, z), depth: x + y + z };
+  const byId = new Map(next.map(p => [p.placementId, p]));
+  const boxes = scene.boxes.map(box => ({ ...box, placement: byId.get(box.id)! }));
+  boxes.splice(index, 1);
+  const compare = (a: Box, b: Box) => a.depth - b.depth || a.id.localeCompare(b.id);
+  let low = 0, high = boxes.length;
+  while (low < high) {
+    const mid = (low + high) >>> 1;
+    if (compare(boxes[mid], box) < 0) low = mid + 1;
+    else high = mid;
+  }
+  boxes.splice(low, 0, box);
+  let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
+  for (const item of boxes) {
+    const [a, b, c, d] = scene.shapes[item.shape].extent;
+    left = Math.min(left, item.origin[0] + a);
+    top = Math.min(top, item.origin[1] + b);
+    right = Math.max(right, item.origin[0] + c);
+    bottom = Math.max(bottom, item.origin[1] + d);
+  }
+  const extent: Extent = [left, top, right, bottom];
+  return { shapes: scene.shapes, boxes, extent, viewBox: sceneViewBox(extent, [0, 0]) };
+}
