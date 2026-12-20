@@ -1,35 +1,25 @@
 # Release readiness
 
-**Decision — BLOCKED.** Deployment preparation is available for review. No production deployment, merge, infrastructure purchase or release has been authorized.
+**Decision — BLOCKED.** Preparation and CI do not authorize publication, deployment, merge or release.
 
-## Preparation checklist
-
-| Check | Status |
+| Area | Evidence and remaining work |
 | --- | --- |
-| Production image and frontend/backend builds | Local verification recorded below |
-| CI, candidate publication and protected deployment workflows | Prepared locally; hosted CI result pending |
-| PostgreSQL migration and role checks | Disposable verification recorded below |
-| Production configuration and secrets | Validation prepared; target secret references unverified |
-| DNS, TLS, ingress and private networking | Pending provider and target approval |
-| Authentication, ownership, studio persistence and exports | Local test scope only; target acceptance pending |
-| Backup and rollback | Procedures documented; target restore and rollback exercise pending |
-| Monitoring and on-call | Alert proposal documented; target integration and owner pending |
-| Release authority | Pending explicit owner approval |
+| Builds and tests | [CI verification report](CI_VERIFICATION_REPORT.md) records test counts, historical failures and limitations. Confirm the final hosted run in PR #1. |
+| Image | Clean and cached builds, non-root runtime, local vulnerability scan and ephemeral SBOM are checked in CI. Record the approved registry digest after authorized publication. |
+| Database | Disposable Flyway upgrade, failure, role, backup and cross-cluster restore checks. Target connectivity, managed recovery and compatibility require separate evidence. |
+| Security | Production startup validation, origin and session boundaries, ownership tests and workflow policy checks. Review target ingress, secret custody and scan results before release. |
+| Hosting | Provider, region, budget, capacity, DNS, TLS, private database, SMTP, monitoring and on-call ownership await approval. |
+| Release gates | Applicable [release criteria](RELEASE_CRITERIA.md) and [remaining target evidence](V1_REMAINING_AUTHORIZATION_AND_TARGET_EVIDENCE.md) remain open. Paper and shared workflows retain separate gates. |
 
-## Required before release
+## Before release
 
-- [ ] Approve provider, region, budget, domain, data retention, operator, and recovery objectives.
-- [ ] Close the applicable gates in [Release criteria](RELEASE_CRITERIA.md) and [remaining target evidence](V1_REMAINING_AUTHORIZATION_AND_TARGET_EVIDENCE.md). Preserve the separate Paper activation and shared workflow gates.
-- [ ] Review current dependency and image scan findings, security and privacy controls, and accessibility evidence.
-- [ ] Obtain a green hosted CI run for the exact candidate and record its immutable digest.
-- [ ] Verify protected environments, secret references, DNS, TLS, trusted ingress, database privileges and mail delivery.
-- [ ] Rehearse migration and recovery in isolation, verify backup integrity, and record rollback compatibility and measured objectives.
-- [ ] Approve the specific artifact, environment, scope and deployment window.
-- [ ] After authorized deployment, complete [production smoke testing](PRODUCTION_SMOKE_TEST.md) and monitor for at least 15 minutes.
-- [ ] Record the owner release decision and remove the temporary deployment authorization.
+- [ ] Approve scope, provider, region, budget, data retention, RPO, RTO and named operators.
+- [ ] Verify protected GitHub environments and branch restrictions. Keep publication and deployment authorization unset until approved.
+- [ ] Verify DNS, TLS, ingress, secret references, database roles and mail delivery on the approved target.
+- [ ] Review the exact candidate CI result, vulnerability findings and immutable digest.
+- [ ] Verify backup recovery and migration compatibility in an isolated target. Record the rollback decision.
+- [ ] Obtain explicit approval for the artifact, environment, scope and deployment window.
+- [ ] After authorized rollout, complete [production smoke](PRODUCTION_SMOKE_TEST.md) and monitor for at least 15 minutes.
+- [ ] Record the owner decision and remove temporary authorization.
 
-## Evidence
-
-Local frontend unit tests and build passed. Maven verification completed with 305 tests reported, 88 skipped because PostgreSQL-dependent environments were absent on the host. The disposable database and packaged browser result is recorded in [Project status](PROJECT_STATUS.md). Hosted [CI run 4](https://github.com/hruthik28/makerverse/actions/runs/50614333834) passed frontend, backend, packaged PostgreSQL and Playwright checks, and the image scan. Optional GitHub dependency review was skipped because the dependency graph is disabled. The documentation-only follow-up commit requires a fresh CI run.
-
-The [historical gate report](V1_FINAL_21_GATE_CLOSURE_REPORT.md) covers an earlier source state. It does not establish production acceptance. Current application defaults still expose sample workspaces and keep studio activation gated.
+No production infrastructure, credentials, domains, certificates or studio activation were created during preparation.

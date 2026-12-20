@@ -10,14 +10,13 @@ jobs:
   frontend:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '26'
-          cache: npm
-          cache-dependency-path: frontend/package-lock.json
+          package-manager-cache: false
       - run: npm ci
         working-directory: frontend
       - run: npm run test:unit
@@ -29,50 +28,66 @@ jobs:
   backend:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
         with:
           distribution: temurin
           java-version: '21'
-          cache: maven
-          cache-dependency-path: backend/pom.xml
-      - run: mvn -B verify
+      - run: mvn -B -C verify
         working-directory: backend
-      - run: mvn -B dependency:tree
+      - run: mvn -B -C dependency:tree
         working-directory: backend
   packaged:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '26'
-          cache: npm
-          cache-dependency-path: frontend/package-lock.json
+          package-manager-cache: false
       - run: npm ci
         working-directory: frontend
       - run: npx playwright install --with-deps chromium
         working-directory: frontend
       - run: python3 ops/ci/verify-database.py
-      - run: docker build --tag makerverse:ci .
-      - uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # 0.35.0
-        with:
-          image-ref: makerverse:ci
-          format: table
-          severity: HIGH,CRITICAL
-          exit-code: '1'
-          ignore-unfixed: false
-  dependency-review:
-    if: github.event_name == 'pull_request' && vars.MAKERVERSE_DEPENDENCY_REVIEW_ENABLED == 'true'
+      - name: Build clean and cached images
+        run: |
+          set -euo pipefail
+          docker build --no-cache --label "org.opencontainers.image.revision=$GITHUB_SHA" --tag makerverse:ci .
+          clean="$(docker image inspect makerverse:ci --format '{{.Id}}')"
+          docker build --label "org.opencontainers.image.revision=$GITHUB_SHA" --tag makerverse:ci .
+          cached="$(docker image inspect makerverse:ci --format '{{.Id}}')"
+          test "$clean" = "$cached"
+          printf 'Clean and cached image ID %s\n' "$cached"
+      - run: bash ops/ci/scan-image.sh makerverse:ci
+  dependencies:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - uses: actions/dependency-review-action@da24556b548a50705dd671f47852072ea4c105d9 # v4.7.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
         with:
-          fail-on-severity: high
+          distribution: temurin
+          java-version: '21'
+      - run: mvn -B -C org.apache.maven.plugins:maven-dependency-plugin:3.11.0:list -DincludeScope=test -DoutputFile=target/ci-dependencies.txt
+        working-directory: backend
+      - run: python3 ops/ci/scan-dependencies.py
+      - run: python3 ops/ci/test-workflow-policy.py
+      - run: python3 ops/ci/test_dependency_scan.py
+      - run: python3 ops/ci/test_environment_policy.py
+      - name: Lint workflows
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/actionlint.tar.gz"
+          curl --fail --location --silent --show-error \
+            https://github.com/rhysd/actionlint/releases/download/v1.7.11/actionlint_1.7.11_linux_amd64.tar.gz \
+            --output "$archive"
+          printf '%s  %s\n' '900919a84f2229bac68ca9cd4103ea297abc35e9689ebb842c6e34a3d1b01b0a' "$archive" | sha256sum --check --status
+          tar -xzf "$archive" -C "$RUNNER_TEMP" actionlint
+          "$RUNNER_TEMP/actionlint"
+          shellcheck ops/ci/scan-image.sh

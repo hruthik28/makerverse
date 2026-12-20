@@ -63,7 +63,17 @@ def main():
         print("Checking " + label, flush=True)
         result = subprocess.run(command, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         # Logs can contain database diagnostics. Keep them out of public CI output.
+        summaries = re.findall(r"(?m)^\[INFO\] Tests run: (\d+), Failures: (\d+), Errors: (\d+), Skipped: (\d+)\s*$", result.stdout)
+        if summaries:
+            total, failures, errors, skipped = map(int, summaries[-1])
+            print(f"Maven totals: reported={total} passed={total-failures-errors-skipped} skipped={skipped} failures={failures} errors={errors}", flush=True)
         if result.returncode:
+            for clue in ("Distinct disposable clusters required", "Restored structure or privileges differ",
+                         "Restored table data mismatch", "password authentication failed", "connection refused",
+                         "permission denied", "does not exist", "could not translate host name",
+                         "Archive integrity mismatch", "cleanup failed"):
+                if clue.lower() in result.stdout.lower():
+                    print("Diagnostic category:", clue, flush=True)
             for line in result.stdout.splitlines():
                 match = re.search(r"Tests run: \d+, Failures: \d+, Errors: \d+, Skipped: \d+(?:.*?<<< (?:FAILURE|ERROR)!)?", line)
                 if match and ("<<<" in line or "[ERROR] Tests run:" in line):
@@ -89,6 +99,11 @@ def main():
         for suite in ("PaperProjectHttpPostgresIntegrationTest", "CursorProjectListingPostgresIntegrationTest"):
             run("disposable clock provisioning", compose + ["run", "--rm", "cursor-clock-provisioner"])
             run(suite, compose + ["run", "--rm", "backend-tests", "mvn", "-B", "-Dtest=" + suite, "test"])
+        run("disposable backup and restore", compose + ["exec", "-T", "database", "sh",
+            "/ops/postgres/verify-disposable-backup.sh", project])
+        run("disposable recovery cluster", compose + ["up", "--detach", "--wait", "--wait-timeout", "120", "recovery-db"])
+        run("cross-cluster backup and restore", compose + ["exec", "-T", "recovery-db", "sh",
+            "/ops/postgres/verify-cross-cluster-disposable.sh", project])
         run("restore disposable clock for packaged startup", compose + ["run", "--rm", "cursor-clock-provisioner"])
         run("packaged application readiness", compose + ["up", "--build", "--detach", "--wait",
             "--wait-timeout", "180", "app"])
@@ -97,7 +112,12 @@ def main():
         run("packaged browser smoke", [npm, "--prefix", "frontend", "run", "test:smoke"])
     finally:
         # The name is generated here and belongs only to this run.
-        run("disposable cleanup", compose + ["down", "--volumes", "--remove-orphans"])
+        run("disposable cleanup", compose + ["down", "--volumes", "--remove-orphans", "--rmi", "local"])
+        for arguments in (["ps", "--all", "--quiet"], ["volume", "ls", "--quiet"], ["network", "ls", "--quiet"]):
+            remaining = subprocess.check_output(docker + arguments + ["--filter", "label=com.docker.compose.project=" + project], text=True)
+            if remaining.strip():
+                raise RuntimeError("Disposable Compose resources remain.")
+        print("Disposable containers, volumes and networks removed.", flush=True)
 
 
 if __name__ == "__main__":

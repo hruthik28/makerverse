@@ -4,8 +4,10 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
+import org.springframework.core.env.Environment;
 
 import java.net.URI;
+import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -15,19 +17,32 @@ import java.util.Set;
 @ConditionalOnWebApplication(type = ConditionalOnWebApplication.Type.SERVLET)
 public final class ProductionConfigurationValidator {
     public ProductionConfigurationValidator(
-            @Value("${MAKERVERSE_APP_ORIGIN:}") String origin,
-            @Value("${MAKERVERSE_PUBLIC_ORIGIN:}") String publicOrigin,
-            @Value("${MAKERVERSE_DATABASE_URL:}") String databaseUrl,
-            @Value("${MAKERVERSE_DATABASE_USER:}") String databaseUser,
+            @Value("${makerverse.security.allowed-origin:}") String origin,
+            @Value("${makerverse.email.public-origin:}") String publicOrigin,
+            @Value("${spring.datasource.url:}") String databaseUrl,
+            @Value("${spring.datasource.username:}") String databaseUser,
             @Value("${MAKERVERSE_EMAIL_DISPATCH_ENABLED:false}") boolean emailEnabled,
             @Value("${MAKERVERSE_SMTP_STARTTLS:false}") boolean startTls,
             @Value("${MAKERVERSE_SMTP_HOST:}") String smtpHost,
-            @Value("${MAKERVERSE_EMAIL_FROM:}") String emailFrom) {
+            @Value("${MAKERVERSE_EMAIL_FROM:}") String emailFrom,
+            @Value("${makerverse.migrations.run:false}") boolean migrationsRequested,
+            @Value("${spring.flyway.enabled:false}") boolean automaticFlyway,
+            @Value("${spring.datasource.password:}") String databasePassword,
+            @Value("${spring.datasource.hikari.maximum-pool-size:10}") int maximumPoolSize,
+            @Value("${spring.datasource.hikari.minimum-idle:2}") int minimumIdle,
+            Environment environment) {
         if (!validOrigin(origin) || !origin.equals(publicOrigin)
-                || !validDatabaseUrl(databaseUrl) || databaseUser.isBlank()
+                || !validDatabaseUrl(databaseUrl) || !"makerverse_app".equals(databaseUser)
+                || databasePassword.isBlank() || migrationsRequested || automaticFlyway
+                || !validPool(maximumPoolSize, minimumIdle)
+                || Arrays.asList(environment.getActiveProfiles()).contains("makerverse-disposable-e2e")
                 || !emailEnabled || !startTls || smtpHost.isBlank() || emailFrom.isBlank()) {
             throw new IllegalStateException("Production configuration is incomplete or insecure.");
         }
+    }
+
+    static boolean validPool(int maximum, int minimumIdle) {
+        return maximum >= 1 && maximum <= 20 && minimumIdle >= 0 && minimumIdle <= maximum;
     }
 
     static boolean validOrigin(String value) {

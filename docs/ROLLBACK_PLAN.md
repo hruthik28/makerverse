@@ -1,23 +1,35 @@
-# Rollback plan
+# Rollback and recovery
 
-**Owner approval required.** Record the current and candidate image digests, migration versions, backup identifier, recovery point and on-call operator before each deployment.
+**Owner approval required.** Record current and candidate digests, migration versions, backup identity, recovery point and incident owner before deployment.
 
-## Triggers
+## Decision procedure
 
-Roll back or stop rollout when readiness fails repeatedly, authentication or owner isolation fails, a critical workflow or export fails, data integrity is uncertain, or errors and latency breach the approved operating limits. Proposed initial alerts are HTTP 5xx above 1% for five minutes or p95 latency above the owner-approved budget for five minutes. Calibrate thresholds and paging before launch. Treat any suspected cross-owner disclosure as a security incident immediately.
+1. Stop further rollout when readiness, authentication, isolation, integrity or critical workflows fail. Restrict traffic if confidentiality or integrity is at risk. Capture timestamps and safe trace IDs.
+2. Check whether the previous application supports the current schema. If compatibility is proven, request an authorized rollback to the previous immutable digest.
+3. Verify readiness, authentication, isolation and affected workflows. Observe for at least 15 minutes and record the owner decision.
+4. If compatibility is uncertain, stop writes and escalate. Do not run ad hoc down migrations or restore over the live database.
 
-## Application rollback
+## Backup and restore
 
-1. Stop further deployments and capture the time, trace IDs and affected scope. Restrict traffic if integrity or confidentiality is at risk.
-2. Check whether the previous image supports the migrated schema. Prefer reverting to the previous immutable digest through the approved deployment procedure when compatibility is proven.
-3. Verify readiness, authentication, isolation and affected workflows. Watch logs and metrics for at least 15 minutes. Record the outcome and obtain owner approval before resuming normal traffic.
+Use managed point-in-time recovery plus encrypted logical backups in separately controlled storage. Agree retention, deletion obligations, RPO and RTO with the owner. Verify backup age, checksum, access controls and restore success on a recurring schedule.
 
-## Database recovery
+For an authorized logical backup, inject libpq connection settings through the approved secret manager. Use an encrypted restricted directory and a unique output path. For example
 
-Flyway migrations may be irreversible. Do not run ad hoc down migrations or restore over the live database. If application rollback is unsafe, stop writes and escalate to the incident owner. Determine the recovery point and data loss window. Restore to a new isolated database, reconcile approved roles, verify migration history, schema, data integrity and effective privileges, then obtain explicit approval for cutover. Reconcile writes after the recovery point under the incident plan. Rotate or restore required encryption key access securely.
+```sh
+umask 077
+pg_dump --format=custom --file="$APPROVED_BACKUP_PATH"
+pg_restore --list "$APPROVED_BACKUP_PATH" > /dev/null
+sha256sum "$APPROVED_BACKUP_PATH"
+```
 
-Use [cross-cluster recovery](CROSS_CLUSTER_RECOVERY_PROCEDURE.md) for the evidence procedure. Record measured recovery time and data loss against approved RTO and RPO. Retain the failed system and evidence under the incident retention policy. Remove only positively identified disposable resources after authorization.
+Store the checksum and artifact identity securely. A checksum alone does not establish recoverability. Restore to a newly created isolated database using the approved recovery identity and `pg_restore --exit-on-error`. Verify migration history, schema, row counts, effective runtime grants and required encryption keys. Adapt ownership and grants to the managed provider with DBA review. Never point a restore command at the live database.
 
-## Backup policy proposal
+Use [Cross-cluster recovery](CROSS_CLUSTER_RECOVERY_PROCEDURE.md) for evidence. Measure recovery time and the data-loss window. Obtain explicit cutover approval and reconcile writes after the recovery point. Retain the failed system and evidence according to incident policy.
 
-Enable managed point-in-time recovery and encrypted scheduled logical backups to a separately controlled location. Set retention, deletion obligations, region and access policy with the owner. Test isolated restoration before launch and on a recurring schedule. Verify checksums, schema, row counts and application-role access. A backup is accepted only after a successful restore exercise. Target RPO and RTO remain owner decisions.
+## Incident checklist
+
+- Assign an incident owner and establish the timeline.
+- Stop deployments and protect affected data.
+- Check readiness, database health, recent migration history and safe request IDs.
+- Escalate suspected cross-owner disclosure as a security incident.
+- Record the rollback or recovery decision, verification and follow-up actions.

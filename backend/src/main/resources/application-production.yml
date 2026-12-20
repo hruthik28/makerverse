@@ -5,6 +5,12 @@ spring:
     url: ${MAKERVERSE_DATABASE_URL:}
     username: ${MAKERVERSE_DATABASE_USER:}
     password: ${MAKERVERSE_DATABASE_PASSWORD:}
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 5000
+  lifecycle:
+    timeout-per-shutdown-phase: 30s
   web:
     error:
       include-message: never
@@ -18,3 +24,5 @@ logging:
     org.springframework.jdbc: WARN
     org.springframework.web: WARN
     org.postgresql: WARN
+server:
+  shutdown: graceful

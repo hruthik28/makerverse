@@ -1,10 +1,10 @@
 # Production smoke test
 
-**Run only after the owner approves the deployment and the provider reports the approved digest live.** Record the environment, digest, time, operator and redacted results. Use dedicated synthetic accounts and projects for any state-changing checks.
+**Run only after explicit deployment approval and confirmation of the expected live digest.** Record the approved origin, digest, time, operator and redacted results. Use synthetic accounts and projects for authorized writes.
 
-## Automated availability check
+## Automated check
 
-Set `MAKERVERSE_SMOKE_URL` to the approved HTTPS origin and run from `frontend` after installing the locked dependencies and Playwright Chromium. The protected `Approved production smoke` workflow can run the same checks using the configured production origin.
+The protected manual workflow requires the supplied origin to match the approved `MAKERVERSE_PRODUCTION_ORIGIN`. For an authorized local operator run, install the locked frontend dependencies and Chromium, set `MAKERVERSE_SMOKE_URL` to the approved HTTPS origin and run from `frontend`
 
 ```sh
 npm ci
@@ -12,15 +12,15 @@ npx playwright install chromium
 npm run test:smoke
 ```
 
-The test checks the packaged page, liveness, database readiness, protected project access and rejection of a cross-origin write. It runs without credentials. The local CI exception permits only the isolated `http://127.0.0.1:8080` target. The automated check does not establish authenticated studio acceptance.
+The test checks the packaged page, liveness, database readiness, protected project access and rejection of a cross-origin write. Only the disposable CI endpoint may use HTTP. This check does not establish authenticated studio acceptance.
 
-## Authorized workflow verification
+## Authorized acceptance
 
-1. Verify DNS resolves to the approved ingress, HTTPS has a valid certificate and HTTP redirects to HTTPS. Inspect security headers, cookie attributes and the absence of wildcard CORS.
-2. Register a synthetic account, confirm the verification email arrives, verify the account, sign in and sign out. Check that invalid credentials and expired sessions fail safely. Verify password reset through the approved mail channel.
-3. Create a project with account A. Confirm account B cannot read, change or export it. Test CSRF rejection using the approved security procedure.
-4. For each authorized studio, calculate a supported example, save it, reopen it in a fresh session, edit and save a revision. Verify conflict handling and download the supported exports. Check file type, content and completeness. Paper activation and other gated workflows require separate authorization.
-5. Confirm persistence across an application restart only in an approved window. Confirm logs contain trace IDs and no credentials, tokens or project content. Check backup freshness, outbox delivery and alert routing.
-6. Observe error rates, latency and database health for at least 15 minutes. Remove synthetic test data through approved product flows and record cleanup. Escalate failures using the [rollback plan](ROLLBACK_PLAN.md).
+1. Verify DNS, certificate validity, HTTP redirect and security headers. Inspect secure cookies and CSRF behavior.
+2. Register a synthetic account, verify email delivery, sign in and sign out. Check invalid credentials, expiry and password reset through the approved mail channel.
+3. Create a project with account A. Confirm account B cannot read, modify or export it.
+4. For each separately authorized studio, calculate a supported example, save, reopen in a fresh session, edit and save a revision. Verify conflict handling and export contents. Keep Paper and other gated capabilities disabled without their separate approvals.
+5. Verify persistence after an approved restart. Check redacted logs, backup freshness, mail delivery and alert routing.
+6. Observe errors, latency and database health for at least 15 minutes. Remove synthetic data through approved product flows and record cleanup.
 
-Record blocked checks explicitly. A disabled or unapproved studio cannot receive a passing production acceptance result.
+Record blocked checks explicitly. Follow [Rollback](ROLLBACK_PLAN.md) on failure.
