@@ -10,6 +10,8 @@ The PR remains open and draft. Historical failures below were corrected in later
 | [4](https://github.com/hruthik28/makerverse/actions/runs/50614333834) | `1dbefb1252f2d2a15bab46087510a75d2b7ec385` | None | All executable jobs passed. Dependency Review was skipped. Node 20 action warnings remained. | Later remediation pins Node 24 actions and adds independent dependency scanning. | Historical pass with limitations |
 | [5](https://github.com/hruthik28/makerverse/actions/runs/50614985509) | `3e82f5a3b07af6524b8dba7b7266e274c70a739d` | None | Documentation follow-up passed with the same skipped review and runtime warnings. | This remediation removes shared caches, updates action pins and scans independently. | Historical pass with limitations |
 
+| [6](https://github.com/hruthik28/makerverse/actions/runs/50618549765) | `2ef5a6bf5bb6395e7fc9549c3f3cb2c43f03e38d` | Dependencies workflow lint and packaged image comparison | ShellCheck SC2016 flagged literal Markdown backticks. The image comparison used the manifest identity, which can change when BuildKit generates attestations. All 306 disposable tests and browser smoke passed before the comparison. | Follow-up removes the literal backticks and compares filesystem layers and runtime configuration while retaining build attestations. | Follow-up CI required |
+
 ## Verification scope
 
 The host Maven run reported 306 tests, 218 passed, 88 skipped, zero failures or errors. [The skip inventory](CI_TEST_SKIP_INVENTORY.md) lists each method and its unmet environment condition. Disposable PostgreSQL runs the same 306 tests in stages with a provisioned clock where required. The host skip is not a production-only gate.

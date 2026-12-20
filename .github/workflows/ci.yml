@@ -58,12 +58,13 @@ jobs:
         run: |
           set -euo pipefail
           docker build --no-cache --label "org.opencontainers.image.revision=$GITHUB_SHA" --tag makerverse:ci .
-          clean="$(docker image inspect makerverse:ci --format '{{.Id}}')"
+          clean="$(docker image inspect makerverse:ci --format '{{json .RootFS.Layers}} {{json .Config}}' | sha256sum)"
           docker build --label "org.opencontainers.image.revision=$GITHUB_SHA" --tag makerverse:ci .
-          cached="$(docker image inspect makerverse:ci --format '{{.Id}}')"
+          cached="$(docker image inspect makerverse:ci --format '{{json .RootFS.Layers}} {{json .Config}}' | sha256sum)"
           test "$clean" = "$cached"
-          printf 'Clean and cached image ID %s\n' "$cached"
+          printf 'Clean and cached filesystem/config fingerprints %s\n' "$cached"
       - run: bash ops/ci/scan-image.sh makerverse:ci
+      - run: python3 ops/ci/verify-database.py
   dependencies:
     runs-on: ubuntu-latest
     steps:

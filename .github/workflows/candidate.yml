@@ -49,4 +49,4 @@ jobs:
           printf '%s' "$REGISTRY_TOKEN" | docker login ghcr.io -u "$ACTOR" --password-stdin
           docker push "$image:$REVISION"
           digest="$(docker inspect --format '{{index .RepoDigests 0}}' "$image:$REVISION")"
-          printf 'Candidate commit: `%s`\n\nImage: `%s`\n' "$REVISION" "$digest" >> "$GITHUB_STEP_SUMMARY"
+          printf 'Candidate commit: %s\n\nImage: %s\n' "$REVISION" "$digest" >> "$GITHUB_STEP_SUMMARY"
