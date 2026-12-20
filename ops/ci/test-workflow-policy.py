@@ -37,6 +37,8 @@ class WorkflowPolicyTest(unittest.TestCase):
         self.assertNotRegex(text, r"(?m)^\s+cache:")
         self.assertIn("scan-dependencies.py", text)
         self.assertIn("scan-image.sh", text)
+        self.assertEqual(text.count("python3 ops/ci/verify-database.py"), 1)
+        self.assertLess(text.index("python3 ops/ci/verify-database.py"), text.index("scan-image.sh"))
 
 
 if __name__ == "__main__":

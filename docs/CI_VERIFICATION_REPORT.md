@@ -4,15 +4,14 @@ The PR remains open and draft. Historical failures below were corrected in later
 
 | Run | Commit | Failed job or step | Cause | Fix and regression evidence | Status |
 | --- | --- | --- | --- | --- | --- |
-| [1](https://github.com/hruthik28/makerverse/actions/runs/50613165671) | `e6e59b08e2da915c5113563eff3b32bac51a3af7` | Backend setup, dependency review, packaged PostgreSQL tests | Invalid setup-java SHA, disabled dependency graph, shared clock test ordering. Packaged tests reported 10 failures and 16 errors. | `8ce4837` corrected Java action pin. `1dbefb1` isolated clock suites. Independent scanning replaces dependency review in this remediation. | Resolved by later checks |
+| [1](https://github.com/hruthik28/makerverse/actions/runs/50613165671) | `e6e59b08e2da915c5113563eff3b32bac51a3af7` | Backend setup, dependency review, packaged PostgreSQL tests | Invalid setup-java SHA, disabled dependency graph, shared clock test ordering. Packaged tests reported 10 failures and 16 errors. | `8ce4837` corrected Java action pin. `1dbefb1` isolated clock suites. Independent scanning was added, followed by enabling GitHub Dependency Review. | Resolved by later checks |
 | [2](https://github.com/hruthik28/makerverse/actions/runs/50613381723) | `8ce4837be1f50de240ee5f87f6f7162319c5d533` | Packaged PostgreSQL tests | Shared clock state and provisioning order caused 10 failures and 16 errors. | `260275c` added safe diagnostics. `1dbefb1` isolated the affected suites. | Resolved |
 | [3](https://github.com/hruthik28/makerverse/actions/runs/50613782641) | `260275c739969f68a6179d3476352488a2ec1514` | Packaged PostgreSQL tests | Clock watermark tests expected a fenced clock. Paper HTTP and cursor listing tests needed a provisioned clock. Diagnostics identified the three classes. | `1dbefb1` runs ordinary tests first and provisions separately for each dependent suite. | Resolved |
 | [4](https://github.com/hruthik28/makerverse/actions/runs/50614333834) | `1dbefb1252f2d2a15bab46087510a75d2b7ec385` | None | All executable jobs passed. Dependency Review was skipped. Node 20 action warnings remained. | Later remediation pins Node 24 actions and adds independent dependency scanning. | Historical pass with limitations |
 | [5](https://github.com/hruthik28/makerverse/actions/runs/50614985509) | `3e82f5a3b07af6524b8dba7b7266e274c70a739d` | None | Documentation follow-up passed with the same skipped review and runtime warnings. | This remediation removes shared caches, updates action pins and scans independently. | Historical pass with limitations |
-
 | [6](https://github.com/hruthik28/makerverse/actions/runs/50618549765) | `2ef5a6bf5bb6395e7fc9549c3f3cb2c43f03e38d` | Dependencies workflow lint and packaged image comparison | ShellCheck SC2016 flagged literal Markdown backticks. The image comparison used the manifest identity, which can change when BuildKit generates attestations. All 306 disposable tests and browser smoke passed before the comparison. | Follow-up removes the literal backticks and compares filesystem layers and runtime configuration while retaining build attestations. | Follow-up CI required |
-
 | [7](https://github.com/hruthik28/makerverse/actions/runs/50619187612) | `038d0b851a930248764d951594ab3bcdf46bb0ab` | None | All four jobs passed. | The free dependency graph was then enabled and PR review added. | Historical pass |
+| [8](https://github.com/hruthik28/makerverse/actions/runs/50620136679) | `27fbbf356c44f21c04019471565aee36712b8abc` | Packaged migration bootstrap | Docker bootstrap exited 1 before tests and before the image scan. The harness withheld raw output, so the specific Docker cause was unavailable. Dependency Review passed. | Run database verification once before the image build and scan. Add bounded Docker failure diagnostics. Compare repeated cached builds after a successful clean build. | Follow-up CI required |
 
 ## Verification scope
 
@@ -28,4 +27,4 @@ Disposable migration tests exercise V1-to-current upgrades and failure on incons
 
 ## Final hosted result
 
-The current PR head and its hosted result are recorded in the PR description after CI completes. The release decision remains blocked pending owner approval and target evidence.
+The current PR head and hosted result are recorded in the PR description after CI completes. Run 7 passed all four jobs and reported 212 CycloneDX components, zero high or critical image findings and zero check annotations. Its local image ID was `sha256:7e6c9a2184b774cbdf0478a16e5e4fcffa08095784910a6ea729f559c1ff8d34`. The SBOM SHA-256 was `8000724f1edae809536199007ea6634807c2a8fb68a43dd4ccc3909c0f582dcf`. These are CI-local identities. The release decision remains blocked pending owner approval and target evidence.

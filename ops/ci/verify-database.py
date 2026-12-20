@@ -68,7 +68,13 @@ def main():
             total, failures, errors, skipped = map(int, summaries[-1])
             print(f"Maven totals: reported={total} passed={total-failures-errors-skipped} skipped={skipped} failures={failures} errors={errors}", flush=True)
         if result.returncode:
-            for clue in ("Distinct disposable clusters required", "Restored structure or privileges differ",
+            for clue in ("no space left on device", "failed to solve", "failed to fetch",
+                         "failed to compute cache key", "connection refused", "connection reset", "timed out",
+                         "non-resolvable parent POM", "checksum validation failed", "too many requests",
+                         "failed to download", "TLS handshake timeout", "no matching manifest",
+                         "temporary failure in name resolution", "service did not complete successfully",
+                         "unhealthy", "not found", "pull access denied", "no such file or directory",
+                         "Distinct disposable clusters required", "Restored structure or privileges differ",
                          "Restored table data mismatch", "password authentication failed", "connection refused",
                          "permission denied", "does not exist", "could not translate host name",
                          "Archive integrity mismatch", "cleanup failed"):
