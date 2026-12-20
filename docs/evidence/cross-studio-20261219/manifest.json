@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-19",
+  "scope": "Local disposable verification only",
+  "regression": {
+    "command": "powershell -NoProfile -ExecutionPolicy Bypass -File frontend/scripts/test-e2e.ps1",
+    "startUtc": "2026-12-19T04:03:32.024653Z",
+    "endUtc": "2026-12-19T04:08:49.7732518Z",
+    "exitCode": 0,
+    "sourceIdentityBeforeRun": "source-set-sha256:bed4b35508f443a2b1324e58608a39efcf24843ddd8798b50fbeca98a76d66eb",
+    "sourceIdentityAfterRun": "source-set-sha256:bed4b35508f443a2b1324e58608a39efcf24843ddd8798b50fbeca98a76d66eb",
+    "logSha256": "276770AE8C9572FFB678F1532F152F551F2FB09724BB25D95DEB19979943AA5D"
+  },
+  "counts": {
+    "backendSkipped": 0,
+    "historicalSourceDifferences": 7,
+    "paperHttp": 10,
+    "backend": 296,
+    "brickHttp": 15,
+    "bookCalculationHttp": 3,
+    "backendErrors": 0,
+    "frontendUnit": 13,
+    "bookSavedWorkflow": 1,
+    "hashChecks": 320,
+    "backendFailures": 0,
+    "hashMatches": 313,
+    "paperPersistence": 22,
+    "playwright": 19
+  },
+  "dispositions": {
+    "wp11": "NOT_ACCEPTED",
+    "brick": "PASS_LOCAL",
+    "paper": "NOT_SATISFIED",
+    "od07": "BLOCKED",
+    "wp13": "BLOCKED_TARGET",
+    "wp12": "NOT_ACCEPTED",
+    "book": "PASS_LOCAL",
+    "release": "NOT_AUTHORIZED",
+    "wp14": "BLOCKED"
+  },
+  "artifactSha256": {
+    "docs/CROSS_STUDIO_AUDIT_20261219.md": "9DEA55015571892A737D636EE5161E6582CF97A7534A2AD7966D8974613B5D12",
+    "docs/evidence/cross-studio-20261219/hash-inventory.json": "309E213B7EDBA87EFE2C5E86BD2F6432CEA2DBE45A696A3268139BA491044E7F",
+    "docs/evidence/cross-studio-20261219/regression-run.json": "300AF940B675257D9BF17FCD51BE79801CA2072ABDF58979954CC43C82D938B7",
+    "docs/evidence/cross-studio-20261219/linux-memory.json": "BFAC0DF625858895900EACC23661283359779CBD9F46AEBC37B36999BA7B64AA",
+    ".local/cross-studio-20261219-run/regression.log": "276770AE8C9572FFB678F1532F152F551F2FB09724BB25D95DEB19979943AA5D",
+    ".local/cross-studio-20261219-run/linux-memory.log": "52829695A7EE8B86E1F469AD62FA00126B981C1900A49A8A405D8751A3683C22",
+    ".local/cross-studio-20261219-run/linux-memory-retry.log": "A8014A7FF881836E3251C5B433BCB3C81C4D4BB39A8B606FCD0F2F170D46BF7B",
+    "ops/verification/Collect-AuditVisualEvidence.ps1": "C19965422C5C807AA7AF3B7DACB1463A2EC34BFAE5C55A5623A5F96D64D57A01",
+    "ops/verification/Invoke-CrossStudioRegression.ps1": "BFE72F6DF10322783E3191EB19E6CCE6A678DD1103716BAC408B1738C382CBC2",
+    "ops/verification/audit-cross-studio-hashes.py": "BD51D32B36EACF1A9BD912C808A3955467CF7FE7C57F704F38562BD10E2905DF",
+    "ops/verification/test_audit_cross_studio_hashes.py": "576C5361E1AB97F6502C2BF5F4881749CC2E6285B7BF38910B7EF4E50B24CB19"
+  }
+}

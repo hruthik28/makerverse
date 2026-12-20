@@ -1,0 +1,764 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-19",
+  "sourceIdentity": "source-set-sha256:5f8a6a15e91300b45668f8fd333bd83123565835105345b3fabb05e3c4f134fd",
+  "baselineSourceIdentity": "source-set-sha256:fd05df240f592a5674e2431adfa4d3bf6cd63bd722051d36b4dca7630ee07c98",
+  "requests": [
+    {
+      "id": "clock-target",
+      "kind": "target",
+      "acceptance": "Approved lineage/epoch, restart, nonregression and unavailable authority fail-closed evidence.",
+      "requiredEvidence": {
+        "collectionCriteria": "Demonstrate approved clock lineage and epoch, restart nonregression, and fail-closed behavior when authority is unavailable.",
+        "roles": [
+          "target-submission",
+          "signed-attestation",
+          "redacted observation files and underlying evidence"
+        ],
+        "requiredTargetChecks": [
+          "cleanup",
+          "clock-authority",
+          "clock-fencing",
+          "restart",
+          "unavailable-authority"
+        ],
+        "validation": "Verify immutable hashes, source, authority, scope and time. Apply the governing evaluator and scoped validators. Preserve failed observations.",
+        "localReferences": [
+          "docs/closure/SECURITY_TARGET_HANDOFF.md",
+          "docs/closure/SECURITY_TARGET_HANDOFF.md"
+        ]
+      },
+      "responsibleAuthority": "Authorized clock authority owner",
+      "baselineGateStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "closureConditions": "Provide approved clock lineage, fencing and restart evidence.",
+      "dependencies": [],
+      "blocker": "Production clock authority remains fenced.",
+      "status": "NOT_CONTACTED",
+      "issuedAt": null,
+      "lastFollowUp": null,
+      "nextFollowUp": null,
+      "submissionStatus": "NOT_RECEIVED",
+      "authenticationStatus": "UNVERIFIED",
+      "validationStatus": "NOT_STARTED",
+      "communicationHistory": [],
+      "submissions": [],
+      "paused": false
+    },
+    {
+      "id": "cursor-target",
+      "kind": "target",
+      "acceptance": "Target key custody, rotation, revocation, retained decryption and clock evidence.",
+      "requiredEvidence": {
+        "collectionCriteria": "Demonstrate key custody, rotation, revocation, retained decryption, nonce uniqueness and trusted-clock behavior.",
+        "roles": [
+          "target-submission",
+          "signed-attestation",
+          "redacted observation files and underlying evidence"
+        ],
+        "requiredTargetChecks": [
+          "cleanup",
+          "clock-authority",
+          "cursor-key-custody",
+          "key-rotation",
+          "nonce-uniqueness",
+          "retained-decrypt",
+          "revocation"
+        ],
+        "validation": "Verify immutable hashes, source, authority, scope and time. Apply the governing evaluator and scoped validators. Preserve failed observations.",
+        "localReferences": [
+          "docs/closure/SECURITY_TARGET_HANDOFF.md",
+          "docs/closure/SECURITY_TARGET_HANDOFF.md"
+        ]
+      },
+      "responsibleAuthority": "Deployment security owner",
+      "baselineGateStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "closureConditions": "Provide target cursor key custody, rotation, revocation and clock evidence.",
+      "dependencies": [],
+      "blocker": "Local encryption tests cannot attest deployed key custody.",
+      "status": "NOT_CONTACTED",
+      "issuedAt": null,
+      "lastFollowUp": null,
+      "nextFollowUp": null,
+      "submissionStatus": "NOT_RECEIVED",
+      "authenticationStatus": "UNVERIFIED",
+      "validationStatus": "NOT_STARTED",
+      "communicationHistory": [],
+      "submissions": [],
+      "paused": false
+    },
+    {
+      "id": "deployment-configuration",
+      "kind": "target",
+      "acceptance": "Authorized target configuration, secret references, dependency health and proxy evidence.",
+      "requiredEvidence": {
+        "collectionCriteria": "Verify the intended artifact, configuration, secret references, dependency health, proxy and clock against the authorized environment.",
+        "roles": [
+          "target-submission",
+          "signed-attestation",
+          "redacted observation files and underlying evidence"
+        ],
+        "requiredTargetChecks": [
+          "artifact-integrity",
+          "cleanup",
+          "clock",
+          "configuration",
+          "dependency-health",
+          "proxy",
+          "secret-references"
+        ],
+        "validation": "Verify immutable hashes, source, authority, scope and time. Apply the governing evaluator and scoped validators. Preserve failed observations.",
+        "localReferences": [
+          "docs/closure/V1_RECOVERY_CLOSURE_DOSSIER.md",
+          "docs/closure/BLOCKER_REGISTER.md"
+        ]
+      },
+      "responsibleAuthority": "Deployment owner",
+      "baselineGateStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "closureConditions": "Provide authorized target configuration, secret-reference, dependency health and proxy evidence.",
+      "dependencies": [
+        "schema-and-recovery"
+      ],
+      "blocker": "Actual deployment configuration is unverified.",
+      "status": "NOT_CONTACTED",
+      "issuedAt": null,
+      "lastFollowUp": null,
+      "nextFollowUp": null,
+      "submissionStatus": "NOT_RECEIVED",
+      "authenticationStatus": "UNVERIFIED",
+      "validationStatus": "NOT_STARTED",
+      "communicationHistory": [],
+      "submissions": [],
+      "paused": false
+    },
+    {
+      "id": "migration-target",
+      "kind": "target",
+      "acceptance": "Isolated migration ordering, compatibility, backup and application checks.",
+      "requiredEvidence": {
+        "collectionCriteria": "Match the reviewed migration catalog and backup hash. Demonstrate compatibility and review irreversible operations in isolation.",
+        "roles": [
+          "target-submission",
+          "signed-attestation",
+          "redacted observation files and underlying evidence"
+        ],
+        "requiredTargetChecks": [
+          "application-compatibility",
+          "backup-integrity",
+          "cleanup",
+          "irreversible-operations",
+          "migration-compatibility",
+          "migration-order"
+        ],
+        "validation": "Verify immutable hashes, source, authority, scope and time. Apply the governing evaluator and scoped validators. Preserve failed observations.",
+        "localReferences": [
+          "docs/closure/V1_RECOVERY_CLOSURE_DOSSIER.md",
+          "docs/closure/BLOCKER_REGISTER.md"
+        ]
+      },
+      "responsibleAuthority": "Authorized environment operator",
+      "baselineGateStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "closureConditions": "Provide isolated target migration ordering, compatibility, backup and application verification.",
+      "dependencies": [
+        "schema-and-recovery"
+      ],
+      "blocker": "Target migration ordering and compatibility require target evidence.",
+      "status": "NOT_CONTACTED",
+      "issuedAt": null,
+      "lastFollowUp": null,
+      "nextFollowUp": null,
+      "submissionStatus": "NOT_RECEIVED",
+      "authenticationStatus": "UNVERIFIED",
+      "validationStatus": "NOT_STARTED",
+      "communicationHistory": [],
+      "submissions": [],
+      "paused": false
+    },
+    {
+      "id": "od07-owner",
+      "kind": "owner",
+      "acceptance": "Explicit OD-07 decision referencing target measurements and approved limits.",
+      "requiredEvidence": {
+        "collectionCriteria": "Approve, revise or reject each candidate limit against authenticated target measurements and documented workflow consequences.",
+        "roles": [
+          "signed-attestation",
+          "scoped decision record and referenced evidence"
+        ],
+        "requiredTargetChecks": [],
+        "validation": "Verify immutable hashes, source, authority, scope and time. Apply the governing evaluator and scoped validators. Preserve failed observations.",
+        "localReferences": [
+          "docs/closure/V1_RESOURCE_CLOSURE_DOSSIER.md",
+          "docs/closure/resource.md"
+        ]
+      },
+      "responsibleAuthority": "Owner",
+      "baselineGateStatus": "BLOCKED_OWNER_DECISION",
+      "closureConditions": "Record owner approval of OD-07 numerical limits after target evaluation.",
+      "dependencies": [
+        "resource-target"
+      ],
+      "blocker": "Owner approved evaluation only, numerical limits remain candidates.",
+      "status": "OWNER_DECISION_PENDING",
+      "issuedAt": null,
+      "lastFollowUp": null,
+      "nextFollowUp": null,
+      "submissionStatus": "NOT_RECEIVED",
+      "authenticationStatus": "UNVERIFIED",
+      "validationStatus": "NOT_STARTED",
+      "communicationHistory": [],
+      "submissions": [],
+      "paused": false
+    },
+    {
+      "id": "paper-activation",
+      "kind": "authorization",
+      "acceptance": "Separate explicit scoped activation authorization after prerequisite gates.",
+      "requiredEvidence": {
+        "collectionCriteria": "Record separate explicit activation scope after applicable readiness and security prerequisites. Approval of readiness alone grants no activation.",
+        "roles": [
+          "signed-attestation",
+          "explicit authorizedAction and scoped conditions"
+        ],
+        "requiredTargetChecks": [],
+        "validation": "Verify immutable hashes, source, authority, scope and time. Apply the governing evaluator and scoped validators. Preserve failed observations.",
+        "localReferences": [
+          "docs/closure/PAPER_OWNER_REVIEW.md",
+          "docs/closure/PAPER_OWNER_REVIEW.md"
+        ]
+      },
+      "responsibleAuthority": "Owner",
+      "baselineGateStatus": "NOT_AUTHORIZED",
+      "closureConditions": "Obtain separate explicit Paper runtime activation authorization.",
+      "dependencies": [
+        "paper-owner",
+        "cursor-target",
+        "security-target"
+      ],
+      "blocker": "Readiness does not authorize runtime activation.",
+      "status": "OWNER_DECISION_PENDING",
+      "issuedAt": null,
+      "lastFollowUp": null,
+      "nextFollowUp": null,
+      "submissionStatus": "NOT_RECEIVED",
+      "authenticationStatus": "UNVERIFIED",
+      "validationStatus": "NOT_STARTED",
+      "communicationHistory": [],
+      "submissions": [],
+      "paused": false
+    },
+    {
+      "id": "paper-history",
+      "kind": "provenance",
+      "acceptance": "Authentic original bytes matching recorded SHA-256, or formally disposition limitation.",
+      "requiredEvidence": {
+        "collectionCriteria": "Supply original bytes matching the recorded seventh hash with custody evidence. Record any limitation disposition separately.",
+        "roles": [
+          "historical-snapshot",
+          "custody and source record"
+        ],
+        "requiredTargetChecks": [],
+        "validation": "Verify immutable hashes, source, authority, scope and time. Apply the governing evaluator and scoped validators. Preserve failed observations.",
+        "localReferences": [
+          "docs/closure/PAPER_OWNER_REVIEW.md",
+          "docs/closure/BLOCKER_REGISTER.md"
+        ]
+      },
+      "responsibleAuthority": "Evidence custodian",
+      "baselineGateStatus": "NOT_SATISFIED",
+      "closureConditions": "Supply authentic snapshot matching the seventh historical Paper hash.",
+      "dependencies": [],
+      "blocker": "Seventh historical hash has no matching available snapshot.",
+      "status": "NOT_CONTACTED",
+      "issuedAt": null,
+      "lastFollowUp": null,
+      "nextFollowUp": null,
+      "submissionStatus": "NOT_RECEIVED",
+      "authenticationStatus": "UNVERIFIED",
+      "validationStatus": "NOT_STARTED",
+      "communicationHistory": [],
+      "submissions": [],
+      "paused": false
+    },
+    {
+      "id": "paper-owner",
+      "kind": "owner",
+      "acceptance": "Criterion-by-criterion readiness decision with evidence references.",
+      "requiredEvidence": {
+        "collectionCriteria": "Assess each OD-PAPER-05 readiness criterion and record a scoped disposition with unresolved conditions.",
+        "roles": [
+          "signed-attestation",
+          "scoped decision record and referenced evidence"
+        ],
+        "requiredTargetChecks": [],
+        "validation": "Verify immutable hashes, source, authority, scope and time. Apply the governing evaluator and scoped validators. Preserve failed observations.",
+        "localReferences": [
+          "docs/closure/PAPER_OWNER_REVIEW.md",
+          "docs/closure/PAPER_OWNER_REVIEW.md"
+        ]
+      },
+      "responsibleAuthority": "Owner",
+      "baselineGateStatus": "BLOCKED_OWNER_DECISION",
+      "closureConditions": "Record explicit OD-PAPER-05 readiness disposition.",
+      "dependencies": [
+        "paper-four-families-dimensions-and-topology",
+        "paper-cuts-folds-labels-and-instructions",
+        "paper-sheet-fit-and-estimates",
+        "paper-pdf-and-svg-zip",
+        "paper-save-and-canonical-identity",
+        "paper-persistence-and-security"
+      ],
+      "blocker": "OD-PAPER-05 requires owner readiness disposition.",
+      "status": "OWNER_DECISION_PENDING",
+      "issuedAt": null,
+      "lastFollowUp": null,
+      "nextFollowUp": null,
+      "submissionStatus": "NOT_RECEIVED",
+      "authenticationStatus": "UNVERIFIED",
+      "validationStatus": "NOT_STARTED",
+      "communicationHistory": [],
+      "submissions": [],
+      "paused": false
+    },
+    {
+      "id": "proxy-target",
+      "kind": "target",
+      "acceptance": "Reviewed trusted peers, sanitized headers, denied direct access and correlated request path.",
+      "requiredEvidence": {
+        "collectionCriteria": "Verify trusted peers, forwarded-header sanitization, denied direct access and correlated request paths in the authorized network.",
+        "roles": [
+          "target-submission",
+          "signed-attestation",
+          "redacted observation files and underlying evidence"
+        ],
+        "requiredTargetChecks": [
+          "cleanup",
+          "direct-access",
+          "header-sanitization",
+          "proxy-peers",
+          "request-path"
+        ],
+        "validation": "Verify immutable hashes, source, authority, scope and time. Apply the governing evaluator and scoped validators. Preserve failed observations.",
+        "localReferences": [
+          "docs/closure/SECURITY_TARGET_HANDOFF.md",
+          "docs/closure/SECURITY_TARGET_HANDOFF.md"
+        ]
+      },
+      "responsibleAuthority": "Deployment security owner",
+      "baselineGateStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "closureConditions": "Provide deployed proxy peers, header overwrite, direct access and request-path evidence.",
+      "dependencies": [],
+      "blocker": "Actual trusted network path needs target observations.",
+      "status": "NOT_CONTACTED",
+      "issuedAt": null,
+      "lastFollowUp": null,
+      "nextFollowUp": null,
+      "submissionStatus": "NOT_RECEIVED",
+      "authenticationStatus": "UNVERIFIED",
+      "validationStatus": "NOT_STARTED",
+      "communicationHistory": [],
+      "submissions": [],
+      "paused": false
+    },
+    {
+      "id": "recovery-target",
+      "kind": "target",
+      "acceptance": "Isolated restore, integrity, RPO/RTO, monitoring and cleanup evidence.",
+      "requiredEvidence": {
+        "collectionCriteria": "Verify isolated restore, integrity, schema, data, ownership, privileges and measured RPO/RTO against approved objectives.",
+        "roles": [
+          "target-submission",
+          "signed-attestation",
+          "redacted observation files and underlying evidence"
+        ],
+        "requiredTargetChecks": [
+          "backup-integrity",
+          "cleanup",
+          "data",
+          "migration-history",
+          "ownership",
+          "privileges",
+          "restore",
+          "rpo-rto",
+          "schema"
+        ],
+        "validation": "Verify immutable hashes, source, authority, scope and time. Apply the governing evaluator and scoped validators. Preserve failed observations.",
+        "localReferences": [
+          "docs/closure/V1_RECOVERY_CLOSURE_DOSSIER.md",
+          "docs/CROSS_CLUSTER_RECOVERY_PROCEDURE.md"
+        ]
+      },
+      "responsibleAuthority": "Authorized environment operator",
+      "baselineGateStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "closureConditions": "Provide authorized isolated restore, RPO/RTO, monitoring and cleanup evidence.",
+      "dependencies": [],
+      "blocker": "Disposable restore cannot establish target recovery objectives.",
+      "status": "NOT_CONTACTED",
+      "issuedAt": null,
+      "lastFollowUp": null,
+      "nextFollowUp": null,
+      "submissionStatus": "NOT_RECEIVED",
+      "authenticationStatus": "UNVERIFIED",
+      "validationStatus": "NOT_STARTED",
+      "communicationHistory": [],
+      "submissions": [],
+      "paused": false
+    },
+    {
+      "id": "release",
+      "kind": "authorization",
+      "acceptance": "All applicable gates passed and explicit release decision.",
+      "requiredEvidence": {
+        "collectionCriteria": "Record a separate explicit release decision after every applicable prerequisite is satisfied.",
+        "roles": [
+          "signed-attestation",
+          "explicit authorizedAction and scoped conditions"
+        ],
+        "requiredTargetChecks": [],
+        "validation": "Verify immutable hashes, source, authority, scope and time. Apply the governing evaluator and scoped validators. Preserve failed observations.",
+        "localReferences": [
+          "docs/V1_ACCEPTANCE_MODEL.md",
+          "docs/RELEASE_CRITERIA.md"
+        ]
+      },
+      "responsibleAuthority": "Owner",
+      "baselineGateStatus": "NOT_AUTHORIZED",
+      "closureConditions": "Obtain separate explicit release authorization after all applicable gates pass.",
+      "dependencies": [
+        "paper-four-families-dimensions-and-topology",
+        "paper-cuts-folds-labels-and-instructions",
+        "paper-sheet-fit-and-estimates",
+        "paper-pdf-and-svg-zip",
+        "paper-save-and-canonical-identity",
+        "paper-persistence-and-security",
+        "book-sizes-page-counts-and-signatures",
+        "book-binding-cover-and-fit",
+        "book-saved-revision-and-exports",
+        "brick-catalogue-placements-and-connection-rules",
+        "brick-inventory-instructions-and-preview",
+        "brick-saved-identity-history-and-exports",
+        "registration-verification-and-reset",
+        "password-csrf-and-authorization",
+        "cursor-and-key-lifecycle",
+        "proxy-trust-and-secret-redaction",
+        "project-revisions-and-recovery",
+        "schema-and-recovery",
+        "responsive-and-accessible-workflows",
+        "limits-and-load",
+        "evidence-and-release",
+        "visual-owner",
+        "od07-owner",
+        "cursor-target",
+        "proxy-target",
+        "security-target",
+        "clock-target",
+        "recovery-target",
+        "paper-activation",
+        "shared-assistance",
+        "shared-workflow",
+        "paper-history",
+        "legacy-data",
+        "paper-runtime",
+        "shared-assistance-implementation",
+        "shared-workflow-implementation",
+        "deployment-configuration",
+        "migration-target",
+        "rollback-target",
+        "resource-policy-comparison"
+      ],
+      "blocker": "Release requires separate authorization after prerequisites.",
+      "status": "OWNER_DECISION_PENDING",
+      "issuedAt": null,
+      "lastFollowUp": null,
+      "nextFollowUp": null,
+      "submissionStatus": "NOT_RECEIVED",
+      "authenticationStatus": "UNVERIFIED",
+      "validationStatus": "NOT_STARTED",
+      "communicationHistory": [],
+      "submissions": [],
+      "paused": false
+    },
+    {
+      "id": "resource-policy-comparison",
+      "kind": "resource-policy",
+      "acceptance": "Authenticated target measurements and approved limits with comparison.",
+      "requiredEvidence": {
+        "collectionCriteria": "Compare authenticated target measurements with separately approved OD-07 limits using the resource comparison validator.",
+        "roles": [
+          "resource-manifest",
+          "approved-limits",
+          "target-attestation",
+          "limit-attestation"
+        ],
+        "requiredTargetChecks": [],
+        "validation": "Verify immutable hashes, source, authority, scope and time. Apply the governing evaluator and scoped validators. Preserve failed observations.",
+        "localReferences": [
+          "docs/closure/V1_RESOURCE_CLOSURE_DOSSIER.md",
+          "docs/closure/BLOCKER_REGISTER.md"
+        ]
+      },
+      "responsibleAuthority": "Owner and environment operator",
+      "baselineGateStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "closureConditions": "Provide authenticated target measurements and approved limits, then verify all measurements against those limits.",
+      "dependencies": [
+        "resource-target",
+        "od07-owner"
+      ],
+      "blocker": "Approved limits and representative measurements are required.",
+      "status": "NOT_CONTACTED",
+      "issuedAt": null,
+      "lastFollowUp": null,
+      "nextFollowUp": null,
+      "submissionStatus": "NOT_RECEIVED",
+      "authenticationStatus": "UNVERIFIED",
+      "validationStatus": "NOT_STARTED",
+      "communicationHistory": [],
+      "submissions": [],
+      "paused": false
+    },
+    {
+      "id": "resource-target",
+      "kind": "target",
+      "acceptance": "Representative target identity, workload, resource accounting and correctness evidence.",
+      "requiredEvidence": {
+        "collectionCriteria": "Measure representative CSV and PDF workloads sequentially and concurrently, verify correctness and record memory accounting and cleanup.",
+        "roles": [
+          "target-submission",
+          "signed-attestation",
+          "redacted observation files and underlying evidence"
+        ],
+        "requiredTargetChecks": [
+          "cleanup",
+          "correctness",
+          "csv-concurrent",
+          "csv-sequential",
+          "fingerprints",
+          "memory",
+          "pdf-concurrent",
+          "pdf-sequential"
+        ],
+        "validation": "Verify immutable hashes, source, authority, scope and time. Apply the governing evaluator and scoped validators. Preserve failed observations.",
+        "localReferences": [
+          "docs/closure/resource.md",
+          "docs/closure/resource.md"
+        ]
+      },
+      "responsibleAuthority": "Authorized environment operator",
+      "baselineGateStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "closureConditions": "Provide representative target workload, memory and concurrency measurements.",
+      "dependencies": [
+        "limits-and-load"
+      ],
+      "blocker": "Local 1 GiB measurements cannot establish target capacity.",
+      "status": "NOT_CONTACTED",
+      "issuedAt": null,
+      "lastFollowUp": null,
+      "nextFollowUp": null,
+      "submissionStatus": "NOT_RECEIVED",
+      "authenticationStatus": "UNVERIFIED",
+      "validationStatus": "NOT_STARTED",
+      "communicationHistory": [],
+      "submissions": [],
+      "paused": false
+    },
+    {
+      "id": "rollback-target",
+      "kind": "target",
+      "acceptance": "Isolated restore or rollback, irreversible-operation review and recovery objectives.",
+      "requiredEvidence": {
+        "collectionCriteria": "Demonstrate isolated recovery and rollback readiness, review irreversible operations and compare measured recovery with objectives.",
+        "roles": [
+          "target-submission",
+          "signed-attestation",
+          "redacted observation files and underlying evidence"
+        ],
+        "requiredTargetChecks": [
+          "cleanup",
+          "irreversible-operations",
+          "monitoring",
+          "restore",
+          "rollback-readiness",
+          "rpo-rto"
+        ],
+        "validation": "Verify immutable hashes, source, authority, scope and time. Apply the governing evaluator and scoped validators. Preserve failed observations.",
+        "localReferences": [
+          "docs/closure/V1_RECOVERY_CLOSURE_DOSSIER.md",
+          "docs/closure/BLOCKER_REGISTER.md"
+        ]
+      },
+      "responsibleAuthority": "Authorized environment operator",
+      "baselineGateStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "closureConditions": "Provide authorized isolated restore or rollback exercise, irreversible-operation review and recovery objectives.",
+      "dependencies": [
+        "schema-and-recovery"
+      ],
+      "blocker": "Target rollback and irreversible operations require authorized exercise.",
+      "status": "NOT_CONTACTED",
+      "issuedAt": null,
+      "lastFollowUp": null,
+      "nextFollowUp": null,
+      "submissionStatus": "NOT_RECEIVED",
+      "authenticationStatus": "UNVERIFIED",
+      "validationStatus": "NOT_STARTED",
+      "communicationHistory": [],
+      "submissions": [],
+      "paused": false
+    },
+    {
+      "id": "security-target",
+      "kind": "target",
+      "acceptance": "Redacted target security behavior, custody and internal findings disposition.",
+      "requiredEvidence": {
+        "collectionCriteria": "Verify scoped authentication, session, CSRF, ownership, rate limits, redaction, privileges, key custody and findings disposition.",
+        "roles": [
+          "target-submission",
+          "signed-attestation",
+          "redacted observation files and underlying evidence"
+        ],
+        "requiredTargetChecks": [
+          "authentication-session",
+          "cleanup",
+          "csrf-origin",
+          "database-privileges",
+          "findings-disposition",
+          "key-custody",
+          "key-rotation",
+          "ownership",
+          "rate-limits",
+          "redaction",
+          "reset-verification"
+        ],
+        "validation": "Verify immutable hashes, source, authority, scope and time. Apply the governing evaluator and scoped validators. Preserve failed observations.",
+        "localReferences": [
+          "docs/closure/SECURITY_TARGET_HANDOFF.md",
+          "docs/closure/SECURITY_TARGET_HANDOFF.md"
+        ]
+      },
+      "responsibleAuthority": "Deployment security owner",
+      "baselineGateStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "closureConditions": "Provide target key custody, security behavior and internal findings disposition.",
+      "dependencies": [],
+      "blocker": "Local tests cannot attest target security behavior.",
+      "status": "NOT_CONTACTED",
+      "issuedAt": null,
+      "lastFollowUp": null,
+      "nextFollowUp": null,
+      "submissionStatus": "NOT_RECEIVED",
+      "authenticationStatus": "UNVERIFIED",
+      "validationStatus": "NOT_STARTED",
+      "communicationHistory": [],
+      "submissions": [],
+      "paused": false
+    },
+    {
+      "id": "shared-assistance",
+      "kind": "authorization",
+      "acceptance": "Explicit scope and resource contracts, then implement and verify.",
+      "requiredEvidence": {
+        "collectionCriteria": "Record explicit studio scope, versioned templates, bounded suggestions, confirmation and resource contracts before implementation.",
+        "roles": [
+          "signed-attestation",
+          "explicit authorizedAction and scoped conditions"
+        ],
+        "requiredTargetChecks": [],
+        "validation": "Verify immutable hashes, source, authority, scope and time. Apply the governing evaluator and scoped validators. Preserve failed observations.",
+        "localReferences": [
+          "docs/closure/V1_PAPER_SHARED_CLOSURE_DOSSIER.md",
+          "docs/closure/BLOCKER_REGISTER.md"
+        ]
+      },
+      "responsibleAuthority": "Owner",
+      "baselineGateStatus": "NOT_AUTHORIZED",
+      "closureConditions": "Obtain scoped owner authorization for shared assistance and verify implementation.",
+      "dependencies": [],
+      "blocker": "Shared suggestions and templates lack scoped authorization.",
+      "status": "OWNER_DECISION_PENDING",
+      "issuedAt": null,
+      "lastFollowUp": null,
+      "nextFollowUp": null,
+      "submissionStatus": "NOT_RECEIVED",
+      "authenticationStatus": "UNVERIFIED",
+      "validationStatus": "NOT_STARTED",
+      "communicationHistory": [],
+      "submissions": [],
+      "paused": false
+    },
+    {
+      "id": "shared-workflow",
+      "kind": "authorization",
+      "acceptance": "Scoped authorization followed by implementation and workflow tests.",
+      "requiredEvidence": {
+        "collectionCriteria": "Record scoped authorization for revision recovery and deletion, including concurrency, receipts and irreversible deletion policy.",
+        "roles": [
+          "signed-attestation",
+          "explicit authorizedAction and scoped conditions"
+        ],
+        "requiredTargetChecks": [],
+        "validation": "Verify immutable hashes, source, authority, scope and time. Apply the governing evaluator and scoped validators. Preserve failed observations.",
+        "localReferences": [
+          "docs/closure/V1_PAPER_SHARED_CLOSURE_DOSSIER.md",
+          "docs/closure/BLOCKER_REGISTER.md"
+        ]
+      },
+      "responsibleAuthority": "Owner",
+      "baselineGateStatus": "NOT_AUTHORIZED",
+      "closureConditions": "Obtain scoped owner authorization for shared recovery and deletion and verify implementation.",
+      "dependencies": [],
+      "blocker": "Shared recovery and deletion remain separately gated.",
+      "status": "OWNER_DECISION_PENDING",
+      "issuedAt": null,
+      "lastFollowUp": null,
+      "nextFollowUp": null,
+      "submissionStatus": "NOT_RECEIVED",
+      "authenticationStatus": "UNVERIFIED",
+      "validationStatus": "NOT_STARTED",
+      "communicationHistory": [],
+      "submissions": [],
+      "paused": false
+    },
+    {
+      "id": "visual-owner",
+      "kind": "owner",
+      "acceptance": "Build-bound visual review with explicit disposition and unresolved findings.",
+      "requiredEvidence": {
+        "collectionCriteria": "Review build-bound implemented states against MVR-VIS-02 and record item dispositions, findings and gaps.",
+        "roles": [
+          "signed-attestation",
+          "scoped decision record and referenced evidence"
+        ],
+        "requiredTargetChecks": [],
+        "validation": "Verify immutable hashes, source, authority, scope and time. Apply the governing evaluator and scoped validators. Preserve failed observations.",
+        "localReferences": [
+          "docs/closure/V1_VISUAL_CLOSURE_DOSSIER.md",
+          "docs/closure/visual-review.md"
+        ]
+      },
+      "responsibleAuthority": "Owner",
+      "baselineGateStatus": "BLOCKED_OWNER_DECISION",
+      "closureConditions": "Record explicit owner visual disposition against reviewed build.",
+      "dependencies": [
+        "responsive-and-accessible-workflows"
+      ],
+      "blocker": "Subjective implemented-state owner disposition is explicitly reserved.",
+      "status": "OWNER_DECISION_PENDING",
+      "issuedAt": null,
+      "lastFollowUp": null,
+      "nextFollowUp": null,
+      "submissionStatus": "NOT_RECEIVED",
+      "authenticationStatus": "UNVERIFIED",
+      "validationStatus": "NOT_STARTED",
+      "communicationHistory": [],
+      "submissions": [],
+      "paused": false
+    }
+  ],
+  "escalationCandidates": [],
+  "overdue": [],
+  "ownerDecisions": [
+    "od07-owner",
+    "paper-activation",
+    "paper-owner",
+    "release",
+    "shared-assistance",
+    "shared-workflow",
+    "visual-owner"
+  ]
+}

@@ -1,0 +1,1402 @@
+{
+  "schemaVersion": 1,
+  "environment": {
+    "schemaVersion": 1,
+    "environmentKind": "local-fixture",
+    "environmentId": "fixture",
+    "authorizationReference": "synthetic",
+    "sourceIdentity": "source-set-sha256:f7f7f432ffd478993f35c51dfdb8e200b9e98223c0e4bf80e4d36979f574f697",
+    "artifactSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "configurationSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "windowStart": "2026-01-01T00:00:00+00:00",
+    "windowEnd": "2026-01-08T00:00:00+00:00",
+    "cpuCores": 4,
+    "memoryLimitBytes": 1000000,
+    "databaseIdentity": "fixture-db",
+    "dataset": {
+      "projects": 20000,
+      "revisions": 32000,
+      "ownerDistributions": 2
+    },
+    "telemetryReference": "synthetic",
+    "representativenessReference": "not-target"
+  },
+  "results": [
+    {
+      "profile": "paper-private",
+      "phase": "warmup",
+      "samples": 10,
+      "elapsedSeconds": 120.0,
+      "expectedStatusFailures": 0,
+      "peakRssBytes": 100,
+      "peakInFlight": 1,
+      "percentiles": {
+        "latencyMs": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        },
+        "cpuPercent": {
+          "p50": 20,
+          "p95": 20,
+          "p99": 20
+        },
+        "rssBytes": {
+          "p50": 100,
+          "p95": 100,
+          "p99": 100
+        },
+        "databaseMs": {
+          "p50": 2,
+          "p95": 2,
+          "p99": 2
+        },
+        "responseBytes": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        }
+      }
+    },
+    {
+      "profile": "paper-private",
+      "phase": "steady",
+      "samples": 100,
+      "elapsedSeconds": 900.0,
+      "expectedStatusFailures": 0,
+      "peakRssBytes": 100,
+      "peakInFlight": 1,
+      "percentiles": {
+        "latencyMs": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        },
+        "cpuPercent": {
+          "p50": 20,
+          "p95": 20,
+          "p99": 20
+        },
+        "rssBytes": {
+          "p50": 100,
+          "p95": 100,
+          "p99": 100
+        },
+        "databaseMs": {
+          "p50": 2,
+          "p95": 2,
+          "p99": 2
+        },
+        "responseBytes": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        }
+      }
+    },
+    {
+      "profile": "paper-private",
+      "phase": "burst",
+      "samples": 100,
+      "elapsedSeconds": 300.0,
+      "expectedStatusFailures": 0,
+      "peakRssBytes": 100,
+      "peakInFlight": 1,
+      "percentiles": {
+        "latencyMs": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        },
+        "cpuPercent": {
+          "p50": 20,
+          "p95": 20,
+          "p99": 20
+        },
+        "rssBytes": {
+          "p50": 100,
+          "p95": 100,
+          "p99": 100
+        },
+        "databaseMs": {
+          "p50": 2,
+          "p95": 2,
+          "p99": 2
+        },
+        "responseBytes": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        }
+      }
+    },
+    {
+      "profile": "paper-private",
+      "phase": "soak",
+      "samples": 100,
+      "elapsedSeconds": 1800.0,
+      "expectedStatusFailures": 0,
+      "peakRssBytes": 100,
+      "peakInFlight": 1,
+      "percentiles": {
+        "latencyMs": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        },
+        "cpuPercent": {
+          "p50": 20,
+          "p95": 20,
+          "p99": 20
+        },
+        "rssBytes": {
+          "p50": 100,
+          "p95": 100,
+          "p99": 100
+        },
+        "databaseMs": {
+          "p50": 2,
+          "p95": 2,
+          "p99": 2
+        },
+        "responseBytes": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        }
+      }
+    },
+    {
+      "profile": "book",
+      "phase": "warmup",
+      "samples": 10,
+      "elapsedSeconds": 120.0,
+      "expectedStatusFailures": 0,
+      "peakRssBytes": 100,
+      "peakInFlight": 1,
+      "percentiles": {
+        "latencyMs": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        },
+        "cpuPercent": {
+          "p50": 20,
+          "p95": 20,
+          "p99": 20
+        },
+        "rssBytes": {
+          "p50": 100,
+          "p95": 100,
+          "p99": 100
+        },
+        "databaseMs": {
+          "p50": 2,
+          "p95": 2,
+          "p99": 2
+        },
+        "responseBytes": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        }
+      }
+    },
+    {
+      "profile": "book",
+      "phase": "steady",
+      "samples": 100,
+      "elapsedSeconds": 900.0,
+      "expectedStatusFailures": 0,
+      "peakRssBytes": 100,
+      "peakInFlight": 1,
+      "percentiles": {
+        "latencyMs": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        },
+        "cpuPercent": {
+          "p50": 20,
+          "p95": 20,
+          "p99": 20
+        },
+        "rssBytes": {
+          "p50": 100,
+          "p95": 100,
+          "p99": 100
+        },
+        "databaseMs": {
+          "p50": 2,
+          "p95": 2,
+          "p99": 2
+        },
+        "responseBytes": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        }
+      }
+    },
+    {
+      "profile": "book",
+      "phase": "burst",
+      "samples": 100,
+      "elapsedSeconds": 300.0,
+      "expectedStatusFailures": 0,
+      "peakRssBytes": 100,
+      "peakInFlight": 1,
+      "percentiles": {
+        "latencyMs": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        },
+        "cpuPercent": {
+          "p50": 20,
+          "p95": 20,
+          "p99": 20
+        },
+        "rssBytes": {
+          "p50": 100,
+          "p95": 100,
+          "p99": 100
+        },
+        "databaseMs": {
+          "p50": 2,
+          "p95": 2,
+          "p99": 2
+        },
+        "responseBytes": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        }
+      }
+    },
+    {
+      "profile": "book",
+      "phase": "soak",
+      "samples": 100,
+      "elapsedSeconds": 1800.0,
+      "expectedStatusFailures": 0,
+      "peakRssBytes": 100,
+      "peakInFlight": 1,
+      "percentiles": {
+        "latencyMs": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        },
+        "cpuPercent": {
+          "p50": 20,
+          "p95": 20,
+          "p99": 20
+        },
+        "rssBytes": {
+          "p50": 100,
+          "p95": 100,
+          "p99": 100
+        },
+        "databaseMs": {
+          "p50": 2,
+          "p95": 2,
+          "p99": 2
+        },
+        "responseBytes": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        }
+      }
+    },
+    {
+      "profile": "brick",
+      "phase": "warmup",
+      "samples": 10,
+      "elapsedSeconds": 120.0,
+      "expectedStatusFailures": 0,
+      "peakRssBytes": 100,
+      "peakInFlight": 1,
+      "percentiles": {
+        "latencyMs": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        },
+        "cpuPercent": {
+          "p50": 20,
+          "p95": 20,
+          "p99": 20
+        },
+        "rssBytes": {
+          "p50": 100,
+          "p95": 100,
+          "p99": 100
+        },
+        "databaseMs": {
+          "p50": 2,
+          "p95": 2,
+          "p99": 2
+        },
+        "responseBytes": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        }
+      }
+    },
+    {
+      "profile": "brick",
+      "phase": "steady",
+      "samples": 100,
+      "elapsedSeconds": 900.0,
+      "expectedStatusFailures": 0,
+      "peakRssBytes": 100,
+      "peakInFlight": 1,
+      "percentiles": {
+        "latencyMs": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        },
+        "cpuPercent": {
+          "p50": 20,
+          "p95": 20,
+          "p99": 20
+        },
+        "rssBytes": {
+          "p50": 100,
+          "p95": 100,
+          "p99": 100
+        },
+        "databaseMs": {
+          "p50": 2,
+          "p95": 2,
+          "p99": 2
+        },
+        "responseBytes": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        }
+      }
+    },
+    {
+      "profile": "brick",
+      "phase": "burst",
+      "samples": 100,
+      "elapsedSeconds": 300.0,
+      "expectedStatusFailures": 0,
+      "peakRssBytes": 100,
+      "peakInFlight": 1,
+      "percentiles": {
+        "latencyMs": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        },
+        "cpuPercent": {
+          "p50": 20,
+          "p95": 20,
+          "p99": 20
+        },
+        "rssBytes": {
+          "p50": 100,
+          "p95": 100,
+          "p99": 100
+        },
+        "databaseMs": {
+          "p50": 2,
+          "p95": 2,
+          "p99": 2
+        },
+        "responseBytes": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        }
+      }
+    },
+    {
+      "profile": "brick",
+      "phase": "soak",
+      "samples": 100,
+      "elapsedSeconds": 1800.0,
+      "expectedStatusFailures": 0,
+      "peakRssBytes": 100,
+      "peakInFlight": 1,
+      "percentiles": {
+        "latencyMs": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        },
+        "cpuPercent": {
+          "p50": 20,
+          "p95": 20,
+          "p99": 20
+        },
+        "rssBytes": {
+          "p50": 100,
+          "p95": 100,
+          "p99": 100
+        },
+        "databaseMs": {
+          "p50": 2,
+          "p95": 2,
+          "p99": 2
+        },
+        "responseBytes": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        }
+      }
+    },
+    {
+      "profile": "listing",
+      "phase": "warmup",
+      "samples": 10,
+      "elapsedSeconds": 120.0,
+      "expectedStatusFailures": 0,
+      "peakRssBytes": 100,
+      "peakInFlight": 1,
+      "percentiles": {
+        "latencyMs": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        },
+        "cpuPercent": {
+          "p50": 20,
+          "p95": 20,
+          "p99": 20
+        },
+        "rssBytes": {
+          "p50": 100,
+          "p95": 100,
+          "p99": 100
+        },
+        "databaseMs": {
+          "p50": 2,
+          "p95": 2,
+          "p99": 2
+        },
+        "responseBytes": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        }
+      }
+    },
+    {
+      "profile": "listing",
+      "phase": "steady",
+      "samples": 100,
+      "elapsedSeconds": 900.0,
+      "expectedStatusFailures": 0,
+      "peakRssBytes": 100,
+      "peakInFlight": 1,
+      "percentiles": {
+        "latencyMs": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        },
+        "cpuPercent": {
+          "p50": 20,
+          "p95": 20,
+          "p99": 20
+        },
+        "rssBytes": {
+          "p50": 100,
+          "p95": 100,
+          "p99": 100
+        },
+        "databaseMs": {
+          "p50": 2,
+          "p95": 2,
+          "p99": 2
+        },
+        "responseBytes": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        }
+      }
+    },
+    {
+      "profile": "listing",
+      "phase": "burst",
+      "samples": 100,
+      "elapsedSeconds": 300.0,
+      "expectedStatusFailures": 0,
+      "peakRssBytes": 100,
+      "peakInFlight": 1,
+      "percentiles": {
+        "latencyMs": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        },
+        "cpuPercent": {
+          "p50": 20,
+          "p95": 20,
+          "p99": 20
+        },
+        "rssBytes": {
+          "p50": 100,
+          "p95": 100,
+          "p99": 100
+        },
+        "databaseMs": {
+          "p50": 2,
+          "p95": 2,
+          "p99": 2
+        },
+        "responseBytes": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        }
+      }
+    },
+    {
+      "profile": "listing",
+      "phase": "soak",
+      "samples": 100,
+      "elapsedSeconds": 1800.0,
+      "expectedStatusFailures": 0,
+      "peakRssBytes": 100,
+      "peakInFlight": 1,
+      "percentiles": {
+        "latencyMs": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        },
+        "cpuPercent": {
+          "p50": 20,
+          "p95": 20,
+          "p99": 20
+        },
+        "rssBytes": {
+          "p50": 100,
+          "p95": 100,
+          "p99": 100
+        },
+        "databaseMs": {
+          "p50": 2,
+          "p95": 2,
+          "p99": 2
+        },
+        "responseBytes": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        }
+      }
+    },
+    {
+      "profile": "session",
+      "phase": "warmup",
+      "samples": 10,
+      "elapsedSeconds": 120.0,
+      "expectedStatusFailures": 0,
+      "peakRssBytes": 100,
+      "peakInFlight": 1,
+      "percentiles": {
+        "latencyMs": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        },
+        "cpuPercent": {
+          "p50": 20,
+          "p95": 20,
+          "p99": 20
+        },
+        "rssBytes": {
+          "p50": 100,
+          "p95": 100,
+          "p99": 100
+        },
+        "databaseMs": {
+          "p50": 2,
+          "p95": 2,
+          "p99": 2
+        },
+        "responseBytes": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        }
+      }
+    },
+    {
+      "profile": "session",
+      "phase": "steady",
+      "samples": 100,
+      "elapsedSeconds": 900.0,
+      "expectedStatusFailures": 0,
+      "peakRssBytes": 100,
+      "peakInFlight": 1,
+      "percentiles": {
+        "latencyMs": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        },
+        "cpuPercent": {
+          "p50": 20,
+          "p95": 20,
+          "p99": 20
+        },
+        "rssBytes": {
+          "p50": 100,
+          "p95": 100,
+          "p99": 100
+        },
+        "databaseMs": {
+          "p50": 2,
+          "p95": 2,
+          "p99": 2
+        },
+        "responseBytes": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        }
+      }
+    },
+    {
+      "profile": "session",
+      "phase": "burst",
+      "samples": 100,
+      "elapsedSeconds": 300.0,
+      "expectedStatusFailures": 0,
+      "peakRssBytes": 100,
+      "peakInFlight": 1,
+      "percentiles": {
+        "latencyMs": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        },
+        "cpuPercent": {
+          "p50": 20,
+          "p95": 20,
+          "p99": 20
+        },
+        "rssBytes": {
+          "p50": 100,
+          "p95": 100,
+          "p99": 100
+        },
+        "databaseMs": {
+          "p50": 2,
+          "p95": 2,
+          "p99": 2
+        },
+        "responseBytes": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        }
+      }
+    },
+    {
+      "profile": "session",
+      "phase": "soak",
+      "samples": 100,
+      "elapsedSeconds": 1800.0,
+      "expectedStatusFailures": 0,
+      "peakRssBytes": 100,
+      "peakInFlight": 1,
+      "percentiles": {
+        "latencyMs": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        },
+        "cpuPercent": {
+          "p50": 20,
+          "p95": 20,
+          "p99": 20
+        },
+        "rssBytes": {
+          "p50": 100,
+          "p95": 100,
+          "p99": 100
+        },
+        "databaseMs": {
+          "p50": 2,
+          "p95": 2,
+          "p99": 2
+        },
+        "responseBytes": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        }
+      }
+    },
+    {
+      "profile": "export-csv",
+      "phase": "warmup",
+      "samples": 10,
+      "elapsedSeconds": 120.0,
+      "expectedStatusFailures": 0,
+      "peakRssBytes": 100,
+      "peakInFlight": 1,
+      "percentiles": {
+        "latencyMs": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        },
+        "cpuPercent": {
+          "p50": 20,
+          "p95": 20,
+          "p99": 20
+        },
+        "rssBytes": {
+          "p50": 100,
+          "p95": 100,
+          "p99": 100
+        },
+        "databaseMs": {
+          "p50": 2,
+          "p95": 2,
+          "p99": 2
+        },
+        "responseBytes": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        }
+      }
+    },
+    {
+      "profile": "export-csv",
+      "phase": "steady",
+      "samples": 100,
+      "elapsedSeconds": 900.0,
+      "expectedStatusFailures": 0,
+      "peakRssBytes": 100,
+      "peakInFlight": 1,
+      "percentiles": {
+        "latencyMs": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        },
+        "cpuPercent": {
+          "p50": 20,
+          "p95": 20,
+          "p99": 20
+        },
+        "rssBytes": {
+          "p50": 100,
+          "p95": 100,
+          "p99": 100
+        },
+        "databaseMs": {
+          "p50": 2,
+          "p95": 2,
+          "p99": 2
+        },
+        "responseBytes": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        }
+      }
+    },
+    {
+      "profile": "export-csv",
+      "phase": "burst",
+      "samples": 100,
+      "elapsedSeconds": 300.0,
+      "expectedStatusFailures": 0,
+      "peakRssBytes": 100,
+      "peakInFlight": 1,
+      "percentiles": {
+        "latencyMs": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        },
+        "cpuPercent": {
+          "p50": 20,
+          "p95": 20,
+          "p99": 20
+        },
+        "rssBytes": {
+          "p50": 100,
+          "p95": 100,
+          "p99": 100
+        },
+        "databaseMs": {
+          "p50": 2,
+          "p95": 2,
+          "p99": 2
+        },
+        "responseBytes": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        }
+      }
+    },
+    {
+      "profile": "export-csv",
+      "phase": "soak",
+      "samples": 100,
+      "elapsedSeconds": 1800.0,
+      "expectedStatusFailures": 0,
+      "peakRssBytes": 100,
+      "peakInFlight": 1,
+      "percentiles": {
+        "latencyMs": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        },
+        "cpuPercent": {
+          "p50": 20,
+          "p95": 20,
+          "p99": 20
+        },
+        "rssBytes": {
+          "p50": 100,
+          "p95": 100,
+          "p99": 100
+        },
+        "databaseMs": {
+          "p50": 2,
+          "p95": 2,
+          "p99": 2
+        },
+        "responseBytes": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        }
+      }
+    },
+    {
+      "profile": "export-pdf",
+      "phase": "warmup",
+      "samples": 10,
+      "elapsedSeconds": 120.0,
+      "expectedStatusFailures": 0,
+      "peakRssBytes": 100,
+      "peakInFlight": 1,
+      "percentiles": {
+        "latencyMs": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        },
+        "cpuPercent": {
+          "p50": 20,
+          "p95": 20,
+          "p99": 20
+        },
+        "rssBytes": {
+          "p50": 100,
+          "p95": 100,
+          "p99": 100
+        },
+        "databaseMs": {
+          "p50": 2,
+          "p95": 2,
+          "p99": 2
+        },
+        "responseBytes": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        }
+      }
+    },
+    {
+      "profile": "export-pdf",
+      "phase": "steady",
+      "samples": 100,
+      "elapsedSeconds": 900.0,
+      "expectedStatusFailures": 0,
+      "peakRssBytes": 100,
+      "peakInFlight": 1,
+      "percentiles": {
+        "latencyMs": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        },
+        "cpuPercent": {
+          "p50": 20,
+          "p95": 20,
+          "p99": 20
+        },
+        "rssBytes": {
+          "p50": 100,
+          "p95": 100,
+          "p99": 100
+        },
+        "databaseMs": {
+          "p50": 2,
+          "p95": 2,
+          "p99": 2
+        },
+        "responseBytes": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        }
+      }
+    },
+    {
+      "profile": "export-pdf",
+      "phase": "burst",
+      "samples": 100,
+      "elapsedSeconds": 300.0,
+      "expectedStatusFailures": 0,
+      "peakRssBytes": 100,
+      "peakInFlight": 1,
+      "percentiles": {
+        "latencyMs": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        },
+        "cpuPercent": {
+          "p50": 20,
+          "p95": 20,
+          "p99": 20
+        },
+        "rssBytes": {
+          "p50": 100,
+          "p95": 100,
+          "p99": 100
+        },
+        "databaseMs": {
+          "p50": 2,
+          "p95": 2,
+          "p99": 2
+        },
+        "responseBytes": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        }
+      }
+    },
+    {
+      "profile": "export-pdf",
+      "phase": "soak",
+      "samples": 100,
+      "elapsedSeconds": 1800.0,
+      "expectedStatusFailures": 0,
+      "peakRssBytes": 100,
+      "peakInFlight": 1,
+      "percentiles": {
+        "latencyMs": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        },
+        "cpuPercent": {
+          "p50": 20,
+          "p95": 20,
+          "p99": 20
+        },
+        "rssBytes": {
+          "p50": 100,
+          "p95": 100,
+          "p99": 100
+        },
+        "databaseMs": {
+          "p50": 2,
+          "p95": 2,
+          "p99": 2
+        },
+        "responseBytes": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        }
+      }
+    },
+    {
+      "profile": "book-export",
+      "phase": "warmup",
+      "samples": 10,
+      "elapsedSeconds": 120.0,
+      "expectedStatusFailures": 0,
+      "peakRssBytes": 100,
+      "peakInFlight": 1,
+      "percentiles": {
+        "latencyMs": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        },
+        "cpuPercent": {
+          "p50": 20,
+          "p95": 20,
+          "p99": 20
+        },
+        "rssBytes": {
+          "p50": 100,
+          "p95": 100,
+          "p99": 100
+        },
+        "databaseMs": {
+          "p50": 2,
+          "p95": 2,
+          "p99": 2
+        },
+        "responseBytes": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        }
+      }
+    },
+    {
+      "profile": "book-export",
+      "phase": "steady",
+      "samples": 100,
+      "elapsedSeconds": 900.0,
+      "expectedStatusFailures": 0,
+      "peakRssBytes": 100,
+      "peakInFlight": 1,
+      "percentiles": {
+        "latencyMs": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        },
+        "cpuPercent": {
+          "p50": 20,
+          "p95": 20,
+          "p99": 20
+        },
+        "rssBytes": {
+          "p50": 100,
+          "p95": 100,
+          "p99": 100
+        },
+        "databaseMs": {
+          "p50": 2,
+          "p95": 2,
+          "p99": 2
+        },
+        "responseBytes": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        }
+      }
+    },
+    {
+      "profile": "book-export",
+      "phase": "burst",
+      "samples": 100,
+      "elapsedSeconds": 300.0,
+      "expectedStatusFailures": 0,
+      "peakRssBytes": 100,
+      "peakInFlight": 1,
+      "percentiles": {
+        "latencyMs": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        },
+        "cpuPercent": {
+          "p50": 20,
+          "p95": 20,
+          "p99": 20
+        },
+        "rssBytes": {
+          "p50": 100,
+          "p95": 100,
+          "p99": 100
+        },
+        "databaseMs": {
+          "p50": 2,
+          "p95": 2,
+          "p99": 2
+        },
+        "responseBytes": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        }
+      }
+    },
+    {
+      "profile": "book-export",
+      "phase": "soak",
+      "samples": 100,
+      "elapsedSeconds": 1800.0,
+      "expectedStatusFailures": 0,
+      "peakRssBytes": 100,
+      "peakInFlight": 1,
+      "percentiles": {
+        "latencyMs": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        },
+        "cpuPercent": {
+          "p50": 20,
+          "p95": 20,
+          "p99": 20
+        },
+        "rssBytes": {
+          "p50": 100,
+          "p95": 100,
+          "p99": 100
+        },
+        "databaseMs": {
+          "p50": 2,
+          "p95": 2,
+          "p99": 2
+        },
+        "responseBytes": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        }
+      }
+    },
+    {
+      "profile": "mixed",
+      "phase": "warmup",
+      "samples": 10,
+      "elapsedSeconds": 120.0,
+      "expectedStatusFailures": 0,
+      "peakRssBytes": 100,
+      "peakInFlight": 1,
+      "percentiles": {
+        "latencyMs": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        },
+        "cpuPercent": {
+          "p50": 20,
+          "p95": 20,
+          "p99": 20
+        },
+        "rssBytes": {
+          "p50": 100,
+          "p95": 100,
+          "p99": 100
+        },
+        "databaseMs": {
+          "p50": 2,
+          "p95": 2,
+          "p99": 2
+        },
+        "responseBytes": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        }
+      }
+    },
+    {
+      "profile": "mixed",
+      "phase": "steady",
+      "samples": 100,
+      "elapsedSeconds": 900.0,
+      "expectedStatusFailures": 0,
+      "peakRssBytes": 100,
+      "peakInFlight": 1,
+      "percentiles": {
+        "latencyMs": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        },
+        "cpuPercent": {
+          "p50": 20,
+          "p95": 20,
+          "p99": 20
+        },
+        "rssBytes": {
+          "p50": 100,
+          "p95": 100,
+          "p99": 100
+        },
+        "databaseMs": {
+          "p50": 2,
+          "p95": 2,
+          "p99": 2
+        },
+        "responseBytes": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        }
+      }
+    },
+    {
+      "profile": "mixed",
+      "phase": "burst",
+      "samples": 100,
+      "elapsedSeconds": 300.0,
+      "expectedStatusFailures": 0,
+      "peakRssBytes": 100,
+      "peakInFlight": 1,
+      "percentiles": {
+        "latencyMs": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        },
+        "cpuPercent": {
+          "p50": 20,
+          "p95": 20,
+          "p99": 20
+        },
+        "rssBytes": {
+          "p50": 100,
+          "p95": 100,
+          "p99": 100
+        },
+        "databaseMs": {
+          "p50": 2,
+          "p95": 2,
+          "p99": 2
+        },
+        "responseBytes": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        }
+      }
+    },
+    {
+      "profile": "mixed",
+      "phase": "soak",
+      "samples": 100,
+      "elapsedSeconds": 1800.0,
+      "expectedStatusFailures": 0,
+      "peakRssBytes": 100,
+      "peakInFlight": 1,
+      "percentiles": {
+        "latencyMs": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        },
+        "cpuPercent": {
+          "p50": 20,
+          "p95": 20,
+          "p99": 20
+        },
+        "rssBytes": {
+          "p50": 100,
+          "p95": 100,
+          "p99": 100
+        },
+        "databaseMs": {
+          "p50": 2,
+          "p95": 2,
+          "p99": 2
+        },
+        "responseBytes": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        }
+      }
+    },
+    {
+      "profile": "admission",
+      "phase": "warmup",
+      "samples": 10,
+      "elapsedSeconds": 120.0,
+      "expectedStatusFailures": 0,
+      "peakRssBytes": 100,
+      "peakInFlight": 1,
+      "percentiles": {
+        "latencyMs": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        },
+        "cpuPercent": {
+          "p50": 20,
+          "p95": 20,
+          "p99": 20
+        },
+        "rssBytes": {
+          "p50": 100,
+          "p95": 100,
+          "p99": 100
+        },
+        "databaseMs": {
+          "p50": 2,
+          "p95": 2,
+          "p99": 2
+        },
+        "responseBytes": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        }
+      }
+    },
+    {
+      "profile": "admission",
+      "phase": "burst",
+      "samples": 100,
+      "elapsedSeconds": 300.0,
+      "expectedStatusFailures": 0,
+      "peakRssBytes": 100,
+      "peakInFlight": 1,
+      "percentiles": {
+        "latencyMs": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        },
+        "cpuPercent": {
+          "p50": 20,
+          "p95": 20,
+          "p99": 20
+        },
+        "rssBytes": {
+          "p50": 100,
+          "p95": 100,
+          "p99": 100
+        },
+        "databaseMs": {
+          "p50": 2,
+          "p95": 2,
+          "p99": 2
+        },
+        "responseBytes": {
+          "p50": 10,
+          "p95": 10,
+          "p99": 10
+        }
+      }
+    }
+  ],
+  "authorityVerified": false,
+  "approvedLimits": false,
+  "releaseAuthorized": false,
+  "limitations": [
+    "Telemetry authenticity and representativeness require authenticated intake.",
+    "Per-request database duration requires correlated instrumentation.",
+    "Percentiles use nearest rank; CPU is the supplied interval percentage."
+  ]
+}

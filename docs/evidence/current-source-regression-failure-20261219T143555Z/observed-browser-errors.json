@@ -1,0 +1,31 @@
+{
+  "scope": "local disposable",
+  "contexts": [
+    {
+      "testDirectory": "brick-calculation-authenti-b35ad-ns-an-owner-scoped-revision",
+      "contextSha256": "599c0d3eb89b04e3820c4658f43c0f1ee53e72e488ca4beaac15d76afef1969c",
+      "observed": "Too many attempts. Wait a little before trying again."
+    },
+    {
+      "testDirectory": "brick-calculation-owner-sc-fe27f-ads-back-persisted-metadata",
+      "contextSha256": "e5e0e2223d0493adbe71afae2bf9657275fb7011cf3fa60fdd2a930ce9dad6cb",
+      "observed": "Too many attempts. Wait a little before trying again."
+    },
+    {
+      "testDirectory": "paper-disposable-api-dispo-b360e-thenticated-browser-session",
+      "contextSha256": "8bc90c94495c082c392ec80fa3928d03f3ed4dab1003029e8b0de8726add546a",
+      "observed": "Too many attempts. Wait a little before trying again."
+    },
+    {
+      "testDirectory": "qa-accessibility-closure-l-0e0b6-touch-and-responsive-reflow",
+      "contextSha256": "4099f6d9e11fcfe27e3bfdf514c1542d04f2a5e1e3c660d5a04ddc8bdbf2dc34",
+      "observed": "Too many attempts. Wait a little before trying again."
+    },
+    {
+      "testDirectory": "qa-accessibility-closure-r-257e2-lows-recovery-after-sign-in",
+      "contextSha256": "13b0f7d0c70ed91d4facd6c519a97c59771ce5ae6ca5d7f5049f9c25cccb2298",
+      "observed": "Too many attempts. Wait a little before trying again."
+    }
+  ],
+  "interpretation": "Frontend maps HTTP 429 to this message. Shared source rate bucket is a likely cause; exact bucket count was not captured."
+}

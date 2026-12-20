@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "reviewMethod": "AI internal inspection of the baseline and repeat Brick entry images",
+  "findings": [
+    {
+      "file": "brick-entry-1440.png",
+      "baseline": "Account checking state",
+      "repeat": "Signed-out Brick sign-in prompt",
+      "disposition": "Use the repeat for settled signed-out review. Baseline remains evidence of loading state."
+    }
+  ],
+  "counts": {
+    "captures": {
+      "identical": 59,
+      "total": 60
+    },
+    "stateCaptures": {
+      "identical": 7,
+      "total": 19
+    }
+  },
+  "limitations": [
+    "Authenticated differences can include generated account identities and focus state. One Book result image showed a synthetic account identifier and visible skip-link focus.",
+    "Byte comparison does not establish subjective acceptance or pixel-level equivalence for differing images."
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "scope": "local-disposable",
+  "hostPlatform": "Windows",
+  "hostRelease": "11",
+  "versions": {
+    "python": {
+      "command": [
+        "C:\\Users\\hruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "--version"
+      ],
+      "exitCode": 0,
+      "version": "3.13.5"
+    },
+    "pwsh": {
+      "command": [
+        "pwsh",
+        "--version"
+      ],
+      "exitCode": 0,
+      "version": "7.6.9"
+    },
+    "node": {
+      "command": [
+        "node",
+        "--version"
+      ],
+      "exitCode": 0,
+      "version": "26.13.1"
+    },
+    "npm": {
+      "command": [
+        "npm.cmd",
+        "--version"
+      ],
+      "exitCode": 0,
+      "version": "12.2.3"
+    },
+    "java": {
+      "command": [
+        "java",
+        "-version"
+      ],
+      "exitCode": 0,
+      "version": "21.0.8"
+    },
+    "maven": {
+      "command": [
+        "mvn.cmd",
+        "--version"
+      ],
+      "exitCode": 0,
+      "version": "3.9.11"
+    },
+    "docker": {
+      "command": [
+        "docker",
+        "--version"
+      ],
+      "exitCode": 0,
+      "version": "29.9.3"
+    }
+  },
+  "dockerContextVerification": "Recorded by sanctioned disposable regression"
+}

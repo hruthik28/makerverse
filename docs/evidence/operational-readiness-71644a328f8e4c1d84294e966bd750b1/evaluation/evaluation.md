@@ -1,0 +1,47 @@
+# V1 acceptance
+
+FAILED
+
+- book-binding-cover-and-fit — FAILED. Run complete regression for Book binding, cover and fit.
+- book-saved-revision-and-exports — FAILED. Run complete regression for Book saved revision and exports.
+- book-sizes-page-counts-and-signatures — FAILED. Run complete regression for Book sizes, page counts and signatures.
+- brick-catalogue-placements-and-connection-rules — FAILED. Run complete regression for Brick catalogue, placements and connection rules.
+- brick-inventory-instructions-and-preview — FAILED. Run complete regression for Brick inventory, instructions and preview.
+- brick-saved-identity-history-and-exports — FAILED. Run complete regression for Brick saved identity, history and exports.
+- clock-target — BLOCKED_EXTERNAL_EVIDENCE. Provide approved clock lineage, fencing and restart evidence.
+- cursor-and-key-lifecycle — FAILED. Run complete regression for Cursor and key lifecycle.
+- cursor-target — BLOCKED_EXTERNAL_EVIDENCE. Provide target cursor key custody, rotation, revocation and clock evidence.
+- deployment-configuration — BLOCKED_EXTERNAL_EVIDENCE. Provide authorized target configuration, secret-reference, dependency health and proxy evidence.
+- evidence-and-release — FAILED. Run complete regression for Evidence and release.
+- legacy-data — NOT_APPLICABLE
+- limits-and-load — FAILED. Run complete regression for Limits and load.
+- migration-target — BLOCKED_EXTERNAL_EVIDENCE. Provide isolated target migration ordering, compatibility, backup and application verification.
+- od07-owner — BLOCKED_OWNER_DECISION. Record owner approval of OD-07 numerical limits after target evaluation.
+- paper-activation — NOT_AUTHORIZED. Obtain separate explicit Paper runtime activation authorization.
+- paper-cuts-folds-labels-and-instructions — FAILED. Run complete regression for Paper cuts, folds, labels and instructions.
+- paper-four-families-dimensions-and-topology — FAILED. Run complete regression for Paper four families, dimensions and topology.
+- paper-history — NOT_SATISFIED. Supply authentic snapshot matching the seventh historical Paper hash.
+- paper-owner — BLOCKED_OWNER_DECISION. Record explicit OD-PAPER-05 readiness disposition.
+- paper-pdf-and-svg-zip — FAILED. Run complete regression for Paper PDF and SVG ZIP.
+- paper-persistence-and-security — FAILED. Run complete regression for Paper persistence and security.
+- paper-runtime — NOT_SATISFIED. Implement and verify separately authorized Paper runtime.
+- paper-save-and-canonical-identity — FAILED. Run complete regression for Paper save and canonical identity.
+- paper-sheet-fit-and-estimates — FAILED. Run complete regression for Paper sheet fit and estimates.
+- password-csrf-and-authorization — FAILED. Run complete regression for Password, CSRF and authorization.
+- project-revisions-and-recovery — FAILED. Run complete regression for Project revisions and recovery.
+- proxy-target — BLOCKED_EXTERNAL_EVIDENCE. Provide deployed proxy peers, header overwrite, direct access and request-path evidence.
+- proxy-trust-and-secret-redaction — FAILED. Run complete regression for Proxy trust and secret redaction.
+- recovery-target — BLOCKED_EXTERNAL_EVIDENCE. Provide authorized isolated restore, RPO/RTO, monitoring and cleanup evidence.
+- registration-verification-and-reset — FAILED. Run complete regression for Registration, verification and reset.
+- release — NOT_AUTHORIZED. Obtain separate explicit release authorization after all applicable gates pass.
+- resource-policy-comparison — BLOCKED_EXTERNAL_EVIDENCE. Provide authenticated target measurements and approved limits, then verify all measurements against those limits.
+- resource-target — BLOCKED_EXTERNAL_EVIDENCE. Provide representative target workload, memory and concurrency measurements.
+- responsive-and-accessible-workflows — FAILED. Run complete regression for Responsive and accessible workflows.
+- rollback-target — BLOCKED_EXTERNAL_EVIDENCE. Provide authorized isolated restore or rollback exercise, irreversible-operation review and recovery objectives.
+- schema-and-recovery — FAILED. Run complete regression for Schema and recovery.
+- security-target — BLOCKED_EXTERNAL_EVIDENCE. Provide target key custody, security behavior and internal findings disposition.
+- shared-assistance — NOT_AUTHORIZED. Obtain scoped owner authorization for shared assistance and verify implementation.
+- shared-assistance-implementation — NOT_SATISFIED. Implement and verify authorized shared assistance.
+- shared-workflow — NOT_AUTHORIZED. Obtain scoped owner authorization for shared recovery and deletion and verify implementation.
+- shared-workflow-implementation — NOT_SATISFIED. Implement and verify authorized shared recovery and deletion.
+- visual-owner — BLOCKED_OWNER_DECISION. Record explicit owner visual disposition against reviewed build.

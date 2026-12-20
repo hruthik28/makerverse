@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "scope": "local-disposable",
+  "runId": "96f153bbac174386ae507fa7001a5470",
+  "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+  "createdAt": "2026-12-19T08:15:11.582045+00:00",
+  "runRecord": "docs/evidence/operational-readiness-96f153bbac174386ae507fa7001a5470/campaign-run.json",
+  "artifacts": [
+    {
+      "path": "docs/evidence/operational-readiness-96f153bbac174386ae507fa7001a5470/campaign-run.json",
+      "sha256": "85d5d723e26ad345cc0c6017b243b052e76e79971d2578216a9f9f3d5c6ee438"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-96f153bbac174386ae507fa7001a5470/cleanup-report.json",
+      "sha256": "4f84a0d9e1f630d30b8ea10ea58dccbb92d6489b46093ee52ae4b2750c8d0bcb"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-96f153bbac174386ae507fa7001a5470/cleanup.log",
+      "sha256": "785fe66478b74aebfdab1a4914537aeb390211923c3fc100f14160a6e8241163"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-96f153bbac174386ae507fa7001a5470/operations.log",
+      "sha256": "6bc7148a41485130e8cdd73eb4a87635260e540eb98d57a5f746b982d86ca06c"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-96f153bbac174386ae507fa7001a5470/preflight.log",
+      "sha256": "9bb01d5a6c8b7d118f6422f83fb0f22b1b521a185419a1cb2c6666c6746d4b06"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-96f153bbac174386ae507fa7001a5470/regression-run.json",
+      "sha256": "a7ecb8d56bd329006c981b1b2cf06db188affb6aa3d42688bb983fc3ce10d49b"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-96f153bbac174386ae507fa7001a5470/regression.log",
+      "sha256": "3509f487de23227f3b7581fd4049ad78a3d13b08e512e2c91613e822c37e8152"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-96f153bbac174386ae507fa7001a5470/requirements.json",
+      "sha256": "b9a7c5a1c14ea7a15a17346a14580fad2d843e7bcad1276b58101f42d7578375"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-96f153bbac174386ae507fa7001a5470/resource-raw.log",
+      "sha256": "500b2a5107047f51eff1541053e835ac94cdaf24d947ae6011304b10dd4d08e1"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-96f153bbac174386ae507fa7001a5470/resource-run.json",
+      "sha256": "25a40494d8d9283781574989becd3812d1d2441355353b3ed67756c95cb5f097"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-96f153bbac174386ae507fa7001a5470/resource-summary.json",
+      "sha256": "ad5315699db294049d357c8a7f60be28a17436a1d3466b6bfef18d10b7cc8d06"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-96f153bbac174386ae507fa7001a5470/resources.log",
+      "sha256": "74667760ffba17d5b40105dd51157b728d1aa00ce16dda5e1361ce2faae04b8f"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-96f153bbac174386ae507fa7001a5470/validators.log",
+      "sha256": "abe5aca298de868ec07e4278ce74be2fe6786ce0c713a0245341af6098886d46"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-96f153bbac174386ae507fa7001a5470/visual.log",
+      "sha256": "b6c877c5d222438bc3cfe5a404658253a9f8e94de8ca366f29419c796f9c6ab5"
+    }
+  ]
+}

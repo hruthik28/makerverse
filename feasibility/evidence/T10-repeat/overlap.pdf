@@ -1,0 +1,37 @@
+%PDF-1.4
+%FEASIBILITY
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 385 >>
+stream
+BT /F1 10 Tf 30 810 Td (T10 candidate overlap; stage 1; scaled view only; not print scale) Tj ET
+BT /F1 8 Tf 30 790 Td (Candidate grid unit scale 500.000 pt/unit; z and rotation listed per part) Tj ET
+0.7 w 45.000 70.000 500.000 500.000 re S BT /F1 5 Tf 46.000 320.000 Td (a unit z0 r0) Tj ET
+0.7 w 45.000 70.000 500.000 500.000 re S BT /F1 5 Tf 46.000 320.000 Td (b unit z0 r0) Tj ET
+
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000022 00000 n 
+0000000071 00000 n 
+0000000128 00000 n 
+0000000198 00000 n 
+0000000324 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+760
+%%EOF

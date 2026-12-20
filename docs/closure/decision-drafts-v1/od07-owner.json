@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "state": "UNSIGNED_PENDING_OWNER",
+  "gate": "od07-owner",
+  "requirement": "OD-07 resource limits",
+  "sourceIdentity": "source-set-sha256:fd05df240f592a5674e2431adfa4d3bf6cd63bd722051d36b4dca7630ee07c98",
+  "registrySha256": "efe5febdf16b933a5e3a9c89a9b5329dac02433d692155e557ed889dda957d99",
+  "reviewCriteria": [
+    {
+      "criterion": "Review authenticated target measurements and environment identity",
+      "disposition": null,
+      "rationale": null,
+      "evidence": []
+    },
+    {
+      "criterion": "Decide pagination, body, configuration and placement bounds",
+      "disposition": null,
+      "rationale": null,
+      "evidence": []
+    },
+    {
+      "criterion": "Decide artifact limits by studio, deadline and concurrency",
+      "disposition": null,
+      "rationale": null,
+      "evidence": []
+    },
+    {
+      "criterion": "Specify memory accounting, units, limits, exceptions and workflow impact",
+      "disposition": null,
+      "rationale": null,
+      "evidence": []
+    },
+    {
+      "criterion": "Record approved numerical limits in a separate environment-bound limits JSON",
+      "disposition": null,
+      "rationale": null,
+      "evidence": []
+    }
+  ],
+  "decisionRecord": {
+    "reference": null,
+    "authorityIdentity": null,
+    "authorityReference": null,
+    "reviewedAt": null,
+    "decision": null,
+    "rationale": null,
+    "conditions": []
+  },
+  "localReferences": [
+    {
+      "path": "docs/evidence/operational-readiness-fda2f828295b4e56b0569656b54cf602/manifest.json",
+      "sha256": "16b925c882e99f9fb78fe0f198e6539a7a07d1c3d13563bf4ca528b482b021a0"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-fda2f828295b4e56b0569656b54cf602/resource-summary.json",
+      "sha256": "e80e2db1b25336b1b40d66ac3520a10f60527f3e96a38dc5b71d2ef70f5dbf1f"
+    }
+  ],
+  "signingInstructions": "Record the actual decision in the controlled authority system. Bind the completed review and all required evidence in a signed owner attestation. Approval requires APPROVED and PASS_OWNER_APPROVED.",
+  "paperActivationAuthorized": false,
+  "attestationTemplate": {
+    "id": null,
+    "gate": "od07-owner",
+    "kind": "owner",
+    "status": null,
+    "sourceIdentity": "source-set-sha256:fd05df240f592a5674e2431adfa4d3bf6cd63bd722051d36b4dca7630ee07c98",
+    "registrySha256": "efe5febdf16b933a5e3a9c89a9b5329dac02433d692155e557ed889dda957d99",
+    "verifiedAt": null,
+    "authorityReference": null,
+    "authorityIdentity": null,
+    "keyId": null,
+    "decision": null,
+    "evidence": [],
+    "signature": null
+  }
+}

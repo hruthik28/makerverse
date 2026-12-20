@@ -1,0 +1,818 @@
+{
+  "schemaVersion": 1,
+  "blockers": [
+    {
+      "id": "visual-owner",
+      "kind": "owner",
+      "closure": "Record explicit owner visual disposition against reviewed build.",
+      "reason": "Subjective implemented-state owner disposition is explicitly reserved.",
+      "localAction": "Run automated visual checks and review indexed states.",
+      "authority": "Owner",
+      "evidence": "Build-bound visual review with explicit disposition and unresolved findings.",
+      "command": "python -B docs/closure/visual-verify.py",
+      "references": [
+        "docs/closure/visual-review.md"
+      ],
+      "requirement": "Record explicit owner visual disposition against reviewed build.",
+      "dependsOn": [
+        "responsive-and-accessible-workflows"
+      ],
+      "autonomousClosure": false,
+      "applicability": "APPLICABLE",
+      "requirementId": "WP11 / MVR-VIS-02",
+      "authoritativeSource": "ops/readiness/requirements.json#visual-owner",
+      "closureClassification": "EXTERNAL_OR_OWNER",
+      "evaluatorStatus": "BLOCKED_OWNER_DECISION",
+      "evaluatorDependencies": [
+        {
+          "id": "responsive-and-accessible-workflows",
+          "status": "PASS_LOCAL"
+        }
+      ]
+    },
+    {
+      "id": "resource-target",
+      "kind": "target",
+      "closure": "Provide representative target workload, memory and concurrency measurements.",
+      "reason": "Local 1 GiB measurements cannot establish target capacity.",
+      "localAction": "Run isolated benchmark and validate submitted measurements.",
+      "authority": "Authorized environment operator",
+      "evidence": "Representative target identity, workload, resource accounting and correctness evidence.",
+      "command": "python -B ops/closure-resource/validate.py <directory>/manifest.json",
+      "references": [
+        "docs/closure/resource.md"
+      ],
+      "requirement": "Provide representative target workload, memory and concurrency measurements.",
+      "dependsOn": [
+        "limits-and-load"
+      ],
+      "autonomousClosure": false,
+      "applicability": "APPLICABLE",
+      "requirementId": "WP12 / OD-07",
+      "authoritativeSource": "ops/readiness/requirements.json#resource-target",
+      "closureClassification": "EXTERNAL_OR_OWNER",
+      "evaluatorStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "evaluatorDependencies": [
+        {
+          "id": "limits-and-load",
+          "status": "PASS_LOCAL"
+        }
+      ]
+    },
+    {
+      "id": "od07-owner",
+      "kind": "owner",
+      "closure": "Record owner approval of OD-07 numerical limits after target evaluation.",
+      "reason": "Owner approved evaluation only, numerical limits remain candidates.",
+      "localAction": "Compare target evidence with candidate limits.",
+      "authority": "Owner",
+      "evidence": "Explicit OD-07 decision referencing target measurements and approved limits.",
+      "command": "python -B ops/readiness/decision_package.py --evaluation <evaluation.json> --output <new-file>",
+      "references": [
+        "docs/OD_07_LOCAL_RESOURCE_EVIDENCE.md"
+      ],
+      "requirement": "Record owner approval of OD-07 numerical limits after target evaluation.",
+      "dependsOn": [
+        "resource-target"
+      ],
+      "autonomousClosure": false,
+      "applicability": "APPLICABLE",
+      "requirementId": "WP12 / OD-07",
+      "authoritativeSource": "ops/readiness/requirements.json#od07-owner",
+      "closureClassification": "EXTERNAL_OR_OWNER",
+      "evaluatorStatus": "BLOCKED_OWNER_DECISION",
+      "evaluatorDependencies": [
+        {
+          "id": "resource-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        }
+      ]
+    },
+    {
+      "id": "cursor-target",
+      "kind": "target",
+      "closure": "Provide target cursor key custody, rotation, revocation and clock evidence.",
+      "reason": "Local encryption tests cannot attest deployed key custody.",
+      "localAction": "Verify cipher and nonce lifecycle locally.",
+      "authority": "Deployment security owner",
+      "evidence": "Target key custody, rotation, revocation, retained decryption and clock evidence.",
+      "command": "pwsh -File ops/closure/Test-SecurityHandoff.ps1 -Directory <directory> -ExpectedEnvironmentId <id>",
+      "references": [
+        "docs/closure/SECURITY_TARGET_HANDOFF.md"
+      ],
+      "requirement": "Provide target cursor key custody, rotation, revocation and clock evidence.",
+      "dependsOn": [],
+      "autonomousClosure": false,
+      "applicability": "APPLICABLE",
+      "requirementId": "WP13 / OR-05",
+      "authoritativeSource": "ops/readiness/requirements.json#cursor-target",
+      "closureClassification": "EXTERNAL_OR_OWNER",
+      "evaluatorStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "evaluatorDependencies": []
+    },
+    {
+      "id": "proxy-target",
+      "kind": "target",
+      "closure": "Provide deployed proxy peers, header overwrite, direct access and request-path evidence.",
+      "reason": "Actual trusted network path needs target observations.",
+      "localAction": "Run local spoofing and resolver tests.",
+      "authority": "Deployment security owner",
+      "evidence": "Reviewed trusted peers, sanitized headers, denied direct access and correlated request path.",
+      "command": "pwsh -File ops/closure/Test-SecurityHandoff.ps1 -Directory <directory> -ExpectedEnvironmentId <id>",
+      "references": [
+        "docs/closure/SECURITY_TARGET_HANDOFF.md"
+      ],
+      "requirement": "Provide deployed proxy peers, header overwrite, direct access and request-path evidence.",
+      "dependsOn": [],
+      "autonomousClosure": false,
+      "applicability": "APPLICABLE",
+      "requirementId": "WP13 / OR-08",
+      "authoritativeSource": "ops/readiness/requirements.json#proxy-target",
+      "closureClassification": "EXTERNAL_OR_OWNER",
+      "evaluatorStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "evaluatorDependencies": []
+    },
+    {
+      "id": "security-target",
+      "kind": "target",
+      "closure": "Provide target key custody, security behavior and internal findings disposition.",
+      "reason": "Local tests cannot attest target security behavior.",
+      "localAction": "Review local findings and verify negative cases.",
+      "authority": "Deployment security owner",
+      "evidence": "Redacted target security behavior, custody and internal findings disposition.",
+      "command": "python -B ops/closure/validate-security-review.py <review.json> --environment <id>",
+      "references": [
+        "docs/closure/SECURITY_TARGET_HANDOFF.md"
+      ],
+      "requirement": "Provide target key custody, security behavior and internal findings disposition.",
+      "dependsOn": [],
+      "autonomousClosure": false,
+      "applicability": "APPLICABLE",
+      "requirementId": "WP13 / OR-08",
+      "authoritativeSource": "ops/readiness/requirements.json#security-target",
+      "closureClassification": "EXTERNAL_OR_OWNER",
+      "evaluatorStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "evaluatorDependencies": []
+    },
+    {
+      "id": "clock-target",
+      "kind": "target",
+      "closure": "Provide approved clock lineage, fencing and restart evidence.",
+      "reason": "Production clock authority remains fenced.",
+      "localAction": "Verify local clock fencing and failure behavior.",
+      "authority": "Authorized clock authority owner",
+      "evidence": "Approved lineage/epoch, restart, nonregression and unavailable authority fail-closed evidence.",
+      "command": "pwsh -File ops/security/Test-TargetSecurityEvidence.ps1 -ManifestPath <directory>/manifest.json",
+      "references": [
+        "docs/closure/SECURITY_TARGET_HANDOFF.md"
+      ],
+      "requirement": "Provide approved clock lineage, fencing and restart evidence.",
+      "dependsOn": [],
+      "autonomousClosure": false,
+      "applicability": "APPLICABLE",
+      "requirementId": "WP13 / trusted database clock",
+      "authoritativeSource": "ops/readiness/requirements.json#clock-target",
+      "closureClassification": "EXTERNAL_OR_OWNER",
+      "evaluatorStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "evaluatorDependencies": []
+    },
+    {
+      "id": "recovery-target",
+      "kind": "target",
+      "closure": "Provide authorized isolated restore, RPO/RTO, monitoring and cleanup evidence.",
+      "reason": "Disposable restore cannot establish target recovery objectives.",
+      "localAction": "Run disposable backup and cross-cluster tests.",
+      "authority": "Authorized environment operator",
+      "evidence": "Isolated restore, integrity, RPO/RTO, monitoring and cleanup evidence.",
+      "command": "pwsh -File ops/recovery/Test-RecoveryEvidence.ps1 -ManifestPath <manifest>",
+      "references": [
+        "docs/CROSS_CLUSTER_RECOVERY_PROCEDURE.md"
+      ],
+      "requirement": "Provide authorized isolated restore, RPO/RTO, monitoring and cleanup evidence.",
+      "dependsOn": [],
+      "autonomousClosure": false,
+      "applicability": "APPLICABLE",
+      "requirementId": "WP13\u2013WP14 / cross-cluster recovery",
+      "authoritativeSource": "ops/readiness/requirements.json#recovery-target",
+      "closureClassification": "EXTERNAL_OR_OWNER",
+      "evaluatorStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "evaluatorDependencies": []
+    },
+    {
+      "id": "paper-owner",
+      "kind": "owner",
+      "closure": "Record explicit OD-PAPER-05 readiness disposition.",
+      "reason": "OD-PAPER-05 requires owner readiness disposition.",
+      "localAction": "Verify private geometry, persistence and disposable security.",
+      "authority": "Owner",
+      "evidence": "Criterion-by-criterion readiness decision with evidence references.",
+      "command": "python -B ops/readiness/decision_package.py --evaluation <evaluation.json> --output <new-file>",
+      "references": [
+        "docs/closure/PAPER_OWNER_REVIEW.md"
+      ],
+      "requirement": "Record explicit OD-PAPER-05 readiness disposition.",
+      "dependsOn": [
+        "paper-four-families-dimensions-and-topology",
+        "paper-cuts-folds-labels-and-instructions",
+        "paper-sheet-fit-and-estimates",
+        "paper-pdf-and-svg-zip",
+        "paper-save-and-canonical-identity",
+        "paper-persistence-and-security"
+      ],
+      "autonomousClosure": false,
+      "applicability": "APPLICABLE",
+      "requirementId": "OD-PAPER-05",
+      "authoritativeSource": "ops/readiness/requirements.json#paper-owner",
+      "closureClassification": "EXTERNAL_OR_OWNER",
+      "evaluatorStatus": "BLOCKED_OWNER_DECISION",
+      "evaluatorDependencies": [
+        {
+          "id": "paper-four-families-dimensions-and-topology",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-cuts-folds-labels-and-instructions",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-sheet-fit-and-estimates",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-pdf-and-svg-zip",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-save-and-canonical-identity",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-persistence-and-security",
+          "status": "PASS_LOCAL"
+        }
+      ]
+    },
+    {
+      "id": "paper-activation",
+      "kind": "authorization",
+      "closure": "Obtain separate explicit Paper runtime activation authorization.",
+      "reason": "Readiness does not authorize runtime activation.",
+      "localAction": "Prepare evidence and maintain disabled runtime.",
+      "authority": "Owner",
+      "evidence": "Separate explicit scoped activation authorization after prerequisite gates.",
+      "command": "python -B ops/readiness/decision_package.py --evaluation <evaluation.json> --output <new-file>",
+      "references": [
+        "docs/closure/PAPER_OWNER_REVIEW.md"
+      ],
+      "requirement": "Obtain separate explicit Paper runtime activation authorization.",
+      "dependsOn": [
+        "paper-owner",
+        "cursor-target",
+        "security-target"
+      ],
+      "autonomousClosure": false,
+      "applicability": "APPLICABLE",
+      "requirementId": "OD-PAPER-05 / runtime activation",
+      "authoritativeSource": "ops/readiness/requirements.json#paper-activation",
+      "closureClassification": "EXTERNAL_OR_OWNER",
+      "evaluatorStatus": "NOT_AUTHORIZED",
+      "evaluatorDependencies": [
+        {
+          "id": "paper-owner",
+          "status": "BLOCKED_OWNER_DECISION"
+        },
+        {
+          "id": "cursor-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "security-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        }
+      ]
+    },
+    {
+      "id": "shared-assistance",
+      "kind": "authorization",
+      "closure": "Obtain scoped owner authorization for shared assistance and verify implementation.",
+      "reason": "Shared suggestions and templates lack scoped authorization.",
+      "localAction": "Prepare contract questions only.",
+      "authority": "Owner",
+      "evidence": "Explicit scope and resource contracts, then implement and verify.",
+      "command": "python -B ops/readiness/decision_package.py --evaluation <evaluation.json> --output <new-file>",
+      "references": [
+        "docs/OWNER_DECISIONS.md"
+      ],
+      "requirement": "Obtain scoped owner authorization for shared assistance and verify implementation.",
+      "dependsOn": [],
+      "autonomousClosure": false,
+      "applicability": "APPLICABLE",
+      "requirementId": "WP14 / shared assistance",
+      "authoritativeSource": "ops/readiness/requirements.json#shared-assistance",
+      "closureClassification": "EXTERNAL_OR_OWNER",
+      "evaluatorStatus": "NOT_AUTHORIZED",
+      "evaluatorDependencies": []
+    },
+    {
+      "id": "shared-workflow",
+      "kind": "authorization",
+      "closure": "Obtain scoped owner authorization for shared recovery and deletion and verify implementation.",
+      "reason": "Shared recovery and deletion remain separately gated.",
+      "localAction": "Verify private mutation protocol.",
+      "authority": "Owner",
+      "evidence": "Scoped authorization followed by implementation and workflow tests.",
+      "command": "python -B ops/readiness/decision_package.py --evaluation <evaluation.json> --output <new-file>",
+      "references": [
+        "docs/PHASE_7_IMPLEMENTATION_BACKLOG.md"
+      ],
+      "requirement": "Obtain scoped owner authorization for shared recovery and deletion and verify implementation.",
+      "dependsOn": [],
+      "autonomousClosure": false,
+      "applicability": "APPLICABLE",
+      "requirementId": "WP14 / shared recovery and deletion",
+      "authoritativeSource": "ops/readiness/requirements.json#shared-workflow",
+      "closureClassification": "EXTERNAL_OR_OWNER",
+      "evaluatorStatus": "NOT_AUTHORIZED",
+      "evaluatorDependencies": []
+    },
+    {
+      "id": "paper-history",
+      "kind": "provenance",
+      "closure": "Supply authentic snapshot matching the seventh historical Paper hash.",
+      "reason": "Seventh historical hash has no matching available snapshot.",
+      "localAction": "Search legitimate workspace snapshots and archives.",
+      "authority": "Evidence custodian",
+      "evidence": "Authentic original bytes matching recorded SHA-256, or formally disposition limitation.",
+      "command": "python -B ops/verification/search-paper-provenance.py",
+      "references": [
+        "docs/evidence/blocker-resolution-20261219/paper-history.json"
+      ],
+      "requirement": "Supply authentic snapshot matching the seventh historical Paper hash.",
+      "dependsOn": [],
+      "autonomousClosure": false,
+      "applicability": "APPLICABLE",
+      "requirementId": "WP14 / historical Paper provenance",
+      "authoritativeSource": "ops/readiness/requirements.json#paper-history",
+      "closureClassification": "EXTERNAL_OR_OWNER",
+      "evaluatorStatus": "NOT_SATISFIED",
+      "evaluatorDependencies": []
+    },
+    {
+      "id": "legacy-data",
+      "kind": "applicability",
+      "closure": "External legacy dataset is outside current V1 scope under the recorded owner decision.",
+      "reason": "Owner excluded external legacy datasets from V1.",
+      "localAction": "Preserve scope decision.",
+      "authority": "Owner if scope changes",
+      "evidence": "Reassess only if external legacy data enters scope.",
+      "command": "Review docs/OWNER_DECISIONS.md OR-06",
+      "references": [
+        "docs/OWNER_DECISIONS.md"
+      ],
+      "requirement": "External legacy dataset is outside current V1 scope under the recorded owner decision.",
+      "dependsOn": [],
+      "autonomousClosure": true,
+      "applicability": "NOT_APPLICABLE",
+      "requirementId": "OR-06",
+      "authoritativeSource": "ops/readiness/requirements.json#legacy-data",
+      "closureClassification": "APPLICABILITY",
+      "evaluatorStatus": "NOT_APPLICABLE",
+      "evaluatorDependencies": []
+    },
+    {
+      "id": "release",
+      "kind": "authorization",
+      "closure": "Obtain separate explicit release authorization after all applicable gates pass.",
+      "reason": "Release requires separate authorization after prerequisites.",
+      "localAction": "Run preflight and prepare decision request.",
+      "authority": "Owner",
+      "evidence": "All applicable gates passed and explicit release decision.",
+      "command": "python -B ops/readiness/evaluate.py --output <new-directory>",
+      "references": [
+        "docs/RELEASE_CRITERIA.md"
+      ],
+      "requirement": "Obtain separate explicit release authorization after all applicable gates pass.",
+      "dependsOn": [
+        "paper-four-families-dimensions-and-topology",
+        "paper-cuts-folds-labels-and-instructions",
+        "paper-sheet-fit-and-estimates",
+        "paper-pdf-and-svg-zip",
+        "paper-save-and-canonical-identity",
+        "paper-persistence-and-security",
+        "book-sizes-page-counts-and-signatures",
+        "book-binding-cover-and-fit",
+        "book-saved-revision-and-exports",
+        "brick-catalogue-placements-and-connection-rules",
+        "brick-inventory-instructions-and-preview",
+        "brick-saved-identity-history-and-exports",
+        "registration-verification-and-reset",
+        "password-csrf-and-authorization",
+        "cursor-and-key-lifecycle",
+        "proxy-trust-and-secret-redaction",
+        "project-revisions-and-recovery",
+        "schema-and-recovery",
+        "responsive-and-accessible-workflows",
+        "limits-and-load",
+        "evidence-and-release",
+        "visual-owner",
+        "od07-owner",
+        "cursor-target",
+        "proxy-target",
+        "security-target",
+        "clock-target",
+        "recovery-target",
+        "paper-activation",
+        "shared-assistance",
+        "shared-workflow",
+        "paper-history",
+        "legacy-data",
+        "paper-runtime",
+        "shared-assistance-implementation",
+        "shared-workflow-implementation",
+        "deployment-configuration",
+        "migration-target",
+        "rollback-target",
+        "resource-policy-comparison"
+      ],
+      "autonomousClosure": false,
+      "applicability": "APPLICABLE",
+      "requirementId": "WP14 / release criteria",
+      "authoritativeSource": "ops/readiness/requirements.json#release",
+      "closureClassification": "EXTERNAL_OR_OWNER",
+      "evaluatorStatus": "NOT_AUTHORIZED",
+      "evaluatorDependencies": [
+        {
+          "id": "paper-four-families-dimensions-and-topology",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-cuts-folds-labels-and-instructions",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-sheet-fit-and-estimates",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-pdf-and-svg-zip",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-save-and-canonical-identity",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-persistence-and-security",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "book-sizes-page-counts-and-signatures",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "book-binding-cover-and-fit",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "book-saved-revision-and-exports",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "brick-catalogue-placements-and-connection-rules",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "brick-inventory-instructions-and-preview",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "brick-saved-identity-history-and-exports",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "registration-verification-and-reset",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "password-csrf-and-authorization",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "cursor-and-key-lifecycle",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "proxy-trust-and-secret-redaction",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "project-revisions-and-recovery",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "schema-and-recovery",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "responsive-and-accessible-workflows",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "limits-and-load",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "evidence-and-release",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "visual-owner",
+          "status": "BLOCKED_OWNER_DECISION"
+        },
+        {
+          "id": "od07-owner",
+          "status": "BLOCKED_OWNER_DECISION"
+        },
+        {
+          "id": "cursor-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "proxy-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "security-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "clock-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "recovery-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "paper-activation",
+          "status": "NOT_AUTHORIZED"
+        },
+        {
+          "id": "shared-assistance",
+          "status": "NOT_AUTHORIZED"
+        },
+        {
+          "id": "shared-workflow",
+          "status": "NOT_AUTHORIZED"
+        },
+        {
+          "id": "paper-history",
+          "status": "NOT_SATISFIED"
+        },
+        {
+          "id": "legacy-data",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "id": "paper-runtime",
+          "status": "NOT_SATISFIED"
+        },
+        {
+          "id": "shared-assistance-implementation",
+          "status": "NOT_SATISFIED"
+        },
+        {
+          "id": "shared-workflow-implementation",
+          "status": "NOT_SATISFIED"
+        },
+        {
+          "id": "deployment-configuration",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "migration-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "rollback-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "resource-policy-comparison",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        }
+      ]
+    },
+    {
+      "id": "deployment-configuration",
+      "kind": "target",
+      "closure": "Provide authorized target configuration, secret-reference, dependency health and proxy evidence.",
+      "reason": "Actual deployment configuration is unverified.",
+      "localAction": "Validate redacted declarations locally.",
+      "authority": "Deployment owner",
+      "evidence": "Authorized target configuration, secret references, dependency health and proxy evidence.",
+      "command": "pwsh -File ops/security/Test-RedactedSecurityConfiguration.ps1 -Path <redacted-config.json>",
+      "references": [
+        "docs/closure/SECURITY_TARGET_HANDOFF.md"
+      ],
+      "requirement": "Validate the intended deployment configuration",
+      "dependsOn": [
+        "schema-and-recovery"
+      ],
+      "autonomousClosure": false,
+      "applicability": "APPLICABLE",
+      "requirementId": "WP14 / deployment configuration",
+      "authoritativeSource": "ops/readiness/requirements.json#deployment-configuration",
+      "closureClassification": "EXTERNAL_OR_OWNER",
+      "evaluatorStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "evaluatorDependencies": [
+        {
+          "id": "schema-and-recovery",
+          "status": "PASS_LOCAL"
+        }
+      ]
+    },
+    {
+      "id": "migration-target",
+      "kind": "target",
+      "closure": "Provide isolated target migration ordering, compatibility, backup and application verification.",
+      "reason": "Target migration ordering and compatibility require target evidence.",
+      "localAction": "Exercise disposable migrations and upgrades.",
+      "authority": "Authorized environment operator",
+      "evidence": "Isolated migration ordering, compatibility, backup and application checks.",
+      "command": "pwsh -File ops/recovery/Test-RecoveryEvidence.ps1 -ManifestPath <manifest>",
+      "references": [
+        "docs/CROSS_CLUSTER_RECOVERY_PROCEDURE.md"
+      ],
+      "requirement": "Verify target migration compatibility",
+      "dependsOn": [
+        "schema-and-recovery"
+      ],
+      "autonomousClosure": false,
+      "applicability": "APPLICABLE",
+      "requirementId": "WP14 / migration compatibility",
+      "authoritativeSource": "ops/readiness/requirements.json#migration-target",
+      "closureClassification": "EXTERNAL_OR_OWNER",
+      "evaluatorStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "evaluatorDependencies": [
+        {
+          "id": "schema-and-recovery",
+          "status": "PASS_LOCAL"
+        }
+      ]
+    },
+    {
+      "id": "rollback-target",
+      "kind": "target",
+      "closure": "Provide authorized isolated restore or rollback exercise, irreversible-operation review and recovery objectives.",
+      "reason": "Target rollback and irreversible operations require authorized exercise.",
+      "localAction": "Verify disposable recovery failure paths.",
+      "authority": "Authorized environment operator",
+      "evidence": "Isolated restore or rollback, irreversible-operation review and recovery objectives.",
+      "command": "pwsh -File ops/recovery/Test-RecoveryEvidence.ps1 -ManifestPath <manifest>",
+      "references": [
+        "docs/CROSS_CLUSTER_RECOVERY_PROCEDURE.md"
+      ],
+      "requirement": "Verify target rollback readiness",
+      "dependsOn": [
+        "schema-and-recovery"
+      ],
+      "autonomousClosure": false,
+      "applicability": "APPLICABLE",
+      "requirementId": "WP14 / rollback readiness",
+      "authoritativeSource": "ops/readiness/requirements.json#rollback-target",
+      "closureClassification": "EXTERNAL_OR_OWNER",
+      "evaluatorStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "evaluatorDependencies": [
+        {
+          "id": "schema-and-recovery",
+          "status": "PASS_LOCAL"
+        }
+      ]
+    },
+    {
+      "id": "resource-policy-comparison",
+      "kind": "resource-policy",
+      "closure": "Provide authenticated target measurements and approved limits, then verify all measurements against those limits.",
+      "reason": "Approved limits and representative measurements are required.",
+      "localAction": "Compare local measurements as provisional safeguards.",
+      "authority": "Owner and environment operator",
+      "evidence": "Authenticated target measurements and approved limits with comparison.",
+      "command": "python -B ops/readiness/evaluate_resource_limits.py --help",
+      "references": [
+        "docs/closure/resource.md"
+      ],
+      "requirement": "Compare authenticated target measurements against formally approved OD-07 limits",
+      "dependsOn": [
+        "resource-target",
+        "od07-owner"
+      ],
+      "autonomousClosure": false,
+      "applicability": "APPLICABLE",
+      "requirementId": "WP12 / OD-07",
+      "authoritativeSource": "ops/readiness/requirements.json#resource-policy-comparison",
+      "closureClassification": "EXTERNAL_OR_OWNER",
+      "evaluatorStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "evaluatorDependencies": [
+        {
+          "id": "resource-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "od07-owner",
+          "status": "BLOCKED_OWNER_DECISION"
+        }
+      ]
+    },
+    {
+      "id": "paper-runtime",
+      "kind": "local",
+      "closure": "Implement and verify separately authorized Paper runtime.",
+      "reason": "General Paper runtime remains unimplemented and gated.",
+      "localAction": "Complete private verification; implement only after separate activation authorization.",
+      "authority": "Owner then authorized implementation",
+      "evidence": "Authorized runtime, editor and exports with contract, security and browser tests.",
+      "command": "python -B ops/readiness/evaluate.py --output <new-directory>",
+      "references": [
+        "docs/closure/PAPER_OWNER_REVIEW.md"
+      ],
+      "requirement": "Implement and verify separately authorized Paper runtime.",
+      "dependsOn": [
+        "paper-activation"
+      ],
+      "autonomousClosure": false,
+      "applicability": "APPLICABLE",
+      "requirementId": "OD-PAPER-05 / runtime activation",
+      "authoritativeSource": "ops/readiness/requirements.json#paper-runtime",
+      "closureClassification": "AUTHORIZED_IMPLEMENTATION_PENDING",
+      "evaluatorStatus": "NOT_SATISFIED",
+      "evaluatorDependencies": [
+        {
+          "id": "paper-activation",
+          "status": "NOT_AUTHORIZED"
+        }
+      ]
+    },
+    {
+      "id": "shared-assistance-implementation",
+      "kind": "local",
+      "closure": "Implement and verify authorized shared assistance.",
+      "reason": "Shared assistance lacks scoped authorization and implementation.",
+      "localAction": "Prepare bounded contracts only until owner authorizes.",
+      "authority": "Owner then authorized implementation",
+      "evidence": "Approved scope and verified deterministic suggestions and template workflows.",
+      "command": "python -B ops/readiness/evaluate.py --output <new-directory>",
+      "references": [
+        "docs/OWNER_DECISIONS.md"
+      ],
+      "requirement": "Implement and verify authorized shared assistance.",
+      "dependsOn": [
+        "shared-assistance"
+      ],
+      "autonomousClosure": false,
+      "applicability": "APPLICABLE",
+      "requirementId": "WP14 / shared assistance",
+      "authoritativeSource": "ops/readiness/requirements.json#shared-assistance-implementation",
+      "closureClassification": "AUTHORIZED_IMPLEMENTATION_PENDING",
+      "evaluatorStatus": "NOT_SATISFIED",
+      "evaluatorDependencies": [
+        {
+          "id": "shared-assistance",
+          "status": "NOT_AUTHORIZED"
+        }
+      ]
+    },
+    {
+      "id": "shared-workflow-implementation",
+      "kind": "local",
+      "closure": "Implement and verify authorized shared recovery and deletion.",
+      "reason": "Shared recovery and deletion lack scoped authorization and implementation.",
+      "localAction": "Verify private mutation protocol.",
+      "authority": "Owner then authorized implementation",
+      "evidence": "Approved shared scope and verified browser, recovery, deletion and isolation workflows.",
+      "command": "python -B ops/readiness/evaluate.py --output <new-directory>",
+      "references": [
+        "docs/PHASE_7_IMPLEMENTATION_BACKLOG.md"
+      ],
+      "requirement": "Implement and verify authorized shared recovery and deletion.",
+      "dependsOn": [
+        "shared-workflow"
+      ],
+      "autonomousClosure": false,
+      "applicability": "APPLICABLE",
+      "requirementId": "WP14 / shared recovery and deletion",
+      "authoritativeSource": "ops/readiness/requirements.json#shared-workflow-implementation",
+      "closureClassification": "AUTHORIZED_IMPLEMENTATION_PENDING",
+      "evaluatorStatus": "NOT_SATISFIED",
+      "evaluatorDependencies": [
+        {
+          "id": "shared-workflow",
+          "status": "NOT_AUTHORIZED"
+        }
+      ]
+    }
+  ],
+  "sourceIdentity": "source-set-sha256:f7f7f432ffd478993f35c51dfdb8e200b9e98223c0e4bf80e4d36979f574f697",
+  "registrySha256": "efe5febdf16b933a5e3a9c89a9b5329dac02433d692155e557ed889dda957d99",
+  "evaluatedAt": "2026-12-20T05:52:19.609614+00:00"
+}

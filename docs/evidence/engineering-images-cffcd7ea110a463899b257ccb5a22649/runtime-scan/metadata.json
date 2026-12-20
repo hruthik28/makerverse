@@ -1,0 +1,8 @@
+{
+  "image": "engineering-images-cffcd7ea110a463899b257ccb5a22649-runtime:local",
+  "imageId": "sha256:00c74200e9b64791496693eb55f761ff7a12ef6b5684d289a6689bdae7af7e56",
+  "capturedAt": "2026-12-20T04:29:42.358740+00:00",
+  "scanner": "Docker Scout",
+  "scope": "local image with current Scout advisory data",
+  "scannerOutput": "    i New version 1.30.0 available (installed version is 1.28.0) at https://github.com/docker/scout-cli\n    ...Storing image for indexing\n    v Image stored for indexing\n    ...Indexing\n    v Indexed 292 packages\n    x Detected 16 vulnerable packages with a total of 45 vulnerabilities\n\nWhat's next:\n    View base image update recommendations \u2192 docker scout recommendations local://engineering-images-cffcd7ea110a463899b257ccb5a22649-runtime:local\n\n"
+}

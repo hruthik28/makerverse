@@ -1,0 +1,252 @@
+{
+  "schemaVersion": 1,
+  "scope": "local-engineering-hardening",
+  "createdAt": "2026-12-20T04:49:21.635561+00:00",
+  "sourceIdentity": "source-set-sha256:0c6e218fc11458c7d2a397c79848729069fbdca0cac3df025dc09cd0bc55d18c",
+  "automationIdentity": "automation-sha256:01bf55deda9b401dbefbddc0de65e6844e68ada867076b12eca12d9296cfc196",
+  "buildFiles": {
+    "backend/Dockerfile": "966f576d7391bc1340a1d70826b3417ceafb814da06c6d601858e1ffcba18ca3",
+    "frontend/.dockerignore": "a533ec8402a0974f2a630adace9c32c632bc800a0e8677e75198fed3e2fa89ec"
+  },
+  "canonical": {
+    "path": "docs/evidence/operational-readiness-752cd15dd1fd4480beb429862ec0b318/manifest.json",
+    "sha256": "d0ae7af694f49c226a20b7faecad746d8624fe5d53552e49ddb77bd24de18f2c"
+  },
+  "assessment": {
+    "path": "docs/evidence/ai-only-assessment-59cdf223364d4eefafe60150aae442f1/manifest.json",
+    "sha256": "823db9e7070138dc5d804fc2fc088e41b6d1725525bf715a0e22d6eaab657b26"
+  },
+  "artifacts": [
+    {
+      "path": "baseline-scans/engineering-scout-build-20261219/metadata.json",
+      "bytes": 795,
+      "sha256": "8492ec5aab663b403706d6bae052140f6e02893666af843ce5c09154aad7f090"
+    },
+    {
+      "path": "baseline-scans/engineering-scout-build-20261219/scout.sarif.json",
+      "bytes": 17510,
+      "sha256": "52ade6f3a282d387f89fb898a58d8296a709e9085e4a2f7932dcf3308d9dfcb3"
+    },
+    {
+      "path": "baseline-scans/engineering-scout-donor-20261219/metadata.json",
+      "bytes": 822,
+      "sha256": "76c937ad082502dc415a703065fca9bed4bb00121b13f42385bfb267b66209e2"
+    },
+    {
+      "path": "baseline-scans/engineering-scout-donor-20261219/scout.sarif.json",
+      "bytes": 995625,
+      "sha256": "b2ea6497163d6805acdd4933ced79e034da09710253e92b045bf0c89574a5603"
+    },
+    {
+      "path": "baseline-scans/engineering-scout-jammy-jdk-20261219/metadata.json",
+      "bytes": 750,
+      "sha256": "421854154ad184e106bc7ada895ee10a87b9eec5028dc3e1669f76247e8d0877"
+    },
+    {
+      "path": "baseline-scans/engineering-scout-jammy-jdk-20261219/scout.sarif.json",
+      "bytes": 270161,
+      "sha256": "1726227db05cff1c74a958fa4e8f25730e2cd6b424de3ce87562fa523ebd4dfd"
+    },
+    {
+      "path": "baseline-scans/engineering-scout-jammy-jre-20261219/metadata.json",
+      "bytes": 695,
+      "sha256": "c101788b23464925ea41fac90c7584edf0107e785c42acb0bab13fd7fac0c06b"
+    },
+    {
+      "path": "baseline-scans/engineering-scout-jammy-jre-20261219/scout.sarif.json",
+      "bytes": 219363,
+      "sha256": "5bad66a075d8cfa89ce89f562b042aa7a3aa26e9328c74edee83e1a1eaa908df"
+    },
+    {
+      "path": "baseline-scans/engineering-scout-runtime-20261219/metadata.json",
+      "bytes": 795,
+      "sha256": "3bf5becff359baddf64bc30578cc00a212facfe16a49ce471b25d827fdb41d8f"
+    },
+    {
+      "path": "baseline-scans/engineering-scout-runtime-20261219/scout.sarif.json",
+      "bytes": 17510,
+      "sha256": "52ade6f3a282d387f89fb898a58d8296a709e9085e4a2f7932dcf3308d9dfcb3"
+    },
+    {
+      "path": "engineering-build-context-20261219.log",
+      "bytes": 56,
+      "sha256": "a26c67f94fb7c4517296a22b3540ea8a2823d92ede382c4c2458661608b67e52"
+    },
+    {
+      "path": "engineering-final-triage-v2-20261219.json",
+      "bytes": 93818,
+      "sha256": "bc9b96e7307d19344f29137085c4262a8b200b1c22a916dda9c2aa48b3459ce6"
+    },
+    {
+      "path": "engineering-focused-compare-20261219.log",
+      "bytes": 103,
+      "sha256": "0defc31e45e067ba9edfecca5bf687f7cd9dd6ab7e1181845759c1509ef5cee0"
+    },
+    {
+      "path": "engineering-frontend-unit-20261219.log",
+      "bytes": 310,
+      "sha256": "7bdbca4960285a65313ab628932eeef1dcbc0269ff32e6e2c6d092b4ae6a8abb"
+    },
+    {
+      "path": "engineering-scene-after-20261219.json",
+      "bytes": 5490,
+      "sha256": "30a71a81c9c4c78d7225ac00b2df185d460bffb59b9fca48b4c3fe3aa3ac6891"
+    },
+    {
+      "path": "engineering-scene-after-disposal-20261219.json",
+      "bytes": 5448,
+      "sha256": "10a7453bf65aa92f17773e6b2ed20a13a744a282418f6a1cf685cb572471e5a0"
+    },
+    {
+      "path": "engineering-scene-before-20261219.json",
+      "bytes": 5413,
+      "sha256": "4cd3036e013a754f03908c7364341d90eaead92e65453d9739f2205b2ffe8ba7"
+    },
+    {
+      "path": "images/build-build.log",
+      "bytes": 2445,
+      "sha256": "5219147bc37b258a70a5dd3cb2e2411e9f6d2828822b01750c3925008d7b8d98"
+    },
+    {
+      "path": "images/build-java.log",
+      "bytes": 208,
+      "sha256": "26b625da8073ff64c2dee00d3be1f0db84dd11269d5a067d00a4fe006794604f"
+    },
+    {
+      "path": "images/build-scan/metadata.json",
+      "bytes": 802,
+      "sha256": "d1ac058a829979e7044381d7b50263b099dfea99a5b39519d2fea25a7ee497d5"
+    },
+    {
+      "path": "images/build-scan/scout.sarif.json",
+      "bytes": 277810,
+      "sha256": "d338f58827ae9e4b9d00ac5651b26b7636e4fea59190ea8cd37c8fa5a376570c"
+    },
+    {
+      "path": "images/runtime-build.log",
+      "bytes": 2922,
+      "sha256": "a3fa7964a3a3fecbf99f1f4c373e0f979d8abfcc0671e67f06fa3448a259bf60"
+    },
+    {
+      "path": "images/runtime-java.log",
+      "bytes": 208,
+      "sha256": "26b625da8073ff64c2dee00d3be1f0db84dd11269d5a067d00a4fe006794604f"
+    },
+    {
+      "path": "images/runtime-scan/metadata.json",
+      "bytes": 806,
+      "sha256": "2808b6407034ac40cacf7116121d3b23dbd34b4530aaae432075e132f1f16c95"
+    },
+    {
+      "path": "images/runtime-scan/scout.sarif.json",
+      "bytes": 219363,
+      "sha256": "5bad66a075d8cfa89ce89f562b042aa7a3aa26e9328c74edee83e1a1eaa908df"
+    },
+    {
+      "path": "probe/database.json",
+      "bytes": 329944,
+      "sha256": "0efd8a4a985f26f7b3584b6d1f3f631ffde70eecf10473e5f380d201a9c2fc5e"
+    },
+    {
+      "path": "probe/exports.json",
+      "bytes": 1289,
+      "sha256": "4089ea8ff304e409a7628f481ab3a585b53e93bad1953105378d049e6b5da754"
+    },
+    {
+      "path": "probe/runner.log",
+      "bytes": 186756,
+      "sha256": "97393200f6192032755cd44c565898adcac4eed33e3b88c9161f1140d40251b0"
+    },
+    {
+      "path": "scripts/build_scan.py",
+      "bytes": 2418,
+      "sha256": "161c33681564c655f8b188787d30e8390e1957fbfd8a60e8e8fd17e67ebadb10"
+    },
+    {
+      "path": "scripts/compare.py",
+      "bytes": 1822,
+      "sha256": "3b5c34e8c1a097cf8fb1302216e41c6e62e9c56a959651dabb0d56cd2f94198c"
+    },
+    {
+      "path": "scripts/compare_workloads.py",
+      "bytes": 2432,
+      "sha256": "19eebcf4b5529fd8be6a742d0edeea5c82b79fae684b4974faf69af4f812e227"
+    },
+    {
+      "path": "scripts/probe.py",
+      "bytes": 10688,
+      "sha256": "6d9b821d33b737fbe4f40e817c7d7d440b1fc2fb2669372b162e0497a426e8d5"
+    },
+    {
+      "path": "scripts/run.py",
+      "bytes": 2665,
+      "sha256": "50baf4dd65ef9d65c6ec5c767804fe9d28d83c38363d334ab25230a40e23f719"
+    },
+    {
+      "path": "scripts/scan.py",
+      "bytes": 1496,
+      "sha256": "b47891826bcab36980c95b5b5c7515b707301d3b26a47eeb0a92601c49d87e56"
+    },
+    {
+      "path": "scripts/scene.cjs",
+      "bytes": 2789,
+      "sha256": "656806bb64d986b2c00b8d624df923bd06f13f2dd55b8fa1047bc277d61fe528"
+    },
+    {
+      "path": "scripts/scene.py",
+      "bytes": 2691,
+      "sha256": "d824d608b4fbfc45a85d6fac6b7c0643b3ad246d7ee43ccfe232679252475b78"
+    },
+    {
+      "path": "scripts/scene.tsx",
+      "bytes": 1289,
+      "sha256": "24015c95077716318ecf025bb6ea0cc95693b9c4a60f4d44d918c83f29671561"
+    },
+    {
+      "path": "scripts/seal.py",
+      "bytes": 5876,
+      "sha256": "0279c63185e2d6acaa9834e60b5dfbcbc26d690771ec75213b865e88740c47d6"
+    },
+    {
+      "path": "scripts/test_compare.py",
+      "bytes": 838,
+      "sha256": "c34d2965fc34c2d1efa0f328199b9c43e85b33f6394adb58db9b9de8386090f1"
+    },
+    {
+      "path": "scripts/triage.py",
+      "bytes": 2704,
+      "sha256": "70716b46aec7df57c40c43502bfbb53183e89b4c4ac032191034aaa1cdb2cc54"
+    },
+    {
+      "path": "source/backend/Dockerfile",
+      "bytes": 1106,
+      "sha256": "966f576d7391bc1340a1d70826b3417ceafb814da06c6d601858e1ffcba18ca3"
+    },
+    {
+      "path": "source/backend/src/test/java/com/makerverse/platform/brick/BrickRevisionExportServiceTest.java",
+      "bytes": 12614,
+      "sha256": "f0122abc4e60bf92132a0f06c6c902020f6b7a55966eb154843bcb57a1721175"
+    },
+    {
+      "path": "source/frontend/.dockerignore",
+      "bytes": 768,
+      "sha256": "a533ec8402a0974f2a630adace9c32c632bc800a0e8677e75198fed3e2fa89ec"
+    },
+    {
+      "path": "source/frontend/src/studios/brick/BrickPreview.tsx",
+      "bytes": 2252,
+      "sha256": "669cf1d4ea75d7a2b396026e84b01ea75361ab1226793a66cc17792f4eb3a869"
+    },
+    {
+      "path": "source/frontend/src/studios/brick/brickScene.ts",
+      "bytes": 3413,
+      "sha256": "7cd442fc5e1550ccdc8342768b2e5de9dcb2124a5f03ab962ad3e82c84793798"
+    },
+    {
+      "path": "source/frontend/unit-tests/brickScene.test.ts",
+      "bytes": 1870,
+      "sha256": "fac8c2c6a0811441b695b819eaf33541b55b02ea7f70d2e8dfc2570dbe881864"
+    }
+  ],
+  "gateTransitions": []
+}

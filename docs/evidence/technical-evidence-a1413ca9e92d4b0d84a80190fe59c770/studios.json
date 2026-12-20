@@ -1,0 +1,23 @@
+{
+  "scope": "local-disposable",
+  "canonicalManifestSha256": "ca63882a2c0d3fd244befe1156c6e231bd49efad5aa7d888b141bcaea136f4f8",
+  "measurementLines": [
+    "Brick concurrent latency: format=CSV placements=2000 callers=2 bytes=449 firstMs=2498.345 secondMs=2498.197 wallMs=2498.776",
+    "Brick concurrent latency: format=PDF placements=2000 callers=2 bytes=1455012 firstMs=2757.891 secondMs=2751.483 wallMs=2760.096",
+    "Brick local allocation: format=CSV run=1 placements=2000 bytes=449 elapsedMs=1514.231 workerAllocatedBytes=1670208",
+    "Brick local allocation: format=CSV run=2 placements=2000 bytes=449 elapsedMs=1391.429 workerAllocatedBytes=1670128",
+    "Brick local allocation: format=CSV run=3 placements=2000 bytes=449 elapsedMs=1581.506 workerAllocatedBytes=1670128",
+    "Brick local allocation: format=PDF run=1 placements=2000 bytes=1455012 elapsedMs=1588.717 workerAllocatedBytes=39627448",
+    "Brick local allocation: format=PDF run=2 placements=2000 bytes=1455012 elapsedMs=1610.677 workerAllocatedBytes=39511224",
+    "Brick local allocation: format=PDF run=3 placements=2000 bytes=1455012 elapsedMs=1830.397 workerAllocatedBytes=38847656",
+    "Local Brick export candidate run 1: placements=2000 csvBytes=449 pdfBytes=1455012 csvMs=2009.059 pdfMs=1893.191",
+    "Local Brick export candidate run 2: placements=2000 csvBytes=449 pdfBytes=1455012 csvMs=1442.357 pdfMs=1562.480",
+    "Local Brick export candidate run 3: placements=2000 csvBytes=449 pdfBytes=1455012 csvMs=1691.032 pdfMs=1631.758",
+    "Local concurrent Brick PDF candidate: placements=2000 callers=2 bytes=1455012 elapsedMs=1711.489 processVmHwmKiB=540596",
+    "Book export synthetic cases=450 maxPdfBytes=68479 maxZipBytes=24580 maxCombinedNanos=24745773 maxThreadAllocatedBytes=6726560",
+    "Local Paper workload: family=Cube runs=3 pdfBytes=42902 zipBytes=2067 elapsedMs=53.645",
+    "Local Paper workload: family=Cuboid runs=3 pdfBytes=42880 zipBytes=2080 elapsedMs=39.760",
+    "Local Paper workload: family=TriangularPrism runs=3 pdfBytes=41210 zipBytes=2059 elapsedMs=38.463",
+    "Local Paper workload: family=SquarePyramid runs=3 pdfBytes=36798 zipBytes=2138 elapsedMs=46.453"
+  ]
+}

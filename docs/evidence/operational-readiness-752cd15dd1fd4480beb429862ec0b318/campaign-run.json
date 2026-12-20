@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 3,
+  "runId": "752cd15dd1fd4480beb429862ec0b318",
+  "startUtc": "2026-12-20T04:31:36.365840+00:00",
+  "endUtc": "2026-12-20T04:43:05.279862+00:00",
+  "sourceIdentity": "source-set-sha256:0c6e218fc11458c7d2a397c79848729069fbdca0cac3df025dc09cd0bc55d18c",
+  "sourceIdentityAfterRun": "source-set-sha256:0c6e218fc11458c7d2a397c79848729069fbdca0cac3df025dc09cd0bc55d18c",
+  "environment": {
+    "platform": "win32",
+    "python": "3.13.5",
+    "scope": "local-disposable"
+  },
+  "environmentRecordSha256": "cd1b6e90028cdf2e91a4d0e5f372a2ab9805f6e878172d234c7b8e7e99d2fa75",
+  "automationIdentity": "automation-sha256:01bf55deda9b401dbefbddc0de65e6844e68ada867076b12eca12d9296cfc196",
+  "automationIdentityAfterRun": "automation-sha256:01bf55deda9b401dbefbddc0de65e6844e68ada867076b12eca12d9296cfc196",
+  "checks": [
+    {
+      "name": "regression",
+      "startUtc": "2026-12-20T04:31:41.446581+00:00",
+      "endUtc": "2026-12-20T04:39:30.269489+00:00",
+      "exitCode": 0,
+      "commands": [
+        [
+          "pwsh",
+          "-NoProfile",
+          "-File",
+          "ops/verification/Invoke-CrossStudioRegression.ps1",
+          "-OutputDirectory",
+          "H:\\Coding\\AI\\Codex\\makerverse\\.local\\operational-readiness-752cd15dd1fd4480beb429862ec0b318\\regression",
+          "-OperationalProbes"
+        ]
+      ],
+      "commandExitCodes": [
+        0
+      ],
+      "expectedExitCodes": [
+        0
+      ],
+      "log": "docs/evidence/operational-readiness-752cd15dd1fd4480beb429862ec0b318/regression.log",
+      "logSha256": "f4ca25a3a610fdaa84c9f911dbfdddee8a800d8598079c53f448315f1097a80d"
+    },
+    {
+      "name": "resources",
+      "startUtc": "2026-12-20T04:39:30.339888+00:00",
+      "endUtc": "2026-12-20T04:40:25.957459+00:00",
+      "exitCode": 0,
+      "commands": [
+        [
+          "pwsh",
+          "-NoProfile",
+          "-File",
+          "ops/closure-resource/Invoke-LocalResourceEvidence.ps1",
+          "-OutputDirectory",
+          "H:\\Coding\\AI\\Codex\\makerverse\\.local\\operational-readiness-752cd15dd1fd4480beb429862ec0b318\\resources",
+          "-Repetitions",
+          "2",
+          "-TimeoutSeconds",
+          "180",
+          "-MemoryMiB",
+          "1024"
+        ]
+      ],
+      "commandExitCodes": [
+        0
+      ],
+      "expectedExitCodes": [
+        0
+      ],
+      "log": "docs/evidence/operational-readiness-752cd15dd1fd4480beb429862ec0b318/resources.log",
+      "logSha256": "a3e3021ce600bb059b4239288c5e8502260ef3638e2de9a3e868fcc7cc521d6e"
+    },
+    {
+      "name": "visual",
+      "startUtc": "2026-12-20T04:40:25.977210+00:00",
+      "endUtc": "2026-12-20T04:40:26.390554+00:00",
+      "exitCode": 0,
+      "commands": [
+        [
+          "C:\\Users\\hruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+          "-B",
+          "ops/readiness/collect_visual.py",
+          "--run-record",
+          "H:\\Coding\\AI\\Codex\\makerverse\\docs\\evidence\\operational-readiness-752cd15dd1fd4480beb429862ec0b318\\regression-run.json",
+          "--log",
+          "H:\\Coding\\AI\\Codex\\makerverse\\docs\\evidence\\operational-readiness-752cd15dd1fd4480beb429862ec0b318\\regression.log",
+          "--output",
+          "H:\\Coding\\AI\\Codex\\makerverse\\docs\\evidence\\operational-readiness-752cd15dd1fd4480beb429862ec0b318\\visual"
+        ]
+      ],
+      "commandExitCodes": [
+        0
+      ],
+      "expectedExitCodes": [
+        0
+      ],
+      "log": "docs/evidence/operational-readiness-752cd15dd1fd4480beb429862ec0b318/visual.log",
+      "logSha256": "e2deece1650d9377e2c1216a12ea61e7222af399f019cd4770e549a6369532e2"
+    },
+    {
+      "name": "operations",
+      "startUtc": "2026-12-20T04:40:26.413840+00:00",
+      "endUtc": "2026-12-20T04:40:26.705521+00:00",
+      "exitCode": 0,
+      "commands": [
+        [
+          "C:\\Users\\hruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+          "-B",
+          "ops/readiness/operations.py",
+          "--run-record",
+          "H:\\Coding\\AI\\Codex\\makerverse\\docs\\evidence\\operational-readiness-752cd15dd1fd4480beb429862ec0b318\\regression-run.json",
+          "--log",
+          "H:\\Coding\\AI\\Codex\\makerverse\\docs\\evidence\\operational-readiness-752cd15dd1fd4480beb429862ec0b318\\regression.log"
+        ]
+      ],
+      "commandExitCodes": [
+        0
+      ],
+      "expectedExitCodes": [
+        0
+      ],
+      "log": "docs/evidence/operational-readiness-752cd15dd1fd4480beb429862ec0b318/operations.log",
+      "logSha256": "499d3667a2301f5bc0efaba8efb75b46105d9d46c5518463c36e7b7d3ed26ef5"
+    },
+    {
+      "name": "validators",
+      "startUtc": "2026-12-20T04:40:26.726831+00:00",
+      "endUtc": "2026-12-20T04:42:55.318175+00:00",
+      "exitCode": 0,
+      "commands": [
+        [
+          "C:\\Users\\hruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "ops/readiness",
+          "-p",
+          "test_*.py"
+        ],
+        [
+          "C:\\Users\\hruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+          "-B",
+          "ops/verification/run-current-closure-checks.py"
+        ]
+      ],
+      "commandExitCodes": [
+        0,
+        0
+      ],
+      "expectedExitCodes": [
+        0,
+        0
+      ],
+      "log": "docs/evidence/operational-readiness-752cd15dd1fd4480beb429862ec0b318/validators.log",
+      "logSha256": "64bf6f688670305e4b66ec18098bcdba179b29fb9c8db79e7fd220cfeb4c1fcf"
+    },
+    {
+      "name": "preflight",
+      "startUtc": "2026-12-20T04:42:55.342669+00:00",
+      "endUtc": "2026-12-20T04:43:01.109218+00:00",
+      "exitCode": 0,
+      "commands": [
+        [
+          "C:\\Users\\hruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+          "-B",
+          "ops/readiness/prepare_local_evidence.py",
+          "--run-record",
+          "H:\\Coding\\AI\\Codex\\makerverse\\docs\\evidence\\operational-readiness-752cd15dd1fd4480beb429862ec0b318\\regression-run.json",
+          "--log",
+          "H:\\Coding\\AI\\Codex\\makerverse\\docs\\evidence\\operational-readiness-752cd15dd1fd4480beb429862ec0b318\\regression.log",
+          "--validator-log",
+          "H:\\Coding\\AI\\Codex\\makerverse\\docs\\evidence\\operational-readiness-752cd15dd1fd4480beb429862ec0b318\\validators.log",
+          "--validation-record",
+          "H:\\Coding\\AI\\Codex\\makerverse\\docs\\evidence\\operational-readiness-752cd15dd1fd4480beb429862ec0b318\\validator-report.json",
+          "--output",
+          "H:\\Coding\\AI\\Codex\\makerverse\\docs\\evidence\\operational-readiness-752cd15dd1fd4480beb429862ec0b318\\local-evidence.json"
+        ],
+        [
+          "C:\\Users\\hruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+          "-B",
+          "ops/readiness/evaluate.py",
+          "--evidence",
+          "docs/evidence/operational-readiness-752cd15dd1fd4480beb429862ec0b318/local-evidence.json",
+          "--registry",
+          "docs/evidence/operational-readiness-752cd15dd1fd4480beb429862ec0b318/requirements.json",
+          "--local-run",
+          "docs/evidence/operational-readiness-752cd15dd1fd4480beb429862ec0b318/regression-run.json",
+          "--output",
+          "H:\\Coding\\AI\\Codex\\makerverse\\docs\\evidence\\operational-readiness-752cd15dd1fd4480beb429862ec0b318\\evaluation"
+        ],
+        [
+          "C:\\Users\\hruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+          "-B",
+          "ops/readiness/decision_package.py",
+          "--evaluation",
+          "H:\\Coding\\AI\\Codex\\makerverse\\docs\\evidence\\operational-readiness-752cd15dd1fd4480beb429862ec0b318\\evaluation\\evaluation.json",
+          "--registry",
+          "H:\\Coding\\AI\\Codex\\makerverse\\docs\\evidence\\operational-readiness-752cd15dd1fd4480beb429862ec0b318\\requirements.json",
+          "--output",
+          "H:\\Coding\\AI\\Codex\\makerverse\\docs\\evidence\\operational-readiness-752cd15dd1fd4480beb429862ec0b318\\decision-requests.json"
+        ],
+        [
+          "C:\\Users\\hruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+          "-B",
+          "ops/readiness/blocker_inventory.py",
+          "--evaluation",
+          "H:\\Coding\\AI\\Codex\\makerverse\\docs\\evidence\\operational-readiness-752cd15dd1fd4480beb429862ec0b318\\evaluation\\evaluation.json",
+          "--output",
+          "H:\\Coding\\AI\\Codex\\makerverse\\docs\\evidence\\operational-readiness-752cd15dd1fd4480beb429862ec0b318\\blocker-inventory.json"
+        ],
+        [
+          "C:\\Users\\hruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+          "-B",
+          "ops/readiness/audit_paper_history.py",
+          "--output",
+          "H:\\Coding\\AI\\Codex\\makerverse\\docs\\evidence\\operational-readiness-752cd15dd1fd4480beb429862ec0b318\\paper-history.json"
+        ]
+      ],
+      "commandExitCodes": [
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "expectedExitCodes": [
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "log": "docs/evidence/operational-readiness-752cd15dd1fd4480beb429862ec0b318/preflight.log",
+      "logSha256": "fc3e05d040a61701bcf51e8ec3b1489929a5074816716eb8190e503037d9c20b"
+    },
+    {
+      "name": "cleanup",
+      "startUtc": "2026-12-20T04:43:01.132435+00:00",
+      "endUtc": "2026-12-20T04:43:05.184868+00:00",
+      "exitCode": 0,
+      "commands": [
+        [
+          "pwsh",
+          "-NoProfile",
+          "-File",
+          "ops/readiness/Test-DisposableCleanup.ps1",
+          "-Project",
+          "makerverse-e2e-bfc9a789143a478db35ffc893f5f6934"
+        ]
+      ],
+      "commandExitCodes": [
+        0
+      ],
+      "expectedExitCodes": [
+        0
+      ],
+      "log": "docs/evidence/operational-readiness-752cd15dd1fd4480beb429862ec0b318/cleanup.log",
+      "logSha256": "7a2c305a418c154fc9d6d288baa9c957bec4b0cea1da64b98b9140c84834e7c8"
+    }
+  ],
+  "cleanup": "PASS_LOCAL",
+  "disposition": "BLOCKED"
+}

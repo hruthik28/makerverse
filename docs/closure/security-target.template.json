@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "environmentId": "",
+  "criteria": [
+    {"id":"proxy-peers","result":"PENDING","source":"","procedure":"","observedAt":"","file":"","sha256":""},
+    {"id":"header-sanitization","result":"PENDING","source":"","procedure":"","observedAt":"","file":"","sha256":""},
+    {"id":"direct-access","result":"PENDING","source":"","procedure":"","observedAt":"","file":"","sha256":""},
+    {"id":"request-path","result":"PENDING","source":"","procedure":"","observedAt":"","file":"","sha256":""},
+    {"id":"key-custody","result":"PENDING","source":"","procedure":"","observedAt":"","file":"","sha256":""},
+    {"id":"key-rotation","result":"PENDING","source":"","procedure":"","observedAt":"","file":"","sha256":""},
+    {"id":"cursor-key-custody","result":"PENDING","source":"","procedure":"","observedAt":"","file":"","sha256":""},
+    {"id":"clock-authority","result":"PENDING","source":"","procedure":"","observedAt":"","file":"","sha256":""}
+  ]
+}

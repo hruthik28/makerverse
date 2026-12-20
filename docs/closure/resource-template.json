@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "environmentKind": "target-equivalent",
+  "environmentId": "<approved environment>",
+  "observedAt": "<UTC timestamp>",
+  "reviewer": "<responsible reviewer>",
+  "configurationReference": "<reviewed runtime and container configuration>",
+  "workloadReference": "<reviewed workload definition>",
+  "memoryAccountingMethod": "<container peak accounting method>",
+  "runs": []
+}

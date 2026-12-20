@@ -1,0 +1,9 @@
+{
+  "logSha256": "07E6C15A3BEC967F641D319DE5358B72E73EDD74B1C0162E1437F87405AA63FD",
+  "imageId": "sha256:3f316fcc5d73963c2ceb774b0656220602228b07891b445d7b35a1ce1fc4132d",
+  "startUtc": "2026-12-19T04:44:44.6180854Z",
+  "network": "enabled for dependency prewarm",
+  "memoryLimitBytes": 1073741824,
+  "endUtc": "2026-12-19T04:45:25.1494670Z",
+  "exitCode": 0
+}

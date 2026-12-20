@@ -1,0 +1,15 @@
+Manifest SHA-256 f0b9bdd1681c8d335647d366c251d2dc2ef753c8bec7dd450caf7639835f1984
+Python manifest verification
+VERIFIED 31 files f0b9bdd1681c8d335647d366c251d2dc2ef753c8bec7dd450caf7639835f1984
+exit=0
+Independent PowerShell manifest verification
+VERIFIED 31 files f0b9bdd1681c8d335647d366c251d2dc2ef753c8bec7dd450caf7639835f1984
+exit=0
+Gate and request reconciliation verification
+VERIFIED 43 gate mappings, 18 unapproved requests, scoped QA references and preflight result
+exit=0
+Historical package integrity verification
+VERIFIED historical bytes operational-readiness-2eefd6cb714b45f285acf1f58f93610c 103 ae9ca87a8b8495400c93f8ff8206b9684a5bf873979dc1969161ef7ab9e1312a
+VERIFIED historical bytes external-closure-0e1da9ecdcda453ca6b740c22caaee02 193 2a8fe27fa3134efc41e8abd225fcb19c9e27ca94daeedd263709f884c46e572f
+Historical integrity only. Current source applicability is evaluated separately.
+exit=0

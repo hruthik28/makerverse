@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "runId": "f989f3eb99fc4ae1bb8f5ec321fb2c7b",
+  "artifacts": [
+    {
+      "file": "npm-audit.json",
+      "sha256": "838522be19cf37186cb7ab333ff7c621ad416438cdd5afec00b0fd6adeb2818f"
+    },
+    {
+      "file": "run.json",
+      "sha256": "b2d2c7608c91f9f9c8c1e85547a3896888fbc827cca1f08b279706d282853836"
+    }
+  ]
+}

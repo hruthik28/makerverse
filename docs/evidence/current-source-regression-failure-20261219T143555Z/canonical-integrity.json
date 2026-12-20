@@ -1,0 +1,8 @@
+{
+  "manifestPath": "docs/evidence/operational-readiness-9f56a9c1137e4c9b85efe2687f3754ea/manifest.json",
+  "manifestSha256": "308bc422d77c4392d5bd3c40ae6ee40d2ffcedbdc3e10015b6543354e0f4a40b",
+  "artifactHashesVerified": 15,
+  "byteIntegrity": "PASS",
+  "campaignValidity": "FAILED",
+  "repositoryVerifierExit": 1
+}

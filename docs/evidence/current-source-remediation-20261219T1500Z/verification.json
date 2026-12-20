@@ -1,0 +1,31 @@
+{
+  "scope": "local-disposable",
+  "sourceIdentity": "source-set-sha256:fd05df240f592a5674e2431adfa4d3bf6cd63bd722051d36b4dca7630ee07c98",
+  "automationIdentity": "automation-sha256:fd5a4f92deed9e212177c2948335fdd6cfda1be695c62e8b671c348297053d48",
+  "targetBrowser": {
+    "exitCode": 0,
+    "passed": 28
+  },
+  "focusedLimiter": {
+    "exitCode": 0,
+    "passed": 4,
+    "storage": "mocked JDBC unit test"
+  },
+  "readinessTests": {
+    "exitCode": 0,
+    "passed": 37
+  },
+  "offlineClosureChecks": {
+    "exitCode": 0
+  },
+  "frontendBuild": {
+    "exitCode": 0
+  },
+  "canonical": {
+    "exitCode": 2,
+    "meaning": "Local campaign passed, release blocked",
+    "manifest": "docs/evidence/operational-readiness-fda2f828295b4e56b0569656b54cf602/manifest.json",
+    "manifestSha256": "16b925c882e99f9fb78fe0f198e6539a7a07d1c3d13563bf4ca528b482b021a0"
+  },
+  "historicalCounterAvailable": false
+}

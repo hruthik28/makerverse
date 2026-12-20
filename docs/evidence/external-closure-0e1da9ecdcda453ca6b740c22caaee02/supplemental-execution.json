@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "operations": [
+    {
+      "command": [
+        "python",
+        "-B",
+        "ops/external-closure/search_git_objects.py",
+        "--output",
+        "docs/evidence/external-closure-0e1da9ecdcda453ca6b740c22caaee02/git-object-search.json"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "powershell",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "frontend/scripts/test-e2e.ps1",
+        "-BackendTestFilter",
+        "PaperProjectHttpPostgresIntegrationTest",
+        "-RunBrowserTests"
+      ],
+      "exitCode": 0,
+      "logSha256": "b3edb7cc7489e577b827427459ba1cf246d4813ff96151a3f16d5286eacf2c11",
+      "scope": "local-disposable-browser"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "ops/external-closure/collect_visual_repeat.py",
+        "--package",
+        "docs/evidence/external-closure-0e1da9ecdcda453ca6b740c22caaee02",
+        "--log",
+        ".local/external-closure-visual-repeat.log",
+        "--exit-code",
+        "0"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "pwsh",
+        "-NoProfile",
+        "-File",
+        "ops/readiness/Test-DisposableCleanup.ps1",
+        "-Project",
+        "makerverse-e2e-505d474141be4129b8a38bbcde9bc363"
+      ],
+      "exitCode": 0,
+      "result": {
+        "project": "makerverse-e2e-505d474141be4129b8a38bbcde9bc363",
+        "containers": 0,
+        "volumes": 0,
+        "networks": 0,
+        "removedOwnedImages": 3
+      }
+    }
+  ],
+  "cleanup": "PASS_LOCAL",
+  "targetOperations": 0
+}

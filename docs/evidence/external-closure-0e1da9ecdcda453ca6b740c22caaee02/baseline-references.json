@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "baselineManifestSha256": "ae9ca87a8b8495400c93f8ff8206b9684a5bf873979dc1969161ef7ab9e1312a",
+  "references": [
+    {
+      "original": "docs/CROSS_CLUSTER_RECOVERY_PROCEDURE.md",
+      "path": "docs/evidence/external-closure-0e1da9ecdcda453ca6b740c22caaee02/baseline-references/docs/CROSS_CLUSTER_RECOVERY_PROCEDURE.md",
+      "sha256": "e7be10f0d6aaaa63b7b238073bc4223c6c7885ca4cb2ca4c1ad01604d346a8dd"
+    },
+    {
+      "original": "docs/RELEASE_CRITERIA.md",
+      "path": "docs/evidence/external-closure-0e1da9ecdcda453ca6b740c22caaee02/baseline-references/docs/RELEASE_CRITERIA.md",
+      "sha256": "6150b32c20036120dd1f27d4160d4e069961d4b882cf4b4065d6ff1c5f64e506"
+    },
+    {
+      "original": "docs/closure/BLOCKER_REGISTER.md",
+      "path": "docs/evidence/external-closure-0e1da9ecdcda453ca6b740c22caaee02/baseline-references/docs/closure/BLOCKER_REGISTER.md",
+      "sha256": "661fbe86f2354cb94b92bb9004708db93bc2e91d345c01c2fc36e888e416ed94"
+    },
+    {
+      "original": "docs/closure/PAPER_OWNER_REVIEW.md",
+      "path": "docs/evidence/external-closure-0e1da9ecdcda453ca6b740c22caaee02/baseline-references/docs/closure/PAPER_OWNER_REVIEW.md",
+      "sha256": "bf4d267040bebbccbcb521d30bb52f370323b19e6126096cb05c510f13012244"
+    },
+    {
+      "original": "docs/closure/SECURITY_TARGET_HANDOFF.md",
+      "path": "docs/evidence/external-closure-0e1da9ecdcda453ca6b740c22caaee02/baseline-references/docs/closure/SECURITY_TARGET_HANDOFF.md",
+      "sha256": "9bdcb7fa676a879ff2e1bf751267fe6817c554c052f9c7894c7be1160ac42605"
+    },
+    {
+      "original": "docs/closure/resource.md",
+      "path": "docs/evidence/external-closure-0e1da9ecdcda453ca6b740c22caaee02/baseline-references/docs/closure/resource.md",
+      "sha256": "a5026da9f4eac11011c2144e3e0e3ccaaaf52c6f48f25576c8f43d41e188cc49"
+    },
+    {
+      "original": "docs/closure/visual-review.md",
+      "path": "docs/evidence/external-closure-0e1da9ecdcda453ca6b740c22caaee02/baseline-references/docs/closure/visual-review.md",
+      "sha256": "26b7e295c7eefeb26956546accf6ca811d3d63ae20968c16db95d2a8188efae4"
+    }
+  ]
+}

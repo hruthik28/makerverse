@@ -1,0 +1,29 @@
+{
+  "verified": true,
+  "projects": [
+    {
+      "project": "makerverse-e2e-10031f092d2f44aab3683a37d6db736a",
+      "containers": [],
+      "networks": [],
+      "volumes": []
+    },
+    {
+      "project": "makerverse-e2e-3fbc4011fa1d4f0296552114bff63c2d",
+      "containers": [],
+      "networks": [],
+      "volumes": []
+    },
+    {
+      "project": "makerverse-e2e-bf6f1293a684410190693c702c9884eb",
+      "containers": [],
+      "networks": [],
+      "volumes": []
+    },
+    {
+      "project": "makerverse-e2e-f2e34cf3b2be402eb28fd912af7010a6",
+      "containers": [],
+      "networks": [],
+      "volumes": []
+    }
+  ]
+}

@@ -1,0 +1,560 @@
+{
+  "schemaVersion": 1,
+  "transitions": [],
+  "gates": [
+    {
+      "gate": "book-binding-cover-and-fit",
+      "before": "PASS_LOCAL",
+      "after": "PASS_LOCAL",
+      "dependencies": [],
+      "evidence": "evaluation/evaluation.json"
+    },
+    {
+      "gate": "book-saved-revision-and-exports",
+      "before": "PASS_LOCAL",
+      "after": "PASS_LOCAL",
+      "dependencies": [],
+      "evidence": "evaluation/evaluation.json"
+    },
+    {
+      "gate": "book-sizes-page-counts-and-signatures",
+      "before": "PASS_LOCAL",
+      "after": "PASS_LOCAL",
+      "dependencies": [],
+      "evidence": "evaluation/evaluation.json"
+    },
+    {
+      "gate": "brick-catalogue-placements-and-connection-rules",
+      "before": "PASS_LOCAL",
+      "after": "PASS_LOCAL",
+      "dependencies": [],
+      "evidence": "evaluation/evaluation.json"
+    },
+    {
+      "gate": "brick-inventory-instructions-and-preview",
+      "before": "PASS_LOCAL",
+      "after": "PASS_LOCAL",
+      "dependencies": [],
+      "evidence": "evaluation/evaluation.json"
+    },
+    {
+      "gate": "brick-saved-identity-history-and-exports",
+      "before": "PASS_LOCAL",
+      "after": "PASS_LOCAL",
+      "dependencies": [],
+      "evidence": "evaluation/evaluation.json"
+    },
+    {
+      "gate": "clock-target",
+      "before": "BLOCKED_EXTERNAL_EVIDENCE",
+      "after": "BLOCKED_EXTERNAL_EVIDENCE",
+      "dependencies": [],
+      "evidence": "evaluation/evaluation.json"
+    },
+    {
+      "gate": "cursor-and-key-lifecycle",
+      "before": "PASS_LOCAL",
+      "after": "PASS_LOCAL",
+      "dependencies": [],
+      "evidence": "evaluation/evaluation.json"
+    },
+    {
+      "gate": "cursor-target",
+      "before": "BLOCKED_EXTERNAL_EVIDENCE",
+      "after": "BLOCKED_EXTERNAL_EVIDENCE",
+      "dependencies": [],
+      "evidence": "evaluation/evaluation.json"
+    },
+    {
+      "gate": "deployment-configuration",
+      "before": "BLOCKED_EXTERNAL_EVIDENCE",
+      "after": "BLOCKED_EXTERNAL_EVIDENCE",
+      "dependencies": [
+        {
+          "id": "schema-and-recovery",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "evidence": "evaluation/evaluation.json"
+    },
+    {
+      "gate": "evidence-and-release",
+      "before": "PASS_LOCAL",
+      "after": "PASS_LOCAL",
+      "dependencies": [],
+      "evidence": "evaluation/evaluation.json"
+    },
+    {
+      "gate": "legacy-data",
+      "before": "NOT_APPLICABLE",
+      "after": "NOT_APPLICABLE",
+      "dependencies": [],
+      "evidence": "evaluation/evaluation.json"
+    },
+    {
+      "gate": "limits-and-load",
+      "before": "PASS_LOCAL",
+      "after": "PASS_LOCAL",
+      "dependencies": [],
+      "evidence": "evaluation/evaluation.json"
+    },
+    {
+      "gate": "migration-target",
+      "before": "BLOCKED_EXTERNAL_EVIDENCE",
+      "after": "BLOCKED_EXTERNAL_EVIDENCE",
+      "dependencies": [
+        {
+          "id": "schema-and-recovery",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "evidence": "evaluation/evaluation.json"
+    },
+    {
+      "gate": "od07-owner",
+      "before": "BLOCKED_OWNER_DECISION",
+      "after": "BLOCKED_OWNER_DECISION",
+      "dependencies": [
+        {
+          "id": "resource-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        }
+      ],
+      "evidence": "evaluation/evaluation.json"
+    },
+    {
+      "gate": "paper-activation",
+      "before": "NOT_AUTHORIZED",
+      "after": "NOT_AUTHORIZED",
+      "dependencies": [
+        {
+          "id": "paper-owner",
+          "status": "BLOCKED_OWNER_DECISION"
+        },
+        {
+          "id": "cursor-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "security-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        }
+      ],
+      "evidence": "evaluation/evaluation.json"
+    },
+    {
+      "gate": "paper-cuts-folds-labels-and-instructions",
+      "before": "PASS_LOCAL",
+      "after": "PASS_LOCAL",
+      "dependencies": [],
+      "evidence": "evaluation/evaluation.json"
+    },
+    {
+      "gate": "paper-four-families-dimensions-and-topology",
+      "before": "PASS_LOCAL",
+      "after": "PASS_LOCAL",
+      "dependencies": [],
+      "evidence": "evaluation/evaluation.json"
+    },
+    {
+      "gate": "paper-history",
+      "before": "NOT_SATISFIED",
+      "after": "NOT_SATISFIED",
+      "dependencies": [],
+      "evidence": "evaluation/evaluation.json"
+    },
+    {
+      "gate": "paper-owner",
+      "before": "BLOCKED_OWNER_DECISION",
+      "after": "BLOCKED_OWNER_DECISION",
+      "dependencies": [
+        {
+          "id": "paper-four-families-dimensions-and-topology",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-cuts-folds-labels-and-instructions",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-sheet-fit-and-estimates",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-pdf-and-svg-zip",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-save-and-canonical-identity",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-persistence-and-security",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "evidence": "evaluation/evaluation.json"
+    },
+    {
+      "gate": "paper-pdf-and-svg-zip",
+      "before": "PASS_LOCAL",
+      "after": "PASS_LOCAL",
+      "dependencies": [],
+      "evidence": "evaluation/evaluation.json"
+    },
+    {
+      "gate": "paper-persistence-and-security",
+      "before": "PASS_LOCAL",
+      "after": "PASS_LOCAL",
+      "dependencies": [],
+      "evidence": "evaluation/evaluation.json"
+    },
+    {
+      "gate": "paper-runtime",
+      "before": "NOT_SATISFIED",
+      "after": "NOT_SATISFIED",
+      "dependencies": [
+        {
+          "id": "paper-activation",
+          "status": "NOT_AUTHORIZED"
+        }
+      ],
+      "evidence": "evaluation/evaluation.json"
+    },
+    {
+      "gate": "paper-save-and-canonical-identity",
+      "before": "PASS_LOCAL",
+      "after": "PASS_LOCAL",
+      "dependencies": [],
+      "evidence": "evaluation/evaluation.json"
+    },
+    {
+      "gate": "paper-sheet-fit-and-estimates",
+      "before": "PASS_LOCAL",
+      "after": "PASS_LOCAL",
+      "dependencies": [],
+      "evidence": "evaluation/evaluation.json"
+    },
+    {
+      "gate": "password-csrf-and-authorization",
+      "before": "PASS_LOCAL",
+      "after": "PASS_LOCAL",
+      "dependencies": [],
+      "evidence": "evaluation/evaluation.json"
+    },
+    {
+      "gate": "project-revisions-and-recovery",
+      "before": "PASS_LOCAL",
+      "after": "PASS_LOCAL",
+      "dependencies": [],
+      "evidence": "evaluation/evaluation.json"
+    },
+    {
+      "gate": "proxy-target",
+      "before": "BLOCKED_EXTERNAL_EVIDENCE",
+      "after": "BLOCKED_EXTERNAL_EVIDENCE",
+      "dependencies": [],
+      "evidence": "evaluation/evaluation.json"
+    },
+    {
+      "gate": "proxy-trust-and-secret-redaction",
+      "before": "PASS_LOCAL",
+      "after": "PASS_LOCAL",
+      "dependencies": [],
+      "evidence": "evaluation/evaluation.json"
+    },
+    {
+      "gate": "recovery-target",
+      "before": "BLOCKED_EXTERNAL_EVIDENCE",
+      "after": "BLOCKED_EXTERNAL_EVIDENCE",
+      "dependencies": [],
+      "evidence": "evaluation/evaluation.json"
+    },
+    {
+      "gate": "registration-verification-and-reset",
+      "before": "PASS_LOCAL",
+      "after": "PASS_LOCAL",
+      "dependencies": [],
+      "evidence": "evaluation/evaluation.json"
+    },
+    {
+      "gate": "release",
+      "before": "NOT_AUTHORIZED",
+      "after": "NOT_AUTHORIZED",
+      "dependencies": [
+        {
+          "id": "paper-four-families-dimensions-and-topology",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-cuts-folds-labels-and-instructions",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-sheet-fit-and-estimates",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-pdf-and-svg-zip",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-save-and-canonical-identity",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-persistence-and-security",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "book-sizes-page-counts-and-signatures",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "book-binding-cover-and-fit",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "book-saved-revision-and-exports",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "brick-catalogue-placements-and-connection-rules",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "brick-inventory-instructions-and-preview",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "brick-saved-identity-history-and-exports",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "registration-verification-and-reset",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "password-csrf-and-authorization",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "cursor-and-key-lifecycle",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "proxy-trust-and-secret-redaction",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "project-revisions-and-recovery",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "schema-and-recovery",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "responsive-and-accessible-workflows",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "limits-and-load",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "evidence-and-release",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "visual-owner",
+          "status": "BLOCKED_OWNER_DECISION"
+        },
+        {
+          "id": "od07-owner",
+          "status": "BLOCKED_OWNER_DECISION"
+        },
+        {
+          "id": "cursor-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "proxy-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "security-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "clock-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "recovery-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "paper-activation",
+          "status": "NOT_AUTHORIZED"
+        },
+        {
+          "id": "shared-assistance",
+          "status": "NOT_AUTHORIZED"
+        },
+        {
+          "id": "shared-workflow",
+          "status": "NOT_AUTHORIZED"
+        },
+        {
+          "id": "paper-history",
+          "status": "NOT_SATISFIED"
+        },
+        {
+          "id": "legacy-data",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "id": "paper-runtime",
+          "status": "NOT_SATISFIED"
+        },
+        {
+          "id": "shared-assistance-implementation",
+          "status": "NOT_SATISFIED"
+        },
+        {
+          "id": "shared-workflow-implementation",
+          "status": "NOT_SATISFIED"
+        },
+        {
+          "id": "deployment-configuration",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "migration-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "rollback-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "resource-policy-comparison",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        }
+      ],
+      "evidence": "evaluation/evaluation.json"
+    },
+    {
+      "gate": "resource-policy-comparison",
+      "before": "BLOCKED_EXTERNAL_EVIDENCE",
+      "after": "BLOCKED_EXTERNAL_EVIDENCE",
+      "dependencies": [
+        {
+          "id": "resource-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "od07-owner",
+          "status": "BLOCKED_OWNER_DECISION"
+        }
+      ],
+      "evidence": "evaluation/evaluation.json"
+    },
+    {
+      "gate": "resource-target",
+      "before": "BLOCKED_EXTERNAL_EVIDENCE",
+      "after": "BLOCKED_EXTERNAL_EVIDENCE",
+      "dependencies": [
+        {
+          "id": "limits-and-load",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "evidence": "evaluation/evaluation.json"
+    },
+    {
+      "gate": "responsive-and-accessible-workflows",
+      "before": "PASS_LOCAL",
+      "after": "PASS_LOCAL",
+      "dependencies": [],
+      "evidence": "evaluation/evaluation.json"
+    },
+    {
+      "gate": "rollback-target",
+      "before": "BLOCKED_EXTERNAL_EVIDENCE",
+      "after": "BLOCKED_EXTERNAL_EVIDENCE",
+      "dependencies": [
+        {
+          "id": "schema-and-recovery",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "evidence": "evaluation/evaluation.json"
+    },
+    {
+      "gate": "schema-and-recovery",
+      "before": "PASS_LOCAL",
+      "after": "PASS_LOCAL",
+      "dependencies": [],
+      "evidence": "evaluation/evaluation.json"
+    },
+    {
+      "gate": "security-target",
+      "before": "BLOCKED_EXTERNAL_EVIDENCE",
+      "after": "BLOCKED_EXTERNAL_EVIDENCE",
+      "dependencies": [],
+      "evidence": "evaluation/evaluation.json"
+    },
+    {
+      "gate": "shared-assistance",
+      "before": "NOT_AUTHORIZED",
+      "after": "NOT_AUTHORIZED",
+      "dependencies": [],
+      "evidence": "evaluation/evaluation.json"
+    },
+    {
+      "gate": "shared-assistance-implementation",
+      "before": "NOT_SATISFIED",
+      "after": "NOT_SATISFIED",
+      "dependencies": [
+        {
+          "id": "shared-assistance",
+          "status": "NOT_AUTHORIZED"
+        }
+      ],
+      "evidence": "evaluation/evaluation.json"
+    },
+    {
+      "gate": "shared-workflow",
+      "before": "NOT_AUTHORIZED",
+      "after": "NOT_AUTHORIZED",
+      "dependencies": [],
+      "evidence": "evaluation/evaluation.json"
+    },
+    {
+      "gate": "shared-workflow-implementation",
+      "before": "NOT_SATISFIED",
+      "after": "NOT_SATISFIED",
+      "dependencies": [
+        {
+          "id": "shared-workflow",
+          "status": "NOT_AUTHORIZED"
+        }
+      ],
+      "evidence": "evaluation/evaluation.json"
+    },
+    {
+      "gate": "visual-owner",
+      "before": "BLOCKED_OWNER_DECISION",
+      "after": "BLOCKED_OWNER_DECISION",
+      "dependencies": [
+        {
+          "id": "responsive-and-accessible-workflows",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "evidence": "evaluation/evaluation.json"
+    }
+  ]
+}

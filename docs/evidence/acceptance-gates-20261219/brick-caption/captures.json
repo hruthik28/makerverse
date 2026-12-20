@@ -1,0 +1,35 @@
+{
+  "observedAt": "2026-12-19T04:45:55.442Z",
+  "browser": "159.0.8154.6",
+  "route": "/#/workspace/p3/brick",
+  "scope": "Prototype caption only",
+  "captures": [
+    {
+      "file": "brick-caption-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "bytes": 44062,
+      "sha256": "f1c14b4bfeeca26629fae89f41b85948d49c13e0c197519e4357dbee54fdb7d8"
+    },
+    {
+      "file": "brick-caption-900.png",
+      "viewport": {
+        "width": 900,
+        "height": 900
+      },
+      "bytes": 60879,
+      "sha256": "845cb8686786ea2b5fe713953b568454403f29aa61ea5334dd45da11b4588976"
+    },
+    {
+      "file": "brick-caption-1440.png",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "bytes": 74565,
+      "sha256": "f93a1be16221672307e33d9560d835bf777821168121d0f1dd453c2976be4efd"
+    }
+  ]
+}

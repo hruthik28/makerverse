@@ -1,0 +1,23 @@
+MAKERVERSE owner visual reference package envelope
+Package ID: MVR-VIS-01
+Package version: 1.0
+Manifest format: UTF-8 text, SHA-256 over exact file bytes
+Status: prepared; owner disposition not recorded
+
+This detached manifest pins the package document and all seven referenced screenshots.
+It records file integrity, not visual correctness, implementation status, approval, or accessibility conformance.
+
+Files (SHA-256  relative-path):
+d5bbbb31761cc9123d7b59606048701264a61700eb921ac347e5ff82ee412686  docs/OWNER_VISUAL_REFERENCE_PACKAGE.md
+a9abad470b2dc481f9f2d8b0a5668cce0b06a5d77611940e5dce6697146ac456  frontend/test-results/visual/dashboard-desktop.png
+38655650602b4c24aa1571a234ebb2223cefcd4bb15607bbf09f849e7df8f645  frontend/test-results/visual/dashboard-small.png
+d1bd48ad47881830f62021563d6b070ef8fb01cb9be9a7ac8392e9885993caeb  frontend/test-results/visual/create-project-small.png
+64dc9d52047ef046d8c19f6a50ff8f6ae8291c3d58daf863e1b021d52de9a0ed  frontend/test-results/visual/paper-workspace-desktop.png
+be4de91a5106d52a67d1e6822d4aa0560a0fcd733f52a57c6b4d466a6d32d5c1  frontend/test-results/visual/book-workspace-desktop.png
+2197b3cb3057ce74e385c972f2cf64e98b20c84bbb664a0d2a8d25edf9260066  frontend/test-results/visual/brick-workspace-tablet.png
+1b06da89291c41a5f21ce6c36114f3089c30e7542376de33a65fdb4d317d9ee2  frontend/test-results/visual/brick-workspace-small.png
+
+Capture provenance source: frontend/tests/prototype.spec.ts
+Browser configuration: Chromium via frontend/playwright.config.ts; package @playwright/test 1.65.2 in frontend/package-lock.json.
+Known provenance limitation: capture date, browser binary revision, environment details, and Playwright trace are not recorded with this package.
+Owner disposition must identify this manifest's own SHA-256 and applies only to this exact package envelope.

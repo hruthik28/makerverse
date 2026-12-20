@@ -1,0 +1,105 @@
+{
+  "runReference": "sanctioned-20261218-complete",
+  "environment": "local-disposable",
+  "rows": [
+    {
+      "sha256": "DED271F860A3C0AF435042AD3E376B68FD0BBAE654A4476865AB6368A1D0EC61",
+      "id": "paper",
+      "dispositionReference": "pending-owner-disposition",
+      "artifact": "local-evidence.md",
+      "status": "BLOCKED"
+    },
+    {
+      "sha256": "DED271F860A3C0AF435042AD3E376B68FD0BBAE654A4476865AB6368A1D0EC61",
+      "id": "book",
+      "dispositionReference": "pending-owner-disposition",
+      "artifact": "local-evidence.md",
+      "status": "PASS"
+    },
+    {
+      "sha256": "DED271F860A3C0AF435042AD3E376B68FD0BBAE654A4476865AB6368A1D0EC61",
+      "id": "brick",
+      "dispositionReference": "pending-owner-disposition",
+      "artifact": "local-evidence.md",
+      "status": "PASS"
+    },
+    {
+      "sha256": "DED271F860A3C0AF435042AD3E376B68FD0BBAE654A4476865AB6368A1D0EC61",
+      "id": "shared-assistance",
+      "dispositionReference": "pending-owner-disposition",
+      "artifact": "local-evidence.md",
+      "status": "BLOCKED"
+    },
+    {
+      "sha256": "DED271F860A3C0AF435042AD3E376B68FD0BBAE654A4476865AB6368A1D0EC61",
+      "id": "project-workflow",
+      "dispositionReference": "pending-owner-disposition",
+      "artifact": "local-evidence.md",
+      "status": "BLOCKED"
+    },
+    {
+      "sha256": "DED271F860A3C0AF435042AD3E376B68FD0BBAE654A4476865AB6368A1D0EC61",
+      "id": "conflict-recovery",
+      "dispositionReference": "pending-owner-disposition",
+      "artifact": "local-evidence.md",
+      "status": "BLOCKED"
+    },
+    {
+      "sha256": "DED271F860A3C0AF435042AD3E376B68FD0BBAE654A4476865AB6368A1D0EC61",
+      "id": "retention",
+      "dispositionReference": "pending-owner-disposition",
+      "artifact": "local-evidence.md",
+      "status": "PASS"
+    },
+    {
+      "sha256": "DED271F860A3C0AF435042AD3E376B68FD0BBAE654A4476865AB6368A1D0EC61",
+      "id": "stack",
+      "dispositionReference": "pending-owner-disposition",
+      "artifact": "local-evidence.md",
+      "status": "PASS"
+    },
+    {
+      "sha256": "DED271F860A3C0AF435042AD3E376B68FD0BBAE654A4476865AB6368A1D0EC61",
+      "id": "authentication",
+      "dispositionReference": "pending-owner-disposition",
+      "artifact": "local-evidence.md",
+      "status": "PASS"
+    },
+    {
+      "sha256": "DED271F860A3C0AF435042AD3E376B68FD0BBAE654A4476865AB6368A1D0EC61",
+      "id": "access-control",
+      "dispositionReference": "pending-owner-disposition",
+      "artifact": "local-evidence.md",
+      "status": "BLOCKED"
+    },
+    {
+      "sha256": "DED271F860A3C0AF435042AD3E376B68FD0BBAE654A4476865AB6368A1D0EC61",
+      "id": "export-resources",
+      "dispositionReference": "pending-owner-disposition",
+      "artifact": "local-evidence.md",
+      "status": "BLOCKED"
+    },
+    {
+      "sha256": "DED271F860A3C0AF435042AD3E376B68FD0BBAE654A4476865AB6368A1D0EC61",
+      "id": "accessibility-visual",
+      "dispositionReference": "pending-owner-disposition",
+      "artifact": "local-evidence.md",
+      "status": "BLOCKED"
+    },
+    {
+      "sha256": "DED271F860A3C0AF435042AD3E376B68FD0BBAE654A4476865AB6368A1D0EC61",
+      "id": "migration-recovery",
+      "dispositionReference": "pending-owner-disposition",
+      "artifact": "local-evidence.md",
+      "status": "BLOCKED"
+    },
+    {
+      "sha256": "DED271F860A3C0AF435042AD3E376B68FD0BBAE654A4476865AB6368A1D0EC61",
+      "id": "security-release",
+      "dispositionReference": "pending-owner-disposition",
+      "artifact": "local-evidence.md",
+      "status": "BLOCKED"
+    }
+  ],
+  "schemaVersion": 1
+}

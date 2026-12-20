@@ -1,0 +1,221 @@
+{
+  "before": "source-set-sha256:31c08feff52bc4a681453d22641c652bb588970b5f26517e39ee3562cbc055c2",
+  "after": "source-set-sha256:fd05df240f592a5674e2431adfa4d3bf6cd63bd722051d36b4dca7630ee07c98",
+  "gates": [
+    {
+      "id": "book-binding-cover-and-fit",
+      "before": "FAILED",
+      "after": "PASS_LOCAL"
+    },
+    {
+      "id": "book-saved-revision-and-exports",
+      "before": "FAILED",
+      "after": "PASS_LOCAL"
+    },
+    {
+      "id": "book-sizes-page-counts-and-signatures",
+      "before": "FAILED",
+      "after": "PASS_LOCAL"
+    },
+    {
+      "id": "brick-catalogue-placements-and-connection-rules",
+      "before": "FAILED",
+      "after": "PASS_LOCAL"
+    },
+    {
+      "id": "brick-inventory-instructions-and-preview",
+      "before": "FAILED",
+      "after": "PASS_LOCAL"
+    },
+    {
+      "id": "brick-saved-identity-history-and-exports",
+      "before": "FAILED",
+      "after": "PASS_LOCAL"
+    },
+    {
+      "id": "clock-target",
+      "before": "BLOCKED_EXTERNAL_EVIDENCE",
+      "after": "BLOCKED_EXTERNAL_EVIDENCE"
+    },
+    {
+      "id": "cursor-and-key-lifecycle",
+      "before": "FAILED",
+      "after": "PASS_LOCAL"
+    },
+    {
+      "id": "cursor-target",
+      "before": "BLOCKED_EXTERNAL_EVIDENCE",
+      "after": "BLOCKED_EXTERNAL_EVIDENCE"
+    },
+    {
+      "id": "deployment-configuration",
+      "before": "BLOCKED_EXTERNAL_EVIDENCE",
+      "after": "BLOCKED_EXTERNAL_EVIDENCE"
+    },
+    {
+      "id": "evidence-and-release",
+      "before": "FAILED",
+      "after": "PASS_LOCAL"
+    },
+    {
+      "id": "legacy-data",
+      "before": "NOT_APPLICABLE",
+      "after": "NOT_APPLICABLE"
+    },
+    {
+      "id": "limits-and-load",
+      "before": "FAILED",
+      "after": "PASS_LOCAL"
+    },
+    {
+      "id": "migration-target",
+      "before": "BLOCKED_EXTERNAL_EVIDENCE",
+      "after": "BLOCKED_EXTERNAL_EVIDENCE"
+    },
+    {
+      "id": "od07-owner",
+      "before": "BLOCKED_OWNER_DECISION",
+      "after": "BLOCKED_OWNER_DECISION"
+    },
+    {
+      "id": "paper-activation",
+      "before": "NOT_AUTHORIZED",
+      "after": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "paper-cuts-folds-labels-and-instructions",
+      "before": "FAILED",
+      "after": "PASS_LOCAL"
+    },
+    {
+      "id": "paper-four-families-dimensions-and-topology",
+      "before": "FAILED",
+      "after": "PASS_LOCAL"
+    },
+    {
+      "id": "paper-history",
+      "before": "NOT_SATISFIED",
+      "after": "NOT_SATISFIED"
+    },
+    {
+      "id": "paper-owner",
+      "before": "BLOCKED_OWNER_DECISION",
+      "after": "BLOCKED_OWNER_DECISION"
+    },
+    {
+      "id": "paper-pdf-and-svg-zip",
+      "before": "FAILED",
+      "after": "PASS_LOCAL"
+    },
+    {
+      "id": "paper-persistence-and-security",
+      "before": "FAILED",
+      "after": "PASS_LOCAL"
+    },
+    {
+      "id": "paper-runtime",
+      "before": "NOT_SATISFIED",
+      "after": "NOT_SATISFIED"
+    },
+    {
+      "id": "paper-save-and-canonical-identity",
+      "before": "FAILED",
+      "after": "PASS_LOCAL"
+    },
+    {
+      "id": "paper-sheet-fit-and-estimates",
+      "before": "FAILED",
+      "after": "PASS_LOCAL"
+    },
+    {
+      "id": "password-csrf-and-authorization",
+      "before": "FAILED",
+      "after": "PASS_LOCAL"
+    },
+    {
+      "id": "project-revisions-and-recovery",
+      "before": "FAILED",
+      "after": "PASS_LOCAL"
+    },
+    {
+      "id": "proxy-target",
+      "before": "BLOCKED_EXTERNAL_EVIDENCE",
+      "after": "BLOCKED_EXTERNAL_EVIDENCE"
+    },
+    {
+      "id": "proxy-trust-and-secret-redaction",
+      "before": "FAILED",
+      "after": "PASS_LOCAL"
+    },
+    {
+      "id": "recovery-target",
+      "before": "BLOCKED_EXTERNAL_EVIDENCE",
+      "after": "BLOCKED_EXTERNAL_EVIDENCE"
+    },
+    {
+      "id": "registration-verification-and-reset",
+      "before": "FAILED",
+      "after": "PASS_LOCAL"
+    },
+    {
+      "id": "release",
+      "before": "NOT_AUTHORIZED",
+      "after": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "resource-policy-comparison",
+      "before": "BLOCKED_EXTERNAL_EVIDENCE",
+      "after": "BLOCKED_EXTERNAL_EVIDENCE"
+    },
+    {
+      "id": "resource-target",
+      "before": "BLOCKED_EXTERNAL_EVIDENCE",
+      "after": "BLOCKED_EXTERNAL_EVIDENCE"
+    },
+    {
+      "id": "responsive-and-accessible-workflows",
+      "before": "FAILED",
+      "after": "PASS_LOCAL"
+    },
+    {
+      "id": "rollback-target",
+      "before": "BLOCKED_EXTERNAL_EVIDENCE",
+      "after": "BLOCKED_EXTERNAL_EVIDENCE"
+    },
+    {
+      "id": "schema-and-recovery",
+      "before": "FAILED",
+      "after": "PASS_LOCAL"
+    },
+    {
+      "id": "security-target",
+      "before": "BLOCKED_EXTERNAL_EVIDENCE",
+      "after": "BLOCKED_EXTERNAL_EVIDENCE"
+    },
+    {
+      "id": "shared-assistance",
+      "before": "NOT_AUTHORIZED",
+      "after": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "shared-assistance-implementation",
+      "before": "NOT_SATISFIED",
+      "after": "NOT_SATISFIED"
+    },
+    {
+      "id": "shared-workflow",
+      "before": "NOT_AUTHORIZED",
+      "after": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "shared-workflow-implementation",
+      "before": "NOT_SATISFIED",
+      "after": "NOT_SATISFIED"
+    },
+    {
+      "id": "visual-owner",
+      "before": "BLOCKED_OWNER_DECISION",
+      "after": "BLOCKED_OWNER_DECISION"
+    }
+  ]
+}

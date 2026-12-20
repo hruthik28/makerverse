@@ -1,0 +1,552 @@
+{
+  "listing-updatedAt-asc-first": {
+    "profile": "listing",
+    "parameters": {
+      "sort": "updatedAt",
+      "direction": "asc",
+      "page": "first",
+      "limit": 100
+    },
+    "checks": [
+      "ownerIsolation",
+      "ordering",
+      "cursorContinuity"
+    ]
+  },
+  "listing-updatedAt-asc-middle": {
+    "profile": "listing",
+    "parameters": {
+      "sort": "updatedAt",
+      "direction": "asc",
+      "page": "middle",
+      "limit": 100
+    },
+    "checks": [
+      "ownerIsolation",
+      "ordering",
+      "cursorContinuity"
+    ]
+  },
+  "listing-updatedAt-asc-deep": {
+    "profile": "listing",
+    "parameters": {
+      "sort": "updatedAt",
+      "direction": "asc",
+      "page": "deep",
+      "limit": 100
+    },
+    "checks": [
+      "ownerIsolation",
+      "ordering",
+      "cursorContinuity"
+    ]
+  },
+  "listing-updatedAt-desc-first": {
+    "profile": "listing",
+    "parameters": {
+      "sort": "updatedAt",
+      "direction": "desc",
+      "page": "first",
+      "limit": 100
+    },
+    "checks": [
+      "ownerIsolation",
+      "ordering",
+      "cursorContinuity"
+    ]
+  },
+  "listing-updatedAt-desc-middle": {
+    "profile": "listing",
+    "parameters": {
+      "sort": "updatedAt",
+      "direction": "desc",
+      "page": "middle",
+      "limit": 100
+    },
+    "checks": [
+      "ownerIsolation",
+      "ordering",
+      "cursorContinuity"
+    ]
+  },
+  "listing-updatedAt-desc-deep": {
+    "profile": "listing",
+    "parameters": {
+      "sort": "updatedAt",
+      "direction": "desc",
+      "page": "deep",
+      "limit": 100
+    },
+    "checks": [
+      "ownerIsolation",
+      "ordering",
+      "cursorContinuity"
+    ]
+  },
+  "listing-createdAt-asc-first": {
+    "profile": "listing",
+    "parameters": {
+      "sort": "createdAt",
+      "direction": "asc",
+      "page": "first",
+      "limit": 100
+    },
+    "checks": [
+      "ownerIsolation",
+      "ordering",
+      "cursorContinuity"
+    ]
+  },
+  "listing-createdAt-asc-middle": {
+    "profile": "listing",
+    "parameters": {
+      "sort": "createdAt",
+      "direction": "asc",
+      "page": "middle",
+      "limit": 100
+    },
+    "checks": [
+      "ownerIsolation",
+      "ordering",
+      "cursorContinuity"
+    ]
+  },
+  "listing-createdAt-asc-deep": {
+    "profile": "listing",
+    "parameters": {
+      "sort": "createdAt",
+      "direction": "asc",
+      "page": "deep",
+      "limit": 100
+    },
+    "checks": [
+      "ownerIsolation",
+      "ordering",
+      "cursorContinuity"
+    ]
+  },
+  "listing-createdAt-desc-first": {
+    "profile": "listing",
+    "parameters": {
+      "sort": "createdAt",
+      "direction": "desc",
+      "page": "first",
+      "limit": 100
+    },
+    "checks": [
+      "ownerIsolation",
+      "ordering",
+      "cursorContinuity"
+    ]
+  },
+  "listing-createdAt-desc-middle": {
+    "profile": "listing",
+    "parameters": {
+      "sort": "createdAt",
+      "direction": "desc",
+      "page": "middle",
+      "limit": 100
+    },
+    "checks": [
+      "ownerIsolation",
+      "ordering",
+      "cursorContinuity"
+    ]
+  },
+  "listing-createdAt-desc-deep": {
+    "profile": "listing",
+    "parameters": {
+      "sort": "createdAt",
+      "direction": "desc",
+      "page": "deep",
+      "limit": 100
+    },
+    "checks": [
+      "ownerIsolation",
+      "ordering",
+      "cursorContinuity"
+    ]
+  },
+  "listing-name-asc-first": {
+    "profile": "listing",
+    "parameters": {
+      "sort": "name",
+      "direction": "asc",
+      "page": "first",
+      "limit": 100
+    },
+    "checks": [
+      "ownerIsolation",
+      "ordering",
+      "cursorContinuity"
+    ]
+  },
+  "listing-name-asc-middle": {
+    "profile": "listing",
+    "parameters": {
+      "sort": "name",
+      "direction": "asc",
+      "page": "middle",
+      "limit": 100
+    },
+    "checks": [
+      "ownerIsolation",
+      "ordering",
+      "cursorContinuity"
+    ]
+  },
+  "listing-name-asc-deep": {
+    "profile": "listing",
+    "parameters": {
+      "sort": "name",
+      "direction": "asc",
+      "page": "deep",
+      "limit": 100
+    },
+    "checks": [
+      "ownerIsolation",
+      "ordering",
+      "cursorContinuity"
+    ]
+  },
+  "listing-name-desc-first": {
+    "profile": "listing",
+    "parameters": {
+      "sort": "name",
+      "direction": "desc",
+      "page": "first",
+      "limit": 100
+    },
+    "checks": [
+      "ownerIsolation",
+      "ordering",
+      "cursorContinuity"
+    ]
+  },
+  "listing-name-desc-middle": {
+    "profile": "listing",
+    "parameters": {
+      "sort": "name",
+      "direction": "desc",
+      "page": "middle",
+      "limit": 100
+    },
+    "checks": [
+      "ownerIsolation",
+      "ordering",
+      "cursorContinuity"
+    ]
+  },
+  "listing-name-desc-deep": {
+    "profile": "listing",
+    "parameters": {
+      "sort": "name",
+      "direction": "desc",
+      "page": "deep",
+      "limit": 100
+    },
+    "checks": [
+      "ownerIsolation",
+      "ordering",
+      "cursorContinuity"
+    ]
+  },
+  "book-PDF": {
+    "profile": "book-export",
+    "parameters": {
+      "format": "PDF"
+    },
+    "checks": [
+      "artifactIdentity",
+      "contentVerified",
+      "deterministic"
+    ]
+  },
+  "book-SVG": {
+    "profile": "book-export",
+    "parameters": {
+      "format": "SVG"
+    },
+    "checks": [
+      "artifactIdentity",
+      "contentVerified",
+      "deterministic"
+    ]
+  },
+  "book-SADDLE_STITCH-calculate": {
+    "profile": "book",
+    "parameters": {
+      "binding": "SADDLE_STITCH",
+      "action": "calculate"
+    },
+    "checks": [
+      "signatureCalculation",
+      "bindingDimensions"
+    ]
+  },
+  "book-SADDLE_STITCH-save": {
+    "profile": "book",
+    "parameters": {
+      "binding": "SADDLE_STITCH",
+      "action": "save"
+    },
+    "checks": [
+      "signatureCalculation",
+      "bindingDimensions",
+      "revisionIdentity"
+    ]
+  },
+  "book-PAMPHLET_STITCH-calculate": {
+    "profile": "book",
+    "parameters": {
+      "binding": "PAMPHLET_STITCH",
+      "action": "calculate"
+    },
+    "checks": [
+      "signatureCalculation",
+      "bindingDimensions"
+    ]
+  },
+  "book-PAMPHLET_STITCH-save": {
+    "profile": "book",
+    "parameters": {
+      "binding": "PAMPHLET_STITCH",
+      "action": "save"
+    },
+    "checks": [
+      "signatureCalculation",
+      "bindingDimensions",
+      "revisionIdentity"
+    ]
+  },
+  "paper-cube-fit-true": {
+    "profile": "paper-private",
+    "parameters": {
+      "family": "cube",
+      "fits": true,
+      "action": "assess"
+    },
+    "checks": [
+      "geometryVerified",
+      "fitVerified"
+    ]
+  },
+  "paper-cube-fit-false": {
+    "profile": "paper-private",
+    "parameters": {
+      "family": "cube",
+      "fits": false,
+      "action": "assess"
+    },
+    "checks": [
+      "geometryVerified",
+      "fitVerified"
+    ]
+  },
+  "paper-cube-PDF": {
+    "profile": "paper-private",
+    "parameters": {
+      "family": "cube",
+      "fits": true,
+      "format": "PDF",
+      "action": "private-export"
+    },
+    "checks": [
+      "artifactIdentity",
+      "contentVerified",
+      "deterministic"
+    ]
+  },
+  "paper-cube-SVG": {
+    "profile": "paper-private",
+    "parameters": {
+      "family": "cube",
+      "fits": true,
+      "format": "SVG",
+      "action": "private-export"
+    },
+    "checks": [
+      "artifactIdentity",
+      "contentVerified",
+      "deterministic"
+    ]
+  },
+  "paper-cuboid-fit-true": {
+    "profile": "paper-private",
+    "parameters": {
+      "family": "cuboid",
+      "fits": true,
+      "action": "assess"
+    },
+    "checks": [
+      "geometryVerified",
+      "fitVerified"
+    ]
+  },
+  "paper-cuboid-fit-false": {
+    "profile": "paper-private",
+    "parameters": {
+      "family": "cuboid",
+      "fits": false,
+      "action": "assess"
+    },
+    "checks": [
+      "geometryVerified",
+      "fitVerified"
+    ]
+  },
+  "paper-cuboid-PDF": {
+    "profile": "paper-private",
+    "parameters": {
+      "family": "cuboid",
+      "fits": true,
+      "format": "PDF",
+      "action": "private-export"
+    },
+    "checks": [
+      "artifactIdentity",
+      "contentVerified",
+      "deterministic"
+    ]
+  },
+  "paper-cuboid-SVG": {
+    "profile": "paper-private",
+    "parameters": {
+      "family": "cuboid",
+      "fits": true,
+      "format": "SVG",
+      "action": "private-export"
+    },
+    "checks": [
+      "artifactIdentity",
+      "contentVerified",
+      "deterministic"
+    ]
+  },
+  "paper-triangular-prism-fit-true": {
+    "profile": "paper-private",
+    "parameters": {
+      "family": "triangular-prism",
+      "fits": true,
+      "action": "assess"
+    },
+    "checks": [
+      "geometryVerified",
+      "fitVerified"
+    ]
+  },
+  "paper-triangular-prism-fit-false": {
+    "profile": "paper-private",
+    "parameters": {
+      "family": "triangular-prism",
+      "fits": false,
+      "action": "assess"
+    },
+    "checks": [
+      "geometryVerified",
+      "fitVerified"
+    ]
+  },
+  "paper-triangular-prism-PDF": {
+    "profile": "paper-private",
+    "parameters": {
+      "family": "triangular-prism",
+      "fits": true,
+      "format": "PDF",
+      "action": "private-export"
+    },
+    "checks": [
+      "artifactIdentity",
+      "contentVerified",
+      "deterministic"
+    ]
+  },
+  "paper-triangular-prism-SVG": {
+    "profile": "paper-private",
+    "parameters": {
+      "family": "triangular-prism",
+      "fits": true,
+      "format": "SVG",
+      "action": "private-export"
+    },
+    "checks": [
+      "artifactIdentity",
+      "contentVerified",
+      "deterministic"
+    ]
+  },
+  "paper-square-pyramid-fit-true": {
+    "profile": "paper-private",
+    "parameters": {
+      "family": "square-pyramid",
+      "fits": true,
+      "action": "assess"
+    },
+    "checks": [
+      "geometryVerified",
+      "fitVerified"
+    ]
+  },
+  "paper-square-pyramid-fit-false": {
+    "profile": "paper-private",
+    "parameters": {
+      "family": "square-pyramid",
+      "fits": false,
+      "action": "assess"
+    },
+    "checks": [
+      "geometryVerified",
+      "fitVerified"
+    ]
+  },
+  "paper-square-pyramid-PDF": {
+    "profile": "paper-private",
+    "parameters": {
+      "family": "square-pyramid",
+      "fits": true,
+      "format": "PDF",
+      "action": "private-export"
+    },
+    "checks": [
+      "artifactIdentity",
+      "contentVerified",
+      "deterministic"
+    ]
+  },
+  "paper-square-pyramid-SVG": {
+    "profile": "paper-private",
+    "parameters": {
+      "family": "square-pyramid",
+      "fits": true,
+      "format": "SVG",
+      "action": "private-export"
+    },
+    "checks": [
+      "artifactIdentity",
+      "contentVerified",
+      "deterministic"
+    ]
+  },
+  "brick-edit": {
+    "profile": "brick",
+    "parameters": {
+      "placements": 2000,
+      "action": "edit"
+    },
+    "checks": [
+      "placementIdentity",
+      "validationVerified"
+    ]
+  },
+  "brick-validate": {
+    "profile": "brick",
+    "parameters": {
+      "placements": 2000,
+      "action": "validate"
+    },
+    "checks": [
+      "placementIdentity",
+      "validationVerified"
+    ]
+  }
+}

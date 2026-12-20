@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240.000mm" height="190.000mm" viewBox="0 0 240.000 190.000">
+<title>cube-50 experimental net</title>
+<g fill="none" stroke="#111" stroke-width="0.35">
+<polygon points="20.000,120.000 70.000,120.000 70.000,70.000 20.000,70.000 "/>
+<polygon points="70.000,120.000 120.000,120.000 120.000,70.000 70.000,70.000 "/>
+<polygon points="120.000,120.000 170.000,120.000 170.000,70.000 120.000,70.000 "/>
+<polygon points="170.000,120.000 220.000,120.000 220.000,70.000 170.000,70.000 "/>
+<polygon points="20.000,70.000 70.000,70.000 70.000,20.000 20.000,20.000 "/>
+<polygon points="20.000,170.000 70.000,170.000 70.000,120.000 20.000,120.000 "/>
+</g><g class="candidate-folds" fill="none" stroke="#167" stroke-dasharray="2 1" stroke-width="0.3">
+<line data-fold="front:E:right:W" x1="70.000" y1="120.000" x2="70.000" y2="70.000"/>
+<line data-fold="right:E:back:W" x1="120.000" y1="120.000" x2="120.000" y2="70.000"/>
+<line data-fold="back:E:left:W" x1="170.000" y1="120.000" x2="170.000" y2="70.000"/>
+<line data-fold="top:S:front:N" x1="20.000" y1="70.000" x2="70.000" y2="70.000"/>
+<line data-fold="bottom:N:front:S" x1="70.000" y1="120.000" x2="20.000" y2="120.000"/>
+</g><g class="candidate-tabs" fill="#d9e8ff" stroke="#245" stroke-dasharray="1 0.6" stroke-width="0.25">
+<polygon data-face="front" data-edge="W" points="20.000,70.000 20.000,120.000 12.000,112.000 12.000,78.000 "/>
+<polygon data-face="right" data-edge="S" points="70.000,120.000 120.000,120.000 112.000,128.000 78.000,128.000 "/>
+<polygon data-face="right" data-edge="N" points="120.000,70.000 70.000,70.000 78.000,62.000 112.000,62.000 "/>
+<polygon data-face="back" data-edge="S" points="120.000,120.000 170.000,120.000 162.000,128.000 128.000,128.000 "/>
+<polygon data-face="back" data-edge="N" points="170.000,70.000 120.000,70.000 128.000,62.000 162.000,62.000 "/>
+<polygon data-face="left" data-edge="S" points="170.000,120.000 220.000,120.000 212.000,128.000 178.000,128.000 "/>
+<polygon data-face="left" data-edge="E" points="220.000,120.000 220.000,70.000 228.000,78.000 228.000,112.000 "/>
+<polygon data-face="left" data-edge="N" points="220.000,70.000 170.000,70.000 178.000,62.000 212.000,62.000 "/>
+<polygon data-face="top" data-edge="E" points="70.000,70.000 70.000,20.000 78.000,28.000 78.000,62.000 "/>
+<polygon data-face="top" data-edge="N" points="70.000,20.000 20.000,20.000 28.000,12.000 62.000,12.000 "/>
+<polygon data-face="top" data-edge="W" points="20.000,20.000 20.000,70.000 12.000,62.000 12.000,28.000 "/>
+<polygon data-face="bottom" data-edge="S" points="20.000,170.000 70.000,170.000 62.000,178.000 28.000,178.000 "/>
+<polygon data-face="bottom" data-edge="E" points="70.000,170.000 70.000,120.000 78.000,128.000 78.000,162.000 "/>
+<polygon data-face="bottom" data-edge="W" points="20.000,120.000 20.000,170.000 12.000,162.000 12.000,128.000 "/>
+</g><g font-family="sans-serif" font-size="3" fill="#111">
+<text x="45.000" y="95.000">front</text>
+<text x="95.000" y="95.000">right</text>
+<text x="145.000" y="95.000">back</text>
+<text x="195.000" y="95.000">left</text>
+<text x="45.000" y="45.000">top</text>
+<text x="45.000" y="145.000">bottom</text>
+</g>
+<!-- folds=5 tabs=14 tabDepthMm=candidate-8 -->
+</svg>

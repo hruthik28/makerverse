@@ -1,0 +1,444 @@
+{
+  "schemaVersion": 1,
+  "scope": "local-disposable",
+  "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+  "verifiedAt": "2026-12-19T07:55:57.2928804Z",
+  "regressionLogSha256": "b0f2fa55cb00e06b5d2d4177cba887d5e80c99310f4772e5bc4f353a75bdd99c",
+  "captures": [
+    {
+      "file": "auth-390.png",
+      "screen": "auth",
+      "viewport": "390x844",
+      "bytes": 33345,
+      "sha256": "6e21e305bdfc6fce42c82ef5fb99109cfa6c37d4be8d5b56e1658278fe9000b2"
+    },
+    {
+      "file": "auth-900.png",
+      "screen": "auth",
+      "viewport": "900x900",
+      "bytes": 93340,
+      "sha256": "cb9e9fe547952f95660100bc326f9538da4451697ff6adc751b9046468be7f14"
+    },
+    {
+      "file": "auth-1440.png",
+      "screen": "auth",
+      "viewport": "1440x960",
+      "bytes": 154879,
+      "sha256": "52ab21e0d40a43dfcc444102db651ccbdba10be25f8f196a33e28f903a417872"
+    },
+    {
+      "file": "book-entry-390.png",
+      "screen": "book-entry",
+      "viewport": "390x844",
+      "bytes": 9277,
+      "sha256": "c66a2375affd89212092168a0c1978c4495e0a4d5a9dc31750656eabe85c6bc5"
+    },
+    {
+      "file": "book-entry-900.png",
+      "screen": "book-entry",
+      "viewport": "900x900",
+      "bytes": 11411,
+      "sha256": "5824047b70003303e75aba5f4c5aa6650f1bbd100e23496e670f772601ae0085"
+    },
+    {
+      "file": "book-entry-1440.png",
+      "screen": "book-entry",
+      "viewport": "1440x960",
+      "bytes": 13724,
+      "sha256": "f7f60949a0b4ac1252c80db3d45c197d420f856c5371f4e2deac3522637e7fa5"
+    },
+    {
+      "file": "book-export-390.png",
+      "screen": "book-export",
+      "viewport": "390x844",
+      "bytes": 23600,
+      "sha256": "42f1e7ef04c3e30527adfc6c4c66faaa85c903cb57ef17d20523561966f2c670"
+    },
+    {
+      "file": "book-export-900.png",
+      "screen": "book-export",
+      "viewport": "900x900",
+      "bytes": 26288,
+      "sha256": "e7e52c14d3105a451f32852ce65232f38ba6fe3df559a26aaced7ef6e7cc1bd0"
+    },
+    {
+      "file": "book-export-1440.png",
+      "screen": "book-export",
+      "viewport": "1440x960",
+      "bytes": 30282,
+      "sha256": "3dcf128b1f38c24ba212f0e16035183e00040f7f71f3a61acc837aeb098ebbf0"
+    },
+    {
+      "file": "book-instructions-390.png",
+      "screen": "book-instructions",
+      "viewport": "390x844",
+      "bytes": 19464,
+      "sha256": "f67304751bef6a17123966e3d0d6cbf0c084dc1d3af9f792e33afd88227c92c5"
+    },
+    {
+      "file": "book-instructions-900.png",
+      "screen": "book-instructions",
+      "viewport": "900x900",
+      "bytes": 21926,
+      "sha256": "98fcfdc7ba005079334f4187dce5b3bdd253b36880b0a712d36f20a32b303eaf"
+    },
+    {
+      "file": "book-instructions-1440.png",
+      "screen": "book-instructions",
+      "viewport": "1440x960",
+      "bytes": 25075,
+      "sha256": "ca76d6ab6d00ebfa46c9ff292707026f901044c0d3b0c2189e666ca194100ac8"
+    },
+    {
+      "file": "book-materials-390.png",
+      "screen": "book-materials",
+      "viewport": "390x844",
+      "bytes": 18091,
+      "sha256": "65609007bf69e6f0cddaca13f0839996873c2b759e5c24694b3e13d11f5e3a7a"
+    },
+    {
+      "file": "book-materials-900.png",
+      "screen": "book-materials",
+      "viewport": "900x900",
+      "bytes": 20691,
+      "sha256": "49e62ee26e3ea3943bb88ebd523a5629c543df3639297ccb711b7f08eb762d65"
+    },
+    {
+      "file": "book-materials-1440.png",
+      "screen": "book-materials",
+      "viewport": "1440x960",
+      "bytes": 24007,
+      "sha256": "95e6d2e3adc375447404f77fa657c5c322f2aae45ee69c923458f620e30cebf2"
+    },
+    {
+      "file": "book-validation-390.png",
+      "screen": "book-validation",
+      "viewport": "390x844",
+      "bytes": 20162,
+      "sha256": "92e818dae6b9f28afc36696b4b2a4b5b7f90a99a95e1da336aea58f1d68c74f5"
+    },
+    {
+      "file": "book-validation-900.png",
+      "screen": "book-validation",
+      "viewport": "900x900",
+      "bytes": 23140,
+      "sha256": "39fe127e4cb86d1ea88521a922cbc63f44622a30e996c2c277569d201cf13f5c"
+    },
+    {
+      "file": "book-validation-1440.png",
+      "screen": "book-validation",
+      "viewport": "1440x960",
+      "bytes": 26394,
+      "sha256": "72abc31093cab584002eedd23eb3b9c651227626be9a3d63a47bb5cf9cc57adf"
+    },
+    {
+      "file": "book-workspace-390.png",
+      "screen": "book-workspace",
+      "viewport": "390x844",
+      "bytes": 31857,
+      "sha256": "3aeff2583f2c68da69afbc57ed1181c1092d0e7d5422a5eca3b76fcbb0546a22"
+    },
+    {
+      "file": "book-workspace-900.png",
+      "screen": "book-workspace",
+      "viewport": "900x900",
+      "bytes": 46319,
+      "sha256": "b47281ee67ccfe5f6c615ce6aee71c15fe6ed51f43c8edac4a7dd82b9b426d62"
+    },
+    {
+      "file": "book-workspace-1440.png",
+      "screen": "book-workspace",
+      "viewport": "1440x960",
+      "bytes": 57645,
+      "sha256": "70925b17d45f0b8a3db9e0e50e106f21caafd6773e1bc57d42f2c557c16c9ca7"
+    },
+    {
+      "file": "brick-entry-390.png",
+      "screen": "brick-entry",
+      "viewport": "390x844",
+      "bytes": 11162,
+      "sha256": "acdd2195b0ac93e7bf8a66e89e2ad6bd00f8f28fb642b45b973e4fcb16a460d2"
+    },
+    {
+      "file": "brick-entry-900.png",
+      "screen": "brick-entry",
+      "viewport": "900x900",
+      "bytes": 13109,
+      "sha256": "5dc9daad9f41b8bbd76952fbad44b072780fe47658bd870c3b413312897c4082"
+    },
+    {
+      "file": "brick-entry-1440.png",
+      "screen": "brick-entry",
+      "viewport": "1440x960",
+      "bytes": 15263,
+      "sha256": "66cc72a349f76c6f1e8ee5df54993d0494e17b32ae241d10e34c7b6f56a4486c"
+    },
+    {
+      "file": "brick-export-390.png",
+      "screen": "brick-export",
+      "viewport": "390x844",
+      "bytes": 22369,
+      "sha256": "00db6aafeab9aade985c24a6dc73daf8b6aaf38631e99b2040a9ecd0ced534ad"
+    },
+    {
+      "file": "brick-export-900.png",
+      "screen": "brick-export",
+      "viewport": "900x900",
+      "bytes": 25116,
+      "sha256": "9e19b99c6ee4846aaaa2961f82bdae06aef9ddd72710c8bb759938423e610e79"
+    },
+    {
+      "file": "brick-export-1440.png",
+      "screen": "brick-export",
+      "viewport": "1440x960",
+      "bytes": 28809,
+      "sha256": "567df04dc8396cf9d8ae0affcdef2a623e71114ddbb7cf82968edb83786b6a02"
+    },
+    {
+      "file": "brick-instructions-390.png",
+      "screen": "brick-instructions",
+      "viewport": "390x844",
+      "bytes": 19394,
+      "sha256": "c19255e99fbb5f9b6c51d16648f745394289a1ba900c5b065f037ff29142a507"
+    },
+    {
+      "file": "brick-instructions-900.png",
+      "screen": "brick-instructions",
+      "viewport": "900x900",
+      "bytes": 21847,
+      "sha256": "9097ee111d30ae68d41fed5c1be92aa4afa34b097024b9161a0e7427e21c17cd"
+    },
+    {
+      "file": "brick-instructions-1440.png",
+      "screen": "brick-instructions",
+      "viewport": "1440x960",
+      "bytes": 25007,
+      "sha256": "8a7449756cf964c203d5df4b54a8174aa791a00f6caebb5d974613c542e19d51"
+    },
+    {
+      "file": "brick-materials-390.png",
+      "screen": "brick-materials",
+      "viewport": "390x844",
+      "bytes": 18355,
+      "sha256": "17afe0f028e2dd785e7b7adc4c7a2dacf75de8d62d9d722ec21515d7201eaad3"
+    },
+    {
+      "file": "brick-materials-900.png",
+      "screen": "brick-materials",
+      "viewport": "900x900",
+      "bytes": 20659,
+      "sha256": "8fc56f5670dc9d56cbba58b853daf478a9201468fd122213ad7b3a35a690970d"
+    },
+    {
+      "file": "brick-materials-1440.png",
+      "screen": "brick-materials",
+      "viewport": "1440x960",
+      "bytes": 24005,
+      "sha256": "0d0d2078feea2a2de3654f1edf62fdb314c70f6022ccd7cc68e7a86def135efb"
+    },
+    {
+      "file": "brick-validation-390.png",
+      "screen": "brick-validation",
+      "viewport": "390x844",
+      "bytes": 20196,
+      "sha256": "03a7ea780593b1c40844dc9d2043dea672db1cd24602b98ea54b097312065b6c"
+    },
+    {
+      "file": "brick-validation-900.png",
+      "screen": "brick-validation",
+      "viewport": "900x900",
+      "bytes": 23101,
+      "sha256": "18b5312a9338f419accca50c9b85abfa3dc746162816ae35dbecd6a22353341e"
+    },
+    {
+      "file": "brick-validation-1440.png",
+      "screen": "brick-validation",
+      "viewport": "1440x960",
+      "bytes": 26399,
+      "sha256": "8d27addb2c9ace9e09ccd142e52f4d7de00f3d38fd63c04be053701319ae07dc"
+    },
+    {
+      "file": "brick-workspace-390.png",
+      "screen": "brick-workspace",
+      "viewport": "390x844",
+      "bytes": 44062,
+      "sha256": "f1c14b4bfeeca26629fae89f41b85948d49c13e0c197519e4357dbee54fdb7d8"
+    },
+    {
+      "file": "brick-workspace-900.png",
+      "screen": "brick-workspace",
+      "viewport": "900x900",
+      "bytes": 60879,
+      "sha256": "845cb8686786ea2b5fe713953b568454403f29aa61ea5334dd45da11b4588976"
+    },
+    {
+      "file": "brick-workspace-1440.png",
+      "screen": "brick-workspace",
+      "viewport": "1440x960",
+      "bytes": 74565,
+      "sha256": "f93a1be16221672307e33d9560d835bf777821168121d0f1dd453c2976be4efd"
+    },
+    {
+      "file": "dashboard-390.png",
+      "screen": "dashboard",
+      "viewport": "390x844",
+      "bytes": 19886,
+      "sha256": "410dab03fb6d5c7223b41b5c0d0e5dcda8638abd399ddee0746aa1e2c8de99ee"
+    },
+    {
+      "file": "dashboard-900.png",
+      "screen": "dashboard",
+      "viewport": "900x900",
+      "bytes": 21359,
+      "sha256": "81029120c7bd9f90efe58cfe9c8fef416a1cbd04e187b05836cdb894be1511a7"
+    },
+    {
+      "file": "dashboard-1440.png",
+      "screen": "dashboard",
+      "viewport": "1440x960",
+      "bytes": 26730,
+      "sha256": "2bb13d05562d1952ada4cb4a2d2711442b684c85d1ff734388ce66951eaa389f"
+    },
+    {
+      "file": "new-project-390.png",
+      "screen": "new-project",
+      "viewport": "390x844",
+      "bytes": 19460,
+      "sha256": "d0051f23af1f383a9792eae37028d0894924d04f5407cbfd924b545e9cd8da0c"
+    },
+    {
+      "file": "new-project-900.png",
+      "screen": "new-project",
+      "viewport": "900x900",
+      "bytes": 21777,
+      "sha256": "15294f5e9a28c1c6f9a3564c20ab67a2b2d46675911e204bf5eb09b00ea30367"
+    },
+    {
+      "file": "new-project-1440.png",
+      "screen": "new-project",
+      "viewport": "1440x960",
+      "bytes": 26927,
+      "sha256": "b7e835c17facf73428e313ba531b7290b73cd5d3b71a6ddb71b3b91eb9e93783"
+    },
+    {
+      "file": "paper-export-390.png",
+      "screen": "paper-export",
+      "viewport": "390x844",
+      "bytes": 23353,
+      "sha256": "0884661e3b2e4d33073923981c138fe529aa7070d6a28603857d125a48a1ebb3"
+    },
+    {
+      "file": "paper-export-900.png",
+      "screen": "paper-export",
+      "viewport": "900x900",
+      "bytes": 25932,
+      "sha256": "e08afc97383634cd79a72f3101273cf51a856a655991cf2c323b06a737caa882"
+    },
+    {
+      "file": "paper-export-1440.png",
+      "screen": "paper-export",
+      "viewport": "1440x960",
+      "bytes": 29713,
+      "sha256": "02e56c323d261775b418d51e44ad7b26799d7f3df2eb7e550529a0161cdcbd8a"
+    },
+    {
+      "file": "paper-instructions-390.png",
+      "screen": "paper-instructions",
+      "viewport": "390x844",
+      "bytes": 19503,
+      "sha256": "84ec565f7606eef8b63c1c620279e38da869d58274272607079a75f8f2d0bfae"
+    },
+    {
+      "file": "paper-instructions-900.png",
+      "screen": "paper-instructions",
+      "viewport": "900x900",
+      "bytes": 21990,
+      "sha256": "e51ab1b633cd9861c5bdfc9dbf9ee8393fe5be0c2a6873a0bf98a732b151527d"
+    },
+    {
+      "file": "paper-instructions-1440.png",
+      "screen": "paper-instructions",
+      "viewport": "1440x960",
+      "bytes": 25186,
+      "sha256": "cb739d4fe98f01a23aae3541c138ed65335afc82fa9f0993debc5c4a6223a2a3"
+    },
+    {
+      "file": "paper-materials-390.png",
+      "screen": "paper-materials",
+      "viewport": "390x844",
+      "bytes": 17741,
+      "sha256": "54d0d27c44c1ae35c8d807b69b6932cb3e392d084a61299f09de931522bcd1c0"
+    },
+    {
+      "file": "paper-materials-900.png",
+      "screen": "paper-materials",
+      "viewport": "900x900",
+      "bytes": 20754,
+      "sha256": "b05fbf5b831dc742dee1438479b4cca1361e7fc0bc572e793c1b0250ae5ac576"
+    },
+    {
+      "file": "paper-materials-1440.png",
+      "screen": "paper-materials",
+      "viewport": "1440x960",
+      "bytes": 24082,
+      "sha256": "3caa5857eecd0e02066a9ae9b1a26e69ac866d13c858f25ca6c1ccbf77be9ba9"
+    },
+    {
+      "file": "paper-validation-390.png",
+      "screen": "paper-validation",
+      "viewport": "390x844",
+      "bytes": 20263,
+      "sha256": "7b38e1ef21b95d55b28b44c1b47042fb45e84bea8ae10d325ebaebba7a5629ef"
+    },
+    {
+      "file": "paper-validation-900.png",
+      "screen": "paper-validation",
+      "viewport": "900x900",
+      "bytes": 23295,
+      "sha256": "83974094c8cb0880e3d28b8aba7809334754c3d6b97dbaf669e744cc547962ca"
+    },
+    {
+      "file": "paper-validation-1440.png",
+      "screen": "paper-validation",
+      "viewport": "1440x960",
+      "bytes": 26583,
+      "sha256": "565a69f7f77b10f345d17c66794694885df22862ec97aba50fbdf2054664b01e"
+    },
+    {
+      "file": "paper-workspace-390.png",
+      "screen": "paper-workspace",
+      "viewport": "390x844",
+      "bytes": 29112,
+      "sha256": "a65eb36b9383d5f540e1658c1d88d80a0d85fac8df3f5bf5ab02cd9a7d8e67b6"
+    },
+    {
+      "file": "paper-workspace-900.png",
+      "screen": "paper-workspace",
+      "viewport": "900x900",
+      "bytes": 43474,
+      "sha256": "7b81909852a259b4f2efbbc54205e61b82af5c995b5f659e1e5ddb840697d5eb"
+    },
+    {
+      "file": "paper-workspace-1440.png",
+      "screen": "paper-workspace",
+      "viewport": "1440x960",
+      "bytes": 55346,
+      "sha256": "45f3cb19ebf8abebb273c5d713b4be33d9eb47065466bc166703cdf4aab8d9d6"
+    }
+  ],
+  "accessibility": {
+    "status": "PASS_LOCAL",
+    "test": "accessibility.spec.ts",
+    "scope": "Axe covered prototype routes and specified states"
+  },
+  "layout": {
+    "status": "PASS_LOCAL",
+    "test": "visual-matrix.spec.ts",
+    "scope": "Viewport overflow and Brick caption/control separation"
+  },
+  "subjectiveReview": "BLOCKED_OWNER_DECISION",
+  "limits": [
+    "Paper screenshots are private prototype samples. Authorized private Paper API is tested separately.",
+    "Visual appearance and full accessibility conformance require separate assessment."
+  ]
+}

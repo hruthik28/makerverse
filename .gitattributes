@@ -1,0 +1,7 @@
+# Preserve the bytes of sealed evidence and its manifests across platforms.
+docs/evidence/** -text
+docs/MVR-VIS-02/** -text
+docs/screens/** -text
+feasibility/evidence/** -text
+feasibility/evidence-runs/** -text
+frontend/evidence-runs/** -text

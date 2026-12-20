@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "scope": "offline-closure-watch",
+  "sourceIdentity": "source-set-sha256:fd05df240f592a5674e2431adfa4d3bf6cd63bd722051d36b4dca7630ee07c98",
+  "createdAt": "2026-12-19T16:47:50.840616+00:00",
+  "artifacts": [
+    {
+      "path": "canonical-verification.log",
+      "bytes": 338,
+      "sha256": "95712a52614ddb47de39ff03e67e40a7cffaae6e6a400c5375cffeffe92f71c1"
+    },
+    {
+      "path": "report.json",
+      "bytes": 30058,
+      "sha256": "81478eced6d5d6b18bb2169833388d4d54955bb1463384f22d2a0ff4c411bd0a"
+    },
+    {
+      "path": "report.md",
+      "bytes": 4057,
+      "sha256": "2523cef1187d8c381247e49eb7b4b9624733f16814de39b36dbc6dee5dbe14f1"
+    },
+    {
+      "path": "tools/closure_watch.py",
+      "bytes": 27802,
+      "sha256": "931ac1ef84073c74a84e14be72000622fcec591e11982d3fa9b78fddf69b1a5b"
+    },
+    {
+      "path": "tools/inspect_accessibility.py",
+      "bytes": 4543,
+      "sha256": "20a3d9a0b0b16a301af29ac813cb972277bd9630ebb991f23cb2a33a99589096"
+    },
+    {
+      "path": "tools/scoped_evaluation.py",
+      "bytes": 1866,
+      "sha256": "ed00d72f06adb6d5842d358f85ef1d13030b980cf32fcbff7059cf758691ed6b"
+    },
+    {
+      "path": "tools/verify_watch.py",
+      "bytes": 5156,
+      "sha256": "4924294f3135cd7718a4ba141bfeaada2db92ae75c3885aa721aa499fdd57b0c"
+    }
+  ]
+}

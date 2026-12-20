@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "environmentId": "",
+  "reviewMethod": "ai-internal",
+  "reviewReference": "",
+  "observedAt": "",
+  "unresolvedRequiredFindings": null,
+  "cases": [
+    {"id":"authentication-session","result":"PENDING","file":"","sha256":""},
+    {"id":"reset-verification","result":"PENDING","file":"","sha256":""},
+    {"id":"csrf-origin","result":"PENDING","file":"","sha256":""},
+    {"id":"ownership","result":"PENDING","file":"","sha256":""},
+    {"id":"rate-limits","result":"PENDING","file":"","sha256":""},
+    {"id":"redaction","result":"PENDING","file":"","sha256":""},
+    {"id":"database-privileges","result":"PENDING","file":"","sha256":""},
+    {"id":"findings-disposition","result":"PENDING","file":"","sha256":""}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "scope": "local-disposable",
+  "secretReferences": [
+    "MAKERVERSE_DB_ADMIN_PASSWORD",
+    "MAKERVERSE_DATABASE_PASSWORD",
+    "MAKERVERSE_MIGRATION_DATABASE_PASSWORD",
+    "MAKERVERSE_RATE_LIMIT_HMAC_KEY"
+  ],
+  "proxyCidrs": [],
+  "clock": "fenced",
+  "paperRuntime": false
+}

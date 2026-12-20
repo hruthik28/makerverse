@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 998,
+      "sha256": "c3c87d1ad0aa7b24a9fe6bba091b05c7916549b7ca4d5cbab5a1d0c5310d7045"
+    },
+    {
+      "path": "attempt-report.md",
+      "bytes": 7256,
+      "sha256": "f93ddcc60ea1903fd0af6939d82bd8c42c2404d35713a3a5734e1f31653dec9f"
+    },
+    {
+      "path": "campaign-run.json",
+      "bytes": 10280,
+      "sha256": "16206e458f5b5b5d00d6f2283a23424f6c2c9b4bade41b990e24fc0a363e3351"
+    },
+    {
+      "path": "canonical-integrity.json",
+      "bytes": 325,
+      "sha256": "63e9dc0832f1334053b66f7076d08e5a243e946e58db56b217e6783168214d4b"
+    },
+    {
+      "path": "cleanup-report.json",
+      "bytes": 97,
+      "sha256": "96020a18c5dc8f70ab8b9ff3f06c1ddfc85d9a0a2e4a624275e9f6bcca6c6bcf"
+    },
+    {
+      "path": "current-source-before.json",
+      "bytes": 49877,
+      "sha256": "8fb0a7068e7d32edba3956e4bb8a760f61f67fd0c5d96301c831899a09b6d7d5"
+    },
+    {
+      "path": "current-source-command.json",
+      "bytes": 202,
+      "sha256": "f0f918e87d8de62af6e70982b827e8619990437d79e7673fbd237fbdeaad3bec"
+    },
+    {
+      "path": "default-preflight/evaluation.json",
+      "bytes": 19509,
+      "sha256": "4f8bd6cb902155cf57bcb366046bfb53b949a49f953a17873f742f36a6e2b314"
+    },
+    {
+      "path": "default-preflight/evaluation.md",
+      "bytes": 4964,
+      "sha256": "93d63ebf328bb81704fe5fa98c58b85d13779fa6e34dabb8a490eb5b5e0822be"
+    },
+    {
+      "path": "environment.json",
+      "bytes": 1276,
+      "sha256": "cd1b6e90028cdf2e91a4d0e5f372a2ab9805f6e878172d234c7b8e7e99d2fa75"
+    },
+    {
+      "path": "gate-comparison.json",
+      "bytes": 7261,
+      "sha256": "69503212d9a5f16b8399ad52a725dec4347367aa89506e19a56299590845bead"
+    },
+    {
+      "path": "observed-browser-errors.json",
+      "bytes": 1555,
+      "sha256": "28c118163b51cf47e2460b38fd818c5051a579d36a1549884f88be67bd9baaf9"
+    },
+    {
+      "path": "regression-run.json",
+      "bytes": 548,
+      "sha256": "c5fc71864fb75ec0930d3f1a53bf521679ad1d6e9430085cf7021687e8165142"
+    },
+    {
+      "path": "repository-verifier.log",
+      "bytes": 81,
+      "sha256": "4aba3cd35d2767ccde7fca239d36ac29b13bdaea38bb6b1b7cb73c05219e97b1"
+    },
+    {
+      "path": "scoped-docker-cleanup.log",
+      "bytes": 87,
+      "sha256": "2e12af825ce0e3618758f3224bf77d024efd9e5a5cdb716ee05c3d0b50afd702"
+    },
+    {
+      "path": "source-after.json",
+      "bytes": 361,
+      "sha256": "b9a0623c0cdc475251be3e553d6ca5e8a99492b525e4ebb6da9e835a19f32502"
+    },
+    {
+      "path": "visual-verifier.log",
+      "bytes": 361,
+      "sha256": "05bfd6dd2550efa7b4af4163d8a5f0868140883c68bcf7c10bdbff07d4089a42"
+    }
+  ]
+}

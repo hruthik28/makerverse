@@ -1,0 +1,9 @@
+{
+  "command": "powershell -NoProfile -ExecutionPolicy Bypass -File frontend/scripts/test-e2e.ps1",
+  "startUtc": "2026-12-19T04:39:16.4557630Z",
+  "endUtc": "2026-12-19T04:44:23.8410290Z",
+  "exitCode": 0,
+  "sourceIdentityBeforeRun": "source-set-sha256:6f40ab1a7f28befeb49164a4ef0784d45b6c6329d3a91423c238a4257575802f",
+  "sourceIdentityAfterRun": "source-set-sha256:6f40ab1a7f28befeb49164a4ef0784d45b6c6329d3a91423c238a4257575802f",
+  "logSha256": "04B82007CF5C23776F1BCD36620EFA0235FE59E6975A833DFBB231D056DFFAD4"
+}

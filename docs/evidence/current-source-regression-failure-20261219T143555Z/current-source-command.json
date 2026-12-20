@@ -1,0 +1,6 @@
+{
+  "exitCode": 1,
+  "command": "pwsh -NoProfile -File ops/readiness/Invoke-V1Acceptance.ps1",
+  "endUtc": "2026-12-19T14:33:54.0106973+00:00",
+  "startUtc": "2026-12-19T14:25:27.3124955+00:00"
+}

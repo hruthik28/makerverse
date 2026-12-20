@@ -1,0 +1,238 @@
+{
+  "browser": "159.0.8154.6",
+  "viewport": "1280x800",
+  "headless": true,
+  "samplesPerScene": 24,
+  "drawCalls": null,
+  "drawCallsNote": "SVG DOM rendering has no exposed GPU draw-call counter",
+  "results": [
+    {
+      "count": 10,
+      "mode": "single",
+      "initializationMs": 24.90000000037253,
+      "updateMs": {
+        "p50": 2.1000000005587935,
+        "p95": 12.399999999441206,
+        "p99": 50.60000000055879
+      },
+      "frameMs": {
+        "p50": 16.699999999999932,
+        "p95": 16.700000000000045,
+        "p99": 50
+      },
+      "fps": 55.38887606738981,
+      "svgNodes": 36,
+      "polygons": 3,
+      "uses": 10,
+      "definitions": 1,
+      "jsHeapBytes": 8036761
+    },
+    {
+      "count": 100,
+      "mode": "single",
+      "initializationMs": 14.799999999813735,
+      "updateMs": {
+        "p50": 2.7999999998137355,
+        "p95": 5.7999999998137355,
+        "p99": 19.299999999813735
+      },
+      "frameMs": {
+        "p50": 16.699999999999932,
+        "p95": 16.799999999999955,
+        "p99": 33.299999999999955
+      },
+      "fps": 57.60921747479596,
+      "svgNodes": 306,
+      "polygons": 3,
+      "uses": 100,
+      "definitions": 1,
+      "jsHeapBytes": 9195409
+    },
+    {
+      "count": 500,
+      "mode": "single",
+      "initializationMs": 27.899999999441206,
+      "updateMs": {
+        "p50": 7.6000000005587935,
+        "p95": 10.199999999254942,
+        "p99": 24.399999999441206
+      },
+      "frameMs": {
+        "p50": 16.699999999999818,
+        "p95": 16.799999999999955,
+        "p99": 33.33200000000011
+      },
+      "fps": 57.609217474795976,
+      "svgNodes": 1506,
+      "polygons": 3,
+      "uses": 500,
+      "definitions": 1,
+      "jsHeapBytes": 12507101
+    },
+    {
+      "count": 1000,
+      "mode": "single",
+      "initializationMs": 10.299999999813735,
+      "updateMs": {
+        "p50": 6.6000000005587935,
+        "p95": 13.5,
+        "p99": 17
+      },
+      "frameMs": {
+        "p50": 16.699999999999818,
+        "p95": 16.799999999999955,
+        "p99": 16.799999999999955
+      },
+      "fps": 59.98500374906274,
+      "svgNodes": 3006,
+      "polygons": 3,
+      "uses": 1000,
+      "definitions": 1,
+      "jsHeapBytes": 19552633
+    },
+    {
+      "count": 2000,
+      "mode": "single",
+      "initializationMs": 56.40000000037253,
+      "updateMs": {
+        "p50": 13.699999999254942,
+        "p95": 34.39999999944121,
+        "p99": 47.09999999962747
+      },
+      "frameMs": {
+        "p50": 16.699999999999818,
+        "p95": 50,
+        "p99": 50
+      },
+      "fps": 45.00281267579222,
+      "svgNodes": 6006,
+      "polygons": 3,
+      "uses": 2000,
+      "definitions": 1,
+      "jsHeapBytes": 25936285
+    },
+    {
+      "count": 10,
+      "mode": "all",
+      "initializationMs": 15.799999999813735,
+      "updateMs": {
+        "p50": 0.900000000372529,
+        "p95": 1.2999999998137355,
+        "p99": 5
+      },
+      "frameMs": {
+        "p50": 16.699999999999818,
+        "p95": 16.799999999999727,
+        "p99": 16.799999999999727
+      },
+      "fps": 59.99999999999999,
+      "svgNodes": 36,
+      "polygons": 3,
+      "uses": 10,
+      "definitions": 1,
+      "jsHeapBytes": 27943542
+    },
+    {
+      "count": 100,
+      "mode": "all",
+      "initializationMs": 4.7999999998137355,
+      "updateMs": {
+        "p50": 1.400000000372529,
+        "p95": 1.7999999998137355,
+        "p99": 2.699999999254942
+      },
+      "frameMs": {
+        "p50": 16.699999999999818,
+        "p95": 16.700000000000273,
+        "p99": 16.700000000000273
+      },
+      "fps": 60.015003750937716,
+      "svgNodes": 306,
+      "polygons": 3,
+      "uses": 100,
+      "definitions": 1,
+      "jsHeapBytes": 33147446
+    },
+    {
+      "count": 500,
+      "mode": "all",
+      "initializationMs": 19.199999999254942,
+      "updateMs": {
+        "p50": 3.099999999627471,
+        "p95": 5.7999999998137355,
+        "p99": 14.5
+      },
+      "frameMs": {
+        "p50": 16.699999999999818,
+        "p95": 16.700000000000273,
+        "p99": 16.700000000000273
+      },
+      "fps": 59.99999999999999,
+      "svgNodes": 1506,
+      "polygons": 3,
+      "uses": 500,
+      "definitions": 1,
+      "jsHeapBytes": 30834506
+    },
+    {
+      "count": 1000,
+      "mode": "all",
+      "initializationMs": 26.899999999441206,
+      "updateMs": {
+        "p50": 5.2999999998137355,
+        "p95": 5.900000000372529,
+        "p99": 11.700000000186265
+      },
+      "frameMs": {
+        "p50": 16.699999999999818,
+        "p95": 16.800000000000182,
+        "p99": 16.800000000000182
+      },
+      "fps": 59.99999999999999,
+      "svgNodes": 3006,
+      "polygons": 3,
+      "uses": 1000,
+      "definitions": 1,
+      "jsHeapBytes": 46288056
+    },
+    {
+      "count": 2000,
+      "mode": "all",
+      "initializationMs": 57.799999999813735,
+      "updateMs": {
+        "p50": 9.200000000186265,
+        "p95": 12.899999999441206,
+        "p99": 26.100000000558794
+      },
+      "frameMs": {
+        "p50": 16.699999999999818,
+        "p95": 16.800000000000182,
+        "p99": 33.400000000000546
+      },
+      "fps": 57.59539236861041,
+      "svgNodes": 6006,
+      "polygons": 3,
+      "uses": 2000,
+      "definitions": 1,
+      "jsHeapBytes": 42523204
+    }
+  ],
+  "disposal": {
+    "durationMs": 8.900000000372529,
+    "remainingUses": 0,
+    "remainingDefinitions": 0,
+    "jsHeapBytes": 42769892
+  },
+  "geometryCheck": {
+    "moved": [
+      "B-2X2 red at 1, 0, 0",
+      "B-2X2 red at 3, 0, 0",
+      "B-2X2 red at 5, 0, 0"
+    ],
+    "edited": [
+      "B-2X2 red at 0, 0, 0",
+      "B-2X2 red at 3, 0, 0",
+      "B-2X2 red at 5, 0, 0"
+    ]
+  }
+}

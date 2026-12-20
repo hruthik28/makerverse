@@ -1,0 +1,8 @@
+﻿runId=20261210T211000Z-axe-responsive
+startedUtc=2026-12-10T14:26:18.9215847Z
+finishedUtc=2026-12-10T14:26:34.0478378Z
+status=PASS
+exitCode=0
+command=node node_modules/@playwright/test/cli.js test tests/accessibility.spec.ts --reporter=line --workers=1
+sourceManifestSha256=bc4b0b98c45791720efd71644cddfe4c7feb645102f001662305de40a30768ec
+scope=Prototype-only axe automated accessibility scan across responsive routes and selected states; no backend, manual usability, assistive-technology certification, or production feature claim.

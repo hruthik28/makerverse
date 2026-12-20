@@ -1,0 +1,5 @@
+runId=20261210T154644Z-keyboard-ui
+status=INCOMPLETE_NOT_COUNTED
+reason=PowerShell evidence wrapper emitted a native-command startup error and was interrupted before test results were emitted.
+scope=No test outcome claimed. Source snapshot and partial output retained as received.
+UTC date label reflects wrapper-generated run ID; host/client clock variance was not reconciled.

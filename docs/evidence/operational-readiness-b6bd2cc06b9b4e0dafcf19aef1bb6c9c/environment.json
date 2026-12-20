@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "scope": "local-disposable",
+  "hostPlatform": "Windows",
+  "hostRelease": "11",
+  "versions": {
+    "python": {
+      "exitCode": 0,
+      "version": "3.13.5"
+    },
+    "pwsh": {
+      "exitCode": 0,
+      "version": "7.6.9"
+    },
+    "node": {
+      "exitCode": 0,
+      "version": "26.13.1"
+    },
+    "npm": {
+      "exitCode": 127,
+      "version": null
+    },
+    "java": {
+      "exitCode": 0,
+      "version": "21.0.8"
+    },
+    "maven": {
+      "exitCode": 127,
+      "version": null
+    },
+    "docker": {
+      "exitCode": 0,
+      "version": "29.9.3"
+    }
+  },
+  "dockerContextVerification": "Recorded by sanctioned disposable regression"
+}

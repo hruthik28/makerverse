@@ -1,0 +1,10 @@
+{
+  "observedUtc": "2026-12-19T07:08:12.360817+00:00",
+  "manifest": "docs/evidence/ai-only-20261219/manifest.json",
+  "manifestSha256": "7655df31e32892a502da2f5d8e6e94ae9cf54704b3dc43f92c122b445321d60b",
+  "verifiedArtifacts": 112,
+  "verifiedDispositionRows": 10,
+  "validatorExitCode": 0,
+  "validatorOutput": "Verified 112 artifacts and 10 disposition rows",
+  "scope": "Detached verification receipt"
+}

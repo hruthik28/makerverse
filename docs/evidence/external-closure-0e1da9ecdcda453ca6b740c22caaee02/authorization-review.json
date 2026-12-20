@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "formalRegister": "docs/OWNER_DECISIONS.md",
+  "formalRegisterSha256": "86a2cfa5b6e5381132faa1ac72e2a70eee540084eeb93472bcd25b6a3ef5118a",
+  "reviewedRequests": [
+    {
+      "gate": "clock-target",
+      "baselineStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "responsible": "Clock authority owner",
+      "finding": "Production clock remains fenced; isolated execution authority is absent",
+      "newDecision": null,
+      "authorizationEstablished": false
+    },
+    {
+      "gate": "cursor-target",
+      "baselineStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "responsible": "Deployment security owner",
+      "finding": "Delegated OR-05 design does not authorize target key custody or activation",
+      "newDecision": null,
+      "authorizationEstablished": false
+    },
+    {
+      "gate": "deployment-configuration",
+      "baselineStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "responsible": "Deployment owner",
+      "finding": "No target configuration review or execution authorization",
+      "newDecision": null,
+      "authorizationEstablished": false
+    },
+    {
+      "gate": "migration-target",
+      "baselineStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "responsible": "Environment owner and operator",
+      "finding": "No authorized isolated target migration exercise",
+      "newDecision": null,
+      "authorizationEstablished": false
+    },
+    {
+      "gate": "od07-owner",
+      "baselineStatus": "BLOCKED_OWNER_DECISION",
+      "responsible": "Owner",
+      "finding": "OD-07 approves candidate evaluation only",
+      "newDecision": null,
+      "authorizationEstablished": false
+    },
+    {
+      "gate": "paper-activation",
+      "baselineStatus": "NOT_AUTHORIZED",
+      "responsible": "Owner",
+      "finding": "Separate activation authorization absent",
+      "newDecision": null,
+      "authorizationEstablished": false
+    },
+    {
+      "gate": "paper-history",
+      "baselineStatus": "NOT_SATISFIED",
+      "responsible": "Evidence custodian",
+      "finding": "Original seventh-hash bytes remain unavailable",
+      "newDecision": null,
+      "authorizationEstablished": false
+    },
+    {
+      "gate": "paper-owner",
+      "baselineStatus": "BLOCKED_OWNER_DECISION",
+      "responsible": "Owner",
+      "finding": "OD-PAPER-05 readiness decision remains pending",
+      "newDecision": null,
+      "authorizationEstablished": false
+    },
+    {
+      "gate": "proxy-target",
+      "baselineStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "responsible": "Deployment security owner",
+      "finding": "OR-08 local evidence does not establish deployed proxy controls",
+      "newDecision": null,
+      "authorizationEstablished": false
+    },
+    {
+      "gate": "recovery-target",
+      "baselineStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "responsible": "Environment owner and operator",
+      "finding": "OD-17 covers local disposable work; no target restore authorization",
+      "newDecision": null,
+      "authorizationEstablished": false
+    },
+    {
+      "gate": "release",
+      "baselineStatus": "NOT_AUTHORIZED",
+      "responsible": "Owner",
+      "finding": "Separate release authorization absent and dependencies blocked",
+      "newDecision": null,
+      "authorizationEstablished": false
+    },
+    {
+      "gate": "resource-policy-comparison",
+      "baselineStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "responsible": "Owner and environment operator",
+      "finding": "Requires target evidence and approved OD-07 numerical limits",
+      "newDecision": null,
+      "authorizationEstablished": false
+    },
+    {
+      "gate": "resource-target",
+      "baselineStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "responsible": "Environment owner and operator",
+      "finding": "Representative target workload execution has no documented authorization",
+      "newDecision": null,
+      "authorizationEstablished": false
+    },
+    {
+      "gate": "rollback-target",
+      "baselineStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "responsible": "Environment owner and operator",
+      "finding": "No authorized isolated rollback or restore exercise",
+      "newDecision": null,
+      "authorizationEstablished": false
+    },
+    {
+      "gate": "security-target",
+      "baselineStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "responsible": "Deployment security owner",
+      "finding": "OR-08 deployed custody and security observations remain open",
+      "newDecision": null,
+      "authorizationEstablished": false
+    },
+    {
+      "gate": "shared-assistance",
+      "baselineStatus": "NOT_AUTHORIZED",
+      "responsible": "Owner",
+      "finding": "Shared templates and suggestions lack scoped authorization",
+      "newDecision": null,
+      "authorizationEstablished": false
+    },
+    {
+      "gate": "shared-workflow",
+      "baselineStatus": "NOT_AUTHORIZED",
+      "responsible": "Owner",
+      "finding": "Shared recovery and deletion lack scoped authorization",
+      "newDecision": null,
+      "authorizationEstablished": false
+    },
+    {
+      "gate": "visual-owner",
+      "baselineStatus": "BLOCKED_OWNER_DECISION",
+      "responsible": "Owner",
+      "finding": "OD-14 approves design intent only; implemented-state disposition remains pending",
+      "newDecision": null,
+      "authorizationEstablished": false
+    }
+  ],
+  "targetExecutionAuthorized": false,
+  "ownerDecisionsReceived": 0,
+  "scope": "Repository records and local metadata only"
+}

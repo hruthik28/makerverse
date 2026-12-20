@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "state": "UNSIGNED_PENDING_OWNER",
+  "gate": "paper-owner",
+  "requirement": "OD-PAPER-05 readiness",
+  "sourceIdentity": "source-set-sha256:fd05df240f592a5674e2431adfa4d3bf6cd63bd722051d36b4dca7630ee07c98",
+  "registrySha256": "efe5febdf16b933a5e3a9c89a9b5329dac02433d692155e557ed889dda957d99",
+  "reviewCriteria": [
+    {
+      "criterion": "Subtype constraints and migration compatibility",
+      "disposition": null,
+      "rationale": null,
+      "evidence": []
+    },
+    {
+      "criterion": "Canonical bytes, fingerprints and protected vectors",
+      "disposition": null,
+      "rationale": null,
+      "evidence": []
+    },
+    {
+      "criterion": "Atomic persistence, ownership and rollback",
+      "disposition": null,
+      "rationale": null,
+      "evidence": []
+    },
+    {
+      "criterion": "Recovery and replay",
+      "disposition": null,
+      "rationale": null,
+      "evidence": []
+    },
+    {
+      "criterion": "Resource compatibility and remaining target limitations",
+      "disposition": null,
+      "rationale": null,
+      "evidence": []
+    },
+    {
+      "criterion": "Route security and PostgreSQL evidence",
+      "disposition": null,
+      "rationale": null,
+      "evidence": []
+    },
+    {
+      "criterion": "Record satisfied, changes required or insufficient evidence for every criterion",
+      "disposition": null,
+      "rationale": null,
+      "evidence": []
+    }
+  ],
+  "decisionRecord": {
+    "reference": null,
+    "authorityIdentity": null,
+    "authorityReference": null,
+    "reviewedAt": null,
+    "decision": null,
+    "rationale": null,
+    "conditions": []
+  },
+  "localReferences": [
+    {
+      "path": "docs/evidence/operational-readiness-fda2f828295b4e56b0569656b54cf602/manifest.json",
+      "sha256": "16b925c882e99f9fb78fe0f198e6539a7a07d1c3d13563bf4ca528b482b021a0"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-fda2f828295b4e56b0569656b54cf602/paper-history.json",
+      "sha256": "583ae4866aa3379f8f7e4bb2401e61182c371f73bfdd179b526be20645d87c10"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-fda2f828295b4e56b0569656b54cf602/regression-run.json",
+      "sha256": "93785f329150a67d995293fb8f4f328889e76a1a005e79098a0305aa5f65da88"
+    }
+  ],
+  "signingInstructions": "Record the actual decision in the controlled authority system. Bind the completed review and all required evidence in a signed owner attestation. Approval requires APPROVED and PASS_OWNER_APPROVED.",
+  "paperActivationAuthorized": false,
+  "attestationTemplate": {
+    "id": null,
+    "gate": "paper-owner",
+    "kind": "owner",
+    "status": null,
+    "sourceIdentity": "source-set-sha256:fd05df240f592a5674e2431adfa4d3bf6cd63bd722051d36b4dca7630ee07c98",
+    "registrySha256": "efe5febdf16b933a5e3a9c89a9b5329dac02433d692155e557ed889dda957d99",
+    "verifiedAt": null,
+    "authorityReference": null,
+    "authorityIdentity": null,
+    "keyId": null,
+    "decision": null,
+    "evidence": [],
+    "signature": null
+  }
+}

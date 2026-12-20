@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 1,
+  "sourceIdentity": "source-set-sha256:f7f7f432ffd478993f35c51dfdb8e200b9e98223c0e4bf80e4d36979f574f697",
+  "registrySha256": "b30620c5a350aa34bd2d7fd0bd390b2a8a28262984b11008d23c6daeafcb2e5a",
+  "targetExecutionAuthorized": false,
+  "gates": [
+    {
+      "gate": "clock-target",
+      "requirement": "Provide approved clock lineage, fencing and restart evidence.",
+      "dependencies": [],
+      "checks": [
+        "cleanup",
+        "clock-authority",
+        "clock-fencing",
+        "restart",
+        "unavailable-authority"
+      ],
+      "evidenceKind": "target",
+      "authorizationRequired": true
+    },
+    {
+      "gate": "cursor-target",
+      "requirement": "Provide target cursor key custody, rotation, revocation and clock evidence.",
+      "dependencies": [],
+      "checks": [
+        "cleanup",
+        "clock-authority",
+        "cursor-key-custody",
+        "key-rotation",
+        "nonce-uniqueness",
+        "retained-decrypt",
+        "revocation"
+      ],
+      "evidenceKind": "target",
+      "authorizationRequired": true
+    },
+    {
+      "gate": "deployment-configuration",
+      "requirement": "Validate the intended deployment configuration",
+      "dependencies": [
+        "schema-and-recovery"
+      ],
+      "checks": [
+        "artifact-integrity",
+        "cleanup",
+        "clock",
+        "configuration",
+        "dependency-health",
+        "proxy",
+        "secret-references"
+      ],
+      "evidenceKind": "target",
+      "authorizationRequired": true
+    },
+    {
+      "gate": "migration-target",
+      "requirement": "Verify target migration compatibility",
+      "dependencies": [
+        "schema-and-recovery"
+      ],
+      "checks": [
+        "application-compatibility",
+        "backup-integrity",
+        "cleanup",
+        "irreversible-operations",
+        "migration-compatibility",
+        "migration-order"
+      ],
+      "evidenceKind": "target",
+      "authorizationRequired": true
+    },
+    {
+      "gate": "proxy-target",
+      "requirement": "Provide deployed proxy peers, header overwrite, direct access and request-path evidence.",
+      "dependencies": [],
+      "checks": [
+        "cleanup",
+        "direct-access",
+        "header-sanitization",
+        "proxy-peers",
+        "request-path"
+      ],
+      "evidenceKind": "target",
+      "authorizationRequired": true
+    },
+    {
+      "gate": "recovery-target",
+      "requirement": "Provide authorized isolated restore, RPO/RTO, monitoring and cleanup evidence.",
+      "dependencies": [],
+      "checks": [
+        "backup-integrity",
+        "cleanup",
+        "data",
+        "migration-history",
+        "ownership",
+        "privileges",
+        "restore",
+        "rpo-rto",
+        "schema"
+      ],
+      "evidenceKind": "target",
+      "authorizationRequired": true
+    },
+    {
+      "gate": "resource-target",
+      "requirement": "Provide representative target workload, memory and concurrency measurements.",
+      "dependencies": [
+        "limits-and-load"
+      ],
+      "checks": [
+        "cleanup",
+        "correctness",
+        "csv-concurrent",
+        "csv-sequential",
+        "fingerprints",
+        "memory",
+        "pdf-concurrent",
+        "pdf-sequential"
+      ],
+      "evidenceKind": "target",
+      "authorizationRequired": true
+    },
+    {
+      "gate": "rollback-target",
+      "requirement": "Verify target rollback readiness",
+      "dependencies": [
+        "schema-and-recovery"
+      ],
+      "checks": [
+        "cleanup",
+        "irreversible-operations",
+        "monitoring",
+        "restore",
+        "rollback-readiness",
+        "rpo-rto"
+      ],
+      "evidenceKind": "target",
+      "authorizationRequired": true
+    },
+    {
+      "gate": "security-target",
+      "requirement": "Provide target key custody, security behavior and internal findings disposition.",
+      "dependencies": [],
+      "checks": [
+        "authentication-session",
+        "cleanup",
+        "csrf-origin",
+        "database-privileges",
+        "findings-disposition",
+        "key-custody",
+        "key-rotation",
+        "ownership",
+        "rate-limits",
+        "redaction",
+        "reset-verification"
+      ],
+      "evidenceKind": "target",
+      "authorizationRequired": true
+    },
+    {
+      "gate": "od07-owner",
+      "requirement": "Record owner approval of OD-07 numerical limits after target evaluation.",
+      "dependencies": [
+        "resource-target"
+      ],
+      "checks": [],
+      "evidenceKind": "separate-disposition",
+      "authorizationRequired": true
+    },
+    {
+      "gate": "resource-policy-comparison",
+      "requirement": "Compare authenticated target measurements against formally approved OD-07 limits",
+      "dependencies": [
+        "resource-target",
+        "od07-owner"
+      ],
+      "checks": [],
+      "evidenceKind": "separate-disposition",
+      "authorizationRequired": true
+    },
+    {
+      "gate": "paper-history",
+      "requirement": "Supply authentic snapshot matching the seventh historical Paper hash.",
+      "dependencies": [],
+      "checks": [],
+      "evidenceKind": "separate-disposition",
+      "authorizationRequired": true
+    },
+    {
+      "gate": "paper-owner",
+      "requirement": "Record explicit OD-PAPER-05 readiness disposition.",
+      "dependencies": [
+        "paper-four-families-dimensions-and-topology",
+        "paper-cuts-folds-labels-and-instructions",
+        "paper-sheet-fit-and-estimates",
+        "paper-pdf-and-svg-zip",
+        "paper-save-and-canonical-identity",
+        "paper-persistence-and-security"
+      ],
+      "checks": [],
+      "evidenceKind": "separate-disposition",
+      "authorizationRequired": true
+    },
+    {
+      "gate": "paper-activation",
+      "requirement": "Obtain separate explicit Paper runtime activation authorization.",
+      "dependencies": [
+        "paper-owner",
+        "cursor-target",
+        "security-target"
+      ],
+      "checks": [],
+      "evidenceKind": "separate-disposition",
+      "authorizationRequired": true
+    },
+    {
+      "gate": "paper-runtime",
+      "requirement": "Implement and verify separately authorized Paper runtime.",
+      "dependencies": [
+        "paper-activation"
+      ],
+      "checks": [],
+      "evidenceKind": "separate-disposition",
+      "authorizationRequired": true
+    },
+    {
+      "gate": "release",
+      "requirement": "Obtain separate explicit release authorization after all applicable gates pass.",
+      "dependencies": [
+        "paper-four-families-dimensions-and-topology",
+        "paper-cuts-folds-labels-and-instructions",
+        "paper-sheet-fit-and-estimates",
+        "paper-pdf-and-svg-zip",
+        "paper-save-and-canonical-identity",
+        "paper-persistence-and-security",
+        "book-sizes-page-counts-and-signatures",
+        "book-binding-cover-and-fit",
+        "book-saved-revision-and-exports",
+        "brick-catalogue-placements-and-connection-rules",
+        "brick-inventory-instructions-and-preview",
+        "brick-saved-identity-history-and-exports",
+        "registration-verification-and-reset",
+        "password-csrf-and-authorization",
+        "cursor-and-key-lifecycle",
+        "proxy-trust-and-secret-redaction",
+        "project-revisions-and-recovery",
+        "schema-and-recovery",
+        "responsive-and-accessible-workflows",
+        "limits-and-load",
+        "evidence-and-release",
+        "visual-owner",
+        "od07-owner",
+        "cursor-target",
+        "proxy-target",
+        "security-target",
+        "clock-target",
+        "recovery-target",
+        "paper-activation",
+        "shared-assistance",
+        "shared-workflow",
+        "paper-history",
+        "legacy-data",
+        "paper-runtime",
+        "shared-assistance-implementation",
+        "shared-workflow-implementation",
+        "deployment-configuration",
+        "migration-target",
+        "rollback-target",
+        "resource-policy-comparison"
+      ],
+      "checks": [],
+      "evidenceKind": "separate-disposition",
+      "authorizationRequired": true
+    },
+    {
+      "gate": "shared-assistance",
+      "requirement": "Obtain scoped owner authorization for shared assistance and verify implementation.",
+      "dependencies": [],
+      "checks": [],
+      "evidenceKind": "separate-disposition",
+      "authorizationRequired": true
+    },
+    {
+      "gate": "shared-assistance-implementation",
+      "requirement": "Implement and verify authorized shared assistance.",
+      "dependencies": [
+        "shared-assistance"
+      ],
+      "checks": [],
+      "evidenceKind": "separate-disposition",
+      "authorizationRequired": true
+    },
+    {
+      "gate": "shared-workflow",
+      "requirement": "Obtain scoped owner authorization for shared recovery and deletion and verify implementation.",
+      "dependencies": [],
+      "checks": [],
+      "evidenceKind": "separate-disposition",
+      "authorizationRequired": true
+    },
+    {
+      "gate": "shared-workflow-implementation",
+      "requirement": "Implement and verify authorized shared recovery and deletion.",
+      "dependencies": [
+        "shared-workflow"
+      ],
+      "checks": [],
+      "evidenceKind": "separate-disposition",
+      "authorizationRequired": true
+    }
+  ]
+}

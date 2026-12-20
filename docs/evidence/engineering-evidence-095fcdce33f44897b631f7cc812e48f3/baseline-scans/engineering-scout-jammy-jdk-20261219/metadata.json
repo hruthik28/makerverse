@@ -1,0 +1,8 @@
+{
+  "image": "eclipse-temurin:21.0.13.1_2-jdk-jammy",
+  "imageId": "sha256:6bddd49aedebd96d085bda8010b5249f3c52cc78235c427f3915801848e82bda",
+  "capturedAt": "2026-12-20T04:27:28.888430+00:00",
+  "scanner": "Docker Scout",
+  "scope": "local image with current Scout advisory data",
+  "scannerOutput": "    i New version 1.30.0 available (installed version is 1.28.0) at https://github.com/docker/scout-cli\n    ...Storing image for indexing\n    v Image stored for indexing\n    ...Indexing\n    v Indexed 213 packages\n    x Detected 17 vulnerable packages with a total of 55 vulnerabilities\n\nWhat's next:\n    View base image update recommendations \u2192 docker scout recommendations local://eclipse-temurin:21.0.13.1_2-jdk-jammy\n\n"
+}

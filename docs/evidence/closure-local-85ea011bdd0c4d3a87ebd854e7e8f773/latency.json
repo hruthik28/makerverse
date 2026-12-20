@@ -1,0 +1,103 @@
+{
+  "scope": "disposable synthetic timing",
+  "results": [
+    {
+      "workload": "session",
+      "concurrency": 1,
+      "samples": 20,
+      "clientMs": {
+        "p50": 11.856699999043485,
+        "p95": 30.974899998909677,
+        "p99": 33.69409999868367
+      },
+      "servletMs": {
+        "p50": 7.528,
+        "p95": 17.376,
+        "p99": 18.096
+      },
+      "databaseStatementMs": {
+        "p50": 0.096,
+        "p95": 0.239,
+        "p99": 0.359
+      },
+      "databaseStatements": 88,
+      "databaseTotalMs": 9.299,
+      "servletTotalMs": 175.473
+    },
+    {
+      "workload": "session",
+      "concurrency": 4,
+      "samples": 20,
+      "clientMs": {
+        "p50": 37.85029999926337,
+        "p95": 54.032899999583606,
+        "p99": 59.29150000156369
+      },
+      "servletMs": {
+        "p50": 31.345,
+        "p95": 45.044,
+        "p99": 55.752
+      },
+      "databaseStatementMs": {
+        "p50": 0.169,
+        "p95": 23.092,
+        "p99": 25.963
+      },
+      "databaseStatements": 109,
+      "databaseTotalMs": 335.11899999999997,
+      "servletTotalMs": 647.578
+    },
+    {
+      "workload": "book-calculation",
+      "concurrency": 1,
+      "samples": 20,
+      "clientMs": {
+        "p50": 14.951600000131293,
+        "p95": 28.04450000076031,
+        "p99": 41.61740000017744
+      },
+      "servletMs": {
+        "p50": 11.843,
+        "p95": 19.385,
+        "p99": 20.531
+      },
+      "databaseStatementMs": {
+        "p50": 0.113,
+        "p95": 0.338,
+        "p99": 0.471
+      },
+      "databaseStatements": 142,
+      "databaseTotalMs": 18.797,
+      "servletTotalMs": 256.861
+    },
+    {
+      "workload": "book-calculation",
+      "concurrency": 4,
+      "samples": 20,
+      "clientMs": {
+        "p50": 22.127299998828676,
+        "p95": 34.42700000050536,
+        "p99": 41.4545999992697
+      },
+      "servletMs": {
+        "p50": 15.629,
+        "p95": 28.428,
+        "p99": 30.182
+      },
+      "databaseStatementMs": {
+        "p50": 0.088,
+        "p95": 1.846,
+        "p99": 6.408
+      },
+      "databaseStatements": 125,
+      "databaseTotalMs": 52.004,
+      "servletTotalMs": 349.527
+    }
+  ],
+  "limitations": [
+    "Servlet duration includes request handling and response writing.",
+    "Database statement durations are aggregate observations for each phase, including background activity.",
+    "Concurrent statement durations overlap. No per-request application-exclusive time is established.",
+    "Logging adds overhead. These samples do not establish hosted capacity or target limits."
+  ]
+}

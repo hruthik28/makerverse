@@ -1,0 +1,11 @@
+# placements=id:part:color:x:y:z:rotation:stage joined by |; inventory=part:color:quantity or UNKNOWN.
+caseId,placements,inventory,expectedValid,expectedConnected,expectedCollision
+connected-rotation,a:unit:red:0:0:0:0:1|b:unit:red:1:0:0:90:2,unit:red:0,true,true,false
+unknown-stock,a:unit:blue:0:0:0:0:1,,true,true,false
+explicit-zero,a:unit:red:0:0:0:0:1,unit:red:0,true,true,false
+overlap,a:unit:red:0:0:0:0:1|b:unit:red:0:0:0:0:1,,false,false,true
+disconnected,a:unit:red:0:0:0:0:1|b:unit:red:4:0:0:0:2,,false,false,false
+rotated-plate,a:plate2:red:0:0:0:90:1|b:unit:red:1:0:0:0:2,,true,true,false
+house,foundation-0:unit:red:0:0:0:0:1|foundation-1:unit:red:1:0:0:0:1|foundation-2:unit:red:2:0:0:0:1|foundation-3:unit:red:0:1:0:0:1|foundation-4:unit:red:1:1:0:0:1|foundation-5:unit:red:2:1:0:0:1|wall-0:unit:red:0:0:1:0:2|wall-1:unit:red:1:0:1:0:2|wall-2:unit:red:2:0:1:0:2|wall-3:unit:red:0:1:1:0:2|wall-4:unit:red:1:1:1:0:2|wall-5:unit:red:2:1:1:0:2|roof-0:unit:red:0:0:2:0:3|roof-1:unit:red:1:0:2:0:3|roof-2:unit:red:2:0:2:0:3,unit:red:100,true,true,false
+bridge,pier-a-0:unit:red:0:0:0:0:1|pier-center-0:unit:red:0:1:0:0:1|pier-b-0:unit:red:0:2:0:0:1|deck-0:unit:red:0:1:1:0:2|pier-a-1:unit:red:1:0:0:0:1|pier-center-1:unit:red:1:1:0:0:1|pier-b-1:unit:red:1:2:0:0:1|deck-1:unit:red:1:1:1:0:2|pier-a-2:unit:red:2:0:0:0:1|pier-center-2:unit:red:2:1:0:0:1|pier-b-2:unit:red:2:2:0:0:1|deck-2:unit:red:2:1:1:0:2,unit:red:100,true,true,false
+tower,tower-0:unit:red:0:0:0:0:1|tower-1:unit:red:1:0:0:0:1|tower-2:unit:red:0:1:0:0:1|tower-3:unit:red:1:1:0:0:1|tower-4:unit:red:0:0:1:0:2|tower-5:unit:red:1:0:1:0:2|tower-6:unit:red:0:1:1:0:2|tower-7:unit:red:1:1:1:0:2,unit:red:100,true,true,false

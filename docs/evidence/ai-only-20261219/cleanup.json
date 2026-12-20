@@ -1,0 +1,15 @@
+{
+  "observedUtc": "2026-12-19T07:06:38.8821434Z",
+  "project": "makerverse-e2e-b11db1eee12540e88d7ff60db24e3aa1",
+  "containers": [],
+  "volumes": [],
+  "networks": [],
+  "imageTags": [],
+  "removedImageTags": [
+    "makerverse-e2e-b11db1eee12540e88d7ff60db24e3aa1-app:latest",
+    "makerverse-e2e-b11db1eee12540e88d7ff60db24e3aa1-migrate:latest",
+    "makerverse-e2e-b11db1eee12540e88d7ff60db24e3aa1-backend-tests:latest"
+  ],
+  "testProcesses": [],
+  "otherProjectsUntouched": true
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "model": "AI_ONLY_SOLO_USER_V1",
+  "rules": {
+    "visual-owner": {"class": "AI_VERIFIABLE_LOCAL", "rule": "visual", "reason": "The solo product uses reproducible implemented-state visual, accessibility and responsive checks. Subjective owner sign-off is retired for this criterion. Missing states and physical-device experience remain unverified."},
+    "resource-target": {"class": "ENVIRONMENT_DEPENDENT", "reason": "Local synthetic measurements cannot establish representative deployed capacity."},
+    "od07-owner": {"class": "PRODUCT_OWNER_DECISION", "reason": "Production numeric limits and their workflow consequences require the product owner's decision after representative measurements."},
+    "cursor-target": {"class": "EXTERNAL_INFRASTRUCTURE_DEPENDENT", "reason": "Actual managed key custody, rotation, revocation and trusted clock observations require the selected infrastructure."},
+    "proxy-target": {"class": "ENVIRONMENT_DEPENDENT", "reason": "The actual ingress topology, direct-access denial and forwarded headers require an observed deployment."},
+    "security-target": {"class": "ENVIRONMENT_DEPENDENT", "reason": "Internal source review is permitted and recorded. Deployed security controls, key custody and configuration still require environment evidence. No independent human reviewer is required."},
+    "clock-target": {"class": "EXTERNAL_INFRASTRUCTURE_DEPENDENT", "reason": "Trusted clock lineage and fencing require the selected authority and restart observations."},
+    "recovery-target": {"class": "ENVIRONMENT_DEPENDENT", "reason": "Local restore checks cannot establish recovery objectives for the selected environment."},
+    "paper-owner": {"class": "PRODUCT_OWNER_DECISION", "reason": "OD-PAPER-05 requires a scoped readiness disposition. Private and disposable tests provide evidence, while target resource and security evidence remain missing."},
+    "paper-activation": {"class": "NOT_AUTHORIZED", "reason": "Separate explicit bounded activation authorization is required after OD-PAPER-05. This request explicitly preserves the gate."},
+    "shared-assistance": {"class": "NOT_AUTHORIZED", "reason": "Shared means cross-studio template and suggestion behavior. Its scope and parameters still require an explicit product decision."},
+    "shared-workflow": {"class": "NOT_AUTHORIZED", "reason": "Shared means cross-studio recovery and deletion. Scope and irreversible deletion policy require explicit authorization."},
+    "paper-history": {"class": "IMPLEMENTED_UNVERIFIED", "reason": "The historical seventh source hash lacks matching original bytes in the searched scope. Local source evolution cannot establish provenance."},
+    "legacy-data": {"class": "NOT_APPLICABLE", "reason": "The recorded applicability decision excludes the external legacy dataset from V1."},
+    "release": {"class": "NOT_AUTHORIZED", "reason": "Production release requires the user's explicit authorization after applicable prerequisites."},
+    "paper-runtime": {"class": "NOT_AUTHORIZED", "reason": "The ordinary Paper runtime is gated by readiness and separate activation authorization."},
+    "shared-assistance-implementation": {"class": "NOT_AUTHORIZED", "reason": "Implementation awaits the scoped shared-assistance decision."},
+    "shared-workflow-implementation": {"class": "NOT_AUTHORIZED", "reason": "Implementation awaits the scoped shared-workflow decision."},
+    "deployment-configuration": {"class": "EXTERNAL_INFRASTRUCTURE_DEPENDENT", "reason": "The intended deployment, secret references, mail and dependency configuration require evidence from the selected infrastructure."},
+    "migration-target": {"class": "ENVIRONMENT_DEPENDENT", "reason": "Migration compatibility and backup integrity must be observed in the intended isolated environment."},
+    "rollback-target": {"class": "ENVIRONMENT_DEPENDENT", "reason": "Rollback readiness, irreversible review and measured recovery require isolated environment evidence."},
+    "resource-policy-comparison": {"class": "ENVIRONMENT_DEPENDENT", "reason": "Comparison requires authenticated representative measurements and separately approved numerical limits."}
+  }
+}

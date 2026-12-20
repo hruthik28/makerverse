@@ -1,0 +1,25 @@
+{
+  "concurrentDisconnectEvents": [
+    "Brick export 1 worker started",
+    "Brick export 2 worker started",
+    "Brick export 1 worker exited",
+    "Brick export 2 worker exited"
+  ],
+  "startedBeforeReset": [
+    "Brick export 1 worker started",
+    "Brick export 2 worker started"
+  ],
+  "partialBytes": 32,
+  "contentLength": 1455012,
+  "shutdownOverlapObserved": true,
+  "revisionBefore": "1",
+  "revisionAfter": "1",
+  "reopenStatus": 200,
+  "recoveryStatus": 200,
+  "tmpFilesAfterRestart": 0,
+  "limitations": [
+    "Synchronous servlet generation cannot observe a client disconnect before response writing.",
+    "Worker exit after disconnect establishes bounded completion, not cancellation propagation.",
+    "The shutdown overlap observation is subject to scheduling; deterministic shutdown tests cover cancellation."
+  ]
+}

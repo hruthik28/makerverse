@@ -1,0 +1,488 @@
+{
+  "schemaVersion": 1,
+  "sourceIdentity": "source-set-sha256:fd05df240f592a5674e2431adfa4d3bf6cd63bd722051d36b4dca7630ee07c98",
+  "canonicalManifestSha256": "16b925c882e99f9fb78fe0f198e6539a7a07d1c3d13563bf4ca528b482b021a0",
+  "status": "PENDING_EXTERNAL_INPUT",
+  "requests": [
+    {
+      "gate": "clock-target",
+      "kind": "target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "acceptance": "Approved lineage/epoch, restart, nonregression and unavailable authority fail-closed evidence.",
+      "collectionCriteria": "Demonstrate approved clock lineage and epoch, restart nonregression, and fail-closed behavior when authority is unavailable.",
+      "responsibleAuthority": "Authorized clock authority owner",
+      "reason": "Production clock authority remains fenced.",
+      "evidenceRoles": [
+        "target-submission",
+        "signed-attestation",
+        "redacted observation files and underlying evidence"
+      ],
+      "requiredTargetChecks": [
+        "cleanup",
+        "clock-authority",
+        "clock-fencing",
+        "restart",
+        "unavailable-authority"
+      ],
+      "localReferences": [
+        "docs/closure/SECURITY_TARGET_HANDOFF.md",
+        "docs/closure/SECURITY_TARGET_HANDOFF.md"
+      ],
+      "governingValidation": "pwsh -File ops/security/Test-TargetSecurityEvidence.ps1 -ManifestPath <directory>/manifest.json",
+      "privacy": "Redacted synthetic observations only. Keep secrets, personal data and original evidence in controlled custody.",
+      "validation": "Verify immutable hashes, source, authority, scope and time. Apply the governing evaluator and scoped validators. Preserve failed observations.",
+      "decision": null
+    },
+    {
+      "gate": "cursor-target",
+      "kind": "target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "acceptance": "Target key custody, rotation, revocation, retained decryption and clock evidence.",
+      "collectionCriteria": "Demonstrate key custody, rotation, revocation, retained decryption, nonce uniqueness and trusted-clock behavior.",
+      "responsibleAuthority": "Deployment security owner",
+      "reason": "Local encryption tests cannot attest deployed key custody.",
+      "evidenceRoles": [
+        "target-submission",
+        "signed-attestation",
+        "redacted observation files and underlying evidence"
+      ],
+      "requiredTargetChecks": [
+        "cleanup",
+        "clock-authority",
+        "cursor-key-custody",
+        "key-rotation",
+        "nonce-uniqueness",
+        "retained-decrypt",
+        "revocation"
+      ],
+      "localReferences": [
+        "docs/closure/SECURITY_TARGET_HANDOFF.md",
+        "docs/closure/SECURITY_TARGET_HANDOFF.md"
+      ],
+      "governingValidation": "pwsh -File ops/closure/Test-SecurityHandoff.ps1 -Directory <directory> -ExpectedEnvironmentId <id>",
+      "privacy": "Redacted synthetic observations only. Keep secrets, personal data and original evidence in controlled custody.",
+      "validation": "Verify immutable hashes, source, authority, scope and time. Apply the governing evaluator and scoped validators. Preserve failed observations.",
+      "decision": null
+    },
+    {
+      "gate": "deployment-configuration",
+      "kind": "target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "acceptance": "Authorized target configuration, secret references, dependency health and proxy evidence.",
+      "collectionCriteria": "Verify the intended artifact, configuration, secret references, dependency health, proxy and clock against the authorized environment.",
+      "responsibleAuthority": "Deployment owner",
+      "reason": "Actual deployment configuration is unverified.",
+      "evidenceRoles": [
+        "target-submission",
+        "signed-attestation",
+        "redacted observation files and underlying evidence"
+      ],
+      "requiredTargetChecks": [
+        "artifact-integrity",
+        "cleanup",
+        "clock",
+        "configuration",
+        "dependency-health",
+        "proxy",
+        "secret-references"
+      ],
+      "localReferences": [
+        "docs/closure/V1_RECOVERY_CLOSURE_DOSSIER.md",
+        "docs/closure/BLOCKER_REGISTER.md"
+      ],
+      "governingValidation": "pwsh -File ops/security/Test-RedactedSecurityConfiguration.ps1 -Path <redacted-config.json>",
+      "privacy": "Redacted synthetic observations only. Keep secrets, personal data and original evidence in controlled custody.",
+      "validation": "Verify immutable hashes, source, authority, scope and time. Apply the governing evaluator and scoped validators. Preserve failed observations.",
+      "decision": null
+    },
+    {
+      "gate": "migration-target",
+      "kind": "target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "acceptance": "Isolated migration ordering, compatibility, backup and application checks.",
+      "collectionCriteria": "Match the reviewed migration catalog and backup hash. Demonstrate compatibility and review irreversible operations in isolation.",
+      "responsibleAuthority": "Authorized environment operator",
+      "reason": "Target migration ordering and compatibility require target evidence.",
+      "evidenceRoles": [
+        "target-submission",
+        "signed-attestation",
+        "redacted observation files and underlying evidence"
+      ],
+      "requiredTargetChecks": [
+        "application-compatibility",
+        "backup-integrity",
+        "cleanup",
+        "irreversible-operations",
+        "migration-compatibility",
+        "migration-order"
+      ],
+      "localReferences": [
+        "docs/closure/V1_RECOVERY_CLOSURE_DOSSIER.md",
+        "docs/closure/BLOCKER_REGISTER.md"
+      ],
+      "governingValidation": "pwsh -File ops/recovery/Test-RecoveryEvidence.ps1 -ManifestPath <manifest>",
+      "privacy": "Redacted synthetic observations only. Keep secrets, personal data and original evidence in controlled custody.",
+      "validation": "Verify immutable hashes, source, authority, scope and time. Apply the governing evaluator and scoped validators. Preserve failed observations.",
+      "decision": null
+    },
+    {
+      "gate": "od07-owner",
+      "kind": "owner",
+      "status": "BLOCKED_OWNER_DECISION",
+      "acceptance": "Explicit OD-07 decision referencing target measurements and approved limits.",
+      "collectionCriteria": "Approve, revise or reject each candidate limit against authenticated target measurements and documented workflow consequences.",
+      "responsibleAuthority": "Owner",
+      "reason": "Owner approved evaluation only, numerical limits remain candidates.",
+      "evidenceRoles": [
+        "signed-attestation",
+        "scoped decision record and referenced evidence"
+      ],
+      "requiredTargetChecks": [],
+      "localReferences": [
+        "docs/closure/V1_RESOURCE_CLOSURE_DOSSIER.md",
+        "docs/closure/resource.md"
+      ],
+      "governingValidation": "python -B ops/readiness/decision_package.py --evaluation <evaluation.json> --output <new-file>",
+      "privacy": "Redacted synthetic observations only. Keep secrets, personal data and original evidence in controlled custody.",
+      "validation": "Verify immutable hashes, source, authority, scope and time. Apply the governing evaluator and scoped validators. Preserve failed observations.",
+      "decision": null
+    },
+    {
+      "gate": "paper-activation",
+      "kind": "authorization",
+      "status": "NOT_AUTHORIZED",
+      "acceptance": "Separate explicit scoped activation authorization after prerequisite gates.",
+      "collectionCriteria": "Record separate explicit activation scope after applicable readiness and security prerequisites. Approval of readiness alone grants no activation.",
+      "responsibleAuthority": "Owner",
+      "reason": "Readiness does not authorize runtime activation.",
+      "evidenceRoles": [
+        "signed-attestation",
+        "explicit authorizedAction and scoped conditions"
+      ],
+      "requiredTargetChecks": [],
+      "localReferences": [
+        "docs/closure/PAPER_OWNER_REVIEW.md",
+        "docs/closure/PAPER_OWNER_REVIEW.md"
+      ],
+      "governingValidation": "python -B ops/readiness/decision_package.py --evaluation <evaluation.json> --output <new-file>",
+      "privacy": "Redacted synthetic observations only. Keep secrets, personal data and original evidence in controlled custody.",
+      "validation": "Verify immutable hashes, source, authority, scope and time. Apply the governing evaluator and scoped validators. Preserve failed observations.",
+      "decision": null
+    },
+    {
+      "gate": "paper-history",
+      "kind": "provenance",
+      "status": "NOT_SATISFIED",
+      "acceptance": "Authentic original bytes matching recorded SHA-256, or formally disposition limitation.",
+      "collectionCriteria": "Supply original bytes matching the recorded seventh hash with custody evidence. Record any limitation disposition separately.",
+      "responsibleAuthority": "Evidence custodian",
+      "reason": "Seventh historical hash has no matching available snapshot.",
+      "evidenceRoles": [
+        "historical-snapshot",
+        "custody and source record"
+      ],
+      "requiredTargetChecks": [],
+      "localReferences": [
+        "docs/closure/PAPER_OWNER_REVIEW.md",
+        "docs/closure/BLOCKER_REGISTER.md"
+      ],
+      "governingValidation": "python -B ops/verification/search-paper-provenance.py",
+      "privacy": "Redacted synthetic observations only. Keep secrets, personal data and original evidence in controlled custody.",
+      "validation": "Verify immutable hashes, source, authority, scope and time. Apply the governing evaluator and scoped validators. Preserve failed observations.",
+      "decision": null
+    },
+    {
+      "gate": "paper-owner",
+      "kind": "owner",
+      "status": "BLOCKED_OWNER_DECISION",
+      "acceptance": "Criterion-by-criterion readiness decision with evidence references.",
+      "collectionCriteria": "Assess each OD-PAPER-05 readiness criterion and record a scoped disposition with unresolved conditions.",
+      "responsibleAuthority": "Owner",
+      "reason": "OD-PAPER-05 requires owner readiness disposition.",
+      "evidenceRoles": [
+        "signed-attestation",
+        "scoped decision record and referenced evidence"
+      ],
+      "requiredTargetChecks": [],
+      "localReferences": [
+        "docs/closure/PAPER_OWNER_REVIEW.md",
+        "docs/closure/PAPER_OWNER_REVIEW.md"
+      ],
+      "governingValidation": "python -B ops/readiness/decision_package.py --evaluation <evaluation.json> --output <new-file>",
+      "privacy": "Redacted synthetic observations only. Keep secrets, personal data and original evidence in controlled custody.",
+      "validation": "Verify immutable hashes, source, authority, scope and time. Apply the governing evaluator and scoped validators. Preserve failed observations.",
+      "decision": null
+    },
+    {
+      "gate": "proxy-target",
+      "kind": "target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "acceptance": "Reviewed trusted peers, sanitized headers, denied direct access and correlated request path.",
+      "collectionCriteria": "Verify trusted peers, forwarded-header sanitization, denied direct access and correlated request paths in the authorized network.",
+      "responsibleAuthority": "Deployment security owner",
+      "reason": "Actual trusted network path needs target observations.",
+      "evidenceRoles": [
+        "target-submission",
+        "signed-attestation",
+        "redacted observation files and underlying evidence"
+      ],
+      "requiredTargetChecks": [
+        "cleanup",
+        "direct-access",
+        "header-sanitization",
+        "proxy-peers",
+        "request-path"
+      ],
+      "localReferences": [
+        "docs/closure/SECURITY_TARGET_HANDOFF.md",
+        "docs/closure/SECURITY_TARGET_HANDOFF.md"
+      ],
+      "governingValidation": "pwsh -File ops/closure/Test-SecurityHandoff.ps1 -Directory <directory> -ExpectedEnvironmentId <id>",
+      "privacy": "Redacted synthetic observations only. Keep secrets, personal data and original evidence in controlled custody.",
+      "validation": "Verify immutable hashes, source, authority, scope and time. Apply the governing evaluator and scoped validators. Preserve failed observations.",
+      "decision": null
+    },
+    {
+      "gate": "recovery-target",
+      "kind": "target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "acceptance": "Isolated restore, integrity, RPO/RTO, monitoring and cleanup evidence.",
+      "collectionCriteria": "Verify isolated restore, integrity, schema, data, ownership, privileges and measured RPO/RTO against approved objectives.",
+      "responsibleAuthority": "Authorized environment operator",
+      "reason": "Disposable restore cannot establish target recovery objectives.",
+      "evidenceRoles": [
+        "target-submission",
+        "signed-attestation",
+        "redacted observation files and underlying evidence"
+      ],
+      "requiredTargetChecks": [
+        "backup-integrity",
+        "cleanup",
+        "data",
+        "migration-history",
+        "ownership",
+        "privileges",
+        "restore",
+        "rpo-rto",
+        "schema"
+      ],
+      "localReferences": [
+        "docs/closure/V1_RECOVERY_CLOSURE_DOSSIER.md",
+        "docs/CROSS_CLUSTER_RECOVERY_PROCEDURE.md"
+      ],
+      "governingValidation": "pwsh -File ops/recovery/Test-RecoveryEvidence.ps1 -ManifestPath <manifest>",
+      "privacy": "Redacted synthetic observations only. Keep secrets, personal data and original evidence in controlled custody.",
+      "validation": "Verify immutable hashes, source, authority, scope and time. Apply the governing evaluator and scoped validators. Preserve failed observations.",
+      "decision": null
+    },
+    {
+      "gate": "release",
+      "kind": "authorization",
+      "status": "NOT_AUTHORIZED",
+      "acceptance": "All applicable gates passed and explicit release decision.",
+      "collectionCriteria": "Record a separate explicit release decision after every applicable prerequisite is satisfied.",
+      "responsibleAuthority": "Owner",
+      "reason": "Release requires separate authorization after prerequisites.",
+      "evidenceRoles": [
+        "signed-attestation",
+        "explicit authorizedAction and scoped conditions"
+      ],
+      "requiredTargetChecks": [],
+      "localReferences": [
+        "docs/V1_ACCEPTANCE_MODEL.md",
+        "docs/RELEASE_CRITERIA.md"
+      ],
+      "governingValidation": "python -B ops/readiness/evaluate.py --output <new-directory>",
+      "privacy": "Redacted synthetic observations only. Keep secrets, personal data and original evidence in controlled custody.",
+      "validation": "Verify immutable hashes, source, authority, scope and time. Apply the governing evaluator and scoped validators. Preserve failed observations.",
+      "decision": null
+    },
+    {
+      "gate": "resource-policy-comparison",
+      "kind": "resource-policy",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "acceptance": "Authenticated target measurements and approved limits with comparison.",
+      "collectionCriteria": "Compare authenticated target measurements with separately approved OD-07 limits using the resource comparison validator.",
+      "responsibleAuthority": "Owner and environment operator",
+      "reason": "Approved limits and representative measurements are required.",
+      "evidenceRoles": [
+        "resource-manifest",
+        "approved-limits",
+        "target-attestation",
+        "limit-attestation"
+      ],
+      "requiredTargetChecks": [],
+      "localReferences": [
+        "docs/closure/V1_RESOURCE_CLOSURE_DOSSIER.md",
+        "docs/closure/BLOCKER_REGISTER.md"
+      ],
+      "governingValidation": "python -B ops/readiness/evaluate_resource_limits.py --help",
+      "privacy": "Redacted synthetic observations only. Keep secrets, personal data and original evidence in controlled custody.",
+      "validation": "Verify immutable hashes, source, authority, scope and time. Apply the governing evaluator and scoped validators. Preserve failed observations.",
+      "decision": null
+    },
+    {
+      "gate": "resource-target",
+      "kind": "target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "acceptance": "Representative target identity, workload, resource accounting and correctness evidence.",
+      "collectionCriteria": "Measure representative CSV and PDF workloads sequentially and concurrently, verify correctness and record memory accounting and cleanup.",
+      "responsibleAuthority": "Authorized environment operator",
+      "reason": "Local 1 GiB measurements cannot establish target capacity.",
+      "evidenceRoles": [
+        "target-submission",
+        "signed-attestation",
+        "redacted observation files and underlying evidence"
+      ],
+      "requiredTargetChecks": [
+        "cleanup",
+        "correctness",
+        "csv-concurrent",
+        "csv-sequential",
+        "fingerprints",
+        "memory",
+        "pdf-concurrent",
+        "pdf-sequential"
+      ],
+      "localReferences": [
+        "docs/closure/resource.md",
+        "docs/closure/resource.md"
+      ],
+      "governingValidation": "python -B ops/closure-resource/validate.py <directory>/manifest.json",
+      "privacy": "Redacted synthetic observations only. Keep secrets, personal data and original evidence in controlled custody.",
+      "validation": "Verify immutable hashes, source, authority, scope and time. Apply the governing evaluator and scoped validators. Preserve failed observations.",
+      "decision": null
+    },
+    {
+      "gate": "rollback-target",
+      "kind": "target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "acceptance": "Isolated restore or rollback, irreversible-operation review and recovery objectives.",
+      "collectionCriteria": "Demonstrate isolated recovery and rollback readiness, review irreversible operations and compare measured recovery with objectives.",
+      "responsibleAuthority": "Authorized environment operator",
+      "reason": "Target rollback and irreversible operations require authorized exercise.",
+      "evidenceRoles": [
+        "target-submission",
+        "signed-attestation",
+        "redacted observation files and underlying evidence"
+      ],
+      "requiredTargetChecks": [
+        "cleanup",
+        "irreversible-operations",
+        "monitoring",
+        "restore",
+        "rollback-readiness",
+        "rpo-rto"
+      ],
+      "localReferences": [
+        "docs/closure/V1_RECOVERY_CLOSURE_DOSSIER.md",
+        "docs/closure/BLOCKER_REGISTER.md"
+      ],
+      "governingValidation": "pwsh -File ops/recovery/Test-RecoveryEvidence.ps1 -ManifestPath <manifest>",
+      "privacy": "Redacted synthetic observations only. Keep secrets, personal data and original evidence in controlled custody.",
+      "validation": "Verify immutable hashes, source, authority, scope and time. Apply the governing evaluator and scoped validators. Preserve failed observations.",
+      "decision": null
+    },
+    {
+      "gate": "security-target",
+      "kind": "target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "acceptance": "Redacted target security behavior, custody and internal findings disposition.",
+      "collectionCriteria": "Verify scoped authentication, session, CSRF, ownership, rate limits, redaction, privileges, key custody and findings disposition.",
+      "responsibleAuthority": "Deployment security owner",
+      "reason": "Local tests cannot attest target security behavior.",
+      "evidenceRoles": [
+        "target-submission",
+        "signed-attestation",
+        "redacted observation files and underlying evidence"
+      ],
+      "requiredTargetChecks": [
+        "authentication-session",
+        "cleanup",
+        "csrf-origin",
+        "database-privileges",
+        "findings-disposition",
+        "key-custody",
+        "key-rotation",
+        "ownership",
+        "rate-limits",
+        "redaction",
+        "reset-verification"
+      ],
+      "localReferences": [
+        "docs/closure/SECURITY_TARGET_HANDOFF.md",
+        "docs/closure/SECURITY_TARGET_HANDOFF.md"
+      ],
+      "governingValidation": "python -B ops/closure/validate-security-review.py <review.json> --environment <id>",
+      "privacy": "Redacted synthetic observations only. Keep secrets, personal data and original evidence in controlled custody.",
+      "validation": "Verify immutable hashes, source, authority, scope and time. Apply the governing evaluator and scoped validators. Preserve failed observations.",
+      "decision": null
+    },
+    {
+      "gate": "shared-assistance",
+      "kind": "authorization",
+      "status": "NOT_AUTHORIZED",
+      "acceptance": "Explicit scope and resource contracts, then implement and verify.",
+      "collectionCriteria": "Record explicit studio scope, versioned templates, bounded suggestions, confirmation and resource contracts before implementation.",
+      "responsibleAuthority": "Owner",
+      "reason": "Shared suggestions and templates lack scoped authorization.",
+      "evidenceRoles": [
+        "signed-attestation",
+        "explicit authorizedAction and scoped conditions"
+      ],
+      "requiredTargetChecks": [],
+      "localReferences": [
+        "docs/closure/V1_PAPER_SHARED_CLOSURE_DOSSIER.md",
+        "docs/closure/BLOCKER_REGISTER.md"
+      ],
+      "governingValidation": "python -B ops/readiness/decision_package.py --evaluation <evaluation.json> --output <new-file>",
+      "privacy": "Redacted synthetic observations only. Keep secrets, personal data and original evidence in controlled custody.",
+      "validation": "Verify immutable hashes, source, authority, scope and time. Apply the governing evaluator and scoped validators. Preserve failed observations.",
+      "decision": null
+    },
+    {
+      "gate": "shared-workflow",
+      "kind": "authorization",
+      "status": "NOT_AUTHORIZED",
+      "acceptance": "Scoped authorization followed by implementation and workflow tests.",
+      "collectionCriteria": "Record scoped authorization for revision recovery and deletion, including concurrency, receipts and irreversible deletion policy.",
+      "responsibleAuthority": "Owner",
+      "reason": "Shared recovery and deletion remain separately gated.",
+      "evidenceRoles": [
+        "signed-attestation",
+        "explicit authorizedAction and scoped conditions"
+      ],
+      "requiredTargetChecks": [],
+      "localReferences": [
+        "docs/closure/V1_PAPER_SHARED_CLOSURE_DOSSIER.md",
+        "docs/closure/BLOCKER_REGISTER.md"
+      ],
+      "governingValidation": "python -B ops/readiness/decision_package.py --evaluation <evaluation.json> --output <new-file>",
+      "privacy": "Redacted synthetic observations only. Keep secrets, personal data and original evidence in controlled custody.",
+      "validation": "Verify immutable hashes, source, authority, scope and time. Apply the governing evaluator and scoped validators. Preserve failed observations.",
+      "decision": null
+    },
+    {
+      "gate": "visual-owner",
+      "kind": "owner",
+      "status": "BLOCKED_OWNER_DECISION",
+      "acceptance": "Build-bound visual review with explicit disposition and unresolved findings.",
+      "collectionCriteria": "Review build-bound implemented states against MVR-VIS-02 and record item dispositions, findings and gaps.",
+      "responsibleAuthority": "Owner",
+      "reason": "Subjective implemented-state owner disposition is explicitly reserved.",
+      "evidenceRoles": [
+        "signed-attestation",
+        "scoped decision record and referenced evidence"
+      ],
+      "requiredTargetChecks": [],
+      "localReferences": [
+        "docs/closure/V1_VISUAL_CLOSURE_DOSSIER.md",
+        "docs/closure/visual-review.md"
+      ],
+      "governingValidation": "python -B docs/closure/visual-verify.py",
+      "privacy": "Redacted synthetic observations only. Keep secrets, personal data and original evidence in controlled custody.",
+      "validation": "Verify immutable hashes, source, authority, scope and time. Apply the governing evaluator and scoped validators. Preserve failed observations.",
+      "decision": null
+    }
+  ]
+}

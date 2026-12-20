@@ -1,0 +1,6 @@
+{
+  "command": "mvn -B dependency:tree",
+  "startUtc": "2026-12-19T06:58:48.0873596Z",
+  "endUtc": "2026-12-19T06:59:06.5985950Z",
+  "exitCode": 0
+}

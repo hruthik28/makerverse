@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "evidenceId": null,
+  "gate": null,
+  "sourceIdentity": null,
+  "environmentId": null,
+  "authorityReference": null,
+  "authorizationReference": null,
+  "observedAt": null,
+  "receivedAt": null,
+  "supersedesManifestSha256": null,
+  "artifacts": []
+}

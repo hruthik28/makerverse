@@ -1,0 +1,4 @@
+record,id,part,color,x,y,z,rotation,stage,bounds_min_x,bounds_min_y,bounds_min_z,bounds_max_x,bounds_max_y,bounds_max_z,required,available,inventoryState
+placement,a,unit,red,0,0,0,0,1,0,0,0,1,1,1,,,
+placement,b,unit,red,0,0,0,0,1,0,0,0,1,1,1,,,
+bom,,unit,red,,,,,,,,,,,,2,UNKNOWN,UNKNOWN

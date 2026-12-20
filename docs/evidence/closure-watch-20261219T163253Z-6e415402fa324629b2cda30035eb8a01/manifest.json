@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "scope": "offline-closure-watch",
+  "sourceIdentity": "source-set-sha256:fd05df240f592a5674e2431adfa4d3bf6cd63bd722051d36b4dca7630ee07c98",
+  "createdAt": "2026-12-19T16:32:53.602906+00:00",
+  "artifacts": [
+    {
+      "path": "canonical-verification.log",
+      "bytes": 338,
+      "sha256": "95712a52614ddb47de39ff03e67e40a7cffaae6e6a400c5375cffeffe92f71c1"
+    },
+    {
+      "path": "checks/configuration.log",
+      "bytes": 75,
+      "sha256": "93bc60d28ef5c7b02441f2a9cec1ef215ec1a503442e74012d46689f088f2ea2"
+    },
+    {
+      "path": "checks/evaluator.log",
+      "bytes": 117,
+      "sha256": "b903d06ca0be04f7945f848f02c0f1e0fe5bcd26ae92e1535f55f0f97c7061b9"
+    },
+    {
+      "path": "checks/handoff.log",
+      "bytes": 425,
+      "sha256": "0bb64f8c7bdeb130b332c1140416c56a231f5b007b8a5fe4a22528b3ec532389"
+    },
+    {
+      "path": "checks/intake.log",
+      "bytes": 131,
+      "sha256": "257e354c9fc377e67b675c134dc95c1d3dd36b62b2290e4799e65166d492a339"
+    },
+    {
+      "path": "checks/migration-catalog.log",
+      "bytes": 917,
+      "sha256": "d489f22c1b15164341d7d6c5e1e184351b067d652347fceb401f760399e14cf4"
+    },
+    {
+      "path": "checks/recovery.log",
+      "bytes": 57,
+      "sha256": "bc68923b20320b8cb8cd40d132a8db91dbd51dc8c8f9edf23d185d72da6f7cf5"
+    },
+    {
+      "path": "checks/resource.log",
+      "bytes": 105,
+      "sha256": "208f59189098d05afad139874db45d26de1c8a630dd502b60b6ed452ca32903c"
+    },
+    {
+      "path": "checks/security.log",
+      "bytes": 69,
+      "sha256": "0cf40a3f9758738787c8ad42bce34c64b741b7d6f4a1e99b28fd26d4e3cd6eaf"
+    },
+    {
+      "path": "checks/target.log",
+      "bytes": 106,
+      "sha256": "38152eb7683a54298e71a18c493b73c71d7f8e62fe5730a40112d42167e40df9"
+    },
+    {
+      "path": "report.json",
+      "bytes": 32417,
+      "sha256": "bea5291ead95fd3b27fcf54a42d88b9c3ba95ea48530b37228e767a8fc0d3c9b"
+    },
+    {
+      "path": "report.md",
+      "bytes": 4057,
+      "sha256": "0e0a8f9b95c58d4d3438ffc1c13d8d564f2cb329b63255d29851418f359c33e7"
+    },
+    {
+      "path": "tools/closure_watch.py",
+      "bytes": 27802,
+      "sha256": "931ac1ef84073c74a84e14be72000622fcec591e11982d3fa9b78fddf69b1a5b"
+    },
+    {
+      "path": "tools/inspect_accessibility.py",
+      "bytes": 4543,
+      "sha256": "20a3d9a0b0b16a301af29ac813cb972277bd9630ebb991f23cb2a33a99589096"
+    },
+    {
+      "path": "tools/scoped_evaluation.py",
+      "bytes": 1866,
+      "sha256": "ed00d72f06adb6d5842d358f85ef1d13030b980cf32fcbff7059cf758691ed6b"
+    },
+    {
+      "path": "tools/verify_watch.py",
+      "bytes": 5156,
+      "sha256": "4924294f3135cd7718a4ba141bfeaada2db92ae75c3885aa721aa499fdd57b0c"
+    }
+  ]
+}

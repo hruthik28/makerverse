@@ -1,0 +1,58 @@
+[
+  {
+    "path": "backend/src/main/java/com/makerverse/paper/PaperDesignDerivation.java",
+    "historicalManifest": "docs/evidence/paper-final-20261218/manifest.json",
+    "historicalSha256": "ffe1a41bc28c7dd60ef70c579205ea1c4daf016a0c66fda560ceca05c6705752",
+    "currentSha256": "3c7a58e326ed9e81af63836f56997c99f83554b16cca3d92483ef44a3acda7f4",
+    "laterSha256": "3c7a58e326ed9e81af63836f56997c99f83554b16cca3d92483ef44a3acda7f4",
+    "classification": "expected-historical-source-evolution"
+  },
+  {
+    "path": "backend/src/main/java/com/makerverse/paper/PaperPdfExport.java",
+    "historicalManifest": "docs/evidence/paper-final-20261218/manifest.json",
+    "historicalSha256": "90ee8759eae0f29ba99a3f5699ca475a91d739341ccb910988ccab8c7e263e0c",
+    "currentSha256": "b7fbb072e48480673743a4025e6279c825f0bb56a9ecdb734edb2d1333e0d677",
+    "laterSha256": "b7fbb072e48480673743a4025e6279c825f0bb56a9ecdb734edb2d1333e0d677",
+    "classification": "expected-historical-source-evolution"
+  },
+  {
+    "path": "backend/src/main/java/com/makerverse/paper/PaperSvgZipExport.java",
+    "historicalManifest": "docs/evidence/paper-final-20261218/manifest.json",
+    "historicalSha256": "261f926a7283d5caccd9198c3cc3d8691a322efcaf8098ca0f802db3275fde24",
+    "currentSha256": "b2ef085ce088daf380a2280b22b2fb6ea1440d400c9ed127f5dfdd60bc446b80",
+    "laterSha256": "b2ef085ce088daf380a2280b22b2fb6ea1440d400c9ed127f5dfdd60bc446b80",
+    "classification": "expected-historical-source-evolution"
+  },
+  {
+    "path": "backend/src/test/java/com/makerverse/paper/PaperDesignDerivationTest.java",
+    "historicalManifest": "docs/evidence/paper-final-20261218/manifest.json",
+    "historicalSha256": "16b084aec403fd3acefc3946bf12b0b17de2817d9eba3d95bfae2b88a7423b0c",
+    "currentSha256": "4a9aecef04c847eecca7bb85b17840b7a21a230cd8da646f5ce3e52c28afde97",
+    "laterSha256": "4a9aecef04c847eecca7bb85b17840b7a21a230cd8da646f5ce3e52c28afde97",
+    "classification": "expected-historical-source-evolution"
+  },
+  {
+    "path": "backend/src/test/java/com/makerverse/paper/PaperPdfExportTest.java",
+    "historicalManifest": "docs/evidence/paper-final-20261218/manifest.json",
+    "historicalSha256": "a9a3baa06e6002f5258aeddc8f6d9ffd327727d68697aa059efc21e6dfa966e7",
+    "currentSha256": "8c8df53b9cbb73877b18053c12d9425be251348130be5066af351a9243ecdeb1",
+    "laterSha256": "8c8df53b9cbb73877b18053c12d9425be251348130be5066af351a9243ecdeb1",
+    "classification": "expected-historical-source-evolution"
+  },
+  {
+    "path": "backend/src/test/java/com/makerverse/paper/PaperSvgZipExportTest.java",
+    "historicalManifest": "docs/evidence/paper-final-20261218/manifest.json",
+    "historicalSha256": "13523f31b286593b2a0673d918709e280a6a1d0c8b67e408c27fd31ec07a4191",
+    "currentSha256": "a46aa92e6f3edb45c4459d5b0dfd30d353a89adcf777b19ccdd2c0fbb548cf2d",
+    "laterSha256": "a46aa92e6f3edb45c4459d5b0dfd30d353a89adcf777b19ccdd2c0fbb548cf2d",
+    "classification": "expected-historical-source-evolution"
+  },
+  {
+    "path": "backend/src/test/java/com/makerverse/platform/projects/PaperProjectPersistencePostgresIntegrationTest.java",
+    "historicalManifest": "docs/evidence/paper-final-20261218/manifest.json",
+    "historicalSha256": "3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+    "currentSha256": "3ea286d269388dca487c4ba22e465ebf9cc4f7d93dc600830108db1991cda4bd",
+    "laterSha256": null,
+    "classification": "missing-historical-source-snapshot"
+  }
+]

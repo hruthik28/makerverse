@@ -1,0 +1,15 @@
+
+
+
+
+Running 7 tests using 1 worker
+
+
+[1/7] tests\prototype.spec.ts:43:1 › dashboard filters sample projects and creates a local project in a chosen studio
+[2/7] tests\prototype.spec.ts:71:1 › studio workspace navigation keeps sample content explicitly nonfunctional
+[3/7] tests\prototype.spec.ts:101:1 › tablet and small-screen workspace retain a readable canvas and reachable inspector
+[4/7] tests\prototype.spec.ts:155:1 › keyboard focus is visible and key text/control colors meet 4.5:1 contrast
+[5/7] tests\prototype.spec.ts:215:1 › keyboard-only project creation reaches, selects, and submits the studio form
+[6/7] tests\prototype.spec.ts:253:1 › keyboard-only delete confirmation supports Escape and restores trigger focus
+[7/7] tests\prototype.spec.ts:283:1 › primary prototype routes produce no browser console or page errors
+  7 passed (6.7s)

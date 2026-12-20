@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="190.000mm" height="190.603mm" viewBox="0 0 190.000 190.603">
+<title>tri-prism-80x50x43 experimental net</title>
+<g fill="none" stroke="#111" stroke-width="0.35">
+<polygon points="20.000,135.301 70.000,135.301 70.000,55.301 20.000,55.301 "/>
+<polygon points="70.000,135.301 120.000,135.301 120.000,55.301 70.000,55.301 "/>
+<polygon points="120.000,135.301 170.000,135.301 170.000,55.301 120.000,55.301 "/>
+<polygon points="20.000,135.301 70.000,135.301 45.000,178.603 "/>
+<polygon points="170.000,55.301 120.000,55.301 145.000,12.000 "/>
+</g><g class="candidate-folds" fill="none" stroke="#167" stroke-dasharray="2 1" stroke-width="0.3">
+<line data-fold="side-base:E:side-right:W" x1="70.000" y1="135.301" x2="70.000" y2="55.301"/>
+<line data-fold="side-right:E:side-left:W" x1="120.000" y1="135.301" x2="120.000" y2="55.301"/>
+<line data-fold="end-a:A:side-base:S" x1="20.000" y1="135.301" x2="70.000" y2="135.301"/>
+<line data-fold="end-b:A:side-left:N" x1="170.000" y1="55.301" x2="120.000" y2="55.301"/>
+</g><g class="candidate-tabs" fill="#d9e8ff" stroke="#245" stroke-dasharray="1 0.6" stroke-width="0.25">
+<polygon data-face="side-base" data-edge="N" points="70.000,55.301 20.000,55.301 28.000,47.301 62.000,47.301 "/>
+<polygon data-face="side-base" data-edge="W" points="20.000,55.301 20.000,135.301 12.000,127.301 12.000,63.301 "/>
+<polygon data-face="side-right" data-edge="S" points="70.000,135.301 120.000,135.301 112.000,143.301 78.000,143.301 "/>
+<polygon data-face="side-right" data-edge="N" points="120.000,55.301 70.000,55.301 78.000,47.301 112.000,47.301 "/>
+<polygon data-face="side-left" data-edge="S" points="120.000,135.301 170.000,135.301 162.000,143.301 128.000,143.301 "/>
+<polygon data-face="side-left" data-edge="E" points="170.000,135.301 170.000,55.301 178.000,63.301 178.000,127.301 "/>
+<polygon data-face="end-a" data-edge="B" points="70.000,135.301 45.000,178.603 55.928,175.674 72.928,146.229 "/>
+<polygon data-face="end-a" data-edge="C" points="45.000,178.603 20.000,135.301 17.072,146.229 34.072,175.674 "/>
+<polygon data-face="end-b" data-edge="B" points="120.000,55.301 145.000,12.000 134.072,14.928 117.072,44.373 "/>
+<polygon data-face="end-b" data-edge="C" points="145.000,12.000 170.000,55.301 172.928,44.373 155.928,14.928 "/>
+</g><g font-family="sans-serif" font-size="3" fill="#111">
+<text x="45.000" y="95.301">side-base</text>
+<text x="95.000" y="95.301">side-right</text>
+<text x="145.000" y="95.301">side-left</text>
+<text x="45.000" y="156.952">end-a</text>
+<text x="145.000" y="33.651">end-b</text>
+</g>
+<!-- folds=4 tabs=10 tabDepthMm=candidate-8 -->
+</svg>

@@ -1,0 +1,1035 @@
+{
+  "sourceIdentity": "source-set-sha256:31c08feff52bc4a681453d22641c652bb588970b5f26517e39ee3562cbc055c2",
+  "historicalEvaluation": {
+    "path": "docs/evidence/external-closure-0e1da9ecdcda453ca6b740c22caaee02/evaluation/evaluation.json",
+    "sha256": "e48219f37709cc90961afd2b647c9ab4ffa623305e417fd1eb37a0daf832c411"
+  },
+  "currentEvaluation": {
+    "path": "docs/evidence/post-qa-reconciliation-20261219T140054Z/preflight/evaluation.json",
+    "sha256": "bd2c55bc00b24bf70430751ef551127f396f2b55177199ca54291e916291906f"
+  },
+  "formalTransitions": [],
+  "evaluatorStatusDifferences": [
+    "book-binding-cover-and-fit",
+    "book-saved-revision-and-exports",
+    "book-sizes-page-counts-and-signatures",
+    "brick-catalogue-placements-and-connection-rules",
+    "brick-inventory-instructions-and-preview",
+    "brick-saved-identity-history-and-exports",
+    "cursor-and-key-lifecycle",
+    "evidence-and-release",
+    "limits-and-load",
+    "paper-cuts-folds-labels-and-instructions",
+    "paper-four-families-dimensions-and-topology",
+    "paper-pdf-and-svg-zip",
+    "paper-persistence-and-security",
+    "paper-save-and-canonical-identity",
+    "paper-sheet-fit-and-estimates",
+    "password-csrf-and-authorization",
+    "project-revisions-and-recovery",
+    "proxy-trust-and-secret-redaction",
+    "registration-verification-and-reset",
+    "responsive-and-accessible-workflows",
+    "schema-and-recovery"
+  ],
+  "gates": [
+    {
+      "id": "book-binding-cover-and-fit",
+      "requirement": "Book binding, cover and fit",
+      "kind": "local",
+      "historicalStatus": "PASS_LOCAL",
+      "currentEvaluatorStatus": "FAILED",
+      "reason": "Pinned regression belongs to an older source identity. The QA campaign provides supplementary evidence but lacks an accepted complete, source-stable regression record.",
+      "qaSupplement": {
+        "manifest": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/manifest.json",
+          "sha256": "6dd72651decf49a366c6bd2d7db02d4a0a1348f42b518be3699ee62ee1ac2d06"
+        },
+        "runRecord": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/run-record.json",
+          "sha256": "bafbfcd2adf28cab92ecf4b958dfd90938e5b6fe0d10c60ceb90bba35b15bcfc"
+        },
+        "regressionLog": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/logs/full-e2e.log",
+          "sha256": "0190e334b6e864e7ac9d360a9c5e775aae9c486ac344773e545a1f60b8d37512"
+        },
+        "scope": "Local studio calculations and applicable saved workflows",
+        "authority": "Supplementary only"
+      },
+      "dependencies": []
+    },
+    {
+      "id": "book-saved-revision-and-exports",
+      "requirement": "Book saved revision and exports",
+      "kind": "local",
+      "historicalStatus": "PASS_LOCAL",
+      "currentEvaluatorStatus": "FAILED",
+      "reason": "Pinned regression belongs to an older source identity. The QA campaign provides supplementary evidence but lacks an accepted complete, source-stable regression record.",
+      "qaSupplement": {
+        "manifest": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/manifest.json",
+          "sha256": "6dd72651decf49a366c6bd2d7db02d4a0a1348f42b518be3699ee62ee1ac2d06"
+        },
+        "runRecord": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/run-record.json",
+          "sha256": "bafbfcd2adf28cab92ecf4b958dfd90938e5b6fe0d10c60ceb90bba35b15bcfc"
+        },
+        "regressionLog": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/logs/full-e2e.log",
+          "sha256": "0190e334b6e864e7ac9d360a9c5e775aae9c486ac344773e545a1f60b8d37512"
+        },
+        "scope": "Local studio calculations and applicable saved workflows",
+        "authority": "Supplementary only"
+      },
+      "dependencies": []
+    },
+    {
+      "id": "book-sizes-page-counts-and-signatures",
+      "requirement": "Book sizes, page counts and signatures",
+      "kind": "local",
+      "historicalStatus": "PASS_LOCAL",
+      "currentEvaluatorStatus": "FAILED",
+      "reason": "Pinned regression belongs to an older source identity. The QA campaign provides supplementary evidence but lacks an accepted complete, source-stable regression record.",
+      "qaSupplement": {
+        "manifest": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/manifest.json",
+          "sha256": "6dd72651decf49a366c6bd2d7db02d4a0a1348f42b518be3699ee62ee1ac2d06"
+        },
+        "runRecord": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/run-record.json",
+          "sha256": "bafbfcd2adf28cab92ecf4b958dfd90938e5b6fe0d10c60ceb90bba35b15bcfc"
+        },
+        "regressionLog": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/logs/full-e2e.log",
+          "sha256": "0190e334b6e864e7ac9d360a9c5e775aae9c486ac344773e545a1f60b8d37512"
+        },
+        "scope": "Local studio calculations and applicable saved workflows",
+        "authority": "Supplementary only"
+      },
+      "dependencies": []
+    },
+    {
+      "id": "brick-catalogue-placements-and-connection-rules",
+      "requirement": "Brick catalogue, placements and connection rules",
+      "kind": "local",
+      "historicalStatus": "PASS_LOCAL",
+      "currentEvaluatorStatus": "FAILED",
+      "reason": "Pinned regression belongs to an older source identity. The QA campaign provides supplementary evidence but lacks an accepted complete, source-stable regression record.",
+      "qaSupplement": {
+        "manifest": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/manifest.json",
+          "sha256": "6dd72651decf49a366c6bd2d7db02d4a0a1348f42b518be3699ee62ee1ac2d06"
+        },
+        "runRecord": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/run-record.json",
+          "sha256": "bafbfcd2adf28cab92ecf4b958dfd90938e5b6fe0d10c60ceb90bba35b15bcfc"
+        },
+        "regressionLog": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/logs/full-e2e.log",
+          "sha256": "0190e334b6e864e7ac9d360a9c5e775aae9c486ac344773e545a1f60b8d37512"
+        },
+        "scope": "Local studio calculations and applicable saved workflows",
+        "authority": "Supplementary only"
+      },
+      "dependencies": []
+    },
+    {
+      "id": "brick-inventory-instructions-and-preview",
+      "requirement": "Brick inventory, instructions and preview",
+      "kind": "local",
+      "historicalStatus": "PASS_LOCAL",
+      "currentEvaluatorStatus": "FAILED",
+      "reason": "Pinned regression belongs to an older source identity. The QA campaign provides supplementary evidence but lacks an accepted complete, source-stable regression record.",
+      "qaSupplement": {
+        "manifest": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/manifest.json",
+          "sha256": "6dd72651decf49a366c6bd2d7db02d4a0a1348f42b518be3699ee62ee1ac2d06"
+        },
+        "runRecord": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/run-record.json",
+          "sha256": "bafbfcd2adf28cab92ecf4b958dfd90938e5b6fe0d10c60ceb90bba35b15bcfc"
+        },
+        "regressionLog": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/logs/full-e2e.log",
+          "sha256": "0190e334b6e864e7ac9d360a9c5e775aae9c486ac344773e545a1f60b8d37512"
+        },
+        "scope": "Local studio calculations and applicable saved workflows",
+        "authority": "Supplementary only"
+      },
+      "dependencies": []
+    },
+    {
+      "id": "brick-saved-identity-history-and-exports",
+      "requirement": "Brick saved identity, history and exports",
+      "kind": "local",
+      "historicalStatus": "PASS_LOCAL",
+      "currentEvaluatorStatus": "FAILED",
+      "reason": "Pinned regression belongs to an older source identity. The QA campaign provides supplementary evidence but lacks an accepted complete, source-stable regression record.",
+      "qaSupplement": {
+        "manifest": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/manifest.json",
+          "sha256": "6dd72651decf49a366c6bd2d7db02d4a0a1348f42b518be3699ee62ee1ac2d06"
+        },
+        "runRecord": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/run-record.json",
+          "sha256": "bafbfcd2adf28cab92ecf4b958dfd90938e5b6fe0d10c60ceb90bba35b15bcfc"
+        },
+        "regressionLog": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/logs/full-e2e.log",
+          "sha256": "0190e334b6e864e7ac9d360a9c5e775aae9c486ac344773e545a1f60b8d37512"
+        },
+        "scope": "Local studio calculations and applicable saved workflows",
+        "authority": "Supplementary only"
+      },
+      "dependencies": []
+    },
+    {
+      "id": "clock-target",
+      "requirement": "Provide approved clock lineage, fencing and restart evidence.",
+      "kind": "target",
+      "historicalStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "currentEvaluatorStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "reason": "Provide approved clock lineage, fencing and restart evidence.",
+      "qaSupplement": null,
+      "dependencies": []
+    },
+    {
+      "id": "cursor-and-key-lifecycle",
+      "requirement": "Cursor and key lifecycle",
+      "kind": "local",
+      "historicalStatus": "PASS_LOCAL",
+      "currentEvaluatorStatus": "FAILED",
+      "reason": "Pinned regression belongs to an older source identity. The QA campaign provides supplementary evidence but lacks an accepted complete, source-stable regression record.",
+      "qaSupplement": {
+        "manifest": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/manifest.json",
+          "sha256": "6dd72651decf49a366c6bd2d7db02d4a0a1348f42b518be3699ee62ee1ac2d06"
+        },
+        "runRecord": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/run-record.json",
+          "sha256": "bafbfcd2adf28cab92ecf4b958dfd90938e5b6fe0d10c60ceb90bba35b15bcfc"
+        },
+        "regressionLog": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/logs/full-e2e.log",
+          "sha256": "0190e334b6e864e7ac9d360a9c5e775aae9c486ac344773e545a1f60b8d37512"
+        },
+        "scope": "Local regression and scoped QA checks only",
+        "authority": "Supplementary only"
+      },
+      "dependencies": []
+    },
+    {
+      "id": "cursor-target",
+      "requirement": "Provide target cursor key custody, rotation, revocation and clock evidence.",
+      "kind": "target",
+      "historicalStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "currentEvaluatorStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "reason": "Provide target cursor key custody, rotation, revocation and clock evidence.",
+      "qaSupplement": null,
+      "dependencies": []
+    },
+    {
+      "id": "deployment-configuration",
+      "requirement": "Validate the intended deployment configuration",
+      "kind": "target",
+      "historicalStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "currentEvaluatorStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "reason": "Provide authorized target configuration, secret-reference, dependency health and proxy evidence.",
+      "qaSupplement": null,
+      "dependencies": [
+        {
+          "id": "schema-and-recovery",
+          "status": "FAILED"
+        }
+      ]
+    },
+    {
+      "id": "evidence-and-release",
+      "requirement": "Evidence and release",
+      "kind": "local",
+      "historicalStatus": "PASS_LOCAL",
+      "currentEvaluatorStatus": "FAILED",
+      "reason": "Pinned regression belongs to an older source identity. The QA campaign provides supplementary evidence but lacks an accepted complete, source-stable regression record.",
+      "qaSupplement": {
+        "manifest": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/manifest.json",
+          "sha256": "6dd72651decf49a366c6bd2d7db02d4a0a1348f42b518be3699ee62ee1ac2d06"
+        },
+        "runRecord": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/run-record.json",
+          "sha256": "bafbfcd2adf28cab92ecf4b958dfd90938e5b6fe0d10c60ceb90bba35b15bcfc"
+        },
+        "regressionLog": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/logs/full-e2e.log",
+          "sha256": "0190e334b6e864e7ac9d360a9c5e775aae9c486ac344773e545a1f60b8d37512"
+        },
+        "scope": "Local regression and scoped QA checks only",
+        "authority": "Supplementary only"
+      },
+      "dependencies": []
+    },
+    {
+      "id": "legacy-data",
+      "requirement": "External legacy dataset is outside current V1 scope under the recorded owner decision.",
+      "kind": "applicability",
+      "historicalStatus": "NOT_APPLICABLE",
+      "currentEvaluatorStatus": "NOT_APPLICABLE",
+      "reason": "External legacy dataset is outside current V1 scope under the recorded owner decision.",
+      "qaSupplement": null,
+      "dependencies": []
+    },
+    {
+      "id": "limits-and-load",
+      "requirement": "Limits and load",
+      "kind": "local",
+      "historicalStatus": "PASS_LOCAL",
+      "currentEvaluatorStatus": "FAILED",
+      "reason": "Pinned regression belongs to an older source identity. The QA campaign provides supplementary evidence but lacks an accepted complete, source-stable regression record.",
+      "qaSupplement": {
+        "manifest": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/manifest.json",
+          "sha256": "6dd72651decf49a366c6bd2d7db02d4a0a1348f42b518be3699ee62ee1ac2d06"
+        },
+        "runRecord": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/run-record.json",
+          "sha256": "bafbfcd2adf28cab92ecf4b958dfd90938e5b6fe0d10c60ceb90bba35b15bcfc"
+        },
+        "regressionLog": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/logs/full-e2e.log",
+          "sha256": "0190e334b6e864e7ac9d360a9c5e775aae9c486ac344773e545a1f60b8d37512"
+        },
+        "scope": "Local boundary regression only; no new target capacity evidence",
+        "authority": "Supplementary only"
+      },
+      "dependencies": []
+    },
+    {
+      "id": "migration-target",
+      "requirement": "Verify target migration compatibility",
+      "kind": "target",
+      "historicalStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "currentEvaluatorStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "reason": "Provide isolated target migration ordering, compatibility, backup and application verification.",
+      "qaSupplement": null,
+      "dependencies": [
+        {
+          "id": "schema-and-recovery",
+          "status": "FAILED"
+        }
+      ]
+    },
+    {
+      "id": "od07-owner",
+      "requirement": "Record owner approval of OD-07 numerical limits after target evaluation.",
+      "kind": "owner",
+      "historicalStatus": "BLOCKED_OWNER_DECISION",
+      "currentEvaluatorStatus": "BLOCKED_OWNER_DECISION",
+      "reason": "Record owner approval of OD-07 numerical limits after target evaluation.",
+      "qaSupplement": null,
+      "dependencies": [
+        {
+          "id": "resource-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        }
+      ]
+    },
+    {
+      "id": "paper-activation",
+      "requirement": "Obtain separate explicit Paper runtime activation authorization.",
+      "kind": "authorization",
+      "historicalStatus": "NOT_AUTHORIZED",
+      "currentEvaluatorStatus": "NOT_AUTHORIZED",
+      "reason": "Obtain separate explicit Paper runtime activation authorization.",
+      "qaSupplement": null,
+      "dependencies": [
+        {
+          "id": "paper-owner",
+          "status": "BLOCKED_OWNER_DECISION"
+        },
+        {
+          "id": "cursor-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "security-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        }
+      ]
+    },
+    {
+      "id": "paper-cuts-folds-labels-and-instructions",
+      "requirement": "Paper cuts, folds, labels and instructions",
+      "kind": "local",
+      "historicalStatus": "PASS_LOCAL",
+      "currentEvaluatorStatus": "FAILED",
+      "reason": "Pinned regression belongs to an older source identity. The QA campaign provides supplementary evidence but lacks an accepted complete, source-stable regression record.",
+      "qaSupplement": {
+        "manifest": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/manifest.json",
+          "sha256": "6dd72651decf49a366c6bd2d7db02d4a0a1348f42b518be3699ee62ee1ac2d06"
+        },
+        "runRecord": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/run-record.json",
+          "sha256": "bafbfcd2adf28cab92ecf4b958dfd90938e5b6fe0d10c60ceb90bba35b15bcfc"
+        },
+        "regressionLog": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/logs/full-e2e.log",
+          "sha256": "0190e334b6e864e7ac9d360a9c5e775aae9c486ac344773e545a1f60b8d37512"
+        },
+        "scope": "Private digital and disposable Paper verification only",
+        "authority": "Supplementary only"
+      },
+      "dependencies": []
+    },
+    {
+      "id": "paper-four-families-dimensions-and-topology",
+      "requirement": "Paper four families, dimensions and topology",
+      "kind": "local",
+      "historicalStatus": "PASS_LOCAL",
+      "currentEvaluatorStatus": "FAILED",
+      "reason": "Pinned regression belongs to an older source identity. The QA campaign provides supplementary evidence but lacks an accepted complete, source-stable regression record.",
+      "qaSupplement": {
+        "manifest": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/manifest.json",
+          "sha256": "6dd72651decf49a366c6bd2d7db02d4a0a1348f42b518be3699ee62ee1ac2d06"
+        },
+        "runRecord": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/run-record.json",
+          "sha256": "bafbfcd2adf28cab92ecf4b958dfd90938e5b6fe0d10c60ceb90bba35b15bcfc"
+        },
+        "regressionLog": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/logs/full-e2e.log",
+          "sha256": "0190e334b6e864e7ac9d360a9c5e775aae9c486ac344773e545a1f60b8d37512"
+        },
+        "scope": "Private digital and disposable Paper verification only",
+        "authority": "Supplementary only"
+      },
+      "dependencies": []
+    },
+    {
+      "id": "paper-history",
+      "requirement": "Supply authentic snapshot matching the seventh historical Paper hash.",
+      "kind": "provenance",
+      "historicalStatus": "NOT_SATISFIED",
+      "currentEvaluatorStatus": "NOT_SATISFIED",
+      "reason": "Supply authentic snapshot matching the seventh historical Paper hash.",
+      "qaSupplement": null,
+      "dependencies": []
+    },
+    {
+      "id": "paper-owner",
+      "requirement": "Record explicit OD-PAPER-05 readiness disposition.",
+      "kind": "owner",
+      "historicalStatus": "BLOCKED_OWNER_DECISION",
+      "currentEvaluatorStatus": "BLOCKED_OWNER_DECISION",
+      "reason": "Record explicit OD-PAPER-05 readiness disposition.",
+      "qaSupplement": null,
+      "dependencies": [
+        {
+          "id": "paper-four-families-dimensions-and-topology",
+          "status": "FAILED"
+        },
+        {
+          "id": "paper-cuts-folds-labels-and-instructions",
+          "status": "FAILED"
+        },
+        {
+          "id": "paper-sheet-fit-and-estimates",
+          "status": "FAILED"
+        },
+        {
+          "id": "paper-pdf-and-svg-zip",
+          "status": "FAILED"
+        },
+        {
+          "id": "paper-save-and-canonical-identity",
+          "status": "FAILED"
+        },
+        {
+          "id": "paper-persistence-and-security",
+          "status": "FAILED"
+        }
+      ]
+    },
+    {
+      "id": "paper-pdf-and-svg-zip",
+      "requirement": "Paper PDF and SVG ZIP",
+      "kind": "local",
+      "historicalStatus": "PASS_LOCAL",
+      "currentEvaluatorStatus": "FAILED",
+      "reason": "Pinned regression belongs to an older source identity. The QA campaign provides supplementary evidence but lacks an accepted complete, source-stable regression record.",
+      "qaSupplement": {
+        "manifest": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/manifest.json",
+          "sha256": "6dd72651decf49a366c6bd2d7db02d4a0a1348f42b518be3699ee62ee1ac2d06"
+        },
+        "runRecord": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/run-record.json",
+          "sha256": "bafbfcd2adf28cab92ecf4b958dfd90938e5b6fe0d10c60ceb90bba35b15bcfc"
+        },
+        "regressionLog": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/logs/full-e2e.log",
+          "sha256": "0190e334b6e864e7ac9d360a9c5e775aae9c486ac344773e545a1f60b8d37512"
+        },
+        "scope": "Private digital and disposable Paper verification only",
+        "authority": "Supplementary only"
+      },
+      "dependencies": []
+    },
+    {
+      "id": "paper-persistence-and-security",
+      "requirement": "Paper persistence and security",
+      "kind": "local",
+      "historicalStatus": "PASS_LOCAL",
+      "currentEvaluatorStatus": "FAILED",
+      "reason": "Pinned regression belongs to an older source identity. The QA campaign provides supplementary evidence but lacks an accepted complete, source-stable regression record.",
+      "qaSupplement": {
+        "manifest": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/manifest.json",
+          "sha256": "6dd72651decf49a366c6bd2d7db02d4a0a1348f42b518be3699ee62ee1ac2d06"
+        },
+        "runRecord": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/run-record.json",
+          "sha256": "bafbfcd2adf28cab92ecf4b958dfd90938e5b6fe0d10c60ceb90bba35b15bcfc"
+        },
+        "regressionLog": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/logs/full-e2e.log",
+          "sha256": "0190e334b6e864e7ac9d360a9c5e775aae9c486ac344773e545a1f60b8d37512"
+        },
+        "scope": "Private digital and disposable Paper verification only",
+        "authority": "Supplementary only"
+      },
+      "dependencies": []
+    },
+    {
+      "id": "paper-runtime",
+      "requirement": "Implement and verify separately authorized Paper runtime.",
+      "kind": "local",
+      "historicalStatus": "NOT_SATISFIED",
+      "currentEvaluatorStatus": "NOT_SATISFIED",
+      "reason": "Implement and verify separately authorized Paper runtime.",
+      "qaSupplement": null,
+      "dependencies": [
+        {
+          "id": "paper-activation",
+          "status": "NOT_AUTHORIZED"
+        }
+      ]
+    },
+    {
+      "id": "paper-save-and-canonical-identity",
+      "requirement": "Paper save and canonical identity",
+      "kind": "local",
+      "historicalStatus": "PASS_LOCAL",
+      "currentEvaluatorStatus": "FAILED",
+      "reason": "Pinned regression belongs to an older source identity. The QA campaign provides supplementary evidence but lacks an accepted complete, source-stable regression record.",
+      "qaSupplement": {
+        "manifest": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/manifest.json",
+          "sha256": "6dd72651decf49a366c6bd2d7db02d4a0a1348f42b518be3699ee62ee1ac2d06"
+        },
+        "runRecord": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/run-record.json",
+          "sha256": "bafbfcd2adf28cab92ecf4b958dfd90938e5b6fe0d10c60ceb90bba35b15bcfc"
+        },
+        "regressionLog": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/logs/full-e2e.log",
+          "sha256": "0190e334b6e864e7ac9d360a9c5e775aae9c486ac344773e545a1f60b8d37512"
+        },
+        "scope": "Private digital and disposable Paper verification only",
+        "authority": "Supplementary only"
+      },
+      "dependencies": []
+    },
+    {
+      "id": "paper-sheet-fit-and-estimates",
+      "requirement": "Paper sheet fit and estimates",
+      "kind": "local",
+      "historicalStatus": "PASS_LOCAL",
+      "currentEvaluatorStatus": "FAILED",
+      "reason": "Pinned regression belongs to an older source identity. The QA campaign provides supplementary evidence but lacks an accepted complete, source-stable regression record.",
+      "qaSupplement": {
+        "manifest": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/manifest.json",
+          "sha256": "6dd72651decf49a366c6bd2d7db02d4a0a1348f42b518be3699ee62ee1ac2d06"
+        },
+        "runRecord": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/run-record.json",
+          "sha256": "bafbfcd2adf28cab92ecf4b958dfd90938e5b6fe0d10c60ceb90bba35b15bcfc"
+        },
+        "regressionLog": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/logs/full-e2e.log",
+          "sha256": "0190e334b6e864e7ac9d360a9c5e775aae9c486ac344773e545a1f60b8d37512"
+        },
+        "scope": "Private digital and disposable Paper verification only",
+        "authority": "Supplementary only"
+      },
+      "dependencies": []
+    },
+    {
+      "id": "password-csrf-and-authorization",
+      "requirement": "Password, CSRF and authorization",
+      "kind": "local",
+      "historicalStatus": "PASS_LOCAL",
+      "currentEvaluatorStatus": "FAILED",
+      "reason": "Pinned regression belongs to an older source identity. The QA campaign provides supplementary evidence but lacks an accepted complete, source-stable regression record.",
+      "qaSupplement": {
+        "manifest": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/manifest.json",
+          "sha256": "6dd72651decf49a366c6bd2d7db02d4a0a1348f42b518be3699ee62ee1ac2d06"
+        },
+        "runRecord": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/run-record.json",
+          "sha256": "bafbfcd2adf28cab92ecf4b958dfd90938e5b6fe0d10c60ceb90bba35b15bcfc"
+        },
+        "regressionLog": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/logs/full-e2e.log",
+          "sha256": "0190e334b6e864e7ac9d360a9c5e775aae9c486ac344773e545a1f60b8d37512"
+        },
+        "scope": "Local regression and scoped QA checks only",
+        "authority": "Supplementary only"
+      },
+      "dependencies": []
+    },
+    {
+      "id": "project-revisions-and-recovery",
+      "requirement": "Project revisions and recovery",
+      "kind": "local",
+      "historicalStatus": "PASS_LOCAL",
+      "currentEvaluatorStatus": "FAILED",
+      "reason": "Pinned regression belongs to an older source identity. The QA campaign provides supplementary evidence but lacks an accepted complete, source-stable regression record.",
+      "qaSupplement": {
+        "manifest": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/manifest.json",
+          "sha256": "6dd72651decf49a366c6bd2d7db02d4a0a1348f42b518be3699ee62ee1ac2d06"
+        },
+        "runRecord": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/run-record.json",
+          "sha256": "bafbfcd2adf28cab92ecf4b958dfd90938e5b6fe0d10c60ceb90bba35b15bcfc"
+        },
+        "regressionLog": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/logs/full-e2e.log",
+          "sha256": "0190e334b6e864e7ac9d360a9c5e775aae9c486ac344773e545a1f60b8d37512"
+        },
+        "scope": "Local regression and scoped QA checks only",
+        "authority": "Supplementary only"
+      },
+      "dependencies": []
+    },
+    {
+      "id": "proxy-target",
+      "requirement": "Provide deployed proxy peers, header overwrite, direct access and request-path evidence.",
+      "kind": "target",
+      "historicalStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "currentEvaluatorStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "reason": "Provide deployed proxy peers, header overwrite, direct access and request-path evidence.",
+      "qaSupplement": null,
+      "dependencies": []
+    },
+    {
+      "id": "proxy-trust-and-secret-redaction",
+      "requirement": "Proxy trust and secret redaction",
+      "kind": "local",
+      "historicalStatus": "PASS_LOCAL",
+      "currentEvaluatorStatus": "FAILED",
+      "reason": "Pinned regression belongs to an older source identity. The QA campaign provides supplementary evidence but lacks an accepted complete, source-stable regression record.",
+      "qaSupplement": {
+        "manifest": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/manifest.json",
+          "sha256": "6dd72651decf49a366c6bd2d7db02d4a0a1348f42b518be3699ee62ee1ac2d06"
+        },
+        "runRecord": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/run-record.json",
+          "sha256": "bafbfcd2adf28cab92ecf4b958dfd90938e5b6fe0d10c60ceb90bba35b15bcfc"
+        },
+        "regressionLog": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/logs/full-e2e.log",
+          "sha256": "0190e334b6e864e7ac9d360a9c5e775aae9c486ac344773e545a1f60b8d37512"
+        },
+        "scope": "Local regression and scoped QA checks only",
+        "authority": "Supplementary only"
+      },
+      "dependencies": []
+    },
+    {
+      "id": "recovery-target",
+      "requirement": "Provide authorized isolated restore, RPO/RTO, monitoring and cleanup evidence.",
+      "kind": "target",
+      "historicalStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "currentEvaluatorStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "reason": "Provide authorized isolated restore, RPO/RTO, monitoring and cleanup evidence.",
+      "qaSupplement": null,
+      "dependencies": []
+    },
+    {
+      "id": "registration-verification-and-reset",
+      "requirement": "Registration, verification and reset",
+      "kind": "local",
+      "historicalStatus": "PASS_LOCAL",
+      "currentEvaluatorStatus": "FAILED",
+      "reason": "Pinned regression belongs to an older source identity. The QA campaign provides supplementary evidence but lacks an accepted complete, source-stable regression record.",
+      "qaSupplement": {
+        "manifest": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/manifest.json",
+          "sha256": "6dd72651decf49a366c6bd2d7db02d4a0a1348f42b518be3699ee62ee1ac2d06"
+        },
+        "runRecord": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/run-record.json",
+          "sha256": "bafbfcd2adf28cab92ecf4b958dfd90938e5b6fe0d10c60ceb90bba35b15bcfc"
+        },
+        "regressionLog": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/logs/full-e2e.log",
+          "sha256": "0190e334b6e864e7ac9d360a9c5e775aae9c486ac344773e545a1f60b8d37512"
+        },
+        "scope": "Local regression and scoped QA checks only",
+        "authority": "Supplementary only"
+      },
+      "dependencies": []
+    },
+    {
+      "id": "release",
+      "requirement": "Obtain separate explicit release authorization after all applicable gates pass.",
+      "kind": "authorization",
+      "historicalStatus": "NOT_AUTHORIZED",
+      "currentEvaluatorStatus": "NOT_AUTHORIZED",
+      "reason": "Obtain separate explicit release authorization after all applicable gates pass.",
+      "qaSupplement": null,
+      "dependencies": [
+        {
+          "id": "paper-four-families-dimensions-and-topology",
+          "status": "FAILED"
+        },
+        {
+          "id": "paper-cuts-folds-labels-and-instructions",
+          "status": "FAILED"
+        },
+        {
+          "id": "paper-sheet-fit-and-estimates",
+          "status": "FAILED"
+        },
+        {
+          "id": "paper-pdf-and-svg-zip",
+          "status": "FAILED"
+        },
+        {
+          "id": "paper-save-and-canonical-identity",
+          "status": "FAILED"
+        },
+        {
+          "id": "paper-persistence-and-security",
+          "status": "FAILED"
+        },
+        {
+          "id": "book-sizes-page-counts-and-signatures",
+          "status": "FAILED"
+        },
+        {
+          "id": "book-binding-cover-and-fit",
+          "status": "FAILED"
+        },
+        {
+          "id": "book-saved-revision-and-exports",
+          "status": "FAILED"
+        },
+        {
+          "id": "brick-catalogue-placements-and-connection-rules",
+          "status": "FAILED"
+        },
+        {
+          "id": "brick-inventory-instructions-and-preview",
+          "status": "FAILED"
+        },
+        {
+          "id": "brick-saved-identity-history-and-exports",
+          "status": "FAILED"
+        },
+        {
+          "id": "registration-verification-and-reset",
+          "status": "FAILED"
+        },
+        {
+          "id": "password-csrf-and-authorization",
+          "status": "FAILED"
+        },
+        {
+          "id": "cursor-and-key-lifecycle",
+          "status": "FAILED"
+        },
+        {
+          "id": "proxy-trust-and-secret-redaction",
+          "status": "FAILED"
+        },
+        {
+          "id": "project-revisions-and-recovery",
+          "status": "FAILED"
+        },
+        {
+          "id": "schema-and-recovery",
+          "status": "FAILED"
+        },
+        {
+          "id": "responsive-and-accessible-workflows",
+          "status": "FAILED"
+        },
+        {
+          "id": "limits-and-load",
+          "status": "FAILED"
+        },
+        {
+          "id": "evidence-and-release",
+          "status": "FAILED"
+        },
+        {
+          "id": "visual-owner",
+          "status": "BLOCKED_OWNER_DECISION"
+        },
+        {
+          "id": "od07-owner",
+          "status": "BLOCKED_OWNER_DECISION"
+        },
+        {
+          "id": "cursor-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "proxy-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "security-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "clock-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "recovery-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "paper-activation",
+          "status": "NOT_AUTHORIZED"
+        },
+        {
+          "id": "shared-assistance",
+          "status": "NOT_AUTHORIZED"
+        },
+        {
+          "id": "shared-workflow",
+          "status": "NOT_AUTHORIZED"
+        },
+        {
+          "id": "paper-history",
+          "status": "NOT_SATISFIED"
+        },
+        {
+          "id": "legacy-data",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "id": "paper-runtime",
+          "status": "NOT_SATISFIED"
+        },
+        {
+          "id": "shared-assistance-implementation",
+          "status": "NOT_SATISFIED"
+        },
+        {
+          "id": "shared-workflow-implementation",
+          "status": "NOT_SATISFIED"
+        },
+        {
+          "id": "deployment-configuration",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "migration-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "rollback-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "resource-policy-comparison",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        }
+      ]
+    },
+    {
+      "id": "resource-policy-comparison",
+      "requirement": "Compare authenticated target measurements against formally approved OD-07 limits",
+      "kind": "resource-policy",
+      "historicalStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "currentEvaluatorStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "reason": "Provide authenticated target measurements and approved limits, then verify all measurements against those limits.",
+      "qaSupplement": null,
+      "dependencies": [
+        {
+          "id": "resource-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "od07-owner",
+          "status": "BLOCKED_OWNER_DECISION"
+        }
+      ]
+    },
+    {
+      "id": "resource-target",
+      "requirement": "Provide representative target workload, memory and concurrency measurements.",
+      "kind": "target",
+      "historicalStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "currentEvaluatorStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "reason": "Provide representative target workload, memory and concurrency measurements.",
+      "qaSupplement": null,
+      "dependencies": [
+        {
+          "id": "limits-and-load",
+          "status": "FAILED"
+        }
+      ]
+    },
+    {
+      "id": "responsive-and-accessible-workflows",
+      "requirement": "Responsive and accessible workflows",
+      "kind": "local",
+      "historicalStatus": "PASS_LOCAL",
+      "currentEvaluatorStatus": "FAILED",
+      "reason": "Pinned regression belongs to an older source identity. The QA campaign provides supplementary evidence but lacks an accepted complete, source-stable regression record.",
+      "qaSupplement": {
+        "manifest": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/manifest.json",
+          "sha256": "6dd72651decf49a366c6bd2d7db02d4a0a1348f42b518be3699ee62ee1ac2d06"
+        },
+        "runRecord": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/run-record.json",
+          "sha256": "bafbfcd2adf28cab92ecf4b958dfd90938e5b6fe0d10c60ceb90bba35b15bcfc"
+        },
+        "regressionLog": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/logs/full-e2e.log",
+          "sha256": "0190e334b6e864e7ac9d360a9c5e775aae9c486ac344773e545a1f60b8d37512"
+        },
+        "scope": "Scoped accessibility, native zoom and real browser workflows",
+        "authority": "Supplementary only"
+      },
+      "dependencies": []
+    },
+    {
+      "id": "rollback-target",
+      "requirement": "Verify target rollback readiness",
+      "kind": "target",
+      "historicalStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "currentEvaluatorStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "reason": "Provide authorized isolated restore or rollback exercise, irreversible-operation review and recovery objectives.",
+      "qaSupplement": null,
+      "dependencies": [
+        {
+          "id": "schema-and-recovery",
+          "status": "FAILED"
+        }
+      ]
+    },
+    {
+      "id": "schema-and-recovery",
+      "requirement": "Schema and recovery",
+      "kind": "local",
+      "historicalStatus": "PASS_LOCAL",
+      "currentEvaluatorStatus": "FAILED",
+      "reason": "Pinned regression belongs to an older source identity. The QA campaign provides supplementary evidence but lacks an accepted complete, source-stable regression record.",
+      "qaSupplement": {
+        "manifest": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/manifest.json",
+          "sha256": "6dd72651decf49a366c6bd2d7db02d4a0a1348f42b518be3699ee62ee1ac2d06"
+        },
+        "runRecord": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/run-record.json",
+          "sha256": "bafbfcd2adf28cab92ecf4b958dfd90938e5b6fe0d10c60ceb90bba35b15bcfc"
+        },
+        "regressionLog": {
+          "path": "docs/evidence/qa-accessibility-20261219T132622Z/logs/full-e2e.log",
+          "sha256": "0190e334b6e864e7ac9d360a9c5e775aae9c486ac344773e545a1f60b8d37512"
+        },
+        "scope": "Local regression and scoped QA checks only",
+        "authority": "Supplementary only"
+      },
+      "dependencies": []
+    },
+    {
+      "id": "security-target",
+      "requirement": "Provide target key custody, security behavior and internal findings disposition.",
+      "kind": "target",
+      "historicalStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "currentEvaluatorStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "reason": "Provide target key custody, security behavior and internal findings disposition.",
+      "qaSupplement": null,
+      "dependencies": []
+    },
+    {
+      "id": "shared-assistance",
+      "requirement": "Obtain scoped owner authorization for shared assistance and verify implementation.",
+      "kind": "authorization",
+      "historicalStatus": "NOT_AUTHORIZED",
+      "currentEvaluatorStatus": "NOT_AUTHORIZED",
+      "reason": "Obtain scoped owner authorization for shared assistance and verify implementation.",
+      "qaSupplement": null,
+      "dependencies": []
+    },
+    {
+      "id": "shared-assistance-implementation",
+      "requirement": "Implement and verify authorized shared assistance.",
+      "kind": "local",
+      "historicalStatus": "NOT_SATISFIED",
+      "currentEvaluatorStatus": "NOT_SATISFIED",
+      "reason": "Implement and verify authorized shared assistance.",
+      "qaSupplement": null,
+      "dependencies": [
+        {
+          "id": "shared-assistance",
+          "status": "NOT_AUTHORIZED"
+        }
+      ]
+    },
+    {
+      "id": "shared-workflow",
+      "requirement": "Obtain scoped owner authorization for shared recovery and deletion and verify implementation.",
+      "kind": "authorization",
+      "historicalStatus": "NOT_AUTHORIZED",
+      "currentEvaluatorStatus": "NOT_AUTHORIZED",
+      "reason": "Obtain scoped owner authorization for shared recovery and deletion and verify implementation.",
+      "qaSupplement": null,
+      "dependencies": []
+    },
+    {
+      "id": "shared-workflow-implementation",
+      "requirement": "Implement and verify authorized shared recovery and deletion.",
+      "kind": "local",
+      "historicalStatus": "NOT_SATISFIED",
+      "currentEvaluatorStatus": "NOT_SATISFIED",
+      "reason": "Implement and verify authorized shared recovery and deletion.",
+      "qaSupplement": null,
+      "dependencies": [
+        {
+          "id": "shared-workflow",
+          "status": "NOT_AUTHORIZED"
+        }
+      ]
+    },
+    {
+      "id": "visual-owner",
+      "requirement": "Record explicit owner visual disposition against reviewed build.",
+      "kind": "owner",
+      "historicalStatus": "BLOCKED_OWNER_DECISION",
+      "currentEvaluatorStatus": "BLOCKED_OWNER_DECISION",
+      "reason": "Record explicit owner visual disposition against reviewed build.",
+      "qaSupplement": null,
+      "dependencies": [
+        {
+          "id": "responsive-and-accessible-workflows",
+          "status": "FAILED"
+        }
+      ]
+    }
+  ]
+}

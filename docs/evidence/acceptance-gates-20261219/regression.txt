@@ -1,0 +1,1484 @@
+E2E safety checks passed: local Docker endpoint allowlist and conservative volume ownership cleanup.
+ Image makerverse-e2e-7375ec41144741d99b994cde091ed352-migrate Building 
+ Image makerverse-e2e-7375ec41144741d99b994cde091ed352-app Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.14kB done
+#1 DONE 0.0s
+
+#2 [app internal] load build definition from Dockerfile
+#2 transferring dockerfile: 367B 0.0s done
+#2 DONE 0.1s
+
+#3 [migrate internal] load metadata for docker.io/library/maven:3.9.11-eclipse-temurin-21
+#3 ...
+
+#4 [auth] library/eclipse-temurin:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#5 [auth] library/maven:pull token for registry-1.docker.io
+#5 DONE 0.0s
+
+#6 [migrate internal] load metadata for docker.io/library/eclipse-temurin:21-jre
+#6 DONE 1.7s
+
+#3 [app internal] load metadata for docker.io/library/maven:3.9.11-eclipse-temurin-21
+#3 DONE 1.7s
+
+#7 [migrate internal] load .dockerignore
+#7 transferring context: 7.83kB 0.0s done
+#7 DONE 0.1s
+
+#8 [migrate build 1/5] FROM docker.io/library/maven:3.9.11-eclipse-temurin-21@sha256:6fdc855a6ed81d288ca7ca37ac6ff5e9308b612485c0801d70b25a858c83d237
+#8 DONE 0.0s
+
+#9 [migrate stage-1 1/3] FROM docker.io/library/eclipse-temurin:21-jre@sha256:29a28010cbba870b62ada5c495c258393aef8476c9ba886059de4901024bbd6b
+#9 DONE 0.0s
+
+#10 [migrate internal] load build context
+#10 transferring context: 21.61kB 0.0s done
+#10 DONE 0.1s
+
+#11 [app build 3/5] COPY pom.xml .
+#11 CACHED
+
+#12 [app build 4/5] COPY src src
+#12 CACHED
+
+#13 [app build 5/5] RUN mvn -B -Dmaven.test.skip=true package
+#13 CACHED
+
+#14 [app build 2/5] WORKDIR /workspace
+#14 CACHED
+
+#15 [app stage-1 2/3] WORKDIR /app
+#15 CACHED
+
+#16 [app stage-1 3/3] COPY --from=build /workspace/target/makerverse-app-0.1.0-SNAPSHOT.jar app.jar
+#16 CACHED
+
+#17 [app] exporting to image
+#17 exporting layers done
+#17 writing image sha256:16dcc8abeb6c7f0a9c00c895162c3250e80fc51e5c26319e986df056027a3676 0.0s done
+#17 naming to docker.io/library/makerverse-e2e-7375ec41144741d99b994cde091ed352-app 0.0s done
+#17 DONE 0.2s
+
+#18 [migrate] exporting to image
+#18 exporting layers done
+#18 writing image sha256:dcbb47860e7f78c9e937daaa3d54b673dc0175f551829c6b373d5303f2f93ffe 0.0s done
+#18 naming to docker.io/library/makerverse-e2e-7375ec41144741d99b994cde091ed352-migrate 0.0s done
+#18 DONE 0.2s
+
+#19 [app] resolving provenance for metadata file
+#19 DONE 0.1s
+
+#20 [migrate] resolving provenance for metadata file
+#20 DONE 0.0s
+ Image makerverse-e2e-7375ec41144741d99b994cde091ed352-migrate Built 
+ Image makerverse-e2e-7375ec41144741d99b994cde091ed352-app Built 
+ Network makerverse-e2e-7375ec41144741d99b994cde091ed352_default Creating 
+ Volume makerverse-e2e-7375ec41144741d99b994cde091ed352_makerverse-db Creating 
+ Volume makerverse-e2e-7375ec41144741d99b994cde091ed352_makerverse-db Creating 
+ Network makerverse-e2e-7375ec41144741d99b994cde091ed352_default Creating 
+ Volume makerverse-e2e-7375ec41144741d99b994cde091ed352_makerverse-db Created 
+ Volume makerverse-e2e-7375ec41144741d99b994cde091ed352_makerverse-db Created 
+ Network makerverse-e2e-7375ec41144741d99b994cde091ed352_default Created 
+ Network makerverse-e2e-7375ec41144741d99b994cde091ed352_default Created 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-mailpit-1 Creating 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-database-1 Creating 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-database-1 Created 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-reconcile-roles-1 Creating 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-mailpit-1 Created 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-reconcile-roles-1 Created 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-migrate-1 Creating 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-migrate-1 Created 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-app-1 Creating 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-app-1 Created 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-database-1 Starting 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-mailpit-1 Starting 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-database-1 Started 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-database-1 Waiting 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-mailpit-1 Started 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-database-1 Healthy 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-reconcile-roles-1 Starting 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-reconcile-roles-1 Started 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-reconcile-roles-1 Waiting 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-reconcile-roles-1 Exited 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-migrate-1 Starting 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-migrate-1 Started 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-migrate-1 Waiting 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-migrate-1 Exited 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-app-1 Starting 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-app-1 Started 
+Disposable backup failure-path tests passed (14 scenarios).
+Disposable cross-cluster failure-path tests passed (11 scenarios).
+Disposable backup/restore verified for ordered migration history, public table data, schema and runtime privileges.
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-recovery-db-1 Creating 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-recovery-db-1 Created 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-recovery-db-1 Starting 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-recovery-db-1 Started 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-recovery-db-1 Waiting 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-recovery-db-1 Healthy 
+Disposable cross-cluster restore verified for data, structure and effective application privileges.
+ Image makerverse-e2e-7375ec41144741d99b994cde091ed352-migrate Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 621B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 367B 0.0s done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/eclipse-temurin:21-jre
+#3 ...
+
+#4 [internal] load metadata for docker.io/library/maven:3.9.11-eclipse-temurin-21
+#4 DONE 1.2s
+
+#3 [internal] load metadata for docker.io/library/eclipse-temurin:21-jre
+#3 DONE 2.6s
+
+#5 [internal] load .dockerignore
+#5 transferring context:
+#5 transferring context: 7.83kB 0.0s done
+#5 DONE 0.5s
+
+#6 [build 1/5] FROM docker.io/library/maven:3.9.11-eclipse-temurin-21@sha256:6fdc855a6ed81d288ca7ca37ac6ff5e9308b612485c0801d70b25a858c83d237
+#6 DONE 0.0s
+
+#7 [stage-1 1/3] FROM docker.io/library/eclipse-temurin:21-jre@sha256:29a28010cbba870b62ada5c495c258393aef8476c9ba886059de4901024bbd6b
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 21.61kB 0.0s done
+#8 DONE 0.2s
+
+#9 [build 4/5] COPY src src
+#9 CACHED
+
+#10 [build 5/5] RUN mvn -B -Dmaven.test.skip=true package
+#10 CACHED
+
+#11 [stage-1 2/3] WORKDIR /app
+#11 CACHED
+
+#12 [build 2/5] WORKDIR /workspace
+#12 CACHED
+
+#13 [build 3/5] COPY pom.xml .
+#13 CACHED
+
+#14 [stage-1 3/3] COPY --from=build /workspace/target/makerverse-app-0.1.0-SNAPSHOT.jar app.jar
+#14 CACHED
+
+#15 exporting to image
+#15 exporting layers done
+#15 writing image sha256:dcbb47860e7f78c9e937daaa3d54b673dc0175f551829c6b373d5303f2f93ffe done
+#15 naming to docker.io/library/makerverse-e2e-7375ec41144741d99b994cde091ed352-migrate done
+#15 DONE 0.0s
+
+#16 resolving provenance for metadata file
+#16 DONE 0.0s
+ Image makerverse-e2e-7375ec41144741d99b994cde091ed352-migrate Built 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-database-1 Running 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-database-1 Waiting 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-database-1 Healthy 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-reconcile-roles-1 Starting 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-reconcile-roles-1 Started 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-reconcile-roles-1 Waiting 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-reconcile-roles-1 Exited 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-migrate-1 Starting 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-migrate-1 Started 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-migrate-1 Waiting 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-migrate-1 Exited 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-cursor-clock-provisioner-run-a72d86fb56c5 Creating 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-cursor-clock-provisioner-run-a72d86fb56c5 Created 
+              set_config              
+--------------------------------------
+ 11ebb664-e581-4ad8-bce6-53445119af47
+(1 row)
+
+              set_config              
+--------------------------------------
+ 2a2f6d5f-1934-4f50-9e63-598f4d3368bf
+(1 row)
+
+                           set_config                           
+----------------------------------------------------------------
+ disposable-e2e:makerverse-e2e-7375ec41144741d99b994cde091ed352
+(1 row)
+
+DO
+ Image makerverse-e2e-7375ec41144741d99b994cde091ed352-migrate Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 621B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 367B 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/eclipse-temurin:21-jre
+#3 ...
+
+#4 [internal] load metadata for docker.io/library/maven:3.9.11-eclipse-temurin-21
+#4 DONE 0.5s
+
+#3 [internal] load metadata for docker.io/library/eclipse-temurin:21-jre
+#3 DONE 0.5s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 7.83kB done
+#5 DONE 0.0s
+
+#6 [stage-1 1/3] FROM docker.io/library/eclipse-temurin:21-jre@sha256:29a28010cbba870b62ada5c495c258393aef8476c9ba886059de4901024bbd6b
+#6 DONE 0.0s
+
+#7 [build 1/5] FROM docker.io/library/maven:3.9.11-eclipse-temurin-21@sha256:6fdc855a6ed81d288ca7ca37ac6ff5e9308b612485c0801d70b25a858c83d237
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 21.61kB 0.0s done
+#8 DONE 0.0s
+
+#9 [build 3/5] COPY pom.xml .
+#9 CACHED
+
+#10 [build 4/5] COPY src src
+#10 CACHED
+
+#11 [stage-1 2/3] WORKDIR /app
+#11 CACHED
+
+#12 [build 5/5] RUN mvn -B -Dmaven.test.skip=true package
+#12 CACHED
+
+#13 [build 2/5] WORKDIR /workspace
+#13 CACHED
+
+#14 [stage-1 3/3] COPY --from=build /workspace/target/makerverse-app-0.1.0-SNAPSHOT.jar app.jar
+#14 CACHED
+
+#15 exporting to image
+#15 exporting layers done
+#15 writing image sha256:dcbb47860e7f78c9e937daaa3d54b673dc0175f551829c6b373d5303f2f93ffe done
+#15 naming to docker.io/library/makerverse-e2e-7375ec41144741d99b994cde091ed352-migrate done
+#15 DONE 0.0s
+
+#16 resolving provenance for metadata file
+#16 DONE 0.0s
+ Image makerverse-e2e-7375ec41144741d99b994cde091ed352-migrate Built 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-mailpit-1 Running 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-database-1 Running 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-migration-check-1 Creating 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-migration-check-1 Created 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-database-1 Waiting 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-database-1 Healthy 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-reconcile-roles-1 Starting 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-reconcile-roles-1 Started 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-reconcile-roles-1 Waiting 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-reconcile-roles-1 Exited 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-migrate-1 Starting 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-migrate-1 Started 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-migrate-1 Waiting 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-migrate-1 Exited 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-migration-check-1 Starting 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-migration-check-1 Started 
+ Image makerverse-e2e-7375ec41144741d99b994cde091ed352-backend-tests Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.19kB done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 367B 0.0s done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/maven:3.9.11-eclipse-temurin-21
+#3 DONE 0.5s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 7.83kB done
+#4 DONE 0.1s
+
+#5 [build 1/5] FROM docker.io/library/maven:3.9.11-eclipse-temurin-21@sha256:6fdc855a6ed81d288ca7ca37ac6ff5e9308b612485c0801d70b25a858c83d237
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 21.61kB 0.0s done
+#6 DONE 0.1s
+
+#7 [build 2/5] WORKDIR /workspace
+#7 CACHED
+
+#8 [build 3/5] COPY pom.xml .
+#8 CACHED
+
+#9 [build 4/5] COPY src src
+#9 CACHED
+
+#10 [build 5/5] RUN mvn -B -Dmaven.test.skip=true package
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 2.4s done
+#11 writing image sha256:f1a6a75c4e24475f18389ebb73917e6baefea4d00e26f8e6c8fca2beb50136a9 done
+#11 naming to docker.io/library/makerverse-e2e-7375ec41144741d99b994cde091ed352-backend-tests 0.0s done
+#11 DONE 2.5s
+
+#12 resolving provenance for metadata file
+#12 DONE 0.0s
+ Image makerverse-e2e-7375ec41144741d99b994cde091ed352-backend-tests Built 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-migrate-1 Waiting 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-migration-check-1 Waiting 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-migrate-1 Exited 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-migration-check-1 Exited 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-backend-tests-run-4a42cafbd052 Creating 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-backend-tests-run-4a42cafbd052 Created 
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------< com.makerverse:makerverse-app >--------------------
+[INFO] Building makerverse-app 0.1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ makerverse-app ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 19 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ makerverse-app ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ makerverse-app ---
+[INFO] skip non existing resourceDirectory /workspace/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ makerverse-app ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 67 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] /workspace/src/test/java/com/makerverse/platform/book/BookSavedWorkflowPostgresHttpIntegrationTest.java: Some input files use or override a deprecated API.
+[INFO] /workspace/src/test/java/com/makerverse/platform/book/BookSavedWorkflowPostgresHttpIntegrationTest.java: Recompile with -Xlint:deprecation for details.
+[INFO] /workspace/src/test/java/com/makerverse/platform/brick/BrickCalculationPostgresHttpIntegrationTest.java: Some input files use unchecked or unsafe operations.
+[INFO] /workspace/src/test/java/com/makerverse/platform/brick/BrickCalculationPostgresHttpIntegrationTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ makerverse-app ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-junit-platform/3.6.1/surefire-junit-platform-3.6.1.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-junit-platform/3.6.1/surefire-junit-platform-3.6.1.pom (4.6 kB at 9.5 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-providers/3.6.1/surefire-providers-3.6.1.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-providers/3.6.1/surefire-providers-3.6.1.pom (1.8 kB at 70 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/common-java5/3.6.1/common-java5-3.6.1.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/common-java5/3.6.1/common-java5-3.6.1.pom (2.4 kB at 90 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-engine/1.14.4/junit-platform-engine-1.14.4.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-engine/1.14.4/junit-platform-engine-1.14.4.pom (3.2 kB at 101 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-commons/1.14.4/junit-platform-commons-1.14.4.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-commons/1.14.4/junit-platform-commons-1.14.4.pom (2.9 kB at 98 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-launcher/1.14.4/junit-platform-launcher-1.14.4.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-launcher/1.14.4/junit-platform-launcher-1.14.4.pom (3.0 kB at 113 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-junit-platform/3.6.1/surefire-junit-platform-3.6.1.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-junit-platform/3.6.1/surefire-junit-platform-3.6.1.jar (62 kB at 1.5 MB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/common-java5/3.6.1/common-java5-3.6.1.jar
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-engine/1.14.4/junit-platform-engine-1.14.4.jar
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-commons/1.14.4/junit-platform-commons-1.14.4.jar
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-launcher/1.14.4/junit-platform-launcher-1.14.4.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/common-java5/3.6.1/common-java5-3.6.1.jar (16 kB at 295 kB/s)
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-commons/1.14.4/junit-platform-commons-1.14.4.jar (164 kB at 984 kB/s)
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-launcher/1.14.4/junit-platform-launcher-1.14.4.jar (223 kB at 889 kB/s)
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-engine/1.14.4/junit-platform-engine-1.14.4.jar (272 kB at 514 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-launcher/6.1.3/junit-platform-launcher-6.1.3.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-launcher/6.1.3/junit-platform-launcher-6.1.3.pom (3.4 kB at 134 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.pom (1.5 kB at 60 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-launcher/6.1.3/junit-platform-launcher-6.1.3.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-launcher/6.1.3/junit-platform-launcher-6.1.3.jar (253 kB at 2.4 MB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar (3.8 kB at 136 kB/s)
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.makerverse.brick.BrickDesignAnalyzerTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.631 s -- in com.makerverse.brick.BrickDesignAnalyzerTest
+[INFO] Running com.makerverse.platform.brick.BrickCalculationProjectionTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.043 s -- in com.makerverse.platform.brick.BrickCalculationProjectionTest
+[INFO] Running com.makerverse.platform.brick.BrickExportAllocationEvidenceTest
+Brick concurrent latency: format=CSV placements=2000 callers=2 bytes=449 firstMs=2413.105 secondMs=2413.083 wallMs=2413.601
+Brick concurrent latency: format=PDF placements=2000 callers=2 bytes=1455012 firstMs=2615.573 secondMs=2615.856 wallMs=2617.786
+Brick local allocation: format=CSV run=1 placements=2000 bytes=449 elapsedMs=1159.033 workerAllocatedBytes=1670208
+Brick local allocation: format=CSV run=2 placements=2000 bytes=449 elapsedMs=1136.646 workerAllocatedBytes=1670128
+Brick local allocation: format=CSV run=3 placements=2000 bytes=449 elapsedMs=1069.154 workerAllocatedBytes=1670128
+Brick local latency: format=CSV samples=3 minMs=1069.154 medianMs=1136.646 maxMs=1159.033
+Brick local allocation: format=PDF run=1 placements=2000 bytes=1455012 elapsedMs=1383.076 workerAllocatedBytes=39750632
+Brick local allocation: format=PDF run=2 placements=2000 bytes=1455012 elapsedMs=1181.475 workerAllocatedBytes=39547592
+Brick local allocation: format=PDF run=3 placements=2000 bytes=1455012 elapsedMs=1186.071 workerAllocatedBytes=39043968
+Brick local latency: format=PDF samples=3 minMs=1181.475 medianMs=1186.071 maxMs=1383.076
+Brick memory workload: format=PDF sequentialBytes=1455012 sequentialMs=1172.997
+Brick memory sample: format=PDF pid=118 rssBytes=342634496 processHwmKiB=333264 heapUsedBytes=112434976 nonHeapUsedBytes=31296152 cgroupCurrentBytes=796151808 cgroupLimitBytes=-1
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 14.98 s -- in com.makerverse.platform.brick.BrickExportAllocationEvidenceTest
+[INFO] Running com.makerverse.platform.brick.BrickSavedRevisionExportFeatureFlagTest
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.876 s -- in com.makerverse.platform.brick.BrickSavedRevisionExportFeatureFlagTest
+[INFO] Running com.makerverse.platform.brick.BrickCalculationFeatureFlagTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.113 s -- in com.makerverse.platform.brick.BrickCalculationFeatureFlagTest
+[INFO] Running com.makerverse.platform.brick.BrickCalculationPostgresHttpIntegrationTest
+04:41:16.804 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.makerverse.platform.brick.BrickCalculationPostgresHttpIntegrationTest]: BrickCalculationPostgresHttpIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+04:41:17.206 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.makerverse.MakerverseApplication for test class com.makerverse.platform.brick.BrickCalculationPostgresHttpIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-19T04:41:18.421Z  INFO [traceId:] 118 --- [makerverse] [           main] ckCalculationPostgresHttpIntegrationTest : Starting BrickCalculationPostgresHttpIntegrationTest using Java 21.0.9 with PID 118 (started by root in /workspace)
+2026-12-19T04:41:18.424Z  INFO [traceId:] 118 --- [makerverse] [           main] ckCalculationPostgresHttpIntegrationTest : The following 1 profile is active: "makerverse-disposable-e2e"
+2026-12-19T04:41:23.126Z  INFO [traceId:] 118 --- [makerverse] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name jdbcAppUserDetailsService
+2026-12-19T04:41:24.792Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-19T04:41:24.794Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-19T04:41:24.807Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 10 ms
+2026-12-19T04:41:25.030Z  INFO [traceId:] 118 --- [makerverse] [           main] ckCalculationPostgresHttpIntegrationTest : Started BrickCalculationPostgresHttpIntegrationTest in 7.519 seconds (process running for 30.363)
+2026-12-19T04:41:25.042Z  INFO [traceId:] 118 --- [makerverse] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-19T04:41:25.285Z  INFO [traceId:] 118 --- [makerverse] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@6c4e11d0
+2026-12-19T04:41:25.288Z  INFO [traceId:] 118 --- [makerverse] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 16.14 s -- in com.makerverse.platform.brick.BrickCalculationPostgresHttpIntegrationTest
+[INFO] Running com.makerverse.platform.brick.BrickRevisionExportServiceTest
+Local Brick export candidate run 1: placements=2000 csvBytes=449 pdfBytes=1455012 csvMs=2820.118 pdfMs=1656.674
+Local Brick export candidate run 2: placements=2000 csvBytes=449 pdfBytes=1455012 csvMs=1203.990 pdfMs=1140.709
+Local Brick export candidate run 3: placements=2000 csvBytes=449 pdfBytes=1455012 csvMs=1171.003 pdfMs=1517.340
+Local concurrent Brick PDF candidate: placements=2000 callers=2 bytes=1455012 elapsedMs=1546.860 processVmHwmKiB=542140
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 12.13 s -- in com.makerverse.platform.brick.BrickRevisionExportServiceTest
+[INFO] Running com.makerverse.platform.brick.BrickRevisionHistoryFeatureFlagTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.066 s -- in com.makerverse.platform.brick.BrickRevisionHistoryFeatureFlagTest
+[INFO] Running com.makerverse.platform.brick.RequestPayloadCandidateTest
+Local request-size candidate: Paper SAVE (formatted) bytes=259 below1MiB=true below2MiB=true
+Local request-size candidate: Book calculation bytes=252 below1MiB=true below2MiB=true
+Local request-size candidate: Brick calculation (2000 placements) bytes=253051 below1MiB=true below2MiB=true
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.547 s -- in com.makerverse.platform.brick.RequestPayloadCandidateTest
+[INFO] Running com.makerverse.platform.projects.RequestFieldPathTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in com.makerverse.platform.projects.RequestFieldPathTest
+[INFO] Running com.makerverse.platform.projects.PaperRawInputFingerprintTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.049 s -- in com.makerverse.platform.projects.PaperRawInputFingerprintTest
+[INFO] Running com.makerverse.platform.projects.PaperProjectHttpPostgresIntegrationTest
+2026-12-19T04:41:47.671Z  INFO [traceId:] 118 --- [makerverse] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.makerverse.platform.projects.PaperProjectHttpPostgresIntegrationTest]: PaperProjectHttpPostgresIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-19T04:41:47.701Z  INFO [traceId:] 118 --- [makerverse] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.makerverse.MakerverseApplication for test class com.makerverse.platform.projects.PaperProjectHttpPostgresIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-19T04:41:47.749Z  INFO [traceId:] 118 --- [makerverse] [           main] .PaperProjectHttpPostgresIntegrationTest : Starting PaperProjectHttpPostgresIntegrationTest using Java 21.0.9 with PID 118 (started by root in /workspace)
+2026-12-19T04:41:47.749Z  INFO [traceId:] 118 --- [makerverse] [           main] .PaperProjectHttpPostgresIntegrationTest : The following 1 profile is active: "makerverse-disposable-e2e"
+2026-12-19T04:41:48.400Z  INFO [traceId:] 118 --- [makerverse] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name jdbcAppUserDetailsService
+2026-12-19T04:41:48.561Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-19T04:41:48.561Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-19T04:41:48.563Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-19T04:41:48.598Z  INFO [traceId:] 118 --- [makerverse] [   scheduling-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-19T04:41:48.599Z  INFO [traceId:] 118 --- [makerverse] [           main] .PaperProjectHttpPostgresIntegrationTest : Started PaperProjectHttpPostgresIntegrationTest in 0.887 seconds (process running for 53.931)
+2026-12-19T04:41:48.618Z  INFO [traceId:] 118 --- [makerverse] [   scheduling-1] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection org.postgresql.jdbc.PgConnection@5797bb82
+2026-12-19T04:41:48.618Z  INFO [traceId:] 118 --- [makerverse] [   scheduling-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.744 s -- in com.makerverse.platform.projects.PaperProjectHttpPostgresIntegrationTest
+[INFO] Running com.makerverse.platform.projects.PaperCanonicalizerTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.037 s -- in com.makerverse.platform.projects.PaperCanonicalizerTest
+[INFO] Running com.makerverse.platform.projects.PaperSaveContractTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.238 s -- in com.makerverse.platform.projects.PaperSaveContractTest
+[INFO] Running com.makerverse.platform.projects.ProjectMetadataRenameFeatureFlagTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.185 s -- in com.makerverse.platform.projects.ProjectMetadataRenameFeatureFlagTest
+[INFO] Running com.makerverse.platform.projects.PaperProjectControllerFeatureFlagTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.274 s -- in com.makerverse.platform.projects.PaperProjectControllerFeatureFlagTest
+[INFO] Running com.makerverse.platform.projects.CursorProjectListingPostgresIntegrationTest
+2026-12-19T04:41:55.159Z  INFO [traceId:] 118 --- [makerverse] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.makerverse.platform.projects.CursorProjectListingPostgresIntegrationTest]: CursorProjectListingPostgresIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-19T04:41:55.163Z  INFO [traceId:] 118 --- [makerverse] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.makerverse.MakerverseApplication for test class com.makerverse.platform.projects.CursorProjectListingPostgresIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-19T04:41:55.217Z  INFO [traceId:] 118 --- [makerverse] [           main] sorProjectListingPostgresIntegrationTest : Starting CursorProjectListingPostgresIntegrationTest using Java 21.0.9 with PID 118 (started by root in /workspace)
+2026-12-19T04:41:55.217Z  INFO [traceId:] 118 --- [makerverse] [           main] sorProjectListingPostgresIntegrationTest : The following 1 profile is active: "makerverse-disposable-e2e"
+2026-12-19T04:41:56.133Z  INFO [traceId:] 118 --- [makerverse] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
+2026-12-19T04:41:56.179Z  INFO [traceId:] 118 --- [makerverse] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Added connection org.postgresql.jdbc.PgConnection@119d21ce
+2026-12-19T04:41:56.180Z  INFO [traceId:] 118 --- [makerverse] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
+2026-12-19T04:41:56.436Z  INFO [traceId:] 118 --- [makerverse] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name jdbcAppUserDetailsService
+2026-12-19T04:41:56.776Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-19T04:41:56.776Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-19T04:41:56.781Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+2026-12-19T04:41:56.840Z  INFO [traceId:] 118 --- [makerverse] [           main] sorProjectListingPostgresIntegrationTest : Started CursorProjectListingPostgresIntegrationTest in 1.667 seconds (process running for 62.172)
+2026-12-19T04:42:00.790Z ERROR [traceId:9603aac4-74a1-4872-83e5-7189ec89ad85] 118 --- [makerverse] [           main] c.m.platform.api.ApiExceptionHandler     : Database request failed traceId=9603aac4-74a1-4872-83e5-7189ec89ad85 exceptionType=DataIntegrityViolationException
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.699 s -- in com.makerverse.platform.projects.CursorProjectListingPostgresIntegrationTest
+[INFO] Running com.makerverse.platform.projects.ProjectReceiptRetentionJobTest
+2026-12-19T04:42:04.928Z  WARN [traceId:] 118 --- [makerverse] [           main] c.m.p.p.ProjectReceiptRetentionJob       : Project receipt cleanup skipped because trusted database-clock authority is unavailable.
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.089 s -- in com.makerverse.platform.projects.ProjectReceiptRetentionJobTest
+[INFO] Running com.makerverse.platform.projects.PaperProjectPersistencePostgresIntegrationTest
+[INFO] Tests run: 22, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 23.62 s -- in com.makerverse.platform.projects.PaperProjectPersistencePostgresIntegrationTest
+[INFO] Running com.makerverse.platform.book.BookCalculationPostgresHttpIntegrationTest
+2026-12-19T04:42:28.574Z  INFO [traceId:] 118 --- [makerverse] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.makerverse.platform.book.BookCalculationPostgresHttpIntegrationTest]: BookCalculationPostgresHttpIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-19T04:42:28.594Z  INFO [traceId:] 118 --- [makerverse] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.makerverse.MakerverseApplication for test class com.makerverse.platform.book.BookCalculationPostgresHttpIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-19T04:42:28.624Z  INFO [traceId:] 118 --- [makerverse] [           main] okCalculationPostgresHttpIntegrationTest : Starting BookCalculationPostgresHttpIntegrationTest using Java 21.0.9 with PID 118 (started by root in /workspace)
+2026-12-19T04:42:28.624Z  INFO [traceId:] 118 --- [makerverse] [           main] okCalculationPostgresHttpIntegrationTest : The following 1 profile is active: "makerverse-disposable-e2e"
+2026-12-19T04:42:28.862Z  INFO [traceId:] 118 --- [makerverse] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name jdbcAppUserDetailsService
+2026-12-19T04:42:28.918Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-19T04:42:28.918Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-19T04:42:28.919Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-19T04:42:28.939Z  INFO [traceId:] 118 --- [makerverse] [   scheduling-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Starting...
+2026-12-19T04:42:28.939Z  INFO [traceId:] 118 --- [makerverse] [           main] okCalculationPostgresHttpIntegrationTest : Started BookCalculationPostgresHttpIntegrationTest in 0.339 seconds (process running for 94.272)
+2026-12-19T04:42:28.946Z  INFO [traceId:] 118 --- [makerverse] [   scheduling-1] com.zaxxer.hikari.pool.HikariPool        : HikariPool-4 - Added connection org.postgresql.jdbc.PgConnection@16730ded
+2026-12-19T04:42:28.946Z  INFO [traceId:] 118 --- [makerverse] [   scheduling-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Start completed.
+2026-12-19T04:42:28.955Z  WARN [traceId:] 118 --- [makerverse] [   scheduling-1] c.m.p.p.ProjectReceiptRetentionJob       : Project receipt cleanup skipped because trusted database-clock authority is unavailable.
+2026-12-19T04:42:28.957Z  WARN [traceId:] 118 --- [makerverse] [   scheduling-1] c.m.p.p.ProjectRevisionRetentionJob      : Project revision cleanup skipped because trusted database-clock authority is unavailable.
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.026 s -- in com.makerverse.platform.book.BookCalculationPostgresHttpIntegrationTest
+[INFO] Running com.makerverse.platform.book.BookSavedWorkflowPostgresHttpIntegrationTest
+2026-12-19T04:42:35.599Z  INFO [traceId:] 118 --- [makerverse] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.makerverse.platform.book.BookSavedWorkflowPostgresHttpIntegrationTest]: BookSavedWorkflowPostgresHttpIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-19T04:42:35.601Z  INFO [traceId:] 118 --- [makerverse] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.makerverse.MakerverseApplication for test class com.makerverse.platform.book.BookSavedWorkflowPostgresHttpIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-19T04:42:35.647Z  INFO [traceId:] 118 --- [makerverse] [           main] SavedWorkflowPostgresHttpIntegrationTest : Starting BookSavedWorkflowPostgresHttpIntegrationTest using Java 21.0.9 with PID 118 (started by root in /workspace)
+2026-12-19T04:42:35.648Z  INFO [traceId:] 118 --- [makerverse] [           main] SavedWorkflowPostgresHttpIntegrationTest : The following 1 profile is active: "makerverse-disposable-e2e"
+2026-12-19T04:42:36.053Z  INFO [traceId:] 118 --- [makerverse] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name jdbcAppUserDetailsService
+2026-12-19T04:42:36.124Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-19T04:42:36.124Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-19T04:42:36.126Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-12-19T04:42:36.143Z  INFO [traceId:] 118 --- [makerverse] [   scheduling-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Starting...
+2026-12-19T04:42:36.144Z  INFO [traceId:] 118 --- [makerverse] [           main] SavedWorkflowPostgresHttpIntegrationTest : Started BookSavedWorkflowPostgresHttpIntegrationTest in 0.515 seconds (process running for 101.477)
+2026-12-19T04:42:36.152Z  INFO [traceId:] 118 --- [makerverse] [   scheduling-1] com.zaxxer.hikari.pool.HikariPool        : HikariPool-5 - Added connection org.postgresql.jdbc.PgConnection@2da188b8
+2026-12-19T04:42:36.153Z  INFO [traceId:] 118 --- [makerverse] [   scheduling-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Start completed.
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.579 s -- in com.makerverse.platform.book.BookSavedWorkflowPostgresHttpIntegrationTest
+[INFO] Running com.makerverse.platform.book.BookCalculationFeatureFlagTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in com.makerverse.platform.book.BookCalculationFeatureFlagTest
+[INFO] Running com.makerverse.platform.architecture.ModuleBoundaryTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.021 s -- in com.makerverse.platform.architecture.ModuleBoundaryTest
+[INFO] Running com.makerverse.platform.health.HealthControllerTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.226 s -- in com.makerverse.platform.health.HealthControllerTest
+[INFO] Running com.makerverse.platform.api.RequestValidationApiTest
+2026-12-19T04:42:38.453Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-19T04:42:38.453Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-19T04:42:38.454Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-19T04:42:38.496Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-19T04:42:38.496Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-19T04:42:38.496Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-19T04:42:38.516Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-19T04:42:38.517Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-19T04:42:38.518Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-19T04:42:38.525Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-19T04:42:38.526Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-19T04:42:38.526Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-19T04:42:38.548Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-19T04:42:38.548Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-19T04:42:38.549Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-19T04:42:38.594Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-19T04:42:38.595Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-19T04:42:38.596Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.174 s -- in com.makerverse.platform.api.RequestValidationApiTest
+[INFO] Running com.makerverse.platform.api.ApiExceptionHandlerTest
+2026-12-19T04:42:38.838Z ERROR [traceId:] 118 --- [makerverse] [           main] c.m.platform.api.ApiExceptionHandler     : Database request failed traceId=trace-test exceptionType=DataAccessResourceFailureException
+2026-12-19T04:42:38.844Z ERROR [traceId:] 118 --- [makerverse] [           main] c.m.platform.api.ApiExceptionHandler     : Database request failed traceId=trace-test exceptionType=DataAccessResourceFailureException
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.238 s -- in com.makerverse.platform.api.ApiExceptionHandlerTest
+[INFO] Running com.makerverse.platform.api.HealthApiTest
+2026-12-19T04:42:38.852Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-19T04:42:38.852Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-19T04:42:38.853Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-19T04:42:38.868Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-19T04:42:38.869Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-19T04:42:38.869Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-19T04:42:38.870Z ERROR [traceId:a0f73c72-c713-4273-a1a0-409ffe369d0f] 118 --- [makerverse] [           main] c.m.platform.api.ApiExceptionHandler     : Database request failed traceId=a0f73c72-c713-4273-a1a0-409ffe369d0f exceptionType=DataAccessResourceFailureException
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.026 s -- in com.makerverse.platform.api.HealthApiTest
+[INFO] Running com.makerverse.platform.persistence.PostgresMigrationUpgradeIntegrationTest
+2026-12-19T04:42:39.339Z  INFO [traceId:] 118 --- [makerverse] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://database:5432/makerverse_upgrade_v_77a71943d8e242eabb25103685998f60 (PostgreSQL 17.12)
+2026-12-19T04:42:39.398Z  INFO [traceId:] 118 --- [makerverse] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-19T04:42:39.402Z  INFO [traceId:] 118 --- [makerverse] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 19 migrations (execution time 00:00.022s)
+2026-12-19T04:42:39.411Z  INFO [traceId:] 118 --- [makerverse] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-19T04:42:39.468Z  INFO [traceId:] 118 --- [makerverse] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-19T04:42:39.479Z  INFO [traceId:] 118 --- [makerverse] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - core schema"
+2026-12-19T04:42:39.526Z  INFO [traceId:] 118 --- [makerverse] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 1 migration to schema "public", now at version v1 (execution time 00:00.018s)
+2026-12-19T04:42:39.556Z  INFO [traceId:] 118 --- [makerverse] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://database:5432/makerverse_upgrade_v_77a71943d8e242eabb25103685998f60 (PostgreSQL 17.12)
+2026-12-19T04:42:39.573Z  INFO [traceId:] 118 --- [makerverse] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 19 migrations (execution time 00:00.007s)
+2026-12-19T04:42:39.587Z  INFO [traceId:] 118 --- [makerverse] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 1
+2026-12-19T04:42:39.591Z  INFO [traceId:] 118 --- [makerverse] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - enforce app user verification consistency"
+2026-12-19T04:42:39.627Z  INFO [traceId:] 118 --- [makerverse] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - restrict runtime role grants"
+2026-12-19T04:42:39.661Z  INFO [traceId:] 118 --- [makerverse] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - identity session and security tables"
+2026-12-19T04:42:39.711Z  INFO [traceId:] 118 --- [makerverse] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - transactional email outbox"
+2026-12-19T04:42:39.753Z  INFO [traceId:] 118 --- [makerverse] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "6 - paper revision persistence"
+2026-12-19T04:42:39.812Z  INFO [traceId:] 118 --- [makerverse] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "7 - durable database clock watermark"
+2026-12-19T04:42:39.846Z  INFO [traceId:] 118 --- [makerverse] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "8 - mutation intent recovery"
+2026-12-19T04:42:39.886Z  INFO [traceId:] 118 --- [makerverse] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "9 - paper save receipts and profiles"
+2026-12-19T04:42:39.926Z  INFO [traceId:] 118 --- [makerverse] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "10 - narrow runtime table privileges"
+2026-12-19T04:42:39.958Z  INFO [traceId:] 118 --- [makerverse] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "11 - grant runtime receipt read"
+2026-12-19T04:42:39.990Z  INFO [traceId:] 118 --- [makerverse] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "12 - identity retention cleanup"
+2026-12-19T04:42:40.014Z  INFO [traceId:] 118 --- [makerverse] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "13 - private confirmed project deletion"
+2026-12-19T04:42:40.037Z  INFO [traceId:] 118 --- [makerverse] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "14 - bounded project revision age cleanup"
+2026-12-19T04:42:40.069Z  INFO [traceId:] 118 --- [makerverse] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "15 - enforce project revision count cap"
+2026-12-19T04:42:40.101Z  INFO [traceId:] 118 --- [makerverse] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "16 - private brick revisions"
+2026-12-19T04:42:40.140Z  INFO [traceId:] 118 --- [makerverse] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "17 - cursor nonce uniqueness"
+2026-12-19T04:42:40.172Z  INFO [traceId:] 118 --- [makerverse] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "18 - studio neutral project shells"
+2026-12-19T04:42:40.203Z  INFO [traceId:] 118 --- [makerverse] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "19 - book saved revisions"
+2026-12-19T04:42:40.236Z  INFO [traceId:] 118 --- [makerverse] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 18 migrations to schema "public", now at version v19 (execution time 00:00.131s)
+2026-12-19T04:42:40.327Z  INFO [traceId:] 118 --- [makerverse] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://database:5432/makerverse_upgrade_i_77a71943d8e242eabb25103685998f60 (PostgreSQL 17.12)
+2026-12-19T04:42:40.343Z  INFO [traceId:] 118 --- [makerverse] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-19T04:42:40.344Z  INFO [traceId:] 118 --- [makerverse] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 19 migrations (execution time 00:00.006s)
+2026-12-19T04:42:40.349Z  INFO [traceId:] 118 --- [makerverse] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-19T04:42:40.376Z  INFO [traceId:] 118 --- [makerverse] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-19T04:42:40.379Z  INFO [traceId:] 118 --- [makerverse] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - core schema"
+2026-12-19T04:42:40.424Z  INFO [traceId:] 118 --- [makerverse] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 1 migration to schema "public", now at version v1 (execution time 00:00.014s)
+2026-12-19T04:42:40.459Z  INFO [traceId:] 118 --- [makerverse] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://database:5432/makerverse_upgrade_i_77a71943d8e242eabb25103685998f60 (PostgreSQL 17.12)
+2026-12-19T04:42:40.471Z  INFO [traceId:] 118 --- [makerverse] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 19 migrations (execution time 00:00.005s)
+2026-12-19T04:42:40.488Z  INFO [traceId:] 118 --- [makerverse] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 1
+2026-12-19T04:42:40.493Z  INFO [traceId:] 118 --- [makerverse] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - enforce app user verification consistency"
+2026-12-19T04:42:40.505Z ERROR [traceId:] 118 --- [makerverse] [           main] o.f.core.internal.command.DbMigrate      : Migration of schema "public" to version "2 - enforce app user verification consistency" failed! Changes successfully rolled back.
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.608 s -- in com.makerverse.platform.persistence.PostgresMigrationUpgradeIntegrationTest
+[INFO] Running com.makerverse.platform.persistence.CoreSchemaPostgresIntegrationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.048 s -- in com.makerverse.platform.persistence.CoreSchemaPostgresIntegrationTest
+[INFO] Running com.makerverse.platform.persistence.DatabaseClockWatermarkPostgresIntegrationTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.468 s -- in com.makerverse.platform.persistence.DatabaseClockWatermarkPostgresIntegrationTest
+[INFO] Running com.makerverse.platform.security.ClientAddressResolverTest
+2026-12-19T04:42:42.016Z  WARN [traceId:] 118 --- [makerverse] [           main] s.c.a.AnnotationConfigApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'clientAddressResolver': Failed to instantiate [com.makerverse.platform.security.ClientAddressResolver]: Constructor threw exception
+2026-12-19T04:42:42.018Z  WARN [traceId:] 118 --- [makerverse] [           main] s.c.a.AnnotationConfigApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'clientAddressResolver': Failed to instantiate [com.makerverse.platform.security.ClientAddressResolver]: Constructor threw exception
+2026-12-19T04:42:42.020Z  WARN [traceId:] 118 --- [makerverse] [           main] s.c.a.AnnotationConfigApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'clientAddressResolver': Failed to instantiate [com.makerverse.platform.security.ClientAddressResolver]: Constructor threw exception
+2026-12-19T04:42:42.022Z  WARN [traceId:] 118 --- [makerverse] [           main] s.c.a.AnnotationConfigApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'clientAddressResolver': Failed to instantiate [com.makerverse.platform.security.ClientAddressResolver]: Constructor threw exception
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.028 s -- in com.makerverse.platform.security.ClientAddressResolverTest
+[INFO] Running com.makerverse.platform.security.NonWebMigrationContextTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.221 s -- in com.makerverse.platform.security.NonWebMigrationContextTest
+[INFO] Running com.makerverse.platform.security.ConfiguredCursorKeyProviderTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in com.makerverse.platform.security.ConfiguredCursorKeyProviderTest
+[INFO] Running com.makerverse.platform.security.SecurityBoundaryTest
+2026-12-19T04:42:42.277Z  INFO [traceId:] 118 --- [makerverse] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.makerverse.platform.security.SecurityBoundaryTest]: SecurityBoundaryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-19T04:42:42.304Z  INFO [traceId:] 118 --- [makerverse] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.makerverse.MakerverseApplication for test class com.makerverse.platform.security.SecurityBoundaryTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-19T04:42:42.340Z  INFO [traceId:] 118 --- [makerverse] [           main] c.m.p.security.SecurityBoundaryTest      : Starting SecurityBoundaryTest using Java 21.0.9 with PID 118 (started by root in /workspace)
+2026-12-19T04:42:42.341Z  INFO [traceId:] 118 --- [makerverse] [           main] c.m.p.security.SecurityBoundaryTest      : No active profile set, falling back to 1 default profile: "default"
+2026-12-19T04:42:42.704Z  INFO [traceId:] 118 --- [makerverse] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name jdbcAppUserDetailsService
+2026-12-19T04:42:42.804Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-19T04:42:42.805Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-19T04:42:42.808Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+2026-12-19T04:42:42.839Z  INFO [traceId:] 118 --- [makerverse] [           main] c.m.p.security.SecurityBoundaryTest      : Started SecurityBoundaryTest in 0.528 seconds (process running for 108.171)
+2026-12-19T04:42:42.839Z  INFO [traceId:] 118 --- [makerverse] [   scheduling-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-6 - Starting...
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.642 s -- in com.makerverse.platform.security.SecurityBoundaryTest
+[INFO] Running com.makerverse.platform.security.CursorTokenCipherTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in com.makerverse.platform.security.CursorTokenCipherTest
+[INFO] Running com.makerverse.platform.security.IdentityRetentionPostgresIntegrationTest
+2026-12-19T04:42:43.844Z  WARN [traceId:] 118 --- [makerverse] [   scheduling-1] c.m.p.p.ProjectReceiptRetentionJob       : Project receipt cleanup skipped because trusted database-clock authority is unavailable.
+2026-12-19T04:42:43.844Z  INFO [traceId:] 118 --- [makerverse] [   scheduling-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-6 - Starting...
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.373 s -- in com.makerverse.platform.security.IdentityRetentionPostgresIntegrationTest
+[INFO] Running com.makerverse.platform.security.EncryptionKeyRotationPostgresIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-19T04:42:44.346Z  INFO [traceId:] 118 --- [makerverse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.6.1 using Java 21.0.9 with PID 118 (started by root in /workspace)
+2026-12-19T04:42:44.347Z  INFO [traceId:] 118 --- [makerverse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-12-19T04:42:44.626Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-12-19T04:42:44.642Z  INFO [traceId:] 118 --- [makerverse] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-19T04:42:44.643Z  INFO [traceId:] 118 --- [makerverse] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-19T04:42:44.709Z  INFO [traceId:] 118 --- [makerverse] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 359 ms
+2026-12-19T04:42:44.735Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.boot.web.servlet.RegistrationBean    : Filter csrfFilterServletRegistration was not registered (disabled)
+2026-12-19T04:42:44.841Z  INFO [traceId:] 118 --- [makerverse] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name jdbcAppUserDetailsService
+2026-12-19T04:42:44.846Z  WARN [traceId:] 118 --- [makerverse] [   scheduling-1] c.m.p.p.ProjectRevisionRetentionJob      : Project revision cleanup skipped because trusted database-clock authority is unavailable.
+2026-12-19T04:42:44.935Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 36935 (http) with context path '/'
+2026-12-19T04:42:44.938Z  INFO [traceId:] 118 --- [makerverse] [   scheduling-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-7 - Starting...
+2026-12-19T04:42:44.939Z  INFO [traceId:] 118 --- [makerverse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.608 seconds (process running for 110.272)
+2026-12-19T04:42:44.949Z  INFO [traceId:] 118 --- [makerverse] [   scheduling-1] com.zaxxer.hikari.pool.HikariPool        : HikariPool-7 - Added connection org.postgresql.jdbc.PgConnection@1589c064
+2026-12-19T04:42:44.949Z  INFO [traceId:] 118 --- [makerverse] [   scheduling-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-7 - Start completed.
+2026-12-19T04:42:44.962Z  WARN [traceId:] 118 --- [makerverse] [   scheduling-1] c.m.p.p.ProjectReceiptRetentionJob       : Project receipt cleanup skipped because trusted database-clock authority is unavailable.
+2026-12-19T04:42:44.964Z  WARN [traceId:] 118 --- [makerverse] [   scheduling-1] c.m.p.p.ProjectRevisionRetentionJob      : Project revision cleanup skipped because trusted database-clock authority is unavailable.
+2026-12-19T04:42:44.998Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-19T04:42:45.000Z  INFO [traceId:] 118 --- [makerverse] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-12-19T04:42:45.004Z  INFO [traceId:] 118 --- [makerverse] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-7 - Shutdown initiated...
+2026-12-19T04:42:45.026Z  INFO [traceId:] 118 --- [makerverse] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-7 - Shutdown completed.
+2026-12-19T04:42:45.027Z  INFO [traceId:] 118 --- [makerverse] [           main] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-19T04:42:45.054Z  INFO [traceId:] 118 --- [makerverse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.6.1 using Java 21.0.9 with PID 118 (started by root in /workspace)
+2026-12-19T04:42:45.054Z  INFO [traceId:] 118 --- [makerverse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-12-19T04:42:45.217Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-12-19T04:42:45.218Z  INFO [traceId:] 118 --- [makerverse] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-19T04:42:45.219Z  INFO [traceId:] 118 --- [makerverse] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-19T04:42:45.235Z  INFO [traceId:] 118 --- [makerverse] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 179 ms
+2026-12-19T04:42:45.255Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.boot.web.servlet.RegistrationBean    : Filter csrfFilterServletRegistration was not registered (disabled)
+2026-12-19T04:42:45.353Z  INFO [traceId:] 118 --- [makerverse] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name jdbcAppUserDetailsService
+2026-12-19T04:42:45.475Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 34239 (http) with context path '/'
+2026-12-19T04:42:45.478Z  INFO [traceId:] 118 --- [makerverse] [   scheduling-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-8 - Starting...
+2026-12-19T04:42:45.479Z  INFO [traceId:] 118 --- [makerverse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.443 seconds (process running for 110.812)
+2026-12-19T04:42:45.488Z  INFO [traceId:] 118 --- [makerverse] [   scheduling-1] com.zaxxer.hikari.pool.HikariPool        : HikariPool-8 - Added connection org.postgresql.jdbc.PgConnection@7ddea32d
+2026-12-19T04:42:45.489Z  INFO [traceId:] 118 --- [makerverse] [   scheduling-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-8 - Start completed.
+2026-12-19T04:42:45.502Z  WARN [traceId:] 118 --- [makerverse] [   scheduling-1] c.m.p.p.ProjectReceiptRetentionJob       : Project receipt cleanup skipped because trusted database-clock authority is unavailable.
+2026-12-19T04:42:45.504Z  WARN [traceId:] 118 --- [makerverse] [   scheduling-1] c.m.p.p.ProjectRevisionRetentionJob      : Project revision cleanup skipped because trusted database-clock authority is unavailable.
+2026-12-19T04:42:45.515Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-19T04:42:45.517Z  INFO [traceId:] 118 --- [makerverse] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-12-19T04:42:45.520Z  INFO [traceId:] 118 --- [makerverse] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-8 - Shutdown initiated...
+2026-12-19T04:42:45.528Z  INFO [traceId:] 118 --- [makerverse] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-8 - Shutdown completed.
+2026-12-19T04:42:45.529Z  INFO [traceId:] 118 --- [makerverse] [           main] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-19T04:42:45.548Z  INFO [traceId:] 118 --- [makerverse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.6.1 using Java 21.0.9 with PID 118 (started by root in /workspace)
+2026-12-19T04:42:45.549Z  INFO [traceId:] 118 --- [makerverse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-12-19T04:42:45.668Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-12-19T04:42:45.670Z  INFO [traceId:] 118 --- [makerverse] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-19T04:42:45.670Z  INFO [traceId:] 118 --- [makerverse] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-19T04:42:45.686Z  INFO [traceId:] 118 --- [makerverse] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 136 ms
+2026-12-19T04:42:45.703Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.boot.web.servlet.RegistrationBean    : Filter csrfFilterServletRegistration was not registered (disabled)
+2026-12-19T04:42:45.819Z  INFO [traceId:] 118 --- [makerverse] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name jdbcAppUserDetailsService
+2026-12-19T04:42:45.904Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 33727 (http) with context path '/'
+2026-12-19T04:42:45.907Z  INFO [traceId:] 118 --- [makerverse] [   scheduling-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-9 - Starting...
+2026-12-19T04:42:45.908Z  INFO [traceId:] 118 --- [makerverse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.375 seconds (process running for 111.24)
+2026-12-19T04:42:45.916Z  INFO [traceId:] 118 --- [makerverse] [   scheduling-1] com.zaxxer.hikari.pool.HikariPool        : HikariPool-9 - Added connection org.postgresql.jdbc.PgConnection@4e120fc5
+2026-12-19T04:42:45.916Z  INFO [traceId:] 118 --- [makerverse] [   scheduling-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-9 - Start completed.
+2026-12-19T04:42:45.926Z  INFO [traceId:] 118 --- [makerverse] [           main] .s.b.a.l.ConditionEvaluationReportLogger : 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-12-19T04:42:45.927Z  WARN [traceId:] 118 --- [makerverse] [   scheduling-1] c.m.p.p.ProjectReceiptRetentionJob       : Project receipt cleanup skipped because trusted database-clock authority is unavailable.
+2026-12-19T04:42:45.928Z  WARN [traceId:] 118 --- [makerverse] [   scheduling-1] c.m.p.p.ProjectRevisionRetentionJob      : Project revision cleanup skipped because trusted database-clock authority is unavailable.
+2026-12-19T04:42:45.942Z ERROR [traceId:] 118 --- [makerverse] [           main] o.s.boot.SpringApplication               : Application run failed
+
+java.lang.IllegalStateException: Retained CSRF ciphertext requires an unavailable encryption key identifier.
+	at com.makerverse.identity.EncryptionKeyConfigurationValidator.lambda$run$0(EncryptionKeyConfigurationValidator.java:51) ~[classes/:na]
+	at org.springframework.jdbc.core.RowMapperResultSetExtractor.extractData(RowMapperResultSetExtractor.java:110) ~[spring-jdbc-7.1.0.jar:7.1.0]
+	at org.springframework.jdbc.core.RowMapperResultSetExtractor.extractData(RowMapperResultSetExtractor.java:62) ~[spring-jdbc-7.1.0.jar:7.1.0]
+	at org.springframework.jdbc.core.JdbcTemplate$1QueryStatementCallback.doInStatement(JdbcTemplate.java:479) ~[spring-jdbc-7.1.0.jar:7.1.0]
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:412) ~[spring-jdbc-7.1.0.jar:7.1.0]
+	at org.springframework.jdbc.core.JdbcTemplate.query(JdbcTemplate.java:491) ~[spring-jdbc-7.1.0.jar:7.1.0]
+	at org.springframework.jdbc.core.JdbcTemplate.query(JdbcTemplate.java:501) ~[spring-jdbc-7.1.0.jar:7.1.0]
+	at com.makerverse.identity.EncryptionKeyConfigurationValidator.run(EncryptionKeyConfigurationValidator.java:39) ~[classes/:na]
+	at org.springframework.boot.SpringApplication.lambda$callRunner$0(SpringApplication.java:777) ~[spring-boot-4.2.0.jar:4.2.0]
+	at org.springframework.util.function.ThrowingConsumer$1.acceptWithException(ThrowingConsumer.java:82) ~[spring-core-7.1.0.jar:7.1.0]
+	at org.springframework.util.function.ThrowingConsumer.accept(ThrowingConsumer.java:60) ~[spring-core-7.1.0.jar:7.1.0]
+	at org.springframework.util.function.ThrowingConsumer$1.accept(ThrowingConsumer.java:86) ~[spring-core-7.1.0.jar:7.1.0]
+	at org.springframework.boot.SpringApplication.callRunner(SpringApplication.java:789) ~[spring-boot-4.2.0.jar:4.2.0]
+	at org.springframework.boot.SpringApplication.callRunner(SpringApplication.java:777) ~[spring-boot-4.2.0.jar:4.2.0]
+	at org.springframework.boot.SpringApplication.lambda$callRunners$0(SpringApplication.java:765) ~[spring-boot-4.2.0.jar:4.2.0]
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184) ~[na:na]
+	at java.base/java.util.stream.SortedOps$SizedRefSortingSink.end(SortedOps.java:357) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:510) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499) ~[na:na]
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151) ~[na:na]
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234) ~[na:na]
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596) ~[na:na]
+	at org.springframework.boot.SpringApplication.callRunners(SpringApplication.java:765) ~[spring-boot-4.2.0.jar:4.2.0]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:316) ~[spring-boot-4.2.0.jar:4.2.0]
+	at org.springframework.boot.builder.SpringApplicationBuilder.run(SpringApplicationBuilder.java:142) ~[spring-boot-4.2.0.jar:4.2.0]
+	at com.makerverse.platform.security.EncryptionKeyRotationPostgresIntegrationTest.startContext(EncryptionKeyRotationPostgresIntegrationTest.java:190) ~[test-classes/:na]
+	at com.makerverse.platform.security.EncryptionKeyRotationPostgresIntegrationTest.assertStartupRejected(EncryptionKeyRotationPostgresIntegrationTest.java:194) ~[test-classes/:na]
+	at com.makerverse.platform.security.EncryptionKeyRotationPostgresIntegrationTest.persistedCsrfAndOutboxCiphertextSurvivesContextRestartAndRejectsMissingRetainedKeys(EncryptionKeyRotationPostgresIntegrationTest.java:136) ~[test-classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:700) ~[junit-platform-commons-6.1.3.jar:6.1.3]
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:528) ~[junit-platform-commons-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.support.MethodReflectionUtils.invoke(MethodReflectionUtils.java:53) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:61) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:124) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:163) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:148) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:124) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:105) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:99) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:66) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:47) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:39) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:104) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:98) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invokeVoid(InterceptingExecutableInvoker.java:71) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$0(TestMethodTestDescriptor.java:219) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:215) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:157) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:176) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596) ~[na:na]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596) ~[na:na]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:36) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:52) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:58) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:256) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:228) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:189) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:109) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:66) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:168) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:65) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:137) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:126) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:71) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$2(InterceptingLauncher.java:66) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:65) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:71) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.apache.maven.surefire.api.util.ReflectionUtils.invokeMethodWithArray(ReflectionUtils.java:125) ~[surefire-api-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithCancellationToken(LauncherAdapter.java:68) ~[surefire-junit-platform-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:54) ~[surefire-junit-platform-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:334) ~[surefire-junit-platform-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:304) ~[surefire-junit-platform-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:251) ~[surefire-junit-platform-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:409) ~[surefire-booter-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:190) ~[surefire-booter-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:547) ~[surefire-booter-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:535) ~[surefire-booter-3.6.1.jar:3.6.1]
+
+2026-12-19T04:42:45.947Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-19T04:42:45.948Z  INFO [traceId:] 118 --- [makerverse] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-12-19T04:42:45.951Z  INFO [traceId:] 118 --- [makerverse] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-9 - Shutdown initiated...
+2026-12-19T04:42:45.953Z  INFO [traceId:] 118 --- [makerverse] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-9 - Shutdown completed.
+2026-12-19T04:42:45.954Z  INFO [traceId:] 118 --- [makerverse] [           main] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-19T04:42:45.973Z  INFO [traceId:] 118 --- [makerverse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.6.1 using Java 21.0.9 with PID 118 (started by root in /workspace)
+2026-12-19T04:42:45.974Z  INFO [traceId:] 118 --- [makerverse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-12-19T04:42:46.095Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-12-19T04:42:46.096Z  INFO [traceId:] 118 --- [makerverse] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-19T04:42:46.096Z  INFO [traceId:] 118 --- [makerverse] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-19T04:42:46.115Z  INFO [traceId:] 118 --- [makerverse] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 140 ms
+2026-12-19T04:42:46.150Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.boot.web.servlet.RegistrationBean    : Filter csrfFilterServletRegistration was not registered (disabled)
+2026-12-19T04:42:46.212Z  INFO [traceId:] 118 --- [makerverse] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name jdbcAppUserDetailsService
+2026-12-19T04:42:46.267Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 36547 (http) with context path '/'
+2026-12-19T04:42:46.269Z  INFO [traceId:] 118 --- [makerverse] [   scheduling-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-10 - Starting...
+2026-12-19T04:42:46.269Z  INFO [traceId:] 118 --- [makerverse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.311 seconds (process running for 111.602)
+2026-12-19T04:42:46.277Z  INFO [traceId:] 118 --- [makerverse] [   scheduling-1] com.zaxxer.hikari.pool.HikariPool        : HikariPool-10 - Added connection org.postgresql.jdbc.PgConnection@624e0151
+2026-12-19T04:42:46.277Z  INFO [traceId:] 118 --- [makerverse] [   scheduling-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-10 - Start completed.
+2026-12-19T04:42:46.285Z  INFO [traceId:] 118 --- [makerverse] [           main] .s.b.a.l.ConditionEvaluationReportLogger : 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-12-19T04:42:46.285Z ERROR [traceId:] 118 --- [makerverse] [           main] o.s.boot.SpringApplication               : Application run failed
+
+java.lang.IllegalStateException: Retained EMAIL_OUTBOX ciphertext requires an unavailable encryption key identifier.
+	at com.makerverse.identity.EncryptionKeyConfigurationValidator.lambda$run$0(EncryptionKeyConfigurationValidator.java:51) ~[classes/:na]
+	at org.springframework.jdbc.core.RowMapperResultSetExtractor.extractData(RowMapperResultSetExtractor.java:110) ~[spring-jdbc-7.1.0.jar:7.1.0]
+	at org.springframework.jdbc.core.RowMapperResultSetExtractor.extractData(RowMapperResultSetExtractor.java:62) ~[spring-jdbc-7.1.0.jar:7.1.0]
+	at org.springframework.jdbc.core.JdbcTemplate$1QueryStatementCallback.doInStatement(JdbcTemplate.java:479) ~[spring-jdbc-7.1.0.jar:7.1.0]
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:412) ~[spring-jdbc-7.1.0.jar:7.1.0]
+	at org.springframework.jdbc.core.JdbcTemplate.query(JdbcTemplate.java:491) ~[spring-jdbc-7.1.0.jar:7.1.0]
+	at org.springframework.jdbc.core.JdbcTemplate.query(JdbcTemplate.java:501) ~[spring-jdbc-7.1.0.jar:7.1.0]
+	at com.makerverse.identity.EncryptionKeyConfigurationValidator.run(EncryptionKeyConfigurationValidator.java:39) ~[classes/:na]
+	at org.springframework.boot.SpringApplication.lambda$callRunner$0(SpringApplication.java:777) ~[spring-boot-4.2.0.jar:4.2.0]
+	at org.springframework.util.function.ThrowingConsumer$1.acceptWithException(ThrowingConsumer.java:82) ~[spring-core-7.1.0.jar:7.1.0]
+	at org.springframework.util.function.ThrowingConsumer.accept(ThrowingConsumer.java:60) ~[spring-core-7.1.0.jar:7.1.0]
+	at org.springframework.util.function.ThrowingConsumer$1.accept(ThrowingConsumer.java:86) ~[spring-core-7.1.0.jar:7.1.0]
+	at org.springframework.boot.SpringApplication.callRunner(SpringApplication.java:789) ~[spring-boot-4.2.0.jar:4.2.0]
+	at org.springframework.boot.SpringApplication.callRunner(SpringApplication.java:777) ~[spring-boot-4.2.0.jar:4.2.0]
+	at org.springframework.boot.SpringApplication.lambda$callRunners$0(SpringApplication.java:765) ~[spring-boot-4.2.0.jar:4.2.0]
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184) ~[na:na]
+	at java.base/java.util.stream.SortedOps$SizedRefSortingSink.end(SortedOps.java:357) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:510) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499) ~[na:na]
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151) ~[na:na]
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234) ~[na:na]
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596) ~[na:na]
+	at org.springframework.boot.SpringApplication.callRunners(SpringApplication.java:765) ~[spring-boot-4.2.0.jar:4.2.0]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:316) ~[spring-boot-4.2.0.jar:4.2.0]
+	at org.springframework.boot.builder.SpringApplicationBuilder.run(SpringApplicationBuilder.java:142) ~[spring-boot-4.2.0.jar:4.2.0]
+	at com.makerverse.platform.security.EncryptionKeyRotationPostgresIntegrationTest.startContext(EncryptionKeyRotationPostgresIntegrationTest.java:190) ~[test-classes/:na]
+	at com.makerverse.platform.security.EncryptionKeyRotationPostgresIntegrationTest.assertStartupRejected(EncryptionKeyRotationPostgresIntegrationTest.java:194) ~[test-classes/:na]
+	at com.makerverse.platform.security.EncryptionKeyRotationPostgresIntegrationTest.persistedCsrfAndOutboxCiphertextSurvivesContextRestartAndRejectsMissingRetainedKeys(EncryptionKeyRotationPostgresIntegrationTest.java:138) ~[test-classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:700) ~[junit-platform-commons-6.1.3.jar:6.1.3]
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:528) ~[junit-platform-commons-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.support.MethodReflectionUtils.invoke(MethodReflectionUtils.java:53) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:61) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:124) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:163) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:148) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:124) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:105) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:99) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:66) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:47) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:39) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:104) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:98) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invokeVoid(InterceptingExecutableInvoker.java:71) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$0(TestMethodTestDescriptor.java:219) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:215) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:157) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:176) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596) ~[na:na]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596) ~[na:na]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:36) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:52) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:58) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:256) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:228) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:189) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:109) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:66) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:168) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:65) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:137) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:126) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:71) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$2(InterceptingLauncher.java:66) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:65) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:71) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.apache.maven.surefire.api.util.ReflectionUtils.invokeMethodWithArray(ReflectionUtils.java:125) ~[surefire-api-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithCancellationToken(LauncherAdapter.java:68) ~[surefire-junit-platform-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:54) ~[surefire-junit-platform-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:334) ~[surefire-junit-platform-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:304) ~[surefire-junit-platform-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:251) ~[surefire-junit-platform-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:409) ~[surefire-booter-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:190) ~[surefire-booter-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:547) ~[surefire-booter-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:535) ~[surefire-booter-3.6.1.jar:3.6.1]
+
+2026-12-19T04:42:46.287Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-19T04:42:46.287Z  WARN [traceId:] 118 --- [makerverse] [   scheduling-1] c.m.p.p.ProjectReceiptRetentionJob       : Project receipt cleanup skipped because trusted database-clock authority is unavailable.
+2026-12-19T04:42:46.288Z  INFO [traceId:] 118 --- [makerverse] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-12-19T04:42:46.291Z  INFO [traceId:] 118 --- [makerverse] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-10 - Shutdown initiated...
+2026-12-19T04:42:46.315Z  INFO [traceId:] 118 --- [makerverse] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-10 - Shutdown completed.
+2026-12-19T04:42:46.316Z  INFO [traceId:] 118 --- [makerverse] [           main] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.074 s -- in com.makerverse.platform.security.EncryptionKeyRotationPostgresIntegrationTest
+[INFO] Running com.makerverse.platform.security.AuthSessionPostgresHttpIntegrationTest
+2026-12-19T04:42:46.386Z  INFO [traceId:] 118 --- [makerverse] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.makerverse.platform.security.AuthSessionPostgresHttpIntegrationTest]: AuthSessionPostgresHttpIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-19T04:42:46.388Z  INFO [traceId:] 118 --- [makerverse] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.makerverse.MakerverseApplication for test class com.makerverse.platform.security.AuthSessionPostgresHttpIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-19T04:42:46.407Z  INFO [traceId:] 118 --- [makerverse] [           main] s.AuthSessionPostgresHttpIntegrationTest : Starting AuthSessionPostgresHttpIntegrationTest using Java 21.0.9 with PID 118 (started by root in /workspace)
+2026-12-19T04:42:46.407Z  INFO [traceId:] 118 --- [makerverse] [           main] s.AuthSessionPostgresHttpIntegrationTest : No active profile set, falling back to 1 default profile: "default"
+2026-12-19T04:42:46.581Z  INFO [traceId:] 118 --- [makerverse] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name jdbcAppUserDetailsService
+2026-12-19T04:42:46.627Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-19T04:42:46.627Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-19T04:42:46.628Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-19T04:42:46.646Z  INFO [traceId:] 118 --- [makerverse] [   scheduling-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-11 - Starting...
+2026-12-19T04:42:46.646Z  INFO [traceId:] 118 --- [makerverse] [           main] s.AuthSessionPostgresHttpIntegrationTest : Started AuthSessionPostgresHttpIntegrationTest in 0.256 seconds (process running for 111.979)
+2026-12-19T04:42:46.652Z  INFO [traceId:] 118 --- [makerverse] [   scheduling-1] com.zaxxer.hikari.pool.HikariPool        : HikariPool-11 - Added connection org.postgresql.jdbc.PgConnection@1ce8a82d
+2026-12-19T04:42:46.652Z  INFO [traceId:] 118 --- [makerverse] [   scheduling-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-11 - Start completed.
+2026-12-19T04:42:46.661Z  WARN [traceId:] 118 --- [makerverse] [   scheduling-1] c.m.p.p.ProjectReceiptRetentionJob       : Project receipt cleanup skipped because trusted database-clock authority is unavailable.
+2026-12-19T04:42:46.663Z  WARN [traceId:] 118 --- [makerverse] [   scheduling-1] c.m.p.p.ProjectRevisionRetentionJob      : Project revision cleanup skipped because trusted database-clock authority is unavailable.
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.592 s -- in com.makerverse.platform.security.AuthSessionPostgresHttpIntegrationTest
+[INFO] Running com.makerverse.platform.security.OpaqueTokenSupportTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.makerverse.platform.security.OpaqueTokenSupportTest
+[INFO] Running com.makerverse.platform.security.CursorTokenConfigurationTest
+2026-12-19T04:42:48.985Z  WARN [traceId:] 118 --- [makerverse] [           main] s.c.a.AnnotationConfigApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'cursorKeyProvider' defined in com.makerverse.platform.security.CursorTokenConfiguration: Failed to instantiate [com.makerverse.platform.security.ConfiguredCursorKeyProvider]: Factory method 'cursorKeyProvider' threw exception with message: Cursor key configuration is invalid or trusted time is unavailable.
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.152 s -- in com.makerverse.platform.security.CursorTokenConfigurationTest
+[INFO] Running com.makerverse.platform.security.CursorNoncePostgresIntegrationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.245 s -- in com.makerverse.platform.security.CursorNoncePostgresIntegrationTest
+[INFO] Running com.makerverse.platform.security.EmailOutboxMailpitPostgresIntegrationTest
+2026-12-19T04:42:49.380Z  INFO [traceId:] 118 --- [makerverse] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.makerverse.platform.security.EmailOutboxMailpitPostgresIntegrationTest]: EmailOutboxMailpitPostgresIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-19T04:42:49.382Z  INFO [traceId:] 118 --- [makerverse] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.makerverse.MakerverseApplication for test class com.makerverse.platform.security.EmailOutboxMailpitPostgresIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-19T04:42:49.544Z  INFO [traceId:] 118 --- [makerverse] [           main] mailOutboxMailpitPostgresIntegrationTest : Starting EmailOutboxMailpitPostgresIntegrationTest using Java 21.0.9 with PID 118 (started by root in /workspace)
+2026-12-19T04:42:49.545Z  INFO [traceId:] 118 --- [makerverse] [           main] mailOutboxMailpitPostgresIntegrationTest : No active profile set, falling back to 1 default profile: "default"
+2026-12-19T04:42:49.837Z  INFO [traceId:] 118 --- [makerverse] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name jdbcAppUserDetailsService
+2026-12-19T04:42:49.893Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-19T04:42:49.893Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-19T04:42:49.894Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-19T04:42:49.906Z  INFO [traceId:] 118 --- [makerverse] [   scheduling-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-12 - Starting...
+2026-12-19T04:42:49.906Z  INFO [traceId:] 118 --- [makerverse] [           main] mailOutboxMailpitPostgresIntegrationTest : Started EmailOutboxMailpitPostgresIntegrationTest in 0.374 seconds (process running for 115.239)
+2026-12-19T04:42:49.915Z  INFO [traceId:] 118 --- [makerverse] [   scheduling-1] com.zaxxer.hikari.pool.HikariPool        : HikariPool-12 - Added connection org.postgresql.jdbc.PgConnection@2252fab7
+2026-12-19T04:42:49.915Z  INFO [traceId:] 118 --- [makerverse] [   scheduling-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-12 - Start completed.
+2026-12-19T04:42:49.931Z  WARN [traceId:] 118 --- [makerverse] [   scheduling-1] c.m.p.p.ProjectReceiptRetentionJob       : Project receipt cleanup skipped because trusted database-clock authority is unavailable.
+2026-12-19T04:42:49.933Z  WARN [traceId:] 118 --- [makerverse] [   scheduling-1] c.m.p.p.ProjectRevisionRetentionJob      : Project revision cleanup skipped because trusted database-clock authority is unavailable.
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.373 s -- in com.makerverse.platform.security.EmailOutboxMailpitPostgresIntegrationTest
+[INFO] Running com.makerverse.platform.security.SameOriginPolicyTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in com.makerverse.platform.security.SameOriginPolicyTest
+[INFO] Running com.makerverse.platform.security.CsrfHttpFlowTest
+2026-12-19T04:42:50.755Z  INFO [traceId:] 118 --- [makerverse] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.makerverse.platform.security.CsrfHttpFlowTest]: CsrfHttpFlowTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-19T04:42:50.757Z  INFO [traceId:] 118 --- [makerverse] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.makerverse.MakerverseApplication for test class com.makerverse.platform.security.CsrfHttpFlowTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-19T04:42:50.776Z  INFO [traceId:] 118 --- [makerverse] [           main] c.m.platform.security.CsrfHttpFlowTest   : Starting CsrfHttpFlowTest using Java 21.0.9 with PID 118 (started by root in /workspace)
+2026-12-19T04:42:50.776Z  INFO [traceId:] 118 --- [makerverse] [           main] c.m.platform.security.CsrfHttpFlowTest   : No active profile set, falling back to 1 default profile: "default"
+2026-12-19T04:42:50.946Z  INFO [traceId:] 118 --- [makerverse] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name jdbcAppUserDetailsService
+2026-12-19T04:42:50.997Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-19T04:42:50.997Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-19T04:42:50.998Z  INFO [traceId:] 118 --- [makerverse] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-19T04:42:51.011Z  INFO [traceId:] 118 --- [makerverse] [   scheduling-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-13 - Starting...
+2026-12-19T04:42:51.011Z  INFO [traceId:] 118 --- [makerverse] [           main] c.m.platform.security.CsrfHttpFlowTest   : Started CsrfHttpFlowTest in 0.251 seconds (process running for 116.343)
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.290 s -- in com.makerverse.platform.security.CsrfHttpFlowTest
+[INFO] Running com.makerverse.platform.security.CursorClaimsCodecTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.031 s -- in com.makerverse.platform.security.CursorClaimsCodecTest
+[INFO] Running com.makerverse.book.BookPrintExporterTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.054 s -- in com.makerverse.book.BookPrintExporterTest
+[INFO] Running com.makerverse.book.BookImpositionPlannerTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.262 s -- in com.makerverse.book.BookImpositionPlannerTest
+[INFO] Running com.makerverse.book.BookSheetFitAssessorTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.032 s -- in com.makerverse.book.BookSheetFitAssessorTest
+[INFO] Running com.makerverse.book.BookExportWorkloadTest
+2026-12-19T04:42:52.012Z  WARN [traceId:] 118 --- [makerverse] [   scheduling-1] c.m.p.p.ProjectReceiptRetentionJob       : Project receipt cleanup skipped because trusted database-clock authority is unavailable.
+2026-12-19T04:42:52.014Z  INFO [traceId:] 118 --- [makerverse] [   scheduling-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-13 - Starting...
+2026-12-19T04:42:53.017Z  WARN [traceId:] 118 --- [makerverse] [   scheduling-1] c.m.p.p.ProjectRevisionRetentionJob      : Project revision cleanup skipped because trusted database-clock authority is unavailable.
+Book export synthetic cases=450 maxPdfBytes=68479 maxZipBytes=24580 maxCombinedNanos=14798937 maxThreadAllocatedBytes=6724536
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.771 s -- in com.makerverse.book.BookExportWorkloadTest
+[INFO] Running com.makerverse.book.BookConfigurationTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in com.makerverse.book.BookConfigurationTest
+[INFO] Running com.makerverse.book.BookBindingReferenceTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in com.makerverse.book.BookBindingReferenceTest
+[INFO] Running com.makerverse.identity.PasswordPolicyTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in com.makerverse.identity.PasswordPolicyTest
+[INFO] Running com.makerverse.identity.DeliverySecretCipherTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.018 s -- in com.makerverse.identity.DeliverySecretCipherTest
+[INFO] Running com.makerverse.identity.PersistentRateLimiterTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.027 s -- in com.makerverse.identity.PersistentRateLimiterTest
+[INFO] Running com.makerverse.identity.Argon2PasswordHasherTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.207 s -- in com.makerverse.identity.Argon2PasswordHasherTest
+[INFO] Running com.makerverse.identity.CsrfTokenCipherTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in com.makerverse.identity.CsrfTokenCipherTest
+[INFO] Running com.makerverse.paper.PaperSolidGeneratorTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in com.makerverse.paper.PaperSolidGeneratorTest
+[INFO] Running com.makerverse.paper.PaperNetGeneratorTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.154 s -- in com.makerverse.paper.PaperNetGeneratorTest
+[INFO] Running com.makerverse.paper.PaperAssemblyInstructionsTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.019 s -- in com.makerverse.paper.PaperAssemblyInstructionsTest
+[INFO] Running com.makerverse.paper.PaperSvgZipExportTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.229 s -- in com.makerverse.paper.PaperSvgZipExportTest
+[INFO] Running com.makerverse.paper.PaperPdfExportTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.104 s -- in com.makerverse.paper.PaperPdfExportTest
+[INFO] Running com.makerverse.paper.PaperNetMarkingsTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in com.makerverse.paper.PaperNetMarkingsTest
+[INFO] Running com.makerverse.paper.PaperNetMeasurementsTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in com.makerverse.paper.PaperNetMeasurementsTest
+[INFO] Running com.makerverse.paper.PaperSheetLayoutTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.045 s -- in com.makerverse.paper.PaperSheetLayoutTest
+[INFO] Running com.makerverse.paper.PaperLocalWorkloadTest
+Local Paper workload: family=Cube runs=3 pdfBytes=42902 zipBytes=2067 elapsedMs=52.705
+Local Paper workload: family=Cuboid runs=3 pdfBytes=42880 zipBytes=2080 elapsedMs=40.881
+Local Paper workload: family=TriangularPrism runs=3 pdfBytes=41210 zipBytes=2059 elapsedMs=31.897
+Local Paper workload: family=SquarePyramid runs=3 pdfBytes=36798 zipBytes=2138 elapsedMs=37.940
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.186 s -- in com.makerverse.paper.PaperLocalWorkloadTest
+[INFO] Running com.makerverse.paper.PaperDesignDerivationTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.093 s -- in com.makerverse.paper.PaperDesignDerivationTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 297, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  02:11 min
+[INFO] Finished at: 2026-12-19T04:42:54Z
+[INFO] ------------------------------------------------------------------------
+ Image makerverse-e2e-7375ec41144741d99b994cde091ed352-migrate Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 621B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 367B 0.0s done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/maven:3.9.11-eclipse-temurin-21
+#3 DONE 1.2s
+
+#4 [internal] load metadata for docker.io/library/eclipse-temurin:21-jre
+#4 DONE 1.2s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 7.83kB done
+#5 DONE 0.1s
+
+#6 [stage-1 1/3] FROM docker.io/library/eclipse-temurin:21-jre@sha256:29a28010cbba870b62ada5c495c258393aef8476c9ba886059de4901024bbd6b
+#6 DONE 0.0s
+
+#7 [build 1/5] FROM docker.io/library/maven:3.9.11-eclipse-temurin-21@sha256:6fdc855a6ed81d288ca7ca37ac6ff5e9308b612485c0801d70b25a858c83d237
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 21.61kB 0.0s done
+#8 DONE 0.0s
+
+#9 [stage-1 2/3] WORKDIR /app
+#9 CACHED
+
+#10 [build 4/5] COPY src src
+#10 CACHED
+
+#11 [build 5/5] RUN mvn -B -Dmaven.test.skip=true package
+#11 CACHED
+
+#12 [build 2/5] WORKDIR /workspace
+#12 CACHED
+
+#13 [build 3/5] COPY pom.xml .
+#13 CACHED
+
+#14 [stage-1 3/3] COPY --from=build /workspace/target/makerverse-app-0.1.0-SNAPSHOT.jar app.jar
+#14 CACHED
+
+#15 exporting to image
+#15 exporting layers done
+#15 writing image sha256:dcbb47860e7f78c9e937daaa3d54b673dc0175f551829c6b373d5303f2f93ffe 0.0s done
+#15 naming to docker.io/library/makerverse-e2e-7375ec41144741d99b994cde091ed352-migrate 0.0s done
+#15 DONE 0.1s
+
+#16 resolving provenance for metadata file
+#16 DONE 0.1s
+ Image makerverse-e2e-7375ec41144741d99b994cde091ed352-migrate Built 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-database-1 Running 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-database-1 Waiting 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-database-1 Healthy 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-reconcile-roles-1 Starting 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-reconcile-roles-1 Started 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-reconcile-roles-1 Waiting 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-reconcile-roles-1 Exited 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-migrate-1 Starting 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-migrate-1 Started 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-migrate-1 Waiting 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-migrate-1 Exited 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-cursor-clock-provisioner-run-975c9c0d8c02 Creating 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-cursor-clock-provisioner-run-975c9c0d8c02 Created 
+              set_config              
+--------------------------------------
+ 11ebb664-e581-4ad8-bce6-53445119af47
+(1 row)
+
+              set_config              
+--------------------------------------
+ 2a2f6d5f-1934-4f50-9e63-598f4d3368bf
+(1 row)
+
+                           set_config                           
+----------------------------------------------------------------
+ disposable-e2e:makerverse-e2e-7375ec41144741d99b994cde091ed352
+(1 row)
+
+DO
+ Image makerverse-e2e-7375ec41144741d99b994cde091ed352-app Building 
+ Image makerverse-e2e-7375ec41144741d99b994cde091ed352-migrate Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.14kB done
+#1 DONE 0.0s
+
+#2 [migrate internal] load build definition from Dockerfile
+#2 transferring dockerfile: 367B done
+#2 DONE 0.1s
+
+#3 [migrate internal] load metadata for docker.io/library/eclipse-temurin:21-jre
+#3 DONE 0.6s
+
+#4 [migrate internal] load metadata for docker.io/library/maven:3.9.11-eclipse-temurin-21
+#4 DONE 0.6s
+
+#5 [app internal] load .dockerignore
+#5 transferring context: 7.83kB done
+#5 DONE 0.1s
+
+#5 [migrate internal] load .dockerignore
+#5 DONE 0.1s
+
+#6 [migrate stage-1 1/3] FROM docker.io/library/eclipse-temurin:21-jre@sha256:29a28010cbba870b62ada5c495c258393aef8476c9ba886059de4901024bbd6b
+#6 DONE 0.0s
+
+#7 [migrate build 1/5] FROM docker.io/library/maven:3.9.11-eclipse-temurin-21@sha256:6fdc855a6ed81d288ca7ca37ac6ff5e9308b612485c0801d70b25a858c83d237
+#7 DONE 0.0s
+
+#8 [app internal] load build context
+#8 transferring context: 21.61kB 0.0s done
+#8 DONE 0.1s
+
+#9 [migrate build 5/5] RUN mvn -B -Dmaven.test.skip=true package
+#9 CACHED
+
+#10 [migrate build 2/5] WORKDIR /workspace
+#10 CACHED
+
+#11 [migrate build 3/5] COPY pom.xml .
+#11 CACHED
+
+#12 [migrate stage-1 2/3] WORKDIR /app
+#12 CACHED
+
+#13 [migrate build 4/5] COPY src src
+#13 CACHED
+
+#14 [migrate stage-1 3/3] COPY --from=build /workspace/target/makerverse-app-0.1.0-SNAPSHOT.jar app.jar
+#14 CACHED
+
+#15 [migrate] exporting to image
+#15 exporting layers done
+#15 writing image sha256:dcbb47860e7f78c9e937daaa3d54b673dc0175f551829c6b373d5303f2f93ffe 0.0s done
+#15 naming to docker.io/library/makerverse-e2e-7375ec41144741d99b994cde091ed352-migrate 0.0s done
+#15 DONE 0.0s
+
+#16 [app] exporting to image
+#16 exporting layers done
+#16 writing image sha256:16dcc8abeb6c7f0a9c00c895162c3250e80fc51e5c26319e986df056027a3676 0.0s done
+#16 naming to docker.io/library/makerverse-e2e-7375ec41144741d99b994cde091ed352-app done
+#16 DONE 0.1s
+
+#17 [migrate] resolving provenance for metadata file
+#17 DONE 0.0s
+
+#18 [app] resolving provenance for metadata file
+#18 DONE 0.0s
+ Image makerverse-e2e-7375ec41144741d99b994cde091ed352-migrate Built 
+ Image makerverse-e2e-7375ec41144741d99b994cde091ed352-app Built 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-database-1 Running 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-app-1 Recreate 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-app-1 Recreated 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-database-1 Waiting 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-database-1 Healthy 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-reconcile-roles-1 Starting 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-reconcile-roles-1 Started 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-reconcile-roles-1 Waiting 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-reconcile-roles-1 Exited 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-migrate-1 Starting 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-migrate-1 Started 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-migrate-1 Waiting 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-migrate-1 Exited 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-app-1 Starting 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-app-1 Started 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-database-1 Running 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-database-1 Waiting 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-database-1 Healthy 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-reconcile-roles-1 Starting 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-reconcile-roles-1 Started 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-reconcile-roles-1 Waiting 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-reconcile-roles-1 Exited 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-migrate-run-876ec44be0ed Creating 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-migrate-run-876ec44be0ed Created 
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-19T04:43:23.286Z  INFO [traceId:] 1 --- [makerverse] [           main] com.makerverse.MakerverseApplication     : Starting MakerverseApplication v0.1.0-SNAPSHOT using Java 21.0.13.1 with PID 1 (/app/app.jar started by ? in /app)
+2026-12-19T04:43:23.292Z  INFO [traceId:] 1 --- [makerverse] [           main] com.makerverse.MakerverseApplication     : No active profile set, falling back to 1 default profile: "default"
+2026-12-19T04:43:24.950Z  INFO [traceId:] 1 --- [makerverse] [           main] com.makerverse.MakerverseApplication     : Started MakerverseApplication in 2.086 seconds (process running for 2.665)
+2026-12-19T04:43:25.097Z  INFO [traceId:] 1 --- [makerverse] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-19T04:43:25.274Z  INFO [traceId:] 1 --- [makerverse] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@7af0affa
+2026-12-19T04:43:25.275Z  INFO [traceId:] 1 --- [makerverse] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-19T04:43:25.318Z  INFO [traceId:] 1 --- [makerverse] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://database:5432/makerverse (PostgreSQL 17.12)
+2026-12-19T04:43:25.442Z  INFO [traceId:] 1 --- [makerverse] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 19 migrations (execution time 00:00.063s)
+2026-12-19T04:43:25.468Z  INFO [traceId:] 1 --- [makerverse] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 19
+2026-12-19T04:43:25.472Z  INFO [traceId:] 1 --- [makerverse] [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2026-12-19T04:43:25.495Z  INFO [traceId:] 1 --- [makerverse] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-19T04:43:25.530Z  INFO [traceId:] 1 --- [makerverse] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-database-1 Running 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-database-1 Waiting 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-database-1 Healthy 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-reconcile-roles-1 Starting 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-reconcile-roles-1 Started 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-reconcile-roles-1 Waiting 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-reconcile-roles-1 Exited 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-migrate-1 Starting 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-migrate-1 Started 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-migrate-1 Waiting 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-migrate-1 Exited 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-migration-check-run-63c966d2329b Creating 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-migration-check-run-63c966d2329b Created 
+BEGIN
+DO
+COMMIT
+npm notice run makerverse-ui-prototype@0.1.0 test:e2e:browser
+npm notice run playwright test
+[WebServer] npm notice run makerverse-ui-prototype@0.1.0 dev
+[WebServer] npm notice run vite --host 127.0.0.1
+[WebServer] (node:1028) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 19 tests using 3 workers
+
+(node:28136) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:8628) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:19692) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  3 tests\auth-flow.spec.ts:142:1 › authentication screens support visible keyboard focus and pass axe checks at phone width (3.3s)
+  ok  2 tests\auth-flow.spec.ts:31:1 › real PostgreSQL account journey: registration, verification, login, logout, reset and session revocation (15.9s)
+  ok  4 tests\book-calculation.spec.ts:67:1 › authenticated Book calculation displays both bindings, validation, fit and all supported tuples (16.1s)
+  ok  1 tests\accessibility.spec.ts:24:1 › prototype routes have no axe WCAG 2.2 A/AA or WCAG 2.1 AA violations (19.9s)
+  ok  5 tests\book-calculation.spec.ts:161:1 › Book demonstrations save, reopen, recalculate and export both bindings (7.6s)
+  ok  7 tests\brick-calculation.spec.ts:523:1 › owner-scoped project rename is live-mode gated, validates input, handles stale versions and reads back persisted metadata (10.4s)
+  ok  9 tests\prototype.spec.ts:11:1 › the frontend proxy reaches the real backend and handles a service failure without a false success (384ms)
+  ok 10 tests\prototype.spec.ts:43:1 › dashboard filters sample projects and creates a local project in a chosen studio (935ms)
+  ok 11 tests\prototype.spec.ts:73:1 › studio workspace navigation keeps sample content explicitly nonfunctional (837ms)
+  ok 12 tests\prototype.spec.ts:103:1 › tablet and small-screen workspace retain a readable canvas and reachable inspector (1.0s)
+  ok 13 tests\prototype.spec.ts:172:1 › keyboard focus is visible and key text/control colors meet 4.5:1 contrast (630ms)
+  ok  8 tests\paper-disposable-api.spec.ts:28:1 › disposable Paper HTTP integration creates and saves through an authenticated browser session (10.9s)
+  ok 14 tests\prototype.spec.ts:232:1 › keyboard-only project creation reaches, selects, and submits the studio form (488ms)
+  ok 15 tests\prototype.spec.ts:270:1 › keyboard-only delete confirmation supports Escape and restores trigger focus (367ms)
+  ok 16 tests\prototype.spec.ts:300:1 › primary prototype routes produce no browser console or page errors (488ms)
+  ok 17 tests\visual-matrix.spec.ts:20:3 › visual route matrix at 1440px (1.5s)
+  ok 18 tests\visual-matrix.spec.ts:20:3 › visual route matrix at 900px (1.4s)
+  ok 19 tests\visual-matrix.spec.ts:20:3 › visual route matrix at 390px (1.3s)
+  ok  6 tests\brick-calculation.spec.ts:35:1 › authenticated Brick calculation derives, explicitly saves and reopens an owner-scoped revision (26.1s)
+
+  19 passed (48.3s)
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-app-1 Stopping 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-mailpit-1 Stopping 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-migration-check-1 Stopping 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-recovery-db-1 Stopping 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-migration-check-1 Stopped 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-migration-check-1 Removing 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-migration-check-1 Removed 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-recovery-db-1 Stopped 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-recovery-db-1 Removing 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-recovery-db-1 Removed 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-app-1 Stopped 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-app-1 Removing 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-app-1 Removed 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-migrate-1 Stopping 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-migrate-1 Stopped 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-migrate-1 Removing 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-migrate-1 Removed 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-reconcile-roles-1 Stopping 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-reconcile-roles-1 Stopped 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-reconcile-roles-1 Removing 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-reconcile-roles-1 Removed 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-database-1 Stopping 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-mailpit-1 Stopped 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-mailpit-1 Removing 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-mailpit-1 Removed 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-database-1 Stopped 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-database-1 Removing 
+ Container makerverse-e2e-7375ec41144741d99b994cde091ed352-database-1 Removed 
+ Volume makerverse-e2e-7375ec41144741d99b994cde091ed352_makerverse-db Removing 
+ Network makerverse-e2e-7375ec41144741d99b994cde091ed352_default Removing 
+ Volume makerverse-e2e-7375ec41144741d99b994cde091ed352_makerverse-db Removed 
+ Network makerverse-e2e-7375ec41144741d99b994cde091ed352_default Removed 

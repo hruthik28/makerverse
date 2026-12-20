@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "runId": "f989f3eb99fc4ae1bb8f5ec321fb2c7b",
+  "scope": "frontend-dependency-advisories",
+  "command": [
+    "npm.cmd",
+    "audit",
+    "--json"
+  ],
+  "startUtc": "2026-12-19T08:26:32.078137+00:00",
+  "endUtc": "2026-12-19T08:26:33.581224+00:00",
+  "exitCode": 0,
+  "vulnerabilities": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "productionAuthorization": false
+}

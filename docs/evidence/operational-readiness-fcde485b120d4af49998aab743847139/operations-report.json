@@ -1,0 +1,19 @@
+{
+  "liveness": 200,
+  "readiness": 200,
+  "database": 200,
+  "liveWithoutDatabase": 200,
+  "readyWithoutDatabase": 503,
+  "readyAfterRestart": 200,
+  "connectionLimitRejected": true,
+  "slowQueryTimedOut": true,
+  "applicationPoolBlockedConnections": 10,
+  "readyUnderPoolExhaustion": 503,
+  "readyAfterPoolRecovery": 200,
+  "memoryPressureAllocatedBytes": 16777216,
+  "memoryCurrentBeforeBytes": 369963008,
+  "memoryCurrentDuringBytes": 387661824,
+  "readyUnderMemoryPressure": 200,
+  "readyAfterMemoryPressure": 200,
+  "probeVersion": 3
+}

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="236.315mm" height="236.315mm" viewBox="0 0 236.315 236.315">
+<title>pyramid-60x70 experimental net</title>
+<g fill="none" stroke="#111" stroke-width="0.35">
+<polygon points="88.158,148.158 148.158,148.158 148.158,88.158 88.158,88.158 "/>
+<polygon points="88.158,88.158 148.158,88.158 118.158,12.000 "/>
+<polygon points="88.158,148.158 148.158,148.158 118.158,224.315 "/>
+<polygon points="88.158,148.158 88.158,88.158 12.000,118.158 "/>
+<polygon points="148.158,148.158 148.158,88.158 224.315,118.158 "/>
+</g><g class="candidate-folds" fill="none" stroke="#167" stroke-dasharray="2 1" stroke-width="0.3">
+<line data-fold="base:N:north:A" x1="148.158" y1="88.158" x2="88.158" y2="88.158"/>
+<line data-fold="base:S:south:A" x1="88.158" y1="148.158" x2="148.158" y2="148.158"/>
+<line data-fold="base:W:west:A" x1="88.158" y1="88.158" x2="88.158" y2="148.158"/>
+<line data-fold="base:E:east:A" x1="148.158" y1="148.158" x2="148.158" y2="88.158"/>
+</g><g class="candidate-tabs" fill="#d9e8ff" stroke="#245" stroke-dasharray="1 0.6" stroke-width="0.25">
+<polygon data-face="north" data-edge="B" points="148.158,88.158 118.158,12.000 128.533,16.511 152.669,77.782 "/>
+<polygon data-face="north" data-edge="C" points="118.158,12.000 88.158,88.158 83.646,77.782 107.782,16.511 "/>
+<polygon data-face="south" data-edge="B" points="148.158,148.158 118.158,224.315 128.533,219.804 152.669,158.533 "/>
+<polygon data-face="south" data-edge="C" points="118.158,224.315 88.158,148.158 83.646,158.533 107.782,219.804 "/>
+<polygon data-face="west" data-edge="B" points="88.158,88.158 12.000,118.158 16.511,107.782 77.782,83.646 "/>
+<polygon data-face="west" data-edge="C" points="12.000,118.158 88.158,148.158 77.782,152.669 16.511,128.533 "/>
+<polygon data-face="east" data-edge="B" points="148.158,88.158 224.315,118.158 219.804,107.782 158.533,83.646 "/>
+<polygon data-face="east" data-edge="C" points="224.315,118.158 148.158,148.158 158.533,152.669 219.804,128.533 "/>
+</g><g font-family="sans-serif" font-size="3" fill="#111">
+<text x="118.158" y="118.158">base</text>
+<text x="118.158" y="50.079">north</text>
+<text x="118.158" y="186.237">south</text>
+<text x="50.079" y="118.158">west</text>
+<text x="186.237" y="118.158">east</text>
+</g>
+<!-- folds=4 tabs=8 tabDepthMm=candidate-8 -->
+</svg>

@@ -1,0 +1,57 @@
+{
+  "originalManifest": "docs/evidence/paper-final-20261218/manifest.json",
+  "originalManifestSha256": "8ae7e1c5a8030629289f465a83e1534fdc190b97deec17f5647bca7873f8208c",
+  "originalCreatedUtc": "2026-12-18T16:28:59.681338+00:00",
+  "originalRun": {
+    "command": ".\\frontend\\scripts\\test-e2e.ps1",
+    "startUtc": "2026-12-18T16:22:57.0053834Z",
+    "endUtc": "2026-12-18T16:27:45.5083814Z",
+    "exitCode": 0,
+    "backend": {
+      "total": 280,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "playwright": {
+      "passed": 18
+    },
+    "paperSaveContractTests": 7,
+    "paperPersistence": {
+      "passed": 22
+    },
+    "paperHttp": {
+      "passed": 10
+    },
+    "migrationsValidated": 18
+  },
+  "sourcePath": "backend/src/test/java/com/makerverse/platform/projects/PaperProjectPersistencePostgresIntegrationTest.java",
+  "originalSha256": "3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+  "registrySha256": "3075b2afc8a33a025a6129580f00b79d461bfebf1d2c153e6825dc5d863f65",
+  "registryHashValid": false,
+  "registryMatchesOriginal": false,
+  "currentSha256": "3ea286d269388dca487c4ba22e465ebf9cc4f7d93dc600830108db1991cda4bd",
+  "search": {
+    "filesHashed": 8393,
+    "archiveMembersHashed": 963,
+    "matches": [],
+    "errors": [],
+    "skipped": [
+      ".env.example"
+    ],
+    "excludedDirectories": [
+      ".agents",
+      ".aws",
+      ".codex",
+      ".git",
+      ".venv",
+      "__pycache__",
+      "graphify-out",
+      "node_modules"
+    ],
+    "archiveMemberLimitBytes": 16777216
+  },
+  "disposition": "ORIGINAL_BYTES_NOT_FOUND",
+  "gateAccepted": false,
+  "limitation": "Raw file bytes are hashed without newline or encoding normalization. The original manifest describes inspected files after the run and does not attest container source hashes."
+}

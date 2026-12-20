@@ -1,0 +1,530 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Blank manual evaluation record. No conformance claim.",
+  "standard": "https://www.w3.org/TR/WCAG22/",
+  "sourceIdentity": null,
+  "buildReference": null,
+  "environmentId": null,
+  "authorizationReference": null,
+  "evaluatorReference": null,
+  "sessionUtc": null,
+  "windowsVersion": null,
+  "browserVersion": null,
+  "readerAndVersion": null,
+  "displayScale": null,
+  "zoom": null,
+  "deviceModel": null,
+  "deviceOs": null,
+  "orientation": null,
+  "inputMethod": null,
+  "scenarios": [
+    {
+      "id": "A01",
+      "status": "NOT_EXECUTED",
+      "steps": null,
+      "observedSpeechOrBehavior": null,
+      "evidence": [],
+      "defectReference": null
+    },
+    {
+      "id": "A02",
+      "status": "NOT_EXECUTED",
+      "steps": null,
+      "observedSpeechOrBehavior": null,
+      "evidence": [],
+      "defectReference": null
+    },
+    {
+      "id": "A03",
+      "status": "NOT_EXECUTED",
+      "steps": null,
+      "observedSpeechOrBehavior": null,
+      "evidence": [],
+      "defectReference": null
+    },
+    {
+      "id": "A04",
+      "status": "NOT_EXECUTED",
+      "steps": null,
+      "observedSpeechOrBehavior": null,
+      "evidence": [],
+      "defectReference": null
+    },
+    {
+      "id": "A05",
+      "status": "NOT_EXECUTED",
+      "steps": null,
+      "observedSpeechOrBehavior": null,
+      "evidence": [],
+      "defectReference": null
+    },
+    {
+      "id": "A06",
+      "status": "NOT_EXECUTED",
+      "steps": null,
+      "observedSpeechOrBehavior": null,
+      "evidence": [],
+      "defectReference": null
+    },
+    {
+      "id": "A07",
+      "status": "NOT_EXECUTED",
+      "steps": null,
+      "observedSpeechOrBehavior": null,
+      "evidence": [],
+      "defectReference": null
+    },
+    {
+      "id": "A08",
+      "status": "NOT_EXECUTED",
+      "steps": null,
+      "observedSpeechOrBehavior": null,
+      "evidence": [],
+      "defectReference": null
+    }
+  ],
+  "criteria": [
+    {
+      "criterion": "1.1.1",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "1.2.1",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "1.2.2",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "1.2.3",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "1.2.4",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "1.2.5",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "1.3.1",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "1.3.2",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "1.3.3",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "1.3.4",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "1.3.5",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "1.4.1",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "1.4.2",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "1.4.3",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "1.4.4",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "1.4.5",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "1.4.10",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "1.4.11",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "1.4.12",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "1.4.13",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "2.1.1",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "2.1.2",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "2.1.4",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "2.2.1",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "2.2.2",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "2.3.1",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "2.4.1",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "2.4.2",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "2.4.3",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "2.4.4",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "2.4.5",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "2.4.6",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "2.4.7",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "2.4.11",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "2.5.1",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "2.5.2",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "2.5.3",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "2.5.4",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "2.5.7",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "2.5.8",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "3.1.1",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "3.1.2",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "3.2.1",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "3.2.2",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "3.2.3",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "3.2.4",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "3.2.6",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "3.3.1",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "3.3.2",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "3.3.3",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "3.3.4",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "3.3.7",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "3.3.8",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "4.1.2",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    },
+    {
+      "criterion": "4.1.3",
+      "status": "NOT_EXECUTED",
+      "scope": null,
+      "evidence": [],
+      "rationale": null,
+      "defectReference": null
+    }
+  ],
+  "scopeAndExceptions": null,
+  "reviewDisposition": null
+}

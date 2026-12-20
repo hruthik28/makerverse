@@ -1,0 +1,60 @@
+com.makerverse:makerverse-app:jar:0.1.0-SNAPSHOT
++- org.springframework.boot:spring-boot-starter-security:jar:4.2.0:compile
+|  +- org.springframework.boot:spring-boot-starter:jar:4.2.0:compile
+|  |  +- org.springframework.boot:spring-boot-starter-logging:jar:4.2.0:compile
+|  |  |  +- ch.qos.logback:logback-classic:jar:1.6.6:compile
+|  |  |  |  \- ch.qos.logback:logback-core:jar:1.6.6:compile
+|  |  |  +- org.apache.logging.log4j:log4j-to-slf4j:jar:2.26.1:compile
+|  |  |  |  \- org.apache.logging.log4j:log4j-api:jar:2.26.1:compile
+|  |  |  \- org.slf4j:jul-to-slf4j:jar:2.0.20:compile
+|  |  +- org.springframework.boot:spring-boot-autoconfigure:jar:4.2.0:compile
+|  |  +- jakarta.annotation:jakarta.annotation-api:jar:3.0.0:compile
+|  |  \- org.yaml:snakeyaml:jar:2.7:compile
+|  +- org.springframework.boot:spring-boot-security:jar:4.2.0:compile
+|  |  +- org.springframework.boot:spring-boot:jar:4.2.0:compile
+|  |  \- org.springframework.security:spring-security-config:jar:7.2.0:compile
+|  \- org.springframework:spring-aop:jar:7.1.0:compile
+|     \- org.springframework:spring-beans:jar:7.1.0:compile
++- org.springframework.boot:spring-boot-starter-webmvc:jar:4.2.0:compile
+|  +- org.springframework.boot:spring-boot-starter-jackson:jar:4.2.0:compile
+|  |  \- org.springframework.boot:spring-boot-jackson:jar:4.2.0:compile
+|  +- org.springframework.boot:spring-boot-starter-tomcat:jar:4.2.0:compile
+|  |  +- org.springframework.boot:spring-boot-starter-tomcat-runtime:jar:4.2.0:compile
+|  |  |  +- org.apache.tomcat.embed:tomcat-embed-core:jar:11.0.27:compile
+|  |  |  \- org.apache.tomcat.embed:tomcat-embed-websocket:jar:11.0.27:compile
+|  |  \- org.springframework.boot:spring-boot-tomcat:jar:4.2.0:compile
+|  +- org.springframework.boot:spring-boot-http-converter:jar:4.2.0:compile
+|  |  \- org.springframework:spring-web:jar:7.1.0:compile
+|  \- org.springframework.boot:spring-boot-webmvc:jar:4.2.0:compile
+|     +- org.springframework.boot:spring-boot-servlet:jar:4.2.0:compile
+|     \- org.springframework:spring-webmvc:jar:7.1.0:compile
++- org.springframework.boot:spring-boot-starter-validation:jar:4.2.0:compile
+|  \- org.springframework.boot:spring-boot-validation:jar:4.2.0:compile
+|     +- org.apache.tomcat.embed:tomcat-embed-el:jar:11.0.27:compile
+|     \- org.hibernate.validator:hibernate-validator:jar:9.1.6.Final:compile
+|        +- jakarta.validation:jakarta.validation-api:jar:3.1.1:compile
+|        +- org.jboss.logging:jboss-logging:jar:3.6.3.Final:compile
+|        \- com.fasterxml:classmate:jar:1.8.0:compile
++- org.springframework.boot:spring-boot-starter-jdbc:jar:4.2.0:compile
+|  +- org.springframework.boot:spring-boot-jdbc:jar:4.2.0:compile
+|  |  +- org.springframework.boot:spring-boot-sql:jar:4.2.0:compile
+|  |  +- org.springframework.boot:spring-boot-transaction:jar:4.2.0:compile
+|  |  |  +- org.springframework.boot:spring-boot-persistence:jar:4.2.0:compile
+|  |  |  \- org.springframework:spring-tx:jar:7.1.0:compile
+|  |  \- org.springframework:spring-jdbc:jar:7.1.0:compile
+|  \- com.zaxxer:HikariCP:jar:7.1.0:compile
+|     \- org.slf4j:slf4j-api:jar:2.0.20:compile
++- org.springframework.boot:spring-boot-starter-mail:jar:4.2.0:compile
+|  \- org.springframework.boot:spring-boot-mail:jar:4.2.0:compile
+|     +- org.springframework:spring-context-support:jar:7.1.0:compile
+|     +- jakarta.mail:jakarta.mail-api:jar:2.1.5:compile
+|     \- org.eclipse.angus:angus-mail:jar:2.0.5:runtime
+|        \- org.eclipse.angus:angus-activation:jar:2.0.3:runtime
++- org.flywaydb:flyway-core:jar:12.11.0:compile
+|  \- tools.jackson.core:jackson-databind:jar:3.1.8:compile
+|     +- com.fasterxml.jackson.core:jackson-annotations:jar:2.21:compile
+|     \- tools.jackson.core:jackson-core:jar:3.1.8:compile
++- org.flywaydb:flyway-database-postgresql:jar:12.11.0:compile
++- org.postgresql:postgresql:jar:42.7.14:compile
+|  \- org.checkerframework:checker-qual:jar:3.55.1:runtime
+\- org.bouncycastle:bcprov-jdk18on:jar:1.87:compile

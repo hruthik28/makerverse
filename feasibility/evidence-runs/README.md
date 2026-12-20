@@ -1,0 +1,5 @@
+# Immutable Feasibility Evidence Runs
+
+Each execution receives a unique directory under this folder. Use `feasibility/scripts/New-EvidenceRun.ps1`; the runner refuses an existing run ID, snapshots source and fixtures before execution, writes all generated artifacts only into that new directory, records commands/runtime/Git baseline, and emits source and run SHA-256 manifests. It sets evidence files read-only after completion. Failed or interrupted runs are retained and must be marked incomplete; never repair them in place or reuse their ID. Start a new run for every rerun.
+
+Read-only file attributes and the unique-ID guard provide repository-level overwrite protection, not cryptographic immutability against a privileged filesystem user. Preserve completed run directories unchanged and verify their manifest before use. Independent expected outputs must be frozen separately before any comparison; prototype output is never a reference oracle. A run records software-only results and does not establish physical feasibility, product approval, production correctness, or Phase 7 readiness.

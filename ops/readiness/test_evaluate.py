@@ -1,0 +1,261 @@
+import copy
+import base64
+import hashlib
+import math
+import secrets
+from unittest.mock import patch
+import datetime as dt
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+from evaluate import evaluate, sha, trusted_records, timestamp, source_identity, registry_identity, signing_bytes
+
+
+def generate_test_rsa_key():
+    # Ephemeral test-only key, generated locally. Never used by the application.
+    def prime():
+        while True:
+            n = secrets.randbits(1024) | (3 << 1022) | 1
+            if math.gcd(n - 1, 65537) != 1:
+                continue
+            d, s = n - 1, 0
+            while d % 2 == 0:
+                d //= 2
+                s += 1
+            for _ in range(40):
+                x = pow(secrets.randbelow(n - 3) + 2, d, n)
+                if x in (1, n - 1):
+                    continue
+                for _ in range(s - 1):
+                    x = pow(x, 2, n)
+                    if x == n - 1:
+                        break
+                else:
+                    break
+            else:
+                return n
+    p, q = prime(), prime()
+    n = p * q
+    return n, pow(65537, -1, (p - 1) * (q - 1))
+
+
+class EvaluationTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.now = timestamp('2026-12-19T12:00:00Z')
+        self.when = '2026-12-19T11:00:00Z'
+        self.identity = 'source-set-sha256:' + 'a' * 64
+        self.log = self.root / 'log.txt'
+        self.log.write_text('[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0\n2 passed (1.0m)\n')
+        self.run = self.root / 'run.json'
+        self.run.write_text(json.dumps(dict(exitCode=0, startUtc='2026-12-19T10:00:00Z', endUtc=self.when,
+            sourceIdentityBeforeRun=self.identity, sourceIdentityAfterRun=self.identity, logSha256=sha(self.log))))
+        self.art = [dict(path=p.name, sha256=sha(p)) for p in (self.run, self.log)]
+        self.registry = dict(schemaVersion=1, localAnchor=dict(runSha256=sha(self.run), logSha256=sha(self.log),
+            sourceIdentity=self.identity, backend=[2,0,0,0], browserPassed=2),
+            gates=[dict(id='local', kind='local', closure='Run tests')])
+        self.record = dict(id='local-record', gate='local', status='PASS_LOCAL', scope='local', provenance='current',
+            verifiedAt=self.when, sourceIdentity=self.identity, artifacts=self.art, runRecord='run.json', log='log.txt')
+        self.evidence = dict(schemaVersion=1, records=[self.record])
+
+    def results(self, trusted=None):
+        return {r['id']: r['status'] for r in evaluate(self.root, self.registry, self.evidence, self.identity, self.now, trusted)}
+
+    def test_local_and_absent(self):
+        self.assertEqual(self.results()['local'], 'PASS_LOCAL')
+        self.evidence['records'] = []
+        self.assertEqual(self.results()['local'], 'IMPLEMENTED_UNVERIFIED')
+
+    def test_corruption_missing_time_source_and_status(self):
+        for key, value in [('status','UNKNOWN'), ('verifiedAt','bad'), ('verifiedAt','2027-01-01T00:00:00Z'),
+                           ('sourceIdentity','wrong'), ('provenance','historical')]:
+            old = self.record[key]; self.record[key] = value
+            self.assertEqual(self.results()['local'], 'FAILED', key)
+            self.record[key] = old
+        self.log.write_text('partial')
+        self.assertEqual(self.results()['local'], 'FAILED')
+        self.log.unlink()
+        self.assertEqual(self.results()['local'], 'FAILED')
+
+    def test_expired_and_partial_or_failed_logs(self):
+        self.registry['gates'][0]['maxAgeSeconds'] = 30
+        self.assertEqual(self.results()['local'], 'FAILED')
+        del self.registry['gates'][0]['maxAgeSeconds']
+        for content in ('[INFO] Tests run: 2, Failures: 1, Errors: 0, Skipped: 0\n2 passed (1.0s)',
+                        '[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0\n'):
+            self.log.write_text(content)
+            self.art[1]['sha256'] = sha(self.log)
+            run = json.loads(self.run.read_text()); run['logSha256'] = sha(self.log)
+            self.run.write_text(json.dumps(run)); self.art[0]['sha256'] = sha(self.run)
+            self.registry['localAnchor'].update(runSha256=sha(self.run), logSha256=sha(self.log))
+            self.assertEqual(self.results()['local'], 'FAILED')
+
+    def test_selected_run_requires_fresh_complete_regression(self):
+        self.registry['localAnchor']['runMaxAgeSeconds'] = 60
+        def selected():
+            return evaluate(self.root, self.registry, self.evidence, self.identity, self.now,
+                            local_run='run.json')[0]['status']
+        self.assertEqual(selected(), 'FAILED')
+        self.registry['localAnchor']['runMaxAgeSeconds'] = 7200
+        self.assertEqual(selected(), 'FAILED')  # Missing sanctioned command.
+        run = json.loads(self.run.read_text())
+        run['command'] = 'powershell -NoProfile -ExecutionPolicy Bypass -File frontend/scripts/test-e2e.ps1 -OperationalProbes'
+        self.log.write_text(self.log.read_text() + 'Volume makerverse-e2e-' + 'a'*32 + '_makerverse-db Removed\n')
+        run['logSha256'] = sha(self.log)
+        self.art[1]['sha256'] = sha(self.log)
+        self.run.write_text(json.dumps(run))
+        self.art[0]['sha256'] = sha(self.run)
+        self.assertEqual(selected(), 'PASS_LOCAL')
+        run['exitCode'] = 1
+        self.run.write_text(json.dumps(run))
+        self.art[0]['sha256'] = sha(self.run)
+        self.assertEqual(selected(), 'FAILED')
+
+    def test_success_with_failed_cleanup_is_rejected(self):
+        run = json.loads(self.run.read_text())
+        run['command'] = 'powershell -NoProfile -ExecutionPolicy Bypass -File frontend/scripts/test-e2e.ps1 -OperationalProbes'
+        self.registry['localAnchor']['runMaxAgeSeconds'] = 7200
+        self.log.write_text(self.log.read_text() + 'Scoped E2E cleanup failed\n')
+        run['logSha256'] = sha(self.log)
+        self.run.write_text(json.dumps(run))
+        self.art[0]['sha256'], self.art[1]['sha256'] = sha(self.run), sha(self.log)
+        result = evaluate(self.root, self.registry, self.evidence, self.identity, self.now, local_run='run.json')
+        self.assertEqual(result[0]['status'], 'FAILED')
+
+    def test_dependencies_and_all_gate_kinds(self):
+        self.registry['gates'] += [dict(id=k, kind=k, closure='Evidence needed') for k in ('target','owner','authorization')]
+        self.registry['gates'].append(dict(id='unimplemented', kind='local', implemented=False, closure='Implement'))
+        self.registry['gates'].append(dict(id='release', kind='authorization', closure='Approve', dependsOn=['target','owner']))
+        status = self.results()
+        self.assertEqual(status['target'], 'BLOCKED_EXTERNAL_EVIDENCE')
+        self.assertEqual(status['owner'], 'BLOCKED_OWNER_DECISION')
+        self.assertEqual(status['authorization'], 'NOT_AUTHORIZED')
+        self.assertEqual(status['unimplemented'], 'NOT_SATISFIED')
+        self.assertEqual(status['release'], 'NOT_AUTHORIZED')
+        self.registry['gates'][-1]['dependsOn'] = ['missing']
+        with self.assertRaises(ValueError): self.results()
+        self.registry['gates'][-1]['dependsOn'] = ['release']
+        with self.assertRaises(ValueError): self.results()
+
+    def test_release_requires_approval_and_every_dependency(self):
+        self.registry['gates'].append(dict(id='release', kind='authorization', closure='Approve', dependsOn=['local']))
+        release = dict(id='release-record', gate='release', status='PASS_OWNER_APPROVED', scope='authorization',
+                       provenance='current', verifiedAt=self.when, sourceIdentity=self.identity, artifacts=self.art)
+        approval = dict(gate='release', kind='authorization', status='PASS_OWNER_APPROVED',
+                        sourceIdentity=self.identity, verifiedAt=self.when, evidence=self.art,
+                        registrySha256=registry_identity(self.registry),
+                        authorityReference='synthetic-test-only', authorityIdentity='test-owner',
+                        authorizedAction='release', decision='APPROVED')
+        self.evidence['records'].append(release)
+        self.assertEqual(self.results()['release'], 'FAILED')
+        self.assertEqual(self.results({'release-record': (approval, {})})['release'], 'PASS_OWNER_APPROVED')
+        self.evidence['records'].remove(self.record)
+        self.assertEqual(self.results({'release-record': (approval, {})})['release'], 'NOT_SATISFIED')
+
+    def test_attestations_are_scoped_and_required(self):
+        self.target_validation = patch('target_submission.validate', return_value=True)
+        self.target_validation.start()
+        self.addCleanup(self.target_validation.stop)
+        for kind, expected, decision in [('target','PASS_TARGET','VERIFIED'), ('owner','PASS_OWNER_APPROVED','APPROVED'),
+                                          ('authorization','PASS_OWNER_APPROVED','APPROVED')]:
+            self.registry['gates'].append(dict(id=kind,kind=kind,closure='Approve',dependsOn=['local']))
+            record = dict(id=kind,gate=kind,status=expected,scope=kind,provenance='current',verifiedAt=self.when,
+                          sourceIdentity=self.identity,artifacts=self.art)
+            if kind == 'target': record['environmentId'] = 'test'
+            self.evidence['records'].append(record)
+            self.assertEqual(self.results()[kind], 'FAILED')
+            att = dict(gate=kind,kind=kind,status=expected,decision=decision,sourceIdentity=self.identity,
+                       registrySha256=registry_identity(self.registry),
+                       authorityIdentity='test-owner', authorizedAction=kind,
+                       verifiedAt=self.when,evidence=self.art,authorityReference='synthetic',environmentId='test',environmentKind='target')
+            if kind == 'target':
+                att.update(expiresAt='2026-12-19T13:00:00Z', authorizationReference='test-authorization')
+            self.assertEqual(self.results({kind:(att,{})})[kind],expected)
+            att['decision'] = 'PENDING'
+            self.assertEqual(self.results({kind:(att,{})})[kind],'FAILED')
+            att['decision'] = decision
+            att['expiresAt'] = '2026-12-19T11:30:00Z'
+            self.assertEqual(self.results({kind:(att,{})})[kind],'FAILED')
+            att.pop('expiresAt')
+            if kind == 'target':
+                record['environmentId'] = 'wrong'
+            elif kind == 'authorization':
+                att['authorizedAction'] = 'paper-activation'
+            else:
+                att['authorityIdentity'] = ''
+            self.assertEqual(self.results({kind:(att,{})})[kind],'FAILED')
+
+    def test_applicability_provenance_and_duplicate_ids(self):
+        decision = self.root/'decision.txt'; decision.write_text('Explicit scoped decision')
+        self.registry['gates'].append(dict(id='na',kind='applicability',closure='Review',
+            decision=dict(path=decision.name,sha256=sha(decision),quote='Explicit scoped decision')))
+        self.registry['gates'].append(dict(id='history',kind='provenance',closure='Snapshot',historicalSha256=sha(decision)))
+        self.assertEqual(self.results()['na'],'NOT_APPLICABLE')
+        self.assertEqual(self.results()['history'],'NOT_SATISFIED')
+        self.evidence['records'].append(dict(id='snapshot',gate='history',status='PASS_LOCAL',provenance='current',
+            verifiedAt=self.when,sourceIdentity=self.identity,artifacts=[dict(path=decision.name,sha256=sha(decision))]))
+        self.assertEqual(self.results()['history'],'PASS_LOCAL')
+        self.evidence['records'].append(copy.deepcopy(self.record))
+        with self.assertRaises(ValueError): self.results()
+
+    def test_trust_pin_and_path_escape(self):
+        policy = self.root/'policy.json'; policy.write_text('{"schemaVersion":1,"records":[]}')
+        with self.assertRaises(ValueError): trusted_records(self.root, policy, sha(policy))
+        with self.assertRaises(ValueError): trusted_records(self.root, policy, '0'*64)
+        self.record['artifacts'] = [dict(path='../outside',sha256='0'*64)]
+        self.assertEqual(self.results()['local'],'FAILED')
+
+    def test_pinned_malformed_attestation_is_rejected(self):
+        att = self.root / 'attestation.json'
+        policy = self.root / 'policy.json'
+        att.write_text(json.dumps(dict(id='forged', kind='owner', decision='APPROVED')))
+        policy.write_text(json.dumps(dict(schemaVersion=1, records=[dict(path=att.name, sha256=sha(att))])))
+        with self.assertRaises(ValueError):
+            trusted_records(self.root, policy, sha(policy))
+
+    def test_signed_authority_policy_rejects_tampering_and_wrong_key_scope(self):
+        n, private = generate_test_rsa_key()
+        key = dict(keyId='test-key', modulusHex=format(n, 'x'), exponent=65537,
+                   authorityIdentity='test-owner', kinds=['authorization'], gates=['release'])
+        record = dict(id='signed', gate='release', kind='authorization', status='PASS_OWNER_APPROVED',
+                      sourceIdentity=self.identity, registrySha256=registry_identity(self.registry),
+                      verifiedAt=self.when, authorityReference='test-reference', authorityIdentity='test-owner',
+                      authorizedAction='release', decision='APPROVED', evidence=self.art, keyId='test-key')
+        digest = bytes.fromhex('3031300d060960864801650304020105000420') + hashlib.sha256(signing_bytes(record)).digest()
+        size = (n.bit_length() + 7) // 8
+        encoded = b'\x00\x01' + b'\xff' * (size - len(digest) - 3) + b'\x00' + digest
+        record['signature'] = base64.b64encode(pow(int.from_bytes(encoded, 'big'), private, n).to_bytes(size, 'big')).decode()
+        att = self.root / 'att.json'
+        policy = self.root / 'policy.json'
+        def write_policy():
+            att.write_text(json.dumps(record))
+            policy.write_text(json.dumps(dict(schemaVersion=2, keys=[key], records=[dict(path=att.name, sha256=sha(att))])))
+        write_policy()
+        self.assertIn('signed', trusted_records(self.root, policy, sha(policy)))
+        record['authorizedAction'] = 'paper-activation'
+        write_policy()
+        with self.assertRaises(ValueError): trusted_records(self.root, policy, sha(policy))
+        record['authorizedAction'] = 'release'
+        key['gates'] = ['paper-activation']
+        write_policy()
+        with self.assertRaises(ValueError): trusted_records(self.root, policy, sha(policy))
+        key['gates'] = ['release']
+        del record['signature']
+        write_policy()
+        with self.assertRaises(ValueError): trusted_records(self.root, policy, sha(policy))
+
+    def test_repository_baseline(self):
+        from evaluate import ROOT, load
+        registry = load(ROOT/'ops/readiness/requirements.json')
+        evidence = load(ROOT/'ops/readiness/evidence.json')
+        result = {r['id']:r['status'] for r in evaluate(ROOT, registry, evidence,
+                  registry['localAnchor']['sourceIdentity'], self.now + dt.timedelta(days=1))}
+        self.assertEqual(result['release'], 'NOT_AUTHORIZED')
+        self.assertNotIn('FAILED', result.values())
+
+
+if __name__ == '__main__': unittest.main()

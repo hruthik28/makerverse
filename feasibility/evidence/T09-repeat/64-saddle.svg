@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 297 210">
+<text x="2" y="5">Candidate profile; not production-approved: SADDLE_STITCH</text>
+<g fill="none" stroke="black"><rect x="0" y="8" width="148" height="210"/><rect x="148" y="8" width="148" height="210"/><line x1="148" y1="8" x2="148" y2="218" stroke-dasharray="2 2"/></g>
+<text x="3" y="18">F: [16, 1] (0=blank)</text><text x="151" y="18">B: [2, 15] (0=blank)</text>
+<text x="3" y="225">marks: CENTER_FOLD,STAPLE_AT_FOLD; other sheets in CSV</text>
+</svg>

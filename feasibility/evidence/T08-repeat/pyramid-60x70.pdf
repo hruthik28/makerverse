@@ -1,0 +1,132 @@
+%PDF-1.4
+%FEASIBILITY
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 715.2249 715.2249] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 1763 >>
+stream
+q
+2.8346 0 0 2.8346 272.5731 272.5731 cm
+0.45 w
+0.0000 0.0000 m
+60.0000 0.0000 l
+60.0000 60.0000 l
+0.0000 60.0000 l
+h
+S
+BT /F1 3 Tf 30.0000 30.0000 Td (base) Tj ET
+0.0000 60.0000 m
+60.0000 60.0000 l
+30.0000 136.1577 l
+h
+S
+BT /F1 3 Tf 30.0000 98.0789 Td (north) Tj ET
+0.0000 0.0000 m
+60.0000 0.0000 l
+30.0000 -76.1577 l
+h
+S
+BT /F1 3 Tf 30.0000 -38.0789 Td (south) Tj ET
+0.0000 0.0000 m
+0.0000 60.0000 l
+-76.1577 30.0000 l
+h
+S
+BT /F1 3 Tf -38.0789 30.0000 Td (west) Tj ET
+60.0000 0.0000 m
+60.0000 60.0000 l
+136.1577 30.0000 l
+h
+S
+BT /F1 3 Tf 98.0789 30.0000 Td (east) Tj ET
+0.1 0.42 0.36 RG
+[2 1] 0 d
+60.0000 60.0000 m 0.0000 60.0000 l S
+0.0000 0.0000 m 60.0000 0.0000 l S
+0.0000 60.0000 m 0.0000 0.0000 l S
+60.0000 0.0000 m 60.0000 60.0000 l S
+[] 0 d
+0.82 0.9 1 rg
+60.0000 60.0000 m
+30.0000 136.1577 l
+40.3754 131.6465 l
+64.5113 70.3754 l
+h
+f
+% TAB north:B depthMm=candidate-8.0000
+30.0000 136.1577 m
+0.0000 60.0000 l
+-4.5113 70.3754 l
+19.6246 131.6465 l
+h
+f
+% TAB north:C depthMm=candidate-8.0000
+60.0000 0.0000 m
+30.0000 -76.1577 l
+40.3754 -71.6465 l
+64.5113 -10.3754 l
+h
+f
+% TAB south:B depthMm=candidate-8.0000
+30.0000 -76.1577 m
+0.0000 0.0000 l
+-4.5113 -10.3754 l
+19.6246 -71.6465 l
+h
+f
+% TAB south:C depthMm=candidate-8.0000
+0.0000 60.0000 m
+-76.1577 30.0000 l
+-71.6465 40.3754 l
+-10.3754 64.5113 l
+h
+f
+% TAB west:B depthMm=candidate-8.0000
+-76.1577 30.0000 m
+0.0000 0.0000 l
+-10.3754 -4.5113 l
+-71.6465 19.6246 l
+h
+f
+% TAB west:C depthMm=candidate-8.0000
+60.0000 60.0000 m
+136.1577 30.0000 l
+131.6465 40.3754 l
+70.3754 64.5113 l
+h
+f
+% TAB east:B depthMm=candidate-8.0000
+136.1577 30.0000 m
+60.0000 0.0000 l
+70.3754 -4.5113 l
+131.6465 19.6246 l
+h
+f
+% TAB east:C depthMm=candidate-8.0000
+Q
+% experimental fixture=pyramid-60x70 folds=4 tabs=8 scale=1mm-to-1mm
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000022 00000 n 
+0000000071 00000 n 
+0000000128 00000 n 
+0000000264 00000 n 
+0000000334 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+2148
+%%EOF

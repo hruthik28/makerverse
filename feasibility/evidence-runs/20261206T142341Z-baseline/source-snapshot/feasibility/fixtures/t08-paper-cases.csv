@@ -1,0 +1,10 @@
+# Frozen candidate fixtures; units=mm; values are synthetic test inputs, not owner-approved bounds.
+# id,family,x_mm,y_mm,z_mm,expected_status,note
+cube-50,CUBE,50,50,50,VALID,candidate equal-side cube
+cube-zero,CUBE,0,50,50,INVALID,nonpositive dimension
+cuboid-80x50x30,CUBOID,80,50,30,VALID,candidate rectangular solid
+cuboid-negative,CUBOID,80,-1,30,INVALID,negative dimension
+tri-prism-80x50x43,TRIANGULAR_PRISM,80,50,43.301270,VALID,candidate equilateral cross-section
+tri-prism-zero,TRIANGULAR_PRISM,80,0,43,INVALID,nonpositive base
+pyramid-60x70,SQUARE_PYRAMID,60,0,70,VALID,candidate square base and height
+pyramid-zero-height,SQUARE_PYRAMID,60,0,0,INVALID,nonpositive height

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "scope": "untrusted-capacity-report",
+  "artifacts": [
+    {
+      "path": "environment.json",
+      "bytes": 795,
+      "sha256": "72c30df933f960406528785060c7ad960601b157dc7141f5b37390eeea3502a0"
+    },
+    {
+      "path": "observations.jsonl",
+      "bytes": 592890,
+      "sha256": "3f9e1f97017349d8dcd305091b43bf4fe22723afdde723bb35d54372266fb675"
+    },
+    {
+      "path": "report.json",
+      "bytes": 30032,
+      "sha256": "408b7afdbb595b36ea42c08f42295f38c242de1cfb579dacc9c0684df012c539"
+    },
+    {
+      "path": "workloads.json",
+      "bytes": 1537,
+      "sha256": "486d2c50a5f13d51795ccd31395b222adfd0b3575c6e56f55d570d03cb609681"
+    }
+  ]
+}

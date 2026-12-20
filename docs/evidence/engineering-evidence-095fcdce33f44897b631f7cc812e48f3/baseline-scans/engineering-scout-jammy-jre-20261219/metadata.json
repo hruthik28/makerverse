@@ -1,0 +1,8 @@
+{
+  "image": "eclipse-temurin:21.0.13.1_2-jre-jammy",
+  "imageId": "sha256:2245e915efd8390fc41b54b6509d69fc308824f89009d81ab0de72545b22e09a",
+  "capturedAt": "2026-12-20T04:26:47.723068+00:00",
+  "scanner": "Docker Scout",
+  "scope": "local image with current Scout advisory data",
+  "scannerOutput": "    i New version 1.30.0 available (installed version is 1.28.0) at https://github.com/docker/scout-cli\n    v SBOM of image already cached, 207 packages indexed\n    x Detected 16 vulnerable packages with a total of 45 vulnerabilities\n\nWhat's next:\n    View base image update recommendations \u2192 docker scout recommendations local://eclipse-temurin:21.0.13.1_2-jre-jammy\n\n"
+}

@@ -1,0 +1,6 @@
+Manifest SHA-256 9ff3fcf319d1f6fefbbde8cdd99287d2cfd96911b7d086c99259290c49494126
+Python integrity verifier exit 0
+VERIFIED 17 files 9ff3fcf319d1f6fefbbde8cdd99287d2cfd96911b7d086c99259290c49494126
+Independent PowerShell integrity verifier exit 0
+VERIFIED 17 files 9ff3fcf319d1f6fefbbde8cdd99287d2cfd96911b7d086c99259290c49494126
+Repository campaign verifier exit 1. Regression evidence remains invalid.

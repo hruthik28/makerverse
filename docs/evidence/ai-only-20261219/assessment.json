@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "observedUtc": "2026-12-19T07:07:45.350679+00:00",
+  "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+  "regression": {
+    "command": "powershell -NoProfile -ExecutionPolicy Bypass -File frontend/scripts/test-e2e.ps1",
+    "startUtc": "2026-12-19T06:59:41.0278149Z",
+    "endUtc": "2026-12-19T07:04:03.7910672Z",
+    "exitCode": 0,
+    "sourceIdentityBeforeRun": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+    "sourceIdentityAfterRun": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+    "logSha256": "4D6ECEDC2EEB2218B08A988A84EB2263E9604517E34C6D1DE5BE83B9FE1B6C9C"
+  },
+  "backend": {
+    "passed": 298,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "playwright": {
+    "passed": 20,
+    "failed": 0,
+    "skipped": 0
+  },
+  "frontendUnits": {
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0
+  },
+  "typescriptBuild": "PASS",
+  "flywayMigrations": 19,
+  "postgresVersion": "17.12",
+  "backupFailureScenarios": 14,
+  "crossClusterFailureScenarios": 11,
+  "focusedCommandsPassed": 14,
+  "resourceRuns": 4,
+  "visualCaptures": 60,
+  "historicalVisualEntries": 229,
+  "traceabilityGroups": 21,
+  "graphChecks": 365,
+  "graphProblems": [],
+  "cleanup": "PASS",
+  "dispositions": {
+    "book": "PASS_LOCAL_DISPOSABLE",
+    "brick": "PASS_LOCAL_DISPOSABLE",
+    "paper": "NOT_SATISFIED",
+    "wp11": "BLOCKED_OWNER_DECISION",
+    "wp12": "BLOCKED_EXTERNAL_EVIDENCE",
+    "wp13": "BLOCKED_EXTERNAL_EVIDENCE",
+    "wp14": "BLOCKED_EXTERNAL_EVIDENCE",
+    "or05": "BLOCKED_EXTERNAL_EVIDENCE",
+    "or08": "BLOCKED_EXTERNAL_EVIDENCE",
+    "production": "NOT_AUTHORIZED"
+  },
+  "historicalPaperHash": "UNRESOLVED",
+  "targetVerified": false
+}

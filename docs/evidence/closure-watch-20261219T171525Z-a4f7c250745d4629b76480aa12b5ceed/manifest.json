@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "scope": "offline-closure-watch",
+  "sourceIdentity": "source-set-sha256:5f8a6a15e91300b45668f8fd333bd83123565835105345b3fabb05e3c4f134fd",
+  "createdAt": "2026-12-19T17:15:25.313198+00:00",
+  "artifacts": [
+    {
+      "path": "canonical-verification.log",
+      "bytes": 338,
+      "sha256": "9a20babdeafa25d77454f613b319652cefcba8682fe1967256d35f13f7802da8"
+    },
+    {
+      "path": "checks/configuration.log",
+      "bytes": 75,
+      "sha256": "93bc60d28ef5c7b02441f2a9cec1ef215ec1a503442e74012d46689f088f2ea2"
+    },
+    {
+      "path": "checks/evaluator.log",
+      "bytes": 117,
+      "sha256": "14ccf5bf95f17b0dae6fda143f18e8d413da31837b2c120ae2b0861d9dbc3bb7"
+    },
+    {
+      "path": "checks/handoff.log",
+      "bytes": 425,
+      "sha256": "0bb64f8c7bdeb130b332c1140416c56a231f5b007b8a5fe4a22528b3ec532389"
+    },
+    {
+      "path": "checks/intake.log",
+      "bytes": 147,
+      "sha256": "2de44789bb174edad9f0458ce485f1fd9af8a608b3c5b403b363c0e4ae34208a"
+    },
+    {
+      "path": "checks/migration-catalog.log",
+      "bytes": 917,
+      "sha256": "d489f22c1b15164341d7d6c5e1e184351b067d652347fceb401f760399e14cf4"
+    },
+    {
+      "path": "checks/recovery.log",
+      "bytes": 57,
+      "sha256": "bc68923b20320b8cb8cd40d132a8db91dbd51dc8c8f9edf23d185d72da6f7cf5"
+    },
+    {
+      "path": "checks/resource.log",
+      "bytes": 105,
+      "sha256": "690849f59fed16caab16b14bcffc1df7f1a7512354ddc67284d0dc2c63d73c1c"
+    },
+    {
+      "path": "checks/security.log",
+      "bytes": 69,
+      "sha256": "0cf40a3f9758738787c8ad42bce34c64b741b7d6f4a1e99b28fd26d4e3cd6eaf"
+    },
+    {
+      "path": "checks/target.log",
+      "bytes": 106,
+      "sha256": "d4af295f8136cf6cadb3dac9419d3ff2580a7e41365a562ad69817a9d8738b7f"
+    },
+    {
+      "path": "report.json",
+      "bytes": 32634,
+      "sha256": "fd53d1d580a9ea864d84c42436bacd27dd8c28f0b600ffa1451755e7f77b1dfc"
+    },
+    {
+      "path": "report.md",
+      "bytes": 4057,
+      "sha256": "4c240d71c29c8654418b32b2aaca41b45be1308ee6cfe561146f0661adbf0a1d"
+    },
+    {
+      "path": "tools/build_completion_matrix.py",
+      "bytes": 5148,
+      "sha256": "430eabd6181d8074bce047ef8e3494cf032c7e9c55093d4901c2d28f67bf5525"
+    },
+    {
+      "path": "tools/build_register.py",
+      "bytes": 6201,
+      "sha256": "51fc17f34e4a562354968bf44857d7d7ad19f3da8ffb03d696b9d4d87a257e35"
+    },
+    {
+      "path": "tools/closure_watch.py",
+      "bytes": 28430,
+      "sha256": "b4dbd64c59411483b4f2743badcaf8c72764ad3fe762d8392a82c9e0ea2ab893"
+    },
+    {
+      "path": "tools/current_baseline.py",
+      "bytes": 2869,
+      "sha256": "e05c42a078e5f6cc6fb21f3d9ea7eeefa4d35654e0f2cc7a70b0e6eb016082bd"
+    },
+    {
+      "path": "tools/followup.py",
+      "bytes": 25895,
+      "sha256": "74d0e3454dced7b2f1555765b83ea6ec82a5b3adc18a01b829975188eeb0ddd1"
+    },
+    {
+      "path": "tools/followup_drafts.py",
+      "bytes": 7633,
+      "sha256": "661e47572fa6b492e1559265f841ce12a2dc476eb3e012a2b02de252cdbccbcf"
+    },
+    {
+      "path": "tools/inspect_accessibility.py",
+      "bytes": 4543,
+      "sha256": "20a3d9a0b0b16a301af29ac813cb972277bd9630ebb991f23cb2a33a99589096"
+    },
+    {
+      "path": "tools/inspect_submission.py",
+      "bytes": 10274,
+      "sha256": "841562f0fbcc35cbb3ee4adcacc93a5c625d5643c49f857365fada83e136a936"
+    },
+    {
+      "path": "tools/prepare_decisions.py",
+      "bytes": 4083,
+      "sha256": "d71e5520d64788d02f3b74103a8745e409394cba0c37d152db9e48c695010d7b"
+    },
+    {
+      "path": "tools/run_checks.py",
+      "bytes": 4907,
+      "sha256": "82ca3ed130ac5a12d01bab7e8b9c22e9103bdd03b823507956b8958dbde4b4a1"
+    },
+    {
+      "path": "tools/scoped_evaluation.py",
+      "bytes": 1866,
+      "sha256": "ed00d72f06adb6d5842d358f85ef1d13030b980cf32fcbff7059cf758691ed6b"
+    },
+    {
+      "path": "tools/verify_package.py",
+      "bytes": 4295,
+      "sha256": "ea50ecdb82458898e09aca9ccbb8c1cba837bd4be5aeab81d6e0d2dab44d17cc"
+    },
+    {
+      "path": "tools/verify_watch.py",
+      "bytes": 5877,
+      "sha256": "0070fa03e8ffbc8a7000d773f6f362b02c813a167d5ccf0a6eac7e288264f7e5"
+    }
+  ]
+}

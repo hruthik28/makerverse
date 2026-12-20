@@ -1,0 +1,8 @@
+{
+  "image": "makerverse-e2e-2d5afea4586f405a8dcfb37bff74864f-buildcheck:local",
+  "imageId": "sha256:63bd11993f75f1fda5c81168383b53eabefe905544c182b37962fd3a1b157977",
+  "capturedAt": "2026-12-20T04:24:26.764969+00:00",
+  "scanner": "Docker Scout",
+  "scope": "local image with current Scout advisory data",
+  "scannerOutput": "    i New version 1.30.0 available (installed version is 1.28.0) at https://github.com/docker/scout-cli\n    ...Storing image for indexing\n    v Image stored for indexing\n    ...Indexing\n    v Indexed 498 packages\n    x Detected 5 vulnerable packages with a total of 10 vulnerabilities\n\nWhat's next:\n    View base image update recommendations \u2192 docker scout recommendations local://makerverse-e2e-2d5afea4586f405a8dcfb37bff74864f-buildcheck:local\n\n"
+}

@@ -1,0 +1,677 @@
+{
+  "schemaVersion": 1,
+  "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+  "registrySha256": "efe5febdf16b933a5e3a9c89a9b5329dac02433d692155e557ed889dda957d99",
+  "evaluationSha256": "86fd7e0a6f3b827438e9165296bfdbc532799d6fddd7d3f36e1e698b2f067fd7",
+  "requests": [
+    {
+      "gate": "clock-target",
+      "kind": "target",
+      "currentStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "requirement": "Provide approved clock lineage, fencing and restart evidence.",
+      "handoff": "docs/closure/SECURITY_TARGET_HANDOFF.md",
+      "closure": "Provide approved clock lineage, fencing and restart evidence.",
+      "dependencies": [],
+      "supportingArtifacts": [
+        {
+          "path": "docs/closure/SECURITY_TARGET_HANDOFF.md",
+          "sha256": "9bdcb7fa676a879ff2e1bf751267fe6817c554c052f9c7894c7be1160ac42605"
+        }
+      ],
+      "decision": null,
+      "authorityReference": null,
+      "decidedAt": null,
+      "rationale": null
+    },
+    {
+      "gate": "cursor-target",
+      "kind": "target",
+      "currentStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "requirement": "Provide target cursor key custody, rotation, revocation and clock evidence.",
+      "handoff": "docs/closure/SECURITY_TARGET_HANDOFF.md",
+      "closure": "Provide target cursor key custody, rotation, revocation and clock evidence.",
+      "dependencies": [],
+      "supportingArtifacts": [
+        {
+          "path": "docs/closure/SECURITY_TARGET_HANDOFF.md",
+          "sha256": "9bdcb7fa676a879ff2e1bf751267fe6817c554c052f9c7894c7be1160ac42605"
+        }
+      ],
+      "decision": null,
+      "authorityReference": null,
+      "decidedAt": null,
+      "rationale": null
+    },
+    {
+      "gate": "deployment-configuration",
+      "kind": "target",
+      "currentStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "requirement": "Validate the intended deployment configuration",
+      "handoff": "docs/closure/BLOCKER_REGISTER.md",
+      "closure": "Provide authorized target configuration, secret-reference, dependency health and proxy evidence.",
+      "dependencies": [
+        {
+          "id": "schema-and-recovery",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "supportingArtifacts": [
+        {
+          "path": "docs/closure/BLOCKER_REGISTER.md",
+          "sha256": "fb6025a63edd5c46046f1d930cb96e4338b96d4407fe1e20b494e5ef158722e2"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-6ea9193e575a41e0a724c03f07f637cd/regression-run.json",
+          "sha256": "5c90c04081c463d644a829ba72026f670b01bfb00b8dd7df441c6a5eacb074c6"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-6ea9193e575a41e0a724c03f07f637cd/regression.log",
+          "sha256": "2b70110d98eeed29bc13929111742c8aab1d41b87506b8e4d35a3e7b649f4b8a"
+        }
+      ],
+      "decision": null,
+      "authorityReference": null,
+      "decidedAt": null,
+      "rationale": null
+    },
+    {
+      "gate": "migration-target",
+      "kind": "target",
+      "currentStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "requirement": "Verify target migration compatibility",
+      "handoff": "docs/closure/BLOCKER_REGISTER.md",
+      "closure": "Provide isolated target migration ordering, compatibility, backup and application verification.",
+      "dependencies": [
+        {
+          "id": "schema-and-recovery",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "supportingArtifacts": [
+        {
+          "path": "docs/closure/BLOCKER_REGISTER.md",
+          "sha256": "fb6025a63edd5c46046f1d930cb96e4338b96d4407fe1e20b494e5ef158722e2"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-6ea9193e575a41e0a724c03f07f637cd/regression-run.json",
+          "sha256": "5c90c04081c463d644a829ba72026f670b01bfb00b8dd7df441c6a5eacb074c6"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-6ea9193e575a41e0a724c03f07f637cd/regression.log",
+          "sha256": "2b70110d98eeed29bc13929111742c8aab1d41b87506b8e4d35a3e7b649f4b8a"
+        }
+      ],
+      "decision": null,
+      "authorityReference": null,
+      "decidedAt": null,
+      "rationale": null
+    },
+    {
+      "gate": "od07-owner",
+      "kind": "owner",
+      "currentStatus": "BLOCKED_OWNER_DECISION",
+      "requirement": "Record owner approval of OD-07 numerical limits after target evaluation.",
+      "handoff": "docs/closure/resource.md",
+      "closure": "Record owner approval of OD-07 numerical limits after target evaluation.",
+      "dependencies": [
+        {
+          "id": "resource-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        }
+      ],
+      "supportingArtifacts": [
+        {
+          "path": "docs/closure/resource.md",
+          "sha256": "ea57f63b25ea3e59a8a4d3913a5176dc52483e3ad187e792d22b20f5b5640182"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-6ea9193e575a41e0a724c03f07f637cd/regression-run.json",
+          "sha256": "5c90c04081c463d644a829ba72026f670b01bfb00b8dd7df441c6a5eacb074c6"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-6ea9193e575a41e0a724c03f07f637cd/regression.log",
+          "sha256": "2b70110d98eeed29bc13929111742c8aab1d41b87506b8e4d35a3e7b649f4b8a"
+        }
+      ],
+      "decision": null,
+      "authorityReference": null,
+      "decidedAt": null,
+      "rationale": null
+    },
+    {
+      "gate": "paper-activation",
+      "kind": "authorization",
+      "currentStatus": "NOT_AUTHORIZED",
+      "requirement": "Obtain separate explicit Paper runtime activation authorization.",
+      "handoff": "docs/closure/PAPER_OWNER_REVIEW.md",
+      "closure": "Obtain separate explicit Paper runtime activation authorization.",
+      "dependencies": [
+        {
+          "id": "paper-owner",
+          "status": "BLOCKED_OWNER_DECISION"
+        },
+        {
+          "id": "cursor-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "security-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        }
+      ],
+      "supportingArtifacts": [
+        {
+          "path": "docs/closure/PAPER_OWNER_REVIEW.md",
+          "sha256": "bf4d267040bebbccbcb521d30bb52f370323b19e6126096cb05c510f13012244"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-6ea9193e575a41e0a724c03f07f637cd/regression-run.json",
+          "sha256": "5c90c04081c463d644a829ba72026f670b01bfb00b8dd7df441c6a5eacb074c6"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-6ea9193e575a41e0a724c03f07f637cd/regression.log",
+          "sha256": "2b70110d98eeed29bc13929111742c8aab1d41b87506b8e4d35a3e7b649f4b8a"
+        }
+      ],
+      "decision": null,
+      "authorityReference": null,
+      "decidedAt": null,
+      "rationale": null
+    },
+    {
+      "gate": "paper-history",
+      "kind": "provenance",
+      "currentStatus": "NOT_SATISFIED",
+      "requirement": "Supply authentic snapshot matching the seventh historical Paper hash.",
+      "handoff": "docs/closure/BLOCKER_REGISTER.md",
+      "closure": "Supply authentic snapshot matching the seventh historical Paper hash.",
+      "dependencies": [],
+      "supportingArtifacts": [
+        {
+          "path": "docs/closure/BLOCKER_REGISTER.md",
+          "sha256": "fb6025a63edd5c46046f1d930cb96e4338b96d4407fe1e20b494e5ef158722e2"
+        }
+      ],
+      "decision": null,
+      "authorityReference": null,
+      "decidedAt": null,
+      "rationale": null
+    },
+    {
+      "gate": "paper-owner",
+      "kind": "owner",
+      "currentStatus": "BLOCKED_OWNER_DECISION",
+      "requirement": "Record explicit OD-PAPER-05 readiness disposition.",
+      "handoff": "docs/closure/PAPER_OWNER_REVIEW.md",
+      "closure": "Record explicit OD-PAPER-05 readiness disposition.",
+      "dependencies": [
+        {
+          "id": "paper-four-families-dimensions-and-topology",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-cuts-folds-labels-and-instructions",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-sheet-fit-and-estimates",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-pdf-and-svg-zip",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-save-and-canonical-identity",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-persistence-and-security",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "supportingArtifacts": [
+        {
+          "path": "docs/closure/PAPER_OWNER_REVIEW.md",
+          "sha256": "bf4d267040bebbccbcb521d30bb52f370323b19e6126096cb05c510f13012244"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-6ea9193e575a41e0a724c03f07f637cd/regression-run.json",
+          "sha256": "5c90c04081c463d644a829ba72026f670b01bfb00b8dd7df441c6a5eacb074c6"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-6ea9193e575a41e0a724c03f07f637cd/regression.log",
+          "sha256": "2b70110d98eeed29bc13929111742c8aab1d41b87506b8e4d35a3e7b649f4b8a"
+        }
+      ],
+      "decision": null,
+      "authorityReference": null,
+      "decidedAt": null,
+      "rationale": null
+    },
+    {
+      "gate": "proxy-target",
+      "kind": "target",
+      "currentStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "requirement": "Provide deployed proxy peers, header overwrite, direct access and request-path evidence.",
+      "handoff": "docs/closure/SECURITY_TARGET_HANDOFF.md",
+      "closure": "Provide deployed proxy peers, header overwrite, direct access and request-path evidence.",
+      "dependencies": [],
+      "supportingArtifacts": [
+        {
+          "path": "docs/closure/SECURITY_TARGET_HANDOFF.md",
+          "sha256": "9bdcb7fa676a879ff2e1bf751267fe6817c554c052f9c7894c7be1160ac42605"
+        }
+      ],
+      "decision": null,
+      "authorityReference": null,
+      "decidedAt": null,
+      "rationale": null
+    },
+    {
+      "gate": "recovery-target",
+      "kind": "target",
+      "currentStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "requirement": "Provide authorized isolated restore, RPO/RTO, monitoring and cleanup evidence.",
+      "handoff": "docs/CROSS_CLUSTER_RECOVERY_PROCEDURE.md",
+      "closure": "Provide authorized isolated restore, RPO/RTO, monitoring and cleanup evidence.",
+      "dependencies": [],
+      "supportingArtifacts": [
+        {
+          "path": "docs/CROSS_CLUSTER_RECOVERY_PROCEDURE.md",
+          "sha256": "e7be10f0d6aaaa63b7b238073bc4223c6c7885ca4cb2ca4c1ad01604d346a8dd"
+        }
+      ],
+      "decision": null,
+      "authorityReference": null,
+      "decidedAt": null,
+      "rationale": null
+    },
+    {
+      "gate": "release",
+      "kind": "authorization",
+      "currentStatus": "NOT_AUTHORIZED",
+      "requirement": "Obtain separate explicit release authorization after all applicable gates pass.",
+      "handoff": "docs/RELEASE_CRITERIA.md",
+      "closure": "Obtain separate explicit release authorization after all applicable gates pass.",
+      "dependencies": [
+        {
+          "id": "paper-four-families-dimensions-and-topology",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-cuts-folds-labels-and-instructions",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-sheet-fit-and-estimates",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-pdf-and-svg-zip",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-save-and-canonical-identity",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-persistence-and-security",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "book-sizes-page-counts-and-signatures",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "book-binding-cover-and-fit",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "book-saved-revision-and-exports",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "brick-catalogue-placements-and-connection-rules",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "brick-inventory-instructions-and-preview",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "brick-saved-identity-history-and-exports",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "registration-verification-and-reset",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "password-csrf-and-authorization",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "cursor-and-key-lifecycle",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "proxy-trust-and-secret-redaction",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "project-revisions-and-recovery",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "schema-and-recovery",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "responsive-and-accessible-workflows",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "limits-and-load",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "evidence-and-release",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "visual-owner",
+          "status": "BLOCKED_OWNER_DECISION"
+        },
+        {
+          "id": "od07-owner",
+          "status": "BLOCKED_OWNER_DECISION"
+        },
+        {
+          "id": "cursor-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "proxy-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "security-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "clock-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "recovery-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "paper-activation",
+          "status": "NOT_AUTHORIZED"
+        },
+        {
+          "id": "shared-assistance",
+          "status": "NOT_AUTHORIZED"
+        },
+        {
+          "id": "shared-workflow",
+          "status": "NOT_AUTHORIZED"
+        },
+        {
+          "id": "paper-history",
+          "status": "NOT_SATISFIED"
+        },
+        {
+          "id": "legacy-data",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "id": "paper-runtime",
+          "status": "NOT_SATISFIED"
+        },
+        {
+          "id": "shared-assistance-implementation",
+          "status": "NOT_SATISFIED"
+        },
+        {
+          "id": "shared-workflow-implementation",
+          "status": "NOT_SATISFIED"
+        },
+        {
+          "id": "deployment-configuration",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "migration-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "rollback-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "resource-policy-comparison",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        }
+      ],
+      "supportingArtifacts": [
+        {
+          "path": "docs/RELEASE_CRITERIA.md",
+          "sha256": "6150b32c20036120dd1f27d4160d4e069961d4b882cf4b4065d6ff1c5f64e506"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-6ea9193e575a41e0a724c03f07f637cd/regression-run.json",
+          "sha256": "5c90c04081c463d644a829ba72026f670b01bfb00b8dd7df441c6a5eacb074c6"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-6ea9193e575a41e0a724c03f07f637cd/regression.log",
+          "sha256": "2b70110d98eeed29bc13929111742c8aab1d41b87506b8e4d35a3e7b649f4b8a"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-6ea9193e575a41e0a724c03f07f637cd/validator-report.json",
+          "sha256": "39da88f031e6791a181e474f78965f0aaabe6a74cb4a06d68e12360ebeb8600f"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-6ea9193e575a41e0a724c03f07f637cd/validators.log",
+          "sha256": "da65fc612ec990ada7d903c618728eb715fb437a7f34fe447acb925bc1707570"
+        }
+      ],
+      "decision": null,
+      "authorityReference": null,
+      "decidedAt": null,
+      "rationale": null
+    },
+    {
+      "gate": "resource-policy-comparison",
+      "kind": "resource-policy",
+      "currentStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "requirement": "Compare authenticated target measurements against formally approved OD-07 limits",
+      "handoff": "docs/closure/BLOCKER_REGISTER.md",
+      "closure": "Provide authenticated target measurements and approved limits, then verify all measurements against those limits.",
+      "dependencies": [
+        {
+          "id": "resource-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "od07-owner",
+          "status": "BLOCKED_OWNER_DECISION"
+        }
+      ],
+      "supportingArtifacts": [
+        {
+          "path": "docs/closure/BLOCKER_REGISTER.md",
+          "sha256": "fb6025a63edd5c46046f1d930cb96e4338b96d4407fe1e20b494e5ef158722e2"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-6ea9193e575a41e0a724c03f07f637cd/regression-run.json",
+          "sha256": "5c90c04081c463d644a829ba72026f670b01bfb00b8dd7df441c6a5eacb074c6"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-6ea9193e575a41e0a724c03f07f637cd/regression.log",
+          "sha256": "2b70110d98eeed29bc13929111742c8aab1d41b87506b8e4d35a3e7b649f4b8a"
+        }
+      ],
+      "decision": null,
+      "authorityReference": null,
+      "decidedAt": null,
+      "rationale": null
+    },
+    {
+      "gate": "resource-target",
+      "kind": "target",
+      "currentStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "requirement": "Provide representative target workload, memory and concurrency measurements.",
+      "handoff": "docs/closure/resource.md",
+      "closure": "Provide representative target workload, memory and concurrency measurements.",
+      "dependencies": [
+        {
+          "id": "limits-and-load",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "supportingArtifacts": [
+        {
+          "path": "docs/closure/resource.md",
+          "sha256": "ea57f63b25ea3e59a8a4d3913a5176dc52483e3ad187e792d22b20f5b5640182"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-6ea9193e575a41e0a724c03f07f637cd/regression-run.json",
+          "sha256": "5c90c04081c463d644a829ba72026f670b01bfb00b8dd7df441c6a5eacb074c6"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-6ea9193e575a41e0a724c03f07f637cd/regression.log",
+          "sha256": "2b70110d98eeed29bc13929111742c8aab1d41b87506b8e4d35a3e7b649f4b8a"
+        }
+      ],
+      "decision": null,
+      "authorityReference": null,
+      "decidedAt": null,
+      "rationale": null
+    },
+    {
+      "gate": "rollback-target",
+      "kind": "target",
+      "currentStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "requirement": "Verify target rollback readiness",
+      "handoff": "docs/closure/BLOCKER_REGISTER.md",
+      "closure": "Provide authorized isolated restore or rollback exercise, irreversible-operation review and recovery objectives.",
+      "dependencies": [
+        {
+          "id": "schema-and-recovery",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "supportingArtifacts": [
+        {
+          "path": "docs/closure/BLOCKER_REGISTER.md",
+          "sha256": "fb6025a63edd5c46046f1d930cb96e4338b96d4407fe1e20b494e5ef158722e2"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-6ea9193e575a41e0a724c03f07f637cd/regression-run.json",
+          "sha256": "5c90c04081c463d644a829ba72026f670b01bfb00b8dd7df441c6a5eacb074c6"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-6ea9193e575a41e0a724c03f07f637cd/regression.log",
+          "sha256": "2b70110d98eeed29bc13929111742c8aab1d41b87506b8e4d35a3e7b649f4b8a"
+        }
+      ],
+      "decision": null,
+      "authorityReference": null,
+      "decidedAt": null,
+      "rationale": null
+    },
+    {
+      "gate": "security-target",
+      "kind": "target",
+      "currentStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "requirement": "Provide target key custody, security behavior and internal findings disposition.",
+      "handoff": "docs/closure/SECURITY_TARGET_HANDOFF.md",
+      "closure": "Provide target key custody, security behavior and internal findings disposition.",
+      "dependencies": [],
+      "supportingArtifacts": [
+        {
+          "path": "docs/closure/SECURITY_TARGET_HANDOFF.md",
+          "sha256": "9bdcb7fa676a879ff2e1bf751267fe6817c554c052f9c7894c7be1160ac42605"
+        }
+      ],
+      "decision": null,
+      "authorityReference": null,
+      "decidedAt": null,
+      "rationale": null
+    },
+    {
+      "gate": "shared-assistance",
+      "kind": "authorization",
+      "currentStatus": "NOT_AUTHORIZED",
+      "requirement": "Obtain scoped owner authorization for shared assistance and verify implementation.",
+      "handoff": "docs/closure/BLOCKER_REGISTER.md",
+      "closure": "Obtain scoped owner authorization for shared assistance and verify implementation.",
+      "dependencies": [],
+      "supportingArtifacts": [
+        {
+          "path": "docs/closure/BLOCKER_REGISTER.md",
+          "sha256": "fb6025a63edd5c46046f1d930cb96e4338b96d4407fe1e20b494e5ef158722e2"
+        }
+      ],
+      "decision": null,
+      "authorityReference": null,
+      "decidedAt": null,
+      "rationale": null
+    },
+    {
+      "gate": "shared-workflow",
+      "kind": "authorization",
+      "currentStatus": "NOT_AUTHORIZED",
+      "requirement": "Obtain scoped owner authorization for shared recovery and deletion and verify implementation.",
+      "handoff": "docs/closure/BLOCKER_REGISTER.md",
+      "closure": "Obtain scoped owner authorization for shared recovery and deletion and verify implementation.",
+      "dependencies": [],
+      "supportingArtifacts": [
+        {
+          "path": "docs/closure/BLOCKER_REGISTER.md",
+          "sha256": "fb6025a63edd5c46046f1d930cb96e4338b96d4407fe1e20b494e5ef158722e2"
+        }
+      ],
+      "decision": null,
+      "authorityReference": null,
+      "decidedAt": null,
+      "rationale": null
+    },
+    {
+      "gate": "visual-owner",
+      "kind": "owner",
+      "currentStatus": "BLOCKED_OWNER_DECISION",
+      "requirement": "Record explicit owner visual disposition against reviewed build.",
+      "handoff": "docs/closure/visual-review.md",
+      "closure": "Record explicit owner visual disposition against reviewed build.",
+      "dependencies": [
+        {
+          "id": "responsive-and-accessible-workflows",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "supportingArtifacts": [
+        {
+          "path": "docs/closure/visual-review.md",
+          "sha256": "26b7e295c7eefeb26956546accf6ca811d3d63ae20968c16db95d2a8188efae4"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-6ea9193e575a41e0a724c03f07f637cd/regression-run.json",
+          "sha256": "5c90c04081c463d644a829ba72026f670b01bfb00b8dd7df441c6a5eacb074c6"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-6ea9193e575a41e0a724c03f07f637cd/regression.log",
+          "sha256": "2b70110d98eeed29bc13929111742c8aab1d41b87506b8e4d35a3e7b649f4b8a"
+        }
+      ],
+      "decision": null,
+      "authorityReference": null,
+      "decidedAt": null,
+      "rationale": null
+    }
+  ],
+  "intake": "Controlled attestation schema and independently pinned trust policy required"
+}

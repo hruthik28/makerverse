@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "environment": "isolated-nonproduction",
+  "authorizationReference": "",
+  "sourceClusterSha256": "",
+  "targetClusterSha256": "",
+  "backupSha256": "",
+  "migrationVersion": "",
+  "startedUtc": "",
+  "finishedUtc": "",
+  "rtoLimitSeconds": null,
+  "rpoLimitSeconds": null,
+  "dataLossSeconds": null,
+  "checks": {
+    "backupIntegrity": false,
+    "restore": false,
+    "migrationHistory": false,
+    "schema": false,
+    "data": false,
+    "ownership": false,
+    "privileges": false,
+    "cleanup": false
+  },
+  "evidenceReference": ""
+}

@@ -1,0 +1,13 @@
+{
+  "command": [
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "ops/release-resolution",
+    "-p",
+    "test_*.py"
+  ],
+  "exitCode": 0
+}

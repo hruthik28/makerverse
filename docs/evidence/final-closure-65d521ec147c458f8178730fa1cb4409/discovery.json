@@ -1,0 +1,15 @@
+{
+  "inbox": [],
+  "accessibility": [],
+  "local": {
+    "scope": [
+      "docs/closure",
+      "docs/MVR-VIS-02",
+      "docs/evidence",
+      "ops/readiness"
+    ],
+    "candidates": [],
+    "unreadableJson": [],
+    "note": "Inventory only. Historical records, fixtures and unsigned drafts require custodian review."
+  }
+}

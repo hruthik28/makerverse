@@ -1,0 +1,5 @@
+runId=20261206T142341Z-baseline
+status=INCOMPLETE
+reason=INCOMPLETE: first attempt resolved the Oracle Java path shim and hung at java -version; interrupted by operator.
+supersededBy=20261206T142720Z-verified
+evidenceDisposition=not a complete baseline; original files retained

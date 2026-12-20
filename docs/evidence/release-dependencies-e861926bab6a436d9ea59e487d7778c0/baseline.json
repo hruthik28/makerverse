@@ -1,0 +1,15 @@
+{
+  "verified": true,
+  "gates": 43,
+  "requests": 18,
+  "counts": {
+    "PASS_LOCAL": 22,
+    "BLOCKED_EXTERNAL_EVIDENCE": 11,
+    "NOT_APPLICABLE": 1,
+    "BLOCKED_OWNER_DECISION": 1,
+    "NOT_AUTHORIZED": 4,
+    "NOT_SATISFIED": 4
+  },
+  "release": "BLOCKED",
+  "sha256": "2b438da7bdc8d44f3714ec7ce1f817e2ec15a753b46ada40809c2e4619406780"
+}

@@ -1,0 +1,8 @@
+{
+  "verifiedAt": "2026-12-19T14:36:23.469202+00:00",
+  "sourceIdentity": "source-set-sha256:31c08feff52bc4a681453d22641c652bb588970b5f26517e39ee3562cbc055c2",
+  "automationIdentity": "automation-sha256:937b1c9afbd12aa9d6b539d452513601da1c968ee32a6c758f0bb9f06e06a3f4",
+  "sourceFilesVerified": 262,
+  "sourceStable": true,
+  "automationStable": true
+}

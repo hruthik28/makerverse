@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "runReference": "sanctioned-20261218-complete",
+  "blockers": [
+    {"id":"paper","kind":"authorization","action":"Complete general Paper runtime acceptance and obtain separate activation authorization.","evidence":"OWNER_DECISIONS.md"},
+    {"id":"shared-assistance","kind":"authorization","action":"Obtain approved scope and resource contracts for shared assistance.","evidence":"OWNER_DECISIONS.md"},
+    {"id":"project-workflow","kind":"authorization","action":"Obtain scoped authorization for shared revision recovery and deletion before implementing.","evidence":"PHASE_7_IMPLEMENTATION_BACKLOG.md"},
+    {"id":"conflict-recovery","kind":"authorization","action":"Authorize and verify shared browser recovery; retain private recovery boundaries.","evidence":"PHASE_7_IMPLEMENTATION_BACKLOG.md"},
+    {"id":"access-control","kind":"target-evidence","action":"Collect deployed proxy path, key custody and trusted clock evidence.","evidence":"LOCAL_SECURITY_CONTROL_CROSSWALK.md"},
+    {"id":"export-resources","kind":"target-evidence","action":"Measure target-equivalent workload and obtain owner disposition of resource limits.","evidence":"OD_07_LOCAL_RESOURCE_EVIDENCE.md"},
+    {"id":"accessibility-visual","kind":"owner-disposition","action":"Review implemented states against the approved reference and record owner disposition.","evidence":"WP11_VISUAL_EVIDENCE.md"},
+    {"id":"migration-recovery","kind":"target-evidence","action":"Obtain authorized target restore, recovery objectives and operational exercise evidence.","evidence":"CROSS_CLUSTER_RECOVERY_PROCEDURE.md"},
+    {"id":"security-release","kind":"owner-disposition","action":"Resolve applicable target security evidence and obtain separate release disposition.","evidence":"RELEASE_CRITERIA.md"}
+  ]
+}

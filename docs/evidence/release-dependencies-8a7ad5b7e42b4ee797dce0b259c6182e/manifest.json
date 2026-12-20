@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "scope": "local-release-dependency-investigation",
+  "createdUtc": "2026-12-20T07:24:02.098525+00:00",
+  "baselineManifestSha256": "2b438da7bdc8d44f3714ec7ce1f817e2ec15a753b46ada40809c2e4619406780",
+  "sourceIdentity": "source-set-sha256:f7f7f432ffd478993f35c51dfdb8e200b9e98223c0e4bf80e4d36979f574f697",
+  "automationIdentity": "automation-sha256:01bf55deda9b401dbefbddc0de65e6844e68ada867076b12eca12d9296cfc196",
+  "artifacts": [
+    {
+      "path": "baseline.json",
+      "bytes": 359,
+      "sha256": "0042f6655057110a8ef8ce2d69601346691e41bb18609597c2bccb9ca60e637b"
+    },
+    {
+      "path": "check-0.log",
+      "bytes": 110,
+      "sha256": "8549a5421d60729c9183bba8f44af4912205384cb1d53cb1e78aae5f21102d77"
+    },
+    {
+      "path": "check-1.log",
+      "bytes": 106,
+      "sha256": "239ba389ac6161932a0c9428d0b07c37e2ca1da56cb377076c3e4cd2ee6a1931"
+    },
+    {
+      "path": "check-2.log",
+      "bytes": 105,
+      "sha256": "6ac44504d6483ac6da03d2cd606c7a433f9ec0a3e70368faaea29404693afae1"
+    },
+    {
+      "path": "checks.json",
+      "bytes": 969,
+      "sha256": "b12a49897e6885ac4146e29f2be7a7f5494b765cb43da72d2bc0df3daae17fcd"
+    },
+    {
+      "path": "fixture-environment.json",
+      "bytes": 795,
+      "sha256": "72c30df933f960406528785060c7ad960601b157dc7141f5b37390eeea3502a0"
+    },
+    {
+      "path": "fixture-observations.jsonl",
+      "bytes": 1437076,
+      "sha256": "e6f867c2ecf7d74b8a9aa7cd53f119397ad191638f43776da78fcdda1591321a"
+    },
+    {
+      "path": "fixture-package/environment.json",
+      "bytes": 795,
+      "sha256": "72c30df933f960406528785060c7ad960601b157dc7141f5b37390eeea3502a0"
+    },
+    {
+      "path": "fixture-package/manifest.json",
+      "bytes": 714,
+      "sha256": "ba58426a17a782bc9839d09a1bfc9aa8ff09c9ebeda53a40bc0104ffdf746e81"
+    },
+    {
+      "path": "fixture-package/observations.jsonl",
+      "bytes": 1437076,
+      "sha256": "e6f867c2ecf7d74b8a9aa7cd53f119397ad191638f43776da78fcdda1591321a"
+    },
+    {
+      "path": "fixture-package/report.json",
+      "bytes": 60717,
+      "sha256": "514b44e8f4e795c90a72cba5c7ab4f6b5f486052fd4c377598e6a350b65645f6"
+    },
+    {
+      "path": "fixture-package/workloads.json",
+      "bytes": 1649,
+      "sha256": "daea5102d6a039578690921dc2bab8904eb48686a681f793d0b49510c194a389"
+    },
+    {
+      "path": "provenance.json",
+      "bytes": 1882,
+      "sha256": "cf056624792c2e6556a87003a5ede814d4e7254b380b80052929f21d330311de"
+    },
+    {
+      "path": "target-plan.json",
+      "bytes": 9575,
+      "sha256": "c09fffa84eef77a29aa40da6c5dc4f0c626e44cc6e881498f1dc6e690792ba2f"
+    },
+    {
+      "path": "tools/campaign.py",
+      "bytes": 6657,
+      "sha256": "48f85313e97be689a595a7f55f29d60fa2bb5546c476c6cbe2f94d6c66e67b02"
+    },
+    {
+      "path": "tools/capacity.py",
+      "bytes": 13386,
+      "sha256": "f32d864f336054009ae2131d964b062bca9daa74b57fae9abc10f09193ca023d"
+    },
+    {
+      "path": "tools/plan.py",
+      "bytes": 1833,
+      "sha256": "0a09a7eab0060e18a67a997e5f70af34bfcaee48f2a67825157c5f3d05bc463f"
+    },
+    {
+      "path": "tools/provenance.py",
+      "bytes": 5280,
+      "sha256": "77575a5a4df2ad766c2f9582883accce9da1f3db29914cb553d22dcbaa711216"
+    },
+    {
+      "path": "tools/test_capacity.py",
+      "bytes": 5732,
+      "sha256": "9b239bb73891c4408e912c6ce67b687284228e0118f0323eb53ee6d727800fc9"
+    },
+    {
+      "path": "tools/workloads.json",
+      "bytes": 1649,
+      "sha256": "daea5102d6a039578690921dc2bab8904eb48686a681f793d0b49510c194a389"
+    }
+  ],
+  "fixtureOnly": true,
+  "targetOperations": 0,
+  "gateTransitions": []
+}

@@ -1,0 +1,11 @@
+T08 experimental artifact manifest
+reference-status=NOT_PROVIDED
+fixture-sha256=d639f0b1987a778f712939586ac2980abb6f75c7da8e837a16c285b08f69e8df
+cube-50 family=CUBE faces=6 folds=5 tabs=14 connected=true faceOverlap=false tabCollision=false svg-sha256=3fda3a3374506a1ee882cca9c62522968003cd9d651bb18cb906df2ddca1c19a pdf-sha256=bc2f8203edca539f25c42d71d8d07bdd7d25fc7f1a7a822e56da2315587d1afb
+cube-zero result=REJECTED expected=nonpositive dimension
+cuboid-80x50x30 family=CUBOID faces=6 folds=5 tabs=14 connected=true faceOverlap=false tabCollision=false svg-sha256=64fae4c92e87fe8504314225d2c2e9e4059da93e358b7a4e5ac5881c579fe501 pdf-sha256=c5dc4d3bae9f57fd17af8dec22d2463d0df6ce184d6295e2d8b85584d9b08d92
+cuboid-negative result=REJECTED expected=negative dimension
+tri-prism-80x50x43 family=TRIANGULAR_PRISM faces=5 folds=4 tabs=10 connected=true faceOverlap=false tabCollision=false svg-sha256=fb970b8e3988d22b550229451e2614ec7229b04df45e42d142bc98b77a9cdb2f pdf-sha256=3b51e8af10ae4cd51faa2aba20c6d1989bd2981377c8cd92ad64154593894b47
+tri-prism-zero result=REJECTED expected=nonpositive base
+pyramid-60x70 family=SQUARE_PYRAMID faces=5 folds=4 tabs=8 connected=true faceOverlap=false tabCollision=false svg-sha256=cbc441a5da767427ddc525000b15446322bfc9cda0986af7af4df07d7695d1df pdf-sha256=895374126ec4c14190abaa8ee956506e2816e0f7452ceaf98e14d94c8a1f1c94
+pyramid-zero-height result=REJECTED expected=nonpositive height

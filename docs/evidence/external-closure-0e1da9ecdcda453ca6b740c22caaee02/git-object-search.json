@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "scope": "read-only-local-git-objects",
+  "expectedSha256": "3075b2afc8a33a025a6129580f00b79d461bfebf1d2c153e6825dc5d863f65",
+  "reachableCommits": 0,
+  "referenceObjectTypes": [
+    "tree",
+    "tree",
+    "tree"
+  ],
+  "objectCounts": {
+    "blob": 3685,
+    "tree": 2232
+  },
+  "matches": [],
+  "referencedSourcePaths": [
+    "100644 blob 7909a59be06d8545f607603c247215f5ea52f406\tbackend/src/test/java/com/makerverse/platform/projects/PaperProjectPersistencePostgresIntegrationTest.java",
+    "100644 blob 3ba7a8beda200764de1f7a390345a17c852d57db\tbackend/src/test/java/com/makerverse/platform/projects/PaperProjectPersistencePostgresIntegrationTest.java",
+    "100644 blob 7909a59be06d8545f607603c247215f5ea52f406\tbackend/src/test/java/com/makerverse/platform/projects/PaperProjectPersistencePostgresIntegrationTest.java"
+  ],
+  "commands": [
+    {
+      "command": [
+        "git",
+        "rev-list",
+        "--all",
+        "--count"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "git",
+        "for-each-ref",
+        "--format=%(objectname) %(objecttype)"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "--verify",
+        "HEAD"
+      ],
+      "exitCode": 128
+    },
+    {
+      "command": [
+        "git",
+        "cat-file",
+        "--batch-all-objects",
+        "--batch"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "git",
+        "ls-tree",
+        "-r",
+        "-z",
+        "39f0d45329669484842be41035d5b09008e68d0b",
+        "--",
+        "backend/src/test/java/com/makerverse/platform/projects/PaperProjectPersistencePostgresIntegrationTest.java"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "git",
+        "ls-tree",
+        "-r",
+        "-z",
+        "df2d0c3737680e9677e8c434a3122d1e22da94ae",
+        "--",
+        "backend/src/test/java/com/makerverse/platform/projects/PaperProjectPersistencePostgresIntegrationTest.java"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "git",
+        "ls-tree",
+        "-r",
+        "-z",
+        "62661fbd1267b7e6d76d9a3064c4a91f01093ec8",
+        "--",
+        "backend/src/test/java/com/makerverse/platform/projects/PaperProjectPersistencePostgresIntegrationTest.java"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "limitation": "All locally available Git objects were hashed without checkout. Missing remote or expired objects cannot be searched."
+}

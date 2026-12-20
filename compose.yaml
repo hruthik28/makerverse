@@ -1,0 +1,225 @@
+services:
+  recovery-db:
+    image: docker.io/library/postgres:17.12@sha256:e711be2c7ff64c9eb8883fc87571621be6caa2f943d825a49e5d20ac5b0221d7
+    platform: linux/amd64
+    profiles: [tests]
+    environment:
+      POSTGRES_DB: makerverse
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${MAKERVERSE_DB_ADMIN_PASSWORD:?Set MAKERVERSE_DB_ADMIN_PASSWORD}
+      MAKERVERSE_DATABASE_PASSWORD: ${MAKERVERSE_DATABASE_PASSWORD:?Set MAKERVERSE_DATABASE_PASSWORD}
+      MAKERVERSE_MIGRATION_DATABASE_PASSWORD: ${MAKERVERSE_MIGRATION_DATABASE_PASSWORD:?Set MAKERVERSE_MIGRATION_DATABASE_PASSWORD}
+      PGPASSWORD: ${MAKERVERSE_DB_ADMIN_PASSWORD:?Set MAKERVERSE_DB_ADMIN_PASSWORD}
+    tmpfs:
+      - /var/lib/postgresql/data
+    volumes:
+      - ./ops/postgres/init-roles.sh:/docker-entrypoint-initdb.d/10-init-roles.sh:ro
+      - ./ops/postgres:/ops/postgres:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -p 5432 -U postgres -d makerverse"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  database:
+    image: docker.io/library/postgres:17.12@sha256:e711be2c7ff64c9eb8883fc87571621be6caa2f943d825a49e5d20ac5b0221d7
+    platform: linux/amd64
+    environment:
+      POSTGRES_DB: makerverse
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${MAKERVERSE_DB_ADMIN_PASSWORD:?Set MAKERVERSE_DB_ADMIN_PASSWORD}
+      MAKERVERSE_DATABASE_PASSWORD: ${MAKERVERSE_DATABASE_PASSWORD:?Set MAKERVERSE_DATABASE_PASSWORD}
+      MAKERVERSE_MIGRATION_DATABASE_PASSWORD: ${MAKERVERSE_MIGRATION_DATABASE_PASSWORD:?Set MAKERVERSE_MIGRATION_DATABASE_PASSWORD}
+    volumes:
+      - makerverse-db:/var/lib/postgresql/data
+      - ./ops/postgres/init-roles.sh:/docker-entrypoint-initdb.d/10-init-roles.sh:ro
+      - ./ops/postgres:/ops/postgres:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -p 5432 -U postgres -d makerverse"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  reconcile-roles:
+    image: docker.io/library/postgres:17.12@sha256:e711be2c7ff64c9eb8883fc87571621be6caa2f943d825a49e5d20ac5b0221d7
+    platform: linux/amd64
+    entrypoint: ["/bin/sh", "/ops/postgres/reconcile-roles.sh"]
+    environment:
+      PGHOST: database
+      PGUSER: postgres
+      PGPASSWORD: ${MAKERVERSE_DB_ADMIN_PASSWORD:?Set MAKERVERSE_DB_ADMIN_PASSWORD}
+      PGDATABASE: makerverse
+      MAKERVERSE_DATABASE_PASSWORD: ${MAKERVERSE_DATABASE_PASSWORD:?Set MAKERVERSE_DATABASE_PASSWORD}
+      MAKERVERSE_MIGRATION_DATABASE_PASSWORD: ${MAKERVERSE_MIGRATION_DATABASE_PASSWORD:?Set MAKERVERSE_MIGRATION_DATABASE_PASSWORD}
+    volumes:
+      - ./ops/postgres:/ops/postgres:ro
+    depends_on:
+      database:
+        condition: service_healthy
+    restart: "no"
+  migrate:
+    build: ./backend
+    command: ["--spring.main.web-application-type=none", "--makerverse.migrations.run=true"]
+    environment:
+      MAKERVERSE_MIGRATION_DATABASE_URL: jdbc:postgresql://database:5432/makerverse
+      MAKERVERSE_MIGRATION_DATABASE_USER: makerverse_migrator
+      MAKERVERSE_MIGRATION_DATABASE_PASSWORD: ${MAKERVERSE_MIGRATION_DATABASE_PASSWORD:?Set MAKERVERSE_MIGRATION_DATABASE_PASSWORD}
+      MAKERVERSE_DATABASE_URL: jdbc:postgresql://database:5432/makerverse
+      MAKERVERSE_DATABASE_USER: makerverse_migrator
+      MAKERVERSE_DATABASE_PASSWORD: ${MAKERVERSE_MIGRATION_DATABASE_PASSWORD:?Set MAKERVERSE_MIGRATION_DATABASE_PASSWORD}
+    depends_on:
+      reconcile-roles:
+        condition: service_completed_successfully
+    restart: "no"
+  app:
+    build: ./backend
+    environment:
+      SPRING_PROFILES_ACTIVE: ${MAKERVERSE_SPRING_PROFILES_ACTIVE:-}
+      MAKERVERSE_DATABASE_URL: jdbc:postgresql://database:5432/makerverse
+      MAKERVERSE_DATABASE_USER: makerverse_app
+      MAKERVERSE_DATABASE_PASSWORD: ${MAKERVERSE_DATABASE_PASSWORD:?Set MAKERVERSE_DATABASE_PASSWORD}
+      MAKERVERSE_BOOK_CALCULATION_ENABLED: ${MAKERVERSE_BOOK_CALCULATION_ENABLED:-false}
+      MAKERVERSE_BOOK_PERSISTENCE_ENABLED: ${MAKERVERSE_BOOK_PERSISTENCE_ENABLED:-false}
+      MAKERVERSE_BOOK_EXPORT_ENABLED: ${MAKERVERSE_BOOK_EXPORT_ENABLED:-false}
+      MAKERVERSE_BRICK_CALCULATION_ENABLED: ${MAKERVERSE_BRICK_CALCULATION_ENABLED:-false}
+      MAKERVERSE_BRICK_PERSISTENCE_ENABLED: ${MAKERVERSE_BRICK_PERSISTENCE_ENABLED:-false}
+      MAKERVERSE_BRICK_REVISION_HISTORY_ENABLED: ${MAKERVERSE_BRICK_REVISION_HISTORY_ENABLED:-false}
+      MAKERVERSE_BRICK_SAVED_EXPORT_ENABLED: ${MAKERVERSE_BRICK_SAVED_EXPORT_ENABLED:-false}
+      MAKERVERSE_CURSOR_ENABLED: ${MAKERVERSE_CURSOR_ENABLED:-false}
+      MAKERVERSE_CURSOR_LISTING_ENABLED: ${MAKERVERSE_CURSOR_LISTING_ENABLED:-false}
+      MAKERVERSE_PROJECT_SHELL_CREATION_ENABLED: ${MAKERVERSE_PROJECT_SHELL_CREATION_ENABLED:-false}
+      MAKERVERSE_PROJECT_DETAIL_ENABLED: ${MAKERVERSE_PROJECT_DETAIL_ENABLED:-false}
+      MAKERVERSE_PROJECT_RENAME_ENABLED: ${MAKERVERSE_PROJECT_RENAME_ENABLED:-false}
+      MAKERVERSE_PAPER_INTEGRATION_ENABLED: ${MAKERVERSE_PAPER_INTEGRATION_ENABLED:-false}
+      MAKERVERSE_CURSOR_ACTIVE_KEY_ID: ${MAKERVERSE_CURSOR_ACTIVE_KEY_ID:-}
+      MAKERVERSE_CURSOR_ACTIVE_KEY_BASE64: ${MAKERVERSE_CURSOR_ACTIVE_KEY_BASE64:-}
+      MAKERVERSE_CURSOR_ACTIVE_KEY_CREATED_AT: ${MAKERVERSE_CURSOR_ACTIVE_KEY_CREATED_AT:-}
+      MAKERVERSE_CURSOR_CLOCK_LINEAGE_ID: ${MAKERVERSE_CURSOR_CLOCK_LINEAGE_ID:-}
+      MAKERVERSE_CURSOR_CLOCK_AUTHORITY_EPOCH: ${MAKERVERSE_CURSOR_CLOCK_AUTHORITY_EPOCH:-}
+      MAKERVERSE_RATE_LIMIT_HMAC_KEY: ${MAKERVERSE_RATE_LIMIT_HMAC_KEY:?Set MAKERVERSE_RATE_LIMIT_HMAC_KEY}
+      MAKERVERSE_SMTP_HOST: ${MAKERVERSE_SMTP_HOST:-mailpit}
+      MAKERVERSE_SMTP_PORT: ${MAKERVERSE_SMTP_PORT:-1025}
+      MAKERVERSE_SMTP_USERNAME: ${MAKERVERSE_SMTP_USERNAME:-}
+      MAKERVERSE_SMTP_PASSWORD: ${MAKERVERSE_SMTP_PASSWORD:-}
+      MAKERVERSE_SMTP_STARTTLS: ${MAKERVERSE_SMTP_STARTTLS:-false}
+      MAKERVERSE_EMAIL_DISPATCH_ENABLED: ${MAKERVERSE_EMAIL_DISPATCH_ENABLED:-false}
+      MAKERVERSE_EMAIL_OUTBOX_KEY_ID: ${MAKERVERSE_EMAIL_OUTBOX_KEY_ID:-}
+      MAKERVERSE_EMAIL_OUTBOX_KEY: ${MAKERVERSE_EMAIL_OUTBOX_KEY:-}
+      MAKERVERSE_EMAIL_OUTBOX_DECRYPTION_KEYS: ${MAKERVERSE_EMAIL_OUTBOX_DECRYPTION_KEYS:-}
+      MAKERVERSE_CSRF_KEY_ID: ${MAKERVERSE_CSRF_KEY_ID:-}
+      MAKERVERSE_CSRF_KEY: ${MAKERVERSE_CSRF_KEY:-}
+      MAKERVERSE_CSRF_DECRYPTION_KEYS: ${MAKERVERSE_CSRF_DECRYPTION_KEYS:-}
+      MAKERVERSE_APP_ORIGIN: ${MAKERVERSE_APP_ORIGIN:-}
+      MAKERVERSE_PUBLIC_ORIGIN: ${MAKERVERSE_PUBLIC_ORIGIN:-}
+      MAKERVERSE_EMAIL_FROM: ${MAKERVERSE_EMAIL_FROM:-}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:8080:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c '</dev/tcp/127.0.0.1/8080'"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+  frontend:
+    build: ./frontend
+    environment:
+      MAKERVERSE_API_TARGET: http://app:8080
+    depends_on:
+      app:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:5173:5173"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5173').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+  mailpit:
+    image: docker.io/axllent/mailpit:v1.34.1@sha256:4aaafd88383e0f85a3d7658d41288f790c63bcf69e6aeb3436b5063ba97e8611
+    platform: linux/amd64
+    profiles: [local-mail, tests]
+    ports:
+      - "127.0.0.1:8025:8025"
+    # No SMTP port publication, relay/forwarding settings, or persistent mailbox.
+  backend-tests:
+    build:
+      context: ./backend
+      target: build
+    command: ["mvn", "-B", "test"]
+    environment:
+      MAKERVERSE_TEST_DATABASE_URL: jdbc:postgresql://database:5432/makerverse
+      MAKERVERSE_TEST_DATABASE_USER: makerverse_app
+      MAKERVERSE_TEST_DATABASE_PASSWORD: ${MAKERVERSE_DATABASE_PASSWORD:?Set MAKERVERSE_DATABASE_PASSWORD}
+      MAKERVERSE_MIGRATION_DATABASE_URL: jdbc:postgresql://database:5432/makerverse
+      MAKERVERSE_MIGRATION_DATABASE_USER: makerverse_migrator
+      MAKERVERSE_MIGRATION_DATABASE_PASSWORD: ${MAKERVERSE_MIGRATION_DATABASE_PASSWORD:?Set MAKERVERSE_MIGRATION_DATABASE_PASSWORD}
+      MAKERVERSE_TEST_ADMIN_URL: jdbc:postgresql://database:5432/postgres
+      MAKERVERSE_TEST_ADMIN_USER: postgres
+      MAKERVERSE_TEST_ADMIN_PASSWORD: ${MAKERVERSE_DB_ADMIN_PASSWORD:?Set MAKERVERSE_DB_ADMIN_PASSWORD}
+      MAKERVERSE_TEST_APP_PASSWORD: ${MAKERVERSE_DATABASE_PASSWORD:?Set MAKERVERSE_DATABASE_PASSWORD}
+      MAKERVERSE_TEST_MIGRATOR_PASSWORD: ${MAKERVERSE_MIGRATION_DATABASE_PASSWORD:?Set MAKERVERSE_MIGRATION_DATABASE_PASSWORD}
+      MAKERVERSE_TEST_CSRF_KEY: ${MAKERVERSE_TEST_CSRF_KEY:?Set MAKERVERSE_TEST_CSRF_KEY}
+      MAKERVERSE_TEST_RATE_LIMIT_KEY: ${MAKERVERSE_TEST_RATE_LIMIT_KEY:?Set MAKERVERSE_TEST_RATE_LIMIT_KEY}
+      MAKERVERSE_TEST_OUTBOX_KEY: ${MAKERVERSE_TEST_OUTBOX_KEY:?Set MAKERVERSE_TEST_OUTBOX_KEY}
+      MAKERVERSE_TEST_CURSOR_KEY: ${MAKERVERSE_TEST_CURSOR_KEY:-}
+      MAKERVERSE_TEST_CURSOR_KEY_CREATED_AT: ${MAKERVERSE_CURSOR_ACTIVE_KEY_CREATED_AT:-}
+      MAKERVERSE_CURSOR_ACTIVE_KEY_CREATED_AT: ${MAKERVERSE_CURSOR_ACTIVE_KEY_CREATED_AT:-}
+      MAKERVERSE_CURSOR_ACTIVE_KEY_ID: ${MAKERVERSE_CURSOR_ACTIVE_KEY_ID:-}
+      MAKERVERSE_CURSOR_ACTIVE_KEY_BASE64: ${MAKERVERSE_TEST_CURSOR_KEY:-}
+      MAKERVERSE_CURSOR_CLOCK_LINEAGE_ID: ${MAKERVERSE_CURSOR_CLOCK_LINEAGE_ID:-}
+      MAKERVERSE_CURSOR_CLOCK_AUTHORITY_EPOCH: ${MAKERVERSE_CURSOR_CLOCK_AUTHORITY_EPOCH:-}
+      MAKERVERSE_TEST_SMTP_HOST: mailpit
+      MAKERVERSE_TEST_SMTP_PORT: 1025
+      MAKERVERSE_TEST_MAILPIT_API: http://mailpit:8025
+      MAKERVERSE_TEST_DISPOSABLE_DATABASES: ${MAKERVERSE_TEST_DISPOSABLE_DATABASES:-false}
+      MAKERVERSE_E2E_PROJECT: ${MAKERVERSE_E2E_PROJECT:-}
+      MAKERVERSE_CONFIGURATION_FINGERPRINT_VECTORS: /workspace/docs/CONFIGURATION_FINGERPRINT_VECTORS.json
+      MAKERVERSE_CONFIGURATION_FINGERPRINT_INPUT_VECTORS: /workspace/docs/CONFIGURATION_FINGERPRINT_INPUT_VECTORS.json
+    volumes:
+      - ./docs/CONFIGURATION_FINGERPRINT_VECTORS.json:/workspace/docs/CONFIGURATION_FINGERPRINT_VECTORS.json:ro
+      - ./docs/CONFIGURATION_FINGERPRINT_INPUT_VECTORS.json:/workspace/docs/CONFIGURATION_FINGERPRINT_INPUT_VECTORS.json:ro
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      migration-check:
+        condition: service_completed_successfully
+      mailpit:
+        condition: service_started
+    profiles: [tests]
+  migration-check:
+    image: docker.io/library/postgres:17.12@sha256:e711be2c7ff64c9eb8883fc87571621be6caa2f943d825a49e5d20ac5b0221d7
+    platform: linux/amd64
+    entrypoint: ["/bin/sh", "/ops/postgres/verify-migrations.sh"]
+    environment:
+      PGHOST: database
+      PGUSER: makerverse_migrator
+      PGPASSWORD: ${MAKERVERSE_MIGRATION_DATABASE_PASSWORD:?Set MAKERVERSE_MIGRATION_DATABASE_PASSWORD}
+      PGDATABASE: makerverse
+    volumes:
+      - ./ops/postgres:/ops/postgres:ro
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: "no"
+    profiles: [tests]
+  cursor-clock-provisioner:
+    image: docker.io/library/postgres:17.12@sha256:e711be2c7ff64c9eb8883fc87571621be6caa2f943d825a49e5d20ac5b0221d7
+    platform: linux/amd64
+    entrypoint: ["/bin/sh", "/ops/postgres/provision-disposable-cursor-clock.sh"]
+    environment:
+      PGHOST: database
+      PGUSER: makerverse_migrator
+      PGPASSWORD: ${MAKERVERSE_MIGRATION_DATABASE_PASSWORD:?Set MAKERVERSE_MIGRATION_DATABASE_PASSWORD}
+      PGDATABASE: makerverse
+      MAKERVERSE_TEST_DISPOSABLE_DATABASES: ${MAKERVERSE_TEST_DISPOSABLE_DATABASES:-false}
+      MAKERVERSE_E2E_PROJECT: ${MAKERVERSE_E2E_PROJECT:-}
+      MAKERVERSE_CURSOR_CLOCK_LINEAGE_ID: ${MAKERVERSE_CURSOR_CLOCK_LINEAGE_ID:-}
+      MAKERVERSE_CURSOR_CLOCK_AUTHORITY_EPOCH: ${MAKERVERSE_CURSOR_CLOCK_AUTHORITY_EPOCH:-}
+    volumes:
+      - ./ops/postgres:/ops/postgres:ro
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    profiles: [tests]
+volumes:
+  makerverse-db:

@@ -1,0 +1,85 @@
+spring:
+  application:
+    name: makerverse
+  datasource:
+    url: ${MAKERVERSE_DATABASE_URL:jdbc:postgresql://localhost:5432/makerverse}
+    username: ${MAKERVERSE_DATABASE_USER:makerverse_app}
+    password: ${MAKERVERSE_DATABASE_PASSWORD}
+  mail:
+    host: ${MAKERVERSE_SMTP_HOST:}
+    port: ${MAKERVERSE_SMTP_PORT:1025}
+    username: ${MAKERVERSE_SMTP_USERNAME:}
+    password: ${MAKERVERSE_SMTP_PASSWORD:}
+    properties:
+      "[mail.smtp.connectiontimeout]": 5000
+      "[mail.smtp.timeout]": 5000
+      "[mail.smtp.writetimeout]": 5000
+      "[mail.smtp.starttls.enable]": ${MAKERVERSE_SMTP_STARTTLS:false}
+      "[mail.smtp.starttls.required]": ${MAKERVERSE_SMTP_STARTTLS:false}
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: none
+makerverse:
+  book:
+    calculation:
+      enabled: ${MAKERVERSE_BOOK_CALCULATION_ENABLED:false}
+    persistence:
+      enabled: ${MAKERVERSE_BOOK_PERSISTENCE_ENABLED:false}
+    export:
+      enabled: ${MAKERVERSE_BOOK_EXPORT_ENABLED:false}
+  brick:
+    calculation:
+      enabled: ${MAKERVERSE_BRICK_CALCULATION_ENABLED:false}
+    persistence:
+      enabled: ${MAKERVERSE_BRICK_PERSISTENCE_ENABLED:false}
+    history:
+      enabled: ${MAKERVERSE_BRICK_REVISION_HISTORY_ENABLED:false}
+    export:
+      enabled: ${MAKERVERSE_BRICK_SAVED_EXPORT_ENABLED:false}
+  security:
+    allowed-origin: ${MAKERVERSE_APP_ORIGIN:}
+    csrf:
+      active-key-id: ${MAKERVERSE_CSRF_KEY_ID:}
+      active-key: ${MAKERVERSE_CSRF_KEY:}
+      decryption-keys: ${MAKERVERSE_CSRF_DECRYPTION_KEYS:}
+    rate-limit:
+      hmac-key: ${MAKERVERSE_RATE_LIMIT_HMAC_KEY:}
+      source-per-minute: ${MAKERVERSE_RATE_LIMIT_SOURCE_PER_MINUTE:30}
+      identity-per-minute: ${MAKERVERSE_RATE_LIMIT_IDENTITY_PER_MINUTE:6}
+    trusted-proxy:
+      enabled: ${MAKERVERSE_TRUSTED_PROXY_ENABLED:false}
+      cidrs: ${MAKERVERSE_TRUSTED_PROXY_CIDRS:}
+    cursor:
+      enabled: ${MAKERVERSE_CURSOR_ENABLED:false}
+      listing-enabled: ${MAKERVERSE_CURSOR_LISTING_ENABLED:false}
+      active-key-id: ${MAKERVERSE_CURSOR_ACTIVE_KEY_ID:}
+      active-key-base64: ${MAKERVERSE_CURSOR_ACTIVE_KEY_BASE64:}
+      active-key-created-at: ${MAKERVERSE_CURSOR_ACTIVE_KEY_CREATED_AT:}
+      previous-keys: ${MAKERVERSE_CURSOR_PREVIOUS_KEYS:}
+      lineage-id: ${MAKERVERSE_CURSOR_CLOCK_LINEAGE_ID:}
+      authority-epoch: ${MAKERVERSE_CURSOR_CLOCK_AUTHORITY_EPOCH:}
+  database-clock:
+    lineage-id: ${MAKERVERSE_CURSOR_CLOCK_LINEAGE_ID:}
+    authority-epoch: ${MAKERVERSE_CURSOR_CLOCK_AUTHORITY_EPOCH:}
+  email:
+    outbox-key-id: ${MAKERVERSE_EMAIL_OUTBOX_KEY_ID:}
+    outbox-key: ${MAKERVERSE_EMAIL_OUTBOX_KEY:}
+    outbox-decryption-keys: ${MAKERVERSE_EMAIL_OUTBOX_DECRYPTION_KEYS:}
+    dispatch:
+      enabled: ${MAKERVERSE_EMAIL_DISPATCH_ENABLED:false}
+    public-origin: ${MAKERVERSE_PUBLIC_ORIGIN:}
+    from: ${MAKERVERSE_EMAIL_FROM:}
+  projects:
+    shell-creation-enabled: ${MAKERVERSE_PROJECT_SHELL_CREATION_ENABLED:false}
+    detail-enabled: ${MAKERVERSE_PROJECT_DETAIL_ENABLED:false}
+    rename-enabled: ${MAKERVERSE_PROJECT_RENAME_ENABLED:false}
+  paper:
+    integration:
+      enabled: ${MAKERVERSE_PAPER_INTEGRATION_ENABLED:false}
+    database-clock:
+      fence-wait: 10s
+logging:
+  level:
+    root: INFO
+  pattern:
+    level: "%5p [traceId:%X{traceId:-}]"

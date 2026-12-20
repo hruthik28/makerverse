@@ -1,0 +1,157 @@
+[
+  {
+    "name": "intake",
+    "command": [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "ops/external-intake",
+      "-p",
+      "test_*.py"
+    ],
+    "exitCode": 0,
+    "startedAt": "2026-12-20T06:44:45.788996+00:00",
+    "endedAt": "2026-12-20T06:44:47.597368+00:00"
+  },
+  {
+    "name": "target",
+    "command": [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "ops/readiness",
+      "-p",
+      "test_target_submission.py"
+    ],
+    "exitCode": 0,
+    "startedAt": "2026-12-20T06:44:47.597390+00:00",
+    "endedAt": "2026-12-20T06:44:48.381583+00:00"
+  },
+  {
+    "name": "evaluator",
+    "command": [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "ops/readiness",
+      "-p",
+      "test_evaluate.py"
+    ],
+    "exitCode": 0,
+    "startedAt": "2026-12-20T06:44:48.381603+00:00",
+    "endedAt": "2026-12-20T06:44:53.118668+00:00"
+  },
+  {
+    "name": "resource",
+    "command": [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "ops/closure-resource",
+      "-p",
+      "test_*.py"
+    ],
+    "exitCode": 0,
+    "startedAt": "2026-12-20T06:44:53.118690+00:00",
+    "endedAt": "2026-12-20T06:44:53.595554+00:00"
+  },
+  {
+    "name": "handoff",
+    "command": [
+      "pwsh",
+      "-NoProfile",
+      "-File",
+      "ops/closure/Test-SecurityHandoff.Tests.ps1"
+    ],
+    "exitCode": 0,
+    "startedAt": "2026-12-20T06:44:53.595570+00:00",
+    "endedAt": "2026-12-20T06:45:11.283009+00:00"
+  },
+  {
+    "name": "security",
+    "command": [
+      "pwsh",
+      "-NoProfile",
+      "-File",
+      "ops/security/Test-TargetSecurityEvidence.Tests.ps1"
+    ],
+    "exitCode": 0,
+    "startedAt": "2026-12-20T06:45:11.283033+00:00",
+    "endedAt": "2026-12-20T06:45:30.852004+00:00"
+  },
+  {
+    "name": "configuration",
+    "command": [
+      "pwsh",
+      "-NoProfile",
+      "-File",
+      "ops/security/Test-RedactedSecurityConfiguration.Tests.ps1"
+    ],
+    "exitCode": 0,
+    "startedAt": "2026-12-20T06:45:30.852020+00:00",
+    "endedAt": "2026-12-20T06:46:01.387807+00:00"
+  },
+  {
+    "name": "recovery",
+    "command": [
+      "pwsh",
+      "-NoProfile",
+      "-File",
+      "ops/recovery/Test-RecoveryEvidence.Tests.ps1"
+    ],
+    "exitCode": 0,
+    "startedAt": "2026-12-20T06:46:01.387830+00:00",
+    "endedAt": "2026-12-20T06:46:21.400338+00:00"
+  },
+  {
+    "name": "migration-catalog",
+    "command": [
+      "python",
+      "-B",
+      "ops/readiness/verify_migrations.py"
+    ],
+    "exitCode": 0,
+    "startedAt": "2026-12-20T06:46:21.400356+00:00",
+    "endedAt": "2026-12-20T06:46:21.599928+00:00"
+  },
+  {
+    "name": "paper-provenance",
+    "command": [
+      "python",
+      "-B",
+      "ops/verification/search-paper-provenance.py"
+    ],
+    "exitCode": 0,
+    "startedAt": "2026-12-20T06:46:21.599946+00:00",
+    "endedAt": "2026-12-20T06:46:22.747795+00:00"
+  },
+  {
+    "name": "closure-tests",
+    "command": [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "ops/final-closure",
+      "-p",
+      "test_*.py"
+    ],
+    "exitCode": 0,
+    "startedAt": "2026-12-20T06:46:22.747812+00:00",
+    "endedAt": "2026-12-20T06:46:23.206811+00:00"
+  }
+]

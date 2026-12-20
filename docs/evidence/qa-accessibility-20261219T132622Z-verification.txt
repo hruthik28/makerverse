@@ -1,0 +1,5 @@
+Manifest SHA-256 6dd72651decf49a366c6bd2d7db02d4a0a1348f42b518be3699ee62ee1ac2d06
+Python verifier exit 0
+VERIFIED 99 files 6dd72651decf49a366c6bd2d7db02d4a0a1348f42b518be3699ee62ee1ac2d06
+Independent PowerShell verifier exit 0
+VERIFIED 99 files 6dd72651decf49a366c6bd2d7db02d4a0a1348f42b518be3699ee62ee1ac2d06

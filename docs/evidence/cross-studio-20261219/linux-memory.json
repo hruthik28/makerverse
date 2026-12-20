@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "environment": "Disposable Linux amd64, 1 GiB, network enabled for Maven prewarm",
+  "imageId": "sha256:3f316fcc5d73963c2ceb774b0656220602228b07891b445d7b35a1ce1fc4132d",
+  "results": [
+    {
+      "schemaVersion": 1,
+      "format": "CSV",
+      "placements": 2000,
+      "sequentialBytes": 449,
+      "sequentialMs": 1345.794,
+      "processPeakRssBytes": 125915136,
+      "processHwmKiB": 122656,
+      "jvmHeapPeakUsedBytes": 14487920,
+      "jvmNonHeapPeakUsedBytes": 21244512,
+      "cgroupPeakCurrentBytes": 302280704,
+      "cgroupLimitBytes": 1073741824,
+      "nativeSnapshotAvailable": false,
+      "workerAllocationBytes": null
+    },
+    {
+      "schemaVersion": 1,
+      "format": "PDF",
+      "placements": 2000,
+      "sequentialBytes": 1455012,
+      "sequentialMs": 1665.067,
+      "processPeakRssBytes": 165040128,
+      "processHwmKiB": 159536,
+      "jvmHeapPeakUsedBytes": 25796992,
+      "jvmNonHeapPeakUsedBytes": 22105760,
+      "cgroupPeakCurrentBytes": 339066880,
+      "cgroupLimitBytes": 1073741824,
+      "nativeSnapshotAvailable": false,
+      "workerAllocationBytes": null
+    }
+  ],
+  "limitations": "Sampled JVM RSS and cgroup current do not establish target container RSS or the OD-07 ceiling."
+}

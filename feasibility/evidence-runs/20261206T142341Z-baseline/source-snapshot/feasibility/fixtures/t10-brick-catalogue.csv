@@ -1,0 +1,4 @@
+# Synthetic generic catalogue; not an external/commercial parts catalogue.
+partId,sizeX,sizeY,sizeZ,colors,rotations,connectionClass
+unit,1,1,1,red|blue,0|90|180|270,stud
+plate2,2,1,1,red,0|90,stud

@@ -1,0 +1,129 @@
+{
+  "collectedUtc": "2026-12-18T14:18:28.3605873Z",
+  "environment": "Disposable local test",
+  "buildIdentity": "frontend-source-sha256:e34ebe861d822b16eda7969c682fd9c9b1292c9673d6bc717805daf1461468a3",
+  "browserVersion": "Chromium via Playwright; version not independently captured in this run",
+  "captures": [
+    {
+      "file": "dashboard-desktop.png",
+      "state": "Prototype dashboard desktop",
+      "route": "/",
+      "bytes": 26406,
+      "sha256": "46A6116C42D97EC000093C7997EB30506765E14F2722012E478E1F3069577EAB",
+      "fileModifiedUtc": "2026-12-18T14:17:53.6981170Z"
+    },
+    {
+      "file": "dashboard-small.png",
+      "state": "Prototype dashboard small",
+      "route": "/",
+      "bytes": 19509,
+      "sha256": "1C5469AA046109D5D1F13E8A74C823BFA11AF1CA4F3B13CF0AB1CF160A35464E",
+      "fileModifiedUtc": "2026-12-18T14:17:57.8018740Z"
+    },
+    {
+      "file": "create-project-small.png",
+      "state": "Prototype create form small",
+      "route": "/#/new",
+      "bytes": 19075,
+      "sha256": "C8A9F17C53D0FDFEBFFA63E80DBE8FA6AE7218B7926736FC1A3DF6E49AD8A5C0",
+      "fileModifiedUtc": "2026-12-18T14:17:57.9797308Z"
+    },
+    {
+      "file": "paper-workspace-desktop.png",
+      "state": "Prototype Paper workspace",
+      "route": "/#/workspace/p1/paper",
+      "bytes": 55346,
+      "sha256": "45F3CB19EBF8ABEBB273C5D713B4BE33D9EB47065466BC166703CDF4AAB8D9D6",
+      "fileModifiedUtc": "2026-12-18T14:17:55.3707391Z"
+    },
+    {
+      "file": "book-workspace-desktop.png",
+      "state": "Prototype Book workspace",
+      "route": "Created from /#/new",
+      "bytes": 61155,
+      "sha256": "B8C0457F0E4FAF36DD39D07D933FE064FCF900C9E3FBF1E330395EB36EADE96B",
+      "fileModifiedUtc": "2026-12-18T14:17:54.6972770Z"
+    },
+    {
+      "file": "brick-workspace-tablet.png",
+      "state": "Prototype Brick workspace tablet",
+      "route": "/#/workspace/p3/brick",
+      "bytes": 64964,
+      "sha256": "14BCAC7474800DFCC807DA81CE9022DA26F97BCB45519D9A140CECDC2A304063",
+      "fileModifiedUtc": "2026-12-18T14:17:56.8213164Z"
+    },
+    {
+      "file": "brick-workspace-small.png",
+      "state": "Prototype Brick workspace small",
+      "route": "/#/workspace/p3/brick",
+      "bytes": 26035,
+      "sha256": "B18F4A8F63F7CD76A467BE86171E63308403B9EC2DCC58CE303F62E594B6AD02",
+      "fileModifiedUtc": "2026-12-18T14:17:57.2702020Z"
+    },
+    {
+      "file": "book-calculation-390.png",
+      "state": "Authenticated Book form, 390px",
+      "route": "/#/book-calculation",
+      "bytes": 23504,
+      "sha256": "E35EF2FE48CC6B1BAC31381B93987DD2610D2BC6017F0008C84EE2EC433F23C1",
+      "fileModifiedUtc": "2026-12-18T14:17:31.2969037Z"
+    },
+    {
+      "file": "book-calculation-900.png",
+      "state": "Authenticated Book form, 900px",
+      "route": "/#/book-calculation",
+      "bytes": 22781,
+      "sha256": "6BD74348E9E866DF393024544B9CF4AA0C9AC785E4C903422504BECD8CCF9272",
+      "fileModifiedUtc": "2026-12-18T14:17:31.3816644Z"
+    },
+    {
+      "file": "book-calculation-results.png",
+      "state": "Authenticated Book result",
+      "route": "/#/book-calculation",
+      "bytes": 65657,
+      "sha256": "B9736726773429AD555719E6F3724E716F102D63DD69AC7A2AA95B5200870BB8",
+      "fileModifiedUtc": "2026-12-18T14:17:31.9533763Z"
+    },
+    {
+      "file": "brick-revision-history.png",
+      "state": "Authenticated Brick history",
+      "route": "Project revision history; dynamic project ID",
+      "bytes": 23909,
+      "sha256": "3D9C05B4873C341E5432414E75AF40AEB1B1892CF82FEC37E3F7EADD3D8DA70E",
+      "fileModifiedUtc": "2026-12-18T14:17:52.2488909Z"
+    },
+    {
+      "file": "project-list-page-2.png",
+      "state": "Authenticated listing continuation",
+      "route": "/#/projects?mode=live",
+      "bytes": 23719,
+      "sha256": "3E6A40401EA557B615D092FAD282176954A7EFC64CB0B3870FF35B26C24ACE5C",
+      "fileModifiedUtc": "2026-12-18T14:17:48.2969757Z"
+    },
+    {
+      "file": "project-detail.png",
+      "state": "Authenticated shell detail",
+      "route": "Project detail; dynamic project ID",
+      "bytes": 13771,
+      "sha256": "68994A288128C6000ACB857FFEDA6653E0EAC571D834DA8FEC38DEB0989BD4A4",
+      "fileModifiedUtc": "2026-12-18T14:17:50.3970883Z"
+    },
+    {
+      "file": "project-rename-mobile.png",
+      "state": "Authenticated rename form, 390px",
+      "route": "Project detail; dynamic project ID",
+      "bytes": 12270,
+      "sha256": "71DA85092D15975860D1F3ABBC4DD412FD7477F7AFCD6CB9CB8912B546EF396B",
+      "fileModifiedUtc": "2026-12-18T14:17:51.8767907Z"
+    },
+    {
+      "file": "project-rename-conflict.png",
+      "state": "Rename conflict, simulated 409",
+      "route": "Project detail; dynamic project ID",
+      "bytes": 18142,
+      "sha256": "385DA422B3E9AD1B6FFFDB72E65DC501CEDB36632EFDEE1E9DD83B1A4C2D2243",
+      "fileModifiedUtc": "2026-12-18T14:17:52.1678615Z"
+    }
+  ],
+  "limitation": "Build and browser identities supplied by operator; hashes establish file integrity only."
+}

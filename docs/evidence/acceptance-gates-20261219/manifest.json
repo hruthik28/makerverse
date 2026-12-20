@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-19",
+  "scope": "Local disposable verification, no owner disposition",
+  "sourceIdentity": "source-set-sha256:6f40ab1a7f28befeb49164a4ef0784d45b6c6329d3a91423c238a4257575802f",
+  "artifacts": [
+    {
+      "path": "docs/evidence/acceptance-gates-20261219/linux-resource-run.json",
+      "sha256": "a8dd041aeb6aac83de9de4e75a15bc813ac9b1eb3efe8ce6d0375a1c86d5529e"
+    },
+    {
+      "path": "docs/evidence/acceptance-gates-20261219/linux-resource.log",
+      "sha256": "07e6c15a3bec967f641d319de5358b72e73edd74b1c0162e1437f87405aa63fd"
+    },
+    {
+      "path": "docs/evidence/acceptance-gates-20261219/paper-source-differences.json",
+      "sha256": "0f33512003717fa111575cc199f26f47063bc9b5d6a1a9834f1c0094f039fff3"
+    },
+    {
+      "path": "docs/evidence/acceptance-gates-20261219/regression-run.json",
+      "sha256": "2bf613bdcca3f47377d208ab1db91fabec37a0f8e9f9e9a3ac13d1996f7ccf94"
+    },
+    {
+      "path": "docs/evidence/acceptance-gates-20261219/regression.txt",
+      "sha256": "04b82007cf5c23776f1bcd36620efa0235fe59e6975a833dfbb231d056dffad4"
+    },
+    {
+      "path": "docs/evidence/acceptance-gates-20261219/visual-inventory.json",
+      "sha256": "a1e90ae77e960443b6a6538bba6241ead3ced07d7dda895b418aad38e2a385ad"
+    },
+    {
+      "path": "docs/evidence/acceptance-gates-20261219/visual-review.md",
+      "sha256": "22935f9334fb18a20539b55fb4983324728b51aa26fc1a7010c0ddd42cbece09"
+    },
+    {
+      "path": "docs/evidence/acceptance-gates-20261219/brick-caption/brick-caption-1440.png",
+      "sha256": "f93a1be16221672307e33d9560d835bf777821168121d0f1dd453c2976be4efd"
+    },
+    {
+      "path": "docs/evidence/acceptance-gates-20261219/brick-caption/brick-caption-390.png",
+      "sha256": "f1c14b4bfeeca26629fae89f41b85948d49c13e0c197519e4357dbee54fdb7d8"
+    },
+    {
+      "path": "docs/evidence/acceptance-gates-20261219/brick-caption/brick-caption-900.png",
+      "sha256": "845cb8686786ea2b5fe713953b568454403f29aa61ea5334dd45da11b4588976"
+    },
+    {
+      "path": "docs/evidence/acceptance-gates-20261219/brick-caption/captures.json",
+      "sha256": "7e721dce1e679468afddda10ef51cdcb394b3c9a9638ad29babe0f14700bb87b"
+    },
+    {
+      "path": "docs/ACCEPTANCE_GATES_EXHAUSTION_20261219.md",
+      "sha256": "f31393fc5c91277d4fcba60d20664b2eab2a6d53cac1abf613dd810b1cbdd856"
+    },
+    {
+      "path": "docs/CROSS_STUDIO_AUDIT_20261219.md",
+      "sha256": "b16b9dab1d424c07d8cb4a8546be664d4a2fb2111f296de6971d4fe7e27c03a1"
+    },
+    {
+      "path": "docs/PROJECT_STATUS.md",
+      "sha256": "f3c126151e8c32404e9a495ea6885568c425d56e6237daa9cad4bc9b859e5339"
+    },
+    {
+      "path": "docs/PHASE_7_ACCEPTANCE_EVIDENCE.md",
+      "sha256": "e7d6292ed7124676ddfb1f372121fcbbcf89354b8e897fe7e702bb2ca098a33c"
+    },
+    {
+      "path": "docs/WP11_VISUAL_EVIDENCE.md",
+      "sha256": "5fe66d4d2613ec4b34644ac48cca2b48738ccb117348ef6531033cf426751a91"
+    },
+    {
+      "path": "docs/OD_07_LOCAL_RESOURCE_EVIDENCE.md",
+      "sha256": "5c40dc27298d672ec9d1c2583f5f115c1a53238ffef37c4a0f2eeb29b871f48d"
+    },
+    {
+      "path": "docs/LOCAL_SECURITY_CONTROL_CROSSWALK.md",
+      "sha256": "2c64851e650f62fa34627f86b5b9a7e12bf1d51f333735afb297c7a97e190060"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/security/ConfiguredCursorKeyProvider.java",
+      "sha256": "8c44c346d27b10e05f640b738d3ddc98ea82dad465fcdc1bddeecd9df6ab97d5"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/platform/security/ConfiguredCursorKeyProviderTest.java",
+      "sha256": "41fc8f35eb5865162d0c764c6c4716214e7dc1fbd5d454ef1682a91b0ca6d0d7"
+    },
+    {
+      "path": "frontend/src/App.tsx",
+      "sha256": "f0a15ca6610ce2df8bd966fdbc2a071dca0c28c7808033444a51713a36606ada"
+    },
+    {
+      "path": "frontend/src/styles.css",
+      "sha256": "2d3089f4a2c78346659e9ff37a6ad5b9875a596a499daa879d2bd84d6df73a8d"
+    },
+    {
+      "path": "frontend/tests/prototype.spec.ts",
+      "sha256": "bff5f89c26763333e335a930d840fdd66e086e076a77f5ec05526c94257c593f"
+    },
+    {
+      "path": "frontend/tests/prototype.spec.ts-snapshots/brick-workspace-tablet-win32.png",
+      "sha256": "89a517dc141dc281d06a8fe2f25d2130cb28625b4a1295093b21fb81dd882ca5"
+    },
+    {
+      "path": "ops/measure-brick-export-memory.sh",
+      "sha256": "9a9465bce36ace3d7f06b79a9fe5d7d57ef28d43d1d6331b2db307e84f1622a3"
+    },
+    {
+      "path": "ops/measure-brick-export-memory.Tests.sh",
+      "sha256": "708080715799789dc39f846142622e0f1ce1182ee5c5dde25ce9542d4488d648"
+    },
+    {
+      "path": "ops/verification/audit-cross-studio-hashes.py",
+      "sha256": "65163b85dac9ccea61f95913f7855d2a42e0a2b4ed5e71937f11f19fb4e14a7e"
+    },
+    {
+      "path": "ops/verification/audit-visual-evidence.py",
+      "sha256": "6dc2f3eb1e6e6cab9b87da66c31638342ed799b6c998f288bab39abb29a8d18a"
+    },
+    {
+      "path": "ops/verification/test_audit_visual_evidence.py",
+      "sha256": "976cc41e40840300e4b1af6e715d5607dfb60e3981a0e41741cf58db401dea4c"
+    },
+    {
+      "path": "ops/verification/verify-acceptance-package.py",
+      "sha256": "0e5ba41a35aad264be25aaa56cd6db494f5d7ea777572f13ebaf55dd97ec3216"
+    },
+    {
+      "path": "ops/verification/test_verify_acceptance_package.py",
+      "sha256": "534eefbd1dfa9da575f91228624f3cc1fe1006e3655214e2b350ff74b1dc79ba"
+    },
+    {
+      "path": "ops/verification/capture-brick-caption.mjs",
+      "sha256": "ad32627380fcdeed5e457264c4b453894fa8e6aae0de581552c8b48a27cfee3c"
+    },
+    {
+      "path": "graphify-out/graph.json",
+      "sha256": "4a2a222dcbaee83f468caaf5805e013a53265189c7c40238bb7d0b9e5c355c98"
+    },
+    {
+      "sha256": "af42d413112771bb7fe4f092f12b6fa4801be71075dd0e23a67902faa469652d",
+      "path": "docs/evidence/acceptance-gates-20261219/verification.json"
+    }
+  ],
+  "dispositions": [
+    {
+      "id": "paper",
+      "status": "NOT_SATISFIED",
+      "scope": "Current authorized local evidence; target and owner decisions remain separate"
+    },
+    {
+      "id": "book",
+      "status": "PASS",
+      "scope": "Current authorized local evidence; target and owner decisions remain separate"
+    },
+    {
+      "id": "brick",
+      "status": "PASS",
+      "scope": "Current authorized local evidence; target and owner decisions remain separate"
+    },
+    {
+      "id": "shared-assistance",
+      "status": "NOT_AUTHORIZED",
+      "scope": "Current authorized local evidence; target and owner decisions remain separate"
+    },
+    {
+      "id": "project-workflow",
+      "status": "NOT_AUTHORIZED",
+      "scope": "Current authorized local evidence; target and owner decisions remain separate"
+    },
+    {
+      "id": "conflict-recovery",
+      "status": "NOT_AUTHORIZED",
+      "scope": "Current authorized local evidence; target and owner decisions remain separate"
+    },
+    {
+      "id": "retention",
+      "status": "PASS",
+      "scope": "Current authorized local evidence; target and owner decisions remain separate"
+    },
+    {
+      "id": "stack",
+      "status": "PASS",
+      "scope": "Current authorized local evidence; target and owner decisions remain separate"
+    },
+    {
+      "id": "authentication",
+      "status": "PASS",
+      "scope": "Current authorized local evidence; target and owner decisions remain separate"
+    },
+    {
+      "id": "access-control",
+      "status": "BLOCKED",
+      "scope": "Current authorized local evidence; target and owner decisions remain separate"
+    },
+    {
+      "id": "export-resources",
+      "status": "BLOCKED",
+      "scope": "Current authorized local evidence; target and owner decisions remain separate"
+    },
+    {
+      "id": "accessibility-visual",
+      "status": "BLOCKED",
+      "scope": "Current authorized local evidence; target and owner decisions remain separate"
+    },
+    {
+      "id": "migration-recovery",
+      "status": "BLOCKED",
+      "scope": "Current authorized local evidence; target and owner decisions remain separate"
+    },
+    {
+      "id": "security-release",
+      "status": "BLOCKED",
+      "scope": "Current authorized local evidence; target and owner decisions remain separate"
+    }
+  ],
+  "counts": {
+    "PASS": 5,
+    "BLOCKED": 5,
+    "NOT_AUTHORIZED": 3,
+    "NOT_SATISFIED": 1,
+    "DEFERRED": 0,
+    "FAIL": 0
+  }
+}

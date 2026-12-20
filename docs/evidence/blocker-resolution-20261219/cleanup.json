@@ -1,0 +1,28 @@
+{
+  "observedUtc": "2026-12-19T06:47:02.9536408Z",
+  "projects": [
+    {
+      "project": "makerverse-e2e-a5cebafc26c1454b960807d435ba6eeb",
+      "containers": [],
+      "volumes": [],
+      "networks": [],
+      "imageTags": []
+    },
+    {
+      "project": "makerverse-e2e-bfcf780f90c34a43b220fa578cf56be1",
+      "containers": [],
+      "volumes": [],
+      "networks": [],
+      "imageTags": []
+    },
+    {
+      "project": "makerverse-e2e-ee84c8694aa74fc4b0827312ccda9dd5",
+      "containers": [],
+      "volumes": [],
+      "networks": [],
+      "imageTags": []
+    }
+  ],
+  "testProcesses": [],
+  "note": "Other Docker projects were left untouched."
+}

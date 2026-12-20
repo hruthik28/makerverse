@@ -1,0 +1,1057 @@
+{
+  "verifiedAt": "2026-12-19T14:25:18.152135+00:00",
+  "sourceIdentity": "source-set-sha256:31c08feff52bc4a681453d22641c652bb588970b5f26517e39ee3562cbc055c2",
+  "automationIdentity": "automation-sha256:937b1c9afbd12aa9d6b539d452513601da1c968ee32a6c758f0bb9f06e06a3f4",
+  "sourceInventory": [
+    {
+      "path": "backend/pom.xml",
+      "sha256": "4FF3A6D65479C1331AECF306E7D5E05842682D844006E829240010DF875D2D8D"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/MakerverseApplication.java",
+      "sha256": "BFA38B47553C4135173487691319F2020F7F70391FDB1F46E5786BC77D001291"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/book/BookBinding.java",
+      "sha256": "65725910229E7BBE502438345421C8843F33775ED43F108358EC9C74C07FD67A"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/book/BookBindingPlan.java",
+      "sha256": "1D0BC4B19642270306E321B324944D1E24E956F65F7D803CE631DAEF2405B888"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/book/BookConfiguration.java",
+      "sha256": "03D71D397429A5ECC56C72CBAF5A090E4A67D92659E822432BE694FAFCA894BA"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/book/BookDerivedDesign.java",
+      "sha256": "61B3D30B22378C0F7F86FBC8BAB9982905EF1C09A08DAF0CD9105CD0B2056F24"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/book/BookDesignDeriver.java",
+      "sha256": "AF1ADCFD369F45AE4B8794BE9C705207C129AFD43D7883D412E6BD03719218EE"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/book/BookDimensionToken.java",
+      "sha256": "9F217C8B00C245ED737B8CC191934C53FC4400F1128535716F9EB72F2E595FCF"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/book/BookImposition.java",
+      "sha256": "9D45B309A746621CBCA31B9D0343DFD3FA6E55DDA86F438E0D69F2F37B383107"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/book/BookImpositionPlanner.java",
+      "sha256": "6DC7AF01F4DF8DAC7C128FE98DE87F2DED6270EEC64FBCF0E06B79BFDF20E5FB"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/book/BookInstruction.java",
+      "sha256": "2C4335A2AE0E809449A1F03D672DBE84ADF881F4E02D1763570E23BF7FFCE542"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/book/BookMark.java",
+      "sha256": "8B2C86ED2332ED7E960126F48BB166E40161C7EF5BCC7136B3A3BDDF2897BE70"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/book/BookMaterialEstimate.java",
+      "sha256": "16EEF90CE37AF2A8DE8A2B71B32899E1CEA731BCDBC85EAECB9A41CFF5DC3EB6"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/book/BookPrintExporter.java",
+      "sha256": "6DDEF4C98F70D02E2C19F90BFDF77A3285723FA7BFFD1F9B5451E1D41AA8B9BF"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/book/BookSheetFit.java",
+      "sha256": "BFA11AEC6366B51CC8878A064AC278B9CB1BD36616D3775843163216E7E97AE0"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/book/BookSheetFitAssessor.java",
+      "sha256": "B465B149DA89B61BA32485CFA6F75F80CE3CB3FB9102DFB1E73FFEEB8E3339C1"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/book/BookSheetMargins.java",
+      "sha256": "6C1AFA5EAC940C837E5BCB0D7109350739ADC8893D3ED63EA59ED7F6B3282923"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/book/BookSummary.java",
+      "sha256": "14F4800D9EEFE0DEB65EC87C87D7E0AADC5C790FCC5EF2BC62F183E1AC59E882"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/book/BookToolEstimate.java",
+      "sha256": "707067C107F91F20C6A045552126EA5495851EF251A4196175EDD0F4BEE11656"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/book/BookValidationException.java",
+      "sha256": "E99B6070C72082748C140C5599AAD4CDC03769424D6440DD3886DC8780957D8C"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/book/PamphletStitchPlan.java",
+      "sha256": "A990A2AF6BECDD7FF21683CCD016E341E4D0F73A792C67C40FAEA857A03E0CA0"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/book/SaddleStitchPlan.java",
+      "sha256": "6F40CA41642D058F2E01B8F326FE1CDB5657103F556138C51A9C1A74A76D3D54"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/brick/BrickAssessment.java",
+      "sha256": "827BAD2C987C3ED56FBEF6E4FE441C2555E8F2AECC96705DF6656EC72AAB2EBE"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/brick/BrickBounds.java",
+      "sha256": "501A720B18B8C71B2DBBB894ED599E9D7243BCBF894767864DD4A8E4D6F4D79D"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/brick/BrickCatalogueRelease.java",
+      "sha256": "7CA651AB5A38744B25340E11BF3D4E0CECF840D083C541A126C2D9969016DCA4"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/brick/BrickDerivedDesign.java",
+      "sha256": "B0E0DD8E948FEE9331F8A670B24DEF4E1F670CEBB96B501856023803004B264D"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/brick/BrickDesign.java",
+      "sha256": "148C85A6F9629BF3980B6C0C31E3B4688A9B44FDD285F7D5B1EAEFDEEA267E0F"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/brick/BrickDesignAnalyzer.java",
+      "sha256": "2F5DAC77A2DF5D8CF71A2260AA8A6D0995AEAB756A1D6EF296096F747C637437"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/brick/BrickDesignDeriver.java",
+      "sha256": "72B88772B3A950BB73DF39B77B4EC73023E93E2CB3D0881DFE8A3585D1665488"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/brick/BrickExportInterruptedException.java",
+      "sha256": "2F4F411B1D6725D7BC4EB0D311FC97DDCCD81E9F391DBAF487A3024A27A0A86C"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/brick/BrickExportLimitException.java",
+      "sha256": "FFD5B17E082C025FAD593EC5B745F2B65D86C52E44A46D95B22F94D4883B5CDF"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/brick/BrickFinding.java",
+      "sha256": "A88248721E53F9DEA04B52AEA9C1D93A1BFCAC1E1BD2A405935DEA24754D5D54"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/brick/BrickInputException.java",
+      "sha256": "836269F18A8F2EBA8D30EA4E352C9FF5C2B6F888C72E31AA5AB8AE3FFF8AF7CE"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/brick/BrickInstructionGenerator.java",
+      "sha256": "0F188377143F78CCFF075D82E2E20A1C4772096D4B1A77031018DE9993EDC1B5"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/brick/BrickInstructionSequence.java",
+      "sha256": "6C2386D1DC1AB6A4EDDB308A3E2D7FD5FB9DC839D17E50943CD0A3C0EE63061C"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/brick/BrickInstructionStep.java",
+      "sha256": "FCFA178EB725C40E8B4FCDF988761B327F600269A30EA317ABC7F0C0E5BF8578"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/brick/BrickInventoryKey.java",
+      "sha256": "46E8563496D1C8A1502F324436405D1BD391A0F9E53D1B3E0874900165E866EE"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/brick/BrickInventoryRequirement.java",
+      "sha256": "5FAC20C122CD3858CCF54D3C158348E0BA0DF4D01CA4C2B28168C8680AF73D0A"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/brick/BrickInventoryState.java",
+      "sha256": "8DAE0B66F3CEF462583F44FC58969C7BA9B67CF01D1E98EE768C09DC077EDFEB"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/brick/BrickInventoryValue.java",
+      "sha256": "427F40A2646B18AC89F36EFABB1BCE81C08570D372E33D8E56EA63617040F6BA"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/brick/BrickPart.java",
+      "sha256": "CFDA3EBD9A703ED3029257BF57F11501452979BE04D32214E3C81FA40B3C2033"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/brick/BrickPartsCsvExporter.java",
+      "sha256": "AC38FBFC52133793A6534FB7434B7144132C874307008C33E89B7E6B7BD2D04C"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/brick/BrickPlacement.java",
+      "sha256": "F2C39C5D1123B5EC950F65294C3579F451838E450865A7A6F1DC22427D32AF12"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/brick/BrickSavedExportMetadata.java",
+      "sha256": "0644188D0FB0EA838654FEFDEE8A13598F0998E9AE2086215807FDC1916EB402"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/brick/BrickStage.java",
+      "sha256": "AD3DF64EA74C23EF0EA5594B45DDBB14259AA5B0A0E2AA613424CDACEA9F0D4D"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/brick/BrickStagedPdfExporter.java",
+      "sha256": "839B66FDBCFF6082A449FB7CF88BA329341A624EF8F7B34E18BADACA3E381269"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/brick/BrickValidationStatus.java",
+      "sha256": "F9C005F31B9D0A2CC21C5779AB55334E9FD0A2B78D2235E9A2EA0F4E417DD912"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/identity/AccountDataCleanup.java",
+      "sha256": "232B44B8200607BDD4A76D0A73C825DD15B2DA3CA7F600F394FCC64ED72E134B"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/identity/AccountLifecycleController.java",
+      "sha256": "A97BAA37BE5D2ADCC210DC065DF46ECA571FE4C3EAF888E9A0EC27B0BB2FBF1D"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/identity/Argon2PasswordHasher.java",
+      "sha256": "01FEBC05DDAD90D404E660E16E8971EC15FD1D60E5B09B818FA3C1ED1F069DF0"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/identity/AuthLifecycleController.java",
+      "sha256": "CA42DB967A086F524B2FF31DC2A66057B3E146C799A4EC3A8ADA5DFF6C3D2303"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/identity/CsrfTokenCipher.java",
+      "sha256": "98C5100D8836A324C7275632AD100414B255CCE6B96EA1F15BB1583642661F71"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/identity/DeliverySecretCipher.java",
+      "sha256": "BFB3069FE05B4800A25994B5CC33B9B6F783C95C21FBD5825DC504E968329F3D"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/identity/EmailOutboxDispatcher.java",
+      "sha256": "2DE71A3A34A7E00930FE6E9CDBB4DF615FA8C75FE56C908EB117F2ED74886CF1"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/identity/EncryptionKeyConfigurationValidator.java",
+      "sha256": "78B55CE7489F45B301DE49EAEA4540010FA3E53AFA0D1F00710FA873FB3E6605"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/identity/EncryptionKeyRing.java",
+      "sha256": "60E079023F39071BAF315E81BED312CA69D7CDAD72C3C0ABD477F0A941918D6A"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/identity/JdbcAppUserDetailsService.java",
+      "sha256": "76FDDF9F28FAF228325DC47ECD1F95D5D08D48E05EB3D83C48B72E0EC26FD166"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/identity/OwnerPrincipal.java",
+      "sha256": "1FA248D67573B9B807E252E05A3B49A5042D3A33509863E9DCAAC9B6A0E35A74"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/identity/PasswordPolicy.java",
+      "sha256": "B4A6877CAFCAE5A721A4B606BF60C33FD79B770DC5B4FA6F9435AE3E16C7330D"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/identity/PersistentRateLimiter.java",
+      "sha256": "432053C180F731C86801C4A4466213FCAB36BF604B8FB310F535C8E3C4D0FCF9"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/paper/PaperAssemblyInstructions.java",
+      "sha256": "C15340F3F42186662FA4D8353E6E27CF0533822F55FBA7CC2F99F30B806228D2"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/paper/PaperDesignDerivation.java",
+      "sha256": "3C7A58E326ED9E81AF63836F56997C99F83554B16CCA3D92483EF44A3ACDA7F4"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/paper/PaperNetGenerator.java",
+      "sha256": "8B203ABA1EA4D404B00B14B47A8DBC4FE1D27A5E91A4297DC55D6D2B7ED5C136"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/paper/PaperNetMarkings.java",
+      "sha256": "D6DA9FBBAED884BEC9FAE7BBA2DDAAC2F6A4AEFFE18A8B059254E2BCCF383969"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/paper/PaperNetMeasurements.java",
+      "sha256": "D109E0C29854EBFD1104ECB17CE5A52D34B4C0F2A58E317422230DEE827C561B"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/paper/PaperPdfExport.java",
+      "sha256": "B7FBB072E48480673743A4025E6279C825F0BB56A9ECDB734EDB2D1333E0D677"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/paper/PaperSheetLayout.java",
+      "sha256": "AE5C57DAC84AAEF0BFEF8F7E7C77FDA7164A2E27B0E26D917B70E153B558BD9E"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/paper/PaperSolidGenerator.java",
+      "sha256": "FCA59E96429BA5B662BFBA00039DF2E1CCA2CAA63DF449E114D71E94DC952B43"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/paper/PaperSvgZipExport.java",
+      "sha256": "B2EF085CE088DAF380A2280B22B2FB6EA1440D400C9ED127F5DFDD60BC446B80"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/api/ApiExceptionHandler.java",
+      "sha256": "1444851E3966A4878EEFE16033A64F7135628194B7FE40157F5CD43C4B9F793F"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/api/RequestTraceFilter.java",
+      "sha256": "3EA819A4B2637A2CFC1143C7BED73AEB347EE2E9FE71A57764C115EE1CEFE425"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/book/BookCalculationController.java",
+      "sha256": "BA751077A03B51C20B0F29538CF080DDCA069E3A82B2439B4E6F0BED6D5D1420"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/book/BookPersistenceErrors.java",
+      "sha256": "DD03AFFD104F89162925DA3808225FC7C580C3A83A87791F5FA1FD071EE01987"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/book/BookProjectPersistence.java",
+      "sha256": "9CEB06385752AB268B046CB6D19C29DE3DE5B4423DBA71E9C0E6BA73A80B3BF5"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/book/BookSavedConfigurationController.java",
+      "sha256": "6FD26225A2D14A2AC8E39BA582074E82655384119C0B4FAEE0F3C63EF54053C4"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/book/BookSavedRevisionExportController.java",
+      "sha256": "3AACA45616FC1E0802CBD92BD5953F8A9CBBC752DE96FF6F3478B593E2943FF1"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/brick/BrickCalculationController.java",
+      "sha256": "18A3A67D1BD0510846B7A7B449995C924BC93A2478D9A60919A55952A58FD413"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/brick/BrickCatalogueReleaseException.java",
+      "sha256": "C482F39913737ECD584BFE0F7AF6A93CBC973C754AAF8CB515BD09BFC6230F13"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/brick/BrickCatalogueResolver.java",
+      "sha256": "C6070EA1BC40A21AC6FBE33206698AC45444400327C8DAFA3E30109763FC4567"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/brick/BrickExportBlockedException.java",
+      "sha256": "8B90F57F49E4F408D55E148471982A29C1130B84CEE835F18BF861DBF1ED1B2C"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/brick/BrickExportCapacityException.java",
+      "sha256": "21D0543AB7B3D54C3F2204951D108015DD1BE760A9101300E9C6BB01D355F819"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/brick/BrickExportFormatUnsupportedException.java",
+      "sha256": "E5FA3A208EFEFDA26AE5665B203BB595A03218B6C5F61636BD6728A44867D02A"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/brick/BrickExportRevisionStaleException.java",
+      "sha256": "4E6ED7D9C48419D63FFB754AE0121F32C84A4C8CE8D4EDC67E1E08D23A6FCB50"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/brick/BrickExportTimeoutException.java",
+      "sha256": "DD0D0661BFBFF7BE1B77D27982F672BFA3DF04F484262ADAC80CBA88067B1306"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/brick/BrickExportTooLargeException.java",
+      "sha256": "2354EA51D4234AF73F602D0FD4280C9780CB968A1E42C026F2893ECB0457101E"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/brick/BrickProjectNotFoundException.java",
+      "sha256": "7A3FD61781B59DDA0E283D0B6D1B7CA9170282B06BFB3C9BED3C8CD5E00E9DAB"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/brick/BrickProjectPersistence.java",
+      "sha256": "925A389D698207F10270D1F34F01CC05EB50E6EC0A705B0C659902AC4556E1DD"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/brick/BrickRevisionConflictException.java",
+      "sha256": "19BD2449B06D5EE4C476DD3E874CF0809A44AB73B05507F67813571E29E1E20B"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/brick/BrickRevisionExportService.java",
+      "sha256": "4C4CAE9F7D7A6CF1EFE71E2960B416BF27FB33F3F5EB5717F286B7D61AA7EB66"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/brick/BrickRevisionHistoryController.java",
+      "sha256": "EB9F2F5FAD4A5E768975D51662E4172CD19F7E1A5CD92294D5FB182EA76ADC16"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/brick/BrickRevisionRetentionUnavailableException.java",
+      "sha256": "E7C00083DBE278B21B780CFBD32B3B58C0A51D9EAF62E9F7A25E3F06A52BEED6"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/brick/BrickSavedConfigurationController.java",
+      "sha256": "495A1C2D43E9673A487CF814779D06913E35E4A181A4D0CEA493763A65CAA201"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/brick/BrickSavedRevisionExportController.java",
+      "sha256": "619E421338A20BBB01D1046867B065A94C9C01C2F35FA21FF36C1EE918F3ED00"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/brick/BrickSnapshotCodec.java",
+      "sha256": "46C4222CE2FCDF34C17F8AD3602115434148A30D7510B7FE57BB99F3CE5425DC"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/brick/BrickSnapshotIntegrityException.java",
+      "sha256": "065F9C8A78C92214E9314392CDE3F5DB1249D29483A1147F16D0B533B4F7032E"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/brick/DatabaseBrickCatalogueResolver.java",
+      "sha256": "47E1B93CEABC24561F82A1CFBA129978CA69F9355F0779DB5CBA5BDF8F6BF2C0"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/health/HealthController.java",
+      "sha256": "575396F95644F27C979453B1A23A316F98DF1CFE62471E652D589D8FE253AC15"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/persistence/DatabaseClockWatermark.java",
+      "sha256": "0E6906DE0F82A996FB587AE4110BDF9FDFCA6859A36D146E7FB89D8297FDB247"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/persistence/FlywayMigrationRunner.java",
+      "sha256": "833C9E47EC4C9A8E0C201382D1D63B8C27D6271F6B99D3D9149F114F630B27D7"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/projects/BookMutationCoordinator.java",
+      "sha256": "B9ED75F3E14D05450A865EB6D8197A01B45A78CDA3C952C241672B83487BD400"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/projects/CanonicalRequestJson.java",
+      "sha256": "4E234AF8C6C934755C3B5132B7FF8D9823A8722BF2E7D78D523725595483C2EB"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/projects/CursorProjectListingController.java",
+      "sha256": "C0B023BC145B7FDD7DD0BB914844FE41AE3CE28686B460CE89BF0DFC79D5D8CE"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/projects/MutationRecoveryStore.java",
+      "sha256": "3202F1CFFF85F7E9F3547B8E9127ED9BCFDAAF8B60877E5F67B39C9C8EBC4DC7"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/projects/PaperCanonicalizer.java",
+      "sha256": "CD0C50365BC9CBA9027375CDAA06D1DDF54EBF00A64C4A3C82DC56071D9AE527"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/projects/PaperPrintableArea.java",
+      "sha256": "B540E69A7C217657BFFD5C7E4A3CDC68A270E18D0133DF923643E4B6C14088D9"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/projects/PaperProjectController.java",
+      "sha256": "BED3E22CE40A963738852EC84ECC316A951BA74EA9162920AE9824A5898B678F"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/projects/PaperProjectIntegrationConfiguration.java",
+      "sha256": "647DFEA176C7A812D4E2F324C2FCC6EFB06DEDE7A3C2E471422710EB0B3FED0E"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/projects/PaperProjectPersistence.java",
+      "sha256": "0386D3BA3473388A16CD68A352A7FE185FA9821EA895668A7320D55D3E0A549F"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/projects/ProjectDetailController.java",
+      "sha256": "FACC1B079C96CA4011224C51ACDF75BC823CC895F5DD828A700976C03C916CFE"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/projects/ProjectListingPersistence.java",
+      "sha256": "8F709A7155E0EC30091B7EB11A4BA948DA4236E5D193F6CB1A48FD352595C383"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/projects/ProjectMetadataPersistence.java",
+      "sha256": "5D9CA7FD82B1572634E5E6B2121AAD3036C5CFF7C14EB5909CCDDF4E99DB7285"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/projects/ProjectMetadataRenameController.java",
+      "sha256": "D1EB7CC14155161A6E6A351E04B37B6EF6DD154C9A85C33DBFDB3655FA5F5749"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/projects/ProjectReceiptRetention.java",
+      "sha256": "86B317E9E912068FB7681027B67FFE3C9A1ED44FBFE56D037E31709C40C4F707"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/projects/ProjectReceiptRetentionJob.java",
+      "sha256": "D67F230789A0162CBE1F047EB6698653911199C457EBBB47B9DBC637DEFE7BD6"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/projects/ProjectRevisionRetention.java",
+      "sha256": "FEDC8C29E9D2BA3A1C481B635FEA6A53DED1FF9B7249A6669578FB600BCD4347"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/projects/ProjectRevisionRetentionJob.java",
+      "sha256": "682E8829FB887527ED45894FB9486E51D50431C37A1ED5CCCB50AB980847BA06"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/projects/ProjectShellCreationController.java",
+      "sha256": "38524E46D015E025448CC09CCD48A030B1F101E5C7EB9175351A344EDF16A3F9"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/projects/ProjectShellPersistence.java",
+      "sha256": "AAD0697919FD4916E734D55BEFBD5259ADC5B414F638834929C20ACCBD7B50D5"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/projects/RequestFieldPath.java",
+      "sha256": "78B32FFCA6217A751EB27FE43C4D6ABBE8A3A9900D50E6CBBDA611BC40529035"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/security/ClientAddressResolver.java",
+      "sha256": "9CE53EBA99FA153875F2B6B43B166927D7567745FE4EF79AC73D4E31A5BDE991"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/security/ConfiguredCursorKeyProvider.java",
+      "sha256": "8C44C346D27B10E05F640B738D3DDC98EA82DAD465FCDC1BDDEECD9DF6AB97D5"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/security/CsrfBootstrapController.java",
+      "sha256": "032908A12CD42E8CDCFB5E78E809A7E366253F5B02394093631825E1D67FA862"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/security/CsrfOriginFilter.java",
+      "sha256": "E2F5B77E7674355F5753076598C7193ED3519E355E5C5E8E88BE0457EF0D3649"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/security/CursorClaimsCodec.java",
+      "sha256": "FC5E7C045A745602BA14AB1880928835B8ABC431C6D69D1CEFBAE6ECC56686B5"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/security/CursorTokenCipher.java",
+      "sha256": "DEEFC7473C566C870A47D189103D11D1A05A4125CEF58E898D02F680AC6463E4"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/security/CursorTokenConfiguration.java",
+      "sha256": "53C257D4DDEC5156FFD92020AB705EC8E0CCD048B51548BC5EFB66A9174C0E27"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/security/CursorTokenVerifier.java",
+      "sha256": "C571CCAF5BD2CCB9532C2B0A9799F4B0600367F9CFF7F194EF0D64AA3FA123E7"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/security/DatabaseCursorTrustedClock.java",
+      "sha256": "47899A76E2D0E77CC5DFC3DD6553E6961E2D466378C5433579FA655CEB1DFAA7"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/security/JdbcOpaqueSessionSecurityContextRepository.java",
+      "sha256": "777CF81D1844086A54965B2104516C9497CE98D6545E436F3C65E27809058EE7"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/security/OpaqueTokenSupport.java",
+      "sha256": "C70FDDB16ABA0DC8B781FD0D53915B186DB3AA047B9F21D52C700F561DA47372"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/security/PostgresCursorNonceProvider.java",
+      "sha256": "5CA1CAC5DDBD4FE2C1875924D9568854B529FB658F46847BC011EAFDC856AE72"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/security/SameOriginPolicy.java",
+      "sha256": "C1BF950E0B3067C59550A1A2F5417C4CD69F8B3B2E8127D1E247A861A381CF76"
+    },
+    {
+      "path": "backend/src/main/java/com/makerverse/platform/security/SecurityConfiguration.java",
+      "sha256": "F50F1E801D7939CBCD7CD154534CF593D4B207B4DDCC0D38EB153E62B16AF7AC"
+    },
+    {
+      "path": "backend/src/main/resources/application.yml",
+      "sha256": "EBCBA1350C808B166BA3D2E14F7A336A3011DE11DB53AC39402FDEC1260BC7CC"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V10__narrow_runtime_table_privileges.sql",
+      "sha256": "B11A1ADAFAC500FA9632F6C5BFFAB0E28B72C2860D7AE40E99B030060DCEF946"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V11__grant_runtime_receipt_read.sql",
+      "sha256": "0572B02079E2F6B7E315742527B6E72516FC350C0057A53A6321EA396542008D"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V12__identity_retention_cleanup.sql",
+      "sha256": "B9F694872D9C4044E3DEF097C65325EE782F9FE73E59057288343C5386A9FE3D"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V13__private_confirmed_project_deletion.sql",
+      "sha256": "174EE47A58E455CF74A47054A931F4F305F7B8663EB6F8BEE0EBC56B54C4211F"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V14__bounded_project_revision_age_cleanup.sql",
+      "sha256": "8F6EF558DC8868577BA31C57F81A1AAF914E2564843848B082A7E026ADE706A4"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V15__enforce_project_revision_count_cap.sql",
+      "sha256": "1C42FE04991178C72E3109318EA581E472946E2FDF888AF11F799912945D2A74"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V16__private_brick_revisions.sql",
+      "sha256": "C2DC22E89468D4EDE594B6B56679152B66FE78E963F709E10FF8ACBEF26A50D8"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V17__cursor_nonce_uniqueness.sql",
+      "sha256": "1D37909ED509A85D42F4E570518A2EF7D17BFD14AB8B4DFA04577323ED0A4B28"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V18__studio_neutral_project_shells.sql",
+      "sha256": "958A446E1B30499C838D968D9B3D9DCAD367C4A0F5A882F4A1BA53114F60679B"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V19__book_saved_revisions.sql",
+      "sha256": "CB668E89B215A47B7A819C758CE485A09D938201F3D1A715903E77E45BAAA060"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V1__core_schema.sql",
+      "sha256": "B91AC2EF4DFC3020FC17341A9BC234C4659450CCE8D79F6244B4D69DAD77A657"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V2__enforce_app_user_verification_consistency.sql",
+      "sha256": "892940CD18975B8C9B6D593A927D601C6C24CC7D9759F47515575F190FD3A448"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V3__restrict_runtime_role_grants.sql",
+      "sha256": "3250CE0E4F7F7C32FA6BCDC7DF55609A1A9B10FA42E376E07901F6BE11543DA3"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V4__identity_session_and_security_tables.sql",
+      "sha256": "64EE67DCAAC6F095600C36EC9A9355EE8A98D9DA315609610DAD103FB3243332"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V5__transactional_email_outbox.sql",
+      "sha256": "1192CDFB512271BCE4FE080D64A28B23A797D2C9E033A3B33A4FB89EE2F90B58"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V6__paper_revision_persistence.sql",
+      "sha256": "FBD801769C18F125E5553FC0231BCCEE6F5B279303A5E9F153606DB6B53D96E5"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V7__durable_database_clock_watermark.sql",
+      "sha256": "1845E00F786590ABA5FC5C299F7F71D4909683257CD2B79459DD8FEDE504FC8C"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V8__mutation_intent_recovery.sql",
+      "sha256": "4417CB718EAE727C0F569B601EE30275D91392B88B1792BA089AA0C205D2DBBE"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V9__paper_save_receipts_and_profiles.sql",
+      "sha256": "EF22C755C11E9E2D4650997579AD4C475403256CC3CB732C8480AF9BA782E8F0"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/book/BookBindingReferenceTest.java",
+      "sha256": "E25077797EF06F4D2D31AB4B80930FD1CB1E403AB254B0ACBEB677218B9D8B35"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/book/BookConfigurationTest.java",
+      "sha256": "17C9B772D21D114D9A03D1B7B58CEC58630671EED30C70D574A6B41919055BB6"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/book/BookExportWorkloadTest.java",
+      "sha256": "59F8C340C251B353ECF42C999019F84971C613E46D08D869B84C1BA65B3A91CD"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/book/BookImpositionPlannerTest.java",
+      "sha256": "C1E55C4A9B8C69630CF00A4724BB471554558368E60DA173D2E6AF73BD963B80"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/book/BookPrintExporterTest.java",
+      "sha256": "D1236F0A86963C68CBBB1D4CD6D89A973C04D6EDD696F689A75B452D58654424"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/book/BookSheetFitAssessorTest.java",
+      "sha256": "00BB217ADF1DA187FB166DD6C03A6A39DB148E77AD758616E3A3E7F20A29516B"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/brick/BrickDesignAnalyzerTest.java",
+      "sha256": "36E96D6035B45462C222729CD1414D8087F7B95D481AF2353BB353CAC89F4CEF"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/identity/Argon2PasswordHasherTest.java",
+      "sha256": "255418BB8E3A0AAADA0F1DA1562728D2679BBFA7BB9B20789174B447400B57BB"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/identity/CsrfTokenCipherTest.java",
+      "sha256": "78657FA0AEF7E809357C1922C73D5CF85D90065656C25E170DBE3BFE6FDFFE10"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/identity/DeliverySecretCipherTest.java",
+      "sha256": "8E20BD6FF73E98A844B45D9370903182051E10D89DAAAE6A0C832A09CC0B5574"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/identity/PasswordPolicyTest.java",
+      "sha256": "1603B35C41DE2CF87582BAF04840F93C306CB72CAF760481CDF91EFAAFFCFF50"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/identity/PersistentRateLimiterTest.java",
+      "sha256": "7E554077432A65E6617F9D9F6DB1CFB4B3B199F9DF838056BC9013D593E88745"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/paper/PaperAssemblyInstructionsTest.java",
+      "sha256": "FBAF7FD8D99D0EC35B3EB5F72354C38877E269AE16C2201452C3851E62E3E89C"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/paper/PaperDesignDerivationTest.java",
+      "sha256": "4A9AECEF04C847EECCA7BB85B17840B7A21A230CD8DA646F5CE3E52C28AFDE97"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/paper/PaperLocalWorkloadTest.java",
+      "sha256": "7FCB2226793B0F5E0901D4EF403A485919ADE47F4B07B0D954E05CC999BF0268"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/paper/PaperNetGeneratorTest.java",
+      "sha256": "7C0399C1C130AC10342188648201A3E804DA4758604F803B03DFC00227751B79"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/paper/PaperNetMarkingsTest.java",
+      "sha256": "711C3B7DA73AFFCC6AB9CE44FDAC2ED771FD986F6EC671388BCB51B73C5E4F20"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/paper/PaperNetMeasurementsTest.java",
+      "sha256": "8E639475AC865A7B05DB8E34D1BCBE1D76C73BB0CB912448DD08810DA95FCF53"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/paper/PaperPdfExportTest.java",
+      "sha256": "8C8DF53B9CBB73877B18053C12D9425BE251348130BE5066AF351A9243ECDEB1"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/paper/PaperSheetLayoutTest.java",
+      "sha256": "F2EBF4D38D3C381AD439E9F4669B605539F5D1D36E77FE53BF3C9AEC44ACEF42"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/paper/PaperSolidGeneratorTest.java",
+      "sha256": "9EAFA9A7B341D2DA41E2C081FE6D12A867B9D93201CFAB341E266D2C73708A80"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/paper/PaperSvgZipExportTest.java",
+      "sha256": "A46AA92E6F3EDB45C4459D5B0DFD30D353A89ADCF777B19CCDD2C0FBB548CF2D"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/platform/api/ApiExceptionHandlerTest.java",
+      "sha256": "8713F14E1F677A6865D04EADC638385ED45821F8C8541CD2851C5CB0544B9833"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/platform/api/HealthApiTest.java",
+      "sha256": "06DF7229AE58E188E48A06D7220EBD5DE416FEC35924DCA20A9386A87F1B33BD"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/platform/api/RequestValidationApiTest.java",
+      "sha256": "560DED1FBF004E3EE5222A2D8E7037DE493EF24B77557B7E11A86A337A4B240D"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/platform/architecture/ModuleBoundaryTest.java",
+      "sha256": "6E49E708CAA76A5F5EC1A0A379AEA1BC2193CD466E6515BCCD3C082658B3B4D8"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/platform/book/BookCalculationFeatureFlagTest.java",
+      "sha256": "DB31DE3B8A7900F8AC27D3A0A41635DC47AF7572CC5EA871B1FBB32C5AA90FB4"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/platform/book/BookCalculationPostgresHttpIntegrationTest.java",
+      "sha256": "51C1064158FEBD21D82ACB465792C3FF566F944697DCE8752EA4C28CB6120E44"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/platform/book/BookSavedWorkflowPostgresHttpIntegrationTest.java",
+      "sha256": "CF717E0D56557C3979897F7CFC739BEF7CFD4C63BFB391C4BB9967F393E5E512"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/platform/brick/BrickCalculationFeatureFlagTest.java",
+      "sha256": "DABDB093A1CE14B25DDB3405EA464203319D5BEBC5F2AE6EAFEFB531802FB340"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/platform/brick/BrickCalculationPostgresHttpIntegrationTest.java",
+      "sha256": "A3D97BE83F76C8B222983D80AA62C46A1C296A8B2219549491FE8D059B16C66B"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/platform/brick/BrickCalculationProjectionTest.java",
+      "sha256": "39BC90A845947987B3E5126B4D213E57BB74277A52F4AB65832328E6304FB7DE"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/platform/brick/BrickExportAllocationEvidenceTest.java",
+      "sha256": "6F55D7343A8C835BC4F70918A728349B69955CF5B0A3345AFF088659F62C44F7"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/platform/brick/BrickRevisionExportServiceTest.java",
+      "sha256": "621AD4BF035EB3E3E5BDF7D4DF7F6FD45D8FF4FC6668A95C83CA103C14B1EF09"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/platform/brick/BrickRevisionHistoryFeatureFlagTest.java",
+      "sha256": "834BEFACD13E52BD76EFB2503D60C58DC868084EE1169310ADEDD419B0EE30BE"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/platform/brick/BrickSavedRevisionExportFeatureFlagTest.java",
+      "sha256": "8D5F336F788D0E137780D51F3AF9F2DF92D24FEB0F190EFA6921B62980941838"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/platform/brick/RequestPayloadCandidateTest.java",
+      "sha256": "0113C7AF9EACBAD019AC164B686E95ABE18689ED580296ABA2A67888E67F42E8"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/platform/health/HealthControllerTest.java",
+      "sha256": "76E6C04A1AAF1B368FF123AC4D2E1A81D3E6D9ECFDACCB7B522E83525F4FC2B2"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/platform/persistence/CoreSchemaPostgresIntegrationTest.java",
+      "sha256": "568EC1D76482D317C9E4B19662058C3A7EC8D439E19BF825A5D860CAC732395A"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/platform/persistence/DatabaseClockWatermarkPostgresIntegrationTest.java",
+      "sha256": "3A4ED8BF56955D694DED441018C4C36CA6E5464772496F8DE20C0D7706B10187"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/platform/persistence/PostgresMigrationUpgradeIntegrationTest.java",
+      "sha256": "98C7C6981DAB2E79B95EF9293D2F007CE4BCCFF37798586A6AB6241CDD75CE46"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/platform/projects/BookRevisionTestFixture.java",
+      "sha256": "3153BDF3C6CE9B7A0B93BD4668AEB762EF68E19FD32CAC7F561814F264913A14"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/platform/projects/CursorProjectListingPostgresIntegrationTest.java",
+      "sha256": "1CE92A2D405BADB1B1608D75A0352A72BD84FD0EC289E8AAC4D4C1432571F88E"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/platform/projects/PaperCanonicalizerTest.java",
+      "sha256": "61E1E2387D30710EDCDA828C43B707A689CE09F3F3CDD50A4375CD6480FAF23D"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/platform/projects/PaperProjectControllerFeatureFlagTest.java",
+      "sha256": "7201038DC382CA4343D97B862379AE90B1A97EB784E0E3A9B29D86B9FEC3EBE6"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/platform/projects/PaperProjectHttpPostgresIntegrationTest.java",
+      "sha256": "D799A584A954887129F96E69B91431ED9CD34ABE6EA87A3FD40D3956D1DAAE2D"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/platform/projects/PaperProjectPersistencePostgresIntegrationTest.java",
+      "sha256": "3EA286D269388DCA487C4BA22E465EBF9CC4F7D93DC600830108DB1991CDA4BD"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/platform/projects/PaperRawInputFingerprintTest.java",
+      "sha256": "7110D4DA9114E38B136135594D88B7DD65F281E6537E2532FF2621DB51114298"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/platform/projects/PaperSaveContractTest.java",
+      "sha256": "B4B648A00AE79BE5C853BEC8EF99DC0D95FA89915C4EFF82AB4ACB3C75AD2A83"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/platform/projects/ProjectMetadataRenameFeatureFlagTest.java",
+      "sha256": "EA94E7FFCF9D5E84C400A4105B755D44AEEDAB982465F8B5CC42DCC361A1269A"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/platform/projects/ProjectReceiptRetentionJobTest.java",
+      "sha256": "531A492295731BD1F7D2BB2937BF497D91962DBDD804E29C23ABE63B1C0DDDA0"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/platform/projects/RequestFieldPathTest.java",
+      "sha256": "C028D457521B2FBC08CA8022A3BEFAC857CEC9D2379F9699CE5417FA78013F40"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/platform/security/AuthSessionPostgresHttpIntegrationTest.java",
+      "sha256": "9DA81D223093D29A416DC56F8D5BE199A4B216BAA28D4F69E4B48D524E573A3E"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/platform/security/ClientAddressResolverTest.java",
+      "sha256": "C6A55FB1787409423E979257CBE6A498F75F29C25F133F2B62311A95D6D746F0"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/platform/security/ConfiguredCursorKeyProviderTest.java",
+      "sha256": "41FC8F35EB5865162D0C764C6C4716214E7DC1FBD5D454EF1682A91B0CA6D0D7"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/platform/security/CsrfHttpFlowTest.java",
+      "sha256": "D444776C66E45504513759865AB75E23122ED66459780ABC545A08FA433428DC"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/platform/security/CursorClaimsCodecTest.java",
+      "sha256": "B977A45500C611050962A71A28DD462C82E2B22D994C7EF6BF80644716E7AE6A"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/platform/security/CursorNoncePostgresIntegrationTest.java",
+      "sha256": "2F6AEE00475C482175986393A8688367CA27DE9EC38A5C323343A2EBCF82ECCF"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/platform/security/CursorTokenCipherTest.java",
+      "sha256": "0DF29AEF6DEFE809101C5C784055538D30458B2C12DB3F81A95A083B5A580EA2"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/platform/security/CursorTokenConfigurationTest.java",
+      "sha256": "E84B220582A9290BA52991F01B22812FBD96145D23166B262487C4E2DFCEB24D"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/platform/security/EmailOutboxMailpitPostgresIntegrationTest.java",
+      "sha256": "516C6062DCEF45D81F55B1A795F58621C07716384C5FADADD10FF3727B76B43D"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/platform/security/EncryptionKeyRotationPostgresIntegrationTest.java",
+      "sha256": "BDD7D7778FAC6DA971D1C5EB941B1D64353E95135275F414D898428E88A0FC8E"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/platform/security/IdentityRetentionPostgresIntegrationTest.java",
+      "sha256": "50488799F8D3660277D8A656CB4A792B320E19EB5F6B6E03D95EF0E78DC56C27"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/platform/security/NonWebMigrationContextTest.java",
+      "sha256": "E2D4FA368A762B1DA852A8FB42B6BF754A77A998918AAA9CF09CC8B55C44C9B1"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/platform/security/OpaqueTokenSupportTest.java",
+      "sha256": "EBCCB32D30FF5043370DE326AFCB01139440F3E84EF530EC91D89BD3B2F39EA2"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/platform/security/SameOriginPolicyTest.java",
+      "sha256": "B1B1B2934BD0CF142F97DFAFC22E74FCF8097A8A59399F0EA5DB496C75E8674B"
+    },
+    {
+      "path": "backend/src/test/java/com/makerverse/platform/security/SecurityBoundaryTest.java",
+      "sha256": "B7D83DBC7F1986A5BB41981CF98585E6133FA25CD0E5AA4BDE2B32151F3E0280"
+    },
+    {
+      "path": "compose.yaml",
+      "sha256": "D4B4B66F67210453B9BDD4D116C29D5E5006295F7BFF7BC68427EF93EF27E59D"
+    },
+    {
+      "path": "frontend/package-lock.json",
+      "sha256": "81F641272A3417DEA1F6E5D053774F6CB1E1979209022566501CCE074379DFB8"
+    },
+    {
+      "path": "frontend/package.json",
+      "sha256": "A8E508170B46696A951C5EDBD224E2A1B3317EA2C658CC24284CF81439886A6A"
+    },
+    {
+      "path": "frontend/playwright.config.ts",
+      "sha256": "DB2937A1A7D38B5F85D7E4F122D1B97F94B82DDEE87522CEB722693C1EB46F7E"
+    },
+    {
+      "path": "frontend/src/App.tsx",
+      "sha256": "372F802B033E547BCDEBD4EADE779C30DC9244B22565DB32F13B11AE10BC3FAC"
+    },
+    {
+      "path": "frontend/src/api/authClient.ts",
+      "sha256": "CAF33946A3196E110FB31F2C7D49C29B18A628BED9752D8DB266FD5A5F3EFE99"
+    },
+    {
+      "path": "frontend/src/api/bookClient.ts",
+      "sha256": "65B5D9C18AE7BD3A164BB1E57E404378D3FE4B8EC85BD5C43F9616B63F821504"
+    },
+    {
+      "path": "frontend/src/api/brickClient.test.ts",
+      "sha256": "0DA7A74FD6F3FE8F72E24D3F2CD0407599BD0742788164DEAF712ACA5DB551DD"
+    },
+    {
+      "path": "frontend/src/api/brickClient.ts",
+      "sha256": "CACB49F63FBB7AD1B7F92A6D3E87EE8FE667386D56D3A599CE17C5F53B9809B4"
+    },
+    {
+      "path": "frontend/src/api/client.ts",
+      "sha256": "05FE096675A0B2856687259D9012C63BCC8481854D172C843622B25AD55EEF1A"
+    },
+    {
+      "path": "frontend/src/api/projectListingClient.test.ts",
+      "sha256": "D71E7469579A48ED17381BD2DF106035DF385C027F67A8E00856FB698E38925B"
+    },
+    {
+      "path": "frontend/src/api/projectListingClient.ts",
+      "sha256": "7285C35B55A16805D89544F488648F4009583CD315A812C39C9187C9E0A1AE65"
+    },
+    {
+      "path": "frontend/src/auth/AuthExperience.tsx",
+      "sha256": "E86EDF83D40A1069E5284F21F0928C9BE077CF0A4A4C4DA3315E8F9F81E4FD22"
+    },
+    {
+      "path": "frontend/src/auth/auth.css",
+      "sha256": "BECA805AAC0CE825FD135B45864EE69BBC6B8B0FB06710F62134E710E1B985CE"
+    },
+    {
+      "path": "frontend/src/main.tsx",
+      "sha256": "A85C901D00B446CA1BEA89B9C224A53D1075C52995933EDE6D7AC1D9D2060891"
+    },
+    {
+      "path": "frontend/src/projects/ProjectDetailPanel.tsx",
+      "sha256": "1395488819D2B91EF5DE1A4F2069D84C5F176F60B27B7B22CEF49A5D8B6BDE8B"
+    },
+    {
+      "path": "frontend/src/projects/ProjectListingPanel.tsx",
+      "sha256": "300428E4189E6F85338BD3A3E10EE078D39FAF70AB7B2BBBD5CB2F703D62B30E"
+    },
+    {
+      "path": "frontend/src/projects/listingFeature.test.ts",
+      "sha256": "D754729476BFA76D00BD59D4105E78658B1DBD13D915BD6838039F1E3845889A"
+    },
+    {
+      "path": "frontend/src/projects/listingFeature.ts",
+      "sha256": "6196D92D5954707829D23CCF61DB2E9584155815F40A3A63CA1250EB0D9CC63D"
+    },
+    {
+      "path": "frontend/src/studios/book/BookCalculationPage.tsx",
+      "sha256": "AF6533A29782A19DA5F4B5181F1F5070E549509F9A734FE38355537931E3C5BF"
+    },
+    {
+      "path": "frontend/src/studios/book/book-calculation.css",
+      "sha256": "E35114BC0DD6D0BB5D3F5A4D98B79B7D0924547B2219254B0FF2D166361528EA"
+    },
+    {
+      "path": "frontend/src/studios/brick/BrickCalculationPage.tsx",
+      "sha256": "6E4E122D26D7948FDD072555CAD4DE3802CF87C1CBCBC23BC226B88F71D0C158"
+    },
+    {
+      "path": "frontend/src/studios/brick/BrickPreview.tsx",
+      "sha256": "178E269E32BCE61F7028074CC1D144E67B2E10FE6D5F3D51509ADC41251D2E1F"
+    },
+    {
+      "path": "frontend/src/studios/brick/BrickRevisionHistoryPanel.tsx",
+      "sha256": "0664DCF5D49794D245CBED73EFF81AB5FB0848B6BEF3E72F24706A90E54B4015"
+    },
+    {
+      "path": "frontend/src/studios/brick/BrickRevisionViewPanel.tsx",
+      "sha256": "0AE8483093458F54A42DD685268F46C4B59F1DE39496BA6EB92611D4CEA30A83"
+    },
+    {
+      "path": "frontend/src/studios/brick/brick-calculation.css",
+      "sha256": "768606A66ABFEE0226EFED3E80DB1D4B80E674032899B6A9A9202CD15F37C1BA"
+    },
+    {
+      "path": "frontend/src/styles.css",
+      "sha256": "BEAE1D105F6C3339FFFF095A481553A316CAA12C8ADA758AA85D62C7AC85A5AE"
+    },
+    {
+      "path": "frontend/src/vite-env.d.ts",
+      "sha256": "0F9D065BC7DA17D90F190AE570FE021D4969A09B9FFD76F4E5FD27AB6536E459"
+    },
+    {
+      "path": "frontend/tests/accessibility.spec.ts",
+      "sha256": "593D7609C09A721BB6BC1A48B357566335B3D94C1E55E3BB69552A6EE9E92317"
+    },
+    {
+      "path": "frontend/tests/auth-flow.spec.ts",
+      "sha256": "475BD3A6FB099A0A3FC28C1FAFD6D3FE162444F49688199EC770A2144E737181"
+    },
+    {
+      "path": "frontend/tests/book-calculation.spec.ts",
+      "sha256": "2F8A3E9A9F2F92A2AE2A7F8B0ABFF16819D53A27E3A2746E529088D72087B999"
+    },
+    {
+      "path": "frontend/tests/brick-calculation.spec.ts",
+      "sha256": "CEFF2342AF2CA458BD3272545D5B8D85846D2AD271F2DA61B4E79EE1EB88C8C5"
+    },
+    {
+      "path": "frontend/tests/paper-disposable-api.spec.ts",
+      "sha256": "4769C907A052BF2429F8DF926E892B1AB502B025D16248799EDFAA4DB1917085"
+    },
+    {
+      "path": "frontend/tests/prototype.spec.ts",
+      "sha256": "94FAA2B0A4C0D077CEF4BAF0AFB87CA7844ADF8B6C30936B2E58FFDF66FDCAF5"
+    },
+    {
+      "path": "frontend/tests/prototype.spec.ts-snapshots/brick-workspace-small-win32.png",
+      "sha256": "E48613D6A09291C160E3334903D3D14F793BC2EFA4863A6AF01570C78D2B6330"
+    },
+    {
+      "path": "frontend/tests/prototype.spec.ts-snapshots/brick-workspace-tablet-win32.png",
+      "sha256": "89A517DC141DC281D06A8FE2F25D2130CB28625B4A1295093B21FB81DD882CA5"
+    },
+    {
+      "path": "frontend/tests/prototype.spec.ts-snapshots/dashboard-desktop-win32.png",
+      "sha256": "46A6116C42D97EC000093C7997EB30506765E14F2722012E478E1F3069577EAB"
+    },
+    {
+      "path": "frontend/tests/qa-accessibility-closure.spec.ts",
+      "sha256": "34A03B7BDB53C6670E7EAA0C24083678AE3B2F35036FBE75C0C30190B60CC8FB"
+    },
+    {
+      "path": "frontend/tests/visual-capture.ts",
+      "sha256": "89EB2E1B47E2C43DE0B62B36A98208AA38E1CF52FE7A22A867ECABFEC32BB7D3"
+    },
+    {
+      "path": "frontend/tests/visual-matrix.spec.ts",
+      "sha256": "FDAA1480B7D7EC513FC3BEA10C5BD8F4161BBD520F466A639F0558FFC0388ABA"
+    },
+    {
+      "path": "frontend/tsconfig.json",
+      "sha256": "EFD24BA38524C9E7771B41748AFBA5D962CF4729BEBF5A8469308740976AF2BE"
+    },
+    {
+      "path": "frontend/vite.config.ts",
+      "sha256": "1627A98A4634FE2A1EF2DF3D5746B615DB32A95D2DBE5C9BB92C54E97D746BC4"
+    }
+  ],
+  "scope": "local-disposable",
+  "sourceFilesVerified": 262
+}

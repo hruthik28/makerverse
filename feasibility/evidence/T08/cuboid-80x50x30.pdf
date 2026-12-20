@@ -1,0 +1,186 @@
+%PDF-1.4
+%FEASIBILITY
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 895.7480 527.2441] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 2691 >>
+stream
+q
+2.8346 0 0 2.8346 79.3701 221.1024 cm
+0.45 w
+0.0000 0.0000 m
+80.0000 0.0000 l
+80.0000 30.0000 l
+0.0000 30.0000 l
+h
+S
+BT /F1 3 Tf 40.0000 15.0000 Td (front) Tj ET
+80.0000 0.0000 m
+130.0000 0.0000 l
+130.0000 30.0000 l
+80.0000 30.0000 l
+h
+S
+BT /F1 3 Tf 105.0000 15.0000 Td (right) Tj ET
+130.0000 0.0000 m
+210.0000 0.0000 l
+210.0000 30.0000 l
+130.0000 30.0000 l
+h
+S
+BT /F1 3 Tf 170.0000 15.0000 Td (back) Tj ET
+210.0000 0.0000 m
+260.0000 0.0000 l
+260.0000 30.0000 l
+210.0000 30.0000 l
+h
+S
+BT /F1 3 Tf 235.0000 15.0000 Td (left) Tj ET
+0.0000 30.0000 m
+80.0000 30.0000 l
+80.0000 80.0000 l
+0.0000 80.0000 l
+h
+S
+BT /F1 3 Tf 40.0000 55.0000 Td (top) Tj ET
+0.0000 -50.0000 m
+80.0000 -50.0000 l
+80.0000 0.0000 l
+0.0000 0.0000 l
+h
+S
+BT /F1 3 Tf 40.0000 -25.0000 Td (bottom) Tj ET
+0.1 0.42 0.36 RG
+[2 1] 0 d
+80.0000 0.0000 m 80.0000 30.0000 l S
+130.0000 0.0000 m 130.0000 30.0000 l S
+210.0000 0.0000 m 210.0000 30.0000 l S
+0.0000 30.0000 m 80.0000 30.0000 l S
+80.0000 0.0000 m 0.0000 0.0000 l S
+[] 0 d
+0.82 0.9 1 rg
+0.0000 30.0000 m
+0.0000 0.0000 l
+-8.0000 8.0000 l
+-8.0000 22.0000 l
+h
+f
+% TAB front:W depthMm=candidate-8.0000
+80.0000 0.0000 m
+130.0000 0.0000 l
+122.0000 -8.0000 l
+88.0000 -8.0000 l
+h
+f
+% TAB right:S depthMm=candidate-8.0000
+130.0000 30.0000 m
+80.0000 30.0000 l
+88.0000 38.0000 l
+122.0000 38.0000 l
+h
+f
+% TAB right:N depthMm=candidate-8.0000
+130.0000 0.0000 m
+210.0000 0.0000 l
+202.0000 -8.0000 l
+138.0000 -8.0000 l
+h
+f
+% TAB back:S depthMm=candidate-8.0000
+210.0000 30.0000 m
+130.0000 30.0000 l
+138.0000 38.0000 l
+202.0000 38.0000 l
+h
+f
+% TAB back:N depthMm=candidate-8.0000
+210.0000 0.0000 m
+260.0000 0.0000 l
+252.0000 -8.0000 l
+218.0000 -8.0000 l
+h
+f
+% TAB left:S depthMm=candidate-8.0000
+260.0000 0.0000 m
+260.0000 30.0000 l
+268.0000 22.0000 l
+268.0000 8.0000 l
+h
+f
+% TAB left:E depthMm=candidate-8.0000
+260.0000 30.0000 m
+210.0000 30.0000 l
+218.0000 38.0000 l
+252.0000 38.0000 l
+h
+f
+% TAB left:N depthMm=candidate-8.0000
+80.0000 30.0000 m
+80.0000 80.0000 l
+88.0000 72.0000 l
+88.0000 38.0000 l
+h
+f
+% TAB top:E depthMm=candidate-8.0000
+80.0000 80.0000 m
+0.0000 80.0000 l
+8.0000 88.0000 l
+72.0000 88.0000 l
+h
+f
+% TAB top:N depthMm=candidate-8.0000
+0.0000 80.0000 m
+0.0000 30.0000 l
+-8.0000 38.0000 l
+-8.0000 72.0000 l
+h
+f
+% TAB top:W depthMm=candidate-8.0000
+0.0000 -50.0000 m
+80.0000 -50.0000 l
+72.0000 -58.0000 l
+8.0000 -58.0000 l
+h
+f
+% TAB bottom:S depthMm=candidate-8.0000
+80.0000 -50.0000 m
+80.0000 0.0000 l
+88.0000 -8.0000 l
+88.0000 -42.0000 l
+h
+f
+% TAB bottom:E depthMm=candidate-8.0000
+0.0000 0.0000 m
+0.0000 -50.0000 l
+-8.0000 -42.0000 l
+-8.0000 -8.0000 l
+h
+f
+% TAB bottom:W depthMm=candidate-8.0000
+Q
+% experimental fixture=cuboid-80x50x30 folds=5 tabs=14 scale=1mm-to-1mm
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000022 00000 n 
+0000000071 00000 n 
+0000000128 00000 n 
+0000000264 00000 n 
+0000000334 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+3076
+%%EOF

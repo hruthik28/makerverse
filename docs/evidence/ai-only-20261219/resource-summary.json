@@ -1,0 +1,114 @@
+{
+  "scope": "local-disposable",
+  "targetApproval": false,
+  "formats": {
+    "CSV": {
+      "runs": 2,
+      "metrics": {
+        "sequentialBytes": {
+          "min": 449,
+          "median": 449.0,
+          "max": 449
+        },
+        "sequentialMs": {
+          "min": 933.624,
+          "median": 944.471,
+          "max": 955.318
+        },
+        "concurrentMs": {
+          "min": 1000.885,
+          "median": 1007.091,
+          "max": 1013.297
+        },
+        "processCpuNs": {
+          "min": 3630000000,
+          "median": 3650000000.0,
+          "max": 3670000000
+        },
+        "processPeakRssBytes": {
+          "min": 107073536,
+          "median": 116832256.0,
+          "max": 126590976
+        },
+        "jvmHeapPeakUsedBytes": {
+          "min": 14539008,
+          "median": 14561228.0,
+          "max": 14583448
+        },
+        "jvmNonHeapPeakUsedBytes": {
+          "min": 21092928,
+          "median": 21131832.0,
+          "max": 21170736
+        },
+        "cgroupPeakCurrentBytes": {
+          "min": 327159808,
+          "median": 437094400.0,
+          "max": 547028992
+        },
+        "cgroupLimitBytes": {
+          "min": 1073741824,
+          "median": 1073741824.0,
+          "max": 1073741824
+        }
+      },
+      "unavailable": [
+        "nativeSnapshotAvailable",
+        "workerAllocationBytes"
+      ]
+    },
+    "PDF": {
+      "runs": 2,
+      "metrics": {
+        "sequentialBytes": {
+          "min": 1455012,
+          "median": 1455012.0,
+          "max": 1455012
+        },
+        "sequentialMs": {
+          "min": 1212.908,
+          "median": 1223.3375,
+          "max": 1233.767
+        },
+        "concurrentMs": {
+          "min": 1189.487,
+          "median": 1194.517,
+          "max": 1199.547
+        },
+        "processCpuNs": {
+          "min": 5450000000,
+          "median": 5525000000.0,
+          "max": 5600000000
+        },
+        "processPeakRssBytes": {
+          "min": 149540864,
+          "median": 152436736.0,
+          "max": 155332608
+        },
+        "jvmHeapPeakUsedBytes": {
+          "min": 25895752,
+          "median": 27552748.0,
+          "max": 29209744
+        },
+        "jvmNonHeapPeakUsedBytes": {
+          "min": 21844112,
+          "median": 21922100.0,
+          "max": 22000088
+        },
+        "cgroupPeakCurrentBytes": {
+          "min": 346398720,
+          "median": 347658240.0,
+          "max": 348917760
+        },
+        "cgroupLimitBytes": {
+          "min": 1073741824,
+          "median": 1073741824.0,
+          "max": 1073741824
+        }
+      },
+      "unavailable": [
+        "nativeSnapshotAvailable",
+        "workerAllocationBytes"
+      ]
+    }
+  }
+}

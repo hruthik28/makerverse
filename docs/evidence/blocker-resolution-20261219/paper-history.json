@@ -1,0 +1,12 @@
+{
+  "expectedSha256": "3075b2afc8a33a025a6129580f00b79d461bfebf1d2c153e6825dc5d863f65",
+  "candidates": [
+    {
+      "path": "backend/src/test/java/com/makerverse/platform/projects/PaperProjectPersistencePostgresIntegrationTest.java",
+      "sha256": "3ea286d269388dca487c4ba22e465ebf9cc4f7d93dc600830108db1991cda4bd"
+    }
+  ],
+  "matches": [],
+  "errors": [],
+  "scope": "Workspace files and archive members; excludes .git, node_modules, target, graphify-out, .venv and __pycache__. No Git operations."
+}

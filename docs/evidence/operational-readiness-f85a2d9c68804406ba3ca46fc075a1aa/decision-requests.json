@@ -1,0 +1,785 @@
+{
+  "schemaVersion": 1,
+  "sourceIdentity": "source-set-sha256:35220da7c1c602d551ee002efdae65b5c80d7ee198d17a58b2610b0bebb0dd6e",
+  "registrySha256": "efe5febdf16b933a5e3a9c89a9b5329dac02433d692155e557ed889dda957d99",
+  "evaluationSha256": "31c9556cf26a38b17cffb4bc8b39c9e5589eb30393bff7e458777a46007c6f3a",
+  "requests": [
+    {
+      "gate": "clock-target",
+      "kind": "target",
+      "currentStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "requirement": "Provide approved clock lineage, fencing and restart evidence.",
+      "handoff": "docs/closure/SECURITY_TARGET_HANDOFF.md",
+      "closure": "Provide approved clock lineage, fencing and restart evidence.",
+      "dependencies": [],
+      "responsibleAuthority": "Authorized clock authority owner",
+      "reason": "Production clock authority remains fenced.",
+      "requiredEvidence": "Approved lineage/epoch, restart, nonregression and unavailable authority fail-closed evidence.",
+      "collectionAction": "Verify local clock fencing and failure behavior.",
+      "verificationCommand": "pwsh -File ops/security/Test-TargetSecurityEvidence.ps1 -ManifestPath <directory>/manifest.json",
+      "proposedDecisionWording": "I verify the referenced evidence for clock-target, subject to its recorded prerequisites.",
+      "supportingArtifacts": [
+        {
+          "path": "docs/closure/SECURITY_TARGET_HANDOFF.md",
+          "sha256": "9bdcb7fa676a879ff2e1bf751267fe6817c554c052f9c7894c7be1160ac42605"
+        }
+      ],
+      "decision": null,
+      "authorityReference": null,
+      "decidedAt": null,
+      "rationale": null
+    },
+    {
+      "gate": "cursor-target",
+      "kind": "target",
+      "currentStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "requirement": "Provide target cursor key custody, rotation, revocation and clock evidence.",
+      "handoff": "docs/closure/SECURITY_TARGET_HANDOFF.md",
+      "closure": "Provide target cursor key custody, rotation, revocation and clock evidence.",
+      "dependencies": [],
+      "responsibleAuthority": "Deployment security owner",
+      "reason": "Local encryption tests cannot attest deployed key custody.",
+      "requiredEvidence": "Target key custody, rotation, revocation, retained decryption and clock evidence.",
+      "collectionAction": "Verify cipher and nonce lifecycle locally.",
+      "verificationCommand": "pwsh -File ops/closure/Test-SecurityHandoff.ps1 -Directory <directory> -ExpectedEnvironmentId <id>",
+      "proposedDecisionWording": "I verify the referenced evidence for cursor-target, subject to its recorded prerequisites.",
+      "supportingArtifacts": [
+        {
+          "path": "docs/closure/SECURITY_TARGET_HANDOFF.md",
+          "sha256": "9bdcb7fa676a879ff2e1bf751267fe6817c554c052f9c7894c7be1160ac42605"
+        }
+      ],
+      "decision": null,
+      "authorityReference": null,
+      "decidedAt": null,
+      "rationale": null
+    },
+    {
+      "gate": "deployment-configuration",
+      "kind": "target",
+      "currentStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "requirement": "Validate the intended deployment configuration",
+      "handoff": "docs/closure/BLOCKER_REGISTER.md",
+      "closure": "Provide authorized target configuration, secret-reference, dependency health and proxy evidence.",
+      "dependencies": [
+        {
+          "id": "schema-and-recovery",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "responsibleAuthority": "Deployment owner",
+      "reason": "Actual deployment configuration is unverified.",
+      "requiredEvidence": "Authorized target configuration, secret references, dependency health and proxy evidence.",
+      "collectionAction": "Validate redacted declarations locally.",
+      "verificationCommand": "pwsh -File ops/security/Test-RedactedSecurityConfiguration.ps1 -Path <redacted-config.json>",
+      "proposedDecisionWording": "I verify the referenced evidence for deployment-configuration, subject to its recorded prerequisites.",
+      "supportingArtifacts": [
+        {
+          "path": "docs/closure/BLOCKER_REGISTER.md",
+          "sha256": "661fbe86f2354cb94b92bb9004708db93bc2e91d345c01c2fc36e888e416ed94"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-f85a2d9c68804406ba3ca46fc075a1aa/regression-run.json",
+          "sha256": "7b9b45821ce7eec17aaccf9418367046d4fbc585fa5f76edd573a4bd5ab23a2b"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-f85a2d9c68804406ba3ca46fc075a1aa/regression.log",
+          "sha256": "ba698a2890aaa22fe35f5fd1f1a1de86516c22acad6ee1e25f339799b54e5d0d"
+        }
+      ],
+      "decision": null,
+      "authorityReference": null,
+      "decidedAt": null,
+      "rationale": null
+    },
+    {
+      "gate": "migration-target",
+      "kind": "target",
+      "currentStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "requirement": "Verify target migration compatibility",
+      "handoff": "docs/closure/BLOCKER_REGISTER.md",
+      "closure": "Provide isolated target migration ordering, compatibility, backup and application verification.",
+      "dependencies": [
+        {
+          "id": "schema-and-recovery",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "responsibleAuthority": "Authorized environment operator",
+      "reason": "Target migration ordering and compatibility require target evidence.",
+      "requiredEvidence": "Isolated migration ordering, compatibility, backup and application checks.",
+      "collectionAction": "Exercise disposable migrations and upgrades.",
+      "verificationCommand": "pwsh -File ops/recovery/Test-RecoveryEvidence.ps1 -ManifestPath <manifest>",
+      "proposedDecisionWording": "I verify the referenced evidence for migration-target, subject to its recorded prerequisites.",
+      "supportingArtifacts": [
+        {
+          "path": "docs/closure/BLOCKER_REGISTER.md",
+          "sha256": "661fbe86f2354cb94b92bb9004708db93bc2e91d345c01c2fc36e888e416ed94"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-f85a2d9c68804406ba3ca46fc075a1aa/regression-run.json",
+          "sha256": "7b9b45821ce7eec17aaccf9418367046d4fbc585fa5f76edd573a4bd5ab23a2b"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-f85a2d9c68804406ba3ca46fc075a1aa/regression.log",
+          "sha256": "ba698a2890aaa22fe35f5fd1f1a1de86516c22acad6ee1e25f339799b54e5d0d"
+        }
+      ],
+      "decision": null,
+      "authorityReference": null,
+      "decidedAt": null,
+      "rationale": null
+    },
+    {
+      "gate": "od07-owner",
+      "kind": "owner",
+      "currentStatus": "BLOCKED_OWNER_DECISION",
+      "requirement": "Record owner approval of OD-07 numerical limits after target evaluation.",
+      "handoff": "docs/closure/resource.md",
+      "closure": "Record owner approval of OD-07 numerical limits after target evaluation.",
+      "dependencies": [
+        {
+          "id": "resource-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        }
+      ],
+      "responsibleAuthority": "Owner",
+      "reason": "Owner approved evaluation only, numerical limits remain candidates.",
+      "requiredEvidence": "Explicit OD-07 decision referencing target measurements and approved limits.",
+      "collectionAction": "Compare target evidence with candidate limits.",
+      "verificationCommand": "python -B ops/readiness/decision_package.py --evaluation <evaluation.json> --output <new-file>",
+      "proposedDecisionWording": "I approve the attached numerical OD-07 limits for the identified representative environment and workload, including the recorded exceptions.",
+      "supportingArtifacts": [
+        {
+          "path": "docs/closure/resource.md",
+          "sha256": "a5026da9f4eac11011c2144e3e0e3ccaaaf52c6f48f25576c8f43d41e188cc49"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-f85a2d9c68804406ba3ca46fc075a1aa/regression-run.json",
+          "sha256": "7b9b45821ce7eec17aaccf9418367046d4fbc585fa5f76edd573a4bd5ab23a2b"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-f85a2d9c68804406ba3ca46fc075a1aa/regression.log",
+          "sha256": "ba698a2890aaa22fe35f5fd1f1a1de86516c22acad6ee1e25f339799b54e5d0d"
+        }
+      ],
+      "decision": null,
+      "authorityReference": null,
+      "decidedAt": null,
+      "rationale": null
+    },
+    {
+      "gate": "paper-activation",
+      "kind": "authorization",
+      "currentStatus": "NOT_AUTHORIZED",
+      "requirement": "Obtain separate explicit Paper runtime activation authorization.",
+      "handoff": "docs/closure/PAPER_OWNER_REVIEW.md",
+      "closure": "Obtain separate explicit Paper runtime activation authorization.",
+      "dependencies": [
+        {
+          "id": "paper-owner",
+          "status": "BLOCKED_OWNER_DECISION"
+        },
+        {
+          "id": "cursor-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "security-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        }
+      ],
+      "responsibleAuthority": "Owner",
+      "reason": "Readiness does not authorize runtime activation.",
+      "requiredEvidence": "Separate explicit scoped activation authorization after prerequisite gates.",
+      "collectionAction": "Prepare evidence and maintain disabled runtime.",
+      "verificationCommand": "python -B ops/readiness/decision_package.py --evaluation <evaluation.json> --output <new-file>",
+      "proposedDecisionWording": "I separately authorize Paper runtime activation within the explicitly recorded scope after its prerequisites pass.",
+      "supportingArtifacts": [
+        {
+          "path": "docs/closure/PAPER_OWNER_REVIEW.md",
+          "sha256": "bf4d267040bebbccbcb521d30bb52f370323b19e6126096cb05c510f13012244"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-f85a2d9c68804406ba3ca46fc075a1aa/regression-run.json",
+          "sha256": "7b9b45821ce7eec17aaccf9418367046d4fbc585fa5f76edd573a4bd5ab23a2b"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-f85a2d9c68804406ba3ca46fc075a1aa/regression.log",
+          "sha256": "ba698a2890aaa22fe35f5fd1f1a1de86516c22acad6ee1e25f339799b54e5d0d"
+        }
+      ],
+      "decision": null,
+      "authorityReference": null,
+      "decidedAt": null,
+      "rationale": null
+    },
+    {
+      "gate": "paper-history",
+      "kind": "provenance",
+      "currentStatus": "NOT_SATISFIED",
+      "requirement": "Supply authentic snapshot matching the seventh historical Paper hash.",
+      "handoff": "docs/closure/BLOCKER_REGISTER.md",
+      "closure": "Supply authentic snapshot matching the seventh historical Paper hash.",
+      "dependencies": [],
+      "responsibleAuthority": "Evidence custodian",
+      "reason": "Seventh historical hash has no matching available snapshot.",
+      "requiredEvidence": "Authentic original bytes matching recorded SHA-256, or formally disposition limitation.",
+      "collectionAction": "Search legitimate workspace snapshots and archives.",
+      "verificationCommand": "python -B ops/verification/search-paper-provenance.py",
+      "proposedDecisionWording": "I verify the referenced evidence for paper-history, subject to its recorded prerequisites.",
+      "supportingArtifacts": [
+        {
+          "path": "docs/closure/BLOCKER_REGISTER.md",
+          "sha256": "661fbe86f2354cb94b92bb9004708db93bc2e91d345c01c2fc36e888e416ed94"
+        }
+      ],
+      "decision": null,
+      "authorityReference": null,
+      "decidedAt": null,
+      "rationale": null
+    },
+    {
+      "gate": "paper-owner",
+      "kind": "owner",
+      "currentStatus": "BLOCKED_OWNER_DECISION",
+      "requirement": "Record explicit OD-PAPER-05 readiness disposition.",
+      "handoff": "docs/closure/PAPER_OWNER_REVIEW.md",
+      "closure": "Record explicit OD-PAPER-05 readiness disposition.",
+      "dependencies": [
+        {
+          "id": "paper-four-families-dimensions-and-topology",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-cuts-folds-labels-and-instructions",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-sheet-fit-and-estimates",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-pdf-and-svg-zip",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-save-and-canonical-identity",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-persistence-and-security",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "responsibleAuthority": "Owner",
+      "reason": "OD-PAPER-05 requires owner readiness disposition.",
+      "requiredEvidence": "Criterion-by-criterion readiness decision with evidence references.",
+      "collectionAction": "Verify private geometry, persistence and disposable security.",
+      "verificationCommand": "python -B ops/readiness/decision_package.py --evaluation <evaluation.json> --output <new-file>",
+      "proposedDecisionWording": "I approve the OD-PAPER-05 readiness disposition against each referenced criterion for this source identity.",
+      "supportingArtifacts": [
+        {
+          "path": "docs/closure/PAPER_OWNER_REVIEW.md",
+          "sha256": "bf4d267040bebbccbcb521d30bb52f370323b19e6126096cb05c510f13012244"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-f85a2d9c68804406ba3ca46fc075a1aa/regression-run.json",
+          "sha256": "7b9b45821ce7eec17aaccf9418367046d4fbc585fa5f76edd573a4bd5ab23a2b"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-f85a2d9c68804406ba3ca46fc075a1aa/regression.log",
+          "sha256": "ba698a2890aaa22fe35f5fd1f1a1de86516c22acad6ee1e25f339799b54e5d0d"
+        }
+      ],
+      "decision": null,
+      "authorityReference": null,
+      "decidedAt": null,
+      "rationale": null
+    },
+    {
+      "gate": "proxy-target",
+      "kind": "target",
+      "currentStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "requirement": "Provide deployed proxy peers, header overwrite, direct access and request-path evidence.",
+      "handoff": "docs/closure/SECURITY_TARGET_HANDOFF.md",
+      "closure": "Provide deployed proxy peers, header overwrite, direct access and request-path evidence.",
+      "dependencies": [],
+      "responsibleAuthority": "Deployment security owner",
+      "reason": "Actual trusted network path needs target observations.",
+      "requiredEvidence": "Reviewed trusted peers, sanitized headers, denied direct access and correlated request path.",
+      "collectionAction": "Run local spoofing and resolver tests.",
+      "verificationCommand": "pwsh -File ops/closure/Test-SecurityHandoff.ps1 -Directory <directory> -ExpectedEnvironmentId <id>",
+      "proposedDecisionWording": "I verify the referenced evidence for proxy-target, subject to its recorded prerequisites.",
+      "supportingArtifacts": [
+        {
+          "path": "docs/closure/SECURITY_TARGET_HANDOFF.md",
+          "sha256": "9bdcb7fa676a879ff2e1bf751267fe6817c554c052f9c7894c7be1160ac42605"
+        }
+      ],
+      "decision": null,
+      "authorityReference": null,
+      "decidedAt": null,
+      "rationale": null
+    },
+    {
+      "gate": "recovery-target",
+      "kind": "target",
+      "currentStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "requirement": "Provide authorized isolated restore, RPO/RTO, monitoring and cleanup evidence.",
+      "handoff": "docs/CROSS_CLUSTER_RECOVERY_PROCEDURE.md",
+      "closure": "Provide authorized isolated restore, RPO/RTO, monitoring and cleanup evidence.",
+      "dependencies": [],
+      "responsibleAuthority": "Authorized environment operator",
+      "reason": "Disposable restore cannot establish target recovery objectives.",
+      "requiredEvidence": "Isolated restore, integrity, RPO/RTO, monitoring and cleanup evidence.",
+      "collectionAction": "Run disposable backup and cross-cluster tests.",
+      "verificationCommand": "pwsh -File ops/recovery/Test-RecoveryEvidence.ps1 -ManifestPath <manifest>",
+      "proposedDecisionWording": "I verify the referenced evidence for recovery-target, subject to its recorded prerequisites.",
+      "supportingArtifacts": [
+        {
+          "path": "docs/CROSS_CLUSTER_RECOVERY_PROCEDURE.md",
+          "sha256": "e7be10f0d6aaaa63b7b238073bc4223c6c7885ca4cb2ca4c1ad01604d346a8dd"
+        }
+      ],
+      "decision": null,
+      "authorityReference": null,
+      "decidedAt": null,
+      "rationale": null
+    },
+    {
+      "gate": "release",
+      "kind": "authorization",
+      "currentStatus": "NOT_AUTHORIZED",
+      "requirement": "Obtain separate explicit release authorization after all applicable gates pass.",
+      "handoff": "docs/RELEASE_CRITERIA.md",
+      "closure": "Obtain separate explicit release authorization after all applicable gates pass.",
+      "dependencies": [
+        {
+          "id": "paper-four-families-dimensions-and-topology",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-cuts-folds-labels-and-instructions",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-sheet-fit-and-estimates",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-pdf-and-svg-zip",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-save-and-canonical-identity",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-persistence-and-security",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "book-sizes-page-counts-and-signatures",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "book-binding-cover-and-fit",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "book-saved-revision-and-exports",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "brick-catalogue-placements-and-connection-rules",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "brick-inventory-instructions-and-preview",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "brick-saved-identity-history-and-exports",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "registration-verification-and-reset",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "password-csrf-and-authorization",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "cursor-and-key-lifecycle",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "proxy-trust-and-secret-redaction",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "project-revisions-and-recovery",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "schema-and-recovery",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "responsive-and-accessible-workflows",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "limits-and-load",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "evidence-and-release",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "visual-owner",
+          "status": "BLOCKED_OWNER_DECISION"
+        },
+        {
+          "id": "od07-owner",
+          "status": "BLOCKED_OWNER_DECISION"
+        },
+        {
+          "id": "cursor-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "proxy-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "security-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "clock-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "recovery-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "paper-activation",
+          "status": "NOT_AUTHORIZED"
+        },
+        {
+          "id": "shared-assistance",
+          "status": "NOT_AUTHORIZED"
+        },
+        {
+          "id": "shared-workflow",
+          "status": "NOT_AUTHORIZED"
+        },
+        {
+          "id": "paper-history",
+          "status": "NOT_SATISFIED"
+        },
+        {
+          "id": "legacy-data",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "id": "paper-runtime",
+          "status": "NOT_SATISFIED"
+        },
+        {
+          "id": "shared-assistance-implementation",
+          "status": "NOT_SATISFIED"
+        },
+        {
+          "id": "shared-workflow-implementation",
+          "status": "NOT_SATISFIED"
+        },
+        {
+          "id": "deployment-configuration",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "migration-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "rollback-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "resource-policy-comparison",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        }
+      ],
+      "responsibleAuthority": "Owner",
+      "reason": "Release requires separate authorization after prerequisites.",
+      "requiredEvidence": "All applicable gates passed and explicit release decision.",
+      "collectionAction": "Run preflight and prepare decision request.",
+      "verificationCommand": "python -B ops/readiness/evaluate.py --output <new-directory>",
+      "proposedDecisionWording": "I authorize the identified release within the recorded scope after all applicable gates are satisfied.",
+      "supportingArtifacts": [
+        {
+          "path": "docs/RELEASE_CRITERIA.md",
+          "sha256": "6150b32c20036120dd1f27d4160d4e069961d4b882cf4b4065d6ff1c5f64e506"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-f85a2d9c68804406ba3ca46fc075a1aa/regression-run.json",
+          "sha256": "7b9b45821ce7eec17aaccf9418367046d4fbc585fa5f76edd573a4bd5ab23a2b"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-f85a2d9c68804406ba3ca46fc075a1aa/regression.log",
+          "sha256": "ba698a2890aaa22fe35f5fd1f1a1de86516c22acad6ee1e25f339799b54e5d0d"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-f85a2d9c68804406ba3ca46fc075a1aa/validator-report.json",
+          "sha256": "5426a6b5526441c364e5db1650b3d27b14b5b553e98d506f5a008a202873bc59"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-f85a2d9c68804406ba3ca46fc075a1aa/validators.log",
+          "sha256": "ff1b2668e60593f7741fb509151277011875799d4b25e48088c12397ddb63b58"
+        }
+      ],
+      "decision": null,
+      "authorityReference": null,
+      "decidedAt": null,
+      "rationale": null
+    },
+    {
+      "gate": "resource-policy-comparison",
+      "kind": "resource-policy",
+      "currentStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "requirement": "Compare authenticated target measurements against formally approved OD-07 limits",
+      "handoff": "docs/closure/BLOCKER_REGISTER.md",
+      "closure": "Provide authenticated target measurements and approved limits, then verify all measurements against those limits.",
+      "dependencies": [
+        {
+          "id": "resource-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "od07-owner",
+          "status": "BLOCKED_OWNER_DECISION"
+        }
+      ],
+      "responsibleAuthority": "Owner and environment operator",
+      "reason": "Approved limits and representative measurements are required.",
+      "requiredEvidence": "Authenticated target measurements and approved limits with comparison.",
+      "collectionAction": "Compare local measurements as provisional safeguards.",
+      "verificationCommand": "python -B ops/readiness/evaluate_resource_limits.py --help",
+      "proposedDecisionWording": "I verify the referenced evidence for resource-policy-comparison, subject to its recorded prerequisites.",
+      "supportingArtifacts": [
+        {
+          "path": "docs/closure/BLOCKER_REGISTER.md",
+          "sha256": "661fbe86f2354cb94b92bb9004708db93bc2e91d345c01c2fc36e888e416ed94"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-f85a2d9c68804406ba3ca46fc075a1aa/regression-run.json",
+          "sha256": "7b9b45821ce7eec17aaccf9418367046d4fbc585fa5f76edd573a4bd5ab23a2b"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-f85a2d9c68804406ba3ca46fc075a1aa/regression.log",
+          "sha256": "ba698a2890aaa22fe35f5fd1f1a1de86516c22acad6ee1e25f339799b54e5d0d"
+        }
+      ],
+      "decision": null,
+      "authorityReference": null,
+      "decidedAt": null,
+      "rationale": null
+    },
+    {
+      "gate": "resource-target",
+      "kind": "target",
+      "currentStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "requirement": "Provide representative target workload, memory and concurrency measurements.",
+      "handoff": "docs/closure/resource.md",
+      "closure": "Provide representative target workload, memory and concurrency measurements.",
+      "dependencies": [
+        {
+          "id": "limits-and-load",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "responsibleAuthority": "Authorized environment operator",
+      "reason": "Local 1 GiB measurements cannot establish target capacity.",
+      "requiredEvidence": "Representative target identity, workload, resource accounting and correctness evidence.",
+      "collectionAction": "Run isolated benchmark and validate submitted measurements.",
+      "verificationCommand": "python -B ops/closure-resource/validate.py <directory>/manifest.json",
+      "proposedDecisionWording": "I verify the referenced evidence for resource-target, subject to its recorded prerequisites.",
+      "supportingArtifacts": [
+        {
+          "path": "docs/closure/resource.md",
+          "sha256": "a5026da9f4eac11011c2144e3e0e3ccaaaf52c6f48f25576c8f43d41e188cc49"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-f85a2d9c68804406ba3ca46fc075a1aa/regression-run.json",
+          "sha256": "7b9b45821ce7eec17aaccf9418367046d4fbc585fa5f76edd573a4bd5ab23a2b"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-f85a2d9c68804406ba3ca46fc075a1aa/regression.log",
+          "sha256": "ba698a2890aaa22fe35f5fd1f1a1de86516c22acad6ee1e25f339799b54e5d0d"
+        }
+      ],
+      "decision": null,
+      "authorityReference": null,
+      "decidedAt": null,
+      "rationale": null
+    },
+    {
+      "gate": "rollback-target",
+      "kind": "target",
+      "currentStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "requirement": "Verify target rollback readiness",
+      "handoff": "docs/closure/BLOCKER_REGISTER.md",
+      "closure": "Provide authorized isolated restore or rollback exercise, irreversible-operation review and recovery objectives.",
+      "dependencies": [
+        {
+          "id": "schema-and-recovery",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "responsibleAuthority": "Authorized environment operator",
+      "reason": "Target rollback and irreversible operations require authorized exercise.",
+      "requiredEvidence": "Isolated restore or rollback, irreversible-operation review and recovery objectives.",
+      "collectionAction": "Verify disposable recovery failure paths.",
+      "verificationCommand": "pwsh -File ops/recovery/Test-RecoveryEvidence.ps1 -ManifestPath <manifest>",
+      "proposedDecisionWording": "I verify the referenced evidence for rollback-target, subject to its recorded prerequisites.",
+      "supportingArtifacts": [
+        {
+          "path": "docs/closure/BLOCKER_REGISTER.md",
+          "sha256": "661fbe86f2354cb94b92bb9004708db93bc2e91d345c01c2fc36e888e416ed94"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-f85a2d9c68804406ba3ca46fc075a1aa/regression-run.json",
+          "sha256": "7b9b45821ce7eec17aaccf9418367046d4fbc585fa5f76edd573a4bd5ab23a2b"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-f85a2d9c68804406ba3ca46fc075a1aa/regression.log",
+          "sha256": "ba698a2890aaa22fe35f5fd1f1a1de86516c22acad6ee1e25f339799b54e5d0d"
+        }
+      ],
+      "decision": null,
+      "authorityReference": null,
+      "decidedAt": null,
+      "rationale": null
+    },
+    {
+      "gate": "security-target",
+      "kind": "target",
+      "currentStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "requirement": "Provide target key custody, security behavior and internal findings disposition.",
+      "handoff": "docs/closure/SECURITY_TARGET_HANDOFF.md",
+      "closure": "Provide target key custody, security behavior and internal findings disposition.",
+      "dependencies": [],
+      "responsibleAuthority": "Deployment security owner",
+      "reason": "Local tests cannot attest target security behavior.",
+      "requiredEvidence": "Redacted target security behavior, custody and internal findings disposition.",
+      "collectionAction": "Review local findings and verify negative cases.",
+      "verificationCommand": "python -B ops/closure/validate-security-review.py <review.json> --environment <id>",
+      "proposedDecisionWording": "I verify the referenced evidence for security-target, subject to its recorded prerequisites.",
+      "supportingArtifacts": [
+        {
+          "path": "docs/closure/SECURITY_TARGET_HANDOFF.md",
+          "sha256": "9bdcb7fa676a879ff2e1bf751267fe6817c554c052f9c7894c7be1160ac42605"
+        }
+      ],
+      "decision": null,
+      "authorityReference": null,
+      "decidedAt": null,
+      "rationale": null
+    },
+    {
+      "gate": "shared-assistance",
+      "kind": "authorization",
+      "currentStatus": "NOT_AUTHORIZED",
+      "requirement": "Obtain scoped owner authorization for shared assistance and verify implementation.",
+      "handoff": "docs/closure/BLOCKER_REGISTER.md",
+      "closure": "Obtain scoped owner authorization for shared assistance and verify implementation.",
+      "dependencies": [],
+      "responsibleAuthority": "Owner",
+      "reason": "Shared suggestions and templates lack scoped authorization.",
+      "requiredEvidence": "Explicit scope and resource contracts, then implement and verify.",
+      "collectionAction": "Prepare contract questions only.",
+      "verificationCommand": "python -B ops/readiness/decision_package.py --evaluation <evaluation.json> --output <new-file>",
+      "proposedDecisionWording": "I authorize the attached bounded scope and resource contracts for shared assistance implementation.",
+      "supportingArtifacts": [
+        {
+          "path": "docs/closure/BLOCKER_REGISTER.md",
+          "sha256": "661fbe86f2354cb94b92bb9004708db93bc2e91d345c01c2fc36e888e416ed94"
+        }
+      ],
+      "decision": null,
+      "authorityReference": null,
+      "decidedAt": null,
+      "rationale": null
+    },
+    {
+      "gate": "shared-workflow",
+      "kind": "authorization",
+      "currentStatus": "NOT_AUTHORIZED",
+      "requirement": "Obtain scoped owner authorization for shared recovery and deletion and verify implementation.",
+      "handoff": "docs/closure/BLOCKER_REGISTER.md",
+      "closure": "Obtain scoped owner authorization for shared recovery and deletion and verify implementation.",
+      "dependencies": [],
+      "responsibleAuthority": "Owner",
+      "reason": "Shared recovery and deletion remain separately gated.",
+      "requiredEvidence": "Scoped authorization followed by implementation and workflow tests.",
+      "collectionAction": "Verify private mutation protocol.",
+      "verificationCommand": "python -B ops/readiness/decision_package.py --evaluation <evaluation.json> --output <new-file>",
+      "proposedDecisionWording": "I authorize the attached bounded scope for shared recovery and deletion implementation.",
+      "supportingArtifacts": [
+        {
+          "path": "docs/closure/BLOCKER_REGISTER.md",
+          "sha256": "661fbe86f2354cb94b92bb9004708db93bc2e91d345c01c2fc36e888e416ed94"
+        }
+      ],
+      "decision": null,
+      "authorityReference": null,
+      "decidedAt": null,
+      "rationale": null
+    },
+    {
+      "gate": "visual-owner",
+      "kind": "owner",
+      "currentStatus": "BLOCKED_OWNER_DECISION",
+      "requirement": "Record explicit owner visual disposition against reviewed build.",
+      "handoff": "docs/closure/visual-review.md",
+      "closure": "Record explicit owner visual disposition against reviewed build.",
+      "dependencies": [
+        {
+          "id": "responsive-and-accessible-workflows",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "responsibleAuthority": "Owner",
+      "reason": "Subjective implemented-state owner disposition is explicitly reserved.",
+      "requiredEvidence": "Build-bound visual review with explicit disposition and unresolved findings.",
+      "collectionAction": "Run automated visual checks and review indexed states.",
+      "verificationCommand": "python -B docs/closure/visual-verify.py",
+      "proposedDecisionWording": "I accept the identified implemented visual states for this build, with all findings and exceptions recorded.",
+      "supportingArtifacts": [
+        {
+          "path": "docs/closure/visual-review.md",
+          "sha256": "26b7e295c7eefeb26956546accf6ca811d3d63ae20968c16db95d2a8188efae4"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-f85a2d9c68804406ba3ca46fc075a1aa/regression-run.json",
+          "sha256": "7b9b45821ce7eec17aaccf9418367046d4fbc585fa5f76edd573a4bd5ab23a2b"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-f85a2d9c68804406ba3ca46fc075a1aa/regression.log",
+          "sha256": "ba698a2890aaa22fe35f5fd1f1a1de86516c22acad6ee1e25f339799b54e5d0d"
+        }
+      ],
+      "decision": null,
+      "authorityReference": null,
+      "decidedAt": null,
+      "rationale": null
+    }
+  ],
+  "intake": "Controlled attestation schema and independently pinned trust policy required"
+}

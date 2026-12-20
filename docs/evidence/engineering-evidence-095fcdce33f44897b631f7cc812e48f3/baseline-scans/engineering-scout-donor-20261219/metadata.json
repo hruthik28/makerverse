@@ -1,0 +1,8 @@
+{
+  "image": "maven:3.9-eclipse-temurin-21@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+  "imageId": "sha256:be15c983f424d4cc583651a8af84fb8acc43c96a8306b7e8f8a8e93d5d93f7fb",
+  "capturedAt": "2026-12-20T04:19:38.677160+00:00",
+  "scanner": "Docker Scout",
+  "scope": "local image with current Scout advisory data",
+  "scannerOutput": "    i New version 1.30.0 available (installed version is 1.28.0) at https://github.com/docker/scout-cli\n    v SBOM of image already cached, 281 packages indexed\n    x Detected 31 vulnerable packages with a total of 183 vulnerabilities\n\nWhat's next:\n    View base image update recommendations \u2192 docker scout recommendations local://maven:3.9-eclipse-temurin-21@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320\n\n"
+}

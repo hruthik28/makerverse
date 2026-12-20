@@ -1,0 +1,42 @@
+{
+  "placements": 2000,
+  "disconnectBeforeHeadersAttempted": true,
+  "partialStatus": 200,
+  "partialBytes": 32,
+  "contentLength": 1455012,
+  "shutdownRequestOutcome": {
+    "status": 200,
+    "bytes": 1455012
+  },
+  "readinessAfterRestartMs": 15920.676300000196,
+  "revisionBefore": "1",
+  "revisionAfter": "1",
+  "reopenedStatus": 200,
+  "appStatsBefore": {
+    "BlockIO": "0B / 0B",
+    "CPUPerc": "0.26%",
+    "Container": "f58d24f102bc",
+    "ID": "f58d24f102bc",
+    "MemPerc": "5.54%",
+    "MemUsage": "429.2MiB / 7.572GiB",
+    "Name": "makerverse-e2e-2d5afea4586f405a8dcfb37bff74864f-app-1",
+    "NetIO": "3.4MB / 2.38MB",
+    "PIDs": "64"
+  },
+  "appStatsAfter": {
+    "BlockIO": "0B / 0B",
+    "CPUPerc": "5.97%",
+    "Container": "f58d24f102bc",
+    "ID": "f58d24f102bc",
+    "MemPerc": "3.90%",
+    "MemUsage": "302.1MiB / 7.572GiB",
+    "Name": "makerverse-e2e-2d5afea4586f405a8dcfb37bff74864f-app-1",
+    "NetIO": "1.05MB / 992kB",
+    "PIDs": "58"
+  },
+  "tmpFileCountAfterRestart": 0,
+  "limitations": [
+    "Pre-header disconnect and shutdown timing are attempts; server-side generation overlap is not instrumented.",
+    "Container memory is a point-in-time sample. Temporary file count is not a per-export leak proof."
+  ]
+}

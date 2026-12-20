@@ -1,0 +1,8 @@
+﻿runId=20261210T161244Z-keyboard-ui
+startedUtc=2026-12-10T16:12:44.9042446Z
+finishedUtc=2026-12-10T16:12:53.4416381Z
+status=PASS
+exitCode=0
+command=node node_modules/@playwright/test/cli.js test tests/prototype.spec.ts --grep-invert "frontend proxy reaches the real backend" --reporter=line --workers=1
+sourceManifestSha256=3f82710f48aabf54614c50f6e6f786de1c16eb5437df7bbd088cbdf25411bbb9
+scope=Prototype UI keyboard, focus, responsive, contrast sample, and route tests only; no real backend, production functionality, manual usability, assistive-technology certification, or WCAG conformance claim.

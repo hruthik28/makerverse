@@ -1,0 +1,1836 @@
+{
+  "checks": [
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign\\dashboard-desktop.png",
+      "width": 1440,
+      "height": 984,
+      "viewport": null,
+      "valid": true,
+      "metadata": "viewport-unrecorded"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign\\dashboard-small.png",
+      "width": 390,
+      "height": 980,
+      "viewport": null,
+      "valid": true,
+      "metadata": "viewport-unrecorded"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign\\create-project-small.png",
+      "width": 390,
+      "height": 907,
+      "viewport": null,
+      "valid": true,
+      "metadata": "viewport-unrecorded"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign\\paper-workspace-desktop.png",
+      "width": 1440,
+      "height": 973,
+      "viewport": null,
+      "valid": true,
+      "metadata": "viewport-unrecorded"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign\\book-workspace-desktop.png",
+      "width": 1440,
+      "height": 973,
+      "viewport": null,
+      "valid": true,
+      "metadata": "viewport-unrecorded"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign\\brick-workspace-tablet.png",
+      "width": 900,
+      "height": 952,
+      "viewport": null,
+      "valid": true,
+      "metadata": "viewport-unrecorded"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign\\brick-workspace-small.png",
+      "width": 390,
+      "height": 1022,
+      "viewport": null,
+      "valid": true,
+      "metadata": "viewport-unrecorded"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign\\book-calculation-390.png",
+      "width": 390,
+      "height": 1455,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign\\book-calculation-900.png",
+      "width": 900,
+      "height": 1143,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign\\book-calculation-results.png",
+      "width": 1440,
+      "height": 2599,
+      "viewport": null,
+      "valid": true,
+      "metadata": "viewport-unrecorded"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign\\brick-revision-history.png",
+      "width": 1280,
+      "height": 1135,
+      "viewport": null,
+      "valid": true,
+      "metadata": "viewport-unrecorded"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign\\project-list-page-2.png",
+      "width": 1280,
+      "height": 803,
+      "viewport": null,
+      "valid": true,
+      "metadata": "viewport-unrecorded"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign\\project-detail.png",
+      "width": 1280,
+      "height": 720,
+      "viewport": null,
+      "valid": true,
+      "metadata": "viewport-unrecorded"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign\\project-rename-mobile.png",
+      "width": 390,
+      "height": 844,
+      "viewport": null,
+      "valid": true,
+      "metadata": "viewport-unrecorded"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign\\project-rename-conflict.png",
+      "width": 1440,
+      "height": 960,
+      "viewport": null,
+      "valid": true,
+      "metadata": "viewport-unrecorded"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\dashboard-1440.png",
+      "width": 1440,
+      "height": 984,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\dashboard-900.png",
+      "width": 900,
+      "height": 924,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\dashboard-390.png",
+      "width": 390,
+      "height": 980,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\new-project-1440.png",
+      "width": 1440,
+      "height": 984,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\new-project-900.png",
+      "width": 900,
+      "height": 924,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\new-project-390.png",
+      "width": 390,
+      "height": 907,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\auth-1440.png",
+      "width": 1440,
+      "height": 960,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\auth-900.png",
+      "width": 900,
+      "height": 900,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\auth-390.png",
+      "width": 390,
+      "height": 844,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\book-entry-1440.png",
+      "width": 1440,
+      "height": 960,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\book-entry-900.png",
+      "width": 900,
+      "height": 900,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\book-entry-390.png",
+      "width": 390,
+      "height": 844,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\brick-entry-1440.png",
+      "width": 1440,
+      "height": 960,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\brick-entry-900.png",
+      "width": 900,
+      "height": 900,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\brick-entry-390.png",
+      "width": 390,
+      "height": 844,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\paper-workspace-1440.png",
+      "width": 1440,
+      "height": 973,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\paper-workspace-900.png",
+      "width": 900,
+      "height": 952,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\paper-workspace-390.png",
+      "width": 390,
+      "height": 1028,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\paper-materials-1440.png",
+      "width": 1440,
+      "height": 960,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\paper-materials-900.png",
+      "width": 900,
+      "height": 900,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\paper-materials-390.png",
+      "width": 390,
+      "height": 986,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\paper-validation-1440.png",
+      "width": 1440,
+      "height": 960,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\paper-validation-900.png",
+      "width": 900,
+      "height": 900,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\paper-validation-390.png",
+      "width": 390,
+      "height": 1025,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\paper-instructions-1440.png",
+      "width": 1440,
+      "height": 960,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\paper-instructions-900.png",
+      "width": 900,
+      "height": 945,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\paper-instructions-390.png",
+      "width": 390,
+      "height": 1162,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\paper-export-1440.png",
+      "width": 1440,
+      "height": 960,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\paper-export-900.png",
+      "width": 900,
+      "height": 902,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\paper-export-390.png",
+      "width": 390,
+      "height": 1451,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\book-workspace-1440.png",
+      "width": 1440,
+      "height": 973,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\book-workspace-900.png",
+      "width": 900,
+      "height": 952,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\book-workspace-390.png",
+      "width": 390,
+      "height": 1022,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\book-materials-1440.png",
+      "width": 1440,
+      "height": 960,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\book-materials-900.png",
+      "width": 900,
+      "height": 900,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\book-materials-390.png",
+      "width": 390,
+      "height": 1049,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\book-validation-1440.png",
+      "width": 1440,
+      "height": 960,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\book-validation-900.png",
+      "width": 900,
+      "height": 900,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\book-validation-390.png",
+      "width": 390,
+      "height": 1025,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\book-instructions-1440.png",
+      "width": 1440,
+      "height": 960,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\book-instructions-900.png",
+      "width": 900,
+      "height": 945,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\book-instructions-390.png",
+      "width": 390,
+      "height": 1162,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\book-export-1440.png",
+      "width": 1440,
+      "height": 960,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\book-export-900.png",
+      "width": 900,
+      "height": 902,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\book-export-390.png",
+      "width": 390,
+      "height": 1451,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\brick-workspace-1440.png",
+      "width": 1440,
+      "height": 973,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\brick-workspace-900.png",
+      "width": 900,
+      "height": 952,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\brick-workspace-390.png",
+      "width": 390,
+      "height": 1022,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\brick-materials-1440.png",
+      "width": 1440,
+      "height": 960,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\brick-materials-900.png",
+      "width": 900,
+      "height": 900,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\brick-materials-390.png",
+      "width": 390,
+      "height": 1070,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\brick-validation-1440.png",
+      "width": 1440,
+      "height": 960,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\brick-validation-900.png",
+      "width": 900,
+      "height": 900,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\brick-validation-390.png",
+      "width": 390,
+      "height": 1025,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\brick-instructions-1440.png",
+      "width": 1440,
+      "height": 960,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\brick-instructions-900.png",
+      "width": 900,
+      "height": 945,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\brick-instructions-390.png",
+      "width": 390,
+      "height": 1162,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\brick-export-1440.png",
+      "width": 1440,
+      "height": 960,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\brick-export-900.png",
+      "width": 900,
+      "height": 900,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-campaign-matrix\\brick-export-390.png",
+      "width": 390,
+      "height": 1409,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-final\\dashboard-desktop.png",
+      "width": 1440,
+      "height": 984,
+      "viewport": null,
+      "valid": true,
+      "metadata": "viewport-unrecorded"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-final\\dashboard-small.png",
+      "width": 390,
+      "height": 980,
+      "viewport": null,
+      "valid": true,
+      "metadata": "viewport-unrecorded"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-final\\create-project-small.png",
+      "width": 390,
+      "height": 907,
+      "viewport": null,
+      "valid": true,
+      "metadata": "viewport-unrecorded"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-final\\paper-workspace-desktop.png",
+      "width": 1440,
+      "height": 973,
+      "viewport": null,
+      "valid": true,
+      "metadata": "viewport-unrecorded"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-final\\book-workspace-desktop.png",
+      "width": 1440,
+      "height": 973,
+      "viewport": null,
+      "valid": true,
+      "metadata": "viewport-unrecorded"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-final\\brick-workspace-tablet.png",
+      "width": 900,
+      "height": 952,
+      "viewport": null,
+      "valid": true,
+      "metadata": "viewport-unrecorded"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-final\\brick-workspace-small.png",
+      "width": 390,
+      "height": 1022,
+      "viewport": null,
+      "valid": true,
+      "metadata": "viewport-unrecorded"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-final\\book-calculation-390.png",
+      "width": 390,
+      "height": 1455,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-final\\book-calculation-900.png",
+      "width": 900,
+      "height": 1143,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-final\\book-calculation-results.png",
+      "width": 1440,
+      "height": 2599,
+      "viewport": null,
+      "valid": true,
+      "metadata": "viewport-unrecorded"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-final\\brick-revision-history.png",
+      "width": 1280,
+      "height": 1135,
+      "viewport": null,
+      "valid": true,
+      "metadata": "viewport-unrecorded"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-final\\project-list-page-2.png",
+      "width": 1280,
+      "height": 803,
+      "viewport": null,
+      "valid": true,
+      "metadata": "viewport-unrecorded"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-final\\project-detail.png",
+      "width": 1280,
+      "height": 720,
+      "viewport": null,
+      "valid": true,
+      "metadata": "viewport-unrecorded"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-final\\project-rename-mobile.png",
+      "width": 390,
+      "height": 844,
+      "viewport": null,
+      "valid": true,
+      "metadata": "viewport-unrecorded"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-final\\project-rename-conflict.png",
+      "width": 1440,
+      "height": 960,
+      "viewport": null,
+      "valid": true,
+      "metadata": "viewport-unrecorded"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\book-calculation-390.png",
+      "width": 390,
+      "height": 1455,
+      "viewport": "390x844",
+      "valid": true,
+      "metadata": "declared"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\book-calculation-900.png",
+      "width": 900,
+      "height": 1143,
+      "viewport": "900x900",
+      "valid": true,
+      "metadata": "declared"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\book-calculation-results.png",
+      "width": 1440,
+      "height": 2599,
+      "viewport": "1440x960",
+      "valid": true,
+      "metadata": "declared"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\book-invalid-dimension.png",
+      "width": 1440,
+      "height": 1262,
+      "viewport": "1440x960",
+      "valid": true,
+      "metadata": "declared"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\book-sheet-fit-failure.png",
+      "width": 1440,
+      "height": 2831,
+      "viewport": "1440x960",
+      "valid": true,
+      "metadata": "declared"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\book-workspace-desktop.png",
+      "width": 1440,
+      "height": 973,
+      "viewport": "1440x960",
+      "valid": true,
+      "metadata": "declared"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\brick-current-readonly-mobile.png",
+      "width": 390,
+      "height": 1224,
+      "viewport": "390x844",
+      "valid": true,
+      "metadata": "declared"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\brick-revision-history.png",
+      "width": 1280,
+      "height": 1135,
+      "viewport": "1280x720",
+      "valid": true,
+      "metadata": "declared"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\brick-workspace-small.png",
+      "width": 390,
+      "height": 1022,
+      "viewport": "390x844",
+      "valid": true,
+      "metadata": "declared"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\brick-workspace-tablet.png",
+      "width": 900,
+      "height": 952,
+      "viewport": "900x900",
+      "valid": true,
+      "metadata": "declared"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\create-project-small.png",
+      "width": 390,
+      "height": 907,
+      "viewport": "390x844",
+      "valid": true,
+      "metadata": "declared"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\dashboard-desktop.png",
+      "width": 1440,
+      "height": 984,
+      "viewport": "1440x960",
+      "valid": true,
+      "metadata": "declared"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\dashboard-small.png",
+      "width": 390,
+      "height": 980,
+      "viewport": "390x844",
+      "valid": true,
+      "metadata": "declared"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\paper-workspace-desktop.png",
+      "width": 1440,
+      "height": 973,
+      "viewport": "1440x960",
+      "valid": true,
+      "metadata": "declared"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\project-detail.png",
+      "width": 1280,
+      "height": 720,
+      "viewport": "1280x720",
+      "valid": true,
+      "metadata": "declared"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\project-list-page-2.png",
+      "width": 1280,
+      "height": 803,
+      "viewport": "1280x720",
+      "valid": true,
+      "metadata": "declared"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\project-rename-conflict.png",
+      "width": 1440,
+      "height": 960,
+      "viewport": "1440x960",
+      "valid": true,
+      "metadata": "declared"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\project-rename-mobile.png",
+      "width": 390,
+      "height": 844,
+      "viewport": "390x844",
+      "valid": true,
+      "metadata": "declared"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\projects-authenticated-empty.png",
+      "width": 1280,
+      "height": 856,
+      "viewport": "1280x720",
+      "valid": true,
+      "metadata": "declared"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-auth-1440.png",
+      "width": 1440,
+      "height": 960,
+      "viewport": "auth",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-auth-390.png",
+      "width": 390,
+      "height": 844,
+      "viewport": "auth",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-auth-900.png",
+      "width": 900,
+      "height": 900,
+      "viewport": "auth",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-book-entry-1440.png",
+      "width": 1440,
+      "height": 960,
+      "viewport": "book-entry",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-book-entry-390.png",
+      "width": 390,
+      "height": 844,
+      "viewport": "book-entry",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-book-entry-900.png",
+      "width": 900,
+      "height": 900,
+      "viewport": "book-entry",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-book-export-1440.png",
+      "width": 1440,
+      "height": 960,
+      "viewport": "book-export",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-book-export-390.png",
+      "width": 390,
+      "height": 1451,
+      "viewport": "book-export",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-book-export-900.png",
+      "width": 900,
+      "height": 902,
+      "viewport": "book-export",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-book-instructions-1440.png",
+      "width": 1440,
+      "height": 960,
+      "viewport": "book-instructions",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-book-instructions-390.png",
+      "width": 390,
+      "height": 1162,
+      "viewport": "book-instructions",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-book-instructions-900.png",
+      "width": 900,
+      "height": 945,
+      "viewport": "book-instructions",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-book-materials-1440.png",
+      "width": 1440,
+      "height": 960,
+      "viewport": "book-materials",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-book-materials-390.png",
+      "width": 390,
+      "height": 1049,
+      "viewport": "book-materials",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-book-materials-900.png",
+      "width": 900,
+      "height": 900,
+      "viewport": "book-materials",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-book-validation-1440.png",
+      "width": 1440,
+      "height": 960,
+      "viewport": "book-validation",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-book-validation-390.png",
+      "width": 390,
+      "height": 1025,
+      "viewport": "book-validation",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-book-validation-900.png",
+      "width": 900,
+      "height": 900,
+      "viewport": "book-validation",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-book-workspace-1440.png",
+      "width": 1440,
+      "height": 973,
+      "viewport": "book-workspace",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-book-workspace-390.png",
+      "width": 390,
+      "height": 1022,
+      "viewport": "book-workspace",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-book-workspace-900.png",
+      "width": 900,
+      "height": 952,
+      "viewport": "book-workspace",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-brick-entry-1440.png",
+      "width": 1440,
+      "height": 960,
+      "viewport": "brick-entry",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-brick-entry-390.png",
+      "width": 390,
+      "height": 844,
+      "viewport": "brick-entry",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-brick-entry-900.png",
+      "width": 900,
+      "height": 900,
+      "viewport": "brick-entry",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-brick-export-1440.png",
+      "width": 1440,
+      "height": 960,
+      "viewport": "brick-export",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-brick-export-390.png",
+      "width": 390,
+      "height": 1409,
+      "viewport": "brick-export",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-brick-export-900.png",
+      "width": 900,
+      "height": 900,
+      "viewport": "brick-export",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-brick-instructions-1440.png",
+      "width": 1440,
+      "height": 960,
+      "viewport": "brick-instructions",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-brick-instructions-390.png",
+      "width": 390,
+      "height": 1162,
+      "viewport": "brick-instructions",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-brick-instructions-900.png",
+      "width": 900,
+      "height": 945,
+      "viewport": "brick-instructions",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-brick-materials-1440.png",
+      "width": 1440,
+      "height": 960,
+      "viewport": "brick-materials",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-brick-materials-390.png",
+      "width": 390,
+      "height": 1070,
+      "viewport": "brick-materials",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-brick-materials-900.png",
+      "width": 900,
+      "height": 900,
+      "viewport": "brick-materials",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-brick-validation-1440.png",
+      "width": 1440,
+      "height": 960,
+      "viewport": "brick-validation",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-brick-validation-390.png",
+      "width": 390,
+      "height": 1025,
+      "viewport": "brick-validation",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-brick-validation-900.png",
+      "width": 900,
+      "height": 900,
+      "viewport": "brick-validation",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-brick-workspace-1440.png",
+      "width": 1440,
+      "height": 973,
+      "viewport": "brick-workspace",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-brick-workspace-390.png",
+      "width": 390,
+      "height": 1022,
+      "viewport": "brick-workspace",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-brick-workspace-900.png",
+      "width": 900,
+      "height": 952,
+      "viewport": "brick-workspace",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-dashboard-1440.png",
+      "width": 1440,
+      "height": 984,
+      "viewport": "dashboard",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-dashboard-390.png",
+      "width": 390,
+      "height": 980,
+      "viewport": "dashboard",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-dashboard-900.png",
+      "width": 900,
+      "height": 924,
+      "viewport": "dashboard",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-new-project-1440.png",
+      "width": 1440,
+      "height": 984,
+      "viewport": "new-project",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-new-project-390.png",
+      "width": 390,
+      "height": 907,
+      "viewport": "new-project",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-new-project-900.png",
+      "width": 900,
+      "height": 924,
+      "viewport": "new-project",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-paper-export-1440.png",
+      "width": 1440,
+      "height": 960,
+      "viewport": "paper-export",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-paper-export-390.png",
+      "width": 390,
+      "height": 1451,
+      "viewport": "paper-export",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-paper-export-900.png",
+      "width": 900,
+      "height": 902,
+      "viewport": "paper-export",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-paper-instructions-1440.png",
+      "width": 1440,
+      "height": 960,
+      "viewport": "paper-instructions",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-paper-instructions-390.png",
+      "width": 390,
+      "height": 1162,
+      "viewport": "paper-instructions",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-paper-instructions-900.png",
+      "width": 900,
+      "height": 945,
+      "viewport": "paper-instructions",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-paper-materials-1440.png",
+      "width": 1440,
+      "height": 960,
+      "viewport": "paper-materials",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-paper-materials-390.png",
+      "width": 390,
+      "height": 986,
+      "viewport": "paper-materials",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-paper-materials-900.png",
+      "width": 900,
+      "height": 900,
+      "viewport": "paper-materials",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-paper-validation-1440.png",
+      "width": 1440,
+      "height": 960,
+      "viewport": "paper-validation",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-paper-validation-390.png",
+      "width": 390,
+      "height": 1025,
+      "viewport": "paper-validation",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-paper-validation-900.png",
+      "width": 900,
+      "height": 900,
+      "viewport": "paper-validation",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-paper-workspace-1440.png",
+      "width": 1440,
+      "height": 973,
+      "viewport": "paper-workspace",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-paper-workspace-390.png",
+      "width": 390,
+      "height": 1028,
+      "viewport": "paper-workspace",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-integrity\\matrix-paper-workspace-900.png",
+      "width": 900,
+      "height": 952,
+      "viewport": "paper-workspace",
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\dashboard-1440.png",
+      "width": 1440,
+      "height": 984,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\dashboard-900.png",
+      "width": 900,
+      "height": 924,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\dashboard-390.png",
+      "width": 390,
+      "height": 980,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\new-project-1440.png",
+      "width": 1440,
+      "height": 984,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\new-project-900.png",
+      "width": 900,
+      "height": 924,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\new-project-390.png",
+      "width": 390,
+      "height": 907,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\auth-1440.png",
+      "width": 1440,
+      "height": 960,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\auth-900.png",
+      "width": 900,
+      "height": 900,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\auth-390.png",
+      "width": 390,
+      "height": 844,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\book-entry-1440.png",
+      "width": 1440,
+      "height": 960,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\book-entry-900.png",
+      "width": 900,
+      "height": 900,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\book-entry-390.png",
+      "width": 390,
+      "height": 844,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\brick-entry-1440.png",
+      "width": 1440,
+      "height": 960,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\brick-entry-900.png",
+      "width": 900,
+      "height": 900,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\brick-entry-390.png",
+      "width": 390,
+      "height": 844,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\paper-workspace-1440.png",
+      "width": 1440,
+      "height": 973,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\paper-workspace-900.png",
+      "width": 900,
+      "height": 952,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\paper-workspace-390.png",
+      "width": 390,
+      "height": 1028,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\paper-materials-1440.png",
+      "width": 1440,
+      "height": 960,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\paper-materials-900.png",
+      "width": 900,
+      "height": 900,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\paper-materials-390.png",
+      "width": 390,
+      "height": 986,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\paper-validation-1440.png",
+      "width": 1440,
+      "height": 960,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\paper-validation-900.png",
+      "width": 900,
+      "height": 900,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\paper-validation-390.png",
+      "width": 390,
+      "height": 1025,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\paper-instructions-1440.png",
+      "width": 1440,
+      "height": 960,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\paper-instructions-900.png",
+      "width": 900,
+      "height": 945,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\paper-instructions-390.png",
+      "width": 390,
+      "height": 1162,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\paper-export-1440.png",
+      "width": 1440,
+      "height": 960,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\paper-export-900.png",
+      "width": 900,
+      "height": 902,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\paper-export-390.png",
+      "width": 390,
+      "height": 1451,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\book-workspace-1440.png",
+      "width": 1440,
+      "height": 973,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\book-workspace-900.png",
+      "width": 900,
+      "height": 952,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\book-workspace-390.png",
+      "width": 390,
+      "height": 1022,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\book-materials-1440.png",
+      "width": 1440,
+      "height": 960,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\book-materials-900.png",
+      "width": 900,
+      "height": 900,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\book-materials-390.png",
+      "width": 390,
+      "height": 1049,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\book-validation-1440.png",
+      "width": 1440,
+      "height": 960,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\book-validation-900.png",
+      "width": 900,
+      "height": 900,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\book-validation-390.png",
+      "width": 390,
+      "height": 1025,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\book-instructions-1440.png",
+      "width": 1440,
+      "height": 960,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\book-instructions-900.png",
+      "width": 900,
+      "height": 945,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\book-instructions-390.png",
+      "width": 390,
+      "height": 1162,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\book-export-1440.png",
+      "width": 1440,
+      "height": 960,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\book-export-900.png",
+      "width": 900,
+      "height": 902,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\book-export-390.png",
+      "width": 390,
+      "height": 1451,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\brick-workspace-1440.png",
+      "width": 1440,
+      "height": 973,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\brick-workspace-900.png",
+      "width": 900,
+      "height": 952,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\brick-workspace-390.png",
+      "width": 390,
+      "height": 1022,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\brick-materials-1440.png",
+      "width": 1440,
+      "height": 960,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\brick-materials-900.png",
+      "width": 900,
+      "height": 900,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\brick-materials-390.png",
+      "width": 390,
+      "height": 1070,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\brick-validation-1440.png",
+      "width": 1440,
+      "height": 960,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\brick-validation-900.png",
+      "width": 900,
+      "height": 900,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\brick-validation-390.png",
+      "width": 390,
+      "height": 1025,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\brick-instructions-1440.png",
+      "width": 1440,
+      "height": 960,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\brick-instructions-900.png",
+      "width": 900,
+      "height": 945,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\brick-instructions-390.png",
+      "width": 390,
+      "height": 1162,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\brick-export-1440.png",
+      "width": 1440,
+      "height": 960,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\brick-export-900.png",
+      "width": 900,
+      "height": 900,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    },
+    {
+      "file": "docs\\evidence\\wp11-20261218-matrix\\brick-export-390.png",
+      "width": 390,
+      "height": 1409,
+      "viewport": null,
+      "valid": true,
+      "metadata": "legacy-width-from-filename"
+    }
+  ]
+}

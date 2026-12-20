@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "startUtc": "2026-12-19T15:18:46.850674+00:00",
+  "endUtc": "2026-12-19T15:18:53.633983+00:00",
+  "sourceIdentity": "source-set-sha256:fd05df240f592a5674e2431adfa4d3bf6cd63bd722051d36b4dca7630ee07c98",
+  "sourceIdentityAfter": "source-set-sha256:fd05df240f592a5674e2431adfa4d3bf6cd63bd722051d36b4dca7630ee07c98",
+  "automationIdentity": "automation-sha256:fd5a4f92deed9e212177c2948335fdd6cfda1be695c62e8b671c348297053d48",
+  "automationIdentityAfter": "automation-sha256:fd5a4f92deed9e212177c2948335fdd6cfda1be695c62e8b671c348297053d48",
+  "historicalInventories": [
+    {
+      "manifest": "operational-readiness-9f56a9c1137e4c9b85efe2687f3754ea",
+      "sha256": "308bc422d77c4392d5bd3c40ae6ee40d2ffcedbdc3e10015b6543354e0f4a40b",
+      "artifacts": 15
+    },
+    {
+      "manifest": "current-source-regression-failure-20261219T143555Z",
+      "sha256": "9ff3fcf319d1f6fefbbde8cdd99287d2cfd96911b7d086c99259290c49494126",
+      "artifacts": 17
+    }
+  ],
+  "checks": [
+    {
+      "name": "canonical",
+      "command": [
+        "C:\\Users\\hruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "ops/readiness/verify_evidence.py",
+        "--manifest",
+        "H:\\Coding\\AI\\Codex\\makerverse\\docs\\evidence\\operational-readiness-fda2f828295b4e56b0569656b54cf602\\manifest.json"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "log": "canonical.log",
+      "sha256": "95712a52614ddb47de39ff03e67e40a7cffaae6e6a400c5375cffeffe92f71c1"
+    },
+    {
+      "name": "visual",
+      "command": [
+        "C:\\Users\\hruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "docs/closure/visual-verify.py"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "log": "visual.log",
+      "sha256": "05953a800c4996214bcaab02397c04718d3f646b2b5c7dc672a4b67f0020a4fc"
+    },
+    {
+      "name": "visual-archive",
+      "command": [
+        "C:\\Users\\hruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "docs/closure/visual-archive-verify.py"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "log": "visual-archive.log",
+      "sha256": "de050e92ccf38707381f6d8803c68a0a4e71a35a6e6ddfd4e689ad3b86c97de4"
+    },
+    {
+      "name": "intake-tests",
+      "command": [
+        "C:\\Users\\hruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "ops/external-intake",
+        "-p",
+        "test_*.py"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "log": "intake-tests.log",
+      "sha256": "4614e637040ba1a270f1e9e7ae09e4204a6b6e6bf3c0619438045a0e23da8c81"
+    },
+    {
+      "name": "target-tests",
+      "command": [
+        "C:\\Users\\hruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "ops/readiness",
+        "-p",
+        "test_target_submission.py"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "log": "target-tests.log",
+      "sha256": "fc3da5da3c444f62534ad1c9b2bca776e91fc51bb5ffa2220c470d155616ba35"
+    },
+    {
+      "name": "evaluator-tests",
+      "command": [
+        "C:\\Users\\hruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "ops/readiness",
+        "-p",
+        "test_evaluate.py"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "log": "evaluator-tests.log",
+      "sha256": "5429dff505e2497b9bb2e351fc0d7f96f8792f0d820423e9160c5518b259a405"
+    },
+    {
+      "name": "preflight",
+      "command": [
+        "C:\\Users\\hruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "ops/readiness/evaluate.py",
+        "--evidence",
+        "docs/evidence/operational-readiness-fda2f828295b4e56b0569656b54cf602/local-evidence.json",
+        "--local-run",
+        "docs/evidence/operational-readiness-fda2f828295b4e56b0569656b54cf602/regression-run.json",
+        "--output",
+        "H:\\Coding\\AI\\Codex\\makerverse\\.local\\external-intake-checks-20261219T1519Z\\evaluation"
+      ],
+      "exitCode": 2,
+      "expectedExitCode": 2,
+      "log": "preflight.log",
+      "sha256": "a0b7186db1d11c2c88e6a0cd248ad48c69b9b659a3879b3b1e757ec337f6f4db"
+    }
+  ],
+  "targetOperations": 0,
+  "decisionsAccepted": 0,
+  "result": "PASS_LOCAL_PREPARATION"
+}

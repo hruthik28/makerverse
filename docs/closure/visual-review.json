@@ -1,0 +1,1435 @@
+{
+  "schemaVersion": 1,
+  "gate": "WP11",
+  "status": "NOT_ACCEPTED",
+  "items": [
+    {
+      "id": "archive-book-calculation-390",
+      "screen": "Book form",
+      "viewport": "390x844",
+      "evidence": "docs/evidence/wp11-20261218-integrity/book-calculation-390.png",
+      "sha256": "8ad924080781a1654f2026170b1922acdd49188384606f9e36b2911e5a6ff522",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Review the recorded state, its labels, available actions and visible feedback.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-book-calculation-900",
+      "screen": "Book form",
+      "viewport": "900x900",
+      "evidence": "docs/evidence/wp11-20261218-integrity/book-calculation-900.png",
+      "sha256": "9e6db60b87918ff6a5f4ead8395f7cf4887a01b296933e1fe4f0d292208b2551",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Review the recorded state, its labels, available actions and visible feedback.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-book-calculation-results",
+      "screen": "Book result",
+      "viewport": "1440x960",
+      "evidence": "docs/evidence/wp11-20261218-integrity/book-calculation-results.png",
+      "sha256": "4f033d6b883d636175dc0971aeba209985ff165e79baa8bbec57d14a708a0244",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Review the recorded state, its labels, available actions and visible feedback.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-book-invalid-dimension",
+      "screen": "Book invalid dimension",
+      "viewport": "1440x960",
+      "evidence": "docs/evidence/wp11-20261218-integrity/book-invalid-dimension.png",
+      "sha256": "b26c5baaf52b53e0cbd9e22b8deb2156ef5a60d115a3ec54027a987da4f45311",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Review the recorded state, its labels, available actions and visible feedback.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-book-sheet-fit-failure",
+      "screen": "Book nonfit result",
+      "viewport": "1440x960",
+      "evidence": "docs/evidence/wp11-20261218-integrity/book-sheet-fit-failure.png",
+      "sha256": "033c125b608a1630910764e2938609c5f4d95ea902baaad76a39c457825de275",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Review the recorded state, its labels, available actions and visible feedback.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-book-workspace-desktop",
+      "screen": "Prototype Book workspace",
+      "viewport": "1440x960",
+      "evidence": "docs/evidence/wp11-20261218-integrity/book-workspace-desktop.png",
+      "sha256": "b8c0457f0e4faf36dd39d07d933fe064fcf900c9e3fbf1e330395eb36eade96b",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Review the recorded state, its labels, available actions and visible feedback.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-brick-current-readonly-mobile",
+      "screen": "Brick current revision",
+      "viewport": "390x844",
+      "evidence": "docs/evidence/wp11-20261218-integrity/brick-current-readonly-mobile.png",
+      "sha256": "d57932ea67ecc0710a258810e3232e929fcc8b932063f6e5d0ad4522ee14850b",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Review the recorded state, its labels, available actions and visible feedback.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-brick-revision-history",
+      "screen": "Brick history",
+      "viewport": "1280x720",
+      "evidence": "docs/evidence/wp11-20261218-integrity/brick-revision-history.png",
+      "sha256": "d0004e4c6b5f23e26eb501b10f11e97d324d11180be4bd2595169dba3cd6b69b",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Review the recorded state, its labels, available actions and visible feedback.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-brick-workspace-small",
+      "screen": "Prototype Brick workspace",
+      "viewport": "390x844",
+      "evidence": "docs/evidence/wp11-20261218-integrity/brick-workspace-small.png",
+      "sha256": "b18f4a8f63f7cd76a467be86171e63308403b9ec2dcc58ce303f62e594b6ad02",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Review the recorded state, its labels, available actions and visible feedback.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-brick-workspace-tablet",
+      "screen": "Prototype Brick workspace",
+      "viewport": "900x900",
+      "evidence": "docs/evidence/wp11-20261218-integrity/brick-workspace-tablet.png",
+      "sha256": "14bcac7474800dfcc807da81ce9022da26f97bcb45519d9a140cecdc2a304063",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Review the recorded state, its labels, available actions and visible feedback.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-create-project-small",
+      "screen": "Prototype project form",
+      "viewport": "390x844",
+      "evidence": "docs/evidence/wp11-20261218-integrity/create-project-small.png",
+      "sha256": "c8a9f17c53d0fdfebffa63e80dbe8fa6ae7218b7926736fc1a3df6e49ad8a5c0",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Review the recorded state, its labels, available actions and visible feedback.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-dashboard-desktop",
+      "screen": "Prototype dashboard",
+      "viewport": "1440x960",
+      "evidence": "docs/evidence/wp11-20261218-integrity/dashboard-desktop.png",
+      "sha256": "46a6116c42d97ec000093c7997eb30506765e14f2722012e478e1f3069577eab",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Review the recorded state, its labels, available actions and visible feedback.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-dashboard-small",
+      "screen": "Prototype dashboard",
+      "viewport": "390x844",
+      "evidence": "docs/evidence/wp11-20261218-integrity/dashboard-small.png",
+      "sha256": "1c5469aa046109d5d1f13e8a74c823bfa11af1ca4f3b13cf0ab1cf160a35464e",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Review the recorded state, its labels, available actions and visible feedback.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-paper-workspace-desktop",
+      "screen": "Prototype Paper workspace",
+      "viewport": "1440x960",
+      "evidence": "docs/evidence/wp11-20261218-integrity/paper-workspace-desktop.png",
+      "sha256": "45f3cb19ebf8abebb273c5d713b4be33d9eb47065466bc166703cdf4aab8d9d6",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Review the recorded state, its labels, available actions and visible feedback.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-project-detail",
+      "screen": "Project detail",
+      "viewport": "1280x720",
+      "evidence": "docs/evidence/wp11-20261218-integrity/project-detail.png",
+      "sha256": "01fa143a25b9d17df066ce0e4db7c480f26378534170a9a4a23c02c528bb3972",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Review the recorded state, its labels, available actions and visible feedback.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-project-list-page-2",
+      "screen": "Listing continuation",
+      "viewport": "1280x720",
+      "evidence": "docs/evidence/wp11-20261218-integrity/project-list-page-2.png",
+      "sha256": "3e6a40401ea557b615d092fad282176954a7efc64cb0b3870ff35b26c24ace5c",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Review the recorded state, its labels, available actions and visible feedback.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-project-rename-conflict",
+      "screen": "Rename conflict",
+      "viewport": "1440x960",
+      "evidence": "docs/evidence/wp11-20261218-integrity/project-rename-conflict.png",
+      "sha256": "4a71292735846614dc780b07a6a9c9ffd3b8cc84c8b7edea955494378e99b1a5",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Review the recorded state, its labels, available actions and visible feedback.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-project-rename-mobile",
+      "screen": "Rename form",
+      "viewport": "390x844",
+      "evidence": "docs/evidence/wp11-20261218-integrity/project-rename-mobile.png",
+      "sha256": "9704e3f154e6d533b17b21cfd73c418cb04089cbc07e3fc792ead65cdc38d057",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Review the recorded state, its labels, available actions and visible feedback.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-projects-authenticated-empty",
+      "screen": "Empty project listing",
+      "viewport": "1280x720",
+      "evidence": "docs/evidence/wp11-20261218-integrity/projects-authenticated-empty.png",
+      "sha256": "212c1dba72415a57ec6c4279c2ee0f08721e15a937efa32ef36ccdafaa1bcb0a",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Review the recorded state, its labels, available actions and visible feedback.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-auth-1440",
+      "screen": "auth",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-auth-1440.png",
+      "sha256": "52ab21e0d40a43dfcc444102db651ccbdba10be25f8f196a33e28f903a417872",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Sign-in fields have visible labels and reachable actions. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-auth-390",
+      "screen": "auth",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-auth-390.png",
+      "sha256": "6e21e305bdfc6fce42c82ef5fb99109cfa6c37d4be8d5b56e1658278fe9000b2",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Sign-in fields have visible labels and reachable actions. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-auth-900",
+      "screen": "auth",
+      "viewport": {
+        "width": 900,
+        "height": 900
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-auth-900.png",
+      "sha256": "cb9e9fe547952f95660100bc326f9538da4451697ff6adc751b9046468be7f14",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Sign-in fields have visible labels and reachable actions. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-book-entry-1440",
+      "screen": "book-entry",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-book-entry-1440.png",
+      "sha256": "30b0a6293ffdb72328fe0a37706908f6814bd5bf3dde0622164bcd3e75f75dc8",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Studio entry identifies the available calculation workflow and keeps its action reachable. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-book-entry-390",
+      "screen": "book-entry",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-book-entry-390.png",
+      "sha256": "58f0c6f2392e22214a302ca73fefd72a5ed91554ad64ddd9dd6f29642d6323b2",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Studio entry identifies the available calculation workflow and keeps its action reachable. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-book-entry-900",
+      "screen": "book-entry",
+      "viewport": {
+        "width": 900,
+        "height": 900
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-book-entry-900.png",
+      "sha256": "c77ea0ec26e33c327c67cc7d690b9260219c086dc4cfaf5064adc0b766474e60",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Studio entry identifies the available calculation workflow and keeps its action reachable. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-book-export-1440",
+      "screen": "book-export",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-book-export-1440.png",
+      "sha256": "3dcf128b1f38c24ba212f0e16035183e00040f7f71f3a61acc837aeb098ebbf0",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Export preview clearly communicates unavailable or gated actions. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-book-export-390",
+      "screen": "book-export",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-book-export-390.png",
+      "sha256": "42f1e7ef04c3e30527adfc6c4c66faaa85c903cb57ef17d20523561966f2c670",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Export preview clearly communicates unavailable or gated actions. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-book-export-900",
+      "screen": "book-export",
+      "viewport": {
+        "width": 900,
+        "height": 900
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-book-export-900.png",
+      "sha256": "e7e52c14d3105a451f32852ce65232f38ba6fe3df559a26aaced7ef6e7cc1bd0",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Export preview clearly communicates unavailable or gated actions. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-book-instructions-1440",
+      "screen": "book-instructions",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-book-instructions-1440.png",
+      "sha256": "ca76d6ab6d00ebfa46c9ff292707026f901044c0d3b0c2189e666ca194100ac8",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Instruction steps and sample status are readable. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-book-instructions-390",
+      "screen": "book-instructions",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-book-instructions-390.png",
+      "sha256": "f67304751bef6a17123966e3d0d6cbf0c084dc1d3af9f792e33afd88227c92c5",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Instruction steps and sample status are readable. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-book-instructions-900",
+      "screen": "book-instructions",
+      "viewport": {
+        "width": 900,
+        "height": 900
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-book-instructions-900.png",
+      "sha256": "98fcfdc7ba005079334f4187dce5b3bdd253b36880b0a712d36f20a32b303eaf",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Instruction steps and sample status are readable. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-book-materials-1440",
+      "screen": "book-materials",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-book-materials-1440.png",
+      "sha256": "95e6d2e3adc375447404f77fa657c5c322f2aae45ee69c923458f620e30cebf2",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Materials heading, quantities and sample limitations are readable. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-book-materials-390",
+      "screen": "book-materials",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-book-materials-390.png",
+      "sha256": "65609007bf69e6f0cddaca13f0839996873c2b759e5c24694b3e13d11f5e3a7a",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Materials heading, quantities and sample limitations are readable. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-book-materials-900",
+      "screen": "book-materials",
+      "viewport": {
+        "width": 900,
+        "height": 900
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-book-materials-900.png",
+      "sha256": "49e62ee26e3ea3943bb88ebd523a5629c543df3639297ccb711b7f08eb762d65",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Materials heading, quantities and sample limitations are readable. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-book-validation-1440",
+      "screen": "book-validation",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-book-validation-1440.png",
+      "sha256": "72abc31093cab584002eedd23eb3b9c651227626be9a3d63a47bb5cf9cc57adf",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Review findings and their sample status are readable. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-book-validation-390",
+      "screen": "book-validation",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-book-validation-390.png",
+      "sha256": "92e818dae6b9f28afc36696b4b2a4b5b7f90a99a95e1da336aea58f1d68c74f5",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Review findings and their sample status are readable. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-book-validation-900",
+      "screen": "book-validation",
+      "viewport": {
+        "width": 900,
+        "height": 900
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-book-validation-900.png",
+      "sha256": "39fe127e4cb86d1ea88521a922cbc63f44622a30e996c2c277569d201cf13f5c",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Review findings and their sample status are readable. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-book-workspace-1440",
+      "screen": "book-workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-book-workspace-1440.png",
+      "sha256": "70925b17d45f0b8a3db9e0e50e106f21caafd6773e1bc57d42f2c557c16c9ca7",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Sample workspace clearly identifies its illustrative scope and keeps navigation and controls reachable. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-book-workspace-390",
+      "screen": "book-workspace",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-book-workspace-390.png",
+      "sha256": "3aeff2583f2c68da69afbc57ed1181c1092d0e7d5422a5eca3b76fcbb0546a22",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Sample workspace clearly identifies its illustrative scope and keeps navigation and controls reachable. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-book-workspace-900",
+      "screen": "book-workspace",
+      "viewport": {
+        "width": 900,
+        "height": 900
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-book-workspace-900.png",
+      "sha256": "b47281ee67ccfe5f6c615ce6aee71c15fe6ed51f43c8edac4a7dd82b9b426d62",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Sample workspace clearly identifies its illustrative scope and keeps navigation and controls reachable. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-brick-entry-1440",
+      "screen": "brick-entry",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-brick-entry-1440.png",
+      "sha256": "4ae21a94dd1be1623e7c25c2ba94cae21302c6ae2101ab3829da1cdda98eb4a1",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Studio entry identifies the available calculation workflow and keeps its action reachable. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-brick-entry-390",
+      "screen": "brick-entry",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-brick-entry-390.png",
+      "sha256": "e8fea29a4b43dd80a2464204f727d10e81aa85781fcb8885d7072a14fbc598e8",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Studio entry identifies the available calculation workflow and keeps its action reachable. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-brick-entry-900",
+      "screen": "brick-entry",
+      "viewport": {
+        "width": 900,
+        "height": 900
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-brick-entry-900.png",
+      "sha256": "36950318e8dd27dd1afbe37d14d4d834aa244e20becf9cad050aa0b6ebc61906",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Studio entry identifies the available calculation workflow and keeps its action reachable. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-brick-export-1440",
+      "screen": "brick-export",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-brick-export-1440.png",
+      "sha256": "567df04dc8396cf9d8ae0affcdef2a623e71114ddbb7cf82968edb83786b6a02",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Export preview clearly communicates unavailable or gated actions. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-brick-export-390",
+      "screen": "brick-export",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-brick-export-390.png",
+      "sha256": "00db6aafeab9aade985c24a6dc73daf8b6aaf38631e99b2040a9ecd0ced534ad",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Export preview clearly communicates unavailable or gated actions. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-brick-export-900",
+      "screen": "brick-export",
+      "viewport": {
+        "width": 900,
+        "height": 900
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-brick-export-900.png",
+      "sha256": "9e19b99c6ee4846aaaa2961f82bdae06aef9ddd72710c8bb759938423e610e79",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Export preview clearly communicates unavailable or gated actions. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-brick-instructions-1440",
+      "screen": "brick-instructions",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-brick-instructions-1440.png",
+      "sha256": "8a7449756cf964c203d5df4b54a8174aa791a00f6caebb5d974613c542e19d51",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Instruction steps and sample status are readable. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-brick-instructions-390",
+      "screen": "brick-instructions",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-brick-instructions-390.png",
+      "sha256": "c19255e99fbb5f9b6c51d16648f745394289a1ba900c5b065f037ff29142a507",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Instruction steps and sample status are readable. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-brick-instructions-900",
+      "screen": "brick-instructions",
+      "viewport": {
+        "width": 900,
+        "height": 900
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-brick-instructions-900.png",
+      "sha256": "9097ee111d30ae68d41fed5c1be92aa4afa34b097024b9161a0e7427e21c17cd",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Instruction steps and sample status are readable. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-brick-materials-1440",
+      "screen": "brick-materials",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-brick-materials-1440.png",
+      "sha256": "0d0d2078feea2a2de3654f1edf62fdb314c70f6022ccd7cc68e7a86def135efb",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Materials heading, quantities and sample limitations are readable. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-brick-materials-390",
+      "screen": "brick-materials",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-brick-materials-390.png",
+      "sha256": "17afe0f028e2dd785e7b7adc4c7a2dacf75de8d62d9d722ec21515d7201eaad3",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Materials heading, quantities and sample limitations are readable. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-brick-materials-900",
+      "screen": "brick-materials",
+      "viewport": {
+        "width": 900,
+        "height": 900
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-brick-materials-900.png",
+      "sha256": "8fc56f5670dc9d56cbba58b853daf478a9201468fd122213ad7b3a35a690970d",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Materials heading, quantities and sample limitations are readable. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-brick-validation-1440",
+      "screen": "brick-validation",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-brick-validation-1440.png",
+      "sha256": "8d27addb2c9ace9e09ccd142e52f4d7de00f3d38fd63c04be053701319ae07dc",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Review findings and their sample status are readable. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-brick-validation-390",
+      "screen": "brick-validation",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-brick-validation-390.png",
+      "sha256": "03a7ea780593b1c40844dc9d2043dea672db1cd24602b98ea54b097312065b6c",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Review findings and their sample status are readable. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-brick-validation-900",
+      "screen": "brick-validation",
+      "viewport": {
+        "width": 900,
+        "height": 900
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-brick-validation-900.png",
+      "sha256": "18b5312a9338f419accca50c9b85abfa3dc746162816ae35dbecd6a22353341e",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Review findings and their sample status are readable. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-brick-workspace-1440",
+      "screen": "brick-workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-brick-workspace-1440.png",
+      "sha256": "54d51f097759f1befbbe1de41c7674f3d52626962158791b6635a38014eff161",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Sample workspace clearly identifies its illustrative scope and keeps navigation and controls reachable. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-brick-workspace-390",
+      "screen": "brick-workspace",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-brick-workspace-390.png",
+      "sha256": "e549b5dfe906888d4c3847745a9227d66d7f1fb49318f0a6be0dbec8b9396c1a",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Sample workspace clearly identifies its illustrative scope and keeps navigation and controls reachable. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-brick-workspace-900",
+      "screen": "brick-workspace",
+      "viewport": {
+        "width": 900,
+        "height": 900
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-brick-workspace-900.png",
+      "sha256": "d2c6d1396891930bab41865e4cc6ff4329eb21ae10812615963b32f0e4a0fed4",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Sample workspace clearly identifies its illustrative scope and keeps navigation and controls reachable. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-dashboard-1440",
+      "screen": "dashboard",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-dashboard-1440.png",
+      "sha256": "2bb13d05562d1952ada4cb4a2d2711442b684c85d1ff734388ce66951eaa389f",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Project heading, search and creation navigation remain reachable. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-dashboard-390",
+      "screen": "dashboard",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-dashboard-390.png",
+      "sha256": "410dab03fb6d5c7223b41b5c0d0e5dcda8638abd399ddee0746aa1e2c8de99ee",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Project heading, search and creation navigation remain reachable. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-dashboard-900",
+      "screen": "dashboard",
+      "viewport": {
+        "width": 900,
+        "height": 900
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-dashboard-900.png",
+      "sha256": "81029120c7bd9f90efe58cfe9c8fef416a1cbd04e187b05836cdb894be1511a7",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Project heading, search and creation navigation remain reachable. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-new-project-1440",
+      "screen": "new-project",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-new-project-1440.png",
+      "sha256": "b7e835c17facf73428e313ba531b7290b73cd5d3b71a6ddb71b3b91eb9e93783",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Project creation fields and actions fit the viewport. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-new-project-390",
+      "screen": "new-project",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-new-project-390.png",
+      "sha256": "d0051f23af1f383a9792eae37028d0894924d04f5407cbfd924b545e9cd8da0c",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Project creation fields and actions fit the viewport. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-new-project-900",
+      "screen": "new-project",
+      "viewport": {
+        "width": 900,
+        "height": 900
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-new-project-900.png",
+      "sha256": "15294f5e9a28c1c6f9a3564c20ab67a2b2d46675911e204bf5eb09b00ea30367",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Project creation fields and actions fit the viewport. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-paper-export-1440",
+      "screen": "paper-export",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-paper-export-1440.png",
+      "sha256": "02e56c323d261775b418d51e44ad7b26799d7f3df2eb7e550529a0161cdcbd8a",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Export preview clearly communicates unavailable or gated actions. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-paper-export-390",
+      "screen": "paper-export",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-paper-export-390.png",
+      "sha256": "0884661e3b2e4d33073923981c138fe529aa7070d6a28603857d125a48a1ebb3",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Export preview clearly communicates unavailable or gated actions. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-paper-export-900",
+      "screen": "paper-export",
+      "viewport": {
+        "width": 900,
+        "height": 900
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-paper-export-900.png",
+      "sha256": "e08afc97383634cd79a72f3101273cf51a856a655991cf2c323b06a737caa882",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Export preview clearly communicates unavailable or gated actions. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-paper-instructions-1440",
+      "screen": "paper-instructions",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-paper-instructions-1440.png",
+      "sha256": "cb739d4fe98f01a23aae3541c138ed65335afc82fa9f0993debc5c4a6223a2a3",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Instruction steps and sample status are readable. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-paper-instructions-390",
+      "screen": "paper-instructions",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-paper-instructions-390.png",
+      "sha256": "84ec565f7606eef8b63c1c620279e38da869d58274272607079a75f8f2d0bfae",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Instruction steps and sample status are readable. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-paper-instructions-900",
+      "screen": "paper-instructions",
+      "viewport": {
+        "width": 900,
+        "height": 900
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-paper-instructions-900.png",
+      "sha256": "e51ab1b633cd9861c5bdfc9dbf9ee8393fe5be0c2a6873a0bf98a732b151527d",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Instruction steps and sample status are readable. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-paper-materials-1440",
+      "screen": "paper-materials",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-paper-materials-1440.png",
+      "sha256": "3caa5857eecd0e02066a9ae9b1a26e69ac866d13c858f25ca6c1ccbf77be9ba9",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Materials heading, quantities and sample limitations are readable. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-paper-materials-390",
+      "screen": "paper-materials",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-paper-materials-390.png",
+      "sha256": "54d0d27c44c1ae35c8d807b69b6932cb3e392d084a61299f09de931522bcd1c0",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Materials heading, quantities and sample limitations are readable. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-paper-materials-900",
+      "screen": "paper-materials",
+      "viewport": {
+        "width": 900,
+        "height": 900
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-paper-materials-900.png",
+      "sha256": "b05fbf5b831dc742dee1438479b4cca1361e7fc0bc572e793c1b0250ae5ac576",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Materials heading, quantities and sample limitations are readable. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-paper-validation-1440",
+      "screen": "paper-validation",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-paper-validation-1440.png",
+      "sha256": "565a69f7f77b10f345d17c66794694885df22862ec97aba50fbdf2054664b01e",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Review findings and their sample status are readable. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-paper-validation-390",
+      "screen": "paper-validation",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-paper-validation-390.png",
+      "sha256": "7b38e1ef21b95d55b28b44c1b47042fb45e84bea8ae10d325ebaebba7a5629ef",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Review findings and their sample status are readable. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-paper-validation-900",
+      "screen": "paper-validation",
+      "viewport": {
+        "width": 900,
+        "height": 900
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-paper-validation-900.png",
+      "sha256": "83974094c8cb0880e3d28b8aba7809334754c3d6b97dbaf669e744cc547962ca",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Review findings and their sample status are readable. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-paper-workspace-1440",
+      "screen": "paper-workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-paper-workspace-1440.png",
+      "sha256": "45f3cb19ebf8abebb273c5d713b4be33d9eb47065466bc166703cdf4aab8d9d6",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Sample workspace clearly identifies its illustrative scope and keeps navigation and controls reachable. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-paper-workspace-390",
+      "screen": "paper-workspace",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-paper-workspace-390.png",
+      "sha256": "a65eb36b9383d5f540e1658c1d88d80a0d85fac8df3f5bf5ab02cd9a7d8e67b6",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Sample workspace clearly identifies its illustrative scope and keeps navigation and controls reachable. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "archive-matrix-paper-workspace-900",
+      "screen": "paper-workspace",
+      "viewport": {
+        "width": 900,
+        "height": 900
+      },
+      "evidence": "docs/evidence/wp11-20261218-integrity/matrix-paper-workspace-900.png",
+      "sha256": "7b81909852a259b4f2efbbc54205e61b82af5c995b5f659e1e5ddb840697d5eb",
+      "sourceIdentity": "source-set-sha256:554ca850bf977540aa699ffe04b9d8f3d81aa84bd76da3cd11e03dd3413ae44d",
+      "scope": "historical capture; matrix viewport inferred from filename where metadata is malformed",
+      "expected": "Sample workspace clearly identifies its illustrative scope and keeps navigation and controls reachable. The main landmark remains visible without horizontal overflow.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "current-brick-caption-390",
+      "screen": "Brick sample caption",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "evidence": "docs/evidence/acceptance-gates-20261219/brick-caption/brick-caption-390.png",
+      "sha256": "f1c14b4bfeeca26629fae89f41b85948d49c13e0c197519e4357dbee54fdb7d8",
+      "scope": "current prototype capture",
+      "sourceIdentity": "source-set-sha256:6f40ab1a7f28befeb49164a4ef0784d45b6c6329d3a91423c238a4257575802f",
+      "expected": "Caption is readable and does not overlap canvas controls.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "current-brick-caption-900",
+      "screen": "Brick sample caption",
+      "viewport": {
+        "width": 900,
+        "height": 900
+      },
+      "evidence": "docs/evidence/acceptance-gates-20261219/brick-caption/brick-caption-900.png",
+      "sha256": "845cb8686786ea2b5fe713953b568454403f29aa61ea5334dd45da11b4588976",
+      "scope": "current prototype capture",
+      "sourceIdentity": "source-set-sha256:6f40ab1a7f28befeb49164a4ef0784d45b6c6329d3a91423c238a4257575802f",
+      "expected": "Caption is readable and does not overlap canvas controls.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "current-brick-caption-1440",
+      "screen": "Brick sample caption",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "evidence": "docs/evidence/acceptance-gates-20261219/brick-caption/brick-caption-1440.png",
+      "sha256": "f93a1be16221672307e33d9560d835bf777821168121d0f1dd453c2976be4efd",
+      "scope": "current prototype capture",
+      "sourceIdentity": "source-set-sha256:6f40ab1a7f28befeb49164a4ef0784d45b6c6329d3a91423c238a4257575802f",
+      "expected": "Caption is readable and does not overlap canvas controls.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "workflow-account",
+      "screen": "account",
+      "viewport": "as specified by test",
+      "evidence": "frontend/tests/auth-flow.spec.ts",
+      "sha256": "dca57a9dfff31fa91dcef062ade74cf51587f5529daf1abd4f4eb15ffc585c0c",
+      "scope": "test source; execution evidence in campaign regression record",
+      "expected": "Registration, verification, reset and session navigation remain usable.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "workflow-projects",
+      "screen": "projects",
+      "viewport": "as specified by test",
+      "evidence": "frontend/tests/brick-calculation.spec.ts",
+      "sha256": "0dd04f8a342c58812545dbbcc587d326e8c887b9bdbe32fbd431edd76591906e",
+      "scope": "test source; execution evidence in campaign regression record",
+      "expected": "Owner-scoped listing, detail and rename give clear feedback.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "workflow-book",
+      "screen": "book",
+      "viewport": "as specified by test",
+      "evidence": "frontend/tests/book-calculation.spec.ts",
+      "sha256": "10936b73020de20717c83246bd0b92e0bfa7e9fe15639bb51757d3b24e2cda9a",
+      "scope": "test source; execution evidence in campaign regression record",
+      "expected": "Both bindings support save, reopen, validation and export.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "workflow-brick",
+      "screen": "brick",
+      "viewport": "as specified by test",
+      "evidence": "frontend/tests/brick-calculation.spec.ts",
+      "sha256": "0dd04f8a342c58812545dbbcc587d326e8c887b9bdbe32fbd431edd76591906e",
+      "scope": "test source; execution evidence in campaign regression record",
+      "expected": "Catalogue, editing, read-only history and current export remain clear.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "workflow-keyboard",
+      "screen": "keyboard",
+      "viewport": "as specified by test",
+      "evidence": "frontend/tests/prototype.spec.ts",
+      "sha256": "bff5f89c26763333e335a930d840fdd66e086e076a77f5ec05526c94257c593f",
+      "scope": "test source; execution evidence in campaign regression record",
+      "expected": "Keyboard focus is visible and returns to the initiating control.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "workflow-accessibility",
+      "screen": "accessibility",
+      "viewport": "as specified by test",
+      "evidence": "frontend/tests/accessibility.spec.ts",
+      "sha256": "593d7609c09a721bb6bc1a48b357566335b3d94c1e55e3bb69552a6ee9e92317",
+      "scope": "test source; execution evidence in campaign regression record",
+      "expected": "Automated accessibility checks pass on covered routes.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    },
+    {
+      "id": "workflow-paper",
+      "screen": "paper",
+      "viewport": "as specified by test",
+      "evidence": "frontend/tests/paper-disposable-api.spec.ts",
+      "sha256": "4769c907a052bf2429f8df926e892b1ab502b025d16248799edfaa4db1917085",
+      "scope": "test source; execution evidence in campaign regression record",
+      "expected": "Disposable HTTP behavior is verified; general Paper workspace remains gated.",
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "notes": null
+    }
+  ]
+}

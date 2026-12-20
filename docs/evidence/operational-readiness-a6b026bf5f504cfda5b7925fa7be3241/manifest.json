@@ -1,0 +1,422 @@
+{
+  "schemaVersion": 2,
+  "scope": "local-disposable",
+  "runId": "a6b026bf5f504cfda5b7925fa7be3241",
+  "sourceIdentity": "source-set-sha256:06871fe67a926b1bedd330cd9ccd926c040dfdf3e8944b0c74e879ad4cb812ff",
+  "createdAt": "2026-12-19T18:30:18.221382+00:00",
+  "runRecord": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/campaign-run.json",
+  "artifacts": [
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/blocker-inventory.json",
+      "sha256": "53d381fa099c32a6233ccd2b48cacac78d1374f485d4e11dac6e479abff0d05a"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/campaign-run.json",
+      "sha256": "ecc356658c148148a626447705d3bc38b2f8dbe0db404a1e6028792f1c2a655d"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/cleanup-report.json",
+      "sha256": "e8df184af20938e3aa16b8046f21ef5710d46e00ae9491b3296f8f078d7f9f51"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/cleanup.log",
+      "sha256": "fc38b30e230914a520b2b33df0abdcda85d4e2086f240f57fe89067cef725b1a"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/decision-requests.json",
+      "sha256": "b8b4a1c643a04ea1d6afac8418e86df5ffe54a73f5b79fed7582c73833255137"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/environment.json",
+      "sha256": "cd1b6e90028cdf2e91a4d0e5f372a2ab9805f6e878172d234c7b8e7e99d2fa75"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/evaluation/evaluation.json",
+      "sha256": "8b0b676cb35d7842d59fe96b38c55011d1b41db46619a1bb1b0638fb735cdc4a"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/evaluation/evaluation.md",
+      "sha256": "8ffae976bd396bb49bb7f93bb6aec9efbeccf6f55b05bc3a27213f3e658d7f2d"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/local-evidence.json",
+      "sha256": "50fd3104ba1ea58f9bd176ebae5cf50e90d9d800534ab86b1ad76dddb0f06e5f"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/operations-report.json",
+      "sha256": "8b959796fd897ab2cac1f7934865f72a5c74df43c7f49b5955b0e68fe402f862"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/operations.log",
+      "sha256": "ca31721b8b8c4f0989352a770b2ef9260391181fe3a0ab7fff985e79b4ff87c3"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/paper-history.json",
+      "sha256": "583ae4866aa3379f8f7e4bb2401e61182c371f73bfdd179b526be20645d87c10"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/preflight.log",
+      "sha256": "cae8ec67a4d2afbcf1d7c57b317677dfc9d308e50d47271b5c09b0e2e558efa4"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/regression-run.json",
+      "sha256": "89e7a41c1f894bf26f5c2b56fcb0edcbee10924477212a5e47534f87969f03b6"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/regression.log",
+      "sha256": "ff5171893da4594464cd3963df3f1ebb5e7da009c000c45c3cdd2dc8681606ae"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/requirements.json",
+      "sha256": "b30620c5a350aa34bd2d7fd0bd390b2a8a28262984b11008d23c6daeafcb2e5a"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/resource-raw.log",
+      "sha256": "e3ba4349196ec107a1d0557d9f89f879923e8823538a785c9e0e2b90cd470d3b"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/resource-run.json",
+      "sha256": "e3a830c59b3a5433d6d52a1077fc7061d6ba1d8fda49901754cda30f700b2dcb"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/resource-summary.json",
+      "sha256": "d5c5d51503bbb0ed30f267ce2c3a71503070f87516e55beb530f499b9629674e"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/resources.log",
+      "sha256": "85461d8d8d6856838becb16cb2852a24a61fe66c45723a42b5719985ebce1ed1"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/validator-report.json",
+      "sha256": "a55a04dbc060aeb18a9536db4a0600f09568ab91d3ca14485b17bd55cdf0fdb4"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/validators.log",
+      "sha256": "5cec776ff9fdf508df799be6fc625ad26e746a6fa87cab6ebd3f01b317f1a06c"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/auth-1440.png",
+      "sha256": "52ab21e0d40a43dfcc444102db651ccbdba10be25f8f196a33e28f903a417872"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/auth-390.png",
+      "sha256": "6e21e305bdfc6fce42c82ef5fb99109cfa6c37d4be8d5b56e1658278fe9000b2"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/auth-900.png",
+      "sha256": "cb9e9fe547952f95660100bc326f9538da4451697ff6adc751b9046468be7f14"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/auth-reset-mobile.png",
+      "sha256": "07db221d688a3a459a7979dbdc3f76d617cde485b496318c9a98455d7cc89355"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/auth-sign-in-mobile.png",
+      "sha256": "6e21e305bdfc6fce42c82ef5fb99109cfa6c37d4be8d5b56e1658278fe9000b2"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/auth-verify-mobile.png",
+      "sha256": "07c1d6038ac36cdf1feb50dc78ba51156363adb689205d33fbf1e220fd5bcbc9"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/book-calculation-390.png",
+      "sha256": "6d3aa200061c816c906cc2e368b6e823f9472ee8f4dad11ec3b053e3d19e1789"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/book-calculation-900.png",
+      "sha256": "0151450d1516eb6d1a6e3911f006516c23b74e85a84a621385742996e0301829"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/book-calculation-results.png",
+      "sha256": "c2960908e9a3fa80900bbe934b402534e3fa85053e3a30ec1c1d6e6cff1b20ea"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/book-entry-1440.png",
+      "sha256": "f7f60949a0b4ac1252c80db3d45c197d420f856c5371f4e2deac3522637e7fa5"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/book-entry-390.png",
+      "sha256": "c66a2375affd89212092168a0c1978c4495e0a4d5a9dc31750656eabe85c6bc5"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/book-entry-900.png",
+      "sha256": "5824047b70003303e75aba5f4c5aa6650f1bbd100e23496e670f772601ae0085"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/book-export-1440.png",
+      "sha256": "3dcf128b1f38c24ba212f0e16035183e00040f7f71f3a61acc837aeb098ebbf0"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/book-export-390.png",
+      "sha256": "42f1e7ef04c3e30527adfc6c4c66faaa85c903cb57ef17d20523561966f2c670"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/book-export-900.png",
+      "sha256": "e7e52c14d3105a451f32852ce65232f38ba6fe3df559a26aaced7ef6e7cc1bd0"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/book-instructions-1440.png",
+      "sha256": "ca76d6ab6d00ebfa46c9ff292707026f901044c0d3b0c2189e666ca194100ac8"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/book-instructions-390.png",
+      "sha256": "f67304751bef6a17123966e3d0d6cbf0c084dc1d3af9f792e33afd88227c92c5"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/book-instructions-900.png",
+      "sha256": "98fcfdc7ba005079334f4187dce5b3bdd253b36880b0a712d36f20a32b303eaf"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/book-invalid-dimension.png",
+      "sha256": "9d5f9b816891a5622246c757fe46854c0a6f6dafd071d259439a539392e63ba6"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/book-materials-1440.png",
+      "sha256": "95e6d2e3adc375447404f77fa657c5c322f2aae45ee69c923458f620e30cebf2"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/book-materials-390.png",
+      "sha256": "65609007bf69e6f0cddaca13f0839996873c2b759e5c24694b3e13d11f5e3a7a"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/book-materials-900.png",
+      "sha256": "49e62ee26e3ea3943bb88ebd523a5629c543df3639297ccb711b7f08eb762d65"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/book-sheet-fit-failure.png",
+      "sha256": "60f4a79dd5fe542aad902628424c62457fd88f40f96149553363e13101565402"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/book-validation-1440.png",
+      "sha256": "72abc31093cab584002eedd23eb3b9c651227626be9a3d63a47bb5cf9cc57adf"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/book-validation-390.png",
+      "sha256": "92e818dae6b9f28afc36696b4b2a4b5b7f90a99a95e1da336aea58f1d68c74f5"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/book-validation-900.png",
+      "sha256": "39fe127e4cb86d1ea88521a922cbc63f44622a30e996c2c277569d201cf13f5c"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/book-workspace-1440.png",
+      "sha256": "70925b17d45f0b8a3db9e0e50e106f21caafd6773e1bc57d42f2c557c16c9ca7"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/book-workspace-390.png",
+      "sha256": "3aeff2583f2c68da69afbc57ed1181c1092d0e7d5422a5eca3b76fcbb0546a22"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/book-workspace-900.png",
+      "sha256": "b47281ee67ccfe5f6c615ce6aee71c15fe6ed51f43c8edac4a7dd82b9b426d62"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/brick-current-readonly-mobile.png",
+      "sha256": "d49153a9027ff542a6f6b80182f042c372ecff2925273faa7ba891d76227e568"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/brick-entry-1440.png",
+      "sha256": "66cc72a349f76c6f1e8ee5df54993d0494e17b32ae241d10e34c7b6f56a4486c"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/brick-entry-390.png",
+      "sha256": "acdd2195b0ac93e7bf8a66e89e2ad6bd00f8f28fb642b45b973e4fcb16a460d2"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/brick-entry-900.png",
+      "sha256": "5dc9daad9f41b8bbd76952fbad44b072780fe47658bd870c3b413312897c4082"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/brick-export-1440.png",
+      "sha256": "567df04dc8396cf9d8ae0affcdef2a623e71114ddbb7cf82968edb83786b6a02"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/brick-export-390.png",
+      "sha256": "00db6aafeab9aade985c24a6dc73daf8b6aaf38631e99b2040a9ecd0ced534ad"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/brick-export-900.png",
+      "sha256": "9e19b99c6ee4846aaaa2961f82bdae06aef9ddd72710c8bb759938423e610e79"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/brick-instructions-1440.png",
+      "sha256": "8a7449756cf964c203d5df4b54a8174aa791a00f6caebb5d974613c542e19d51"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/brick-instructions-390.png",
+      "sha256": "c19255e99fbb5f9b6c51d16648f745394289a1ba900c5b065f037ff29142a507"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/brick-instructions-900.png",
+      "sha256": "9097ee111d30ae68d41fed5c1be92aa4afa34b097024b9161a0e7427e21c17cd"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/brick-materials-1440.png",
+      "sha256": "0d0d2078feea2a2de3654f1edf62fdb314c70f6022ccd7cc68e7a86def135efb"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/brick-materials-390.png",
+      "sha256": "17afe0f028e2dd785e7b7adc4c7a2dacf75de8d62d9d722ec21515d7201eaad3"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/brick-materials-900.png",
+      "sha256": "8fc56f5670dc9d56cbba58b853daf478a9201468fd122213ad7b3a35a690970d"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/brick-revision-history.png",
+      "sha256": "923fe66a687a879e35916fa92424fdd689f4f14d2ee3b7dc241657ced828f795"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/brick-validation-1440.png",
+      "sha256": "8d27addb2c9ace9e09ccd142e52f4d7de00f3d38fd63c04be053701319ae07dc"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/brick-validation-390.png",
+      "sha256": "03a7ea780593b1c40844dc9d2043dea672db1cd24602b98ea54b097312065b6c"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/brick-validation-900.png",
+      "sha256": "18b5312a9338f419accca50c9b85abfa3dc746162816ae35dbecd6a22353341e"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/brick-workspace-1440.png",
+      "sha256": "f93a1be16221672307e33d9560d835bf777821168121d0f1dd453c2976be4efd"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/brick-workspace-390.png",
+      "sha256": "f1c14b4bfeeca26629fae89f41b85948d49c13e0c197519e4357dbee54fdb7d8"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/brick-workspace-900.png",
+      "sha256": "845cb8686786ea2b5fe713953b568454403f29aa61ea5334dd45da11b4588976"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/dashboard-1440.png",
+      "sha256": "2bb13d05562d1952ada4cb4a2d2711442b684c85d1ff734388ce66951eaa389f"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/dashboard-390.png",
+      "sha256": "410dab03fb6d5c7223b41b5c0d0e5dcda8638abd399ddee0746aa1e2c8de99ee"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/dashboard-900.png",
+      "sha256": "81029120c7bd9f90efe58cfe9c8fef416a1cbd04e187b05836cdb894be1511a7"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/new-project-1440.png",
+      "sha256": "b7e835c17facf73428e313ba531b7290b73cd5d3b71a6ddb71b3b91eb9e93783"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/new-project-390.png",
+      "sha256": "d0051f23af1f383a9792eae37028d0894924d04f5407cbfd924b545e9cd8da0c"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/new-project-900.png",
+      "sha256": "15294f5e9a28c1c6f9a3564c20ab67a2b2d46675911e204bf5eb09b00ea30367"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/paper-export-1440.png",
+      "sha256": "02e56c323d261775b418d51e44ad7b26799d7f3df2eb7e550529a0161cdcbd8a"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/paper-export-390.png",
+      "sha256": "0884661e3b2e4d33073923981c138fe529aa7070d6a28603857d125a48a1ebb3"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/paper-export-900.png",
+      "sha256": "e08afc97383634cd79a72f3101273cf51a856a655991cf2c323b06a737caa882"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/paper-instructions-1440.png",
+      "sha256": "cb739d4fe98f01a23aae3541c138ed65335afc82fa9f0993debc5c4a6223a2a3"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/paper-instructions-390.png",
+      "sha256": "84ec565f7606eef8b63c1c620279e38da869d58274272607079a75f8f2d0bfae"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/paper-instructions-900.png",
+      "sha256": "e51ab1b633cd9861c5bdfc9dbf9ee8393fe5be0c2a6873a0bf98a732b151527d"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/paper-materials-1440.png",
+      "sha256": "3caa5857eecd0e02066a9ae9b1a26e69ac866d13c858f25ca6c1ccbf77be9ba9"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/paper-materials-390.png",
+      "sha256": "54d0d27c44c1ae35c8d807b69b6932cb3e392d084a61299f09de931522bcd1c0"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/paper-materials-900.png",
+      "sha256": "b05fbf5b831dc742dee1438479b4cca1361e7fc0bc572e793c1b0250ae5ac576"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/paper-validation-1440.png",
+      "sha256": "565a69f7f77b10f345d17c66794694885df22862ec97aba50fbdf2054664b01e"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/paper-validation-390.png",
+      "sha256": "7b38e1ef21b95d55b28b44c1b47042fb45e84bea8ae10d325ebaebba7a5629ef"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/paper-validation-900.png",
+      "sha256": "83974094c8cb0880e3d28b8aba7809334754c3d6b97dbaf669e744cc547962ca"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/paper-workspace-1440.png",
+      "sha256": "45f3cb19ebf8abebb273c5d713b4be33d9eb47065466bc166703cdf4aab8d9d6"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/paper-workspace-390.png",
+      "sha256": "a65eb36b9383d5f540e1658c1d88d80a0d85fac8df3f5bf5ab02cd9a7d8e67b6"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/paper-workspace-900.png",
+      "sha256": "7b81909852a259b4f2efbbc54205e61b82af5c995b5f659e1e5ddb840697d5eb"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/project-detail-390.png",
+      "sha256": "7fa6ac5364b2cb0ea410b12f227ef598f88377ea4a277df109ee386d154aecd5"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/project-detail-900.png",
+      "sha256": "c14c171a537ee0800ba222d07d4e67f2e024c09be35a59b57845d25b3755ac27"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/project-detail.png",
+      "sha256": "9eaa4e771890efb6d5190af2645d0a86a0641132668fdcfc52775adf4884fa39"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/project-list-page-2-390.png",
+      "sha256": "a08a67f0d67322ce5c28eee248e3a161e1eca40a3f7f9c0228b8a9202d5be144"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/project-list-page-2-900.png",
+      "sha256": "37089179d800c85bf9d9f4a301dd3fff350ae5c6a041b0062172af7f2fa17881"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/project-list-page-2.png",
+      "sha256": "57ae03a90d6080e56bba50057274c3bca2b0834b0351ca62f784a2106480434a"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/project-rename-conflict.png",
+      "sha256": "fcfe497907760f079ad73632c7d6e419bdbebff452e1b5d3e4d86719e31f61bb"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/project-rename-mobile.png",
+      "sha256": "055a13cf042a38ce594ea23eb660a5673f42616efa96f4ef2915f3ab24affd1a"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/projects-authenticated-empty.png",
+      "sha256": "460f198f79c4bcb62f80e48b033dffa7b5c6a65cace72d9b919e58a363781610"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual/report.json",
+      "sha256": "38cf81dd3fa48a16b551cd90535b1348bdbc40a1ba7bba00a292b0ad097d6e2f"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-a6b026bf5f504cfda5b7925fa7be3241/visual.log",
+      "sha256": "16cff5f695f39e8713bcadd088c25c8db9bc2d7fbfcff1d89f8d2bc88dd6d16d"
+    }
+  ]
+}

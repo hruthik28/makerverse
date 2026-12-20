@@ -1,0 +1,1987 @@
+[
+  {
+    "id": "CVE-2024-10524",
+    "severity": "LOW",
+    "package": "pkg:deb/ubuntu/wget@1.21.2-2ubuntu1.5?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": "<1.21.2-2ubuntu1.6",
+    "fixed": "1.21.2-2ubuntu1.6",
+    "locations": [
+      "/usr/share/doc/wget/copyright",
+      "/var/lib/dpkg/info/wget.conffiles",
+      "/var/lib/dpkg/info/wget.list",
+      "/var/lib/dpkg/info/wget.md5sums",
+      "/var/lib/dpkg/status",
+      "/etc/wgetrc"
+    ],
+    "scope": "runtime",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2024-56433",
+    "severity": "LOW",
+    "package": "pkg:deb/ubuntu/shadow@1%3A4.8.1-2ubuntu2.3?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/login/copyright",
+      "/usr/share/doc/passwd/copyright",
+      "/var/lib/dpkg/info/login.conffiles",
+      "/var/lib/dpkg/info/login.list",
+      "/var/lib/dpkg/info/login.md5sums",
+      "/var/lib/dpkg/info/login.postinst",
+      "/var/lib/dpkg/info/login.postrm",
+      "/var/lib/dpkg/info/login.preinst",
+      "/var/lib/dpkg/info/login.prerm",
+      "/var/lib/dpkg/info/passwd.conffiles",
+      "/var/lib/dpkg/info/passwd.list",
+      "/var/lib/dpkg/info/passwd.md5sums",
+      "/var/lib/dpkg/info/passwd.postinst",
+      "/var/lib/dpkg/info/passwd.postrm",
+      "/var/lib/dpkg/info/passwd.preinst",
+      "/var/lib/dpkg/info/passwd.prerm",
+      "/var/lib/dpkg/status",
+      "/etc/default/useradd",
+      "/etc/login.defs",
+      "/etc/pam.d/chfn",
+      "/etc/pam.d/chpasswd",
+      "/etc/pam.d/chsh",
+      "/etc/pam.d/login",
+      "/etc/pam.d/newusers",
+      "/etc/pam.d/passwd"
+    ],
+    "scope": "runtime",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-16599",
+    "severity": "LOW",
+    "package": "pkg:deb/ubuntu/wget@1.21.2-2ubuntu1.5?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": "<1.21.2-2ubuntu1.6",
+    "fixed": "1.21.2-2ubuntu1.6",
+    "locations": [
+      "/usr/share/doc/wget/copyright",
+      "/var/lib/dpkg/info/wget.conffiles",
+      "/var/lib/dpkg/info/wget.list",
+      "/var/lib/dpkg/info/wget.md5sums",
+      "/var/lib/dpkg/status",
+      "/etc/wgetrc"
+    ],
+    "scope": "runtime",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-8926",
+    "severity": "LOW",
+    "package": "pkg:deb/ubuntu/curl@7.81.0-1ubuntu1.30?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": "<7.81.0-1ubuntu1.32",
+    "fixed": "7.81.0-1ubuntu1.32",
+    "locations": [
+      "/usr/share/doc/curl/copyright",
+      "/usr/share/doc/libcurl4/copyright",
+      "/var/lib/dpkg/info/curl.list",
+      "/var/lib/dpkg/info/curl.md5sums",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "runtime",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-40228",
+    "severity": "LOW",
+    "package": "pkg:deb/ubuntu/systemd@249.11-0ubuntu3.23?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/libsystemd0/copyright",
+      "/usr/share/doc/libudev1/copyright",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "runtime",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2022-27943",
+    "severity": "LOW",
+    "package": "pkg:deb/ubuntu/gcc-12@12.3.0-1ubuntu1~22.04.5?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/gcc-12-base/copyright",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "runtime",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2022-41409",
+    "severity": "LOW",
+    "package": "pkg:deb/ubuntu/pcre2@10.39-3ubuntu0.2?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/libpcre2-8-0/copyright",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "runtime",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-102473",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/dash@0.5.11%2Bgit20210903%2B057cd650a4ed-3build1?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/dash/copyright",
+      "/var/lib/dpkg/info/dash.config",
+      "/var/lib/dpkg/info/dash.list",
+      "/var/lib/dpkg/info/dash.md5sums",
+      "/var/lib/dpkg/info/dash.postinst",
+      "/var/lib/dpkg/info/dash.postrm",
+      "/var/lib/dpkg/info/dash.prerm",
+      "/var/lib/dpkg/info/dash.templates",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "runtime",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-102474",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/dash@0.5.11%2Bgit20210903%2B057cd650a4ed-3build1?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/dash/copyright",
+      "/var/lib/dpkg/info/dash.config",
+      "/var/lib/dpkg/info/dash.list",
+      "/var/lib/dpkg/info/dash.md5sums",
+      "/var/lib/dpkg/info/dash.postinst",
+      "/var/lib/dpkg/info/dash.postrm",
+      "/var/lib/dpkg/info/dash.prerm",
+      "/var/lib/dpkg/info/dash.templates",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "runtime",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-104357",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/libtirpc@1.3.2-2ubuntu0.1?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/libtirpc-common/copyright",
+      "/usr/share/doc/libtirpc3/copyright",
+      "/var/lib/dpkg/info/libtirpc-common.conffiles",
+      "/var/lib/dpkg/info/libtirpc-common.list",
+      "/var/lib/dpkg/info/libtirpc-common.md5sums",
+      "/var/lib/dpkg/status",
+      "/etc/netconfig"
+    ],
+    "scope": "runtime",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-111951",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/curl@7.81.0-1ubuntu1.30?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": "<7.81.0-1ubuntu1.32",
+    "fixed": "7.81.0-1ubuntu1.32",
+    "locations": [
+      "/usr/share/doc/curl/copyright",
+      "/usr/share/doc/libcurl4/copyright",
+      "/var/lib/dpkg/info/curl.list",
+      "/var/lib/dpkg/info/curl.md5sums",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "runtime",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-112060",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/rtmpdump@2.4%2B20151223.gitfa8646d.1-2build4?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/librtmp1/copyright",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "runtime",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-112061",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/rtmpdump@2.4%2B20151223.gitfa8646d.1-2build4?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/librtmp1/copyright",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "runtime",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-121481",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/openssl@3.0.2-0ubuntu1.31?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/libssl3/copyright",
+      "/var/lib/dpkg/info/openssl.conffiles",
+      "/var/lib/dpkg/info/openssl.list",
+      "/var/lib/dpkg/info/openssl.md5sums",
+      "/var/lib/dpkg/info/openssl.postinst",
+      "/var/lib/dpkg/status",
+      "/etc/ssl/openssl.cnf"
+    ],
+    "scope": "runtime",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-121757",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/glibc@2.35-0ubuntu3.19?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/libc-bin/copyright",
+      "/usr/share/doc/libc6/copyright",
+      "/usr/share/doc/locales/copyright",
+      "/var/lib/dpkg/info/libc-bin.conffiles",
+      "/var/lib/dpkg/info/libc-bin.list",
+      "/var/lib/dpkg/info/libc-bin.md5sums",
+      "/var/lib/dpkg/info/libc-bin.postinst",
+      "/var/lib/dpkg/info/libc-bin.triggers",
+      "/var/lib/dpkg/info/locales.conffiles",
+      "/var/lib/dpkg/info/locales.config",
+      "/var/lib/dpkg/info/locales.list",
+      "/var/lib/dpkg/info/locales.md5sums",
+      "/var/lib/dpkg/info/locales.postinst",
+      "/var/lib/dpkg/info/locales.postrm",
+      "/var/lib/dpkg/info/locales.prerm",
+      "/var/lib/dpkg/info/locales.templates",
+      "/var/lib/dpkg/status",
+      "/etc/bindresvport.blacklist",
+      "/etc/gai.conf",
+      "/etc/ld.so.conf",
+      "/etc/ld.so.conf.d/libc.conf",
+      "/etc/ld.so.conf.d/x86_64-linux-gnu.conf",
+      "/etc/locale.alias"
+    ],
+    "scope": "runtime",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-125700",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/curl@7.81.0-1ubuntu1.30?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": "<7.81.0-1ubuntu1.32",
+    "fixed": "7.81.0-1ubuntu1.32",
+    "locations": [
+      "/usr/share/doc/curl/copyright",
+      "/usr/share/doc/libcurl4/copyright",
+      "/var/lib/dpkg/info/curl.list",
+      "/var/lib/dpkg/info/curl.md5sums",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "runtime",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-131917",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/krb5@1.19.2-2ubuntu0.12?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/libgssapi-krb5-2/copyright",
+      "/usr/share/doc/libk5crypto3/copyright",
+      "/usr/share/doc/libkrb5-3/copyright",
+      "/usr/share/doc/libkrb5support0/copyright",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "runtime",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-131918",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/krb5@1.19.2-2ubuntu0.12?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/libgssapi-krb5-2/copyright",
+      "/usr/share/doc/libk5crypto3/copyright",
+      "/usr/share/doc/libkrb5-3/copyright",
+      "/usr/share/doc/libkrb5support0/copyright",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "runtime",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-137717",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/krb5@1.19.2-2ubuntu0.12?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/libgssapi-krb5-2/copyright",
+      "/usr/share/doc/libk5crypto3/copyright",
+      "/usr/share/doc/libkrb5-3/copyright",
+      "/usr/share/doc/libkrb5support0/copyright",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "runtime",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-138338",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/krb5@1.19.2-2ubuntu0.12?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/libgssapi-krb5-2/copyright",
+      "/usr/share/doc/libk5crypto3/copyright",
+      "/usr/share/doc/libkrb5-3/copyright",
+      "/usr/share/doc/libkrb5support0/copyright",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "runtime",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-139841",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/perl@5.34.0-3ubuntu1.11?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": "<5.34.0-3ubuntu1.13",
+    "fixed": "5.34.0-3ubuntu1.13",
+    "locations": [
+      "/usr/share/doc/perl-base/copyright",
+      "/var/lib/dpkg/info/perl-base.list",
+      "/var/lib/dpkg/info/perl-base.md5sums",
+      "/var/lib/dpkg/info/perl-base.postinst",
+      "/var/lib/dpkg/info/perl-base.postrm",
+      "/var/lib/dpkg/info/perl-base.preinst",
+      "/var/lib/dpkg/info/perl-base.prerm",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "runtime",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-139842",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/perl@5.34.0-3ubuntu1.11?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": "<5.34.0-3ubuntu1.13",
+    "fixed": "5.34.0-3ubuntu1.13",
+    "locations": [
+      "/usr/share/doc/perl-base/copyright",
+      "/var/lib/dpkg/info/perl-base.list",
+      "/var/lib/dpkg/info/perl-base.md5sums",
+      "/var/lib/dpkg/info/perl-base.postinst",
+      "/var/lib/dpkg/info/perl-base.postrm",
+      "/var/lib/dpkg/info/perl-base.preinst",
+      "/var/lib/dpkg/info/perl-base.prerm",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "runtime",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-139843",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/perl@5.34.0-3ubuntu1.11?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": "<5.34.0-3ubuntu1.13",
+    "fixed": "5.34.0-3ubuntu1.13",
+    "locations": [
+      "/usr/share/doc/perl-base/copyright",
+      "/var/lib/dpkg/info/perl-base.list",
+      "/var/lib/dpkg/info/perl-base.md5sums",
+      "/var/lib/dpkg/info/perl-base.postinst",
+      "/var/lib/dpkg/info/perl-base.postrm",
+      "/var/lib/dpkg/info/perl-base.preinst",
+      "/var/lib/dpkg/info/perl-base.prerm",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "runtime",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-139845",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/perl@5.34.0-3ubuntu1.11?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": "<5.34.0-3ubuntu1.13",
+    "fixed": "5.34.0-3ubuntu1.13",
+    "locations": [
+      "/usr/share/doc/perl-base/copyright",
+      "/var/lib/dpkg/info/perl-base.list",
+      "/var/lib/dpkg/info/perl-base.md5sums",
+      "/var/lib/dpkg/info/perl-base.postinst",
+      "/var/lib/dpkg/info/perl-base.postrm",
+      "/var/lib/dpkg/info/perl-base.preinst",
+      "/var/lib/dpkg/info/perl-base.prerm",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "runtime",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-141999",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/libtirpc@1.3.2-2ubuntu0.1?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/libtirpc-common/copyright",
+      "/usr/share/doc/libtirpc3/copyright",
+      "/var/lib/dpkg/info/libtirpc-common.conffiles",
+      "/var/lib/dpkg/info/libtirpc-common.list",
+      "/var/lib/dpkg/info/libtirpc-common.md5sums",
+      "/var/lib/dpkg/status",
+      "/etc/netconfig"
+    ],
+    "scope": "runtime",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-144713",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/krb5@1.19.2-2ubuntu0.12?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/libgssapi-krb5-2/copyright",
+      "/usr/share/doc/libk5crypto3/copyright",
+      "/usr/share/doc/libkrb5-3/copyright",
+      "/usr/share/doc/libkrb5support0/copyright",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "runtime",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-144714",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/krb5@1.19.2-2ubuntu0.12?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/libgssapi-krb5-2/copyright",
+      "/usr/share/doc/libk5crypto3/copyright",
+      "/usr/share/doc/libkrb5-3/copyright",
+      "/usr/share/doc/libkrb5support0/copyright",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "runtime",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-144716",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/krb5@1.19.2-2ubuntu0.12?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/libgssapi-krb5-2/copyright",
+      "/usr/share/doc/libk5crypto3/copyright",
+      "/usr/share/doc/libkrb5-3/copyright",
+      "/usr/share/doc/libkrb5support0/copyright",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "runtime",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-145112",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/glibc@2.35-0ubuntu3.19?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/libc-bin/copyright",
+      "/usr/share/doc/libc6/copyright",
+      "/usr/share/doc/locales/copyright",
+      "/var/lib/dpkg/info/libc-bin.conffiles",
+      "/var/lib/dpkg/info/libc-bin.list",
+      "/var/lib/dpkg/info/libc-bin.md5sums",
+      "/var/lib/dpkg/info/libc-bin.postinst",
+      "/var/lib/dpkg/info/libc-bin.triggers",
+      "/var/lib/dpkg/info/locales.conffiles",
+      "/var/lib/dpkg/info/locales.config",
+      "/var/lib/dpkg/info/locales.list",
+      "/var/lib/dpkg/info/locales.md5sums",
+      "/var/lib/dpkg/info/locales.postinst",
+      "/var/lib/dpkg/info/locales.postrm",
+      "/var/lib/dpkg/info/locales.prerm",
+      "/var/lib/dpkg/info/locales.templates",
+      "/var/lib/dpkg/status",
+      "/etc/bindresvport.blacklist",
+      "/etc/gai.conf",
+      "/etc/ld.so.conf",
+      "/etc/ld.so.conf.d/libc.conf",
+      "/etc/ld.so.conf.d/x86_64-linux-gnu.conf",
+      "/etc/locale.alias"
+    ],
+    "scope": "runtime",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-146837",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/glibc@2.35-0ubuntu3.19?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/libc-bin/copyright",
+      "/usr/share/doc/libc6/copyright",
+      "/usr/share/doc/locales/copyright",
+      "/var/lib/dpkg/info/libc-bin.conffiles",
+      "/var/lib/dpkg/info/libc-bin.list",
+      "/var/lib/dpkg/info/libc-bin.md5sums",
+      "/var/lib/dpkg/info/libc-bin.postinst",
+      "/var/lib/dpkg/info/libc-bin.triggers",
+      "/var/lib/dpkg/info/locales.conffiles",
+      "/var/lib/dpkg/info/locales.config",
+      "/var/lib/dpkg/info/locales.list",
+      "/var/lib/dpkg/info/locales.md5sums",
+      "/var/lib/dpkg/info/locales.postinst",
+      "/var/lib/dpkg/info/locales.postrm",
+      "/var/lib/dpkg/info/locales.prerm",
+      "/var/lib/dpkg/info/locales.templates",
+      "/var/lib/dpkg/status",
+      "/etc/bindresvport.blacklist",
+      "/etc/gai.conf",
+      "/etc/ld.so.conf",
+      "/etc/ld.so.conf.d/libc.conf",
+      "/etc/ld.so.conf.d/x86_64-linux-gnu.conf",
+      "/etc/locale.alias"
+    ],
+    "scope": "runtime",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-146838",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/glibc@2.35-0ubuntu3.19?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/libc-bin/copyright",
+      "/usr/share/doc/libc6/copyright",
+      "/usr/share/doc/locales/copyright",
+      "/var/lib/dpkg/info/libc-bin.conffiles",
+      "/var/lib/dpkg/info/libc-bin.list",
+      "/var/lib/dpkg/info/libc-bin.md5sums",
+      "/var/lib/dpkg/info/libc-bin.postinst",
+      "/var/lib/dpkg/info/libc-bin.triggers",
+      "/var/lib/dpkg/info/locales.conffiles",
+      "/var/lib/dpkg/info/locales.config",
+      "/var/lib/dpkg/info/locales.list",
+      "/var/lib/dpkg/info/locales.md5sums",
+      "/var/lib/dpkg/info/locales.postinst",
+      "/var/lib/dpkg/info/locales.postrm",
+      "/var/lib/dpkg/info/locales.prerm",
+      "/var/lib/dpkg/info/locales.templates",
+      "/var/lib/dpkg/status",
+      "/etc/bindresvport.blacklist",
+      "/etc/gai.conf",
+      "/etc/ld.so.conf",
+      "/etc/ld.so.conf.d/libc.conf",
+      "/etc/ld.so.conf.d/x86_64-linux-gnu.conf",
+      "/etc/locale.alias"
+    ],
+    "scope": "runtime",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-148636",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/perl@5.34.0-3ubuntu1.11?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": "<5.34.0-3ubuntu1.12",
+    "fixed": "5.34.0-3ubuntu1.12",
+    "locations": [
+      "/usr/share/doc/perl-base/copyright",
+      "/var/lib/dpkg/info/perl-base.list",
+      "/var/lib/dpkg/info/perl-base.md5sums",
+      "/var/lib/dpkg/info/perl-base.postinst",
+      "/var/lib/dpkg/info/perl-base.postrm",
+      "/var/lib/dpkg/info/perl-base.preinst",
+      "/var/lib/dpkg/info/perl-base.prerm",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "runtime",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-151128",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/perl@5.34.0-3ubuntu1.11?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": "<5.34.0-3ubuntu1.13",
+    "fixed": "5.34.0-3ubuntu1.13",
+    "locations": [
+      "/usr/share/doc/perl-base/copyright",
+      "/var/lib/dpkg/info/perl-base.list",
+      "/var/lib/dpkg/info/perl-base.md5sums",
+      "/var/lib/dpkg/info/perl-base.postinst",
+      "/var/lib/dpkg/info/perl-base.postrm",
+      "/var/lib/dpkg/info/perl-base.preinst",
+      "/var/lib/dpkg/info/perl-base.prerm",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "runtime",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-151129",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/perl@5.34.0-3ubuntu1.11?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": "<5.34.0-3ubuntu1.13",
+    "fixed": "5.34.0-3ubuntu1.13",
+    "locations": [
+      "/usr/share/doc/perl-base/copyright",
+      "/var/lib/dpkg/info/perl-base.list",
+      "/var/lib/dpkg/info/perl-base.md5sums",
+      "/var/lib/dpkg/info/perl-base.postinst",
+      "/var/lib/dpkg/info/perl-base.postrm",
+      "/var/lib/dpkg/info/perl-base.preinst",
+      "/var/lib/dpkg/info/perl-base.prerm",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "runtime",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-40558",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/perl@5.34.0-3ubuntu1.11?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": "<5.34.0-3ubuntu1.12~surge1",
+    "fixed": "5.34.0-3ubuntu1.12~surge1",
+    "locations": [
+      "/usr/share/doc/perl-base/copyright",
+      "/var/lib/dpkg/info/perl-base.list",
+      "/var/lib/dpkg/info/perl-base.md5sums",
+      "/var/lib/dpkg/info/perl-base.postinst",
+      "/var/lib/dpkg/info/perl-base.postrm",
+      "/var/lib/dpkg/info/perl-base.preinst",
+      "/var/lib/dpkg/info/perl-base.prerm",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "runtime",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-67693",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/gnutls28@3.7.3-4ubuntu1.9?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/libgnutls30/copyright",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "runtime",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-88647",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/gnutls28@3.7.3-4ubuntu1.9?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/libgnutls30/copyright",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "runtime",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-88648",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/gnutls28@3.7.3-4ubuntu1.9?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/libgnutls30/copyright",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "runtime",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-91094",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/dpkg@1.21.1ubuntu2.6?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": "<1.21.1ubuntu2.7",
+    "fixed": "1.21.1ubuntu2.7",
+    "locations": [
+      "/usr/share/doc/dpkg/copyright",
+      "/var/lib/dpkg/info/dpkg.conffiles",
+      "/var/lib/dpkg/info/dpkg.list",
+      "/var/lib/dpkg/info/dpkg.md5sums",
+      "/var/lib/dpkg/info/dpkg.postinst",
+      "/var/lib/dpkg/info/dpkg.postrm",
+      "/var/lib/dpkg/info/dpkg.prerm",
+      "/var/lib/dpkg/status",
+      "/etc/alternatives/README",
+      "/etc/cron.daily/dpkg",
+      "/etc/dpkg/dpkg.cfg",
+      "/etc/logrotate.d/alternatives",
+      "/etc/logrotate.d/dpkg"
+    ],
+    "scope": "runtime",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-95184",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/gnutls28@3.7.3-4ubuntu1.9?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/libgnutls30/copyright",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "runtime",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-95209",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/gnutls28@3.7.3-4ubuntu1.9?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/libgnutls30/copyright",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "runtime",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-95210",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/gnutls28@3.7.3-4ubuntu1.9?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/libgnutls30/copyright",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "runtime",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-95690",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/openssl@3.0.2-0ubuntu1.31?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/libssl3/copyright",
+      "/var/lib/dpkg/info/openssl.conffiles",
+      "/var/lib/dpkg/info/openssl.list",
+      "/var/lib/dpkg/info/openssl.md5sums",
+      "/var/lib/dpkg/info/openssl.postinst",
+      "/var/lib/dpkg/status",
+      "/etc/ssl/openssl.cnf"
+    ],
+    "scope": "runtime",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2025-66382",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/expat@2.4.7-1ubuntu0.13?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/libexpat1/copyright",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "runtime",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2021-31879",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/wget@1.21.2-2ubuntu1.5?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": "<1.21.2-2ubuntu1.6",
+    "fixed": "1.21.2-2ubuntu1.6",
+    "locations": [
+      "/usr/share/doc/wget/copyright",
+      "/var/lib/dpkg/info/wget.conffiles",
+      "/var/lib/dpkg/info/wget.list",
+      "/var/lib/dpkg/info/wget.md5sums",
+      "/var/lib/dpkg/status",
+      "/etc/wgetrc"
+    ],
+    "scope": "runtime",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2024-10524",
+    "severity": "LOW",
+    "package": "pkg:deb/ubuntu/wget@1.21.2-2ubuntu1.5?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": "<1.21.2-2ubuntu1.6",
+    "fixed": "1.21.2-2ubuntu1.6",
+    "locations": [
+      "/usr/share/doc/wget/copyright",
+      "/var/lib/dpkg/info/wget.conffiles",
+      "/var/lib/dpkg/info/wget.list",
+      "/var/lib/dpkg/info/wget.md5sums",
+      "/var/lib/dpkg/status",
+      "/etc/wgetrc"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2024-56433",
+    "severity": "LOW",
+    "package": "pkg:deb/ubuntu/shadow@1%3A4.8.1-2ubuntu2.3?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/login/copyright",
+      "/usr/share/doc/passwd/copyright",
+      "/var/lib/dpkg/info/login.conffiles",
+      "/var/lib/dpkg/info/login.list",
+      "/var/lib/dpkg/info/login.md5sums",
+      "/var/lib/dpkg/info/login.postinst",
+      "/var/lib/dpkg/info/login.postrm",
+      "/var/lib/dpkg/info/login.preinst",
+      "/var/lib/dpkg/info/login.prerm",
+      "/var/lib/dpkg/info/passwd.conffiles",
+      "/var/lib/dpkg/info/passwd.list",
+      "/var/lib/dpkg/info/passwd.md5sums",
+      "/var/lib/dpkg/info/passwd.postinst",
+      "/var/lib/dpkg/info/passwd.postrm",
+      "/var/lib/dpkg/info/passwd.preinst",
+      "/var/lib/dpkg/info/passwd.prerm",
+      "/var/lib/dpkg/status",
+      "/etc/default/useradd",
+      "/etc/login.defs",
+      "/etc/pam.d/chfn",
+      "/etc/pam.d/chpasswd",
+      "/etc/pam.d/chsh",
+      "/etc/pam.d/login",
+      "/etc/pam.d/newusers",
+      "/etc/pam.d/passwd"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-16599",
+    "severity": "LOW",
+    "package": "pkg:deb/ubuntu/wget@1.21.2-2ubuntu1.5?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": "<1.21.2-2ubuntu1.6",
+    "fixed": "1.21.2-2ubuntu1.6",
+    "locations": [
+      "/usr/share/doc/wget/copyright",
+      "/var/lib/dpkg/info/wget.conffiles",
+      "/var/lib/dpkg/info/wget.list",
+      "/var/lib/dpkg/info/wget.md5sums",
+      "/var/lib/dpkg/status",
+      "/etc/wgetrc"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-8926",
+    "severity": "LOW",
+    "package": "pkg:deb/ubuntu/curl@7.81.0-1ubuntu1.30?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": "<7.81.0-1ubuntu1.32",
+    "fixed": "7.81.0-1ubuntu1.32",
+    "locations": [
+      "/usr/share/doc/curl/copyright",
+      "/usr/share/doc/libcurl4/copyright",
+      "/var/lib/dpkg/info/curl.list",
+      "/var/lib/dpkg/info/curl.md5sums",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-40228",
+    "severity": "LOW",
+    "package": "pkg:deb/ubuntu/systemd@249.11-0ubuntu3.23?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/libsystemd0/copyright",
+      "/usr/share/doc/libudev1/copyright",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2022-27943",
+    "severity": "LOW",
+    "package": "pkg:deb/ubuntu/gcc-12@12.3.0-1ubuntu1~22.04.5?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/gcc-12-base/copyright",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2022-41409",
+    "severity": "LOW",
+    "package": "pkg:deb/ubuntu/pcre2@10.39-3ubuntu0.2?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/libpcre2-8-0/copyright",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-102473",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/dash@0.5.11%2Bgit20210903%2B057cd650a4ed-3build1?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/dash/copyright",
+      "/var/lib/dpkg/info/dash.config",
+      "/var/lib/dpkg/info/dash.list",
+      "/var/lib/dpkg/info/dash.md5sums",
+      "/var/lib/dpkg/info/dash.postinst",
+      "/var/lib/dpkg/info/dash.postrm",
+      "/var/lib/dpkg/info/dash.prerm",
+      "/var/lib/dpkg/info/dash.templates",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-102474",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/dash@0.5.11%2Bgit20210903%2B057cd650a4ed-3build1?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/dash/copyright",
+      "/var/lib/dpkg/info/dash.config",
+      "/var/lib/dpkg/info/dash.list",
+      "/var/lib/dpkg/info/dash.md5sums",
+      "/var/lib/dpkg/info/dash.postinst",
+      "/var/lib/dpkg/info/dash.postrm",
+      "/var/lib/dpkg/info/dash.prerm",
+      "/var/lib/dpkg/info/dash.templates",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-104357",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/libtirpc@1.3.2-2ubuntu0.1?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/libtirpc-common/copyright",
+      "/usr/share/doc/libtirpc3/copyright",
+      "/var/lib/dpkg/info/libtirpc-common.conffiles",
+      "/var/lib/dpkg/info/libtirpc-common.list",
+      "/var/lib/dpkg/info/libtirpc-common.md5sums",
+      "/var/lib/dpkg/status",
+      "/etc/netconfig"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-111951",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/curl@7.81.0-1ubuntu1.30?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": "<7.81.0-1ubuntu1.32",
+    "fixed": "7.81.0-1ubuntu1.32",
+    "locations": [
+      "/usr/share/doc/curl/copyright",
+      "/usr/share/doc/libcurl4/copyright",
+      "/var/lib/dpkg/info/curl.list",
+      "/var/lib/dpkg/info/curl.md5sums",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-112060",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/rtmpdump@2.4%2B20151223.gitfa8646d.1-2build4?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/librtmp1/copyright",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-112061",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/rtmpdump@2.4%2B20151223.gitfa8646d.1-2build4?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/librtmp1/copyright",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-121481",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/openssl@3.0.2-0ubuntu1.31?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/libssl3/copyright",
+      "/var/lib/dpkg/info/openssl.conffiles",
+      "/var/lib/dpkg/info/openssl.list",
+      "/var/lib/dpkg/info/openssl.md5sums",
+      "/var/lib/dpkg/info/openssl.postinst",
+      "/var/lib/dpkg/status",
+      "/etc/ssl/openssl.cnf"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-121757",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/glibc@2.35-0ubuntu3.19?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/libc-bin/copyright",
+      "/usr/share/doc/libc6/copyright",
+      "/usr/share/doc/locales/copyright",
+      "/var/lib/dpkg/info/libc-bin.conffiles",
+      "/var/lib/dpkg/info/libc-bin.list",
+      "/var/lib/dpkg/info/libc-bin.md5sums",
+      "/var/lib/dpkg/info/libc-bin.postinst",
+      "/var/lib/dpkg/info/libc-bin.triggers",
+      "/var/lib/dpkg/info/locales.conffiles",
+      "/var/lib/dpkg/info/locales.config",
+      "/var/lib/dpkg/info/locales.list",
+      "/var/lib/dpkg/info/locales.md5sums",
+      "/var/lib/dpkg/info/locales.postinst",
+      "/var/lib/dpkg/info/locales.postrm",
+      "/var/lib/dpkg/info/locales.prerm",
+      "/var/lib/dpkg/info/locales.templates",
+      "/var/lib/dpkg/status",
+      "/etc/bindresvport.blacklist",
+      "/etc/gai.conf",
+      "/etc/ld.so.conf",
+      "/etc/ld.so.conf.d/libc.conf",
+      "/etc/ld.so.conf.d/x86_64-linux-gnu.conf",
+      "/etc/locale.alias"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-125700",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/curl@7.81.0-1ubuntu1.30?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": "<7.81.0-1ubuntu1.32",
+    "fixed": "7.81.0-1ubuntu1.32",
+    "locations": [
+      "/usr/share/doc/curl/copyright",
+      "/usr/share/doc/libcurl4/copyright",
+      "/var/lib/dpkg/info/curl.list",
+      "/var/lib/dpkg/info/curl.md5sums",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-131917",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/krb5@1.19.2-2ubuntu0.12?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/libgssapi-krb5-2/copyright",
+      "/usr/share/doc/libk5crypto3/copyright",
+      "/usr/share/doc/libkrb5-3/copyright",
+      "/usr/share/doc/libkrb5support0/copyright",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-131918",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/krb5@1.19.2-2ubuntu0.12?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/libgssapi-krb5-2/copyright",
+      "/usr/share/doc/libk5crypto3/copyright",
+      "/usr/share/doc/libkrb5-3/copyright",
+      "/usr/share/doc/libkrb5support0/copyright",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-137717",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/krb5@1.19.2-2ubuntu0.12?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/libgssapi-krb5-2/copyright",
+      "/usr/share/doc/libk5crypto3/copyright",
+      "/usr/share/doc/libkrb5-3/copyright",
+      "/usr/share/doc/libkrb5support0/copyright",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-138338",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/krb5@1.19.2-2ubuntu0.12?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/libgssapi-krb5-2/copyright",
+      "/usr/share/doc/libk5crypto3/copyright",
+      "/usr/share/doc/libkrb5-3/copyright",
+      "/usr/share/doc/libkrb5support0/copyright",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-139841",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/perl@5.34.0-3ubuntu1.11?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": "<5.34.0-3ubuntu1.13",
+    "fixed": "5.34.0-3ubuntu1.13",
+    "locations": [
+      "/usr/share/doc/perl-base/copyright",
+      "/var/lib/dpkg/info/perl-base.list",
+      "/var/lib/dpkg/info/perl-base.md5sums",
+      "/var/lib/dpkg/info/perl-base.postinst",
+      "/var/lib/dpkg/info/perl-base.postrm",
+      "/var/lib/dpkg/info/perl-base.preinst",
+      "/var/lib/dpkg/info/perl-base.prerm",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-139842",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/perl@5.34.0-3ubuntu1.11?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": "<5.34.0-3ubuntu1.13",
+    "fixed": "5.34.0-3ubuntu1.13",
+    "locations": [
+      "/usr/share/doc/perl-base/copyright",
+      "/var/lib/dpkg/info/perl-base.list",
+      "/var/lib/dpkg/info/perl-base.md5sums",
+      "/var/lib/dpkg/info/perl-base.postinst",
+      "/var/lib/dpkg/info/perl-base.postrm",
+      "/var/lib/dpkg/info/perl-base.preinst",
+      "/var/lib/dpkg/info/perl-base.prerm",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-139843",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/perl@5.34.0-3ubuntu1.11?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": "<5.34.0-3ubuntu1.13",
+    "fixed": "5.34.0-3ubuntu1.13",
+    "locations": [
+      "/usr/share/doc/perl-base/copyright",
+      "/var/lib/dpkg/info/perl-base.list",
+      "/var/lib/dpkg/info/perl-base.md5sums",
+      "/var/lib/dpkg/info/perl-base.postinst",
+      "/var/lib/dpkg/info/perl-base.postrm",
+      "/var/lib/dpkg/info/perl-base.preinst",
+      "/var/lib/dpkg/info/perl-base.prerm",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-139845",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/perl@5.34.0-3ubuntu1.11?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": "<5.34.0-3ubuntu1.13",
+    "fixed": "5.34.0-3ubuntu1.13",
+    "locations": [
+      "/usr/share/doc/perl-base/copyright",
+      "/var/lib/dpkg/info/perl-base.list",
+      "/var/lib/dpkg/info/perl-base.md5sums",
+      "/var/lib/dpkg/info/perl-base.postinst",
+      "/var/lib/dpkg/info/perl-base.postrm",
+      "/var/lib/dpkg/info/perl-base.preinst",
+      "/var/lib/dpkg/info/perl-base.prerm",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-141999",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/libtirpc@1.3.2-2ubuntu0.1?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/libtirpc-common/copyright",
+      "/usr/share/doc/libtirpc3/copyright",
+      "/var/lib/dpkg/info/libtirpc-common.conffiles",
+      "/var/lib/dpkg/info/libtirpc-common.list",
+      "/var/lib/dpkg/info/libtirpc-common.md5sums",
+      "/var/lib/dpkg/status",
+      "/etc/netconfig"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-144713",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/krb5@1.19.2-2ubuntu0.12?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/libgssapi-krb5-2/copyright",
+      "/usr/share/doc/libk5crypto3/copyright",
+      "/usr/share/doc/libkrb5-3/copyright",
+      "/usr/share/doc/libkrb5support0/copyright",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-144714",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/krb5@1.19.2-2ubuntu0.12?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/libgssapi-krb5-2/copyright",
+      "/usr/share/doc/libk5crypto3/copyright",
+      "/usr/share/doc/libkrb5-3/copyright",
+      "/usr/share/doc/libkrb5support0/copyright",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-144716",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/krb5@1.19.2-2ubuntu0.12?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/libgssapi-krb5-2/copyright",
+      "/usr/share/doc/libk5crypto3/copyright",
+      "/usr/share/doc/libkrb5-3/copyright",
+      "/usr/share/doc/libkrb5support0/copyright",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-145112",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/glibc@2.35-0ubuntu3.19?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/libc-bin/copyright",
+      "/usr/share/doc/libc6/copyright",
+      "/usr/share/doc/locales/copyright",
+      "/var/lib/dpkg/info/libc-bin.conffiles",
+      "/var/lib/dpkg/info/libc-bin.list",
+      "/var/lib/dpkg/info/libc-bin.md5sums",
+      "/var/lib/dpkg/info/libc-bin.postinst",
+      "/var/lib/dpkg/info/libc-bin.triggers",
+      "/var/lib/dpkg/info/locales.conffiles",
+      "/var/lib/dpkg/info/locales.config",
+      "/var/lib/dpkg/info/locales.list",
+      "/var/lib/dpkg/info/locales.md5sums",
+      "/var/lib/dpkg/info/locales.postinst",
+      "/var/lib/dpkg/info/locales.postrm",
+      "/var/lib/dpkg/info/locales.prerm",
+      "/var/lib/dpkg/info/locales.templates",
+      "/var/lib/dpkg/status",
+      "/etc/bindresvport.blacklist",
+      "/etc/gai.conf",
+      "/etc/ld.so.conf",
+      "/etc/ld.so.conf.d/libc.conf",
+      "/etc/ld.so.conf.d/x86_64-linux-gnu.conf",
+      "/etc/locale.alias"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-146837",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/glibc@2.35-0ubuntu3.19?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/libc-bin/copyright",
+      "/usr/share/doc/libc6/copyright",
+      "/usr/share/doc/locales/copyright",
+      "/var/lib/dpkg/info/libc-bin.conffiles",
+      "/var/lib/dpkg/info/libc-bin.list",
+      "/var/lib/dpkg/info/libc-bin.md5sums",
+      "/var/lib/dpkg/info/libc-bin.postinst",
+      "/var/lib/dpkg/info/libc-bin.triggers",
+      "/var/lib/dpkg/info/locales.conffiles",
+      "/var/lib/dpkg/info/locales.config",
+      "/var/lib/dpkg/info/locales.list",
+      "/var/lib/dpkg/info/locales.md5sums",
+      "/var/lib/dpkg/info/locales.postinst",
+      "/var/lib/dpkg/info/locales.postrm",
+      "/var/lib/dpkg/info/locales.prerm",
+      "/var/lib/dpkg/info/locales.templates",
+      "/var/lib/dpkg/status",
+      "/etc/bindresvport.blacklist",
+      "/etc/gai.conf",
+      "/etc/ld.so.conf",
+      "/etc/ld.so.conf.d/libc.conf",
+      "/etc/ld.so.conf.d/x86_64-linux-gnu.conf",
+      "/etc/locale.alias"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-146838",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/glibc@2.35-0ubuntu3.19?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/libc-bin/copyright",
+      "/usr/share/doc/libc6/copyright",
+      "/usr/share/doc/locales/copyright",
+      "/var/lib/dpkg/info/libc-bin.conffiles",
+      "/var/lib/dpkg/info/libc-bin.list",
+      "/var/lib/dpkg/info/libc-bin.md5sums",
+      "/var/lib/dpkg/info/libc-bin.postinst",
+      "/var/lib/dpkg/info/libc-bin.triggers",
+      "/var/lib/dpkg/info/locales.conffiles",
+      "/var/lib/dpkg/info/locales.config",
+      "/var/lib/dpkg/info/locales.list",
+      "/var/lib/dpkg/info/locales.md5sums",
+      "/var/lib/dpkg/info/locales.postinst",
+      "/var/lib/dpkg/info/locales.postrm",
+      "/var/lib/dpkg/info/locales.prerm",
+      "/var/lib/dpkg/info/locales.templates",
+      "/var/lib/dpkg/status",
+      "/etc/bindresvport.blacklist",
+      "/etc/gai.conf",
+      "/etc/ld.so.conf",
+      "/etc/ld.so.conf.d/libc.conf",
+      "/etc/ld.so.conf.d/x86_64-linux-gnu.conf",
+      "/etc/locale.alias"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-148636",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/perl@5.34.0-3ubuntu1.11?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": "<5.34.0-3ubuntu1.12",
+    "fixed": "5.34.0-3ubuntu1.12",
+    "locations": [
+      "/usr/share/doc/perl-base/copyright",
+      "/var/lib/dpkg/info/perl-base.list",
+      "/var/lib/dpkg/info/perl-base.md5sums",
+      "/var/lib/dpkg/info/perl-base.postinst",
+      "/var/lib/dpkg/info/perl-base.postrm",
+      "/var/lib/dpkg/info/perl-base.preinst",
+      "/var/lib/dpkg/info/perl-base.prerm",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-151128",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/perl@5.34.0-3ubuntu1.11?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": "<5.34.0-3ubuntu1.13",
+    "fixed": "5.34.0-3ubuntu1.13",
+    "locations": [
+      "/usr/share/doc/perl-base/copyright",
+      "/var/lib/dpkg/info/perl-base.list",
+      "/var/lib/dpkg/info/perl-base.md5sums",
+      "/var/lib/dpkg/info/perl-base.postinst",
+      "/var/lib/dpkg/info/perl-base.postrm",
+      "/var/lib/dpkg/info/perl-base.preinst",
+      "/var/lib/dpkg/info/perl-base.prerm",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-151129",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/perl@5.34.0-3ubuntu1.11?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": "<5.34.0-3ubuntu1.13",
+    "fixed": "5.34.0-3ubuntu1.13",
+    "locations": [
+      "/usr/share/doc/perl-base/copyright",
+      "/var/lib/dpkg/info/perl-base.list",
+      "/var/lib/dpkg/info/perl-base.md5sums",
+      "/var/lib/dpkg/info/perl-base.postinst",
+      "/var/lib/dpkg/info/perl-base.postrm",
+      "/var/lib/dpkg/info/perl-base.preinst",
+      "/var/lib/dpkg/info/perl-base.prerm",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-40558",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/perl@5.34.0-3ubuntu1.11?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": "<5.34.0-3ubuntu1.12~surge1",
+    "fixed": "5.34.0-3ubuntu1.12~surge1",
+    "locations": [
+      "/usr/share/doc/perl-base/copyright",
+      "/var/lib/dpkg/info/perl-base.list",
+      "/var/lib/dpkg/info/perl-base.md5sums",
+      "/var/lib/dpkg/info/perl-base.postinst",
+      "/var/lib/dpkg/info/perl-base.postrm",
+      "/var/lib/dpkg/info/perl-base.preinst",
+      "/var/lib/dpkg/info/perl-base.prerm",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-67693",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/gnutls28@3.7.3-4ubuntu1.9?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/libgnutls30/copyright",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-6844",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/binutils@2.38-4ubuntu2.14?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/binutils-common/copyright",
+      "/usr/share/doc/binutils/copyright",
+      "/usr/share/doc/libctf-nobfd0/copyright",
+      "/var/lib/dpkg/info/binutils-x86-64-linux-gnu.list",
+      "/var/lib/dpkg/info/binutils-x86-64-linux-gnu.md5sums",
+      "/var/lib/dpkg/info/binutils.list",
+      "/var/lib/dpkg/info/binutils.md5sums",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-6845",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/binutils@2.38-4ubuntu2.14?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/binutils-common/copyright",
+      "/usr/share/doc/binutils/copyright",
+      "/usr/share/doc/libctf-nobfd0/copyright",
+      "/var/lib/dpkg/info/binutils-x86-64-linux-gnu.list",
+      "/var/lib/dpkg/info/binutils-x86-64-linux-gnu.md5sums",
+      "/var/lib/dpkg/info/binutils.list",
+      "/var/lib/dpkg/info/binutils.md5sums",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-88647",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/gnutls28@3.7.3-4ubuntu1.9?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/libgnutls30/copyright",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-88648",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/gnutls28@3.7.3-4ubuntu1.9?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/libgnutls30/copyright",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-90802",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/binutils@2.38-4ubuntu2.14?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/binutils-common/copyright",
+      "/usr/share/doc/binutils/copyright",
+      "/usr/share/doc/libctf-nobfd0/copyright",
+      "/var/lib/dpkg/info/binutils-x86-64-linux-gnu.list",
+      "/var/lib/dpkg/info/binutils-x86-64-linux-gnu.md5sums",
+      "/var/lib/dpkg/info/binutils.list",
+      "/var/lib/dpkg/info/binutils.md5sums",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-90829",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/binutils@2.38-4ubuntu2.14?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/binutils-common/copyright",
+      "/usr/share/doc/binutils/copyright",
+      "/usr/share/doc/libctf-nobfd0/copyright",
+      "/var/lib/dpkg/info/binutils-x86-64-linux-gnu.list",
+      "/var/lib/dpkg/info/binutils-x86-64-linux-gnu.md5sums",
+      "/var/lib/dpkg/info/binutils.list",
+      "/var/lib/dpkg/info/binutils.md5sums",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-90830",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/binutils@2.38-4ubuntu2.14?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/binutils-common/copyright",
+      "/usr/share/doc/binutils/copyright",
+      "/usr/share/doc/libctf-nobfd0/copyright",
+      "/var/lib/dpkg/info/binutils-x86-64-linux-gnu.list",
+      "/var/lib/dpkg/info/binutils-x86-64-linux-gnu.md5sums",
+      "/var/lib/dpkg/info/binutils.list",
+      "/var/lib/dpkg/info/binutils.md5sums",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-90831",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/binutils@2.38-4ubuntu2.14?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/binutils-common/copyright",
+      "/usr/share/doc/binutils/copyright",
+      "/usr/share/doc/libctf-nobfd0/copyright",
+      "/var/lib/dpkg/info/binutils-x86-64-linux-gnu.list",
+      "/var/lib/dpkg/info/binutils-x86-64-linux-gnu.md5sums",
+      "/var/lib/dpkg/info/binutils.list",
+      "/var/lib/dpkg/info/binutils.md5sums",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-91094",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/dpkg@1.21.1ubuntu2.6?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": "<1.21.1ubuntu2.7",
+    "fixed": "1.21.1ubuntu2.7",
+    "locations": [
+      "/usr/share/doc/dpkg/copyright",
+      "/var/lib/dpkg/info/dpkg.conffiles",
+      "/var/lib/dpkg/info/dpkg.list",
+      "/var/lib/dpkg/info/dpkg.md5sums",
+      "/var/lib/dpkg/info/dpkg.postinst",
+      "/var/lib/dpkg/info/dpkg.postrm",
+      "/var/lib/dpkg/info/dpkg.prerm",
+      "/var/lib/dpkg/status",
+      "/etc/alternatives/README",
+      "/etc/cron.daily/dpkg",
+      "/etc/dpkg/dpkg.cfg",
+      "/etc/logrotate.d/alternatives",
+      "/etc/logrotate.d/dpkg"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-91779",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/binutils@2.38-4ubuntu2.14?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/binutils-common/copyright",
+      "/usr/share/doc/binutils/copyright",
+      "/usr/share/doc/libctf-nobfd0/copyright",
+      "/var/lib/dpkg/info/binutils-x86-64-linux-gnu.list",
+      "/var/lib/dpkg/info/binutils-x86-64-linux-gnu.md5sums",
+      "/var/lib/dpkg/info/binutils.list",
+      "/var/lib/dpkg/info/binutils.md5sums",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-91780",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/binutils@2.38-4ubuntu2.14?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/binutils-common/copyright",
+      "/usr/share/doc/binutils/copyright",
+      "/usr/share/doc/libctf-nobfd0/copyright",
+      "/var/lib/dpkg/info/binutils-x86-64-linux-gnu.list",
+      "/var/lib/dpkg/info/binutils-x86-64-linux-gnu.md5sums",
+      "/var/lib/dpkg/info/binutils.list",
+      "/var/lib/dpkg/info/binutils.md5sums",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-95184",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/gnutls28@3.7.3-4ubuntu1.9?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/libgnutls30/copyright",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-95209",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/gnutls28@3.7.3-4ubuntu1.9?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/libgnutls30/copyright",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-95210",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/gnutls28@3.7.3-4ubuntu1.9?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/libgnutls30/copyright",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-95690",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/openssl@3.0.2-0ubuntu1.31?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/libssl3/copyright",
+      "/var/lib/dpkg/info/openssl.conffiles",
+      "/var/lib/dpkg/info/openssl.list",
+      "/var/lib/dpkg/info/openssl.md5sums",
+      "/var/lib/dpkg/info/openssl.postinst",
+      "/var/lib/dpkg/status",
+      "/etc/ssl/openssl.cnf"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2025-66382",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/expat@2.4.7-1ubuntu0.13?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/libexpat1/copyright",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2021-31879",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/wget@1.21.2-2ubuntu1.5?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": "<1.21.2-2ubuntu1.6",
+    "fixed": "1.21.2-2ubuntu1.6",
+    "locations": [
+      "/usr/share/doc/wget/copyright",
+      "/var/lib/dpkg/info/wget.conffiles",
+      "/var/lib/dpkg/info/wget.list",
+      "/var/lib/dpkg/info/wget.md5sums",
+      "/var/lib/dpkg/status",
+      "/etc/wgetrc"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2026-90804",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/binutils@2.38-4ubuntu2.14?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/binutils-common/copyright",
+      "/usr/share/doc/binutils/copyright",
+      "/usr/share/doc/libctf-nobfd0/copyright",
+      "/var/lib/dpkg/info/binutils-x86-64-linux-gnu.list",
+      "/var/lib/dpkg/info/binutils-x86-64-linux-gnu.md5sums",
+      "/var/lib/dpkg/info/binutils.list",
+      "/var/lib/dpkg/info/binutils.md5sums",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2025-48924",
+    "severity": "MEDIUM",
+    "package": "pkg:maven/org.apache.commons/commons-lang3@3.16.0",
+    "affected": ">=3.0,<3.18.0",
+    "fixed": "3.18.0",
+    "locations": [
+      "/root/.m2/repository/org/apache/commons/commons-lang3/3.16.0/commons-lang3-3.16.0.jar"
+    ],
+    "scope": "build",
+    "exposure": "Build cache or plugin dependency. Absent from the runtime image. Build-time reachability depends on the invoked plugin and input.",
+    "remediation": "Update the owning Maven plugin or its dependency after compatibility testing. The cached jar is absent from the runtime image."
+  },
+  {
+    "id": "CVE-2026-90801",
+    "severity": "MEDIUM",
+    "package": "pkg:deb/ubuntu/binutils@2.38-4ubuntu2.14?os_distro=jammy&os_name=ubuntu&os_version=22.04",
+    "affected": ">=0",
+    "fixed": "not fixed",
+    "locations": [
+      "/usr/share/doc/binutils-common/copyright",
+      "/usr/share/doc/binutils/copyright",
+      "/usr/share/doc/libctf-nobfd0/copyright",
+      "/var/lib/dpkg/info/binutils-x86-64-linux-gnu.list",
+      "/var/lib/dpkg/info/binutils-x86-64-linux-gnu.md5sums",
+      "/var/lib/dpkg/info/binutils.list",
+      "/var/lib/dpkg/info/binutils.md5sums",
+      "/var/lib/dpkg/status"
+    ],
+    "scope": "build",
+    "exposure": "Installed OS package. Application-level exploitability has not been established. Review the advisory and actual deployment exposure.",
+    "remediation": "Use the fixed version when supplied by the distributor, or select a patched base and rescan. Applicability remains subject to deployment review."
+  },
+  {
+    "id": "CVE-2025-67030",
+    "severity": "HIGH",
+    "package": "pkg:maven/org.codehaus.plexus/plexus-utils@3.6.0",
+    "affected": "<3.6.1",
+    "fixed": "4.0.3",
+    "locations": [
+      "/root/.m2/repository/org/codehaus/plexus/plexus-utils/3.6.0/plexus-utils-3.6.0.jar"
+    ],
+    "scope": "build",
+    "exposure": "Build cache or plugin dependency. Absent from the runtime image. Build-time reachability depends on the invoked plugin and input.",
+    "remediation": "Update the owning Maven plugin or its dependency after compatibility testing. The cached jar is absent from the runtime image."
+  },
+  {
+    "id": "CVE-2025-67030",
+    "severity": "HIGH",
+    "package": "pkg:maven/org.codehaus.plexus/plexus-utils@3.5.1",
+    "affected": "<3.6.1",
+    "fixed": "4.0.3",
+    "locations": [
+      "/root/.m2/repository/org/codehaus/plexus/plexus-utils/3.5.1/plexus-utils-3.5.1.jar"
+    ],
+    "scope": "build",
+    "exposure": "Build cache or plugin dependency. Absent from the runtime image. Build-time reachability depends on the invoked plugin and input.",
+    "remediation": "Update the owning Maven plugin or its dependency after compatibility testing. The cached jar is absent from the runtime image."
+  }
+]

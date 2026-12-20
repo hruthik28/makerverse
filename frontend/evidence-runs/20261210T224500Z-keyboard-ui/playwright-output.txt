@@ -1,0 +1,33 @@
+﻿Run ID: 20261210T224500Z-keyboard-ui
+Command: node node_modules/@playwright/test/cli.js test tests/prototype.spec.ts --grep-invert "frontend proxy reaches the real backend" --reporter=line --workers=1
+Started UTC: 2026-12-10T15:50:30.1249303Z
+Node: v26.13.1
+npm: 12.2.3
+Scope: UI-only prototype tests; the real-backend health case is excluded and remains a separate backend integration check.
+
+
+--- stdout ---
+
+
+
+
+Running 7 tests using 1 worker
+
+
+[1/7] tests\prototype.spec.ts:43:1 â€º dashboard filters sample projects and creates a local project in a chosen studio
+[2/7] tests\prototype.spec.ts:71:1 â€º studio workspace navigation keeps sample content explicitly nonfunctional
+[3/7] tests\prototype.spec.ts:101:1 â€º tablet and small-screen workspace retain a readable canvas and reachable inspector
+[4/7] tests\prototype.spec.ts:155:1 â€º keyboard focus is visible and key text/control colors meet 4.5:1 contrast
+[5/7] tests\prototype.spec.ts:215:1 â€º keyboard-only project creation reaches, selects, and submits the studio form
+[6/7] tests\prototype.spec.ts:253:1 â€º keyboard-only delete confirmation supports Escape and restores trigger focus
+[7/7] tests\prototype.spec.ts:283:1 â€º primary prototype routes produce no browser console or page errors
+  7 passed (6.6s)
+
+--- stderr ---
+[WebServer] npm notice run makerverse-ui-prototype@0.1.0 dev
+[WebServer] npm notice run vite --host 127.0.0.1
+[WebServer] (node:31596) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:6032) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+

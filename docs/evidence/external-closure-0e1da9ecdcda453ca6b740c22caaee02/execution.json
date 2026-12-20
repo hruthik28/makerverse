@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "runId": "124add1b6e70426a8f78d471cb5cc6d8",
+  "startUtc": "2026-12-19T10:07:47.843747+00:00",
+  "endUtc": "2026-12-19T10:08:06.570915+00:00",
+  "sourceIdentity": "source-set-sha256:35220da7c1c602d551ee002efdae65b5c80d7ee198d17a58b2610b0bebb0dd6e",
+  "sourceIdentityAfter": "source-set-sha256:35220da7c1c602d551ee002efdae65b5c80d7ee198d17a58b2610b0bebb0dd6e",
+  "automationIdentity": "automation-sha256:47081463e0a7cdf5fe39beb735653ff3dcdd35b1fb4ecb65841e0e10a80fc7df",
+  "automationIdentityAfter": "automation-sha256:47081463e0a7cdf5fe39beb735653ff3dcdd35b1fb4ecb65841e0e10a80fc7df",
+  "commands": [
+    {
+      "stage": "baseline",
+      "command": [
+        "C:\\Users\\hruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "ops/external-closure/verify_baseline.py",
+        "--references",
+        "docs/evidence/external-closure-0e1da9ecdcda453ca6b740c22caaee02/baseline-references.json"
+      ],
+      "startUtc": "2026-12-19T10:07:47.843771+00:00",
+      "endUtc": "2026-12-19T10:07:53.540357+00:00",
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "outputSha256": "58446d05fb85e48a3809d18b5995b424582f112d470ca99c44eef303e0f4e611",
+      "summary": []
+    },
+    {
+      "stage": "discovery",
+      "command": [
+        "C:\\Users\\hruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "ops/external-closure/inspect_environment.py",
+        "--output",
+        "docs/evidence/external-closure-0e1da9ecdcda453ca6b740c22caaee02/environment-discovery.json"
+      ],
+      "startUtc": "2026-12-19T10:07:53.540396+00:00",
+      "endUtc": "2026-12-19T10:07:56.811389+00:00",
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "outputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": []
+    },
+    {
+      "stage": "visual",
+      "command": [
+        "C:\\Users\\hruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "docs/closure/visual-verify.py"
+      ],
+      "startUtc": "2026-12-19T10:07:56.811417+00:00",
+      "endUtc": "2026-12-19T10:07:57.040310+00:00",
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "outputSha256": "05953a800c4996214bcaab02397c04718d3f646b2b5c7dc672a4b67f0020a4fc",
+      "summary": [
+        "Verified 89 pending WP11 items"
+      ]
+    },
+    {
+      "stage": "paper-history",
+      "command": [
+        "C:\\Users\\hruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "ops/readiness/audit_paper_history.py",
+        "--output",
+        "docs/evidence/external-closure-0e1da9ecdcda453ca6b740c22caaee02/paper-history.json"
+      ],
+      "startUtc": "2026-12-19T10:07:57.040339+00:00",
+      "endUtc": "2026-12-19T10:08:00.922835+00:00",
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "outputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": []
+    },
+    {
+      "stage": "migration-catalog",
+      "command": [
+        "C:\\Users\\hruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "ops/readiness/verify_migrations.py"
+      ],
+      "startUtc": "2026-12-19T10:08:00.922863+00:00",
+      "endUtc": "2026-12-19T10:08:01.148860+00:00",
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "outputSha256": "d489f22c1b15164341d7d6c5e1e184351b067d652347fceb401f760399e14cf4",
+      "summary": []
+    },
+    {
+      "stage": "target-tests",
+      "command": [
+        "C:\\Users\\hruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "ops/readiness",
+        "-p",
+        "test_target_submission.py"
+      ],
+      "startUtc": "2026-12-19T10:08:01.148902+00:00",
+      "endUtc": "2026-12-19T10:08:01.822473+00:00",
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "outputSha256": "08f4c17bdb9aa8618795c71f0b8f2a7d41e067e90ceabde6661ba296e8989b5f",
+      "summary": [
+        "Ran 3 tests in 0.231s"
+      ]
+    },
+    {
+      "stage": "engine-tests",
+      "command": [
+        "C:\\Users\\hruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "ops/readiness",
+        "-p",
+        "test_evaluate.py"
+      ],
+      "startUtc": "2026-12-19T10:08:01.822516+00:00",
+      "endUtc": "2026-12-19T10:08:05.065431+00:00",
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "outputSha256": "7c9e8a7b04e73a042c6990ef4c3a11e72e63540b5abf4c5cbbe44f214d34d6c8",
+      "summary": [
+        "Ran 13 tests in 2.892s"
+      ]
+    },
+    {
+      "stage": "preflight",
+      "command": [
+        "C:\\Users\\hruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "ops/readiness/evaluate.py",
+        "--evidence",
+        "docs/evidence/operational-readiness-2eefd6cb714b45f285acf1f58f93610c/local-evidence.json",
+        "--registry",
+        "docs/evidence/operational-readiness-2eefd6cb714b45f285acf1f58f93610c/requirements.json",
+        "--local-run",
+        "docs/evidence/operational-readiness-2eefd6cb714b45f285acf1f58f93610c/regression-run.json",
+        "--output",
+        "docs/evidence/external-closure-0e1da9ecdcda453ca6b740c22caaee02/evaluation"
+      ],
+      "startUtc": "2026-12-19T10:08:05.065460+00:00",
+      "endUtc": "2026-12-19T10:08:05.789935+00:00",
+      "exitCode": 2,
+      "expectedExitCode": 2,
+      "outputSha256": "a0b7186db1d11c2c88e6a0cd248ad48c69b9b659a3879b3b1e757ec337f6f4db",
+      "summary": []
+    },
+    {
+      "stage": "inventory",
+      "command": [
+        "C:\\Users\\hruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "ops/readiness/blocker_inventory.py",
+        "--evaluation",
+        "docs/evidence/external-closure-0e1da9ecdcda453ca6b740c22caaee02/evaluation/evaluation.json",
+        "--output",
+        "docs/evidence/external-closure-0e1da9ecdcda453ca6b740c22caaee02/blocker-inventory.json"
+      ],
+      "startUtc": "2026-12-19T10:08:05.789968+00:00",
+      "endUtc": "2026-12-19T10:08:06.125167+00:00",
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "outputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": []
+    },
+    {
+      "stage": "requests",
+      "command": [
+        "C:\\Users\\hruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "ops/readiness/decision_package.py",
+        "--evaluation",
+        "docs/evidence/external-closure-0e1da9ecdcda453ca6b740c22caaee02/evaluation/evaluation.json",
+        "--output",
+        "docs/evidence/external-closure-0e1da9ecdcda453ca6b740c22caaee02/decision-requests.json"
+      ],
+      "startUtc": "2026-12-19T10:08:06.125196+00:00",
+      "endUtc": "2026-12-19T10:08:06.364592+00:00",
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "outputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": []
+    }
+  ],
+  "closureToolSha256": {
+    "ops/external-closure/run_closure.py": "723a3f66befe3ae090aef143a8512664438e305b7bdf22f9cd4dc1c7803935d5",
+    "ops/external-closure/inspect_environment.py": "ce51ba45fc8c16272f26df5ae20f336fed67fe98f7acd0c7ae5a2b3283e00b59",
+    "ops/external-closure/verify_baseline.py": "e81628948967d91d5c8f65cc922d6591fb7f43a3469d3a8560b8001002da7f08"
+  },
+  "targetOperations": 0,
+  "ownerDecisionsAccepted": 0,
+  "cleanup": "NO_TARGET_RESOURCES_CREATED",
+  "result": "PASS_LOCAL_CLOSURE_CHECKS"
+}

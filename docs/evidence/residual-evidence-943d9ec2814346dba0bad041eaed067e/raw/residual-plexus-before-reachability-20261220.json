@@ -1,0 +1,557 @@
+{
+  "artifacts": [
+    {
+      "artifact": "com.fasterxml.jackson.core:jackson-annotations:2.21",
+      "realms": [
+        "org.springframework.boot:spring-boot-maven-plugin:4.2.0"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "com.github.javaparser:javaparser-core:3.28.2",
+      "realms": [
+        "org.apache.maven.plugins:maven-compiler-plugin:3.16.0",
+        "org.apache.maven.plugins:maven-surefire-plugin:3.6.1"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "com.github.luben:zstd-jni:1.5.7-9",
+      "realms": [
+        "org.apache.maven.plugins:maven-jar-plugin:3.5.1"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "com.google.code.findbugs:jsr305:3.0.2",
+      "realms": [
+        "org.springframework.boot:spring-boot-maven-plugin:4.2.0"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "commons-codec:commons-codec:1.17.1",
+      "realms": [
+        "org.springframework.boot:spring-boot-maven-plugin:4.2.0"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "commons-codec:commons-codec:1.19.0",
+      "realms": [
+        "org.apache.maven.plugins:maven-jar-plugin:3.5.1"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "commons-io:commons-io:2.16.1",
+      "realms": [
+        "org.springframework.boot:spring-boot-maven-plugin:4.2.0"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "commons-io:commons-io:2.22.0",
+      "realms": [
+        "org.apache.maven.plugins:maven-compiler-plugin:3.16.0",
+        "org.apache.maven.plugins:maven-jar-plugin:3.5.1"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "commons-logging:commons-logging:1.3.5",
+      "realms": [
+        "org.springframework.boot:spring-boot-maven-plugin:4.2.0"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "io.micrometer:micrometer-commons:1.18.0",
+      "realms": [
+        "org.springframework.boot:spring-boot-maven-plugin:4.2.0"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "io.micrometer:micrometer-observation:1.18.0",
+      "realms": [
+        "org.springframework.boot:spring-boot-maven-plugin:4.2.0"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "net.java.dev.jna:jna:5.17.0",
+      "realms": [
+        "org.springframework.boot:spring-boot-maven-plugin:4.2.0"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "net.java.dev.jna:jna-platform:5.17.0",
+      "realms": [
+        "org.springframework.boot:spring-boot-maven-plugin:4.2.0"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.antlr:antlr4-runtime:4.7.2",
+      "realms": [
+        "org.springframework.boot:spring-boot-maven-plugin:4.2.0"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.apache.commons:commons-compress:1.27.1",
+      "realms": [
+        "org.springframework.boot:spring-boot-maven-plugin:4.2.0"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.apache.commons:commons-compress:1.28.0",
+      "realms": [
+        "org.apache.maven.plugins:maven-jar-plugin:3.5.1"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.apache.commons:commons-lang3:3.16.0",
+      "realms": [
+        "org.springframework.boot:spring-boot-maven-plugin:4.2.0"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.apache.commons:commons-lang3:3.18.0",
+      "realms": [
+        "org.apache.maven.plugins:maven-jar-plugin:3.5.1"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.apache.httpcomponents.client5:httpclient5:5.6.5",
+      "realms": [
+        "org.springframework.boot:spring-boot-maven-plugin:4.2.0"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.apache.httpcomponents.core5:httpcore5:5.4.4",
+      "realms": [
+        "org.springframework.boot:spring-boot-maven-plugin:4.2.0"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.apache.httpcomponents.core5:httpcore5-h2:5.4.4",
+      "realms": [
+        "org.springframework.boot:spring-boot-maven-plugin:4.2.0"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.apache.maven:maven-archiver:3.6.6",
+      "realms": [
+        "org.apache.maven.plugins:maven-jar-plugin:3.5.1"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.apache.maven.plugins:maven-compiler-plugin:3.16.0",
+      "realms": [
+        "org.apache.maven.plugins:maven-compiler-plugin:3.16.0"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.apache.maven.plugins:maven-jar-plugin:3.5.1",
+      "realms": [
+        "org.apache.maven.plugins:maven-jar-plugin:3.5.1"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.apache.maven.plugins:maven-resources-plugin:3.5.0",
+      "realms": [
+        "org.apache.maven.plugins:maven-resources-plugin:3.5.0"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.apache.maven.plugins:maven-shade-plugin:3.6.0",
+      "realms": [
+        "org.springframework.boot:spring-boot-maven-plugin:4.2.0"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.apache.maven.plugins:maven-surefire-plugin:3.6.1",
+      "realms": [
+        "org.apache.maven.plugins:maven-surefire-plugin:3.6.1"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.apache.maven.shared:file-management:3.2.0",
+      "realms": [
+        "org.apache.maven.plugins:maven-jar-plugin:3.5.1"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.apache.maven.shared:maven-common-artifact-filters:3.4.0",
+      "realms": [
+        "org.apache.maven.plugins:maven-surefire-plugin:3.6.1",
+        "org.springframework.boot:spring-boot-maven-plugin:4.2.0"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.apache.maven.shared:maven-filtering:3.5.0",
+      "realms": [
+        "org.apache.maven.plugins:maven-resources-plugin:3.5.0"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.apache.maven.shared:maven-shared-incremental:1.1",
+      "realms": [
+        "org.apache.maven.plugins:maven-compiler-plugin:3.16.0"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.apache.maven.shared:maven-shared-utils:3.4.2",
+      "realms": [
+        "org.apache.maven.plugins:maven-compiler-plugin:3.16.0"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.apache.maven.surefire:maven-surefire-common:3.6.1",
+      "realms": [
+        "org.apache.maven.plugins:maven-surefire-plugin:3.6.1"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.apache.maven.surefire:surefire-api:3.6.1",
+      "realms": [
+        "org.apache.maven.plugins:maven-surefire-plugin:3.6.1"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.apache.maven.surefire:surefire-booter:3.6.1",
+      "realms": [
+        "org.apache.maven.plugins:maven-surefire-plugin:3.6.1"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.apache.maven.surefire:surefire-extensions-api:3.6.1",
+      "realms": [
+        "org.apache.maven.plugins:maven-surefire-plugin:3.6.1"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.apache.maven.surefire:surefire-extensions-spi:3.6.1",
+      "realms": [
+        "org.apache.maven.plugins:maven-surefire-plugin:3.6.1"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.apache.maven.surefire:surefire-logger-api:3.6.1",
+      "realms": [
+        "org.apache.maven.plugins:maven-surefire-plugin:3.6.1"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.apache.maven.surefire:surefire-shared-utils:3.6.1",
+      "realms": [
+        "org.apache.maven.plugins:maven-surefire-plugin:3.6.1"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.codehaus.plexus:plexus-archiver:4.12.0",
+      "realms": [
+        "org.apache.maven.plugins:maven-jar-plugin:3.5.1"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.codehaus.plexus:plexus-build-api:1.2.0",
+      "realms": [
+        "org.apache.maven.plugins:maven-resources-plugin:3.5.0"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.codehaus.plexus:plexus-compiler-api:2.17.0",
+      "realms": [
+        "org.apache.maven.plugins:maven-compiler-plugin:3.16.0"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.codehaus.plexus:plexus-compiler-javac:2.17.0",
+      "realms": [
+        "org.apache.maven.plugins:maven-compiler-plugin:3.16.0"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.codehaus.plexus:plexus-compiler-manager:2.17.0",
+      "realms": [
+        "org.apache.maven.plugins:maven-compiler-plugin:3.16.0"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.codehaus.plexus:plexus-interpolation:1.29",
+      "realms": [
+        "org.apache.maven.plugins:maven-jar-plugin:3.5.1",
+        "org.apache.maven.plugins:maven-resources-plugin:3.5.0"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.codehaus.plexus:plexus-io:3.6.0",
+      "realms": [
+        "org.apache.maven.plugins:maven-jar-plugin:3.5.1"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.codehaus.plexus:plexus-java:1.6.0",
+      "realms": [
+        "org.apache.maven.plugins:maven-compiler-plugin:3.16.0",
+        "org.apache.maven.plugins:maven-surefire-plugin:3.6.1"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.codehaus.plexus:plexus-xml:3.0.1",
+      "realms": [
+        "org.apache.maven.plugins:maven-compiler-plugin:3.16.0",
+        "org.apache.maven.plugins:maven-jar-plugin:3.5.1"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.jdom:jdom2:2.0.6.1",
+      "realms": [
+        "org.springframework.boot:spring-boot-maven-plugin:4.2.0"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.jspecify:jspecify:1.0.1",
+      "realms": [
+        "org.springframework.boot:spring-boot-maven-plugin:4.2.0"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.ow2.asm:asm:9.10.1",
+      "realms": [
+        "org.apache.maven.plugins:maven-compiler-plugin:3.16.0",
+        "org.apache.maven.plugins:maven-surefire-plugin:3.6.1"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.ow2.asm:asm:9.7",
+      "realms": [
+        "org.springframework.boot:spring-boot-maven-plugin:4.2.0"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.ow2.asm:asm-commons:9.7",
+      "realms": [
+        "org.springframework.boot:spring-boot-maven-plugin:4.2.0"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.ow2.asm:asm-tree:9.7",
+      "realms": [
+        "org.springframework.boot:spring-boot-maven-plugin:4.2.0"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.sonatype.plexus:plexus-build-api:0.0.7",
+      "realms": [
+        "org.apache.maven.plugins:maven-resources-plugin:3.5.0",
+        "org.springframework.boot:spring-boot-maven-plugin:4.2.0"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.springframework:spring-aop:7.1.0",
+      "realms": [
+        "org.springframework.boot:spring-boot-maven-plugin:4.2.0"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.springframework:spring-beans:7.1.0",
+      "realms": [
+        "org.springframework.boot:spring-boot-maven-plugin:4.2.0"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.springframework:spring-context:7.1.0",
+      "realms": [
+        "org.springframework.boot:spring-boot-maven-plugin:4.2.0"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.springframework:spring-core:7.1.0",
+      "realms": [
+        "org.springframework.boot:spring-boot-maven-plugin:4.2.0"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.springframework:spring-expression:7.1.0",
+      "realms": [
+        "org.springframework.boot:spring-boot-maven-plugin:4.2.0"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.springframework.boot:spring-boot-buildpack-platform:4.2.0",
+      "realms": [
+        "org.springframework.boot:spring-boot-maven-plugin:4.2.0"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.springframework.boot:spring-boot-loader-tools:4.2.0",
+      "realms": [
+        "org.springframework.boot:spring-boot-maven-plugin:4.2.0"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.springframework.boot:spring-boot-maven-plugin:4.2.0",
+      "realms": [
+        "org.springframework.boot:spring-boot-maven-plugin:4.2.0"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.tomlj:tomlj:1.0.0",
+      "realms": [
+        "org.springframework.boot:spring-boot-maven-plugin:4.2.0"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.tukaani:xz:1.12",
+      "realms": [
+        "org.apache.maven.plugins:maven-jar-plugin:3.5.1"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "org.vafer:jdependency:2.10",
+      "realms": [
+        "org.springframework.boot:spring-boot-maven-plugin:4.2.0"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "tools.jackson.core:jackson-core:3.1.8",
+      "realms": [
+        "org.springframework.boot:spring-boot-maven-plugin:4.2.0"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    },
+    {
+      "artifact": "tools.jackson.core:jackson-databind:3.1.8",
+      "realms": [
+        "org.springframework.boot:spring-boot-maven-plugin:4.2.0"
+      ],
+      "localJarAvailable": true,
+      "expandReferences": []
+    }
+  ],
+  "limits": "Direct bytecode references only. Reflection and indirect calls are not ruled out. Local Maven Central artifacts inspected."
+}

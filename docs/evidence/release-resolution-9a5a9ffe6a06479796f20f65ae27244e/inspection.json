@@ -1,0 +1,306 @@
+{
+  "baselineManifestSha256": "a861188f52743eb71c20875394f6ab5c570b40dcfdfebd6043dc64270c67fa20",
+  "sourceIdentity": "source-set-sha256:f7f7f432ffd478993f35c51dfdb8e200b9e98223c0e4bf80e4d36979f574f697",
+  "automationIdentity": "automation-sha256:01bf55deda9b401dbefbddc0de65e6844e68ada867076b12eca12d9296cfc196",
+  "discovery": {
+    "submissions": [],
+    "accessibility": [],
+    "local": {
+      "scope": [
+        "docs/closure",
+        "docs/MVR-VIS-02",
+        "docs/evidence",
+        "ops/readiness"
+      ],
+      "candidates": [],
+      "unreadableJson": [],
+      "note": "Inventory only. Historical records, fixtures and unsigned drafts require custodian review."
+    }
+  },
+  "paper": {
+    "private": [
+      {
+        "id": "paper-four-families-dimensions-and-topology",
+        "status": "PASS_LOCAL",
+        "dependencies": [],
+        "checks": [
+          "artifact hashes, timestamp and source identity verified",
+          "complete local regression corroborated by log"
+        ],
+        "reason": "Current-source canonical local evidence passed."
+      },
+      {
+        "id": "paper-cuts-folds-labels-and-instructions",
+        "status": "PASS_LOCAL",
+        "dependencies": [],
+        "checks": [
+          "artifact hashes, timestamp and source identity verified",
+          "complete local regression corroborated by log"
+        ],
+        "reason": "Current-source canonical local evidence passed."
+      },
+      {
+        "id": "paper-sheet-fit-and-estimates",
+        "status": "PASS_LOCAL",
+        "dependencies": [],
+        "checks": [
+          "artifact hashes, timestamp and source identity verified",
+          "complete local regression corroborated by log"
+        ],
+        "reason": "Current-source canonical local evidence passed."
+      },
+      {
+        "id": "paper-pdf-and-svg-zip",
+        "status": "PASS_LOCAL",
+        "dependencies": [],
+        "checks": [
+          "artifact hashes, timestamp and source identity verified",
+          "complete local regression corroborated by log"
+        ],
+        "reason": "Current-source canonical local evidence passed."
+      },
+      {
+        "id": "paper-save-and-canonical-identity",
+        "status": "PASS_LOCAL",
+        "dependencies": [],
+        "checks": [
+          "artifact hashes, timestamp and source identity verified",
+          "complete local regression corroborated by log"
+        ],
+        "reason": "Current-source canonical local evidence passed."
+      },
+      {
+        "id": "paper-persistence-and-security",
+        "status": "PASS_LOCAL",
+        "dependencies": [],
+        "checks": [
+          "artifact hashes, timestamp and source identity verified",
+          "complete local regression corroborated by log"
+        ],
+        "reason": "Current-source canonical local evidence passed."
+      }
+    ],
+    "environment": [
+      {
+        "id": "resource-policy-comparison",
+        "status": "BLOCKED_EXTERNAL_EVIDENCE",
+        "dependencies": [
+          "resource-target",
+          "od07-owner"
+        ],
+        "checks": [],
+        "reason": "Comparison requires authenticated representative measurements and separately approved numerical limits."
+      },
+      {
+        "id": "cursor-target",
+        "status": "BLOCKED_EXTERNAL_EVIDENCE",
+        "dependencies": [],
+        "checks": [],
+        "reason": "Actual managed key custody, rotation, revocation and trusted clock observations require the selected infrastructure."
+      },
+      {
+        "id": "security-target",
+        "status": "BLOCKED_EXTERNAL_EVIDENCE",
+        "dependencies": [],
+        "checks": [],
+        "reason": "Internal source review is permitted and recorded. Deployed security controls, key custody and configuration still require environment evidence. No independent human reviewer is required."
+      }
+    ],
+    "readiness": {
+      "id": "paper-owner",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "dependencies": [
+        "paper-four-families-dimensions-and-topology",
+        "paper-cuts-folds-labels-and-instructions",
+        "paper-sheet-fit-and-estimates",
+        "paper-pdf-and-svg-zip",
+        "paper-save-and-canonical-identity",
+        "paper-persistence-and-security"
+      ],
+      "checks": [
+        "Private Paper criteria verified locally",
+        "Missing environment evidence: resource-policy-comparison, cursor-target, security-target"
+      ],
+      "reason": "OD-PAPER-05 is a technical readiness assessment. Private and disposable checks pass, while resource, cursor and security evidence remain required. Activation remains separately authorized."
+    },
+    "activation": {
+      "id": "paper-activation",
+      "status": "NOT_AUTHORIZED",
+      "dependencies": [
+        "paper-owner",
+        "cursor-target",
+        "security-target"
+      ],
+      "checks": [],
+      "reason": "Separate explicit bounded activation authorization is required after OD-PAPER-05. This request explicitly preserves the gate."
+    },
+    "history": {
+      "id": "paper-history",
+      "status": "NOT_SATISFIED",
+      "dependencies": [],
+      "checks": [],
+      "reason": "The historical seventh source hash lacks matching original bytes in the searched scope. Local source evolution cannot establish provenance."
+    },
+    "historyIsReadinessDependency": false
+  },
+  "provenance": {
+    "originalSha256": "3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+    "registrySha256": "3075b2afc8a33a025a6129580f00b79d461bfebf1d2c153e6825dc5d863f65",
+    "originalManifestSha256": "8ae7e1c5a8030629289f465a83e1534fdc190b97deec17f5647bca7873f8208c",
+    "differenceMatches": true,
+    "evidenceLinks": {
+      "chainVerified": true,
+      "chronologyVerified": true,
+      "sourceReferenceVerified": true,
+      "logs": [
+        {
+          "path": ".local/paper-final-regression.log",
+          "expectedSha256": "413443f2d4ac472b72cab4c5eb2cd7b93ea7b12620a6de5ba59db8454aa42f18",
+          "actualSha256": "413443f2d4ac472b72cab4c5eb2cd7b93ea7b12620a6de5ba59db8454aa42f18",
+          "matches": true
+        },
+        {
+          "path": ".local/paper-final-frontend.log",
+          "expectedSha256": "d27675ea257ad8565a0d941976759f92b4f883dd5d0e01f619e5de263a6a8902",
+          "actualSha256": "d27675ea257ad8565a0d941976759f92b4f883dd5d0e01f619e5de263a6a8902",
+          "matches": true
+        },
+        {
+          "path": ".local/paper-final-focused.log",
+          "expectedSha256": "801baa013e1b3f88a0227503d4fc713f8f88eebd7c2e89ad13d80aed867e4e12",
+          "actualSha256": "801baa013e1b3f88a0227503d4fc713f8f88eebd7c2e89ad13d80aed867e4e12",
+          "matches": true
+        },
+        {
+          "path": ".local/paper-campaign-regression.log",
+          "expectedSha256": "709795951b04b8279a345af200d4fef79bab06f6b137e3c9ddaa859e3d38a8aa",
+          "actualSha256": "709795951b04b8279a345af200d4fef79bab06f6b137e3c9ddaa859e3d38a8aa",
+          "matches": true
+        }
+      ],
+      "containerSourceAttested": false
+    },
+    "priorObjectSearchExpected": "3075b2afc8a33a025a6129580f00b79d461bfebf1d2c153e6825dc5d863f65",
+    "priorObjectSearchUsedOriginal": false,
+    "incremental": {
+      "files": 11,
+      "archives": 0,
+      "matches": [],
+      "errors": [],
+      "skipped": [],
+      "limitation": "Incremental by filesystem creation or modification time. Preserved timestamps can hide new files."
+    }
+  },
+  "decisions": [
+    {
+      "id": "od07-owner",
+      "status": "BLOCKED_OWNER_DECISION",
+      "dependencies": [
+        "resource-target"
+      ],
+      "checks": [],
+      "reason": "Production numeric limits and their workflow consequences require the product owner's decision after representative measurements."
+    },
+    {
+      "id": "resource-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "dependencies": [
+        "limits-and-load"
+      ],
+      "checks": [],
+      "reason": "Local synthetic measurements cannot establish representative deployed capacity."
+    },
+    {
+      "id": "release",
+      "status": "NOT_AUTHORIZED",
+      "dependencies": [
+        "paper-four-families-dimensions-and-topology",
+        "paper-cuts-folds-labels-and-instructions",
+        "paper-sheet-fit-and-estimates",
+        "paper-pdf-and-svg-zip",
+        "paper-save-and-canonical-identity",
+        "paper-persistence-and-security",
+        "book-sizes-page-counts-and-signatures",
+        "book-binding-cover-and-fit",
+        "book-saved-revision-and-exports",
+        "brick-catalogue-placements-and-connection-rules",
+        "brick-inventory-instructions-and-preview",
+        "brick-saved-identity-history-and-exports",
+        "registration-verification-and-reset",
+        "password-csrf-and-authorization",
+        "cursor-and-key-lifecycle",
+        "proxy-trust-and-secret-redaction",
+        "project-revisions-and-recovery",
+        "schema-and-recovery",
+        "responsive-and-accessible-workflows",
+        "limits-and-load",
+        "evidence-and-release",
+        "visual-owner",
+        "od07-owner",
+        "cursor-target",
+        "proxy-target",
+        "security-target",
+        "clock-target",
+        "recovery-target",
+        "paper-activation",
+        "shared-assistance",
+        "shared-workflow",
+        "paper-history",
+        "legacy-data",
+        "paper-runtime",
+        "shared-assistance-implementation",
+        "shared-workflow-implementation",
+        "deployment-configuration",
+        "migration-target",
+        "rollback-target",
+        "resource-policy-comparison"
+      ],
+      "checks": [],
+      "reason": "Production release requires the user's explicit authorization after applicable prerequisites."
+    },
+    {
+      "id": "shared-assistance",
+      "status": "NOT_AUTHORIZED",
+      "dependencies": [],
+      "checks": [],
+      "reason": "Shared means cross-studio template and suggestion behavior. Its scope and parameters still require an explicit product decision."
+    },
+    {
+      "id": "shared-assistance-implementation",
+      "status": "NOT_SATISFIED",
+      "dependencies": [
+        "shared-assistance"
+      ],
+      "checks": [],
+      "reason": "Implementation awaits the scoped shared-assistance decision."
+    },
+    {
+      "id": "shared-workflow",
+      "status": "NOT_AUTHORIZED",
+      "dependencies": [],
+      "checks": [],
+      "reason": "Shared means cross-studio recovery and deletion. Scope and irreversible deletion policy require explicit authorization."
+    },
+    {
+      "id": "shared-workflow-implementation",
+      "status": "NOT_SATISFIED",
+      "dependencies": [
+        "shared-workflow"
+      ],
+      "checks": [],
+      "reason": "Implementation awaits the scoped shared-workflow decision."
+    },
+    {
+      "id": "paper-runtime",
+      "status": "NOT_SATISFIED",
+      "dependencies": [
+        "paper-activation"
+      ],
+      "checks": [],
+      "reason": "The ordinary Paper runtime is gated by readiness and separate activation authorization."
+    }
+  ],
+  "targetOperations": 0,
+  "approvalsAccepted": 0,
+  "gateTransitions": []
+}

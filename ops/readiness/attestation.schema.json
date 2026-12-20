@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Controlled V1 authority attestation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "gate",
+    "kind",
+    "status",
+    "sourceIdentity",
+    "registrySha256",
+    "verifiedAt",
+    "authorityReference",
+    "decision",
+    "evidence",
+    "authorityIdentity",
+    "keyId",
+    "signature"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "gate": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "enum": [
+        "target",
+        "owner",
+        "authorization"
+      ]
+    },
+    "status": {
+      "enum": [
+        "PASS_TARGET",
+        "PASS_OWNER_APPROVED"
+      ]
+    },
+    "sourceIdentity": {
+      "type": "string",
+      "pattern": "^source-set-sha256:[0-9a-f]{64}$"
+    },
+    "registrySha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "verifiedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expiresAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "authorityReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authorityIdentity": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authorizedAction": {
+      "type": "string",
+      "minLength": 1
+    },
+    "decision": {
+      "enum": [
+        "VERIFIED",
+        "APPROVED"
+      ]
+    },
+    "environmentId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "environmentKind": {
+      "const": "target"
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "keyId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "signature": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Base64 RSASSA-PKCS1-v1_5 SHA-256 over canonical UTF-8 JSON excluding signature"
+    },
+    "authorizationReference": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "target"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "environmentId",
+          "environmentKind",
+          "expiresAt",
+          "authorizationReference"
+        ],
+        "properties": {
+          "status": {
+            "const": "PASS_TARGET"
+          },
+          "decision": {
+            "const": "VERIFIED"
+          }
+        }
+      },
+      "else": {
+        "required": [
+          "authorityIdentity"
+        ],
+        "properties": {
+          "status": {
+            "const": "PASS_OWNER_APPROVED"
+          },
+          "decision": {
+            "const": "APPROVED"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "authorization"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "authorizedAction"
+        ]
+      }
+    }
+  ]
+}

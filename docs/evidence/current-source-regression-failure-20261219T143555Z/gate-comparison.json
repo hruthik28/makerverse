@@ -1,0 +1,309 @@
+{
+  "before": "post-QA registered preflight",
+  "after": "default preflight after failed campaign",
+  "release": "FAILED",
+  "validNewRegression": false,
+  "transitions": [],
+  "gates": [
+    {
+      "id": "book-binding-cover-and-fit",
+      "before": "FAILED",
+      "after": "FAILED",
+      "checks": [
+        "Source identity mismatch"
+      ]
+    },
+    {
+      "id": "book-saved-revision-and-exports",
+      "before": "FAILED",
+      "after": "FAILED",
+      "checks": [
+        "Source identity mismatch"
+      ]
+    },
+    {
+      "id": "book-sizes-page-counts-and-signatures",
+      "before": "FAILED",
+      "after": "FAILED",
+      "checks": [
+        "Source identity mismatch"
+      ]
+    },
+    {
+      "id": "brick-catalogue-placements-and-connection-rules",
+      "before": "FAILED",
+      "after": "FAILED",
+      "checks": [
+        "Source identity mismatch"
+      ]
+    },
+    {
+      "id": "brick-inventory-instructions-and-preview",
+      "before": "FAILED",
+      "after": "FAILED",
+      "checks": [
+        "Source identity mismatch"
+      ]
+    },
+    {
+      "id": "brick-saved-identity-history-and-exports",
+      "before": "FAILED",
+      "after": "FAILED",
+      "checks": [
+        "Source identity mismatch"
+      ]
+    },
+    {
+      "id": "clock-target",
+      "before": "BLOCKED_EXTERNAL_EVIDENCE",
+      "after": "BLOCKED_EXTERNAL_EVIDENCE",
+      "checks": []
+    },
+    {
+      "id": "cursor-and-key-lifecycle",
+      "before": "FAILED",
+      "after": "FAILED",
+      "checks": [
+        "Source identity mismatch"
+      ]
+    },
+    {
+      "id": "cursor-target",
+      "before": "BLOCKED_EXTERNAL_EVIDENCE",
+      "after": "BLOCKED_EXTERNAL_EVIDENCE",
+      "checks": []
+    },
+    {
+      "id": "deployment-configuration",
+      "before": "BLOCKED_EXTERNAL_EVIDENCE",
+      "after": "BLOCKED_EXTERNAL_EVIDENCE",
+      "checks": []
+    },
+    {
+      "id": "evidence-and-release",
+      "before": "FAILED",
+      "after": "FAILED",
+      "checks": [
+        "Source identity mismatch"
+      ]
+    },
+    {
+      "id": "legacy-data",
+      "before": "NOT_APPLICABLE",
+      "after": "NOT_APPLICABLE",
+      "checks": []
+    },
+    {
+      "id": "limits-and-load",
+      "before": "FAILED",
+      "after": "FAILED",
+      "checks": [
+        "Source identity mismatch"
+      ]
+    },
+    {
+      "id": "migration-target",
+      "before": "BLOCKED_EXTERNAL_EVIDENCE",
+      "after": "BLOCKED_EXTERNAL_EVIDENCE",
+      "checks": []
+    },
+    {
+      "id": "od07-owner",
+      "before": "BLOCKED_OWNER_DECISION",
+      "after": "BLOCKED_OWNER_DECISION",
+      "checks": []
+    },
+    {
+      "id": "paper-activation",
+      "before": "NOT_AUTHORIZED",
+      "after": "NOT_AUTHORIZED",
+      "checks": []
+    },
+    {
+      "id": "paper-cuts-folds-labels-and-instructions",
+      "before": "FAILED",
+      "after": "FAILED",
+      "checks": [
+        "Source identity mismatch"
+      ]
+    },
+    {
+      "id": "paper-four-families-dimensions-and-topology",
+      "before": "FAILED",
+      "after": "FAILED",
+      "checks": [
+        "Source identity mismatch"
+      ]
+    },
+    {
+      "id": "paper-history",
+      "before": "NOT_SATISFIED",
+      "after": "NOT_SATISFIED",
+      "checks": []
+    },
+    {
+      "id": "paper-owner",
+      "before": "BLOCKED_OWNER_DECISION",
+      "after": "BLOCKED_OWNER_DECISION",
+      "checks": []
+    },
+    {
+      "id": "paper-pdf-and-svg-zip",
+      "before": "FAILED",
+      "after": "FAILED",
+      "checks": [
+        "Source identity mismatch"
+      ]
+    },
+    {
+      "id": "paper-persistence-and-security",
+      "before": "FAILED",
+      "after": "FAILED",
+      "checks": [
+        "Source identity mismatch"
+      ]
+    },
+    {
+      "id": "paper-runtime",
+      "before": "NOT_SATISFIED",
+      "after": "NOT_SATISFIED",
+      "checks": []
+    },
+    {
+      "id": "paper-save-and-canonical-identity",
+      "before": "FAILED",
+      "after": "FAILED",
+      "checks": [
+        "Source identity mismatch"
+      ]
+    },
+    {
+      "id": "paper-sheet-fit-and-estimates",
+      "before": "FAILED",
+      "after": "FAILED",
+      "checks": [
+        "Source identity mismatch"
+      ]
+    },
+    {
+      "id": "password-csrf-and-authorization",
+      "before": "FAILED",
+      "after": "FAILED",
+      "checks": [
+        "Source identity mismatch"
+      ]
+    },
+    {
+      "id": "project-revisions-and-recovery",
+      "before": "FAILED",
+      "after": "FAILED",
+      "checks": [
+        "Source identity mismatch"
+      ]
+    },
+    {
+      "id": "proxy-target",
+      "before": "BLOCKED_EXTERNAL_EVIDENCE",
+      "after": "BLOCKED_EXTERNAL_EVIDENCE",
+      "checks": []
+    },
+    {
+      "id": "proxy-trust-and-secret-redaction",
+      "before": "FAILED",
+      "after": "FAILED",
+      "checks": [
+        "Source identity mismatch"
+      ]
+    },
+    {
+      "id": "recovery-target",
+      "before": "BLOCKED_EXTERNAL_EVIDENCE",
+      "after": "BLOCKED_EXTERNAL_EVIDENCE",
+      "checks": []
+    },
+    {
+      "id": "registration-verification-and-reset",
+      "before": "FAILED",
+      "after": "FAILED",
+      "checks": [
+        "Source identity mismatch"
+      ]
+    },
+    {
+      "id": "release",
+      "before": "NOT_AUTHORIZED",
+      "after": "NOT_AUTHORIZED",
+      "checks": []
+    },
+    {
+      "id": "resource-policy-comparison",
+      "before": "BLOCKED_EXTERNAL_EVIDENCE",
+      "after": "BLOCKED_EXTERNAL_EVIDENCE",
+      "checks": []
+    },
+    {
+      "id": "resource-target",
+      "before": "BLOCKED_EXTERNAL_EVIDENCE",
+      "after": "BLOCKED_EXTERNAL_EVIDENCE",
+      "checks": []
+    },
+    {
+      "id": "responsive-and-accessible-workflows",
+      "before": "FAILED",
+      "after": "FAILED",
+      "checks": [
+        "Source identity mismatch"
+      ]
+    },
+    {
+      "id": "rollback-target",
+      "before": "BLOCKED_EXTERNAL_EVIDENCE",
+      "after": "BLOCKED_EXTERNAL_EVIDENCE",
+      "checks": []
+    },
+    {
+      "id": "schema-and-recovery",
+      "before": "FAILED",
+      "after": "FAILED",
+      "checks": [
+        "Source identity mismatch"
+      ]
+    },
+    {
+      "id": "security-target",
+      "before": "BLOCKED_EXTERNAL_EVIDENCE",
+      "after": "BLOCKED_EXTERNAL_EVIDENCE",
+      "checks": []
+    },
+    {
+      "id": "shared-assistance",
+      "before": "NOT_AUTHORIZED",
+      "after": "NOT_AUTHORIZED",
+      "checks": []
+    },
+    {
+      "id": "shared-assistance-implementation",
+      "before": "NOT_SATISFIED",
+      "after": "NOT_SATISFIED",
+      "checks": []
+    },
+    {
+      "id": "shared-workflow",
+      "before": "NOT_AUTHORIZED",
+      "after": "NOT_AUTHORIZED",
+      "checks": []
+    },
+    {
+      "id": "shared-workflow-implementation",
+      "before": "NOT_SATISFIED",
+      "after": "NOT_SATISFIED",
+      "checks": []
+    },
+    {
+      "id": "visual-owner",
+      "before": "BLOCKED_OWNER_DECISION",
+      "after": "BLOCKED_OWNER_DECISION",
+      "checks": []
+    }
+  ]
+}

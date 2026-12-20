@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "timestampPolicy": "UTC bounds recorded for the full regression and resource run. Null denotes unrecorded bounds.",
+  "checks": [
+    {
+      "command": "pwsh -NoProfile -File ops/verification/Invoke-CrossStudioRegression.ps1 -OutputDirectory .local/acceptance-gates-20261219-final",
+      "startUtc": "2026-12-19T04:39:16.4557630Z",
+      "endUtc": "2026-12-19T04:44:23.8410290Z",
+      "exitCode": 0,
+      "backend": 297,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "playwright": 19,
+      "flyway": 19,
+      "backupFailureScenarios": 14,
+      "crossClusterFailureScenarios": 11
+    },
+    {
+      "command": "npm run test:unit && npm run build",
+      "cwd": "frontend",
+      "exitCode": 0,
+      "unitPassed": 13,
+      "startUtc": null,
+      "endUtc": null
+    },
+    {
+      "command": "mvn -B -Dtest=ConfiguredCursorKeyProviderTest,CursorTokenCipherTest,CursorClaimsCodecTest,ClientAddressResolverTest test",
+      "cwd": "backend",
+      "exitCode": 0,
+      "passed": 26,
+      "startUtc": null,
+      "endUtc": null
+    },
+    {
+      "command": "npx playwright test tests/prototype.spec.ts -g 'tablet and small-screen workspace' --update-snapshots=all",
+      "cwd": "frontend",
+      "exitCode": 0,
+      "passed": 1,
+      "startUtc": null,
+      "endUtc": null
+    },
+    {
+      "command": "pwsh -NoProfile -File ops/verification/Test-EvidenceProvenance.ps1",
+      "exitCode": 0,
+      "artifactEntries": 262,
+      "links": 338,
+      "startUtc": null,
+      "endUtc": null
+    },
+    {
+      "command": "pwsh -NoProfile -File ops/verification/Test-WP14Evidence.ps1 -ManifestPath docs/evidence/wp14-20261218-campaign/manifest.json",
+      "exitCode": 2,
+      "meaning": "Valid historical manifest with outstanding dispositions",
+      "startUtc": null,
+      "endUtc": null
+    },
+    {
+      "command": "pwsh -NoProfile -File ops/verification/Test-WP14Blockers.ps1 -ManifestPath docs/evidence/wp14-20261218-campaign/manifest.json -RegisterPath docs/evidence/wp14-20261218-campaign/blocker-register.json",
+      "exitCode": 0,
+      "startUtc": null,
+      "endUtc": null
+    },
+    {
+      "command": "pwsh -NoProfile -File ops/verification/Test-WP14Blockers.Tests.ps1; pwsh -NoProfile -File ops/verification/Test-WP14Evidence.Tests.ps1",
+      "exitCode": 0,
+      "scenarios": [10, 12],
+      "startUtc": null,
+      "endUtc": null
+    },
+    {
+      "command": "pwsh -NoProfile -File ops/security/Test-RedactedSecurityConfiguration.Tests.ps1; pwsh -NoProfile -File ops/security/Test-TargetSecurityEvidence.Tests.ps1; pwsh -NoProfile -File ops/recovery/Test-RecoveryEvidence.Tests.ps1",
+      "exitCode": 0,
+      "scenarios": [10, 5, 8],
+      "startUtc": null,
+      "endUtc": null
+    },
+    {
+      "command": "python -B -m unittest discover -s ops/verification -p 'test_*.py'",
+      "exitCode": 0,
+      "passed": 7,
+      "startUtc": null,
+      "endUtc": null
+    },
+    {
+      "command": "node ops/verification/capture-brick-caption.mjs docs/evidence/acceptance-gates-20261219/brick-caption",
+      "exitCode": 0,
+      "captures": 3,
+      "startUtc": null,
+      "endUtc": null
+    },
+    {
+      "command": "sh ops/measure-brick-export-memory.Tests.sh; sh ops/measure-brick-export-memory.sh CSV; sh ops/measure-brick-export-memory.sh PDF",
+      "environment": "Disposable Linux container, 1 GiB, read-only source mounts, Maven prewarmed; CSV and PDF each invoked twice",
+      "exitCode": 0,
+      "startUtc": "2026-12-19T04:44:44.6180854Z",
+      "endUtc": "2026-12-19T04:45:25.1494670Z"
+    },
+    {
+      "command": "pwsh -NoProfile -File ops/verification/Find-SecretSignatures.ps1",
+      "exitCode": 0,
+      "textFiles": 3826,
+      "skippedEntries": 716,
+      "unreadable": 0,
+      "signatureFindings": 7,
+      "startUtc": null,
+      "endUtc": null
+    },
+    {
+      "command": "graphify update . --no-cluster",
+      "exitCode": 0,
+      "nodes": 9669,
+      "edges": 25435,
+      "startUtc": null,
+      "endUtc": null
+    }
+  ]
+}

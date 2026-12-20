@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "scope": "local-technical-evidence",
+  "createdAt": "2026-12-19T18:32:43.035060+00:00",
+  "sourceIdentity": "source-set-sha256:06871fe67a926b1bedd330cd9ccd926c040dfdf3e8944b0c74e879ad4cb812ff",
+  "automationIdentity": "automation-sha256:01bf55deda9b401dbefbddc0de65e6844e68ada867076b12eca12d9296cfc196",
+  "buildDefinitionSha256": "3422721724e96d2cb1792996776bd8db84893924801d9e01a9edcd47e603133f",
+  "baselineManifestSha256": "252b7904a5f5802817fd4f865940c8259ee632e122655ae2824746ab5d5977b1",
+  "gateTransitions": [],
+  "artifacts": [
+    {
+      "path": "backend-Dockerfile",
+      "bytes": 683,
+      "sha256": "3422721724e96d2cb1792996776bd8db84893924801d9e01a9edcd47e603133f"
+    },
+    {
+      "path": "baseline-assessment.json",
+      "bytes": 26351,
+      "sha256": "b900f13a5734ccc27f4a1bd8a9dc099a17858769fbd14643101fbfe91ebda48c"
+    },
+    {
+      "path": "dependencies.py",
+      "bytes": 2764,
+      "sha256": "e3504697954db41c0343f953b3315eb69c5ccf23d2f855aa54e43b1b06e096b2"
+    },
+    {
+      "path": "http-db.json",
+      "bytes": 36134,
+      "sha256": "31006690bf8303d925e60915cd4947241288857b7b6e96b0e8e232ed2191a873"
+    },
+    {
+      "path": "jdk-profiles.json",
+      "bytes": 1385,
+      "sha256": "199d92f87c3e0c16e19066d75c281d7c99c4ce9e57c628ba03b381119690eaee"
+    },
+    {
+      "path": "maven-tree.txt",
+      "bytes": 4020,
+      "sha256": "52eaa1287257579d18d3bd772cddc8a8499fb54ca874be06024f29b369dfb27b"
+    },
+    {
+      "path": "measure.py",
+      "bytes": 16596,
+      "sha256": "6316bfd670442c99afef19ed66a69cd4d2c3c29e67169d2958d4be1df96d92cd"
+    },
+    {
+      "path": "npm-audit.json",
+      "bytes": 361,
+      "sha256": "838522be19cf37186cb7ab333ff7c621ad416438cdd5afec00b0fd6adeb2818f"
+    },
+    {
+      "path": "osv.json",
+      "bytes": 7446,
+      "sha256": "f1b6a049e47b7368d3647a1fb3054ccedf99aa2e8c7b536d8c61f8ae5cb4a8a3"
+    },
+    {
+      "path": "resource-summary.json",
+      "bytes": 6791,
+      "sha256": "d5c5d51503bbb0ed30f267ce2c3a71503070f87516e55beb530f499b9629674e"
+    },
+    {
+      "path": "run.py",
+      "bytes": 3027,
+      "sha256": "3ed150ac01d5c405ab26cb608ba5510c0b42625e41cd2becadd77df33d9269ed"
+    },
+    {
+      "path": "runner.log",
+      "bytes": 18818,
+      "sha256": "c82262a8395afe06fad3e4be797c84eb9d5d815d342d66cc172fabfe88909cdf"
+    },
+    {
+      "path": "scene.cjs",
+      "bytes": 2001,
+      "sha256": "0735961a0b66a7902de7dfe5e14275feda9f644f32d1646c8e1e5f789f919170"
+    },
+    {
+      "path": "scene.json",
+      "bytes": 2320,
+      "sha256": "b961b12e8384be6af07f6705149ca19f7daec9c55ad51927b9280e7d157355ee"
+    },
+    {
+      "path": "scene.tsx",
+      "bytes": 948,
+      "sha256": "d502fe7f54a7bb10c60f625e28028795c109ee61ea4ac0f5da5ed11536494d00"
+    },
+    {
+      "path": "seal.py",
+      "bytes": 5338,
+      "sha256": "2b83ea87cf47e980c19d09397438d5e87ecaa3e1af9dc97488299cd78d3ba867"
+    },
+    {
+      "path": "studios.json",
+      "bytes": 2210,
+      "sha256": "f9f59a7b869f036aed27eaeb7b71cfee953280e716e6efddee15b17ebbe85145"
+    },
+    {
+      "path": "studios.py",
+      "bytes": 1584,
+      "sha256": "0cabb75fc069df8d0bad072e19d297a515e8fc56a9409e031e9714ba9eb966a1"
+    },
+    {
+      "path": "test_measure.py",
+      "bytes": 1111,
+      "sha256": "c89330d603f0ac2ff21c80d239e4b648818a6fb8847183278373e6bd2c64ae82"
+    },
+    {
+      "path": "vite.log",
+      "bytes": 72,
+      "sha256": "bc51a1cc515aeaf6c20308f7e551858dc81e6307fab51f78cda011f717334e54"
+    }
+  ]
+}

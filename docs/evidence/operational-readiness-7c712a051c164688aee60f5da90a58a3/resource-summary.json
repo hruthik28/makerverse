@@ -1,0 +1,222 @@
+{
+  "scope": "local-disposable",
+  "targetApproval": false,
+  "formats": {
+    "CSV": {
+      "runs": 2,
+      "throughputPlacementsPerSecond": {
+        "sequential": {
+          "min": 1503.407849743406,
+          "median": 1603.1409376900874,
+          "max": 1702.8740256367687
+        },
+        "concurrent": {
+          "min": 2642.676449854884,
+          "median": 3052.144235324394,
+          "max": 3461.6120207939034
+        }
+      },
+      "metrics": {
+        "sequentialBytes": {
+          "min": 449,
+          "median": 449.0,
+          "max": 449
+        },
+        "sequentialMs": {
+          "min": 1174.485,
+          "median": 1252.398,
+          "max": 1330.311
+        },
+        "concurrentMs": {
+          "min": 1155.531,
+          "median": 1334.574,
+          "max": 1513.617
+        },
+        "processCpuNs": {
+          "min": 4510000000,
+          "median": 5140000000.0,
+          "max": 5770000000
+        },
+        "processPeakRssBytes": {
+          "min": 114147328,
+          "median": 117413888.0,
+          "max": 120680448
+        },
+        "jvmHeapPeakUsedBytes": {
+          "min": 14550568,
+          "median": 14688712.0,
+          "max": 14826856
+        },
+        "jvmNonHeapPeakUsedBytes": {
+          "min": 20695984,
+          "median": 21073644.0,
+          "max": 21451304
+        },
+        "cgroupPeakCurrentBytes": {
+          "min": 324423680,
+          "median": 432150528.0,
+          "max": 539877376
+        },
+        "cgroupLimitBytes": {
+          "min": 1073741824,
+          "median": 1073741824.0,
+          "max": 1073741824
+        }
+      },
+      "unavailable": [
+        "nativeSnapshotAvailable",
+        "workerAllocationBytes"
+      ]
+    },
+    "PDF": {
+      "runs": 2,
+      "throughputPlacementsPerSecond": {
+        "sequential": {
+          "min": 689.3280981162042,
+          "median": 807.0836689676713,
+          "max": 924.8392398191385
+        },
+        "concurrent": {
+          "min": 1521.1543127386788,
+          "median": 1751.0203698029188,
+          "max": 1980.886426867159
+        }
+      },
+      "metrics": {
+        "sequentialBytes": {
+          "min": 1455012,
+          "median": 1455012.0,
+          "max": 1455012
+        },
+        "sequentialMs": {
+          "min": 2162.538,
+          "median": 2531.9570000000003,
+          "max": 2901.376
+        },
+        "concurrentMs": {
+          "min": 2019.298,
+          "median": 2324.44,
+          "max": 2629.582
+        },
+        "processCpuNs": {
+          "min": 10210000000,
+          "median": 11670000000.0,
+          "max": 13130000000
+        },
+        "processPeakRssBytes": {
+          "min": 160391168,
+          "median": 165038080.0,
+          "max": 169684992
+        },
+        "jvmHeapPeakUsedBytes": {
+          "min": 35499368,
+          "median": 35790380.0,
+          "max": 36081392
+        },
+        "jvmNonHeapPeakUsedBytes": {
+          "min": 22018904,
+          "median": 22152380.0,
+          "max": 22285856
+        },
+        "cgroupPeakCurrentBytes": {
+          "min": 363462656,
+          "median": 363651072.0,
+          "max": 363839488
+        },
+        "cgroupLimitBytes": {
+          "min": 1073741824,
+          "median": 1073741824.0,
+          "max": 1073741824
+        }
+      },
+      "unavailable": [
+        "nativeSnapshotAvailable",
+        "workerAllocationBytes"
+      ]
+    }
+  },
+  "measurements": [
+    {
+      "schemaVersion": 2,
+      "format": "CSV",
+      "placements": 2000,
+      "sequentialBytes": 449,
+      "sequentialMs": 1330.311,
+      "concurrentMs": 1513.617,
+      "processCpuNs": 5770000000,
+      "artifactSha256": "c684823aaff8e9db1d35453ed2a5f1707cc5421f361841dba420d830ce6ef979",
+      "catalogueSha256": "a92be8d6d1f3d958249cd5aaeb1083d14e11e201e5478b2a5180af7b8f069b11",
+      "correctnessVerified": true,
+      "processPeakRssBytes": 114147328,
+      "processHwmKiB": 109532,
+      "jvmHeapPeakUsedBytes": 14826856,
+      "jvmNonHeapPeakUsedBytes": 21451304,
+      "cgroupPeakCurrentBytes": 539877376,
+      "cgroupLimitBytes": 1073741824,
+      "nativeSnapshotAvailable": false,
+      "workerAllocationBytes": null
+    },
+    {
+      "schemaVersion": 2,
+      "format": "PDF",
+      "placements": 2000,
+      "sequentialBytes": 1455012,
+      "sequentialMs": 2901.376,
+      "concurrentMs": 2629.582,
+      "processCpuNs": 13130000000,
+      "artifactSha256": "2da8bcbfeb9940a5723c965472028922aeff8ddf0456a5ab54767dd94e2c17b5",
+      "catalogueSha256": "a92be8d6d1f3d958249cd5aaeb1083d14e11e201e5478b2a5180af7b8f069b11",
+      "correctnessVerified": true,
+      "processPeakRssBytes": 169684992,
+      "processHwmKiB": 163732,
+      "jvmHeapPeakUsedBytes": 35499368,
+      "jvmNonHeapPeakUsedBytes": 22018904,
+      "cgroupPeakCurrentBytes": 363839488,
+      "cgroupLimitBytes": 1073741824,
+      "nativeSnapshotAvailable": false,
+      "workerAllocationBytes": null
+    },
+    {
+      "schemaVersion": 2,
+      "format": "CSV",
+      "placements": 2000,
+      "sequentialBytes": 449,
+      "sequentialMs": 1174.485,
+      "concurrentMs": 1155.531,
+      "processCpuNs": 4510000000,
+      "artifactSha256": "f98d25c30613296971d7eb1f914262e58bff86606abdd0aaf0f52c390addf877",
+      "catalogueSha256": "a92be8d6d1f3d958249cd5aaeb1083d14e11e201e5478b2a5180af7b8f069b11",
+      "correctnessVerified": true,
+      "processPeakRssBytes": 120680448,
+      "processHwmKiB": 117584,
+      "jvmHeapPeakUsedBytes": 14550568,
+      "jvmNonHeapPeakUsedBytes": 20695984,
+      "cgroupPeakCurrentBytes": 324423680,
+      "cgroupLimitBytes": 1073741824,
+      "nativeSnapshotAvailable": false,
+      "workerAllocationBytes": null
+    },
+    {
+      "schemaVersion": 2,
+      "format": "PDF",
+      "placements": 2000,
+      "sequentialBytes": 1455012,
+      "sequentialMs": 2162.538,
+      "concurrentMs": 2019.298,
+      "processCpuNs": 10210000000,
+      "artifactSha256": "44c5561d31f3f77c7df4f7e457f43fee9b7c04b0749486047a383c5f707b7868",
+      "catalogueSha256": "a92be8d6d1f3d958249cd5aaeb1083d14e11e201e5478b2a5180af7b8f069b11",
+      "correctnessVerified": true,
+      "processPeakRssBytes": 160391168,
+      "processHwmKiB": 155844,
+      "jvmHeapPeakUsedBytes": 36081392,
+      "jvmNonHeapPeakUsedBytes": 22285856,
+      "cgroupPeakCurrentBytes": 363462656,
+      "cgroupLimitBytes": 1073741824,
+      "nativeSnapshotAvailable": false,
+      "workerAllocationBytes": null
+    }
+  ],
+  "runRecordSha256": "d84777f6f9a53e4308c5e3800367fb058d0a6dc541c75102753cb7ad3ae3934c",
+  "logSha256": "2965f15f9d681ea89141746df43fe7c0d9302e924177b7165dc489a5717d16a3"
+}

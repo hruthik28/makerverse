@@ -1,0 +1,692 @@
+{
+  "schemaVersion": 1,
+  "evaluatedAt": "2026-12-19T14:35:55.855743+00:00",
+  "sourceIdentity": "source-set-sha256:31c08feff52bc4a681453d22641c652bb588970b5f26517e39ee3562cbc055c2",
+  "registrySha256": "efe5febdf16b933a5e3a9c89a9b5329dac02433d692155e557ed889dda957d99",
+  "registryFileSha256": "b30620c5a350aa34bd2d7fd0bd390b2a8a28262984b11008d23c6daeafcb2e5a",
+  "release": "FAILED",
+  "gates": [
+    {
+      "id": "book-binding-cover-and-fit",
+      "status": "FAILED",
+      "kind": "local",
+      "artifacts": [],
+      "checks": [
+        "Source identity mismatch"
+      ],
+      "dependencies": [],
+      "closure": "Run complete regression for Book binding, cover and fit."
+    },
+    {
+      "id": "book-saved-revision-and-exports",
+      "status": "FAILED",
+      "kind": "local",
+      "artifacts": [],
+      "checks": [
+        "Source identity mismatch"
+      ],
+      "dependencies": [],
+      "closure": "Run complete regression for Book saved revision and exports."
+    },
+    {
+      "id": "book-sizes-page-counts-and-signatures",
+      "status": "FAILED",
+      "kind": "local",
+      "artifacts": [],
+      "checks": [
+        "Source identity mismatch"
+      ],
+      "dependencies": [],
+      "closure": "Run complete regression for Book sizes, page counts and signatures."
+    },
+    {
+      "id": "brick-catalogue-placements-and-connection-rules",
+      "status": "FAILED",
+      "kind": "local",
+      "artifacts": [],
+      "checks": [
+        "Source identity mismatch"
+      ],
+      "dependencies": [],
+      "closure": "Run complete regression for Brick catalogue, placements and connection rules."
+    },
+    {
+      "id": "brick-inventory-instructions-and-preview",
+      "status": "FAILED",
+      "kind": "local",
+      "artifacts": [],
+      "checks": [
+        "Source identity mismatch"
+      ],
+      "dependencies": [],
+      "closure": "Run complete regression for Brick inventory, instructions and preview."
+    },
+    {
+      "id": "brick-saved-identity-history-and-exports",
+      "status": "FAILED",
+      "kind": "local",
+      "artifacts": [],
+      "checks": [
+        "Source identity mismatch"
+      ],
+      "dependencies": [],
+      "closure": "Run complete regression for Brick saved identity, history and exports."
+    },
+    {
+      "id": "clock-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "kind": "target",
+      "artifacts": [],
+      "checks": [],
+      "dependencies": [],
+      "closure": "Provide approved clock lineage, fencing and restart evidence."
+    },
+    {
+      "id": "cursor-and-key-lifecycle",
+      "status": "FAILED",
+      "kind": "local",
+      "artifacts": [],
+      "checks": [
+        "Source identity mismatch"
+      ],
+      "dependencies": [],
+      "closure": "Run complete regression for Cursor and key lifecycle."
+    },
+    {
+      "id": "cursor-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "kind": "target",
+      "artifacts": [],
+      "checks": [],
+      "dependencies": [],
+      "closure": "Provide target cursor key custody, rotation, revocation and clock evidence."
+    },
+    {
+      "id": "deployment-configuration",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "kind": "target",
+      "artifacts": [],
+      "checks": [],
+      "dependencies": [
+        {
+          "id": "schema-and-recovery",
+          "status": "FAILED"
+        }
+      ],
+      "closure": "Provide authorized target configuration, secret-reference, dependency health and proxy evidence."
+    },
+    {
+      "id": "evidence-and-release",
+      "status": "FAILED",
+      "kind": "local",
+      "artifacts": [],
+      "checks": [
+        "Source identity mismatch"
+      ],
+      "dependencies": [],
+      "closure": "Run complete regression for Evidence and release."
+    },
+    {
+      "id": "legacy-data",
+      "status": "NOT_APPLICABLE",
+      "kind": "applicability",
+      "artifacts": [],
+      "checks": [],
+      "dependencies": [],
+      "closure": null
+    },
+    {
+      "id": "limits-and-load",
+      "status": "FAILED",
+      "kind": "local",
+      "artifacts": [],
+      "checks": [
+        "Source identity mismatch"
+      ],
+      "dependencies": [],
+      "closure": "Run complete regression for Limits and load."
+    },
+    {
+      "id": "migration-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "kind": "target",
+      "artifacts": [],
+      "checks": [],
+      "dependencies": [
+        {
+          "id": "schema-and-recovery",
+          "status": "FAILED"
+        }
+      ],
+      "closure": "Provide isolated target migration ordering, compatibility, backup and application verification."
+    },
+    {
+      "id": "od07-owner",
+      "status": "BLOCKED_OWNER_DECISION",
+      "kind": "owner",
+      "artifacts": [],
+      "checks": [],
+      "dependencies": [
+        {
+          "id": "resource-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        }
+      ],
+      "closure": "Record owner approval of OD-07 numerical limits after target evaluation."
+    },
+    {
+      "id": "paper-activation",
+      "status": "NOT_AUTHORIZED",
+      "kind": "authorization",
+      "artifacts": [],
+      "checks": [],
+      "dependencies": [
+        {
+          "id": "paper-owner",
+          "status": "BLOCKED_OWNER_DECISION"
+        },
+        {
+          "id": "cursor-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "security-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        }
+      ],
+      "closure": "Obtain separate explicit Paper runtime activation authorization."
+    },
+    {
+      "id": "paper-cuts-folds-labels-and-instructions",
+      "status": "FAILED",
+      "kind": "local",
+      "artifacts": [],
+      "checks": [
+        "Source identity mismatch"
+      ],
+      "dependencies": [],
+      "closure": "Run complete regression for Paper cuts, folds, labels and instructions."
+    },
+    {
+      "id": "paper-four-families-dimensions-and-topology",
+      "status": "FAILED",
+      "kind": "local",
+      "artifacts": [],
+      "checks": [
+        "Source identity mismatch"
+      ],
+      "dependencies": [],
+      "closure": "Run complete regression for Paper four families, dimensions and topology."
+    },
+    {
+      "id": "paper-history",
+      "status": "NOT_SATISFIED",
+      "kind": "provenance",
+      "artifacts": [],
+      "checks": [],
+      "dependencies": [],
+      "closure": "Supply authentic snapshot matching the seventh historical Paper hash."
+    },
+    {
+      "id": "paper-owner",
+      "status": "BLOCKED_OWNER_DECISION",
+      "kind": "owner",
+      "artifacts": [],
+      "checks": [],
+      "dependencies": [
+        {
+          "id": "paper-four-families-dimensions-and-topology",
+          "status": "FAILED"
+        },
+        {
+          "id": "paper-cuts-folds-labels-and-instructions",
+          "status": "FAILED"
+        },
+        {
+          "id": "paper-sheet-fit-and-estimates",
+          "status": "FAILED"
+        },
+        {
+          "id": "paper-pdf-and-svg-zip",
+          "status": "FAILED"
+        },
+        {
+          "id": "paper-save-and-canonical-identity",
+          "status": "FAILED"
+        },
+        {
+          "id": "paper-persistence-and-security",
+          "status": "FAILED"
+        }
+      ],
+      "closure": "Record explicit OD-PAPER-05 readiness disposition."
+    },
+    {
+      "id": "paper-pdf-and-svg-zip",
+      "status": "FAILED",
+      "kind": "local",
+      "artifacts": [],
+      "checks": [
+        "Source identity mismatch"
+      ],
+      "dependencies": [],
+      "closure": "Run complete regression for Paper PDF and SVG ZIP."
+    },
+    {
+      "id": "paper-persistence-and-security",
+      "status": "FAILED",
+      "kind": "local",
+      "artifacts": [],
+      "checks": [
+        "Source identity mismatch"
+      ],
+      "dependencies": [],
+      "closure": "Run complete regression for Paper persistence and security."
+    },
+    {
+      "id": "paper-runtime",
+      "status": "NOT_SATISFIED",
+      "kind": "local",
+      "artifacts": [],
+      "checks": [],
+      "dependencies": [
+        {
+          "id": "paper-activation",
+          "status": "NOT_AUTHORIZED"
+        }
+      ],
+      "closure": "Implement and verify separately authorized Paper runtime."
+    },
+    {
+      "id": "paper-save-and-canonical-identity",
+      "status": "FAILED",
+      "kind": "local",
+      "artifacts": [],
+      "checks": [
+        "Source identity mismatch"
+      ],
+      "dependencies": [],
+      "closure": "Run complete regression for Paper save and canonical identity."
+    },
+    {
+      "id": "paper-sheet-fit-and-estimates",
+      "status": "FAILED",
+      "kind": "local",
+      "artifacts": [],
+      "checks": [
+        "Source identity mismatch"
+      ],
+      "dependencies": [],
+      "closure": "Run complete regression for Paper sheet fit and estimates."
+    },
+    {
+      "id": "password-csrf-and-authorization",
+      "status": "FAILED",
+      "kind": "local",
+      "artifacts": [],
+      "checks": [
+        "Source identity mismatch"
+      ],
+      "dependencies": [],
+      "closure": "Run complete regression for Password, CSRF and authorization."
+    },
+    {
+      "id": "project-revisions-and-recovery",
+      "status": "FAILED",
+      "kind": "local",
+      "artifacts": [],
+      "checks": [
+        "Source identity mismatch"
+      ],
+      "dependencies": [],
+      "closure": "Run complete regression for Project revisions and recovery."
+    },
+    {
+      "id": "proxy-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "kind": "target",
+      "artifacts": [],
+      "checks": [],
+      "dependencies": [],
+      "closure": "Provide deployed proxy peers, header overwrite, direct access and request-path evidence."
+    },
+    {
+      "id": "proxy-trust-and-secret-redaction",
+      "status": "FAILED",
+      "kind": "local",
+      "artifacts": [],
+      "checks": [
+        "Source identity mismatch"
+      ],
+      "dependencies": [],
+      "closure": "Run complete regression for Proxy trust and secret redaction."
+    },
+    {
+      "id": "recovery-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "kind": "target",
+      "artifacts": [],
+      "checks": [],
+      "dependencies": [],
+      "closure": "Provide authorized isolated restore, RPO/RTO, monitoring and cleanup evidence."
+    },
+    {
+      "id": "registration-verification-and-reset",
+      "status": "FAILED",
+      "kind": "local",
+      "artifacts": [],
+      "checks": [
+        "Source identity mismatch"
+      ],
+      "dependencies": [],
+      "closure": "Run complete regression for Registration, verification and reset."
+    },
+    {
+      "id": "release",
+      "status": "NOT_AUTHORIZED",
+      "kind": "authorization",
+      "artifacts": [],
+      "checks": [],
+      "dependencies": [
+        {
+          "id": "paper-four-families-dimensions-and-topology",
+          "status": "FAILED"
+        },
+        {
+          "id": "paper-cuts-folds-labels-and-instructions",
+          "status": "FAILED"
+        },
+        {
+          "id": "paper-sheet-fit-and-estimates",
+          "status": "FAILED"
+        },
+        {
+          "id": "paper-pdf-and-svg-zip",
+          "status": "FAILED"
+        },
+        {
+          "id": "paper-save-and-canonical-identity",
+          "status": "FAILED"
+        },
+        {
+          "id": "paper-persistence-and-security",
+          "status": "FAILED"
+        },
+        {
+          "id": "book-sizes-page-counts-and-signatures",
+          "status": "FAILED"
+        },
+        {
+          "id": "book-binding-cover-and-fit",
+          "status": "FAILED"
+        },
+        {
+          "id": "book-saved-revision-and-exports",
+          "status": "FAILED"
+        },
+        {
+          "id": "brick-catalogue-placements-and-connection-rules",
+          "status": "FAILED"
+        },
+        {
+          "id": "brick-inventory-instructions-and-preview",
+          "status": "FAILED"
+        },
+        {
+          "id": "brick-saved-identity-history-and-exports",
+          "status": "FAILED"
+        },
+        {
+          "id": "registration-verification-and-reset",
+          "status": "FAILED"
+        },
+        {
+          "id": "password-csrf-and-authorization",
+          "status": "FAILED"
+        },
+        {
+          "id": "cursor-and-key-lifecycle",
+          "status": "FAILED"
+        },
+        {
+          "id": "proxy-trust-and-secret-redaction",
+          "status": "FAILED"
+        },
+        {
+          "id": "project-revisions-and-recovery",
+          "status": "FAILED"
+        },
+        {
+          "id": "schema-and-recovery",
+          "status": "FAILED"
+        },
+        {
+          "id": "responsive-and-accessible-workflows",
+          "status": "FAILED"
+        },
+        {
+          "id": "limits-and-load",
+          "status": "FAILED"
+        },
+        {
+          "id": "evidence-and-release",
+          "status": "FAILED"
+        },
+        {
+          "id": "visual-owner",
+          "status": "BLOCKED_OWNER_DECISION"
+        },
+        {
+          "id": "od07-owner",
+          "status": "BLOCKED_OWNER_DECISION"
+        },
+        {
+          "id": "cursor-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "proxy-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "security-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "clock-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "recovery-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "paper-activation",
+          "status": "NOT_AUTHORIZED"
+        },
+        {
+          "id": "shared-assistance",
+          "status": "NOT_AUTHORIZED"
+        },
+        {
+          "id": "shared-workflow",
+          "status": "NOT_AUTHORIZED"
+        },
+        {
+          "id": "paper-history",
+          "status": "NOT_SATISFIED"
+        },
+        {
+          "id": "legacy-data",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "id": "paper-runtime",
+          "status": "NOT_SATISFIED"
+        },
+        {
+          "id": "shared-assistance-implementation",
+          "status": "NOT_SATISFIED"
+        },
+        {
+          "id": "shared-workflow-implementation",
+          "status": "NOT_SATISFIED"
+        },
+        {
+          "id": "deployment-configuration",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "migration-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "rollback-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "resource-policy-comparison",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        }
+      ],
+      "closure": "Obtain separate explicit release authorization after all applicable gates pass."
+    },
+    {
+      "id": "resource-policy-comparison",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "kind": "resource-policy",
+      "artifacts": [],
+      "checks": [],
+      "dependencies": [
+        {
+          "id": "resource-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "od07-owner",
+          "status": "BLOCKED_OWNER_DECISION"
+        }
+      ],
+      "closure": "Provide authenticated target measurements and approved limits, then verify all measurements against those limits."
+    },
+    {
+      "id": "resource-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "kind": "target",
+      "artifacts": [],
+      "checks": [],
+      "dependencies": [
+        {
+          "id": "limits-and-load",
+          "status": "FAILED"
+        }
+      ],
+      "closure": "Provide representative target workload, memory and concurrency measurements."
+    },
+    {
+      "id": "responsive-and-accessible-workflows",
+      "status": "FAILED",
+      "kind": "local",
+      "artifacts": [],
+      "checks": [
+        "Source identity mismatch"
+      ],
+      "dependencies": [],
+      "closure": "Run complete regression for Responsive and accessible workflows."
+    },
+    {
+      "id": "rollback-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "kind": "target",
+      "artifacts": [],
+      "checks": [],
+      "dependencies": [
+        {
+          "id": "schema-and-recovery",
+          "status": "FAILED"
+        }
+      ],
+      "closure": "Provide authorized isolated restore or rollback exercise, irreversible-operation review and recovery objectives."
+    },
+    {
+      "id": "schema-and-recovery",
+      "status": "FAILED",
+      "kind": "local",
+      "artifacts": [],
+      "checks": [
+        "Source identity mismatch"
+      ],
+      "dependencies": [],
+      "closure": "Run complete regression for Schema and recovery."
+    },
+    {
+      "id": "security-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "kind": "target",
+      "artifacts": [],
+      "checks": [],
+      "dependencies": [],
+      "closure": "Provide target key custody, security behavior and internal findings disposition."
+    },
+    {
+      "id": "shared-assistance",
+      "status": "NOT_AUTHORIZED",
+      "kind": "authorization",
+      "artifacts": [],
+      "checks": [],
+      "dependencies": [],
+      "closure": "Obtain scoped owner authorization for shared assistance and verify implementation."
+    },
+    {
+      "id": "shared-assistance-implementation",
+      "status": "NOT_SATISFIED",
+      "kind": "local",
+      "artifacts": [],
+      "checks": [],
+      "dependencies": [
+        {
+          "id": "shared-assistance",
+          "status": "NOT_AUTHORIZED"
+        }
+      ],
+      "closure": "Implement and verify authorized shared assistance."
+    },
+    {
+      "id": "shared-workflow",
+      "status": "NOT_AUTHORIZED",
+      "kind": "authorization",
+      "artifacts": [],
+      "checks": [],
+      "dependencies": [],
+      "closure": "Obtain scoped owner authorization for shared recovery and deletion and verify implementation."
+    },
+    {
+      "id": "shared-workflow-implementation",
+      "status": "NOT_SATISFIED",
+      "kind": "local",
+      "artifacts": [],
+      "checks": [],
+      "dependencies": [
+        {
+          "id": "shared-workflow",
+          "status": "NOT_AUTHORIZED"
+        }
+      ],
+      "closure": "Implement and verify authorized shared recovery and deletion."
+    },
+    {
+      "id": "visual-owner",
+      "status": "BLOCKED_OWNER_DECISION",
+      "kind": "owner",
+      "artifacts": [],
+      "checks": [],
+      "dependencies": [
+        {
+          "id": "responsive-and-accessible-workflows",
+          "status": "FAILED"
+        }
+      ],
+      "closure": "Record explicit owner visual disposition against reviewed build."
+    }
+  ]
+}

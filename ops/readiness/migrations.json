@@ -1,0 +1,78 @@
+[
+  {
+    "file": "V1__core_schema.sql",
+    "sha256": "b91ac2ef4dfc3020fc17341a9bc234c4659450cce8d79f6244b4d69dad77a657"
+  },
+  {
+    "file": "V2__enforce_app_user_verification_consistency.sql",
+    "sha256": "892940cd18975b8c9b6d593a927d601c6c24cc7d9759f47515575f190fd3a448"
+  },
+  {
+    "file": "V3__restrict_runtime_role_grants.sql",
+    "sha256": "3250ce0e4f7f7c32fa6bcdc7df55609a1a9b10fa42e376e07901f6be11543da3"
+  },
+  {
+    "file": "V4__identity_session_and_security_tables.sql",
+    "sha256": "64ee67dcaac6f095600c36ec9a9355ee8a98d9da315609610dad103fb3243332"
+  },
+  {
+    "file": "V5__transactional_email_outbox.sql",
+    "sha256": "1192cdfb512271bce4fe080d64a28b23a797d2c9e033a3b33a4fb89ee2f90b58"
+  },
+  {
+    "file": "V6__paper_revision_persistence.sql",
+    "sha256": "fbd801769c18f125e5553fc0231bccee6f5b279303a5e9f153606db6b53d96e5"
+  },
+  {
+    "file": "V7__durable_database_clock_watermark.sql",
+    "sha256": "1845e00f786590aba5fc5c299f7f71d4909683257cd2b79459dd8fede504fc8c"
+  },
+  {
+    "file": "V8__mutation_intent_recovery.sql",
+    "sha256": "4417cb718eae727c0f569b601ee30275d91392b88b1792ba089aa0c205d2dbbe"
+  },
+  {
+    "file": "V9__paper_save_receipts_and_profiles.sql",
+    "sha256": "ef22c755c11e9e2d4650997579ad4c475403256cc3cb732c8480af9ba782e8f0"
+  },
+  {
+    "file": "V10__narrow_runtime_table_privileges.sql",
+    "sha256": "b11a1adafac500fa9632f6c5bffab0e28b72c2860d7ae40e99b030060dcef946"
+  },
+  {
+    "file": "V11__grant_runtime_receipt_read.sql",
+    "sha256": "0572b02079e2f6b7e315742527b6e72516fc350c0057a53a6321ea396542008d"
+  },
+  {
+    "file": "V12__identity_retention_cleanup.sql",
+    "sha256": "b9f694872d9c4044e3def097c65325ee782f9fe73e59057288343c5386a9fe3d"
+  },
+  {
+    "file": "V13__private_confirmed_project_deletion.sql",
+    "sha256": "174ee47a58e455cf74a47054a931f4f305f7b8663eb6f8bee0ebc56b54c4211f"
+  },
+  {
+    "file": "V14__bounded_project_revision_age_cleanup.sql",
+    "sha256": "8f6ef558dc8868577ba31c57f81a1aaf914e2564843848b082a7e026ade706a4"
+  },
+  {
+    "file": "V15__enforce_project_revision_count_cap.sql",
+    "sha256": "1c42fe04991178c72e3109318ea581e472946e2fdf888af11f799912945d2a74"
+  },
+  {
+    "file": "V16__private_brick_revisions.sql",
+    "sha256": "c2dc22e89468d4ede594b6b56679152b66fe78e963f709e10ff8acbef26a50d8"
+  },
+  {
+    "file": "V17__cursor_nonce_uniqueness.sql",
+    "sha256": "1d37909ed509a85d42f4e570518a2ef7d17bfd14ab8b4dfa04577323ed0a4b28"
+  },
+  {
+    "file": "V18__studio_neutral_project_shells.sql",
+    "sha256": "958a446e1b30499c838d968d9b3d9dcad367c4a0f5a882f4a1ba53114f60679b"
+  },
+  {
+    "file": "V19__book_saved_revisions.sql",
+    "sha256": "cb668e89b215a47b7a819c758ce485a09d938201f3d1a715903e77e45baaa060"
+  }
+]

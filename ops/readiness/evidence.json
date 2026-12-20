@@ -1,0 +1,458 @@
+{
+  "schemaVersion": 1,
+  "records": [
+    {
+      "id": "local-paper-four-families-dimensions-and-topology",
+      "gate": "paper-four-families-dimensions-and-topology",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-19T07:04:03.7910672Z",
+      "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "artifacts": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "runRecord": "docs/evidence/ai-only-20261219/regression-run.json",
+      "log": "docs/evidence/ai-only-20261219/regression.txt"
+    },
+    {
+      "id": "local-paper-cuts-folds-labels-and-instructions",
+      "gate": "paper-cuts-folds-labels-and-instructions",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-19T07:04:03.7910672Z",
+      "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "artifacts": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "runRecord": "docs/evidence/ai-only-20261219/regression-run.json",
+      "log": "docs/evidence/ai-only-20261219/regression.txt"
+    },
+    {
+      "id": "local-paper-sheet-fit-and-estimates",
+      "gate": "paper-sheet-fit-and-estimates",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-19T07:04:03.7910672Z",
+      "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "artifacts": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "runRecord": "docs/evidence/ai-only-20261219/regression-run.json",
+      "log": "docs/evidence/ai-only-20261219/regression.txt"
+    },
+    {
+      "id": "local-paper-pdf-and-svg-zip",
+      "gate": "paper-pdf-and-svg-zip",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-19T07:04:03.7910672Z",
+      "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "artifacts": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "runRecord": "docs/evidence/ai-only-20261219/regression-run.json",
+      "log": "docs/evidence/ai-only-20261219/regression.txt"
+    },
+    {
+      "id": "local-paper-save-and-canonical-identity",
+      "gate": "paper-save-and-canonical-identity",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-19T07:04:03.7910672Z",
+      "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "artifacts": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "runRecord": "docs/evidence/ai-only-20261219/regression-run.json",
+      "log": "docs/evidence/ai-only-20261219/regression.txt"
+    },
+    {
+      "id": "local-paper-persistence-and-security",
+      "gate": "paper-persistence-and-security",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-19T07:04:03.7910672Z",
+      "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "artifacts": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "runRecord": "docs/evidence/ai-only-20261219/regression-run.json",
+      "log": "docs/evidence/ai-only-20261219/regression.txt"
+    },
+    {
+      "id": "local-book-sizes-page-counts-and-signatures",
+      "gate": "book-sizes-page-counts-and-signatures",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-19T07:04:03.7910672Z",
+      "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "artifacts": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "runRecord": "docs/evidence/ai-only-20261219/regression-run.json",
+      "log": "docs/evidence/ai-only-20261219/regression.txt"
+    },
+    {
+      "id": "local-book-binding-cover-and-fit",
+      "gate": "book-binding-cover-and-fit",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-19T07:04:03.7910672Z",
+      "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "artifacts": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "runRecord": "docs/evidence/ai-only-20261219/regression-run.json",
+      "log": "docs/evidence/ai-only-20261219/regression.txt"
+    },
+    {
+      "id": "local-book-saved-revision-and-exports",
+      "gate": "book-saved-revision-and-exports",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-19T07:04:03.7910672Z",
+      "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "artifacts": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "runRecord": "docs/evidence/ai-only-20261219/regression-run.json",
+      "log": "docs/evidence/ai-only-20261219/regression.txt"
+    },
+    {
+      "id": "local-brick-catalogue-placements-and-connection-rules",
+      "gate": "brick-catalogue-placements-and-connection-rules",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-19T07:04:03.7910672Z",
+      "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "artifacts": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "runRecord": "docs/evidence/ai-only-20261219/regression-run.json",
+      "log": "docs/evidence/ai-only-20261219/regression.txt"
+    },
+    {
+      "id": "local-brick-inventory-instructions-and-preview",
+      "gate": "brick-inventory-instructions-and-preview",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-19T07:04:03.7910672Z",
+      "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "artifacts": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "runRecord": "docs/evidence/ai-only-20261219/regression-run.json",
+      "log": "docs/evidence/ai-only-20261219/regression.txt"
+    },
+    {
+      "id": "local-brick-saved-identity-history-and-exports",
+      "gate": "brick-saved-identity-history-and-exports",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-19T07:04:03.7910672Z",
+      "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "artifacts": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "runRecord": "docs/evidence/ai-only-20261219/regression-run.json",
+      "log": "docs/evidence/ai-only-20261219/regression.txt"
+    },
+    {
+      "id": "local-registration-verification-and-reset",
+      "gate": "registration-verification-and-reset",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-19T07:04:03.7910672Z",
+      "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "artifacts": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "runRecord": "docs/evidence/ai-only-20261219/regression-run.json",
+      "log": "docs/evidence/ai-only-20261219/regression.txt"
+    },
+    {
+      "id": "local-password-csrf-and-authorization",
+      "gate": "password-csrf-and-authorization",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-19T07:04:03.7910672Z",
+      "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "artifacts": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "runRecord": "docs/evidence/ai-only-20261219/regression-run.json",
+      "log": "docs/evidence/ai-only-20261219/regression.txt"
+    },
+    {
+      "id": "local-cursor-and-key-lifecycle",
+      "gate": "cursor-and-key-lifecycle",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-19T07:04:03.7910672Z",
+      "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "artifacts": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "runRecord": "docs/evidence/ai-only-20261219/regression-run.json",
+      "log": "docs/evidence/ai-only-20261219/regression.txt"
+    },
+    {
+      "id": "local-proxy-trust-and-secret-redaction",
+      "gate": "proxy-trust-and-secret-redaction",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-19T07:04:03.7910672Z",
+      "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "artifacts": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "runRecord": "docs/evidence/ai-only-20261219/regression-run.json",
+      "log": "docs/evidence/ai-only-20261219/regression.txt"
+    },
+    {
+      "id": "local-project-revisions-and-recovery",
+      "gate": "project-revisions-and-recovery",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-19T07:04:03.7910672Z",
+      "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "artifacts": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "runRecord": "docs/evidence/ai-only-20261219/regression-run.json",
+      "log": "docs/evidence/ai-only-20261219/regression.txt"
+    },
+    {
+      "id": "local-schema-and-recovery",
+      "gate": "schema-and-recovery",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-19T07:04:03.7910672Z",
+      "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "artifacts": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "runRecord": "docs/evidence/ai-only-20261219/regression-run.json",
+      "log": "docs/evidence/ai-only-20261219/regression.txt"
+    },
+    {
+      "id": "local-responsive-and-accessible-workflows",
+      "gate": "responsive-and-accessible-workflows",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-19T07:04:03.7910672Z",
+      "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "artifacts": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "runRecord": "docs/evidence/ai-only-20261219/regression-run.json",
+      "log": "docs/evidence/ai-only-20261219/regression.txt"
+    },
+    {
+      "id": "local-limits-and-load",
+      "gate": "limits-and-load",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-19T07:04:03.7910672Z",
+      "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "artifacts": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "runRecord": "docs/evidence/ai-only-20261219/regression-run.json",
+      "log": "docs/evidence/ai-only-20261219/regression.txt"
+    },
+    {
+      "id": "local-evidence-and-release",
+      "gate": "evidence-and-release",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-19T07:04:03.7910672Z",
+      "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "artifacts": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/focused-checks.json",
+          "sha256": "641e5a5685e42eff3ab396099a54d507baa7657c551b8a38e5ac139f6d136120"
+        }
+      ],
+      "runRecord": "docs/evidence/ai-only-20261219/regression-run.json",
+      "log": "docs/evidence/ai-only-20261219/regression.txt",
+      "validationRecord": "docs/evidence/ai-only-20261219/focused-checks.json"
+    }
+  ]
+,
+  "supplementaryEvidence": {
+  "path": "docs/closure/POST_QA_EVIDENCE_GRAPH.json",
+  "sha256": "27506a410ba90c2ca0e0ba56662b3debb3a73c7c87b587587d8f408e9e75347f",
+  "scope": "supplementary-only",
+  "acceptanceEffect": "none"
+}
+}

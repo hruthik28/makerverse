@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "environment": "Disposable local Linux Docker container, linux/amd64, network none, 1 GiB limit",
+  "imageId": "sha256:3f316fcc5d73963c2ceb774b0656220602228b07891b445d7b35a1ce1fc4132d",
+  "workload": "One sequential and two concurrent exports in a forked JDK 21 test JVM per format",
+  "results": [
+    {
+      "schemaVersion": 1, "format": "CSV", "placements": 2000,
+      "sequentialBytes": 449, "sequentialMs": 1092.606,
+      "processPeakRssBytes": 110071808, "processHwmKiB": 107196,
+      "jvmHeapPeakUsedBytes": 14347512, "jvmNonHeapPeakUsedBytes": 20346384,
+      "cgroupPeakCurrentBytes": 524496896, "cgroupLimitBytes": 1073741824,
+      "nativeSnapshotAvailable": false, "workerAllocationBytes": null
+    },
+    {
+      "schemaVersion": 1, "format": "PDF", "placements": 2000,
+      "sequentialBytes": 1455012, "sequentialMs": 1389.821,
+      "processPeakRssBytes": 150745088, "processHwmKiB": 145960,
+      "jvmHeapPeakUsedBytes": 30949224, "jvmNonHeapPeakUsedBytes": 21587776,
+      "cgroupPeakCurrentBytes": 365318144, "cgroupLimitBytes": 1073741824,
+      "nativeSnapshotAvailable": false, "workerAllocationBytes": null
+    }
+  ],
+  "limitations": "Sampled process RSS and JVM memory include startup and other test-JVM work. Cgroup current includes Maven and other container processes and cache. Native snapshot was unavailable; worker allocation was not measured by this invocation. These observations do not establish target capacity or approve OD-07 limits."
+}

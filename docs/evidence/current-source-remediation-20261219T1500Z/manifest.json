@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "scope": "local-remediation-supplement",
+  "artifacts": [
+    {
+      "path": "canonical-output.log",
+      "bytes": 538,
+      "sha256": "5792c6a73d37c1c9bf80e9f8ab3a568a275f7eaf8bc6d53fba12f3b47657a20b"
+    },
+    {
+      "path": "gate-comparison.json",
+      "bytes": 5537,
+      "sha256": "fb90c8cebdcaeefcdb543142ef3f41adb2833c94104790949213b0b5e3d8928f"
+    },
+    {
+      "path": "offline-closure-checks.json",
+      "bytes": 7552,
+      "sha256": "dd89da08f0c1cfbe7f0e17711d5b8d6f9b3f0be68b1384c2c2f02be25b64f0ef"
+    },
+    {
+      "path": "target-browser.log",
+      "bytes": 206457,
+      "sha256": "c1af5ecdc4e22cd04df6d698032656512233a426d8c0df12d7b9c002703c5a2d"
+    },
+    {
+      "path": "verification.json",
+      "bytes": 931,
+      "sha256": "445d6630091f4f8850036c9d4801d08ffd126a88bf1882afe811815dd09e8092"
+    }
+  ]
+}

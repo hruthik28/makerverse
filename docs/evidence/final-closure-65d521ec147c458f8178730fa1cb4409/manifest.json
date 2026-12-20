@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "scope": "local-final-closure",
+  "createdAt": "2026-12-20T06:46:23.424547+00:00",
+  "sourceIdentity": "source-set-sha256:f7f7f432ffd478993f35c51dfdb8e200b9e98223c0e4bf80e4d36979f574f697",
+  "automationIdentity": "automation-sha256:01bf55deda9b401dbefbddc0de65e6844e68ada867076b12eca12d9296cfc196",
+  "baselinePins": {
+    "docs/evidence/operational-readiness-44b49c23074d45e19f36681432090050": "8d79eaf7cd07b73eb9548a1826bd965b0bb56aec2251cc59fd67ca60b62d80d2",
+    "docs/evidence/operational-readiness-ab5c8bee9a2c46e69205b7f3496d8cf2": "567ce9ba6d9f24f6c5c5817f49496540c0d777582e8d70595cc532ee7e010190",
+    "docs/evidence/residual-evidence-b33df94f49364a00b7a16ba677a2a758": "a49cef14f273c2e91a661789f8ea8f2f9fffd75e6640a37ecfa8feca0da7c0a7",
+    "docs/evidence/ai-only-assessment-efb5f9edfd7746ce98d03d20fefb5c39": "869c501ddc936c030728b9cb18efc4254e027f4f424de95cd65ecf1f28e96fe4"
+  },
+  "referenceHashes": {
+    "docs/closure/V1_TARGET_COLLECTION_PROCEDURES.md": "c8889d14485c754d51061054d4e1d457348339debee00090b5ae847f51546d7c",
+    "docs/closure/SECURITY_TARGET_HANDOFF.md": "9bdcb7fa676a879ff2e1bf751267fe6817c554c052f9c7894c7be1160ac42605",
+    "docs/OWNER_DECISIONS.md": "86a2cfa5b6e5381132faa1ac72e2a70eee540084eeb93472bcd25b6a3ef5118a",
+    "docs/CROSS_CLUSTER_RECOVERY_PROCEDURE.md": "e7be10f0d6aaaa63b7b238073bc4223c6c7885ca4cb2ca4c1ad01604d346a8dd",
+    "docs/closure/V1_RESOURCE_CLOSURE_DOSSIER.md": "7968505b51bb557b8db39d551908524f79454c1d4a533e063ccb9e649cddacf0",
+    "docs/closure/PAPER_OWNER_REVIEW.md": "bf4d267040bebbccbcb521d30bb52f370323b19e6126096cb05c510f13012244",
+    "ops/verification/search-paper-provenance.py": "8b4c016a28e6f906790ec15f9e705736554a19320cfa897f43a2006663a4eff6",
+    "docs/closure/V1_PAPER_SHARED_CLOSURE_DOSSIER.md": "873147e91be60ff0658a204c4124c436e7df653f3a1b7c36d67e3ca68dcbcfd3",
+    "docs/RELEASE_CRITERIA.md": "d2b3cbbd3c965f0960950ba6d093a7f02b25bed860d02fcc8a02cb713c86924c",
+    "docs/closure/resource.md": "a5026da9f4eac11011c2144e3e0e3ccaaaf52c6f48f25576c8f43d41e188cc49",
+    "docs/closure/V1_RECOVERY_CLOSURE_DOSSIER.md": "2e86905059dc3beb0cd636313b3a4fd29bde4636578eefc2d049fa8fdb44820f",
+    "docs/closure/V1_SECURITY_CLOSURE_DOSSIER.md": "80593a0a6544b0683d788d37cadfc368149c89d13e097e1017aded1d466f1a59"
+  },
+  "artifacts": [
+    {
+      "path": "checks.json",
+      "bytes": 3473,
+      "sha256": "a594ca498e42ed2c293648871cfb63cb0b157b599c2bb375c3fa5fe3d3ba53c5"
+    },
+    {
+      "path": "closure-tests.log",
+      "bytes": 106,
+      "sha256": "7c03efe873a5c02fca7ab15fa8885ac0277157fa16e19c10b0ba5d8515b050f8"
+    },
+    {
+      "path": "configuration.log",
+      "bytes": 75,
+      "sha256": "93bc60d28ef5c7b02441f2a9cec1ef215ec1a503442e74012d46689f088f2ea2"
+    },
+    {
+      "path": "discovery.json",
+      "bytes": 341,
+      "sha256": "7660c6e8546e919445c28c797b12fe2cca4963e46db0af76a03c14b5c441ad84"
+    },
+    {
+      "path": "evaluator.log",
+      "bytes": 117,
+      "sha256": "c8464ffb09a0b9050ef44d21c4ee07d013aff441711e51cb0a308f6da14f66c9"
+    },
+    {
+      "path": "gates.json",
+      "bytes": 39096,
+      "sha256": "c0e0f02a9a59df009b1a085b8716c1a00f43c2c3822edf5cbbff96dbbdeadd23"
+    },
+    {
+      "path": "handoff.log",
+      "bytes": 425,
+      "sha256": "0bb64f8c7bdeb130b332c1140416c56a231f5b007b8a5fe4a22528b3ec532389"
+    },
+    {
+      "path": "intake.log",
+      "bytes": 147,
+      "sha256": "527db8e8ff10634865c1a3ff2bcbc1d211938d0675e2fa1528b726517f0484b1"
+    },
+    {
+      "path": "investigations.json",
+      "bytes": 8014,
+      "sha256": "b7352d615803d63226b47219582c31f9eb111125f9a1c77ae8e40e672e85c73a"
+    },
+    {
+      "path": "latency.json",
+      "bytes": 2677,
+      "sha256": "8c315da8252ca705797143b04f90a73b0b508f203fad181a8fcc4ef5026ab525"
+    },
+    {
+      "path": "migration-catalog.log",
+      "bytes": 917,
+      "sha256": "d489f22c1b15164341d7d6c5e1e184351b067d652347fceb401f760399e14cf4"
+    },
+    {
+      "path": "paper-provenance.log",
+      "bytes": 520,
+      "sha256": "da322d76173d50235b868640be1dc0aea6b311975a73734daf615b54ba5f0e66"
+    },
+    {
+      "path": "recovery.log",
+      "bytes": 57,
+      "sha256": "bc68923b20320b8cb8cd40d132a8db91dbd51dc8c8f9edf23d185d72da6f7cf5"
+    },
+    {
+      "path": "resource.log",
+      "bytes": 105,
+      "sha256": "19b1b0a5d0b3ce5a7f4292ffa3421cf4be3eb8f3c2ae7cf6b872677fb9eb5807"
+    },
+    {
+      "path": "scripts/closure.py",
+      "bytes": 11380,
+      "sha256": "989201bbfeeddfef70e01a6a7da6bc9f5621dd7ce5836fd13a7efb13adedbe67"
+    },
+    {
+      "path": "scripts/latency.py",
+      "bytes": 7058,
+      "sha256": "cda0818804e7e1ff8392d3e9d105e0979c49f0749eb41ecf2a6579b5990807fe"
+    },
+    {
+      "path": "scripts/run_latency.py",
+      "bytes": 3067,
+      "sha256": "86d75a2fb1e389097d796bd0887e17cfd4903a9a558e9445359e399978f5525a"
+    },
+    {
+      "path": "scripts/test_closure.py",
+      "bytes": 2057,
+      "sha256": "62c85217562077dc9153e13a8e18f74abf5a0eb54b5c1f19a15d56d17d676a41"
+    },
+    {
+      "path": "security.log",
+      "bytes": 69,
+      "sha256": "0cf40a3f9758738787c8ad42bce34c64b741b7d6f4a1e99b28fd26d4e3cd6eaf"
+    },
+    {
+      "path": "target.log",
+      "bytes": 106,
+      "sha256": "b73ea7ec791db6c267c76822516356190852d779bcf023d20cd77b959937b98c"
+    }
+  ]
+}

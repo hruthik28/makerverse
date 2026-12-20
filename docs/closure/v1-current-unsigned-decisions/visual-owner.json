@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "state": "UNSIGNED_PENDING_OWNER",
+  "gate": "visual-owner",
+  "requirement": "WP11 / MVR-VIS-02",
+  "sourceIdentity": "source-set-sha256:5f8a6a15e91300b45668f8fd333bd83123565835105345b3fabb05e3c4f134fd",
+  "registrySha256": "efe5febdf16b933a5e3a9c89a9b5329dac02433d692155e557ed889dda957d99",
+  "reviewCriteria": [
+    {
+      "criterion": "Review each implemented state and viewport against the current build",
+      "disposition": null,
+      "rationale": null,
+      "evidence": []
+    },
+    {
+      "criterion": "Record image hash, criterion, finding and item disposition",
+      "disposition": null,
+      "rationale": null,
+      "evidence": []
+    },
+    {
+      "criterion": "Identify missing, historical and prototype-only states",
+      "disposition": null,
+      "rationale": null,
+      "evidence": []
+    },
+    {
+      "criterion": "Resolve required findings before approval",
+      "disposition": null,
+      "rationale": null,
+      "evidence": []
+    }
+  ],
+  "decisionRecord": {
+    "reference": null,
+    "authorityIdentity": null,
+    "authorityReference": null,
+    "reviewedAt": null,
+    "decision": null,
+    "rationale": null,
+    "conditions": []
+  },
+  "localReferences": [
+    {
+      "path": "docs/evidence/operational-readiness-1f5ac00ac3b44eacb1f12c391d959115/manifest.json",
+      "sha256": "11c2bfcc6a90259eddec9607e0744427054c688375c0551ac9660f78a797e58e"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-1f5ac00ac3b44eacb1f12c391d959115/visual/report.json",
+      "sha256": "4d5dae443995db92f7486ab7bae4a9488eb35037a91b4b11ccb51535db35aeba"
+    }
+  ],
+  "attestationTemplate": {
+    "id": null,
+    "gate": "visual-owner",
+    "kind": "owner",
+    "status": null,
+    "sourceIdentity": "source-set-sha256:5f8a6a15e91300b45668f8fd333bd83123565835105345b3fabb05e3c4f134fd",
+    "registrySha256": "efe5febdf16b933a5e3a9c89a9b5329dac02433d692155e557ed889dda957d99",
+    "verifiedAt": null,
+    "authorityReference": null,
+    "authorityIdentity": null,
+    "keyId": null,
+    "decision": null,
+    "evidence": [],
+    "signature": null
+  },
+  "signingInstructions": "Record the actual decision in the controlled authority system. Bind the completed review and all required evidence in a signed owner attestation. Approval requires APPROVED and PASS_OWNER_APPROVED.",
+  "paperActivationAuthorized": false
+}

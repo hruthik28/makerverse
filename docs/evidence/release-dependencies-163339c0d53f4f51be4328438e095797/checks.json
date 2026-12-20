@@ -1,0 +1,50 @@
+[
+  {
+    "command": [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "ops/release-dependencies",
+      "-p",
+      "test_*.py"
+    ],
+    "exitCode": 0,
+    "startUtc": "2026-12-20T07:24:54.972199+00:00",
+    "endUtc": "2026-12-20T07:24:56.045148+00:00"
+  },
+  {
+    "command": [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "ops/readiness",
+      "-p",
+      "test_target_submission.py"
+    ],
+    "exitCode": 0,
+    "startUtc": "2026-12-20T07:24:56.045162+00:00",
+    "endUtc": "2026-12-20T07:24:56.481027+00:00"
+  },
+  {
+    "command": [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "ops/closure-resource",
+      "-p",
+      "test_*.py"
+    ],
+    "exitCode": 0,
+    "startUtc": "2026-12-20T07:24:56.481043+00:00",
+    "endUtc": "2026-12-20T07:24:56.744624+00:00"
+  }
+]

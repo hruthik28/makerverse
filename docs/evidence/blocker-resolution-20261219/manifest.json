@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-19",
+  "scope": "Local disposable verification; owner and target gates remain open",
+  "sourceIdentity": "source-set-sha256:363092eb30c14c0b24fe153d6a653d78cc4727d27c1f791438a5c29a10dd83ab",
+  "artifacts": [
+    {
+      "path": "backend/src/test/java/com/makerverse/platform/brick/BrickExportAllocationEvidenceTest.java",
+      "sha256": "68179a24e6216c0ad6da912a17fcb25efb2bfafa6be58757926bcf0113e348a9"
+    },
+    {
+      "path": "docs/closure/BLOCKER_REGISTER.md",
+      "sha256": "d364d80608673fe7a36406c989c157204fc6344a72c2c80424ec31fc312b5d5e"
+    },
+    {
+      "path": "docs/closure/PAPER_OWNER_REVIEW.md",
+      "sha256": "bf4d267040bebbccbcb521d30bb52f370323b19e6126096cb05c510f13012244"
+    },
+    {
+      "path": "docs/closure/recovery-template.json",
+      "sha256": "b78514de25abc8d4700c04bba7a397bccb4f877f9991865217977d0f4392602e"
+    },
+    {
+      "path": "docs/closure/resource-template.json",
+      "sha256": "59aeef8b6043a26dd8f335239a424039a59939dc67947a1d7ea06c349d7613b6"
+    },
+    {
+      "path": "docs/closure/resource.md",
+      "sha256": "ea57f63b25ea3e59a8a4d3913a5176dc52483e3ad187e792d22b20f5b5640182"
+    },
+    {
+      "path": "docs/closure/security-review.template.json",
+      "sha256": "c7e2e842fb047a8444854be8e02fdcf380cae84fca2f3eff0527dae12c86033c"
+    },
+    {
+      "path": "docs/closure/security-target.template.json",
+      "sha256": "205e3104bd3b7c4fa10de402e8c49f3e3006ea08d48c9c8206255dbd9fa759dd"
+    },
+    {
+      "path": "docs/closure/SECURITY_TARGET_HANDOFF.md",
+      "sha256": "9bdcb7fa676a879ff2e1bf751267fe6817c554c052f9c7894c7be1160ac42605"
+    },
+    {
+      "path": "docs/closure/visual-build.py",
+      "sha256": "fd1c4fe520675922e4242316dbdc2ad1815f9749bbf55a95c0e3df48a51bcfd3"
+    },
+    {
+      "path": "docs/closure/visual-review.json",
+      "sha256": "dd1bf6cafe8b243c8f102c0560e75cacaea275479856732d5fd0110e270e1839"
+    },
+    {
+      "path": "docs/closure/visual-review.md",
+      "sha256": "26b7e295c7eefeb26956546accf6ca811d3d63ae20968c16db95d2a8188efae4"
+    },
+    {
+      "path": "docs/closure/visual-verify.py",
+      "sha256": "2e4bbaeb64f8089341ed258998813351d5bb8e9f5634cdc0fa3aea7ce7421b49"
+    },
+    {
+      "path": "docs/CROSS_STUDIO_AUDIT_20261219.md",
+      "sha256": "8722a9feb71a982d768048ecb7b9a6776832cd0b370056b36b6d9e381434fbe0"
+    },
+    {
+      "path": "docs/evidence/blocker-resolution-20261219/cleanup.json",
+      "sha256": "593273c445d0cafd5457f319b4a47c2dee8928a185fc8b0f7d3cd20c4951fde9"
+    },
+    {
+      "path": "docs/evidence/blocker-resolution-20261219/focused-checks-final.json",
+      "sha256": "6cd467f9eb33bdd17f915de7961834966a14de657258c87f1fe160628c3afed4"
+    },
+    {
+      "path": "docs/evidence/blocker-resolution-20261219/focused-checks.json",
+      "sha256": "5b398fa27f0b26eaa53e9f4456e8b8e4253c164ca795d886015ae35f10c0c57b"
+    },
+    {
+      "path": "docs/evidence/blocker-resolution-20261219/graph-audit.json",
+      "sha256": "143b6b54c2b63c7d0aa9461e93ae4c3477b79935277364ccb87f174a23c6750a"
+    },
+    {
+      "path": "docs/evidence/blocker-resolution-20261219/linux-measurements.json",
+      "sha256": "d10ea932537a3fca11a52b18697a31b4ae373a5fb7c2ab394a9a36856db8bb5c"
+    },
+    {
+      "path": "docs/evidence/blocker-resolution-20261219/linux-resource-run.json",
+      "sha256": "99cab9c2bf91869526d1e7a5164007f315184bbb8d912c7980d8ba618ce0ca99"
+    },
+    {
+      "path": "docs/evidence/blocker-resolution-20261219/linux-resource.txt",
+      "sha256": "d7e00719b1a7ef6e90f95def6c594dc55a83ab193e8c5cae78a7323101e3520d"
+    },
+    {
+      "path": "docs/evidence/blocker-resolution-20261219/paper-history.json",
+      "sha256": "da322d76173d50235b868640be1dc0aea6b311975a73734daf615b54ba5f0e66"
+    },
+    {
+      "path": "docs/evidence/blocker-resolution-20261219/regression-run.json",
+      "sha256": "8d916a0d4532bb96abea3caaf7c0407ec82881f196231dbeb45a10deeb4655a7"
+    },
+    {
+      "path": "docs/evidence/blocker-resolution-20261219/regression.txt",
+      "sha256": "3024f0cf8423e939e9bd9bc134373e80c73b88953543365a968945b38bc51dee"
+    },
+    {
+      "path": "docs/evidence/blocker-resolution-20261219/source-after.txt",
+      "sha256": "72ac9d2134261536604b653e7a336b0526b6ddb2b8b8cebd537d7702dc7f8357"
+    },
+    {
+      "path": "docs/evidence/blocker-resolution-20261219/verification.json",
+      "sha256": "7eee21ebd18b0748660d8a4830700862afc1ec882502175b3b2f3faf47d68697"
+    },
+    {
+      "path": "docs/FINAL_BLOCKER_RESOLUTION_20261219.md",
+      "sha256": "ba9170cade832368250d4fc402e61c124271c74ccdd6cc45ccc3ef5d736ce4c4"
+    },
+    {
+      "path": "docs/IMPLEMENTATION_PLAN.md",
+      "sha256": "2721340d7b3e17d88d700f5f5a1a60daa705602a94122845efa88177434ea5d6"
+    },
+    {
+      "path": "docs/PHASE_7_ACCEPTANCE_EVIDENCE.md",
+      "sha256": "eb110e31dbc1a2d3b565127737ab8efd1711400173a1050a5823121b0d1289e9"
+    },
+    {
+      "path": "docs/PROJECT_STATUS.md",
+      "sha256": "acc09152a21d963ef60e0d5efe53b11ad25dc29d9275b0f1b42c12899583bdb8"
+    },
+    {
+      "path": "docs/TEST_STRATEGY.md",
+      "sha256": "f40b66db3ae60d8cf9706e56a760c80e54a2ff8778c3d9b501f70d8371acf6d0"
+    },
+    {
+      "path": "ops/closure/Test-SecurityHandoff.ps1",
+      "sha256": "71ec84107c793051c1e68d7a528e39f3e02b7265e085532fe4d01bd20f03fe84"
+    },
+    {
+      "path": "ops/closure/Test-SecurityHandoff.Tests.ps1",
+      "sha256": "6d5927ab65c53d566fa8a7ba1e7b1d8da4c0d8b696df027271ba5772725c7000"
+    },
+    {
+      "path": "ops/closure/test_security_review.py",
+      "sha256": "bde3e83c12fe870ef21ff15c4a4c0e33e0e69e33def86d920969eb91b82f86e8"
+    },
+    {
+      "path": "ops/closure/validate-security-review.py",
+      "sha256": "50e6c2476e8a4123ae2cb7daf9cf0628e817dff20fab7e7caacac76aa0267752"
+    },
+    {
+      "path": "ops/closure-resource/Invoke-LocalResourceEvidence.ps1",
+      "sha256": "cf0285d3cd76d28ca8b444bd9edbcffc2660114c921453d059ebb5b354abb39a"
+    },
+    {
+      "path": "ops/closure-resource/run-local-linux.sh",
+      "sha256": "f21a8b276c7d15776ee2862e28ba428541ba92a8fe359c80112fb7a7011f6606"
+    },
+    {
+      "path": "ops/closure-resource/test_validate.py",
+      "sha256": "3b8797bea5236be9829fa642e63462cd9edeb4704bc8e9079000aea765d6ead6"
+    },
+    {
+      "path": "ops/closure-resource/validate.py",
+      "sha256": "2e028e8bcdfd3cc9ae96f208dcc8b2f76d82fc3560d837e6ae32e6516085881e"
+    },
+    {
+      "path": "ops/measure-brick-export-memory.sh",
+      "sha256": "0ea5e1f4566513b01df9db7c709e26f3aac11ab983714494484050754a8daaf0"
+    },
+    {
+      "path": "ops/measure-brick-export-memory.Tests.sh",
+      "sha256": "4029a6f7985c0f16ba73aad55c006ee52b0f259d305ad589cf4771997f19cc71"
+    },
+    {
+      "path": "ops/security/Test-RedactedSecurityConfiguration.ps1",
+      "sha256": "25ac32a39a2b34a690f984cf3b3f32efef622b19f96b5f62065d8a276e6df014"
+    },
+    {
+      "path": "ops/security/Test-TargetSecurityEvidence.ps1",
+      "sha256": "33f681a7dd76d1a77bd42e54337ce1f9d308e64cdded42903b9ac90e3017b09d"
+    },
+    {
+      "path": "ops/verification/audit-evidence-graph.py",
+      "sha256": "ef011fff3382d7c25f8fbfb621a95ca704f505f5ea4330fc0fde09dd57e3bbbc"
+    },
+    {
+      "path": "ops/verification/run-closure-checks.py",
+      "sha256": "6d69f0adb9506fbcec11cc89112d47d55c7a25d27af532a8a172229927378e3b"
+    },
+    {
+      "path": "ops/verification/search-paper-provenance.py",
+      "sha256": "55000b21fe86ba2a90ce430e46e8f86fb4d13e55a22c6cc53befe7191dc15d65"
+    }
+  ],
+  "dispositions": [
+    {
+      "id": "book",
+      "status": "PASS"
+    },
+    {
+      "id": "brick",
+      "status": "PASS"
+    },
+    {
+      "id": "paper",
+      "status": "NOT_SATISFIED"
+    },
+    {
+      "id": "wp11",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "wp12",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "wp13",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "wp14",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "or05",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "or08",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "release",
+      "status": "NOT_AUTHORIZED"
+    }
+  ],
+  "counts": {
+    "PASS": 2,
+    "BLOCKED": 6,
+    "NOT_AUTHORIZED": 1,
+    "NOT_SATISFIED": 1,
+    "DEFERRED": 0,
+    "FAIL": 0
+  }
+}

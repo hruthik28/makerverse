@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "scope": "local-release-resolution",
+  "createdUtc": "2026-12-20T07:34:31.438794+00:00",
+  "baselineSha256": "a861188f52743eb71c20875394f6ab5c570b40dcfdfebd6043dc64270c67fa20",
+  "sourceIdentity": "source-set-sha256:f7f7f432ffd478993f35c51dfdb8e200b9e98223c0e4bf80e4d36979f574f697",
+  "automationIdentity": "automation-sha256:01bf55deda9b401dbefbddc0de65e6844e68ada867076b12eca12d9296cfc196",
+  "artifacts": [
+    {
+      "path": "inspection.json",
+      "bytes": 11384,
+      "sha256": "e2bab63dcf98d1e6cd6958b90517e4c4d5d4303ba8157489edbb0fa6df56f4a6"
+    },
+    {
+      "path": "test-run.json",
+      "bytes": 171,
+      "sha256": "c6b896699548eb882e71c36a134b8abb2ea7d458b6681d547ba36358ba9d9f4a"
+    },
+    {
+      "path": "tests.log",
+      "bytes": 110,
+      "sha256": "51499bbe4c28801969a13839b91aeac03d5f75752086545d8f99af76e6203a75"
+    },
+    {
+      "path": "tools/coverage.py",
+      "bytes": 6152,
+      "sha256": "15f74fb7166e04e982c70293876ac6e42c760c8c5b0242081ee89e21282f9e7a"
+    },
+    {
+      "path": "tools/resolve.py",
+      "bytes": 7239,
+      "sha256": "f6de30df6ec264a47a1d62a5db7d8b9431c112b60644854b9d3adf0f8088679a"
+    },
+    {
+      "path": "tools/seal.py",
+      "bytes": 5749,
+      "sha256": "5bd9c932d0fa94825f50c6d48088f1f56393f1f9bfa12ce20359b07531a87bb8"
+    },
+    {
+      "path": "tools/test_resolution.py",
+      "bytes": 4727,
+      "sha256": "4fde12576d8f08fd3cd3dc787887206b87fe11e738e3627977827627e422b6cf"
+    },
+    {
+      "path": "variant-cases.json",
+      "bytes": 10521,
+      "sha256": "208216f8a61bfe8f94e991d4101a83bb03e264535c74b15c9fb258a65a306125"
+    }
+  ]
+}

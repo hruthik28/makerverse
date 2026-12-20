@@ -1,0 +1,628 @@
+{
+  "schemaVersion": 1,
+  "model": "AI_ONLY_SOLO_USER_V1",
+  "sourceIdentity": "source-set-sha256:f7f7f432ffd478993f35c51dfdb8e200b9e98223c0e4bf80e4d36979f574f697",
+  "automationIdentity": "automation-sha256:01bf55deda9b401dbefbddc0de65e6844e68ada867076b12eca12d9296cfc196",
+  "canonicalManifest": "docs/evidence/operational-readiness-ab5c8bee9a2c46e69205b7f3496d8cf2/manifest.json",
+  "canonicalSha256": "567ce9ba6d9f24f6c5c5817f49496540c0d777582e8d70595cc532ee7e010190",
+  "canonicalVerification": "PASS_LOCAL",
+  "policySha256": "775a06b0cee0b9257d581c274d9b8a49cb81c2a5ee2d821950fe667fbc0b5ed0",
+  "evaluatorSha256": "bc2202981fe2bca85d1081ab9de693959e9762eb45b91730ad251244a405c110",
+  "testsSha256": "889a1762c08bdbd88515c8e918ab733ac102faa5a3fa27f8bd89d2cf4e8406e9",
+  "gates": [
+    {
+      "id": "book-binding-cover-and-fit",
+      "before": "PASS_LOCAL",
+      "after": "PASS_LOCAL",
+      "classification": "AI_VERIFIABLE_LOCAL",
+      "reason": "Current-source canonical local evidence passed.",
+      "closure": null,
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ]
+    },
+    {
+      "id": "book-saved-revision-and-exports",
+      "before": "PASS_LOCAL",
+      "after": "PASS_LOCAL",
+      "classification": "AI_VERIFIABLE_LOCAL",
+      "reason": "Current-source canonical local evidence passed.",
+      "closure": null,
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ]
+    },
+    {
+      "id": "book-sizes-page-counts-and-signatures",
+      "before": "PASS_LOCAL",
+      "after": "PASS_LOCAL",
+      "classification": "AI_VERIFIABLE_LOCAL",
+      "reason": "Current-source canonical local evidence passed.",
+      "closure": null,
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ]
+    },
+    {
+      "id": "brick-catalogue-placements-and-connection-rules",
+      "before": "PASS_LOCAL",
+      "after": "PASS_LOCAL",
+      "classification": "AI_VERIFIABLE_LOCAL",
+      "reason": "Current-source canonical local evidence passed.",
+      "closure": null,
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ]
+    },
+    {
+      "id": "brick-inventory-instructions-and-preview",
+      "before": "PASS_LOCAL",
+      "after": "PASS_LOCAL",
+      "classification": "AI_VERIFIABLE_LOCAL",
+      "reason": "Current-source canonical local evidence passed.",
+      "closure": null,
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ]
+    },
+    {
+      "id": "brick-saved-identity-history-and-exports",
+      "before": "PASS_LOCAL",
+      "after": "PASS_LOCAL",
+      "classification": "AI_VERIFIABLE_LOCAL",
+      "reason": "Current-source canonical local evidence passed.",
+      "closure": null,
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ]
+    },
+    {
+      "id": "clock-target",
+      "before": "BLOCKED_EXTERNAL_EVIDENCE",
+      "after": "BLOCKED_EXTERNAL_EVIDENCE",
+      "classification": "EXTERNAL_INFRASTRUCTURE_DEPENDENT",
+      "reason": "Trusted clock lineage and fencing require the selected authority and restart observations.",
+      "closure": "Provide approved clock lineage, fencing and restart evidence.",
+      "checks": []
+    },
+    {
+      "id": "cursor-and-key-lifecycle",
+      "before": "PASS_LOCAL",
+      "after": "PASS_LOCAL",
+      "classification": "AI_VERIFIABLE_LOCAL",
+      "reason": "Current-source canonical local evidence passed.",
+      "closure": null,
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ]
+    },
+    {
+      "id": "cursor-target",
+      "before": "BLOCKED_EXTERNAL_EVIDENCE",
+      "after": "BLOCKED_EXTERNAL_EVIDENCE",
+      "classification": "EXTERNAL_INFRASTRUCTURE_DEPENDENT",
+      "reason": "Actual managed key custody, rotation, revocation and trusted clock observations require the selected infrastructure.",
+      "closure": "Provide target cursor key custody, rotation, revocation and clock evidence.",
+      "checks": []
+    },
+    {
+      "id": "deployment-configuration",
+      "before": "BLOCKED_EXTERNAL_EVIDENCE",
+      "after": "BLOCKED_EXTERNAL_EVIDENCE",
+      "classification": "EXTERNAL_INFRASTRUCTURE_DEPENDENT",
+      "reason": "The intended deployment, secret references, mail and dependency configuration require evidence from the selected infrastructure.",
+      "closure": "Provide authorized target configuration, secret-reference, dependency health and proxy evidence.",
+      "checks": []
+    },
+    {
+      "id": "evidence-and-release",
+      "before": "PASS_LOCAL",
+      "after": "PASS_LOCAL",
+      "classification": "AI_VERIFIABLE_LOCAL",
+      "reason": "Current-source canonical local evidence passed.",
+      "closure": null,
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Complete focused validation inventory verified",
+        "complete local regression corroborated by log"
+      ]
+    },
+    {
+      "id": "legacy-data",
+      "before": "NOT_APPLICABLE",
+      "after": "NOT_APPLICABLE",
+      "classification": "NOT_APPLICABLE",
+      "reason": "The recorded applicability decision excludes the external legacy dataset from V1.",
+      "closure": null,
+      "checks": []
+    },
+    {
+      "id": "limits-and-load",
+      "before": "PASS_LOCAL",
+      "after": "PASS_LOCAL",
+      "classification": "AI_VERIFIABLE_LOCAL",
+      "reason": "Current-source canonical local evidence passed.",
+      "closure": null,
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ]
+    },
+    {
+      "id": "migration-target",
+      "before": "BLOCKED_EXTERNAL_EVIDENCE",
+      "after": "BLOCKED_EXTERNAL_EVIDENCE",
+      "classification": "ENVIRONMENT_DEPENDENT",
+      "reason": "Migration compatibility and backup integrity must be observed in the intended isolated environment.",
+      "closure": "Provide isolated target migration ordering, compatibility, backup and application verification.",
+      "checks": []
+    },
+    {
+      "id": "od07-owner",
+      "before": "BLOCKED_OWNER_DECISION",
+      "after": "BLOCKED_OWNER_DECISION",
+      "classification": "PRODUCT_OWNER_DECISION",
+      "reason": "Production numeric limits and their workflow consequences require the product owner's decision after representative measurements.",
+      "closure": "Record owner approval of OD-07 numerical limits after target evaluation.",
+      "checks": []
+    },
+    {
+      "id": "paper-activation",
+      "before": "NOT_AUTHORIZED",
+      "after": "NOT_AUTHORIZED",
+      "classification": "NOT_AUTHORIZED",
+      "reason": "Separate explicit bounded activation authorization is required after OD-PAPER-05. This request explicitly preserves the gate.",
+      "closure": "Obtain separate explicit Paper runtime activation authorization.",
+      "checks": []
+    },
+    {
+      "id": "paper-cuts-folds-labels-and-instructions",
+      "before": "PASS_LOCAL",
+      "after": "PASS_LOCAL",
+      "classification": "AI_VERIFIABLE_LOCAL",
+      "reason": "Current-source canonical local evidence passed.",
+      "closure": null,
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ]
+    },
+    {
+      "id": "paper-four-families-dimensions-and-topology",
+      "before": "PASS_LOCAL",
+      "after": "PASS_LOCAL",
+      "classification": "AI_VERIFIABLE_LOCAL",
+      "reason": "Current-source canonical local evidence passed.",
+      "closure": null,
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ]
+    },
+    {
+      "id": "paper-history",
+      "before": "NOT_SATISFIED",
+      "after": "NOT_SATISFIED",
+      "classification": "IMPLEMENTED_UNVERIFIED",
+      "reason": "The historical seventh source hash lacks matching original bytes in the searched scope. Local source evolution cannot establish provenance.",
+      "closure": "Supply authentic snapshot matching the seventh historical Paper hash.",
+      "checks": []
+    },
+    {
+      "id": "paper-owner",
+      "before": "BLOCKED_OWNER_DECISION",
+      "after": "BLOCKED_EXTERNAL_EVIDENCE",
+      "classification": "ENVIRONMENT_DEPENDENT",
+      "reason": "OD-PAPER-05 is a technical readiness assessment. Private and disposable checks pass, while resource, cursor and security evidence remain required. Activation remains separately authorized.",
+      "closure": "Verify all private Paper criteria and the required resource, cursor and security evidence. Obtain separate activation authorization.",
+      "checks": [
+        "Private Paper criteria verified locally",
+        "Missing environment evidence: resource-policy-comparison, cursor-target, security-target"
+      ]
+    },
+    {
+      "id": "paper-pdf-and-svg-zip",
+      "before": "PASS_LOCAL",
+      "after": "PASS_LOCAL",
+      "classification": "AI_VERIFIABLE_LOCAL",
+      "reason": "Current-source canonical local evidence passed.",
+      "closure": null,
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ]
+    },
+    {
+      "id": "paper-persistence-and-security",
+      "before": "PASS_LOCAL",
+      "after": "PASS_LOCAL",
+      "classification": "AI_VERIFIABLE_LOCAL",
+      "reason": "Current-source canonical local evidence passed.",
+      "closure": null,
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ]
+    },
+    {
+      "id": "paper-runtime",
+      "before": "NOT_SATISFIED",
+      "after": "NOT_SATISFIED",
+      "classification": "NOT_AUTHORIZED",
+      "reason": "The ordinary Paper runtime is gated by readiness and separate activation authorization.",
+      "closure": "Implement and verify separately authorized Paper runtime.",
+      "checks": []
+    },
+    {
+      "id": "paper-save-and-canonical-identity",
+      "before": "PASS_LOCAL",
+      "after": "PASS_LOCAL",
+      "classification": "AI_VERIFIABLE_LOCAL",
+      "reason": "Current-source canonical local evidence passed.",
+      "closure": null,
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ]
+    },
+    {
+      "id": "paper-sheet-fit-and-estimates",
+      "before": "PASS_LOCAL",
+      "after": "PASS_LOCAL",
+      "classification": "AI_VERIFIABLE_LOCAL",
+      "reason": "Current-source canonical local evidence passed.",
+      "closure": null,
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ]
+    },
+    {
+      "id": "password-csrf-and-authorization",
+      "before": "PASS_LOCAL",
+      "after": "PASS_LOCAL",
+      "classification": "AI_VERIFIABLE_LOCAL",
+      "reason": "Current-source canonical local evidence passed.",
+      "closure": null,
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ]
+    },
+    {
+      "id": "project-revisions-and-recovery",
+      "before": "PASS_LOCAL",
+      "after": "PASS_LOCAL",
+      "classification": "AI_VERIFIABLE_LOCAL",
+      "reason": "Current-source canonical local evidence passed.",
+      "closure": null,
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ]
+    },
+    {
+      "id": "proxy-target",
+      "before": "BLOCKED_EXTERNAL_EVIDENCE",
+      "after": "BLOCKED_EXTERNAL_EVIDENCE",
+      "classification": "ENVIRONMENT_DEPENDENT",
+      "reason": "The actual ingress topology, direct-access denial and forwarded headers require an observed deployment.",
+      "closure": "Provide deployed proxy peers, header overwrite, direct access and request-path evidence.",
+      "checks": []
+    },
+    {
+      "id": "proxy-trust-and-secret-redaction",
+      "before": "PASS_LOCAL",
+      "after": "PASS_LOCAL",
+      "classification": "AI_VERIFIABLE_LOCAL",
+      "reason": "Current-source canonical local evidence passed.",
+      "closure": null,
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ]
+    },
+    {
+      "id": "recovery-target",
+      "before": "BLOCKED_EXTERNAL_EVIDENCE",
+      "after": "BLOCKED_EXTERNAL_EVIDENCE",
+      "classification": "ENVIRONMENT_DEPENDENT",
+      "reason": "Local restore checks cannot establish recovery objectives for the selected environment.",
+      "closure": "Provide authorized isolated restore, RPO/RTO, monitoring and cleanup evidence.",
+      "checks": []
+    },
+    {
+      "id": "registration-verification-and-reset",
+      "before": "PASS_LOCAL",
+      "after": "PASS_LOCAL",
+      "classification": "AI_VERIFIABLE_LOCAL",
+      "reason": "Current-source canonical local evidence passed.",
+      "closure": null,
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ]
+    },
+    {
+      "id": "release",
+      "before": "NOT_AUTHORIZED",
+      "after": "NOT_AUTHORIZED",
+      "classification": "NOT_AUTHORIZED",
+      "reason": "Production release requires the user's explicit authorization after applicable prerequisites.",
+      "closure": "Obtain separate explicit release authorization after all applicable gates pass.",
+      "checks": []
+    },
+    {
+      "id": "resource-policy-comparison",
+      "before": "BLOCKED_EXTERNAL_EVIDENCE",
+      "after": "BLOCKED_EXTERNAL_EVIDENCE",
+      "classification": "ENVIRONMENT_DEPENDENT",
+      "reason": "Comparison requires authenticated representative measurements and separately approved numerical limits.",
+      "closure": "Provide authenticated target measurements and approved limits, then verify all measurements against those limits.",
+      "checks": []
+    },
+    {
+      "id": "resource-target",
+      "before": "BLOCKED_EXTERNAL_EVIDENCE",
+      "after": "BLOCKED_EXTERNAL_EVIDENCE",
+      "classification": "ENVIRONMENT_DEPENDENT",
+      "reason": "Local synthetic measurements cannot establish representative deployed capacity.",
+      "closure": "Provide representative target workload, memory and concurrency measurements.",
+      "checks": []
+    },
+    {
+      "id": "responsive-and-accessible-workflows",
+      "before": "PASS_LOCAL",
+      "after": "PASS_LOCAL",
+      "classification": "AI_VERIFIABLE_LOCAL",
+      "reason": "Current-source canonical local evidence passed.",
+      "closure": null,
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ]
+    },
+    {
+      "id": "rollback-target",
+      "before": "BLOCKED_EXTERNAL_EVIDENCE",
+      "after": "BLOCKED_EXTERNAL_EVIDENCE",
+      "classification": "ENVIRONMENT_DEPENDENT",
+      "reason": "Rollback readiness, irreversible review and measured recovery require isolated environment evidence.",
+      "closure": "Provide authorized isolated restore or rollback exercise, irreversible-operation review and recovery objectives.",
+      "checks": []
+    },
+    {
+      "id": "schema-and-recovery",
+      "before": "PASS_LOCAL",
+      "after": "PASS_LOCAL",
+      "classification": "AI_VERIFIABLE_LOCAL",
+      "reason": "Current-source canonical local evidence passed.",
+      "closure": null,
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ]
+    },
+    {
+      "id": "security-target",
+      "before": "BLOCKED_EXTERNAL_EVIDENCE",
+      "after": "BLOCKED_EXTERNAL_EVIDENCE",
+      "classification": "ENVIRONMENT_DEPENDENT",
+      "reason": "Internal source review is permitted and recorded. Deployed security controls, key custody and configuration still require environment evidence. No independent human reviewer is required.",
+      "closure": "Provide target key custody, security behavior and internal findings disposition.",
+      "checks": []
+    },
+    {
+      "id": "shared-assistance",
+      "before": "NOT_AUTHORIZED",
+      "after": "NOT_AUTHORIZED",
+      "classification": "NOT_AUTHORIZED",
+      "reason": "Shared means cross-studio template and suggestion behavior. Its scope and parameters still require an explicit product decision.",
+      "closure": "Obtain scoped owner authorization for shared assistance and verify implementation.",
+      "checks": []
+    },
+    {
+      "id": "shared-assistance-implementation",
+      "before": "NOT_SATISFIED",
+      "after": "NOT_SATISFIED",
+      "classification": "NOT_AUTHORIZED",
+      "reason": "Implementation awaits the scoped shared-assistance decision.",
+      "closure": "Implement and verify authorized shared assistance.",
+      "checks": []
+    },
+    {
+      "id": "shared-workflow",
+      "before": "NOT_AUTHORIZED",
+      "after": "NOT_AUTHORIZED",
+      "classification": "NOT_AUTHORIZED",
+      "reason": "Shared means cross-studio recovery and deletion. Scope and irreversible deletion policy require explicit authorization.",
+      "closure": "Obtain scoped owner authorization for shared recovery and deletion and verify implementation.",
+      "checks": []
+    },
+    {
+      "id": "shared-workflow-implementation",
+      "before": "NOT_SATISFIED",
+      "after": "NOT_SATISFIED",
+      "classification": "NOT_AUTHORIZED",
+      "reason": "Implementation awaits the scoped shared-workflow decision.",
+      "closure": "Implement and verify authorized shared recovery and deletion.",
+      "checks": []
+    },
+    {
+      "id": "visual-owner",
+      "before": "BLOCKED_OWNER_DECISION",
+      "after": "PASS_LOCAL",
+      "classification": "AI_VERIFIABLE_LOCAL",
+      "reason": "The solo product uses reproducible implemented-state visual, accessibility and responsive checks. Subjective owner sign-off is retired for this criterion. Missing states and physical-device experience remain unverified.",
+      "closure": "Verify current-source visual capture integrity and the recorded automated browser checks.",
+      "checks": [
+        "Current canonical capture inventory and PNG hashes verified",
+        "Successful axe, keyboard, zoom, responsive and touch browser tests recorded",
+        "Selected states only. Manual assistive-technology and physical-device evaluation remain unverified"
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "id": "clock-target",
+      "previousStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "classification": "EXTERNAL_INFRASTRUCTURE_DEPENDENT",
+      "reason": "Trusted clock lineage and fencing require the selected authority and restart observations."
+    },
+    {
+      "id": "cursor-target",
+      "previousStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "classification": "EXTERNAL_INFRASTRUCTURE_DEPENDENT",
+      "reason": "Actual managed key custody, rotation, revocation and trusted clock observations require the selected infrastructure."
+    },
+    {
+      "id": "deployment-configuration",
+      "previousStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "classification": "EXTERNAL_INFRASTRUCTURE_DEPENDENT",
+      "reason": "The intended deployment, secret references, mail and dependency configuration require evidence from the selected infrastructure."
+    },
+    {
+      "id": "migration-target",
+      "previousStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "classification": "ENVIRONMENT_DEPENDENT",
+      "reason": "Migration compatibility and backup integrity must be observed in the intended isolated environment."
+    },
+    {
+      "id": "od07-owner",
+      "previousStatus": "BLOCKED_OWNER_DECISION",
+      "status": "BLOCKED_OWNER_DECISION",
+      "classification": "PRODUCT_OWNER_DECISION",
+      "reason": "Production numeric limits and their workflow consequences require the product owner's decision after representative measurements."
+    },
+    {
+      "id": "paper-activation",
+      "previousStatus": "NOT_AUTHORIZED",
+      "status": "NOT_AUTHORIZED",
+      "classification": "NOT_AUTHORIZED",
+      "reason": "Separate explicit bounded activation authorization is required after OD-PAPER-05. This request explicitly preserves the gate."
+    },
+    {
+      "id": "paper-history",
+      "previousStatus": "NOT_SATISFIED",
+      "status": "NOT_SATISFIED",
+      "classification": "IMPLEMENTED_UNVERIFIED",
+      "reason": "The historical seventh source hash lacks matching original bytes in the searched scope. Local source evolution cannot establish provenance."
+    },
+    {
+      "id": "paper-owner",
+      "previousStatus": "BLOCKED_OWNER_DECISION",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "classification": "ENVIRONMENT_DEPENDENT",
+      "reason": "OD-PAPER-05 is a technical readiness assessment. Private and disposable checks pass, while resource, cursor and security evidence remain required. Activation remains separately authorized."
+    },
+    {
+      "id": "proxy-target",
+      "previousStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "classification": "ENVIRONMENT_DEPENDENT",
+      "reason": "The actual ingress topology, direct-access denial and forwarded headers require an observed deployment."
+    },
+    {
+      "id": "recovery-target",
+      "previousStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "classification": "ENVIRONMENT_DEPENDENT",
+      "reason": "Local restore checks cannot establish recovery objectives for the selected environment."
+    },
+    {
+      "id": "release",
+      "previousStatus": "NOT_AUTHORIZED",
+      "status": "NOT_AUTHORIZED",
+      "classification": "NOT_AUTHORIZED",
+      "reason": "Production release requires the user's explicit authorization after applicable prerequisites."
+    },
+    {
+      "id": "resource-policy-comparison",
+      "previousStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "classification": "ENVIRONMENT_DEPENDENT",
+      "reason": "Comparison requires authenticated representative measurements and separately approved numerical limits."
+    },
+    {
+      "id": "resource-target",
+      "previousStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "classification": "ENVIRONMENT_DEPENDENT",
+      "reason": "Local synthetic measurements cannot establish representative deployed capacity."
+    },
+    {
+      "id": "rollback-target",
+      "previousStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "classification": "ENVIRONMENT_DEPENDENT",
+      "reason": "Rollback readiness, irreversible review and measured recovery require isolated environment evidence."
+    },
+    {
+      "id": "security-target",
+      "previousStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "classification": "ENVIRONMENT_DEPENDENT",
+      "reason": "Internal source review is permitted and recorded. Deployed security controls, key custody and configuration still require environment evidence. No independent human reviewer is required."
+    },
+    {
+      "id": "shared-assistance",
+      "previousStatus": "NOT_AUTHORIZED",
+      "status": "NOT_AUTHORIZED",
+      "classification": "NOT_AUTHORIZED",
+      "reason": "Shared means cross-studio template and suggestion behavior. Its scope and parameters still require an explicit product decision."
+    },
+    {
+      "id": "shared-workflow",
+      "previousStatus": "NOT_AUTHORIZED",
+      "status": "NOT_AUTHORIZED",
+      "classification": "NOT_AUTHORIZED",
+      "reason": "Shared means cross-studio recovery and deletion. Scope and irreversible deletion policy require explicit authorization."
+    },
+    {
+      "id": "visual-owner",
+      "previousStatus": "BLOCKED_OWNER_DECISION",
+      "status": "PASS_LOCAL",
+      "classification": "AI_VERIFIABLE_LOCAL",
+      "reason": "The solo product uses reproducible implemented-state visual, accessibility and responsive checks. Subjective owner sign-off is retired for this criterion. Missing states and physical-device experience remain unverified."
+    }
+  ],
+  "beforeCounts": {
+    "PASS_LOCAL": 21,
+    "BLOCKED_EXTERNAL_EVIDENCE": 10,
+    "NOT_APPLICABLE": 1,
+    "BLOCKED_OWNER_DECISION": 3,
+    "NOT_AUTHORIZED": 4,
+    "NOT_SATISFIED": 4
+  },
+  "afterCounts": {
+    "PASS_LOCAL": 22,
+    "BLOCKED_EXTERNAL_EVIDENCE": 11,
+    "NOT_APPLICABLE": 1,
+    "BLOCKED_OWNER_DECISION": 1,
+    "NOT_AUTHORIZED": 4,
+    "NOT_SATISFIED": 4
+  },
+  "classifications": {
+    "AI_VERIFIABLE_LOCAL": 22,
+    "EXTERNAL_INFRASTRUCTURE_DEPENDENT": 3,
+    "NOT_APPLICABLE": 1,
+    "ENVIRONMENT_DEPENDENT": 8,
+    "PRODUCT_OWNER_DECISION": 1,
+    "NOT_AUTHORIZED": 7,
+    "IMPLEMENTED_UNVERIFIED": 1
+  },
+  "release": "BLOCKED",
+  "targetOperations": 0,
+  "approvalsAccepted": 0
+}

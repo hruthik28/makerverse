@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Signed target evidence submission",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "gate",
+    "environmentKind",
+    "environmentId",
+    "sourceIdentity",
+    "observedAt",
+    "authorizationReference",
+    "cleanupVerified",
+    "checks",
+    "attachments"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "gate": {
+      "enum": [
+        "clock-target",
+        "cursor-target",
+        "deployment-configuration",
+        "migration-target",
+        "proxy-target",
+        "recovery-target",
+        "resource-target",
+        "rollback-target",
+        "security-target"
+      ]
+    },
+    "environmentKind": {
+      "const": "target"
+    },
+    "environmentId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceIdentity": {
+      "type": "string",
+      "pattern": "^source-set-sha256:[0-9a-f]{64}$"
+    },
+    "observedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "authorizationReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cleanupVerified": {
+      "const": true
+    },
+    "checks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "result",
+          "observedAt",
+          "attachment"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "result": {
+            "const": "PASS"
+          },
+          "observedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "attachment": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "attachments": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "role",
+          "path",
+          "sha256"
+        ],
+        "properties": {
+          "role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    }
+  }
+}

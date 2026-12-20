@@ -1,0 +1,8 @@
+# placements=id:part:color:x:y:z:rotation:stage joined by |; inventory=part:color:quantity or UNKNOWN.
+caseId,placements,inventory,expectedValid,expectedConnected,expectedCollision
+connected-rotation,a:unit:red:0:0:0:0:1|b:unit:red:1:0:0:90:2,unit:red:0,true,true,false
+unknown-stock,a:unit:blue:0:0:0:0:1,,true,true,false
+explicit-zero,a:unit:red:0:0:0:0:1,unit:red:0,true,true,false
+overlap,a:unit:red:0:0:0:0:1|b:unit:red:0:0:0:0:1,,false,false,true
+disconnected,a:unit:red:0:0:0:0:1|b:unit:red:4:0:0:0:2,,false,false,false
+rotated-plate,a:plate2:red:0:0:0:90:1|b:unit:red:1:0:0:0:2,,true,true,false

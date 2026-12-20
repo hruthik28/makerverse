@@ -1,0 +1,6 @@
+# Candidate-only values; independently frozen product profile and references are unavailable.
+caseId,binding,pageCount,signatureCapacity,trimWidthMm,trimHeightMm,sheetWidthMm,sheetHeightMm
+8-saddle,SADDLE_STITCH,8,8,148,210,297,210
+64-saddle,SADDLE_STITCH,64,16,148,210,297,210
+8-pamphlet,PAMPHLET_STITCH,8,8,148,210,297,210
+64-pamphlet,PAMPHLET_STITCH,64,16,148,210,297,210

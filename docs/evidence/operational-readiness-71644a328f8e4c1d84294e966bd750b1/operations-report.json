@@ -1,0 +1,11 @@
+{
+  "liveness": 200,
+  "readiness": 200,
+  "database": 200,
+  "liveWithoutDatabase": 200,
+  "readyWithoutDatabase": 503,
+  "readyAfterRestart": 200,
+  "connectionLimitRejected": true,
+  "slowQueryTimedOut": true,
+  "probeVersion": 2
+}

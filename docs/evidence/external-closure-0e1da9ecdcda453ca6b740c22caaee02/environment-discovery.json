@@ -1,0 +1,336 @@
+{
+  "schemaVersion": 1,
+  "scope": "local-metadata-only",
+  "commands": [
+    {
+      "command": [
+        "docker",
+        "context",
+        "ls",
+        "--format",
+        "{{.Name}}"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "docker",
+        "context",
+        "inspect",
+        "default"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "docker",
+        "context",
+        "inspect",
+        "desktop-linux"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "--verify",
+        "HEAD"
+      ],
+      "exitCode": 128
+    },
+    {
+      "command": [
+        "pwsh",
+        "-NoProfile",
+        "-Command",
+        "[Environment]::GetEnvironmentVariables('User').Keys | ConvertTo-Json -Compress"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "pwsh",
+        "-NoProfile",
+        "-Command",
+        "[Environment]::GetEnvironmentVariables('Machine').Keys | ConvertTo-Json -Compress"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "processEnvironmentVariableNames": [],
+  "persistentEnvironmentVariableNames": {
+    "User": [],
+    "Machine": []
+  },
+  "environmentFileNames": [
+    ".env.example"
+  ],
+  "configurationReferences": [
+    {
+      "path": "compose.yaml",
+      "variableNames": [
+        "MAKERVERSE_API_TARGET",
+        "MAKERVERSE_APP_ORIGIN",
+        "MAKERVERSE_BOOK_CALCULATION_ENABLED",
+        "MAKERVERSE_BOOK_EXPORT_ENABLED",
+        "MAKERVERSE_BOOK_PERSISTENCE_ENABLED",
+        "MAKERVERSE_BRICK_CALCULATION_ENABLED",
+        "MAKERVERSE_BRICK_PERSISTENCE_ENABLED",
+        "MAKERVERSE_BRICK_REVISION_HISTORY_ENABLED",
+        "MAKERVERSE_BRICK_SAVED_EXPORT_ENABLED",
+        "MAKERVERSE_CONFIGURATION_FINGERPRINT_INPUT_VECTORS",
+        "MAKERVERSE_CONFIGURATION_FINGERPRINT_VECTORS",
+        "MAKERVERSE_CSRF_DECRYPTION_KEYS",
+        "MAKERVERSE_CSRF_KEY",
+        "MAKERVERSE_CSRF_KEY_ID",
+        "MAKERVERSE_CURSOR_ACTIVE_KEY_BASE64",
+        "MAKERVERSE_CURSOR_ACTIVE_KEY_CREATED_AT",
+        "MAKERVERSE_CURSOR_ACTIVE_KEY_ID",
+        "MAKERVERSE_CURSOR_CLOCK_AUTHORITY_EPOCH",
+        "MAKERVERSE_CURSOR_CLOCK_LINEAGE_ID",
+        "MAKERVERSE_CURSOR_ENABLED",
+        "MAKERVERSE_CURSOR_LISTING_ENABLED",
+        "MAKERVERSE_DATABASE_PASSWORD",
+        "MAKERVERSE_DATABASE_URL",
+        "MAKERVERSE_DATABASE_USER",
+        "MAKERVERSE_DB_ADMIN_PASSWORD",
+        "MAKERVERSE_E2E_PROJECT",
+        "MAKERVERSE_EMAIL_DISPATCH_ENABLED",
+        "MAKERVERSE_EMAIL_FROM",
+        "MAKERVERSE_EMAIL_OUTBOX_DECRYPTION_KEYS",
+        "MAKERVERSE_EMAIL_OUTBOX_KEY",
+        "MAKERVERSE_EMAIL_OUTBOX_KEY_ID",
+        "MAKERVERSE_MIGRATION_DATABASE_PASSWORD",
+        "MAKERVERSE_MIGRATION_DATABASE_URL",
+        "MAKERVERSE_MIGRATION_DATABASE_USER",
+        "MAKERVERSE_PAPER_INTEGRATION_ENABLED",
+        "MAKERVERSE_PROJECT_DETAIL_ENABLED",
+        "MAKERVERSE_PROJECT_RENAME_ENABLED",
+        "MAKERVERSE_PROJECT_SHELL_CREATION_ENABLED",
+        "MAKERVERSE_PUBLIC_ORIGIN",
+        "MAKERVERSE_RATE_LIMIT_HMAC_KEY",
+        "MAKERVERSE_SMTP_HOST",
+        "MAKERVERSE_SMTP_PASSWORD",
+        "MAKERVERSE_SMTP_PORT",
+        "MAKERVERSE_SMTP_STARTTLS",
+        "MAKERVERSE_SMTP_USERNAME",
+        "MAKERVERSE_SPRING_PROFILES_ACTIVE",
+        "MAKERVERSE_TEST_ADMIN_PASSWORD",
+        "MAKERVERSE_TEST_ADMIN_URL",
+        "MAKERVERSE_TEST_ADMIN_USER",
+        "MAKERVERSE_TEST_APP_PASSWORD",
+        "MAKERVERSE_TEST_CSRF_KEY",
+        "MAKERVERSE_TEST_CURSOR_KEY",
+        "MAKERVERSE_TEST_CURSOR_KEY_CREATED_AT",
+        "MAKERVERSE_TEST_DATABASE_PASSWORD",
+        "MAKERVERSE_TEST_DATABASE_URL",
+        "MAKERVERSE_TEST_DATABASE_USER",
+        "MAKERVERSE_TEST_DISPOSABLE_DATABASES",
+        "MAKERVERSE_TEST_MAILPIT_API",
+        "MAKERVERSE_TEST_MIGRATOR_PASSWORD",
+        "MAKERVERSE_TEST_OUTBOX_KEY",
+        "MAKERVERSE_TEST_RATE_LIMIT_KEY",
+        "MAKERVERSE_TEST_SMTP_HOST",
+        "MAKERVERSE_TEST_SMTP_PORT",
+        "POSTGRES_DB",
+        "POSTGRES_PASSWORD",
+        "POSTGRES_USER",
+        "SPRING_PROFILES_ACTIVE"
+      ]
+    },
+    {
+      "path": "backend/src/main/resources/application.yml",
+      "variableNames": [
+        "MAKERVERSE_APP_ORIGIN",
+        "MAKERVERSE_BOOK_CALCULATION_ENABLED",
+        "MAKERVERSE_BOOK_EXPORT_ENABLED",
+        "MAKERVERSE_BOOK_PERSISTENCE_ENABLED",
+        "MAKERVERSE_BRICK_CALCULATION_ENABLED",
+        "MAKERVERSE_BRICK_PERSISTENCE_ENABLED",
+        "MAKERVERSE_BRICK_REVISION_HISTORY_ENABLED",
+        "MAKERVERSE_BRICK_SAVED_EXPORT_ENABLED",
+        "MAKERVERSE_CSRF_DECRYPTION_KEYS",
+        "MAKERVERSE_CSRF_KEY",
+        "MAKERVERSE_CSRF_KEY_ID",
+        "MAKERVERSE_CURSOR_ACTIVE_KEY_BASE64",
+        "MAKERVERSE_CURSOR_ACTIVE_KEY_CREATED_AT",
+        "MAKERVERSE_CURSOR_ACTIVE_KEY_ID",
+        "MAKERVERSE_CURSOR_CLOCK_AUTHORITY_EPOCH",
+        "MAKERVERSE_CURSOR_CLOCK_LINEAGE_ID",
+        "MAKERVERSE_CURSOR_ENABLED",
+        "MAKERVERSE_CURSOR_LISTING_ENABLED",
+        "MAKERVERSE_CURSOR_PREVIOUS_KEYS",
+        "MAKERVERSE_DATABASE_PASSWORD",
+        "MAKERVERSE_DATABASE_URL",
+        "MAKERVERSE_DATABASE_USER",
+        "MAKERVERSE_EMAIL_DISPATCH_ENABLED",
+        "MAKERVERSE_EMAIL_FROM",
+        "MAKERVERSE_EMAIL_OUTBOX_DECRYPTION_KEYS",
+        "MAKERVERSE_EMAIL_OUTBOX_KEY",
+        "MAKERVERSE_EMAIL_OUTBOX_KEY_ID",
+        "MAKERVERSE_PAPER_INTEGRATION_ENABLED",
+        "MAKERVERSE_PROJECT_DETAIL_ENABLED",
+        "MAKERVERSE_PROJECT_RENAME_ENABLED",
+        "MAKERVERSE_PROJECT_SHELL_CREATION_ENABLED",
+        "MAKERVERSE_PUBLIC_ORIGIN",
+        "MAKERVERSE_RATE_LIMIT_HMAC_KEY",
+        "MAKERVERSE_RATE_LIMIT_IDENTITY_PER_MINUTE",
+        "MAKERVERSE_RATE_LIMIT_SOURCE_PER_MINUTE",
+        "MAKERVERSE_SMTP_HOST",
+        "MAKERVERSE_SMTP_PASSWORD",
+        "MAKERVERSE_SMTP_PORT",
+        "MAKERVERSE_SMTP_STARTTLS",
+        "MAKERVERSE_SMTP_USERNAME",
+        "MAKERVERSE_TRUSTED_PROXY_CIDRS",
+        "MAKERVERSE_TRUSTED_PROXY_ENABLED"
+      ]
+    },
+    {
+      "path": "frontend/scripts/test-e2e.ps1",
+      "variableNames": [
+        "MAKERVERSE_API_TARGET",
+        "MAKERVERSE_APP_ORIGIN",
+        "MAKERVERSE_BOOK_CALCULATION_ENABLED",
+        "MAKERVERSE_BOOK_EXPORT_ENABLED",
+        "MAKERVERSE_BOOK_PERSISTENCE_ENABLED",
+        "MAKERVERSE_BRICK_CALCULATION_ENABLED",
+        "MAKERVERSE_BRICK_PERSISTENCE_ENABLED",
+        "MAKERVERSE_BRICK_REVISION_HISTORY_ENABLED",
+        "MAKERVERSE_BRICK_SAVED_EXPORT_ENABLED",
+        "MAKERVERSE_BRICK_SAVED_EXPORT_UI_ENABLED",
+        "MAKERVERSE_CSRF_DECRYPTION_KEYS",
+        "MAKERVERSE_CSRF_KEY",
+        "MAKERVERSE_CSRF_KEY_ID",
+        "MAKERVERSE_CURSOR_ACTIVE_KEY_BASE64",
+        "MAKERVERSE_CURSOR_ACTIVE_KEY_CREATED_AT",
+        "MAKERVERSE_CURSOR_ACTIVE_KEY_ID",
+        "MAKERVERSE_CURSOR_CLOCK_AUTHORITY_EPOCH",
+        "MAKERVERSE_CURSOR_CLOCK_LINEAGE_ID",
+        "MAKERVERSE_CURSOR_ENABLED",
+        "MAKERVERSE_CURSOR_LISTING_ENABLED",
+        "MAKERVERSE_DATABASE_PASSWORD",
+        "MAKERVERSE_DB_ADMIN_PASSWORD",
+        "MAKERVERSE_E2E_PROJECT",
+        "MAKERVERSE_EMAIL_DISPATCH_ENABLED",
+        "MAKERVERSE_EMAIL_FROM",
+        "MAKERVERSE_EMAIL_OUTBOX_DECRYPTION_KEYS",
+        "MAKERVERSE_EMAIL_OUTBOX_KEY",
+        "MAKERVERSE_EMAIL_OUTBOX_KEY_ID",
+        "MAKERVERSE_MIGRATION_DATABASE_PASSWORD",
+        "MAKERVERSE_PAPER_INTEGRATION_ENABLED",
+        "MAKERVERSE_PROJECT_DETAIL_ENABLED",
+        "MAKERVERSE_PROJECT_LISTING_TEST_PAGE_SIZE",
+        "MAKERVERSE_PROJECT_LISTING_UI_ENABLED",
+        "MAKERVERSE_PROJECT_RENAME_ENABLED",
+        "MAKERVERSE_PROJECT_SHELL_CREATION_ENABLED",
+        "MAKERVERSE_PUBLIC_ORIGIN",
+        "MAKERVERSE_RATE_LIMIT_HMAC_KEY",
+        "MAKERVERSE_SPRING_PROFILES_ACTIVE",
+        "MAKERVERSE_TEST_CSRF_KEY",
+        "MAKERVERSE_TEST_CURSOR_KEY",
+        "MAKERVERSE_TEST_DISPOSABLE_DATABASES",
+        "MAKERVERSE_TEST_OUTBOX_KEY",
+        "MAKERVERSE_TEST_RATE_LIMIT_KEY"
+      ]
+    },
+    {
+      "path": "ops/measure-brick-export-memory.Tests.sh",
+      "variableNames": [
+        "MAKERVERSE_MEASUREMENT_TIMEOUT_SECONDS"
+      ]
+    },
+    {
+      "path": "ops/measure-brick-export-memory.sh",
+      "variableNames": [
+        "MAKERVERSE_MEASUREMENT_TIMEOUT_SECONDS"
+      ]
+    },
+    {
+      "path": "ops/closure-resource/Invoke-LocalResourceEvidence.ps1",
+      "variableNames": [
+        "MAKERVERSE_MEASUREMENT_TIMEOUT_SECONDS"
+      ]
+    },
+    {
+      "path": "ops/postgres/init-roles.sh",
+      "variableNames": [
+        "POSTGRES_DB",
+        "POSTGRES_USER"
+      ]
+    },
+    {
+      "path": "ops/postgres/provision-disposable-cursor-clock.sh",
+      "variableNames": [
+        "MAKERVERSE_CURSOR_CLOCK_AUTHORITY_EPOCH",
+        "MAKERVERSE_CURSOR_CLOCK_LINEAGE_ID",
+        "MAKERVERSE_E2E_PROJECT",
+        "MAKERVERSE_TEST_DISPOSABLE_DATABASES"
+      ]
+    },
+    {
+      "path": "ops/postgres/reconcile-roles.sh",
+      "variableNames": [
+        "MAKERVERSE_DATABASE_PASSWORD",
+        "MAKERVERSE_MIGRATION_DATABASE_PASSWORD"
+      ]
+    },
+    {
+      "path": "ops/postgres/test-cross-cluster-disposable.sh",
+      "variableNames": [
+        "MAKERVERSE_TEST_DISPOSABLE_DATABASES"
+      ]
+    },
+    {
+      "path": "ops/postgres/verify-cross-cluster-disposable.sh",
+      "variableNames": [
+        "MAKERVERSE_TEST_DISPOSABLE_DATABASES"
+      ]
+    },
+    {
+      "path": "ops/readiness/Test-DisposableOperations.ps1",
+      "variableNames": [
+        "MAKERVERSE_E2E_PROJECT",
+        "MAKERVERSE_TEST_DISPOSABLE_DATABASES"
+      ]
+    },
+    {
+      "path": "ops/readiness/local-config.json",
+      "variableNames": [
+        "MAKERVERSE_DATABASE_PASSWORD",
+        "MAKERVERSE_DB_ADMIN_PASSWORD",
+        "MAKERVERSE_MIGRATION_DATABASE_PASSWORD",
+        "MAKERVERSE_RATE_LIMIT_HMAC_KEY"
+      ]
+    },
+    {
+      "path": "ops/readiness/operations.py",
+      "variableNames": [
+        "MAKERVERSE_DATABASE_PASSWORD",
+        "MAKERVERSE_DB_ADMIN_PASSWORD",
+        "MAKERVERSE_MIGRATION_DATABASE_PASSWORD",
+        "MAKERVERSE_RATE_LIMIT_HMAC_KEY"
+      ]
+    }
+  ],
+  "dockerContexts": [
+    {
+      "name": "default",
+      "endpointClass": "allowlisted-local-desktop",
+      "daemonContacted": false,
+      "targetAuthorization": "NOT_ESTABLISHED"
+    },
+    {
+      "name": "desktop-linux",
+      "endpointClass": "allowlisted-local-desktop",
+      "daemonContacted": false,
+      "targetAuthorization": "NOT_ESTABLISHED"
+    }
+  ],
+  "signedAttestationCandidates": [],
+  "trustPolicyCandidates": [],
+  "submissionSearchScope": "docs/evidence, docs/closure, ops/readiness JSON up to 1 MB",
+  "gitHeadAvailable": false,
+  "targetConnectionsAttempted": 0,
+  "targetAuthorizationEstablished": false
+}

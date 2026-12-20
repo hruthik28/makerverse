@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "scope": "local-residual-verification",
+  "createdAt": "2026-12-20T05:58:16.491926+00:00",
+  "sourceIdentity": "source-set-sha256:f7f7f432ffd478993f35c51dfdb8e200b9e98223c0e4bf80e4d36979f574f697",
+  "automationIdentity": "automation-sha256:01bf55deda9b401dbefbddc0de65e6844e68ada867076b12eca12d9296cfc196",
+  "buildFiles": {
+    "backend/Dockerfile": "25ba16e03a0c1b425c1982b4e521f1ff116edaf92cb3d6b9547484a4fe3ba63d",
+    "backend/.dockerignore": "690b49b07121efe339b91c73a7be090d279829502de6cb6806438614c2a15be0",
+    "backend/pom.xml": "cba65a859af97e98184d4b17e1791aa29c86d20f41f658006b10647addb9e355",
+    "frontend/.dockerignore": "a533ec8402a0974f2a630adace9c32c632bc800a0e8677e75198fed3e2fa89ec",
+    "frontend/unit-tests/brickScene.test.ts": "2b8686da3501d9e19c0801f43a19685a28f8fe8dd4236ccc222d23bac0d4eb2a"
+  },
+  "canonical": {
+    "path": "docs/evidence/operational-readiness-ab5c8bee9a2c46e69205b7f3496d8cf2/manifest.json",
+    "sha256": "567ce9ba6d9f24f6c5c5817f49496540c0d777582e8d70595cc532ee7e010190"
+  },
+  "assessment": {
+    "path": "docs/evidence/ai-only-assessment-efb5f9edfd7746ce98d03d20fefb5c39/manifest.json",
+    "sha256": "869c501ddc936c030728b9cb18efc4254e027f4f424de95cd65ecf1f28e96fe4"
+  },
+  "artifacts": [
+    {
+      "path": "raw/database.json",
+      "bytes": 1436481,
+      "sha256": "b57d4c95169c00578ee827cb177cd2933120d77683e118395c906e2d35834370"
+    },
+    {
+      "path": "raw/engineering-images-66250dede3db4b858eead03c43a3bb81/build-build.log",
+      "bytes": 2424,
+      "sha256": "aacdc86c16fa53c51ddb42f3b913ea6a2e07f08759b8272bf81d1369bf90b153"
+    },
+    {
+      "path": "raw/engineering-images-66250dede3db4b858eead03c43a3bb81/build-java.log",
+      "bytes": 208,
+      "sha256": "26b625da8073ff64c2dee00d3be1f0db84dd11269d5a067d00a4fe006794604f"
+    },
+    {
+      "path": "raw/engineering-images-66250dede3db4b858eead03c43a3bb81/build-scan/metadata.json",
+      "bytes": 802,
+      "sha256": "86631d825f08b7a2c2a734300956c1eab0654c1a91bc49d68b5e1315a942fb33"
+    },
+    {
+      "path": "raw/engineering-images-66250dede3db4b858eead03c43a3bb81/build-scan/scout.sarif.json",
+      "bytes": 274098,
+      "sha256": "89cef5c38546e79ada669ef4a7bdc5c28e9ce4b8b369f280ba8f9d67ab6db8df"
+    },
+    {
+      "path": "raw/engineering-images-66250dede3db4b858eead03c43a3bb81/runtime-build.log",
+      "bytes": 3229,
+      "sha256": "d69768f7236c434ccb33174b171f088289520749aeed026e55fff29908a5c0b4"
+    },
+    {
+      "path": "raw/engineering-images-66250dede3db4b858eead03c43a3bb81/runtime-java.log",
+      "bytes": 208,
+      "sha256": "26b625da8073ff64c2dee00d3be1f0db84dd11269d5a067d00a4fe006794604f"
+    },
+    {
+      "path": "raw/engineering-images-66250dede3db4b858eead03c43a3bb81/runtime-scan/metadata.json",
+      "bytes": 806,
+      "sha256": "33258d1d6d78370da551db7fc78fa776110832c0258eb76f8ed23e741d436e9d"
+    },
+    {
+      "path": "raw/engineering-images-66250dede3db4b858eead03c43a3bb81/runtime-scan/scout.sarif.json",
+      "bytes": 147526,
+      "sha256": "0cc1bfd4ee655d3ec08e0251496ea06cb954fd74c8c98c273fc92e5744431774"
+    },
+    {
+      "path": "raw/exports.json",
+      "bytes": 861,
+      "sha256": "8c15c266d9ac46b4b61d96b10b2a5211d98bcdef1e284da0924119e60e319cdd"
+    },
+    {
+      "path": "raw/residual-apt-policy-20261220.log",
+      "bytes": 2560,
+      "sha256": "e50162d63d9e70fde125dedc8c11f2701420ca72e09b2b77839403824c73df80"
+    },
+    {
+      "path": "raw/residual-cleanup-20261220.json",
+      "bytes": 660,
+      "sha256": "cb11a576d4207a09ce23ca2cb3807592be4dcbf3c3fa25402428dc61bd496616"
+    },
+    {
+      "path": "raw/residual-export-green-20261220.log",
+      "bytes": 3737,
+      "sha256": "bde41e13dc30607a1767480d96b84ea2dc0dbef85bca08ff2f35835798e08df9"
+    },
+    {
+      "path": "raw/residual-export-red-20261220.log",
+      "bytes": 4758,
+      "sha256": "b19eb7a9fe2a6f8ebc4e7ecb9613cb6fa63281efd0c63e8b41855348d9ac45a1"
+    },
+    {
+      "path": "raw/residual-frontend-20261220.log",
+      "bytes": 293,
+      "sha256": "6d2938f7ba7c54d6cf2ab4efa720191ea641348a73e05bd4dc37837013553780"
+    },
+    {
+      "path": "raw/residual-frontend-build-20261220.log",
+      "bytes": 447,
+      "sha256": "8057a5e1b85163b3baf482ff37eecd5d1688d862346429c788aa357db14f03c0"
+    },
+    {
+      "path": "raw/residual-maven-before-20261220.json",
+      "bytes": 26608,
+      "sha256": "fdc00a8e3c8383d9c9cd9dccde52b085426236a6d3fae4dba664249cf1f2492c"
+    },
+    {
+      "path": "raw/residual-maven-final-20261220.json",
+      "bytes": 26581,
+      "sha256": "a0450212f765b037a26525c29edee8e90fc9ef786bb9b5402573b2903df3986a"
+    },
+    {
+      "path": "raw/residual-plexus-before-reachability-20261220.json",
+      "bytes": 16785,
+      "sha256": "aea8702156da8c3b0d5c01934c6883daafbc87c7b8e7d192bc8ea4e17c46c94c"
+    },
+    {
+      "path": "raw/residual-plexus-final-reachability-20261220.json",
+      "bytes": 16785,
+      "sha256": "aea8702156da8c3b0d5c01934c6883daafbc87c7b8e7d192bc8ea4e17c46c94c"
+    },
+    {
+      "path": "raw/residual-rebuild-20261220.json",
+      "bytes": 11934,
+      "sha256": "e20476d2d148c37daff3580fd46d53a82e4994dd83356fd7e7a823cc9483e51c"
+    },
+    {
+      "path": "raw/residual-rebuild-fixed-20261220.json",
+      "bytes": 11933,
+      "sha256": "ab09b58a0bae1f8699d8196d34303a3e4f7458dcd37a62d122034a2ab9df22d1"
+    },
+    {
+      "path": "raw/residual-runtime-inventory-final-20261220.json",
+      "bytes": 59606,
+      "sha256": "2e1bce904fccbca98ca1500e30e591744e4a9f4955c3604d7276edf5c7ba04db"
+    },
+    {
+      "path": "raw/residual-scene-before-20261220.json",
+      "bytes": 5551,
+      "sha256": "4edc4b45bbd370bfdc8549e69c9b73c6dd87683a1747a4f655f7190b5e043abc"
+    },
+    {
+      "path": "raw/residual-scene-final-20261220.json",
+      "bytes": 5889,
+      "sha256": "4a97c562073e54db091d6522888fb1057365ac2b750e880f1a108039e4f128fe"
+    },
+    {
+      "path": "scripts/database.py",
+      "bytes": 7193,
+      "sha256": "f135f128b41255802444ee8102e85167ef6dda561ff6ff9ca26f37bc20e8ed27"
+    },
+    {
+      "path": "scripts/exports.py",
+      "bytes": 6481,
+      "sha256": "c2082064cadfc1928a894869631baf69c58e6e6f0fbfe2919a2982f41806779a"
+    },
+    {
+      "path": "scripts/maven_trace.py",
+      "bytes": 2933,
+      "sha256": "b68e850a865e78f14b1e12b91854a2a81d98a6e4524cdf7c8892ea5771adfc32"
+    },
+    {
+      "path": "scripts/plexus_reachability.py",
+      "bytes": 1803,
+      "sha256": "d1443672ab0aff66bf0acb8341d0b88e4b0d5cfb8fdfac03ccb11121def8670d"
+    },
+    {
+      "path": "scripts/rebuild.py",
+      "bytes": 1948,
+      "sha256": "268344522333f846ea511f3f72055867b60b8d764cd6fce937e2b707c5e57618"
+    },
+    {
+      "path": "scripts/report.py",
+      "bytes": 12141,
+      "sha256": "7c167f5b1463ac842d006b12e24855afb5fe133f3cfd9e9d61a5d1fa694fc05c"
+    },
+    {
+      "path": "scripts/run_database.py",
+      "bytes": 2484,
+      "sha256": "7981aa2ee0a597987a83d8760b7f3ffb9243608acba2b70252e2e7d0ed66546c"
+    },
+    {
+      "path": "scripts/runtime_inventory.py",
+      "bytes": 6295,
+      "sha256": "57b01a5691118689dd0ee4dece4e787ea7a516faaed4dc9045a0a2d023af4456"
+    },
+    {
+      "path": "scripts/scene_baseline.py",
+      "bytes": 1581,
+      "sha256": "4b4ec6e9b32666a77791f625d667aae0c213939fdd025a14a2b5747f973d6252"
+    },
+    {
+      "path": "scripts/seal.py",
+      "bytes": 5737,
+      "sha256": "ed6cac05fef12266ac56349ce67f90191be9c4d93622a11beaf677d32e06c6ba"
+    },
+    {
+      "path": "source/backend/Dockerfile",
+      "bytes": 1398,
+      "sha256": "25ba16e03a0c1b425c1982b4e521f1ff116edaf92cb3d6b9547484a4fe3ba63d"
+    },
+    {
+      "path": "source/backend/pom.xml",
+      "bytes": 3213,
+      "sha256": "cba65a859af97e98184d4b17e1791aa29c86d20f41f658006b10647addb9e355"
+    },
+    {
+      "path": "source/backend/src/main/java/com/makerverse/platform/brick/BrickRevisionExportService.java",
+      "bytes": 7607,
+      "sha256": "e525aaff8fc44dcc6358d15bf9c58086f7b24c680a1a583e53d3a5a5b359c0f8"
+    },
+    {
+      "path": "source/backend/src/test/java/com/makerverse/platform/brick/BrickRevisionExportServiceTest.java",
+      "bytes": 15591,
+      "sha256": "b1defa6766b38d91d0a702ff99cbbe9a10ab6b3af0282128cc1701ff76f41edc"
+    },
+    {
+      "path": "source/frontend/src/studios/brick/BrickPreview.tsx",
+      "bytes": 4147,
+      "sha256": "859eacb3dcb640be4a2ec2392f9526fe22727a562e2afbd63083742534de0593"
+    },
+    {
+      "path": "source/frontend/src/studios/brick/brickScene.ts",
+      "bytes": 4841,
+      "sha256": "187a800efec44aacacdf46724a9bc58799949403f2346355b63d3e9027899803"
+    },
+    {
+      "path": "source/frontend/unit-tests/brickScene.test.ts",
+      "bytes": 2686,
+      "sha256": "2b8686da3501d9e19c0801f43a19685a28f8fe8dd4236ccc222d23bac0d4eb2a"
+    },
+    {
+      "path": "source/ops/engineering-hardening/scene.cjs",
+      "bytes": 3460,
+      "sha256": "8c9009671123a59005ea94695ff487b5ae27447318bbfff912297fc93711c004"
+    },
+    {
+      "path": "source/ops/engineering-hardening/scene.py",
+      "bytes": 2938,
+      "sha256": "aa988fe809e07775fb47477d1026c110f928f10e3bf84d21fed4d8a1f017de91"
+    }
+  ],
+  "gateTransitions": []
+}

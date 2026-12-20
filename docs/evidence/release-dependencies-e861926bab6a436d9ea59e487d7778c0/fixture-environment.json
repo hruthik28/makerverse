@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "environmentKind": "local-fixture",
+  "environmentId": "fixture",
+  "authorizationReference": "synthetic",
+  "sourceIdentity": "source-set-sha256:f7f7f432ffd478993f35c51dfdb8e200b9e98223c0e4bf80e4d36979f574f697",
+  "artifactSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "configurationSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "windowStart": "2026-01-01T00:00:00+00:00",
+  "windowEnd": "2026-01-08T00:00:00+00:00",
+  "cpuCores": 4,
+  "memoryLimitBytes": 1000000,
+  "databaseIdentity": "fixture-db",
+  "dataset": {
+    "projects": 20000,
+    "revisions": 32000,
+    "ownerDistributions": 2
+  },
+  "telemetryReference": "synthetic",
+  "representativenessReference": "not-target"
+}

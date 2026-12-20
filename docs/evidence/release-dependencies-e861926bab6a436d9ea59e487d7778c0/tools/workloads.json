@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "status": "PROPOSED_NOT_APPROVED",
+  "dataset": {"projects": 20000, "revisions": 32000, "ownerDistributions": 2},
+  "profiles": {
+    "paper-private": {"concurrency": 2, "expectedStatuses": [200], "scope": "private-authorized-harness"},
+    "book": {"concurrency": 4, "expectedStatuses": [200], "scope": "saved-and-calculation"},
+    "brick": {"concurrency": 4, "expectedStatuses": [200], "scope": "2000-placement-edit-and-validation"},
+    "listing": {"concurrency": 8, "expectedStatuses": [200], "scope": "first-middle-deep-100-item-pages"},
+    "session": {"concurrency": 8, "expectedStatuses": [200], "scope": "authenticated-session-and-owner-isolation"},
+    "export-csv": {"concurrency": 2, "expectedStatuses": [200], "scope": "authorized-saved-brick-revision"},
+    "export-pdf": {"concurrency": 2, "expectedStatuses": [200], "scope": "authorized-saved-brick-revision"},
+    "book-export": {"concurrency": 2, "expectedStatuses": [200], "scope": "authorized-book-pdf-and-svg"},
+    "mixed": {"concurrency": 16, "expectedStatuses": [200], "scope": "weighted-shared-api-and-studio-workload"},
+    "admission": {"concurrency": 3, "expectedStatuses": [200, 429], "requiredStatuses": [200, 429], "phases": ["warmup", "burst"], "scope": "controlled-excess-export-slot"}
+  },
+  "phases": {
+    "warmup": {"seconds": 120, "minimumSamples": 10},
+    "steady": {"seconds": 900, "minimumSamples": 100},
+    "burst": {"seconds": 300, "minimumSamples": 100},
+    "soak": {"seconds": 1800, "minimumSamples": 100}
+  }
+}

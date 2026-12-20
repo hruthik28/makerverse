@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-19T16:32:53.602906+00:00",
+  "sourceIdentity": "source-set-sha256:fd05df240f592a5674e2431adfa4d3bf6cd63bd722051d36b4dca7630ee07c98",
+  "watchManifestSha256": "b9ee2a8bbfe05df4392a4b573d84cf2c2574d7bcb4706ad5530efc16a4b81b08",
+  "watchPackage": "docs/evidence/closure-watch-20261219T163253Z-6e415402fa324629b2cda30035eb8a01",
+  "originalRegister": "docs/closure/v1-external-intake-register.json",
+  "originalBlockerRegister": "docs/closure/V1_CURRENT_BLOCKER_REGISTER.md",
+  "release": "BLOCKED",
+  "requests": [
+    {
+      "gate": "clock-target",
+      "kind": "target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "responsibleAuthority": "Authorized clock authority owner",
+      "reason": "Production clock authority remains fenced.",
+      "closure": "Provide approved clock lineage, fencing and restart evidence.",
+      "decision": null
+    },
+    {
+      "gate": "cursor-target",
+      "kind": "target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "responsibleAuthority": "Deployment security owner",
+      "reason": "Local encryption tests cannot attest deployed key custody.",
+      "closure": "Provide target cursor key custody, rotation, revocation and clock evidence.",
+      "decision": null
+    },
+    {
+      "gate": "deployment-configuration",
+      "kind": "target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "responsibleAuthority": "Deployment owner",
+      "reason": "Actual deployment configuration is unverified.",
+      "closure": "Provide authorized target configuration, secret-reference, dependency health and proxy evidence.",
+      "decision": null
+    },
+    {
+      "gate": "migration-target",
+      "kind": "target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "responsibleAuthority": "Authorized environment operator",
+      "reason": "Target migration ordering and compatibility require target evidence.",
+      "closure": "Provide isolated target migration ordering, compatibility, backup and application verification.",
+      "decision": null
+    },
+    {
+      "gate": "od07-owner",
+      "kind": "owner",
+      "status": "BLOCKED_OWNER_DECISION",
+      "responsibleAuthority": "Owner",
+      "reason": "Owner approved evaluation only, numerical limits remain candidates.",
+      "closure": "Record owner approval of OD-07 numerical limits after target evaluation.",
+      "decision": null
+    },
+    {
+      "gate": "paper-activation",
+      "kind": "authorization",
+      "status": "NOT_AUTHORIZED",
+      "responsibleAuthority": "Owner",
+      "reason": "Readiness does not authorize runtime activation.",
+      "closure": "Obtain separate explicit Paper runtime activation authorization.",
+      "decision": null
+    },
+    {
+      "gate": "paper-history",
+      "kind": "provenance",
+      "status": "NOT_SATISFIED",
+      "responsibleAuthority": "Evidence custodian",
+      "reason": "Seventh historical hash has no matching available snapshot.",
+      "closure": "Supply authentic snapshot matching the seventh historical Paper hash.",
+      "decision": null
+    },
+    {
+      "gate": "paper-owner",
+      "kind": "owner",
+      "status": "BLOCKED_OWNER_DECISION",
+      "responsibleAuthority": "Owner",
+      "reason": "OD-PAPER-05 requires owner readiness disposition.",
+      "closure": "Record explicit OD-PAPER-05 readiness disposition.",
+      "decision": null
+    },
+    {
+      "gate": "proxy-target",
+      "kind": "target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "responsibleAuthority": "Deployment security owner",
+      "reason": "Actual trusted network path needs target observations.",
+      "closure": "Provide deployed proxy peers, header overwrite, direct access and request-path evidence.",
+      "decision": null
+    },
+    {
+      "gate": "recovery-target",
+      "kind": "target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "responsibleAuthority": "Authorized environment operator",
+      "reason": "Disposable restore cannot establish target recovery objectives.",
+      "closure": "Provide authorized isolated restore, RPO/RTO, monitoring and cleanup evidence.",
+      "decision": null
+    },
+    {
+      "gate": "release",
+      "kind": "authorization",
+      "status": "NOT_AUTHORIZED",
+      "responsibleAuthority": "Owner",
+      "reason": "Release requires separate authorization after prerequisites.",
+      "closure": "Obtain separate explicit release authorization after all applicable gates pass.",
+      "decision": null
+    },
+    {
+      "gate": "resource-policy-comparison",
+      "kind": "resource-policy",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "responsibleAuthority": "Owner and environment operator",
+      "reason": "Approved limits and representative measurements are required.",
+      "closure": "Provide authenticated target measurements and approved limits, then verify all measurements against those limits.",
+      "decision": null
+    },
+    {
+      "gate": "resource-target",
+      "kind": "target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "responsibleAuthority": "Authorized environment operator",
+      "reason": "Local 1 GiB measurements cannot establish target capacity.",
+      "closure": "Provide representative target workload, memory and concurrency measurements.",
+      "decision": null
+    },
+    {
+      "gate": "rollback-target",
+      "kind": "target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "responsibleAuthority": "Authorized environment operator",
+      "reason": "Target rollback and irreversible operations require authorized exercise.",
+      "closure": "Provide authorized isolated restore or rollback exercise, irreversible-operation review and recovery objectives.",
+      "decision": null
+    },
+    {
+      "gate": "security-target",
+      "kind": "target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "responsibleAuthority": "Deployment security owner",
+      "reason": "Local tests cannot attest target security behavior.",
+      "closure": "Provide target key custody, security behavior and internal findings disposition.",
+      "decision": null
+    },
+    {
+      "gate": "shared-assistance",
+      "kind": "authorization",
+      "status": "NOT_AUTHORIZED",
+      "responsibleAuthority": "Owner",
+      "reason": "Shared suggestions and templates lack scoped authorization.",
+      "closure": "Obtain scoped owner authorization for shared assistance and verify implementation.",
+      "decision": null
+    },
+    {
+      "gate": "shared-workflow",
+      "kind": "authorization",
+      "status": "NOT_AUTHORIZED",
+      "responsibleAuthority": "Owner",
+      "reason": "Shared recovery and deletion remain separately gated.",
+      "closure": "Obtain scoped owner authorization for shared recovery and deletion and verify implementation.",
+      "decision": null
+    },
+    {
+      "gate": "visual-owner",
+      "kind": "owner",
+      "status": "BLOCKED_OWNER_DECISION",
+      "responsibleAuthority": "Owner",
+      "reason": "Subjective implemented-state owner disposition is explicitly reserved.",
+      "closure": "Record explicit owner visual disposition against reviewed build.",
+      "decision": null
+    }
+  ]
+}

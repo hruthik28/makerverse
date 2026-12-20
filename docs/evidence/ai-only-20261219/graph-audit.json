@@ -1,0 +1,2926 @@
+{
+  "checks": [
+    {
+      "manifest": "docs/evidence/acceptance-gates-20261219/manifest.json",
+      "category": "artifact",
+      "path": "docs/evidence/acceptance-gates-20261219/linux-resource-run.json",
+      "expected": "a8dd041aeb6aac83de9de4e75a15bc813ac9b1eb3efe8ce6d0375a1c86d5529e",
+      "actual": "a8dd041aeb6aac83de9de4e75a15bc813ac9b1eb3efe8ce6d0375a1c86d5529e",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/acceptance-gates-20261219/manifest.json",
+      "category": "artifact",
+      "path": "docs/evidence/acceptance-gates-20261219/linux-resource.log",
+      "expected": "07e6c15a3bec967f641d319de5358b72e73edd74b1c0162e1437f87405aa63fd",
+      "actual": "07e6c15a3bec967f641d319de5358b72e73edd74b1c0162e1437f87405aa63fd",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/acceptance-gates-20261219/manifest.json",
+      "category": "artifact",
+      "path": "docs/evidence/acceptance-gates-20261219/paper-source-differences.json",
+      "expected": "0f33512003717fa111575cc199f26f47063bc9b5d6a1a9834f1c0094f039fff3",
+      "actual": "0f33512003717fa111575cc199f26f47063bc9b5d6a1a9834f1c0094f039fff3",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/acceptance-gates-20261219/manifest.json",
+      "category": "artifact",
+      "path": "docs/evidence/acceptance-gates-20261219/regression-run.json",
+      "expected": "2bf613bdcca3f47377d208ab1db91fabec37a0f8e9f9e9a3ac13d1996f7ccf94",
+      "actual": "2bf613bdcca3f47377d208ab1db91fabec37a0f8e9f9e9a3ac13d1996f7ccf94",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/acceptance-gates-20261219/manifest.json",
+      "category": "artifact",
+      "path": "docs/evidence/acceptance-gates-20261219/regression.txt",
+      "expected": "04b82007cf5c23776f1bcd36620efa0235fe59e6975a833dfbb231d056dffad4",
+      "actual": "04b82007cf5c23776f1bcd36620efa0235fe59e6975a833dfbb231d056dffad4",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/acceptance-gates-20261219/manifest.json",
+      "category": "artifact",
+      "path": "docs/evidence/acceptance-gates-20261219/visual-inventory.json",
+      "expected": "a1e90ae77e960443b6a6538bba6241ead3ced07d7dda895b418aad38e2a385ad",
+      "actual": "a1e90ae77e960443b6a6538bba6241ead3ced07d7dda895b418aad38e2a385ad",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/acceptance-gates-20261219/manifest.json",
+      "category": "artifact",
+      "path": "docs/evidence/acceptance-gates-20261219/visual-review.md",
+      "expected": "22935f9334fb18a20539b55fb4983324728b51aa26fc1a7010c0ddd42cbece09",
+      "actual": "22935f9334fb18a20539b55fb4983324728b51aa26fc1a7010c0ddd42cbece09",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/acceptance-gates-20261219/manifest.json",
+      "category": "artifact",
+      "path": "docs/evidence/acceptance-gates-20261219/brick-caption/brick-caption-1440.png",
+      "expected": "f93a1be16221672307e33d9560d835bf777821168121d0f1dd453c2976be4efd",
+      "actual": "f93a1be16221672307e33d9560d835bf777821168121d0f1dd453c2976be4efd",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/acceptance-gates-20261219/manifest.json",
+      "category": "artifact",
+      "path": "docs/evidence/acceptance-gates-20261219/brick-caption/brick-caption-390.png",
+      "expected": "f1c14b4bfeeca26629fae89f41b85948d49c13e0c197519e4357dbee54fdb7d8",
+      "actual": "f1c14b4bfeeca26629fae89f41b85948d49c13e0c197519e4357dbee54fdb7d8",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/acceptance-gates-20261219/manifest.json",
+      "category": "artifact",
+      "path": "docs/evidence/acceptance-gates-20261219/brick-caption/brick-caption-900.png",
+      "expected": "845cb8686786ea2b5fe713953b568454403f29aa61ea5334dd45da11b4588976",
+      "actual": "845cb8686786ea2b5fe713953b568454403f29aa61ea5334dd45da11b4588976",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/acceptance-gates-20261219/manifest.json",
+      "category": "artifact",
+      "path": "docs/evidence/acceptance-gates-20261219/brick-caption/captures.json",
+      "expected": "7e721dce1e679468afddda10ef51cdcb394b3c9a9638ad29babe0f14700bb87b",
+      "actual": "7e721dce1e679468afddda10ef51cdcb394b3c9a9638ad29babe0f14700bb87b",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/acceptance-gates-20261219/manifest.json",
+      "category": "artifact",
+      "path": "docs/ACCEPTANCE_GATES_EXHAUSTION_20261219.md",
+      "expected": "f31393fc5c91277d4fcba60d20664b2eab2a6d53cac1abf613dd810b1cbdd856",
+      "actual": "f31393fc5c91277d4fcba60d20664b2eab2a6d53cac1abf613dd810b1cbdd856",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/acceptance-gates-20261219/manifest.json",
+      "category": "artifact",
+      "path": "docs/CROSS_STUDIO_AUDIT_20261219.md",
+      "expected": "b16b9dab1d424c07d8cb4a8546be664d4a2fb2111f296de6971d4fe7e27c03a1",
+      "actual": "8722a9feb71a982d768048ecb7b9a6776832cd0b370056b36b6d9e381434fbe0",
+      "status": "different"
+    },
+    {
+      "manifest": "docs/evidence/acceptance-gates-20261219/manifest.json",
+      "category": "artifact",
+      "path": "docs/PROJECT_STATUS.md",
+      "expected": "f3c126151e8c32404e9a495ea6885568c425d56e6237daa9cad4bc9b859e5339",
+      "actual": "a9c42453173dba89d3d03eb3bfe1a43d8ce47261fb783cf7cb25302d6ec9d9ad",
+      "status": "different"
+    },
+    {
+      "manifest": "docs/evidence/acceptance-gates-20261219/manifest.json",
+      "category": "artifact",
+      "path": "docs/PHASE_7_ACCEPTANCE_EVIDENCE.md",
+      "expected": "e7d6292ed7124676ddfb1f372121fcbbcf89354b8e897fe7e702bb2ca098a33c",
+      "actual": "eb110e31dbc1a2d3b565127737ab8efd1711400173a1050a5823121b0d1289e9",
+      "status": "different"
+    },
+    {
+      "manifest": "docs/evidence/acceptance-gates-20261219/manifest.json",
+      "category": "artifact",
+      "path": "docs/WP11_VISUAL_EVIDENCE.md",
+      "expected": "5fe66d4d2613ec4b34644ac48cca2b48738ccb117348ef6531033cf426751a91",
+      "actual": "5fe66d4d2613ec4b34644ac48cca2b48738ccb117348ef6531033cf426751a91",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/acceptance-gates-20261219/manifest.json",
+      "category": "artifact",
+      "path": "docs/OD_07_LOCAL_RESOURCE_EVIDENCE.md",
+      "expected": "5c40dc27298d672ec9d1c2583f5f115c1a53238ffef37c4a0f2eeb29b871f48d",
+      "actual": "5c40dc27298d672ec9d1c2583f5f115c1a53238ffef37c4a0f2eeb29b871f48d",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/acceptance-gates-20261219/manifest.json",
+      "category": "artifact",
+      "path": "docs/LOCAL_SECURITY_CONTROL_CROSSWALK.md",
+      "expected": "2c64851e650f62fa34627f86b5b9a7e12bf1d51f333735afb297c7a97e190060",
+      "actual": "2c64851e650f62fa34627f86b5b9a7e12bf1d51f333735afb297c7a97e190060",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/acceptance-gates-20261219/manifest.json",
+      "category": "artifact",
+      "path": "backend/src/main/java/com/makerverse/platform/security/ConfiguredCursorKeyProvider.java",
+      "expected": "8c44c346d27b10e05f640b738d3ddc98ea82dad465fcdc1bddeecd9df6ab97d5",
+      "actual": "8c44c346d27b10e05f640b738d3ddc98ea82dad465fcdc1bddeecd9df6ab97d5",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/acceptance-gates-20261219/manifest.json",
+      "category": "artifact",
+      "path": "backend/src/test/java/com/makerverse/platform/security/ConfiguredCursorKeyProviderTest.java",
+      "expected": "41fc8f35eb5865162d0c764c6c4716214e7dc1fbd5d454ef1682a91b0ca6d0d7",
+      "actual": "41fc8f35eb5865162d0c764c6c4716214e7dc1fbd5d454ef1682a91b0ca6d0d7",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/acceptance-gates-20261219/manifest.json",
+      "category": "artifact",
+      "path": "frontend/src/App.tsx",
+      "expected": "f0a15ca6610ce2df8bd966fdbc2a071dca0c28c7808033444a51713a36606ada",
+      "actual": "f0a15ca6610ce2df8bd966fdbc2a071dca0c28c7808033444a51713a36606ada",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/acceptance-gates-20261219/manifest.json",
+      "category": "artifact",
+      "path": "frontend/src/styles.css",
+      "expected": "2d3089f4a2c78346659e9ff37a6ad5b9875a596a499daa879d2bd84d6df73a8d",
+      "actual": "2d3089f4a2c78346659e9ff37a6ad5b9875a596a499daa879d2bd84d6df73a8d",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/acceptance-gates-20261219/manifest.json",
+      "category": "artifact",
+      "path": "frontend/tests/prototype.spec.ts",
+      "expected": "bff5f89c26763333e335a930d840fdd66e086e076a77f5ec05526c94257c593f",
+      "actual": "bff5f89c26763333e335a930d840fdd66e086e076a77f5ec05526c94257c593f",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/acceptance-gates-20261219/manifest.json",
+      "category": "artifact",
+      "path": "frontend/tests/prototype.spec.ts-snapshots/brick-workspace-tablet-win32.png",
+      "expected": "89a517dc141dc281d06a8fe2f25d2130cb28625b4a1295093b21fb81dd882ca5",
+      "actual": "89a517dc141dc281d06a8fe2f25d2130cb28625b4a1295093b21fb81dd882ca5",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/acceptance-gates-20261219/manifest.json",
+      "category": "artifact",
+      "path": "ops/measure-brick-export-memory.sh",
+      "expected": "9a9465bce36ace3d7f06b79a9fe5d7d57ef28d43d1d6331b2db307e84f1622a3",
+      "actual": "0ea5e1f4566513b01df9db7c709e26f3aac11ab983714494484050754a8daaf0",
+      "status": "different"
+    },
+    {
+      "manifest": "docs/evidence/acceptance-gates-20261219/manifest.json",
+      "category": "artifact",
+      "path": "ops/measure-brick-export-memory.Tests.sh",
+      "expected": "708080715799789dc39f846142622e0f1ce1182ee5c5dde25ce9542d4488d648",
+      "actual": "4029a6f7985c0f16ba73aad55c006ee52b0f259d305ad589cf4771997f19cc71",
+      "status": "different"
+    },
+    {
+      "manifest": "docs/evidence/acceptance-gates-20261219/manifest.json",
+      "category": "artifact",
+      "path": "ops/verification/audit-cross-studio-hashes.py",
+      "expected": "65163b85dac9ccea61f95913f7855d2a42e0a2b4ed5e71937f11f19fb4e14a7e",
+      "actual": "65163b85dac9ccea61f95913f7855d2a42e0a2b4ed5e71937f11f19fb4e14a7e",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/acceptance-gates-20261219/manifest.json",
+      "category": "artifact",
+      "path": "ops/verification/audit-visual-evidence.py",
+      "expected": "6dc2f3eb1e6e6cab9b87da66c31638342ed799b6c998f288bab39abb29a8d18a",
+      "actual": "6dc2f3eb1e6e6cab9b87da66c31638342ed799b6c998f288bab39abb29a8d18a",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/acceptance-gates-20261219/manifest.json",
+      "category": "artifact",
+      "path": "ops/verification/test_audit_visual_evidence.py",
+      "expected": "976cc41e40840300e4b1af6e715d5607dfb60e3981a0e41741cf58db401dea4c",
+      "actual": "976cc41e40840300e4b1af6e715d5607dfb60e3981a0e41741cf58db401dea4c",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/acceptance-gates-20261219/manifest.json",
+      "category": "artifact",
+      "path": "ops/verification/verify-acceptance-package.py",
+      "expected": "0e5ba41a35aad264be25aaa56cd6db494f5d7ea777572f13ebaf55dd97ec3216",
+      "actual": "0e5ba41a35aad264be25aaa56cd6db494f5d7ea777572f13ebaf55dd97ec3216",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/acceptance-gates-20261219/manifest.json",
+      "category": "artifact",
+      "path": "ops/verification/test_verify_acceptance_package.py",
+      "expected": "534eefbd1dfa9da575f91228624f3cc1fe1006e3655214e2b350ff74b1dc79ba",
+      "actual": "534eefbd1dfa9da575f91228624f3cc1fe1006e3655214e2b350ff74b1dc79ba",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/acceptance-gates-20261219/manifest.json",
+      "category": "artifact",
+      "path": "ops/verification/capture-brick-caption.mjs",
+      "expected": "ad32627380fcdeed5e457264c4b453894fa8e6aae0de581552c8b48a27cfee3c",
+      "actual": "ad32627380fcdeed5e457264c4b453894fa8e6aae0de581552c8b48a27cfee3c",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/acceptance-gates-20261219/manifest.json",
+      "category": "artifact",
+      "path": "graphify-out/graph.json",
+      "expected": "4a2a222dcbaee83f468caaf5805e013a53265189c7c40238bb7d0b9e5c355c98",
+      "actual": "da631a601077d14bf956ef2306860f78b038c68a1103e7a88d988f96183ea692",
+      "status": "different"
+    },
+    {
+      "manifest": "docs/evidence/acceptance-gates-20261219/manifest.json",
+      "category": "artifact",
+      "path": "docs/evidence/acceptance-gates-20261219/verification.json",
+      "expected": "af42d413112771bb7fe4f092f12b6fa4801be71075dd0e23a67902faa469652d",
+      "actual": "af42d413112771bb7fe4f092f12b6fa4801be71075dd0e23a67902faa469652d",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/cross-studio-20261219/manifest.json",
+      "category": "artifactSha256",
+      "path": "docs/CROSS_STUDIO_AUDIT_20261219.md",
+      "expected": "9DEA55015571892A737D636EE5161E6582CF97A7534A2AD7966D8974613B5D12",
+      "actual": "8722a9feb71a982d768048ecb7b9a6776832cd0b370056b36b6d9e381434fbe0",
+      "status": "different"
+    },
+    {
+      "manifest": "docs/evidence/cross-studio-20261219/manifest.json",
+      "category": "artifactSha256",
+      "path": "docs/evidence/cross-studio-20261219/hash-inventory.json",
+      "expected": "309E213B7EDBA87EFE2C5E86BD2F6432CEA2DBE45A696A3268139BA491044E7F",
+      "actual": "309e213b7edba87efe2c5e86bd2f6432cea2dbe45a696a3268139ba491044e7f",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/cross-studio-20261219/manifest.json",
+      "category": "artifactSha256",
+      "path": "docs/evidence/cross-studio-20261219/regression-run.json",
+      "expected": "300AF940B675257D9BF17FCD51BE79801CA2072ABDF58979954CC43C82D938B7",
+      "actual": "300af940b675257d9bf17fcd51be79801ca2072abdf58979954cc43c82d938b7",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/cross-studio-20261219/manifest.json",
+      "category": "artifactSha256",
+      "path": "docs/evidence/cross-studio-20261219/linux-memory.json",
+      "expected": "BFAC0DF625858895900EACC23661283359779CBD9F46AEBC37B36999BA7B64AA",
+      "actual": "bfac0df625858895900eacc23661283359779cbd9f46aebc37b36999ba7b64aa",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/cross-studio-20261219/manifest.json",
+      "category": "artifactSha256",
+      "path": ".local/cross-studio-20261219-run/regression.log",
+      "expected": "276770AE8C9572FFB678F1532F152F551F2FB09724BB25D95DEB19979943AA5D",
+      "actual": "276770ae8c9572ffb678f1532f152f551f2fb09724bb25d95deb19979943aa5d",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/cross-studio-20261219/manifest.json",
+      "category": "artifactSha256",
+      "path": ".local/cross-studio-20261219-run/linux-memory.log",
+      "expected": "52829695A7EE8B86E1F469AD62FA00126B981C1900A49A8A405D8751A3683C22",
+      "actual": "52829695a7ee8b86e1f469ad62fa00126b981c1900a49a8a405d8751a3683c22",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/cross-studio-20261219/manifest.json",
+      "category": "artifactSha256",
+      "path": ".local/cross-studio-20261219-run/linux-memory-retry.log",
+      "expected": "A8014A7FF881836E3251C5B433BCB3C81C4D4BB39A8B606FCD0F2F170D46BF7B",
+      "actual": "a8014a7ff881836e3251c5b433bcb3c81c4d4bb39a8b606fcd0f2f170d46bf7b",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/cross-studio-20261219/manifest.json",
+      "category": "artifactSha256",
+      "path": "ops/verification/Collect-AuditVisualEvidence.ps1",
+      "expected": "C19965422C5C807AA7AF3B7DACB1463A2EC34BFAE5C55A5623A5F96D64D57A01",
+      "actual": "c19965422c5c807aa7af3b7dacb1463a2ec34bfae5c55a5623a5f96d64d57a01",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/cross-studio-20261219/manifest.json",
+      "category": "artifactSha256",
+      "path": "ops/verification/Invoke-CrossStudioRegression.ps1",
+      "expected": "BFE72F6DF10322783E3191EB19E6CCE6A678DD1103716BAC408B1738C382CBC2",
+      "actual": "bfe72f6df10322783e3191eb19e6cce6a678dd1103716bac408b1738c382cbc2",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/cross-studio-20261219/manifest.json",
+      "category": "artifactSha256",
+      "path": "ops/verification/audit-cross-studio-hashes.py",
+      "expected": "BD51D32B36EACF1A9BD912C808A3955467CF7FE7C57F704F38562BD10E2905DF",
+      "actual": "65163b85dac9ccea61f95913f7855d2a42e0a2b4ed5e71937f11f19fb4e14a7e",
+      "status": "different"
+    },
+    {
+      "manifest": "docs/evidence/cross-studio-20261219/manifest.json",
+      "category": "artifactSha256",
+      "path": "ops/verification/test_audit_cross_studio_hashes.py",
+      "expected": "576C5361E1AB97F6502C2BF5F4881749CC2E6285B7BF38910B7EF4E50B24CB19",
+      "actual": "576c5361e1ab97f6502c2bf5f4881749cc2e6285b7bf38910b7ef4e50b24cb19",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/paper-domain-gaps-20261218/manifest.json",
+      "category": "logs",
+      "path": ".local/paper-domain-gaps-regression.log",
+      "expected": "844f2cfa1bba1d18a420e862a91916ec6f373fc4afde278a9cc6b8563698a32f",
+      "actual": "844f2cfa1bba1d18a420e862a91916ec6f373fc4afde278a9cc6b8563698a32f",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/paper-domain-gaps-20261218/manifest.json",
+      "category": "logs",
+      "path": ".local/paper-domain-gaps-focused.log",
+      "expected": "ecc633e13b350d96d33443e0e0fedad4d8cdfd92a6cd0d9e537573d63ff9cd4c",
+      "actual": "ecc633e13b350d96d33443e0e0fedad4d8cdfd92a6cd0d9e537573d63ff9cd4c",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/paper-domain-gaps-20261218/manifest.json",
+      "category": "logs",
+      "path": ".local/paper-domain-gaps-graphify.log",
+      "expected": "13c7ad98a33a6d8a21d54dc6363cfdd510cc00bdc70c6b543e420b20f021765c",
+      "actual": "13c7ad98a33a6d8a21d54dc6363cfdd510cc00bdc70c6b543e420b20f021765c",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/paper-domain-gaps-20261218/manifest.json",
+      "category": "logs",
+      "path": ".local/paper-export-callers.log",
+      "expected": "0735ff1de79045cf437eb16fe3762114ec39ac1e9294010b5074284f4cf71bb5",
+      "actual": "0735ff1de79045cf437eb16fe3762114ec39ac1e9294010b5074284f4cf71bb5",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/paper-domain-gaps-20261218/manifest.json",
+      "category": "samples",
+      "path": ".local/paper-label-sample.pdf",
+      "expected": "2c64075f0027774526d670fb13e58d3adae0981f4cc5a8f3938b18731fb68a08",
+      "actual": "2c64075f0027774526d670fb13e58d3adae0981f4cc5a8f3938b18731fb68a08",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/paper-domain-gaps-20261218/manifest.json",
+      "category": "samples",
+      "path": ".local/paper-label-sample.zip",
+      "expected": "36a64f8fe980bea91864703e99d6068a51fac3a4776cd04653d13a87c399c382",
+      "actual": "36a64f8fe980bea91864703e99d6068a51fac3a4776cd04653d13a87c399c382",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/paper-domain-gaps-20261218/manifest.json",
+      "category": "samples",
+      "path": ".local/paper-label-sample.png",
+      "expected": "7ccf221fa86b3bf9b9749744e3be67d9ee7cba8cfec560b717ddca44cd9e521a",
+      "actual": "7ccf221fa86b3bf9b9749744e3be67d9ee7cba8cfec560b717ddca44cd9e521a",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/paper-domain-gaps-20261218/manifest.json",
+      "category": "sourceSha256",
+      "path": "backend/src/main/java/com/makerverse/paper/PaperDesignDerivation.java",
+      "expected": "3c7a58e326ed9e81af63836f56997c99f83554b16cca3d92483ef44a3acda7f4",
+      "actual": "3c7a58e326ed9e81af63836f56997c99f83554b16cca3d92483ef44a3acda7f4",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/paper-domain-gaps-20261218/manifest.json",
+      "category": "sourceSha256",
+      "path": "backend/src/main/java/com/makerverse/paper/PaperPdfExport.java",
+      "expected": "b7fbb072e48480673743a4025e6279c825f0bb56a9ecdb734edb2d1333e0d677",
+      "actual": "b7fbb072e48480673743a4025e6279c825f0bb56a9ecdb734edb2d1333e0d677",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/paper-domain-gaps-20261218/manifest.json",
+      "category": "sourceSha256",
+      "path": "backend/src/main/java/com/makerverse/paper/PaperSvgZipExport.java",
+      "expected": "b2ef085ce088daf380a2280b22b2fb6ea1440d400c9ed127f5dfdd60bc446b80",
+      "actual": "b2ef085ce088daf380a2280b22b2fb6ea1440d400c9ed127f5dfdd60bc446b80",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/paper-domain-gaps-20261218/manifest.json",
+      "category": "sourceSha256",
+      "path": "backend/src/test/java/com/makerverse/paper/PaperDesignDerivationTest.java",
+      "expected": "4a9aecef04c847eecca7bb85b17840b7a21a230cd8da646f5ce3e52c28afde97",
+      "actual": "4a9aecef04c847eecca7bb85b17840b7a21a230cd8da646f5ce3e52c28afde97",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/paper-domain-gaps-20261218/manifest.json",
+      "category": "sourceSha256",
+      "path": "backend/src/test/java/com/makerverse/paper/PaperPdfExportTest.java",
+      "expected": "8c8df53b9cbb73877b18053c12d9425be251348130be5066af351a9243ecdeb1",
+      "actual": "8c8df53b9cbb73877b18053c12d9425be251348130be5066af351a9243ecdeb1",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/paper-domain-gaps-20261218/manifest.json",
+      "category": "sourceSha256",
+      "path": "backend/src/test/java/com/makerverse/paper/PaperSvgZipExportTest.java",
+      "expected": "a46aa92e6f3edb45c4459d5b0dfd30d353a89adcf777b19ccdd2c0fbb548cf2d",
+      "actual": "a46aa92e6f3edb45c4459d5b0dfd30d353a89adcf777b19ccdd2c0fbb548cf2d",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/paper-domain-gaps-20261218/manifest.json",
+      "category": "previousManifest",
+      "path": "docs/evidence/paper-final-20261218/manifest.json",
+      "expected": "8ae7e1c5a8030629289f465a83e1534fdc190b97deec17f5647bca7873f8208c",
+      "actual": "8ae7e1c5a8030629289f465a83e1534fdc190b97deec17f5647bca7873f8208c",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/paper-final-20261218/manifest.json",
+      "category": "logs",
+      "path": ".local/paper-final-regression.log",
+      "expected": "413443f2d4ac472b72cab4c5eb2cd7b93ea7b12620a6de5ba59db8454aa42f18",
+      "actual": "413443f2d4ac472b72cab4c5eb2cd7b93ea7b12620a6de5ba59db8454aa42f18",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/paper-final-20261218/manifest.json",
+      "category": "logs",
+      "path": ".local/paper-final-frontend.log",
+      "expected": "d27675ea257ad8565a0d941976759f92b4f883dd5d0e01f619e5de263a6a8902",
+      "actual": "d27675ea257ad8565a0d941976759f92b4f883dd5d0e01f619e5de263a6a8902",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/paper-final-20261218/manifest.json",
+      "category": "logs",
+      "path": ".local/paper-final-focused.log",
+      "expected": "801baa013e1b3f88a0227503d4fc713f8f88eebd7c2e89ad13d80aed867e4e12",
+      "actual": "801baa013e1b3f88a0227503d4fc713f8f88eebd7c2e89ad13d80aed867e4e12",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/paper-final-20261218/manifest.json",
+      "category": "logs",
+      "path": ".local/paper-campaign-regression.log",
+      "expected": "709795951b04b8279a345af200d4fef79bab06f6b137e3c9ddaa859e3d38a8aa",
+      "actual": "709795951b04b8279a345af200d4fef79bab06f6b137e3c9ddaa859e3d38a8aa",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/paper-final-20261218/manifest.json",
+      "category": "inspectedSourceSha256",
+      "path": "backend/src/main/java/com/makerverse/paper/PaperAssemblyInstructions.java",
+      "expected": "c15340f3f42186662fa4d8353e6e27cf0533822f55fba7cc2f99f30b806228d2",
+      "actual": "c15340f3f42186662fa4d8353e6e27cf0533822f55fba7cc2f99f30b806228d2",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/paper-final-20261218/manifest.json",
+      "category": "inspectedSourceSha256",
+      "path": "backend/src/main/java/com/makerverse/paper/PaperDesignDerivation.java",
+      "expected": "ffe1a41bc28c7dd60ef70c579205ea1c4daf016a0c66fda560ceca05c6705752",
+      "actual": "3c7a58e326ed9e81af63836f56997c99f83554b16cca3d92483ef44a3acda7f4",
+      "status": "different"
+    },
+    {
+      "manifest": "docs/evidence/paper-final-20261218/manifest.json",
+      "category": "inspectedSourceSha256",
+      "path": "backend/src/main/java/com/makerverse/paper/PaperNetGenerator.java",
+      "expected": "8b203aba1ea4d404b00b14b47a8dbc4fe1d27a5e91a4297dc55d6d2b7ed5c136",
+      "actual": "8b203aba1ea4d404b00b14b47a8dbc4fe1d27a5e91a4297dc55d6d2b7ed5c136",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/paper-final-20261218/manifest.json",
+      "category": "inspectedSourceSha256",
+      "path": "backend/src/main/java/com/makerverse/paper/PaperNetMarkings.java",
+      "expected": "d6da9fbbaed884bec9fae7bba2ddaac2f6a4aeffe18a8b059254e2bccf383969",
+      "actual": "d6da9fbbaed884bec9fae7bba2ddaac2f6a4aeffe18a8b059254e2bccf383969",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/paper-final-20261218/manifest.json",
+      "category": "inspectedSourceSha256",
+      "path": "backend/src/main/java/com/makerverse/paper/PaperNetMeasurements.java",
+      "expected": "d109e0c29854ebfd1104ecb17ce5a52d34b4c0f2a58e317422230dee827c561b",
+      "actual": "d109e0c29854ebfd1104ecb17ce5a52d34b4c0f2a58e317422230dee827c561b",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/paper-final-20261218/manifest.json",
+      "category": "inspectedSourceSha256",
+      "path": "backend/src/main/java/com/makerverse/paper/PaperPdfExport.java",
+      "expected": "90ee8759eae0f29ba99a3f5699ca475a91d739341ccb910988ccab8c7e263e0c",
+      "actual": "b7fbb072e48480673743a4025e6279c825f0bb56a9ecdb734edb2d1333e0d677",
+      "status": "different"
+    },
+    {
+      "manifest": "docs/evidence/paper-final-20261218/manifest.json",
+      "category": "inspectedSourceSha256",
+      "path": "backend/src/main/java/com/makerverse/paper/PaperSheetLayout.java",
+      "expected": "ae5c57dac84aaef0bfef8f7e7c77fda7164a2e27b0e26d917b70e153b558bd9e",
+      "actual": "ae5c57dac84aaef0bfef8f7e7c77fda7164a2e27b0e26d917b70e153b558bd9e",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/paper-final-20261218/manifest.json",
+      "category": "inspectedSourceSha256",
+      "path": "backend/src/main/java/com/makerverse/paper/PaperSolidGenerator.java",
+      "expected": "fca59e96429ba5b662bfba00039df2e1cca2caa63df449e114d71e94dc952b43",
+      "actual": "fca59e96429ba5b662bfba00039df2e1cca2caa63df449e114d71e94dc952b43",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/paper-final-20261218/manifest.json",
+      "category": "inspectedSourceSha256",
+      "path": "backend/src/main/java/com/makerverse/paper/PaperSvgZipExport.java",
+      "expected": "261f926a7283d5caccd9198c3cc3d8691a322efcaf8098ca0f802db3275fde24",
+      "actual": "b2ef085ce088daf380a2280b22b2fb6ea1440d400c9ed127f5dfdd60bc446b80",
+      "status": "different"
+    },
+    {
+      "manifest": "docs/evidence/paper-final-20261218/manifest.json",
+      "category": "inspectedSourceSha256",
+      "path": "backend/src/main/java/com/makerverse/platform/projects/PaperCanonicalizer.java",
+      "expected": "cd0c50365bc9cba9027375cdaa06d1ddf54ebf00a64c4a3c82dc56071d9ae527",
+      "actual": "cd0c50365bc9cba9027375cdaa06d1ddf54ebf00a64c4a3c82dc56071d9ae527",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/paper-final-20261218/manifest.json",
+      "category": "inspectedSourceSha256",
+      "path": "backend/src/main/java/com/makerverse/platform/projects/PaperPrintableArea.java",
+      "expected": "b540e69a7c217657bffd5c7e4a3cdc68a270e18d0133df923643e4b6c14088d9",
+      "actual": "b540e69a7c217657bffd5c7e4a3cdc68a270e18d0133df923643e4b6c14088d9",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/paper-final-20261218/manifest.json",
+      "category": "inspectedSourceSha256",
+      "path": "backend/src/main/java/com/makerverse/platform/projects/PaperProjectController.java",
+      "expected": "bed3e22ce40a963738852ec84ecc316a951ba74ea9162920ae9824a5898b678f",
+      "actual": "bed3e22ce40a963738852ec84ecc316a951ba74ea9162920ae9824a5898b678f",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/paper-final-20261218/manifest.json",
+      "category": "inspectedSourceSha256",
+      "path": "backend/src/main/java/com/makerverse/platform/projects/PaperProjectIntegrationConfiguration.java",
+      "expected": "647dfea176c7a812d4e2f324c2fcc6efb06dede7a3c2e471422710eb0b3fed0e",
+      "actual": "647dfea176c7a812d4e2f324c2fcc6efb06dede7a3c2e471422710eb0b3fed0e",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/paper-final-20261218/manifest.json",
+      "category": "inspectedSourceSha256",
+      "path": "backend/src/main/java/com/makerverse/platform/projects/PaperProjectPersistence.java",
+      "expected": "0386d3ba3473388a16cd68a352a7fe185fa9821ea895668a7320d55d3e0a549f",
+      "actual": "0386d3ba3473388a16cd68a352a7fe185fa9821ea895668a7320d55d3e0a549f",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/paper-final-20261218/manifest.json",
+      "category": "inspectedSourceSha256",
+      "path": "backend/src/test/java/com/makerverse/paper/PaperAssemblyInstructionsTest.java",
+      "expected": "fbaf7fd8d99d0ec35b3eb5f72354c38877e269ae16c2201452c3851e62e3e89c",
+      "actual": "fbaf7fd8d99d0ec35b3eb5f72354c38877e269ae16c2201452c3851e62e3e89c",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/paper-final-20261218/manifest.json",
+      "category": "inspectedSourceSha256",
+      "path": "backend/src/test/java/com/makerverse/paper/PaperDesignDerivationTest.java",
+      "expected": "16b084aec403fd3acefc3946bf12b0b17de2817d9eba3d95bfae2b88a7423b0c",
+      "actual": "4a9aecef04c847eecca7bb85b17840b7a21a230cd8da646f5ce3e52c28afde97",
+      "status": "different"
+    },
+    {
+      "manifest": "docs/evidence/paper-final-20261218/manifest.json",
+      "category": "inspectedSourceSha256",
+      "path": "backend/src/test/java/com/makerverse/paper/PaperLocalWorkloadTest.java",
+      "expected": "7fcb2226793b0f5e0901d4ef403a485919ade47f4b07b0d954e05cc999bf0268",
+      "actual": "7fcb2226793b0f5e0901d4ef403a485919ade47f4b07b0d954e05cc999bf0268",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/paper-final-20261218/manifest.json",
+      "category": "inspectedSourceSha256",
+      "path": "backend/src/test/java/com/makerverse/paper/PaperNetGeneratorTest.java",
+      "expected": "7c0399c1c130ac10342188648201a3e804da4758604f803b03dfc00227751b79",
+      "actual": "7c0399c1c130ac10342188648201a3e804da4758604f803b03dfc00227751b79",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/paper-final-20261218/manifest.json",
+      "category": "inspectedSourceSha256",
+      "path": "backend/src/test/java/com/makerverse/paper/PaperNetMarkingsTest.java",
+      "expected": "711c3b7da73affcc6ab9ce44fdac2ed771fd986f6ec671388bcb51b73c5e4f20",
+      "actual": "711c3b7da73affcc6ab9ce44fdac2ed771fd986f6ec671388bcb51b73c5e4f20",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/paper-final-20261218/manifest.json",
+      "category": "inspectedSourceSha256",
+      "path": "backend/src/test/java/com/makerverse/paper/PaperNetMeasurementsTest.java",
+      "expected": "8e639475ac865a7b05db8e34d1bcbe1d76c73bb0cb912448dd08810da95fcf53",
+      "actual": "8e639475ac865a7b05db8e34d1bcbe1d76c73bb0cb912448dd08810da95fcf53",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/paper-final-20261218/manifest.json",
+      "category": "inspectedSourceSha256",
+      "path": "backend/src/test/java/com/makerverse/paper/PaperPdfExportTest.java",
+      "expected": "a9a3baa06e6002f5258aeddc8f6d9ffd327727d68697aa059efc21e6dfa966e7",
+      "actual": "8c8df53b9cbb73877b18053c12d9425be251348130be5066af351a9243ecdeb1",
+      "status": "different"
+    },
+    {
+      "manifest": "docs/evidence/paper-final-20261218/manifest.json",
+      "category": "inspectedSourceSha256",
+      "path": "backend/src/test/java/com/makerverse/paper/PaperSheetLayoutTest.java",
+      "expected": "f2ebf4d38d3c381ad439e9f4669b605539f5d1d36e77fe53bf3c9aec44acef42",
+      "actual": "f2ebf4d38d3c381ad439e9f4669b605539f5d1d36e77fe53bf3c9aec44acef42",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/paper-final-20261218/manifest.json",
+      "category": "inspectedSourceSha256",
+      "path": "backend/src/test/java/com/makerverse/paper/PaperSolidGeneratorTest.java",
+      "expected": "9eafa9a7b341d2da41e2c081fe6d12a867b9d93201cfab341e266d2c73708a80",
+      "actual": "9eafa9a7b341d2da41e2c081fe6d12a867b9d93201cfab341e266d2c73708a80",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/paper-final-20261218/manifest.json",
+      "category": "inspectedSourceSha256",
+      "path": "backend/src/test/java/com/makerverse/paper/PaperSvgZipExportTest.java",
+      "expected": "13523f31b286593b2a0673d918709e280a6a1d0c8b67e408c27fd31ec07a4191",
+      "actual": "a46aa92e6f3edb45c4459d5b0dfd30d353a89adcf777b19ccdd2c0fbb548cf2d",
+      "status": "different"
+    },
+    {
+      "manifest": "docs/evidence/paper-final-20261218/manifest.json",
+      "category": "inspectedSourceSha256",
+      "path": "backend/src/test/java/com/makerverse/platform/projects/PaperCanonicalizerTest.java",
+      "expected": "61e1e2387d30710edcda828c43b707a689ce09f3f3cdd50a4375cd6480faf23d",
+      "actual": "61e1e2387d30710edcda828c43b707a689ce09f3f3cdd50a4375cd6480faf23d",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/paper-final-20261218/manifest.json",
+      "category": "inspectedSourceSha256",
+      "path": "backend/src/test/java/com/makerverse/platform/projects/PaperProjectControllerFeatureFlagTest.java",
+      "expected": "7201038dc382ca4343d97b862379ae90b1a97eb784e0e3a9b29d86b9fec3ebe6",
+      "actual": "7201038dc382ca4343d97b862379ae90b1a97eb784e0e3a9b29d86b9fec3ebe6",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/paper-final-20261218/manifest.json",
+      "category": "inspectedSourceSha256",
+      "path": "backend/src/test/java/com/makerverse/platform/projects/PaperProjectHttpPostgresIntegrationTest.java",
+      "expected": "d799a584a954887129f96e69b91431ed9cd34abe6ea87a3fd40d3956d1daae2d",
+      "actual": "d799a584a954887129f96e69b91431ed9cd34abe6ea87a3fd40d3956d1daae2d",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/paper-final-20261218/manifest.json",
+      "category": "inspectedSourceSha256",
+      "path": "backend/src/test/java/com/makerverse/platform/projects/PaperProjectPersistencePostgresIntegrationTest.java",
+      "expected": "3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+      "actual": "3ea286d269388dca487c4ba22e465ebf9cc4f7d93dc600830108db1991cda4bd",
+      "status": "different"
+    },
+    {
+      "manifest": "docs/evidence/paper-final-20261218/manifest.json",
+      "category": "inspectedSourceSha256",
+      "path": "backend/src/test/java/com/makerverse/platform/projects/PaperRawInputFingerprintTest.java",
+      "expected": "7110d4da9114e38b136135594d88b7dd65f281e6537e2532ff2621db51114298",
+      "actual": "7110d4da9114e38b136135594d88b7dd65f281e6537e2532ff2621db51114298",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/paper-final-20261218/manifest.json",
+      "category": "inspectedSourceSha256",
+      "path": "backend/src/test/java/com/makerverse/platform/projects/PaperSaveContractTest.java",
+      "expected": "b4b648a00ae79be5c853bec8ef99dc0d95fa89915c4eff82ab4acb3c75ad2a83",
+      "actual": "b4b648a00ae79be5c853bec8ef99dc0d95fa89915c4eff82ab4acb3c75ad2a83",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/paper-final-20261218/manifest.json",
+      "category": "inspectedSourceSha256",
+      "path": "frontend/tests/paper-disposable-api.spec.ts",
+      "expected": "4769c907a052bf2429f8df926e892b1ab502b025d16248799edfaa4db1917085",
+      "actual": "4769c907a052bf2429f8df926e892b1ab502b025d16248799edfaa4db1917085",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign/dashboard-desktop.png",
+      "expected": "46A6116C42D97EC000093C7997EB30506765E14F2722012E478E1F3069577EAB",
+      "actual": "46a6116c42d97ec000093c7997eb30506765e14f2722012e478e1f3069577eab",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign/dashboard-small.png",
+      "expected": "1C5469AA046109D5D1F13E8A74C823BFA11AF1CA4F3B13CF0AB1CF160A35464E",
+      "actual": "1c5469aa046109d5d1f13e8a74c823bfa11af1ca4f3b13cf0ab1cf160a35464e",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign/create-project-small.png",
+      "expected": "C8A9F17C53D0FDFEBFFA63E80DBE8FA6AE7218B7926736FC1A3DF6E49AD8A5C0",
+      "actual": "c8a9f17c53d0fdfebffa63e80dbe8fa6ae7218b7926736fc1a3df6e49ad8a5c0",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign/paper-workspace-desktop.png",
+      "expected": "45F3CB19EBF8ABEBB273C5D713B4BE33D9EB47065466BC166703CDF4AAB8D9D6",
+      "actual": "45f3cb19ebf8abebb273c5d713b4be33d9eb47065466bc166703cdf4aab8d9d6",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign/book-workspace-desktop.png",
+      "expected": "B8C0457F0E4FAF36DD39D07D933FE064FCF900C9E3FBF1E330395EB36EADE96B",
+      "actual": "b8c0457f0e4faf36dd39d07d933fe064fcf900c9e3fbf1e330395eb36eade96b",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign/brick-workspace-tablet.png",
+      "expected": "14BCAC7474800DFCC807DA81CE9022DA26F97BCB45519D9A140CECDC2A304063",
+      "actual": "14bcac7474800dfcc807da81ce9022da26f97bcb45519d9a140cecdc2a304063",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign/brick-workspace-small.png",
+      "expected": "B18F4A8F63F7CD76A467BE86171E63308403B9EC2DCC58CE303F62E594B6AD02",
+      "actual": "b18f4a8f63f7cd76a467be86171e63308403b9ec2dcc58ce303f62e594b6ad02",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign/book-calculation-390.png",
+      "expected": "E35EF2FE48CC6B1BAC31381B93987DD2610D2BC6017F0008C84EE2EC433F23C1",
+      "actual": "e35ef2fe48cc6b1bac31381b93987dd2610d2bc6017f0008c84ee2ec433f23c1",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign/book-calculation-900.png",
+      "expected": "6BD74348E9E866DF393024544B9CF4AA0C9AC785E4C903422504BECD8CCF9272",
+      "actual": "6bd74348e9e866df393024544b9cf4aa0c9ac785e4c903422504becd8ccf9272",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign/book-calculation-results.png",
+      "expected": "B9736726773429AD555719E6F3724E716F102D63DD69AC7A2AA95B5200870BB8",
+      "actual": "b9736726773429ad555719e6f3724e716f102d63dd69ac7a2aa95b5200870bb8",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign/brick-revision-history.png",
+      "expected": "3D9C05B4873C341E5432414E75AF40AEB1B1892CF82FEC37E3F7EADD3D8DA70E",
+      "actual": "3d9c05b4873c341e5432414e75af40aeb1b1892cf82fec37e3f7eadd3d8da70e",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign/project-list-page-2.png",
+      "expected": "3E6A40401EA557B615D092FAD282176954A7EFC64CB0B3870FF35B26C24ACE5C",
+      "actual": "3e6a40401ea557b615d092fad282176954a7efc64cb0b3870ff35b26c24ace5c",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign/project-detail.png",
+      "expected": "68994A288128C6000ACB857FFEDA6653E0EAC571D834DA8FEC38DEB0989BD4A4",
+      "actual": "68994a288128c6000acb857ffeda6653e0eac571d834da8fec38deb0989bd4a4",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign/project-rename-mobile.png",
+      "expected": "71DA85092D15975860D1F3ABBC4DD412FD7477F7AFCD6CB9CB8912B546EF396B",
+      "actual": "71da85092d15975860d1f3abbc4dd412fd7477f7afcd6cb9cb8912b546ef396b",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign/project-rename-conflict.png",
+      "expected": "385DA422B3E9AD1B6FFFDB72E65DC501CEDB36632EFDEE1E9DD83B1A4C2D2243",
+      "actual": "385da422b3e9ad1b6fffdb72e65dc501cedb36632efdee1e9dd83b1a4c2d2243",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/dashboard-1440.png",
+      "expected": "2BB13D05562D1952ADA4CB4A2D2711442B684C85D1FF734388CE66951EAA389F",
+      "actual": "2bb13d05562d1952ada4cb4a2d2711442b684c85d1ff734388ce66951eaa389f",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/dashboard-900.png",
+      "expected": "81029120C7BD9F90EFE58CFE9C8FEF416A1CBD04E187B05836CDB894BE1511A7",
+      "actual": "81029120c7bd9f90efe58cfe9c8fef416a1cbd04e187b05836cdb894be1511a7",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/dashboard-390.png",
+      "expected": "410DAB03FB6D5C7223B41B5C0D0E5DCDA8638ABD399DDEE0746AA1E2C8DE99EE",
+      "actual": "410dab03fb6d5c7223b41b5c0d0e5dcda8638abd399ddee0746aa1e2c8de99ee",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/new-project-1440.png",
+      "expected": "B7E835C17FACF73428E313BA531B7290B73CD5D3B71A6DDB71B3B91EB9E93783",
+      "actual": "b7e835c17facf73428e313ba531b7290b73cd5d3b71a6ddb71b3b91eb9e93783",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/new-project-900.png",
+      "expected": "15294F5E9A28C1C6F9A3564C20AB67A2B2D46675911E204BF5EB09B00EA30367",
+      "actual": "15294f5e9a28c1c6f9a3564c20ab67a2b2d46675911e204bf5eb09b00ea30367",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/new-project-390.png",
+      "expected": "D0051F23AF1F383A9792EAE37028D0894924D04F5407CBFD924B545E9CD8DA0C",
+      "actual": "d0051f23af1f383a9792eae37028d0894924d04f5407cbfd924b545e9cd8da0c",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/auth-1440.png",
+      "expected": "52AB21E0D40A43DFCC444102DB651CCBDBA10BE25F8F196A33E28F903A417872",
+      "actual": "52ab21e0d40a43dfcc444102db651ccbdba10be25f8f196a33e28f903a417872",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/auth-900.png",
+      "expected": "CB9E9FE547952F95660100BC326F9538DA4451697FF6ADC751B9046468BE7F14",
+      "actual": "cb9e9fe547952f95660100bc326f9538da4451697ff6adc751b9046468be7f14",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/auth-390.png",
+      "expected": "6E21E305BDFC6FCE42C82EF5FB99109CFA6C37D4BE8D5B56E1658278FE9000B2",
+      "actual": "6e21e305bdfc6fce42c82ef5fb99109cfa6c37d4be8d5b56e1658278fe9000b2",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/book-entry-1440.png",
+      "expected": "30B0A6293FFDB72328FE0A37706908F6814BD5BF3DDE0622164BCD3E75F75DC8",
+      "actual": "30b0a6293ffdb72328fe0a37706908f6814bd5bf3dde0622164bcd3e75f75dc8",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/book-entry-900.png",
+      "expected": "C77EA0EC26E33C327C67CC7D690B9260219C086DC4CFAF5064ADC0B766474E60",
+      "actual": "c77ea0ec26e33c327c67cc7d690b9260219c086dc4cfaf5064adc0b766474e60",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/book-entry-390.png",
+      "expected": "58F0C6F2392E22214A302CA73FEFD72A5ED91554AD64DDD9DD6F29642D6323B2",
+      "actual": "58f0c6f2392e22214a302ca73fefd72a5ed91554ad64ddd9dd6f29642d6323b2",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/brick-entry-1440.png",
+      "expected": "4AE21A94DD1BE1623E7C25C2BA94CAE21302C6AE2101AB3829DA1CDDA98EB4A1",
+      "actual": "4ae21a94dd1be1623e7c25c2ba94cae21302c6ae2101ab3829da1cdda98eb4a1",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/brick-entry-900.png",
+      "expected": "36950318E8DD27DD1AFBE37D14D4D834AA244E20BECF9CAD050AA0B6EBC61906",
+      "actual": "36950318e8dd27dd1afbe37d14d4d834aa244e20becf9cad050aa0b6ebc61906",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/brick-entry-390.png",
+      "expected": "E8FEA29A4B43DD80A2464204F727D10E81AA85781FCB8885D7072A14FBC598E8",
+      "actual": "e8fea29a4b43dd80a2464204f727d10e81aa85781fcb8885d7072a14fbc598e8",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/paper-workspace-1440.png",
+      "expected": "45F3CB19EBF8ABEBB273C5D713B4BE33D9EB47065466BC166703CDF4AAB8D9D6",
+      "actual": "45f3cb19ebf8abebb273c5d713b4be33d9eb47065466bc166703cdf4aab8d9d6",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/paper-workspace-900.png",
+      "expected": "7B81909852A259B4F2EFBBC54205E61B82AF5C995B5F659E1E5DDB840697D5EB",
+      "actual": "7b81909852a259b4f2efbbc54205e61b82af5c995b5f659e1e5ddb840697d5eb",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/paper-workspace-390.png",
+      "expected": "A65EB36B9383D5F540E1658C1D88D80A0D85FAC8DF3F5BF5AB02CD9A7D8E67B6",
+      "actual": "a65eb36b9383d5f540e1658c1d88d80a0d85fac8df3f5bf5ab02cd9a7d8e67b6",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/paper-materials-1440.png",
+      "expected": "3CAA5857EECD0E02066A9AE9B1A26E69AC866D13C858F25CA6C1CCBF77BE9BA9",
+      "actual": "3caa5857eecd0e02066a9ae9b1a26e69ac866d13c858f25ca6c1ccbf77be9ba9",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/paper-materials-900.png",
+      "expected": "B05FBF5B831DC742DEE1438479B4CCA1361E7FC0BC572E793C1B0250AE5AC576",
+      "actual": "b05fbf5b831dc742dee1438479b4cca1361e7fc0bc572e793c1b0250ae5ac576",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/paper-materials-390.png",
+      "expected": "54D0D27C44C1AE35C8D807B69B6932CB3E392D084A61299F09DE931522BCD1C0",
+      "actual": "54d0d27c44c1ae35c8d807b69b6932cb3e392d084a61299f09de931522bcd1c0",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/paper-validation-1440.png",
+      "expected": "565A69F7F77B10F345D17C66794694885DF22862EC97ABA50FBDF2054664B01E",
+      "actual": "565a69f7f77b10f345d17c66794694885df22862ec97aba50fbdf2054664b01e",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/paper-validation-900.png",
+      "expected": "83974094C8CB0880E3D28B8ABA7809334754C3D6B97DBAF669E744CC547962CA",
+      "actual": "83974094c8cb0880e3d28b8aba7809334754c3d6b97dbaf669e744cc547962ca",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/paper-validation-390.png",
+      "expected": "7B38E1EF21B95D55B28B44C1B47042FB45E84BEA8AE10D325EBAEBBA7A5629EF",
+      "actual": "7b38e1ef21b95d55b28b44c1b47042fb45e84bea8ae10d325ebaebba7a5629ef",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/paper-instructions-1440.png",
+      "expected": "CB739D4FE98F01A23AAE3541C138ED65335AFC82FA9F0993DEBC5C4A6223A2A3",
+      "actual": "cb739d4fe98f01a23aae3541c138ed65335afc82fa9f0993debc5c4a6223a2a3",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/paper-instructions-900.png",
+      "expected": "E51AB1B633CD9861C5BDFC9DBF9EE8393FE5BE0C2A6873A0BF98A732B151527D",
+      "actual": "e51ab1b633cd9861c5bdfc9dbf9ee8393fe5be0c2a6873a0bf98a732b151527d",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/paper-instructions-390.png",
+      "expected": "84EC565F7606EEF8B63C1C620279E38DA869D58274272607079A75F8F2D0BFAE",
+      "actual": "84ec565f7606eef8b63c1c620279e38da869d58274272607079a75f8f2d0bfae",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/paper-export-1440.png",
+      "expected": "02E56C323D261775B418D51E44AD7B26799D7F3DF2EB7E550529A0161CDCBD8A",
+      "actual": "02e56c323d261775b418d51e44ad7b26799d7f3df2eb7e550529a0161cdcbd8a",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/paper-export-900.png",
+      "expected": "E08AFC97383634CD79A72F3101273CF51A856A655991CF2C323B06A737CAA882",
+      "actual": "e08afc97383634cd79a72f3101273cf51a856a655991cf2c323b06a737caa882",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/paper-export-390.png",
+      "expected": "0884661E3B2E4D33073923981C138FE529AA7070D6A28603857D125A48A1EBB3",
+      "actual": "0884661e3b2e4d33073923981c138fe529aa7070d6a28603857d125a48a1ebb3",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/book-workspace-1440.png",
+      "expected": "70925B17D45F0B8A3DB9E0E50E106F21CAAFD6773E1BC57D42F2C557C16C9CA7",
+      "actual": "70925b17d45f0b8a3db9e0e50e106f21caafd6773e1bc57d42f2c557c16c9ca7",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/book-workspace-900.png",
+      "expected": "B47281EE67CCFE5F6C615CE6AEE71C15FE6ED51F43C8EDAC4A7DD82B9B426D62",
+      "actual": "b47281ee67ccfe5f6c615ce6aee71c15fe6ed51f43c8edac4a7dd82b9b426d62",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/book-workspace-390.png",
+      "expected": "3AEFF2583F2C68DA69AFBC57ED1181C1092D0E7D5422A5ECA3B76FCBB0546A22",
+      "actual": "3aeff2583f2c68da69afbc57ed1181c1092d0e7d5422a5eca3b76fcbb0546a22",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/book-materials-1440.png",
+      "expected": "95E6D2E3ADC375447404F77FA657C5C322F2AAE45EE69C923458F620E30CEBF2",
+      "actual": "95e6d2e3adc375447404f77fa657c5c322f2aae45ee69c923458f620e30cebf2",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/book-materials-900.png",
+      "expected": "49E62EE26E3EA3943BB88EBD523A5629C543DF3639297CCB711B7F08EB762D65",
+      "actual": "49e62ee26e3ea3943bb88ebd523a5629c543df3639297ccb711b7f08eb762d65",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/book-materials-390.png",
+      "expected": "65609007BF69E6F0CDDACA13F0839996873C2B759E5C24694B3E13D11F5E3A7A",
+      "actual": "65609007bf69e6f0cddaca13f0839996873c2b759e5c24694b3e13d11f5e3a7a",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/book-validation-1440.png",
+      "expected": "72ABC31093CAB584002EEDD23EB3B9C651227626BE9A3D63A47BB5CF9CC57ADF",
+      "actual": "72abc31093cab584002eedd23eb3b9c651227626be9a3d63a47bb5cf9cc57adf",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/book-validation-900.png",
+      "expected": "39FE127E4CB86D1EA88521A922CBC63F44622A30E996C2C277569D201CF13F5C",
+      "actual": "39fe127e4cb86d1ea88521a922cbc63f44622a30e996c2c277569d201cf13f5c",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/book-validation-390.png",
+      "expected": "92E818DAE6B9F28AFC36696B4B2A4B5B7F90A99A95E1DA336AEA58F1D68C74F5",
+      "actual": "92e818dae6b9f28afc36696b4b2a4b5b7f90a99a95e1da336aea58f1d68c74f5",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/book-instructions-1440.png",
+      "expected": "CA76D6AB6D00EBFA46C9FF292707026F901044C0D3B0C2189E666CA194100AC8",
+      "actual": "ca76d6ab6d00ebfa46c9ff292707026f901044c0d3b0c2189e666ca194100ac8",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/book-instructions-900.png",
+      "expected": "98FCFDC7BA005079334F4187DCE5B3BDD253B36880B0A712D36F20A32B303EAF",
+      "actual": "98fcfdc7ba005079334f4187dce5b3bdd253b36880b0a712d36f20a32b303eaf",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/book-instructions-390.png",
+      "expected": "F67304751BEF6A17123966E3D0D6CBF0C084DC1D3AF9F792E33AFD88227C92C5",
+      "actual": "f67304751bef6a17123966e3d0d6cbf0c084dc1d3af9f792e33afd88227c92c5",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/book-export-1440.png",
+      "expected": "3DCF128B1F38C24BA212F0E16035183E00040F7F71F3A61ACC837AEB098EBBF0",
+      "actual": "3dcf128b1f38c24ba212f0e16035183e00040f7f71f3a61acc837aeb098ebbf0",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/book-export-900.png",
+      "expected": "E7E52C14D3105A451F32852CE65232F38BA6FE3DF559A26AACED7EF6E7CC1BD0",
+      "actual": "e7e52c14d3105a451f32852ce65232f38ba6fe3df559a26aaced7ef6e7cc1bd0",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/book-export-390.png",
+      "expected": "42F1E7EF04C3E30527ADFC6C4C66FAAA85C903CB57EF17D20523561966F2C670",
+      "actual": "42f1e7ef04c3e30527adfc6c4c66faaa85c903cb57ef17d20523561966f2c670",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/brick-workspace-1440.png",
+      "expected": "54D51F097759F1BEFBBE1DE41C7674F3D52626962158791B6635A38014EFF161",
+      "actual": "54d51f097759f1befbbe1de41c7674f3d52626962158791b6635a38014eff161",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/brick-workspace-900.png",
+      "expected": "D2C6D1396891930BAB41865E4CC6FF4329EB21AE10812615963B32F0E4A0FED4",
+      "actual": "d2c6d1396891930bab41865e4cc6ff4329eb21ae10812615963b32f0e4a0fed4",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/brick-workspace-390.png",
+      "expected": "E549B5DFE906888D4C3847745A9227D66D7F1FB49318F0A6BE0DBEC8B9396C1A",
+      "actual": "e549b5dfe906888d4c3847745a9227d66d7f1fb49318f0a6be0dbec8b9396c1a",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/brick-materials-1440.png",
+      "expected": "0D0D2078FEEA2A2DE3654F1EDF62FDB314C70F6022CCD7CC68E7A86DEF135EFB",
+      "actual": "0d0d2078feea2a2de3654f1edf62fdb314c70f6022ccd7cc68e7a86def135efb",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/brick-materials-900.png",
+      "expected": "8FC56F5670DC9D56CBBA58B853DAF478A9201468FD122213AD7B3A35A690970D",
+      "actual": "8fc56f5670dc9d56cbba58b853daf478a9201468fd122213ad7b3a35a690970d",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/brick-materials-390.png",
+      "expected": "17AFE0F028E2DD785E7B7ADC4C7A2DACF75DE8D62D9D722EC21515D7201EAAD3",
+      "actual": "17afe0f028e2dd785e7b7adc4c7a2dacf75de8d62d9d722ec21515d7201eaad3",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/brick-validation-1440.png",
+      "expected": "8D27ADDB2C9ACE9E09CCD142E52F4D7DE00F3D38FD63C04BE053701319AE07DC",
+      "actual": "8d27addb2c9ace9e09ccd142e52f4d7de00f3d38fd63c04be053701319ae07dc",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/brick-validation-900.png",
+      "expected": "18B5312A9338F419ACCCA50C9B85ABFA3DC746162816AE35DBECD6A22353341E",
+      "actual": "18b5312a9338f419accca50c9b85abfa3dc746162816ae35dbecd6a22353341e",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/brick-validation-390.png",
+      "expected": "03A7EA780593B1C40844DC9D2043DEA672DB1CD24602B98EA54B097312065B6C",
+      "actual": "03a7ea780593b1c40844dc9d2043dea672db1cd24602b98ea54b097312065b6c",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/brick-instructions-1440.png",
+      "expected": "8A7449756CF964C203D5DF4B54A8174AA791A00F6CAEBB5D974613C542E19D51",
+      "actual": "8a7449756cf964c203d5df4b54a8174aa791a00f6caebb5d974613c542e19d51",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/brick-instructions-900.png",
+      "expected": "9097EE111D30AE68D41FED5C1BE92AA4AFA34B097024B9161A0E7427E21C17CD",
+      "actual": "9097ee111d30ae68d41fed5c1be92aa4afa34b097024b9161a0e7427e21c17cd",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/brick-instructions-390.png",
+      "expected": "C19255E99FBB5F9B6C51D16648F745394289A1BA900C5B065F037FF29142A507",
+      "actual": "c19255e99fbb5f9b6c51d16648f745394289a1ba900c5b065f037ff29142a507",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/brick-export-1440.png",
+      "expected": "567DF04DC8396CF9D8AE0AFFCDEF2A623E71114DDBB7CF82968EDB83786B6A02",
+      "actual": "567df04dc8396cf9d8ae0affcdef2a623e71114ddbb7cf82968edb83786b6a02",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/brick-export-900.png",
+      "expected": "9E19B99C6EE4846AAAA2961F82BDAE06AEF9DDD72710C8BB759938423E610E79",
+      "actual": "9e19b99c6ee4846aaaa2961f82bdae06aef9ddd72710c8bb759938423e610e79",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-campaign-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-campaign-matrix/brick-export-390.png",
+      "expected": "00DB6AAFEAB9AADE985C24A6DC73DAF8B6AAF38631E99B2040A9ECD0CED534AD",
+      "actual": "00db6aafeab9aade985c24a6dc73daf8b6aaf38631e99b2040a9ecd0ced534ad",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-final/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-final/dashboard-desktop.png",
+      "expected": "46A6116C42D97EC000093C7997EB30506765E14F2722012E478E1F3069577EAB",
+      "actual": "46a6116c42d97ec000093c7997eb30506765e14f2722012e478e1f3069577eab",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-final/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-final/dashboard-small.png",
+      "expected": "1C5469AA046109D5D1F13E8A74C823BFA11AF1CA4F3B13CF0AB1CF160A35464E",
+      "actual": "1c5469aa046109d5d1f13e8a74c823bfa11af1ca4f3b13cf0ab1cf160a35464e",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-final/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-final/create-project-small.png",
+      "expected": "C8A9F17C53D0FDFEBFFA63E80DBE8FA6AE7218B7926736FC1A3DF6E49AD8A5C0",
+      "actual": "c8a9f17c53d0fdfebffa63e80dbe8fa6ae7218b7926736fc1a3df6e49ad8a5c0",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-final/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-final/paper-workspace-desktop.png",
+      "expected": "45F3CB19EBF8ABEBB273C5D713B4BE33D9EB47065466BC166703CDF4AAB8D9D6",
+      "actual": "45f3cb19ebf8abebb273c5d713b4be33d9eb47065466bc166703cdf4aab8d9d6",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-final/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-final/book-workspace-desktop.png",
+      "expected": "B8C0457F0E4FAF36DD39D07D933FE064FCF900C9E3FBF1E330395EB36EADE96B",
+      "actual": "b8c0457f0e4faf36dd39d07d933fe064fcf900c9e3fbf1e330395eb36eade96b",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-final/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-final/brick-workspace-tablet.png",
+      "expected": "14BCAC7474800DFCC807DA81CE9022DA26F97BCB45519D9A140CECDC2A304063",
+      "actual": "14bcac7474800dfcc807da81ce9022da26f97bcb45519d9a140cecdc2a304063",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-final/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-final/brick-workspace-small.png",
+      "expected": "B18F4A8F63F7CD76A467BE86171E63308403B9EC2DCC58CE303F62E594B6AD02",
+      "actual": "b18f4a8f63f7cd76a467be86171e63308403b9ec2dcc58ce303f62e594b6ad02",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-final/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-final/book-calculation-390.png",
+      "expected": "2326820BC9E0259F017601A3AB7FA5BED5F23CEC8852662401FEE5F723AFCDE0",
+      "actual": "2326820bc9e0259f017601a3ab7fa5bed5f23cec8852662401fee5f723afcde0",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-final/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-final/book-calculation-900.png",
+      "expected": "76A9F939D7607A347CCD29015DA361257F2FDA0E0239C1511A2C67865AB4B4ED",
+      "actual": "76a9f939d7607a347ccd29015da361257f2fda0e0239c1511a2c67865ab4b4ed",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-final/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-final/book-calculation-results.png",
+      "expected": "3574A3C464C0467CA2B2686DE51B62A5F4CF8398CF8E43F1EFE7898409442E04",
+      "actual": "3574a3c464c0467ca2b2686de51b62a5f4cf8398cf8e43f1efe7898409442e04",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-final/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-final/brick-revision-history.png",
+      "expected": "9A71A4240F350D244B45C61A9B312E3B91AAD608CBEDD45B62EA430ED2E38675",
+      "actual": "9a71a4240f350d244b45c61a9b312e3b91aad608cbedd45b62ea430ed2e38675",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-final/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-final/project-list-page-2.png",
+      "expected": "3E6A40401EA557B615D092FAD282176954A7EFC64CB0B3870FF35B26C24ACE5C",
+      "actual": "3e6a40401ea557b615d092fad282176954a7efc64cb0b3870ff35b26c24ace5c",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-final/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-final/project-detail.png",
+      "expected": "763CB911404B7EF7FCB2429B2DFBA38FB8B17CD6BCEB223EDB776C8F4CEE4BA4",
+      "actual": "763cb911404b7ef7fcb2429b2dfba38fb8b17cd6bceb223edb776c8f4cee4ba4",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-final/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-final/project-rename-mobile.png",
+      "expected": "01DAC9AD74F26613F9157B6C609162B65D9D689535CF25D01FC9D702BCA0172C",
+      "actual": "01dac9ad74f26613f9157b6c609162b65d9d689535cf25d01fc9d702bca0172c",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-final/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-final/project-rename-conflict.png",
+      "expected": "1699BB2A8E3828030A2B1DE0DA1E9F57B497ECA54E3E84016549C92901A00D35",
+      "actual": "1699bb2a8e3828030a2b1de0da1e9f57b497eca54e3e84016549c92901a00d35",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/book-calculation-390.png",
+      "expected": "8AD924080781A1654F2026170B1922ACDD49188384606F9E36B2911E5A6FF522",
+      "actual": "8ad924080781a1654f2026170b1922acdd49188384606f9e36b2911e5a6ff522",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/book-calculation-900.png",
+      "expected": "9E6DB60B87918FF6A5F4EAD8395F7CF4887A01B296933E1FE4F0D292208B2551",
+      "actual": "9e6db60b87918ff6a5f4ead8395f7cf4887a01b296933e1fe4f0d292208b2551",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/book-calculation-results.png",
+      "expected": "4F033D6B883D636175DC0971AEBA209985FF165E79BAA8BBEC57D14A708A0244",
+      "actual": "4f033d6b883d636175dc0971aeba209985ff165e79baa8bbec57d14a708a0244",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/book-invalid-dimension.png",
+      "expected": "B26C5BAAF52B53E0CBD9E22B8DEB2156EF5A60D115A3EC54027A987DA4F45311",
+      "actual": "b26c5baaf52b53e0cbd9e22b8deb2156ef5a60d115a3ec54027a987da4f45311",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/book-sheet-fit-failure.png",
+      "expected": "033C125B608A1630910764E2938609C5F4D95EA902BAAAD76A39C457825DE275",
+      "actual": "033c125b608a1630910764e2938609c5f4d95ea902baaad76a39c457825de275",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/book-workspace-desktop.png",
+      "expected": "B8C0457F0E4FAF36DD39D07D933FE064FCF900C9E3FBF1E330395EB36EADE96B",
+      "actual": "b8c0457f0e4faf36dd39d07d933fe064fcf900c9e3fbf1e330395eb36eade96b",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/brick-current-readonly-mobile.png",
+      "expected": "D57932EA67ECC0710A258810E3232E929FCC8B932063F6E5D0AD4522EE14850B",
+      "actual": "d57932ea67ecc0710a258810e3232e929fcc8b932063f6e5d0ad4522ee14850b",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/brick-revision-history.png",
+      "expected": "D0004E4C6B5F23E26EB501B10F11E97D324D11180BE4BD2595169DBA3CD6B69B",
+      "actual": "d0004e4c6b5f23e26eb501b10f11e97d324d11180be4bd2595169dba3cd6b69b",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/brick-workspace-small.png",
+      "expected": "B18F4A8F63F7CD76A467BE86171E63308403B9EC2DCC58CE303F62E594B6AD02",
+      "actual": "b18f4a8f63f7cd76a467be86171e63308403b9ec2dcc58ce303f62e594b6ad02",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/brick-workspace-tablet.png",
+      "expected": "14BCAC7474800DFCC807DA81CE9022DA26F97BCB45519D9A140CECDC2A304063",
+      "actual": "14bcac7474800dfcc807da81ce9022da26f97bcb45519d9a140cecdc2a304063",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/create-project-small.png",
+      "expected": "C8A9F17C53D0FDFEBFFA63E80DBE8FA6AE7218B7926736FC1A3DF6E49AD8A5C0",
+      "actual": "c8a9f17c53d0fdfebffa63e80dbe8fa6ae7218b7926736fc1a3df6e49ad8a5c0",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/dashboard-desktop.png",
+      "expected": "46A6116C42D97EC000093C7997EB30506765E14F2722012E478E1F3069577EAB",
+      "actual": "46a6116c42d97ec000093c7997eb30506765e14f2722012e478e1f3069577eab",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/dashboard-small.png",
+      "expected": "1C5469AA046109D5D1F13E8A74C823BFA11AF1CA4F3B13CF0AB1CF160A35464E",
+      "actual": "1c5469aa046109d5d1f13e8a74c823bfa11af1ca4f3b13cf0ab1cf160a35464e",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/paper-workspace-desktop.png",
+      "expected": "45F3CB19EBF8ABEBB273C5D713B4BE33D9EB47065466BC166703CDF4AAB8D9D6",
+      "actual": "45f3cb19ebf8abebb273c5d713b4be33d9eb47065466bc166703cdf4aab8d9d6",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/project-detail.png",
+      "expected": "01FA143A25B9D17DF066CE0E4DB7C480F26378534170A9A4A23C02C528BB3972",
+      "actual": "01fa143a25b9d17df066ce0e4db7c480f26378534170a9a4a23c02c528bb3972",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/project-list-page-2.png",
+      "expected": "3E6A40401EA557B615D092FAD282176954A7EFC64CB0B3870FF35B26C24ACE5C",
+      "actual": "3e6a40401ea557b615d092fad282176954a7efc64cb0b3870ff35b26c24ace5c",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/project-rename-conflict.png",
+      "expected": "4A71292735846614DC780B07A6A9C9FFD3B8CC84C8B7EDEA955494378E99B1A5",
+      "actual": "4a71292735846614dc780b07a6a9c9ffd3b8cc84c8b7edea955494378e99b1a5",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/project-rename-mobile.png",
+      "expected": "9704E3F154E6D533B17B21CFD73C418CB04089CBC07E3FC792EAD65CDC38D057",
+      "actual": "9704e3f154e6d533b17b21cfd73c418cb04089cbc07e3fc792ead65cdc38d057",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/projects-authenticated-empty.png",
+      "expected": "212C1DBA72415A57EC6C4279C2EE0F08721E15A937EFA32EF36CCDAFAA1BCB0A",
+      "actual": "212c1dba72415a57ec6c4279c2ee0f08721e15a937efa32ef36ccdafaa1bcb0a",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-auth-1440.png",
+      "expected": "52AB21E0D40A43DFCC444102DB651CCBDBA10BE25F8F196A33E28F903A417872",
+      "actual": "52ab21e0d40a43dfcc444102db651ccbdba10be25f8f196a33e28f903a417872",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-auth-390.png",
+      "expected": "6E21E305BDFC6FCE42C82EF5FB99109CFA6C37D4BE8D5B56E1658278FE9000B2",
+      "actual": "6e21e305bdfc6fce42c82ef5fb99109cfa6c37d4be8d5b56e1658278fe9000b2",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-auth-900.png",
+      "expected": "CB9E9FE547952F95660100BC326F9538DA4451697FF6ADC751B9046468BE7F14",
+      "actual": "cb9e9fe547952f95660100bc326f9538da4451697ff6adc751b9046468be7f14",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-book-entry-1440.png",
+      "expected": "30B0A6293FFDB72328FE0A37706908F6814BD5BF3DDE0622164BCD3E75F75DC8",
+      "actual": "30b0a6293ffdb72328fe0a37706908f6814bd5bf3dde0622164bcd3e75f75dc8",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-book-entry-390.png",
+      "expected": "58F0C6F2392E22214A302CA73FEFD72A5ED91554AD64DDD9DD6F29642D6323B2",
+      "actual": "58f0c6f2392e22214a302ca73fefd72a5ed91554ad64ddd9dd6f29642d6323b2",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-book-entry-900.png",
+      "expected": "C77EA0EC26E33C327C67CC7D690B9260219C086DC4CFAF5064ADC0B766474E60",
+      "actual": "c77ea0ec26e33c327c67cc7d690b9260219c086dc4cfaf5064adc0b766474e60",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-book-export-1440.png",
+      "expected": "3DCF128B1F38C24BA212F0E16035183E00040F7F71F3A61ACC837AEB098EBBF0",
+      "actual": "3dcf128b1f38c24ba212f0e16035183e00040f7f71f3a61acc837aeb098ebbf0",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-book-export-390.png",
+      "expected": "42F1E7EF04C3E30527ADFC6C4C66FAAA85C903CB57EF17D20523561966F2C670",
+      "actual": "42f1e7ef04c3e30527adfc6c4c66faaa85c903cb57ef17d20523561966f2c670",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-book-export-900.png",
+      "expected": "E7E52C14D3105A451F32852CE65232F38BA6FE3DF559A26AACED7EF6E7CC1BD0",
+      "actual": "e7e52c14d3105a451f32852ce65232f38ba6fe3df559a26aaced7ef6e7cc1bd0",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-book-instructions-1440.png",
+      "expected": "CA76D6AB6D00EBFA46C9FF292707026F901044C0D3B0C2189E666CA194100AC8",
+      "actual": "ca76d6ab6d00ebfa46c9ff292707026f901044c0d3b0c2189e666ca194100ac8",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-book-instructions-390.png",
+      "expected": "F67304751BEF6A17123966E3D0D6CBF0C084DC1D3AF9F792E33AFD88227C92C5",
+      "actual": "f67304751bef6a17123966e3d0d6cbf0c084dc1d3af9f792e33afd88227c92c5",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-book-instructions-900.png",
+      "expected": "98FCFDC7BA005079334F4187DCE5B3BDD253B36880B0A712D36F20A32B303EAF",
+      "actual": "98fcfdc7ba005079334f4187dce5b3bdd253b36880b0a712d36f20a32b303eaf",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-book-materials-1440.png",
+      "expected": "95E6D2E3ADC375447404F77FA657C5C322F2AAE45EE69C923458F620E30CEBF2",
+      "actual": "95e6d2e3adc375447404f77fa657c5c322f2aae45ee69c923458f620e30cebf2",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-book-materials-390.png",
+      "expected": "65609007BF69E6F0CDDACA13F0839996873C2B759E5C24694B3E13D11F5E3A7A",
+      "actual": "65609007bf69e6f0cddaca13f0839996873c2b759e5c24694b3e13d11f5e3a7a",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-book-materials-900.png",
+      "expected": "49E62EE26E3EA3943BB88EBD523A5629C543DF3639297CCB711B7F08EB762D65",
+      "actual": "49e62ee26e3ea3943bb88ebd523a5629c543df3639297ccb711b7f08eb762d65",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-book-validation-1440.png",
+      "expected": "72ABC31093CAB584002EEDD23EB3B9C651227626BE9A3D63A47BB5CF9CC57ADF",
+      "actual": "72abc31093cab584002eedd23eb3b9c651227626be9a3d63a47bb5cf9cc57adf",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-book-validation-390.png",
+      "expected": "92E818DAE6B9F28AFC36696B4B2A4B5B7F90A99A95E1DA336AEA58F1D68C74F5",
+      "actual": "92e818dae6b9f28afc36696b4b2a4b5b7f90a99a95e1da336aea58f1d68c74f5",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-book-validation-900.png",
+      "expected": "39FE127E4CB86D1EA88521A922CBC63F44622A30E996C2C277569D201CF13F5C",
+      "actual": "39fe127e4cb86d1ea88521a922cbc63f44622a30e996c2c277569d201cf13f5c",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-book-workspace-1440.png",
+      "expected": "70925B17D45F0B8A3DB9E0E50E106F21CAAFD6773E1BC57D42F2C557C16C9CA7",
+      "actual": "70925b17d45f0b8a3db9e0e50e106f21caafd6773e1bc57d42f2c557c16c9ca7",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-book-workspace-390.png",
+      "expected": "3AEFF2583F2C68DA69AFBC57ED1181C1092D0E7D5422A5ECA3B76FCBB0546A22",
+      "actual": "3aeff2583f2c68da69afbc57ed1181c1092d0e7d5422a5eca3b76fcbb0546a22",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-book-workspace-900.png",
+      "expected": "B47281EE67CCFE5F6C615CE6AEE71C15FE6ED51F43C8EDAC4A7DD82B9B426D62",
+      "actual": "b47281ee67ccfe5f6c615ce6aee71c15fe6ed51f43c8edac4a7dd82b9b426d62",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-brick-entry-1440.png",
+      "expected": "4AE21A94DD1BE1623E7C25C2BA94CAE21302C6AE2101AB3829DA1CDDA98EB4A1",
+      "actual": "4ae21a94dd1be1623e7c25c2ba94cae21302c6ae2101ab3829da1cdda98eb4a1",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-brick-entry-390.png",
+      "expected": "E8FEA29A4B43DD80A2464204F727D10E81AA85781FCB8885D7072A14FBC598E8",
+      "actual": "e8fea29a4b43dd80a2464204f727d10e81aa85781fcb8885d7072a14fbc598e8",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-brick-entry-900.png",
+      "expected": "36950318E8DD27DD1AFBE37D14D4D834AA244E20BECF9CAD050AA0B6EBC61906",
+      "actual": "36950318e8dd27dd1afbe37d14d4d834aa244e20becf9cad050aa0b6ebc61906",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-brick-export-1440.png",
+      "expected": "567DF04DC8396CF9D8AE0AFFCDEF2A623E71114DDBB7CF82968EDB83786B6A02",
+      "actual": "567df04dc8396cf9d8ae0affcdef2a623e71114ddbb7cf82968edb83786b6a02",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-brick-export-390.png",
+      "expected": "00DB6AAFEAB9AADE985C24A6DC73DAF8B6AAF38631E99B2040A9ECD0CED534AD",
+      "actual": "00db6aafeab9aade985c24a6dc73daf8b6aaf38631e99b2040a9ecd0ced534ad",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-brick-export-900.png",
+      "expected": "9E19B99C6EE4846AAAA2961F82BDAE06AEF9DDD72710C8BB759938423E610E79",
+      "actual": "9e19b99c6ee4846aaaa2961f82bdae06aef9ddd72710c8bb759938423e610e79",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-brick-instructions-1440.png",
+      "expected": "8A7449756CF964C203D5DF4B54A8174AA791A00F6CAEBB5D974613C542E19D51",
+      "actual": "8a7449756cf964c203d5df4b54a8174aa791a00f6caebb5d974613c542e19d51",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-brick-instructions-390.png",
+      "expected": "C19255E99FBB5F9B6C51D16648F745394289A1BA900C5B065F037FF29142A507",
+      "actual": "c19255e99fbb5f9b6c51d16648f745394289a1ba900c5b065f037ff29142a507",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-brick-instructions-900.png",
+      "expected": "9097EE111D30AE68D41FED5C1BE92AA4AFA34B097024B9161A0E7427E21C17CD",
+      "actual": "9097ee111d30ae68d41fed5c1be92aa4afa34b097024b9161a0e7427e21c17cd",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-brick-materials-1440.png",
+      "expected": "0D0D2078FEEA2A2DE3654F1EDF62FDB314C70F6022CCD7CC68E7A86DEF135EFB",
+      "actual": "0d0d2078feea2a2de3654f1edf62fdb314c70f6022ccd7cc68e7a86def135efb",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-brick-materials-390.png",
+      "expected": "17AFE0F028E2DD785E7B7ADC4C7A2DACF75DE8D62D9D722EC21515D7201EAAD3",
+      "actual": "17afe0f028e2dd785e7b7adc4c7a2dacf75de8d62d9d722ec21515d7201eaad3",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-brick-materials-900.png",
+      "expected": "8FC56F5670DC9D56CBBA58B853DAF478A9201468FD122213AD7B3A35A690970D",
+      "actual": "8fc56f5670dc9d56cbba58b853daf478a9201468fd122213ad7b3a35a690970d",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-brick-validation-1440.png",
+      "expected": "8D27ADDB2C9ACE9E09CCD142E52F4D7DE00F3D38FD63C04BE053701319AE07DC",
+      "actual": "8d27addb2c9ace9e09ccd142e52f4d7de00f3d38fd63c04be053701319ae07dc",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-brick-validation-390.png",
+      "expected": "03A7EA780593B1C40844DC9D2043DEA672DB1CD24602B98EA54B097312065B6C",
+      "actual": "03a7ea780593b1c40844dc9d2043dea672db1cd24602b98ea54b097312065b6c",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-brick-validation-900.png",
+      "expected": "18B5312A9338F419ACCCA50C9B85ABFA3DC746162816AE35DBECD6A22353341E",
+      "actual": "18b5312a9338f419accca50c9b85abfa3dc746162816ae35dbecd6a22353341e",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-brick-workspace-1440.png",
+      "expected": "54D51F097759F1BEFBBE1DE41C7674F3D52626962158791B6635A38014EFF161",
+      "actual": "54d51f097759f1befbbe1de41c7674f3d52626962158791b6635a38014eff161",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-brick-workspace-390.png",
+      "expected": "E549B5DFE906888D4C3847745A9227D66D7F1FB49318F0A6BE0DBEC8B9396C1A",
+      "actual": "e549b5dfe906888d4c3847745a9227d66d7f1fb49318f0a6be0dbec8b9396c1a",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-brick-workspace-900.png",
+      "expected": "D2C6D1396891930BAB41865E4CC6FF4329EB21AE10812615963B32F0E4A0FED4",
+      "actual": "d2c6d1396891930bab41865e4cc6ff4329eb21ae10812615963b32f0e4a0fed4",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-dashboard-1440.png",
+      "expected": "2BB13D05562D1952ADA4CB4A2D2711442B684C85D1FF734388CE66951EAA389F",
+      "actual": "2bb13d05562d1952ada4cb4a2d2711442b684c85d1ff734388ce66951eaa389f",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-dashboard-390.png",
+      "expected": "410DAB03FB6D5C7223B41B5C0D0E5DCDA8638ABD399DDEE0746AA1E2C8DE99EE",
+      "actual": "410dab03fb6d5c7223b41b5c0d0e5dcda8638abd399ddee0746aa1e2c8de99ee",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-dashboard-900.png",
+      "expected": "81029120C7BD9F90EFE58CFE9C8FEF416A1CBD04E187B05836CDB894BE1511A7",
+      "actual": "81029120c7bd9f90efe58cfe9c8fef416a1cbd04e187b05836cdb894be1511a7",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-new-project-1440.png",
+      "expected": "B7E835C17FACF73428E313BA531B7290B73CD5D3B71A6DDB71B3B91EB9E93783",
+      "actual": "b7e835c17facf73428e313ba531b7290b73cd5d3b71a6ddb71b3b91eb9e93783",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-new-project-390.png",
+      "expected": "D0051F23AF1F383A9792EAE37028D0894924D04F5407CBFD924B545E9CD8DA0C",
+      "actual": "d0051f23af1f383a9792eae37028d0894924d04f5407cbfd924b545e9cd8da0c",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-new-project-900.png",
+      "expected": "15294F5E9A28C1C6F9A3564C20AB67A2B2D46675911E204BF5EB09B00EA30367",
+      "actual": "15294f5e9a28c1c6f9a3564c20ab67a2b2d46675911e204bf5eb09b00ea30367",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-paper-export-1440.png",
+      "expected": "02E56C323D261775B418D51E44AD7B26799D7F3DF2EB7E550529A0161CDCBD8A",
+      "actual": "02e56c323d261775b418d51e44ad7b26799d7f3df2eb7e550529a0161cdcbd8a",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-paper-export-390.png",
+      "expected": "0884661E3B2E4D33073923981C138FE529AA7070D6A28603857D125A48A1EBB3",
+      "actual": "0884661e3b2e4d33073923981c138fe529aa7070d6a28603857d125a48a1ebb3",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-paper-export-900.png",
+      "expected": "E08AFC97383634CD79A72F3101273CF51A856A655991CF2C323B06A737CAA882",
+      "actual": "e08afc97383634cd79a72f3101273cf51a856a655991cf2c323b06a737caa882",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-paper-instructions-1440.png",
+      "expected": "CB739D4FE98F01A23AAE3541C138ED65335AFC82FA9F0993DEBC5C4A6223A2A3",
+      "actual": "cb739d4fe98f01a23aae3541c138ed65335afc82fa9f0993debc5c4a6223a2a3",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-paper-instructions-390.png",
+      "expected": "84EC565F7606EEF8B63C1C620279E38DA869D58274272607079A75F8F2D0BFAE",
+      "actual": "84ec565f7606eef8b63c1c620279e38da869d58274272607079a75f8f2d0bfae",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-paper-instructions-900.png",
+      "expected": "E51AB1B633CD9861C5BDFC9DBF9EE8393FE5BE0C2A6873A0BF98A732B151527D",
+      "actual": "e51ab1b633cd9861c5bdfc9dbf9ee8393fe5be0c2a6873a0bf98a732b151527d",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-paper-materials-1440.png",
+      "expected": "3CAA5857EECD0E02066A9AE9B1A26E69AC866D13C858F25CA6C1CCBF77BE9BA9",
+      "actual": "3caa5857eecd0e02066a9ae9b1a26e69ac866d13c858f25ca6c1ccbf77be9ba9",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-paper-materials-390.png",
+      "expected": "54D0D27C44C1AE35C8D807B69B6932CB3E392D084A61299F09DE931522BCD1C0",
+      "actual": "54d0d27c44c1ae35c8d807b69b6932cb3e392d084a61299f09de931522bcd1c0",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-paper-materials-900.png",
+      "expected": "B05FBF5B831DC742DEE1438479B4CCA1361E7FC0BC572E793C1B0250AE5AC576",
+      "actual": "b05fbf5b831dc742dee1438479b4cca1361e7fc0bc572e793c1b0250ae5ac576",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-paper-validation-1440.png",
+      "expected": "565A69F7F77B10F345D17C66794694885DF22862EC97ABA50FBDF2054664B01E",
+      "actual": "565a69f7f77b10f345d17c66794694885df22862ec97aba50fbdf2054664b01e",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-paper-validation-390.png",
+      "expected": "7B38E1EF21B95D55B28B44C1B47042FB45E84BEA8AE10D325EBAEBBA7A5629EF",
+      "actual": "7b38e1ef21b95d55b28b44c1b47042fb45e84bea8ae10d325ebaebba7a5629ef",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-paper-validation-900.png",
+      "expected": "83974094C8CB0880E3D28B8ABA7809334754C3D6B97DBAF669E744CC547962CA",
+      "actual": "83974094c8cb0880e3d28b8aba7809334754c3d6b97dbaf669e744cc547962ca",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-paper-workspace-1440.png",
+      "expected": "45F3CB19EBF8ABEBB273C5D713B4BE33D9EB47065466BC166703CDF4AAB8D9D6",
+      "actual": "45f3cb19ebf8abebb273c5d713b4be33d9eb47065466bc166703cdf4aab8d9d6",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-paper-workspace-390.png",
+      "expected": "A65EB36B9383D5F540E1658C1D88D80A0D85FAC8DF3F5BF5AB02CD9A7D8E67B6",
+      "actual": "a65eb36b9383d5f540e1658c1d88d80a0d85fac8df3f5bf5ab02cd9a7d8e67b6",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-integrity/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-integrity/matrix-paper-workspace-900.png",
+      "expected": "7B81909852A259B4F2EFBBC54205E61B82AF5C995B5F659E1E5DDB840697D5EB",
+      "actual": "7b81909852a259b4f2efbbc54205e61b82af5c995b5f659e1e5ddb840697d5eb",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/dashboard-1440.png",
+      "expected": "2BB13D05562D1952ADA4CB4A2D2711442B684C85D1FF734388CE66951EAA389F",
+      "actual": "2bb13d05562d1952ada4cb4a2d2711442b684c85d1ff734388ce66951eaa389f",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/dashboard-900.png",
+      "expected": "81029120C7BD9F90EFE58CFE9C8FEF416A1CBD04E187B05836CDB894BE1511A7",
+      "actual": "81029120c7bd9f90efe58cfe9c8fef416a1cbd04e187b05836cdb894be1511a7",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/dashboard-390.png",
+      "expected": "410DAB03FB6D5C7223B41B5C0D0E5DCDA8638ABD399DDEE0746AA1E2C8DE99EE",
+      "actual": "410dab03fb6d5c7223b41b5c0d0e5dcda8638abd399ddee0746aa1e2c8de99ee",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/new-project-1440.png",
+      "expected": "B7E835C17FACF73428E313BA531B7290B73CD5D3B71A6DDB71B3B91EB9E93783",
+      "actual": "b7e835c17facf73428e313ba531b7290b73cd5d3b71a6ddb71b3b91eb9e93783",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/new-project-900.png",
+      "expected": "15294F5E9A28C1C6F9A3564C20AB67A2B2D46675911E204BF5EB09B00EA30367",
+      "actual": "15294f5e9a28c1c6f9a3564c20ab67a2b2d46675911e204bf5eb09b00ea30367",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/new-project-390.png",
+      "expected": "D0051F23AF1F383A9792EAE37028D0894924D04F5407CBFD924B545E9CD8DA0C",
+      "actual": "d0051f23af1f383a9792eae37028d0894924d04f5407cbfd924b545e9cd8da0c",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/auth-1440.png",
+      "expected": "52AB21E0D40A43DFCC444102DB651CCBDBA10BE25F8F196A33E28F903A417872",
+      "actual": "52ab21e0d40a43dfcc444102db651ccbdba10be25f8f196a33e28f903a417872",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/auth-900.png",
+      "expected": "CB9E9FE547952F95660100BC326F9538DA4451697FF6ADC751B9046468BE7F14",
+      "actual": "cb9e9fe547952f95660100bc326f9538da4451697ff6adc751b9046468be7f14",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/auth-390.png",
+      "expected": "6E21E305BDFC6FCE42C82EF5FB99109CFA6C37D4BE8D5B56E1658278FE9000B2",
+      "actual": "6e21e305bdfc6fce42c82ef5fb99109cfa6c37d4be8d5b56e1658278fe9000b2",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/book-entry-1440.png",
+      "expected": "30B0A6293FFDB72328FE0A37706908F6814BD5BF3DDE0622164BCD3E75F75DC8",
+      "actual": "30b0a6293ffdb72328fe0a37706908f6814bd5bf3dde0622164bcd3e75f75dc8",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/book-entry-900.png",
+      "expected": "C77EA0EC26E33C327C67CC7D690B9260219C086DC4CFAF5064ADC0B766474E60",
+      "actual": "c77ea0ec26e33c327c67cc7d690b9260219c086dc4cfaf5064adc0b766474e60",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/book-entry-390.png",
+      "expected": "58F0C6F2392E22214A302CA73FEFD72A5ED91554AD64DDD9DD6F29642D6323B2",
+      "actual": "58f0c6f2392e22214a302ca73fefd72a5ed91554ad64ddd9dd6f29642d6323b2",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/brick-entry-1440.png",
+      "expected": "4AE21A94DD1BE1623E7C25C2BA94CAE21302C6AE2101AB3829DA1CDDA98EB4A1",
+      "actual": "4ae21a94dd1be1623e7c25c2ba94cae21302c6ae2101ab3829da1cdda98eb4a1",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/brick-entry-900.png",
+      "expected": "36950318E8DD27DD1AFBE37D14D4D834AA244E20BECF9CAD050AA0B6EBC61906",
+      "actual": "36950318e8dd27dd1afbe37d14d4d834aa244e20becf9cad050aa0b6ebc61906",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/brick-entry-390.png",
+      "expected": "E8FEA29A4B43DD80A2464204F727D10E81AA85781FCB8885D7072A14FBC598E8",
+      "actual": "e8fea29a4b43dd80a2464204f727d10e81aa85781fcb8885d7072a14fbc598e8",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/paper-workspace-1440.png",
+      "expected": "45F3CB19EBF8ABEBB273C5D713B4BE33D9EB47065466BC166703CDF4AAB8D9D6",
+      "actual": "45f3cb19ebf8abebb273c5d713b4be33d9eb47065466bc166703cdf4aab8d9d6",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/paper-workspace-900.png",
+      "expected": "7B81909852A259B4F2EFBBC54205E61B82AF5C995B5F659E1E5DDB840697D5EB",
+      "actual": "7b81909852a259b4f2efbbc54205e61b82af5c995b5f659e1e5ddb840697d5eb",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/paper-workspace-390.png",
+      "expected": "A65EB36B9383D5F540E1658C1D88D80A0D85FAC8DF3F5BF5AB02CD9A7D8E67B6",
+      "actual": "a65eb36b9383d5f540e1658c1d88d80a0d85fac8df3f5bf5ab02cd9a7d8e67b6",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/paper-materials-1440.png",
+      "expected": "3CAA5857EECD0E02066A9AE9B1A26E69AC866D13C858F25CA6C1CCBF77BE9BA9",
+      "actual": "3caa5857eecd0e02066a9ae9b1a26e69ac866d13c858f25ca6c1ccbf77be9ba9",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/paper-materials-900.png",
+      "expected": "B05FBF5B831DC742DEE1438479B4CCA1361E7FC0BC572E793C1B0250AE5AC576",
+      "actual": "b05fbf5b831dc742dee1438479b4cca1361e7fc0bc572e793c1b0250ae5ac576",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/paper-materials-390.png",
+      "expected": "54D0D27C44C1AE35C8D807B69B6932CB3E392D084A61299F09DE931522BCD1C0",
+      "actual": "54d0d27c44c1ae35c8d807b69b6932cb3e392d084a61299f09de931522bcd1c0",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/paper-validation-1440.png",
+      "expected": "565A69F7F77B10F345D17C66794694885DF22862EC97ABA50FBDF2054664B01E",
+      "actual": "565a69f7f77b10f345d17c66794694885df22862ec97aba50fbdf2054664b01e",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/paper-validation-900.png",
+      "expected": "83974094C8CB0880E3D28B8ABA7809334754C3D6B97DBAF669E744CC547962CA",
+      "actual": "83974094c8cb0880e3d28b8aba7809334754c3d6b97dbaf669e744cc547962ca",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/paper-validation-390.png",
+      "expected": "7B38E1EF21B95D55B28B44C1B47042FB45E84BEA8AE10D325EBAEBBA7A5629EF",
+      "actual": "7b38e1ef21b95d55b28b44c1b47042fb45e84bea8ae10d325ebaebba7a5629ef",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/paper-instructions-1440.png",
+      "expected": "CB739D4FE98F01A23AAE3541C138ED65335AFC82FA9F0993DEBC5C4A6223A2A3",
+      "actual": "cb739d4fe98f01a23aae3541c138ed65335afc82fa9f0993debc5c4a6223a2a3",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/paper-instructions-900.png",
+      "expected": "E51AB1B633CD9861C5BDFC9DBF9EE8393FE5BE0C2A6873A0BF98A732B151527D",
+      "actual": "e51ab1b633cd9861c5bdfc9dbf9ee8393fe5be0c2a6873a0bf98a732b151527d",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/paper-instructions-390.png",
+      "expected": "84EC565F7606EEF8B63C1C620279E38DA869D58274272607079A75F8F2D0BFAE",
+      "actual": "84ec565f7606eef8b63c1c620279e38da869d58274272607079a75f8f2d0bfae",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/paper-export-1440.png",
+      "expected": "02E56C323D261775B418D51E44AD7B26799D7F3DF2EB7E550529A0161CDCBD8A",
+      "actual": "02e56c323d261775b418d51e44ad7b26799d7f3df2eb7e550529a0161cdcbd8a",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/paper-export-900.png",
+      "expected": "E08AFC97383634CD79A72F3101273CF51A856A655991CF2C323B06A737CAA882",
+      "actual": "e08afc97383634cd79a72f3101273cf51a856a655991cf2c323b06a737caa882",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/paper-export-390.png",
+      "expected": "0884661E3B2E4D33073923981C138FE529AA7070D6A28603857D125A48A1EBB3",
+      "actual": "0884661e3b2e4d33073923981c138fe529aa7070d6a28603857d125a48a1ebb3",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/book-workspace-1440.png",
+      "expected": "70925B17D45F0B8A3DB9E0E50E106F21CAAFD6773E1BC57D42F2C557C16C9CA7",
+      "actual": "70925b17d45f0b8a3db9e0e50e106f21caafd6773e1bc57d42f2c557c16c9ca7",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/book-workspace-900.png",
+      "expected": "B47281EE67CCFE5F6C615CE6AEE71C15FE6ED51F43C8EDAC4A7DD82B9B426D62",
+      "actual": "b47281ee67ccfe5f6c615ce6aee71c15fe6ed51f43c8edac4a7dd82b9b426d62",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/book-workspace-390.png",
+      "expected": "3AEFF2583F2C68DA69AFBC57ED1181C1092D0E7D5422A5ECA3B76FCBB0546A22",
+      "actual": "3aeff2583f2c68da69afbc57ed1181c1092d0e7d5422a5eca3b76fcbb0546a22",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/book-materials-1440.png",
+      "expected": "95E6D2E3ADC375447404F77FA657C5C322F2AAE45EE69C923458F620E30CEBF2",
+      "actual": "95e6d2e3adc375447404f77fa657c5c322f2aae45ee69c923458f620e30cebf2",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/book-materials-900.png",
+      "expected": "49E62EE26E3EA3943BB88EBD523A5629C543DF3639297CCB711B7F08EB762D65",
+      "actual": "49e62ee26e3ea3943bb88ebd523a5629c543df3639297ccb711b7f08eb762d65",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/book-materials-390.png",
+      "expected": "65609007BF69E6F0CDDACA13F0839996873C2B759E5C24694B3E13D11F5E3A7A",
+      "actual": "65609007bf69e6f0cddaca13f0839996873c2b759e5c24694b3e13d11f5e3a7a",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/book-validation-1440.png",
+      "expected": "72ABC31093CAB584002EEDD23EB3B9C651227626BE9A3D63A47BB5CF9CC57ADF",
+      "actual": "72abc31093cab584002eedd23eb3b9c651227626be9a3d63a47bb5cf9cc57adf",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/book-validation-900.png",
+      "expected": "39FE127E4CB86D1EA88521A922CBC63F44622A30E996C2C277569D201CF13F5C",
+      "actual": "39fe127e4cb86d1ea88521a922cbc63f44622a30e996c2c277569d201cf13f5c",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/book-validation-390.png",
+      "expected": "92E818DAE6B9F28AFC36696B4B2A4B5B7F90A99A95E1DA336AEA58F1D68C74F5",
+      "actual": "92e818dae6b9f28afc36696b4b2a4b5b7f90a99a95e1da336aea58f1d68c74f5",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/book-instructions-1440.png",
+      "expected": "CA76D6AB6D00EBFA46C9FF292707026F901044C0D3B0C2189E666CA194100AC8",
+      "actual": "ca76d6ab6d00ebfa46c9ff292707026f901044c0d3b0c2189e666ca194100ac8",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/book-instructions-900.png",
+      "expected": "98FCFDC7BA005079334F4187DCE5B3BDD253B36880B0A712D36F20A32B303EAF",
+      "actual": "98fcfdc7ba005079334f4187dce5b3bdd253b36880b0a712d36f20a32b303eaf",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/book-instructions-390.png",
+      "expected": "F67304751BEF6A17123966E3D0D6CBF0C084DC1D3AF9F792E33AFD88227C92C5",
+      "actual": "f67304751bef6a17123966e3d0d6cbf0c084dc1d3af9f792e33afd88227c92c5",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/book-export-1440.png",
+      "expected": "3DCF128B1F38C24BA212F0E16035183E00040F7F71F3A61ACC837AEB098EBBF0",
+      "actual": "3dcf128b1f38c24ba212f0e16035183e00040f7f71f3a61acc837aeb098ebbf0",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/book-export-900.png",
+      "expected": "E7E52C14D3105A451F32852CE65232F38BA6FE3DF559A26AACED7EF6E7CC1BD0",
+      "actual": "e7e52c14d3105a451f32852ce65232f38ba6fe3df559a26aaced7ef6e7cc1bd0",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/book-export-390.png",
+      "expected": "42F1E7EF04C3E30527ADFC6C4C66FAAA85C903CB57EF17D20523561966F2C670",
+      "actual": "42f1e7ef04c3e30527adfc6c4c66faaa85c903cb57ef17d20523561966f2c670",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/brick-workspace-1440.png",
+      "expected": "54D51F097759F1BEFBBE1DE41C7674F3D52626962158791B6635A38014EFF161",
+      "actual": "54d51f097759f1befbbe1de41c7674f3d52626962158791b6635a38014eff161",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/brick-workspace-900.png",
+      "expected": "D2C6D1396891930BAB41865E4CC6FF4329EB21AE10812615963B32F0E4A0FED4",
+      "actual": "d2c6d1396891930bab41865e4cc6ff4329eb21ae10812615963b32f0e4a0fed4",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/brick-workspace-390.png",
+      "expected": "E549B5DFE906888D4C3847745A9227D66D7F1FB49318F0A6BE0DBEC8B9396C1A",
+      "actual": "e549b5dfe906888d4c3847745a9227d66d7f1fb49318f0a6be0dbec8b9396c1a",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/brick-materials-1440.png",
+      "expected": "0D0D2078FEEA2A2DE3654F1EDF62FDB314C70F6022CCD7CC68E7A86DEF135EFB",
+      "actual": "0d0d2078feea2a2de3654f1edf62fdb314c70f6022ccd7cc68e7a86def135efb",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/brick-materials-900.png",
+      "expected": "8FC56F5670DC9D56CBBA58B853DAF478A9201468FD122213AD7B3A35A690970D",
+      "actual": "8fc56f5670dc9d56cbba58b853daf478a9201468fd122213ad7b3a35a690970d",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/brick-materials-390.png",
+      "expected": "17AFE0F028E2DD785E7B7ADC4C7A2DACF75DE8D62D9D722EC21515D7201EAAD3",
+      "actual": "17afe0f028e2dd785e7b7adc4c7a2dacf75de8d62d9d722ec21515d7201eaad3",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/brick-validation-1440.png",
+      "expected": "8D27ADDB2C9ACE9E09CCD142E52F4D7DE00F3D38FD63C04BE053701319AE07DC",
+      "actual": "8d27addb2c9ace9e09ccd142e52f4d7de00f3d38fd63c04be053701319ae07dc",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/brick-validation-900.png",
+      "expected": "18B5312A9338F419ACCCA50C9B85ABFA3DC746162816AE35DBECD6A22353341E",
+      "actual": "18b5312a9338f419accca50c9b85abfa3dc746162816ae35dbecd6a22353341e",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/brick-validation-390.png",
+      "expected": "03A7EA780593B1C40844DC9D2043DEA672DB1CD24602B98EA54B097312065B6C",
+      "actual": "03a7ea780593b1c40844dc9d2043dea672db1cd24602b98ea54b097312065b6c",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/brick-instructions-1440.png",
+      "expected": "8A7449756CF964C203D5DF4B54A8174AA791A00F6CAEBB5D974613C542E19D51",
+      "actual": "8a7449756cf964c203d5df4b54a8174aa791a00f6caebb5d974613c542e19d51",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/brick-instructions-900.png",
+      "expected": "9097EE111D30AE68D41FED5C1BE92AA4AFA34B097024B9161A0E7427E21C17CD",
+      "actual": "9097ee111d30ae68d41fed5c1be92aa4afa34b097024b9161a0e7427e21c17cd",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/brick-instructions-390.png",
+      "expected": "C19255E99FBB5F9B6C51D16648F745394289A1BA900C5B065F037FF29142A507",
+      "actual": "c19255e99fbb5f9b6c51d16648f745394289a1ba900c5b065f037ff29142a507",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/brick-export-1440.png",
+      "expected": "567DF04DC8396CF9D8AE0AFFCDEF2A623E71114DDBB7CF82968EDB83786B6A02",
+      "actual": "567df04dc8396cf9d8ae0affcdef2a623e71114ddbb7cf82968edb83786b6a02",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/brick-export-900.png",
+      "expected": "9E19B99C6EE4846AAAA2961F82BDAE06AEF9DDD72710C8BB759938423E610E79",
+      "actual": "9e19b99c6ee4846aaaa2961f82bdae06aef9ddd72710c8bb759938423e610e79",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp11-20261218-matrix/manifest.json",
+      "category": "capture",
+      "path": "docs/evidence/wp11-20261218-matrix/brick-export-390.png",
+      "expected": "00DB6AAFEAB9AADE985C24A6DC73DAF8B6AAF38631E99B2040A9ECD0CED534AD",
+      "actual": "00db6aafeab9aade985c24a6dc73daf8b6aaf38631e99b2040a9ecd0ced534ad",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp14-20261218-campaign/manifest-v1-historical.json",
+      "category": "row",
+      "path": "docs/evidence/wp14-20261218-campaign/local-evidence.md",
+      "expected": "67B98DD28859FBB05B61C8CBC2E11EAD4C32B6F8430C0ABB1A9C21354AFDB37F",
+      "actual": "67b98dd28859fbb05b61c8cbc2e11ead4c32b6f8430c0abb1a9c21354afdb37f",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp14-20261218-campaign/manifest-v1-historical.json",
+      "category": "row",
+      "path": "docs/evidence/wp14-20261218-campaign/local-evidence.md",
+      "expected": "67B98DD28859FBB05B61C8CBC2E11EAD4C32B6F8430C0ABB1A9C21354AFDB37F",
+      "actual": "67b98dd28859fbb05b61c8cbc2e11ead4c32b6f8430c0abb1a9c21354afdb37f",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp14-20261218-campaign/manifest-v1-historical.json",
+      "category": "row",
+      "path": "docs/evidence/wp14-20261218-campaign/local-evidence.md",
+      "expected": "67B98DD28859FBB05B61C8CBC2E11EAD4C32B6F8430C0ABB1A9C21354AFDB37F",
+      "actual": "67b98dd28859fbb05b61c8cbc2e11ead4c32b6f8430c0abb1a9c21354afdb37f",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp14-20261218-campaign/manifest-v1-historical.json",
+      "category": "row",
+      "path": "docs/evidence/wp14-20261218-campaign/local-evidence.md",
+      "expected": "67B98DD28859FBB05B61C8CBC2E11EAD4C32B6F8430C0ABB1A9C21354AFDB37F",
+      "actual": "67b98dd28859fbb05b61c8cbc2e11ead4c32b6f8430c0abb1a9c21354afdb37f",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp14-20261218-campaign/manifest-v1-historical.json",
+      "category": "row",
+      "path": "docs/evidence/wp14-20261218-campaign/local-evidence.md",
+      "expected": "67B98DD28859FBB05B61C8CBC2E11EAD4C32B6F8430C0ABB1A9C21354AFDB37F",
+      "actual": "67b98dd28859fbb05b61c8cbc2e11ead4c32b6f8430c0abb1a9c21354afdb37f",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp14-20261218-campaign/manifest-v1-historical.json",
+      "category": "row",
+      "path": "docs/evidence/wp14-20261218-campaign/local-evidence.md",
+      "expected": "67B98DD28859FBB05B61C8CBC2E11EAD4C32B6F8430C0ABB1A9C21354AFDB37F",
+      "actual": "67b98dd28859fbb05b61c8cbc2e11ead4c32b6f8430c0abb1a9c21354afdb37f",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp14-20261218-campaign/manifest-v1-historical.json",
+      "category": "row",
+      "path": "docs/evidence/wp14-20261218-campaign/local-evidence.md",
+      "expected": "67B98DD28859FBB05B61C8CBC2E11EAD4C32B6F8430C0ABB1A9C21354AFDB37F",
+      "actual": "67b98dd28859fbb05b61c8cbc2e11ead4c32b6f8430c0abb1a9c21354afdb37f",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp14-20261218-campaign/manifest-v1-historical.json",
+      "category": "row",
+      "path": "docs/evidence/wp14-20261218-campaign/local-evidence.md",
+      "expected": "67B98DD28859FBB05B61C8CBC2E11EAD4C32B6F8430C0ABB1A9C21354AFDB37F",
+      "actual": "67b98dd28859fbb05b61c8cbc2e11ead4c32b6f8430c0abb1a9c21354afdb37f",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp14-20261218-campaign/manifest-v1-historical.json",
+      "category": "row",
+      "path": "docs/evidence/wp14-20261218-campaign/local-evidence.md",
+      "expected": "67B98DD28859FBB05B61C8CBC2E11EAD4C32B6F8430C0ABB1A9C21354AFDB37F",
+      "actual": "67b98dd28859fbb05b61c8cbc2e11ead4c32b6f8430c0abb1a9c21354afdb37f",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp14-20261218-campaign/manifest-v1-historical.json",
+      "category": "row",
+      "path": "docs/evidence/wp14-20261218-campaign/local-evidence.md",
+      "expected": "67B98DD28859FBB05B61C8CBC2E11EAD4C32B6F8430C0ABB1A9C21354AFDB37F",
+      "actual": "67b98dd28859fbb05b61c8cbc2e11ead4c32b6f8430c0abb1a9c21354afdb37f",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp14-20261218-campaign/manifest-v1-historical.json",
+      "category": "row",
+      "path": "docs/evidence/wp14-20261218-campaign/local-evidence.md",
+      "expected": "67B98DD28859FBB05B61C8CBC2E11EAD4C32B6F8430C0ABB1A9C21354AFDB37F",
+      "actual": "67b98dd28859fbb05b61c8cbc2e11ead4c32b6f8430c0abb1a9c21354afdb37f",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp14-20261218-campaign/manifest-v1-historical.json",
+      "category": "row",
+      "path": "docs/evidence/wp14-20261218-campaign/local-evidence.md",
+      "expected": "67B98DD28859FBB05B61C8CBC2E11EAD4C32B6F8430C0ABB1A9C21354AFDB37F",
+      "actual": "67b98dd28859fbb05b61c8cbc2e11ead4c32b6f8430c0abb1a9c21354afdb37f",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp14-20261218-campaign/manifest-v1-historical.json",
+      "category": "row",
+      "path": "docs/evidence/wp14-20261218-campaign/local-evidence.md",
+      "expected": "67B98DD28859FBB05B61C8CBC2E11EAD4C32B6F8430C0ABB1A9C21354AFDB37F",
+      "actual": "67b98dd28859fbb05b61c8cbc2e11ead4c32b6f8430c0abb1a9c21354afdb37f",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp14-20261218-campaign/manifest-v1-historical.json",
+      "category": "row",
+      "path": "docs/evidence/wp14-20261218-campaign/local-evidence.md",
+      "expected": "67B98DD28859FBB05B61C8CBC2E11EAD4C32B6F8430C0ABB1A9C21354AFDB37F",
+      "actual": "67b98dd28859fbb05b61c8cbc2e11ead4c32b6f8430c0abb1a9c21354afdb37f",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp14-20261218-campaign/manifest.json",
+      "category": "row",
+      "path": "docs/evidence/wp14-20261218-campaign/local-evidence.md",
+      "expected": "67B98DD28859FBB05B61C8CBC2E11EAD4C32B6F8430C0ABB1A9C21354AFDB37F",
+      "actual": "67b98dd28859fbb05b61c8cbc2e11ead4c32b6f8430c0abb1a9c21354afdb37f",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp14-20261218-campaign/manifest.json",
+      "category": "row",
+      "path": "docs/evidence/wp14-20261218-campaign/local-evidence.md",
+      "expected": "67B98DD28859FBB05B61C8CBC2E11EAD4C32B6F8430C0ABB1A9C21354AFDB37F",
+      "actual": "67b98dd28859fbb05b61c8cbc2e11ead4c32b6f8430c0abb1a9c21354afdb37f",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp14-20261218-campaign/manifest.json",
+      "category": "row",
+      "path": "docs/evidence/wp14-20261218-campaign/local-evidence.md",
+      "expected": "67B98DD28859FBB05B61C8CBC2E11EAD4C32B6F8430C0ABB1A9C21354AFDB37F",
+      "actual": "67b98dd28859fbb05b61c8cbc2e11ead4c32b6f8430c0abb1a9c21354afdb37f",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp14-20261218-campaign/manifest.json",
+      "category": "row",
+      "path": "docs/evidence/wp14-20261218-campaign/local-evidence.md",
+      "expected": "67B98DD28859FBB05B61C8CBC2E11EAD4C32B6F8430C0ABB1A9C21354AFDB37F",
+      "actual": "67b98dd28859fbb05b61c8cbc2e11ead4c32b6f8430c0abb1a9c21354afdb37f",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp14-20261218-campaign/manifest.json",
+      "category": "row",
+      "path": "docs/evidence/wp14-20261218-campaign/local-evidence.md",
+      "expected": "67B98DD28859FBB05B61C8CBC2E11EAD4C32B6F8430C0ABB1A9C21354AFDB37F",
+      "actual": "67b98dd28859fbb05b61c8cbc2e11ead4c32b6f8430c0abb1a9c21354afdb37f",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp14-20261218-campaign/manifest.json",
+      "category": "row",
+      "path": "docs/evidence/wp14-20261218-campaign/local-evidence.md",
+      "expected": "67B98DD28859FBB05B61C8CBC2E11EAD4C32B6F8430C0ABB1A9C21354AFDB37F",
+      "actual": "67b98dd28859fbb05b61c8cbc2e11ead4c32b6f8430c0abb1a9c21354afdb37f",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp14-20261218-campaign/manifest.json",
+      "category": "row",
+      "path": "docs/evidence/wp14-20261218-campaign/local-evidence.md",
+      "expected": "67B98DD28859FBB05B61C8CBC2E11EAD4C32B6F8430C0ABB1A9C21354AFDB37F",
+      "actual": "67b98dd28859fbb05b61c8cbc2e11ead4c32b6f8430c0abb1a9c21354afdb37f",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp14-20261218-campaign/manifest.json",
+      "category": "row",
+      "path": "docs/evidence/wp14-20261218-campaign/local-evidence.md",
+      "expected": "67B98DD28859FBB05B61C8CBC2E11EAD4C32B6F8430C0ABB1A9C21354AFDB37F",
+      "actual": "67b98dd28859fbb05b61c8cbc2e11ead4c32b6f8430c0abb1a9c21354afdb37f",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp14-20261218-campaign/manifest.json",
+      "category": "row",
+      "path": "docs/evidence/wp14-20261218-campaign/local-evidence.md",
+      "expected": "67B98DD28859FBB05B61C8CBC2E11EAD4C32B6F8430C0ABB1A9C21354AFDB37F",
+      "actual": "67b98dd28859fbb05b61c8cbc2e11ead4c32b6f8430c0abb1a9c21354afdb37f",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp14-20261218-campaign/manifest.json",
+      "category": "row",
+      "path": "docs/evidence/wp14-20261218-campaign/local-evidence.md",
+      "expected": "67B98DD28859FBB05B61C8CBC2E11EAD4C32B6F8430C0ABB1A9C21354AFDB37F",
+      "actual": "67b98dd28859fbb05b61c8cbc2e11ead4c32b6f8430c0abb1a9c21354afdb37f",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp14-20261218-campaign/manifest.json",
+      "category": "row",
+      "path": "docs/evidence/wp14-20261218-campaign/local-evidence.md",
+      "expected": "67B98DD28859FBB05B61C8CBC2E11EAD4C32B6F8430C0ABB1A9C21354AFDB37F",
+      "actual": "67b98dd28859fbb05b61c8cbc2e11ead4c32b6f8430c0abb1a9c21354afdb37f",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp14-20261218-campaign/manifest.json",
+      "category": "row",
+      "path": "docs/evidence/wp14-20261218-campaign/local-evidence.md",
+      "expected": "67B98DD28859FBB05B61C8CBC2E11EAD4C32B6F8430C0ABB1A9C21354AFDB37F",
+      "actual": "67b98dd28859fbb05b61c8cbc2e11ead4c32b6f8430c0abb1a9c21354afdb37f",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp14-20261218-campaign/manifest.json",
+      "category": "row",
+      "path": "docs/evidence/wp14-20261218-campaign/local-evidence.md",
+      "expected": "67B98DD28859FBB05B61C8CBC2E11EAD4C32B6F8430C0ABB1A9C21354AFDB37F",
+      "actual": "67b98dd28859fbb05b61c8cbc2e11ead4c32b6f8430c0abb1a9c21354afdb37f",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp14-20261218-campaign/manifest.json",
+      "category": "row",
+      "path": "docs/evidence/wp14-20261218-campaign/local-evidence.md",
+      "expected": "67B98DD28859FBB05B61C8CBC2E11EAD4C32B6F8430C0ABB1A9C21354AFDB37F",
+      "actual": "67b98dd28859fbb05b61c8cbc2e11ead4c32b6f8430c0abb1a9c21354afdb37f",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp14-20261218-local/manifest.json",
+      "category": "row",
+      "path": "docs/evidence/wp14-20261218-local/local-evidence.md",
+      "expected": "DED271F860A3C0AF435042AD3E376B68FD0BBAE654A4476865AB6368A1D0EC61",
+      "actual": "ded271f860a3c0af435042ad3e376b68fd0bbae654a4476865ab6368a1d0ec61",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp14-20261218-local/manifest.json",
+      "category": "row",
+      "path": "docs/evidence/wp14-20261218-local/local-evidence.md",
+      "expected": "DED271F860A3C0AF435042AD3E376B68FD0BBAE654A4476865AB6368A1D0EC61",
+      "actual": "ded271f860a3c0af435042ad3e376b68fd0bbae654a4476865ab6368a1d0ec61",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp14-20261218-local/manifest.json",
+      "category": "row",
+      "path": "docs/evidence/wp14-20261218-local/local-evidence.md",
+      "expected": "DED271F860A3C0AF435042AD3E376B68FD0BBAE654A4476865AB6368A1D0EC61",
+      "actual": "ded271f860a3c0af435042ad3e376b68fd0bbae654a4476865ab6368a1d0ec61",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp14-20261218-local/manifest.json",
+      "category": "row",
+      "path": "docs/evidence/wp14-20261218-local/local-evidence.md",
+      "expected": "DED271F860A3C0AF435042AD3E376B68FD0BBAE654A4476865AB6368A1D0EC61",
+      "actual": "ded271f860a3c0af435042ad3e376b68fd0bbae654a4476865ab6368a1d0ec61",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp14-20261218-local/manifest.json",
+      "category": "row",
+      "path": "docs/evidence/wp14-20261218-local/local-evidence.md",
+      "expected": "DED271F860A3C0AF435042AD3E376B68FD0BBAE654A4476865AB6368A1D0EC61",
+      "actual": "ded271f860a3c0af435042ad3e376b68fd0bbae654a4476865ab6368a1d0ec61",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp14-20261218-local/manifest.json",
+      "category": "row",
+      "path": "docs/evidence/wp14-20261218-local/local-evidence.md",
+      "expected": "DED271F860A3C0AF435042AD3E376B68FD0BBAE654A4476865AB6368A1D0EC61",
+      "actual": "ded271f860a3c0af435042ad3e376b68fd0bbae654a4476865ab6368a1d0ec61",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp14-20261218-local/manifest.json",
+      "category": "row",
+      "path": "docs/evidence/wp14-20261218-local/local-evidence.md",
+      "expected": "DED271F860A3C0AF435042AD3E376B68FD0BBAE654A4476865AB6368A1D0EC61",
+      "actual": "ded271f860a3c0af435042ad3e376b68fd0bbae654a4476865ab6368a1d0ec61",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp14-20261218-local/manifest.json",
+      "category": "row",
+      "path": "docs/evidence/wp14-20261218-local/local-evidence.md",
+      "expected": "DED271F860A3C0AF435042AD3E376B68FD0BBAE654A4476865AB6368A1D0EC61",
+      "actual": "ded271f860a3c0af435042ad3e376b68fd0bbae654a4476865ab6368a1d0ec61",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp14-20261218-local/manifest.json",
+      "category": "row",
+      "path": "docs/evidence/wp14-20261218-local/local-evidence.md",
+      "expected": "DED271F860A3C0AF435042AD3E376B68FD0BBAE654A4476865AB6368A1D0EC61",
+      "actual": "ded271f860a3c0af435042ad3e376b68fd0bbae654a4476865ab6368a1d0ec61",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp14-20261218-local/manifest.json",
+      "category": "row",
+      "path": "docs/evidence/wp14-20261218-local/local-evidence.md",
+      "expected": "DED271F860A3C0AF435042AD3E376B68FD0BBAE654A4476865AB6368A1D0EC61",
+      "actual": "ded271f860a3c0af435042ad3e376b68fd0bbae654a4476865ab6368a1d0ec61",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp14-20261218-local/manifest.json",
+      "category": "row",
+      "path": "docs/evidence/wp14-20261218-local/local-evidence.md",
+      "expected": "DED271F860A3C0AF435042AD3E376B68FD0BBAE654A4476865AB6368A1D0EC61",
+      "actual": "ded271f860a3c0af435042ad3e376b68fd0bbae654a4476865ab6368a1d0ec61",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp14-20261218-local/manifest.json",
+      "category": "row",
+      "path": "docs/evidence/wp14-20261218-local/local-evidence.md",
+      "expected": "DED271F860A3C0AF435042AD3E376B68FD0BBAE654A4476865AB6368A1D0EC61",
+      "actual": "ded271f860a3c0af435042ad3e376b68fd0bbae654a4476865ab6368a1d0ec61",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp14-20261218-local/manifest.json",
+      "category": "row",
+      "path": "docs/evidence/wp14-20261218-local/local-evidence.md",
+      "expected": "DED271F860A3C0AF435042AD3E376B68FD0BBAE654A4476865AB6368A1D0EC61",
+      "actual": "ded271f860a3c0af435042ad3e376b68fd0bbae654a4476865ab6368a1d0ec61",
+      "status": "match"
+    },
+    {
+      "manifest": "docs/evidence/wp14-20261218-local/manifest.json",
+      "category": "row",
+      "path": "docs/evidence/wp14-20261218-local/local-evidence.md",
+      "expected": "DED271F860A3C0AF435042AD3E376B68FD0BBAE654A4476865AB6368A1D0EC61",
+      "actual": "ded271f860a3c0af435042ad3e376b68fd0bbae654a4476865ab6368a1d0ec61",
+      "status": "match"
+    }
+  ],
+  "linksChecked": 279,
+  "problems": []
+}

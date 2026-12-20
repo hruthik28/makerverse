@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "scope": "ai-only-local-assessment",
+  "createdAt": "2026-12-19T18:12:26.412214+00:00",
+  "sourceIdentity": "source-set-sha256:06871fe67a926b1bedd330cd9ccd926c040dfdf3e8944b0c74e879ad4cb812ff",
+  "artifacts": [
+    {
+      "path": "assess.py",
+      "bytes": 12789,
+      "sha256": "bc2202981fe2bca85d1081ab9de693959e9762eb45b91730ad251244a405c110"
+    },
+    {
+      "path": "assessment.json",
+      "bytes": 26351,
+      "sha256": "baa2fe98baa199d313e320171ce9c4279df70e97fed6bff729fdfacfcc04cd9e"
+    },
+    {
+      "path": "focused-tests.log",
+      "bytes": 109,
+      "sha256": "9fffdea0efcd3158e0ccb98821834c20fd1bae324487987a4e66293ade84ab8b"
+    },
+    {
+      "path": "policy.json",
+      "bytes": 4245,
+      "sha256": "775a06b0cee0b9257d581c274d9b8a49cb81c2a5ee2d821950fe667fbc0b5ed0"
+    },
+    {
+      "path": "test_assess.py",
+      "bytes": 2993,
+      "sha256": "889a1762c08bdbd88515c8e918ab733ac102faa5a3fa27f8bd89d2cf4e8406e9"
+    }
+  ]
+}

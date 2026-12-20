@@ -1,0 +1,58 @@
+import { authClient } from './authClient';
+
+export type BookCalculationInput = {
+  bindingType: string;
+  printedPageCount: number;
+  signatureCapacity: number;
+  trimWidthMm: string;
+  trimHeightMm: string;
+  sheetWidthMm: string;
+  sheetHeightMm: string;
+  margins: { topMm: string; rightMm: string; bottomMm: string; leftMm: string };
+  stockThicknessMm?: string;
+};
+
+export type BookCalculation = {
+  design: {
+    imposition: { bindingType: 'SADDLE_STITCH' | 'PAMPHLET_STITCH'; signatures: Array<{ index: number; sheets: Array<{
+      index: number; widthMm: number; heightMm: number; sides: Array<{ name: 'FRONT' | 'BACK'; slots: Array<{ slotId: string; pageNumber: number | null; xMm: number; yMm: number; widthMm: number; heightMm: number }> }>;
+    }> }> };
+    summary: { printedPageCount: number; blankPageCount: number; physicalSheetCount: number;
+      physicalLeafCount: number; signatureCount: number; signatures: Array<{ index: number; printedPageCount: number;
+        blankPageCount: number; physicalSheetCount: number; physicalLeafCount: number }> };
+    marks: Array<{ id: string; kind: 'STAPLE' | 'SEWING_HOLE'; signatureIndex: number; sheetIndex: number; side: 'FRONT' | 'BACK'; xMm: number; yBaseMm: number; yOffsetNumerator: number; yOffsetDenominator: number; trimHeightMm: number }>;
+    materials: { basis: string; bodySheets: number; bodyPaperMassGrams: number; spineWidthMm: number;
+      coverWidthMm: number; coverHeightMm: number; coverMassGrams: number; stapleCount: number; threadLengthMm: number };
+    instructions: Array<{ index: number; text: string; targetIds: string[] }>;
+    tools: Array<{ name: string; quantity: number }>;
+  };
+  sheetFit: { status: 'FITS' | 'DOES_NOT_FIT'; outOfBoundsSlotIds: string[] };
+};
+
+export function calculateBook(input: BookCalculationInput) {
+  return authClient.postAuthenticatedJson<BookCalculation>('/api/v1/book/calculations', input);
+}
+
+export type SavedBook = {
+  projectId: string; name: string; currentVersion: number; revisionVersion: number; revisionId: string;
+  createdAt: string; current: boolean; configuration: BookCalculationInput; calculation: BookCalculation;
+};
+
+export function createSavedBook(configuration: BookCalculationInput, operationId: string, deadline: string) {
+  return authClient.postAuthenticatedJson<SavedBook>('/api/v1/book/saved-configurations', { operationId, configuration }, deadline);
+}
+
+export function saveBookRevision(projectId: string, expectedVersion: number, configuration: BookCalculationInput, requestId: string, deadline: string) {
+  return authClient.postAuthenticatedJson<SavedBook>(`/api/v1/book/saved-configurations/${encodeURIComponent(projectId)}/revisions`, { requestId, expectedVersion, configuration }, deadline);
+}
+
+export function reopenBook(projectId: string, version: number) {
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(projectId) || !Number.isSafeInteger(version) || version < 1) {
+    return Promise.reject(new Error('Enter a valid project ID and revision number.'));
+  }
+  return authClient.getAuthenticatedJson<SavedBook>(`/api/v1/book/saved-configurations/${encodeURIComponent(projectId)}/revisions/${version}`);
+}
+
+export function exportBook(saved: SavedBook, format: 'PDF' | 'SVG') {
+  return authClient.postAuthenticatedFile(`/api/v1/projects/${encodeURIComponent(saved.projectId)}/exports`, { revisionId: saved.revisionId, format });
+}

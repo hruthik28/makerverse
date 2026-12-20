@@ -1,0 +1,98 @@
+{
+  "scope": "Final local Paper evidence. Source hashes describe inspected files after the run; the runner does not attest container source hashes.",
+  "createdUtc": "2026-12-18T16:28:59.681338+00:00",
+  "sanctioned": {
+    "command": ".\\frontend\\scripts\\test-e2e.ps1",
+    "startUtc": "2026-12-18T16:22:57.0053834Z",
+    "endUtc": "2026-12-18T16:27:45.5083814Z",
+    "exitCode": 0,
+    "backend": {
+      "total": 280,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "playwright": {
+      "passed": 18
+    },
+    "paperSaveContractTests": 7,
+    "paperPersistence": {
+      "passed": 22
+    },
+    "paperHttp": {
+      "passed": 10
+    },
+    "migrationsValidated": 18
+  },
+  "frontend": {
+    "commands": [
+      "npm run test:unit",
+      "npm run build"
+    ],
+    "startUtc": "2026-12-18T16:24:31.4311613Z",
+    "endUtc": "2026-12-18T16:24:38.0694519Z",
+    "unitExitCode": 0,
+    "buildExitCode": 0,
+    "unitPassed": 13
+  },
+  "focused": {
+    "command": "mvn -B \"-Dtest=PaperSolidGeneratorTest,PaperNetGeneratorTest,PaperNetMarkingsTest,PaperNetMeasurementsTest,PaperAssemblyInstructionsTest,PaperDesignDerivationTest,PaperSheetLayoutTest,PaperPdfExportTest,PaperSvgZipExportTest,PaperSaveContractTest,PaperCanonicalizerTest,PaperRawInputFingerprintTest,PaperProjectControllerFeatureFlagTest\" test",
+    "cwd": "backend",
+    "exitCode": 0,
+    "passed": 58,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "startUtc": "2026-12-18T16:28:04.8178073Z",
+    "endUtc": "2026-12-18T16:28:16.2172940Z"
+  },
+  "chronology": {
+    "previousBackendTotal": 279,
+    "previousPaperSaveContractTests": 6,
+    "finalPaperSaveContractTests": 7,
+    "method": "demonstrationConfigurationsAreSaveableAndFitTheirSelectedSheet",
+    "previousIncluded": false,
+    "finalIncluded": true,
+    "previousSourceLastWriteUtc": "2026-12-18T16:17:01Z"
+  },
+  "logs": {
+    ".local/paper-final-regression.log": "413443f2d4ac472b72cab4c5eb2cd7b93ea7b12620a6de5ba59db8454aa42f18",
+    ".local/paper-final-frontend.log": "d27675ea257ad8565a0d941976759f92b4f883dd5d0e01f619e5de263a6a8902",
+    ".local/paper-final-focused.log": "801baa013e1b3f88a0227503d4fc713f8f88eebd7c2e89ad13d80aed867e4e12",
+    ".local/paper-campaign-regression.log": "709795951b04b8279a345af200d4fef79bab06f6b137e3c9ddaa859e3d38a8aa"
+  },
+  "inspectedSourceSha256": {
+    "backend/src/main/java/com/makerverse/paper/PaperAssemblyInstructions.java": "c15340f3f42186662fa4d8353e6e27cf0533822f55fba7cc2f99f30b806228d2",
+    "backend/src/main/java/com/makerverse/paper/PaperDesignDerivation.java": "ffe1a41bc28c7dd60ef70c579205ea1c4daf016a0c66fda560ceca05c6705752",
+    "backend/src/main/java/com/makerverse/paper/PaperNetGenerator.java": "8b203aba1ea4d404b00b14b47a8dbc4fe1d27a5e91a4297dc55d6d2b7ed5c136",
+    "backend/src/main/java/com/makerverse/paper/PaperNetMarkings.java": "d6da9fbbaed884bec9fae7bba2ddaac2f6a4aeffe18a8b059254e2bccf383969",
+    "backend/src/main/java/com/makerverse/paper/PaperNetMeasurements.java": "d109e0c29854ebfd1104ecb17ce5a52d34b4c0f2a58e317422230dee827c561b",
+    "backend/src/main/java/com/makerverse/paper/PaperPdfExport.java": "90ee8759eae0f29ba99a3f5699ca475a91d739341ccb910988ccab8c7e263e0c",
+    "backend/src/main/java/com/makerverse/paper/PaperSheetLayout.java": "ae5c57dac84aaef0bfef8f7e7c77fda7164a2e27b0e26d917b70e153b558bd9e",
+    "backend/src/main/java/com/makerverse/paper/PaperSolidGenerator.java": "fca59e96429ba5b662bfba00039df2e1cca2caa63df449e114d71e94dc952b43",
+    "backend/src/main/java/com/makerverse/paper/PaperSvgZipExport.java": "261f926a7283d5caccd9198c3cc3d8691a322efcaf8098ca0f802db3275fde24",
+    "backend/src/main/java/com/makerverse/platform/projects/PaperCanonicalizer.java": "cd0c50365bc9cba9027375cdaa06d1ddf54ebf00a64c4a3c82dc56071d9ae527",
+    "backend/src/main/java/com/makerverse/platform/projects/PaperPrintableArea.java": "b540e69a7c217657bffd5c7e4a3cdc68a270e18d0133df923643e4b6c14088d9",
+    "backend/src/main/java/com/makerverse/platform/projects/PaperProjectController.java": "bed3e22ce40a963738852ec84ecc316a951ba74ea9162920ae9824a5898b678f",
+    "backend/src/main/java/com/makerverse/platform/projects/PaperProjectIntegrationConfiguration.java": "647dfea176c7a812d4e2f324c2fcc6efb06dede7a3c2e471422710eb0b3fed0e",
+    "backend/src/main/java/com/makerverse/platform/projects/PaperProjectPersistence.java": "0386d3ba3473388a16cd68a352a7fe185fa9821ea895668a7320d55d3e0a549f",
+    "backend/src/test/java/com/makerverse/paper/PaperAssemblyInstructionsTest.java": "fbaf7fd8d99d0ec35b3eb5f72354c38877e269ae16c2201452c3851e62e3e89c",
+    "backend/src/test/java/com/makerverse/paper/PaperDesignDerivationTest.java": "16b084aec403fd3acefc3946bf12b0b17de2817d9eba3d95bfae2b88a7423b0c",
+    "backend/src/test/java/com/makerverse/paper/PaperLocalWorkloadTest.java": "7fcb2226793b0f5e0901d4ef403a485919ade47f4b07b0d954e05cc999bf0268",
+    "backend/src/test/java/com/makerverse/paper/PaperNetGeneratorTest.java": "7c0399c1c130ac10342188648201a3e804da4758604f803b03dfc00227751b79",
+    "backend/src/test/java/com/makerverse/paper/PaperNetMarkingsTest.java": "711c3b7da73affcc6ab9ce44fdac2ed771fd986f6ec671388bcb51b73c5e4f20",
+    "backend/src/test/java/com/makerverse/paper/PaperNetMeasurementsTest.java": "8e639475ac865a7b05db8e34d1bcbe1d76c73bb0cb912448dd08810da95fcf53",
+    "backend/src/test/java/com/makerverse/paper/PaperPdfExportTest.java": "a9a3baa06e6002f5258aeddc8f6d9ffd327727d68697aa059efc21e6dfa966e7",
+    "backend/src/test/java/com/makerverse/paper/PaperSheetLayoutTest.java": "f2ebf4d38d3c381ad439e9f4669b605539f5d1d36e77fe53bf3c9aec44acef42",
+    "backend/src/test/java/com/makerverse/paper/PaperSolidGeneratorTest.java": "9eafa9a7b341d2da41e2c081fe6d12a867b9d93201cfab341e266d2c73708a80",
+    "backend/src/test/java/com/makerverse/paper/PaperSvgZipExportTest.java": "13523f31b286593b2a0673d918709e280a6a1d0c8b67e408c27fd31ec07a4191",
+    "backend/src/test/java/com/makerverse/platform/projects/PaperCanonicalizerTest.java": "61e1e2387d30710edcda828c43b707a689ce09f3f3cdd50a4375cd6480faf23d",
+    "backend/src/test/java/com/makerverse/platform/projects/PaperProjectControllerFeatureFlagTest.java": "7201038dc382ca4343d97b862379ae90b1a97eb784e0e3a9b29d86b9fec3ebe6",
+    "backend/src/test/java/com/makerverse/platform/projects/PaperProjectHttpPostgresIntegrationTest.java": "d799a584a954887129f96e69b91431ed9cd34abe6ea87a3fd40d3956d1daae2d",
+    "backend/src/test/java/com/makerverse/platform/projects/PaperProjectPersistencePostgresIntegrationTest.java": "3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+    "backend/src/test/java/com/makerverse/platform/projects/PaperRawInputFingerprintTest.java": "7110d4da9114e38b136135594d88b7dd65f281e6537e2532ff2621db51114298",
+    "backend/src/test/java/com/makerverse/platform/projects/PaperSaveContractTest.java": "b4b648a00ae79be5c853bec8ef99dc0d95fa89915c4eff82ab4acb3c75ad2a83",
+    "frontend/tests/paper-disposable-api.spec.ts": "4769c907a052bf2429f8df926e892b1ab502b025d16248799edfaa4db1917085"
+  },
+  "bookDisposition": "WP09 accepted under OD-22; OD-19 defers export and rounded display. No further authorized independent task identified."
+}

@@ -1,0 +1,51 @@
+package com.makerverse.platform.projects;
+
+import com.makerverse.platform.persistence.DatabaseClockWatermark;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
+import org.springframework.scheduling.annotation.Scheduled;
+import org.springframework.stereotype.Component;
+
+import java.util.UUID;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+/** Daily bounded cleanup; clock authority identifiers are deployment configuration, never generated here. */
+@Component
+@ConditionalOnWebApplication(type = ConditionalOnWebApplication.Type.SERVLET)
+public final class ProjectRevisionRetentionJob {
+    private static final Logger LOG = Logger.getLogger(ProjectRevisionRetentionJob.class.getName());
+    private final ProjectRevisionRetention retention;
+    private final UUID lineageId;
+    private final UUID authorityEpoch;
+
+    public ProjectRevisionRetentionJob(
+            ProjectRevisionRetention retention,
+            @Value("${makerverse.database-clock.lineage-id:}") String lineage,
+            @Value("${makerverse.database-clock.authority-epoch:}") String epoch) {
+        this.retention = retention;
+        if (lineage.isBlank() && epoch.isBlank()) {
+            this.lineageId = null;
+            this.authorityEpoch = null;
+        } else if (lineage.isBlank() || epoch.isBlank()) {
+            throw new IllegalArgumentException("both database clock lineage and authority epoch must be configured together");
+        } else {
+            try {
+                this.lineageId = UUID.fromString(lineage);
+                this.authorityEpoch = UUID.fromString(epoch);
+            } catch (IllegalArgumentException malformed) {
+                throw new IllegalArgumentException("database clock lineage and authority epoch must be UUIDs");
+            }
+        }
+    }
+
+    @Scheduled(fixedDelayString = "${makerverse.project.revision-cleanup-delay-ms:86400000}")
+    public void cleanExpiredRevisions() {
+        if (lineageId == null) return; // No clock authority is provisioned; cleanup remains inactive.
+        try {
+            retention.cleanupExpired(lineageId, authorityEpoch, 100);
+        } catch (DatabaseClockWatermark.ClockUnavailableException unavailable) {
+            LOG.log(Level.WARNING, "Project revision cleanup skipped because trusted database-clock authority is unavailable.");
+        }
+    }
+}
