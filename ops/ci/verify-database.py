@@ -81,8 +81,15 @@ def main():
 
     try:
         run("migrations and schema privileges", compose + ["run", "--build", "--rm", "migration-check"])
-        run("disposable clock provisioning", compose + ["run", "--rm", "cursor-clock-provisioner"])
-        run("PostgreSQL backend tests", compose + ["run", "--build", "--rm", "backend-tests"])
+        # Clock tests require a fenced schema. HTTP listing tests require a provisioned
+        # clock and fence it on completion, so run those suites separately.
+        ordinary = "*,!PaperProjectHttpPostgresIntegrationTest,!CursorProjectListingPostgresIntegrationTest"
+        run("PostgreSQL backend tests", compose + ["run", "--build", "--rm", "backend-tests",
+            "mvn", "-B", "-Dtest=" + ordinary, "test"])
+        for suite in ("PaperProjectHttpPostgresIntegrationTest", "CursorProjectListingPostgresIntegrationTest"):
+            run("disposable clock provisioning", compose + ["run", "--rm", "cursor-clock-provisioner"])
+            run(suite, compose + ["run", "--rm", "backend-tests", "mvn", "-B", "-Dtest=" + suite, "test"])
+        run("restore disposable clock for packaged startup", compose + ["run", "--rm", "cursor-clock-provisioner"])
         run("packaged application readiness", compose + ["up", "--build", "--detach", "--wait",
             "--wait-timeout", "180", "app"])
         env["MAKERVERSE_SMOKE_URL"] = "http://127.0.0.1:8080"
