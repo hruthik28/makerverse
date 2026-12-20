@@ -30,6 +30,6 @@
 
 ## Evidence
 
-Local frontend unit tests and build passed. Maven verification completed with 305 tests reported, 88 skipped because PostgreSQL-dependent environments were absent on the host. The disposable database and packaged browser result is recorded in [Project status](PROJECT_STATUS.md). Hosted CI has not been run for these unpushed changes.
+Local frontend unit tests and build passed. Maven verification completed with 305 tests reported, 88 skipped because PostgreSQL-dependent environments were absent on the host. The disposable database and packaged browser result is recorded in [Project status](PROJECT_STATUS.md). Hosted [CI run 4](https://github.com/hruthik28/makerverse/actions/runs/50614333834) passed frontend, backend, packaged PostgreSQL and Playwright checks, and the image scan. Optional GitHub dependency review was skipped because the dependency graph is disabled. The documentation-only follow-up commit requires a fresh CI run.
 
 The [historical gate report](V1_FINAL_21_GATE_CLOSURE_REPORT.md) covers an earlier source state. It does not establish production acceptance. Current application defaults still expose sample workspaces and keep studio activation gated.

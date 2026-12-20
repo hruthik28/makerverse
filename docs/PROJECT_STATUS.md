@@ -613,6 +613,6 @@ The [deployment plan](DEPLOYMENT.md), [configuration](PRODUCTION_CONFIGURATION.m
 
 Local frontend units and build passed. Maven verification reported 305 tests with 88 skipped on the host. The disposable Docker harness passed migration checks, PostgreSQL backend tests, packaged readiness and live Playwright smoke checks. The first disposable run failed with an outdated test cursor-key timestamp; the corrected run passed. Frontend dependency audit reported zero vulnerabilities at the time of execution.
 
-Hosted CI and production target evidence remain pending. No infrastructure was purchased, deployed or released. Existing authorization and acceptance gates remain unchanged.
+Hosted [CI run 4](https://github.com/hruthik28/makerverse/actions/runs/50614333834) passed frontend, backend, packaged PostgreSQL and Playwright verification, and the image scan. Optional dependency review was skipped because the repository dependency graph is disabled. Production target evidence remains pending. No infrastructure was purchased, deployed or released. Existing authorization and acceptance gates remain unchanged.
 
 The isolated PR worktree also passed the frontend build, 19 frontend unit tests, migration checks, PostgreSQL backend tests, packaged startup and live Playwright smoke checks. Linux shell line endings are enforced for Docker-mounted scripts.
