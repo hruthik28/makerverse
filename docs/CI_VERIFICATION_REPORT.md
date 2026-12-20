@@ -12,13 +12,15 @@ The PR remains open and draft. Historical failures below were corrected in later
 
 | [6](https://github.com/hruthik28/makerverse/actions/runs/50618549765) | `2ef5a6bf5bb6395e7fc9549c3f3cb2c43f03e38d` | Dependencies workflow lint and packaged image comparison | ShellCheck SC2016 flagged literal Markdown backticks. The image comparison used the manifest identity, which can change when BuildKit generates attestations. All 306 disposable tests and browser smoke passed before the comparison. | Follow-up removes the literal backticks and compares filesystem layers and runtime configuration while retaining build attestations. | Follow-up CI required |
 
+| [7](https://github.com/hruthik28/makerverse/actions/runs/50619187612) | `038d0b851a930248764d951594ab3bcdf46bb0ab` | None | All four jobs passed. | The free dependency graph was then enabled and PR review added. | Historical pass |
+
 ## Verification scope
 
 The host Maven run reported 306 tests, 218 passed, 88 skipped, zero failures or errors. [The skip inventory](CI_TEST_SKIP_INVENTORY.md) lists each method and its unmet environment condition. Disposable PostgreSQL runs the same 306 tests in stages with a provisioned clock where required. The host skip is not a production-only gate.
 
 Frontend verification passed 19 unit tests, TypeScript and the production build. npm audit returned zero findings at execution time. The independent OSV check covers the locked npm inventory, including development dependencies, and resolved Maven compile, runtime and test dependencies. It checked 199 unique coordinates without matching advisories at execution time. It depends on OSV coverage and availability. It does not assess build plugin dependencies or license compatibility.
 
-GitHub Dependency Review is unavailable because the dependency graph is disabled. The public repository reports secret scanning and push protection enabled, with zero open secret-scanning alerts visible to the current account. The Dependabot alert endpoint was unavailable to that account. This does not establish the absence of secrets or vulnerabilities. No paid security features were enabled.
+The dependency graph was initially disabled. The repository administrator enabled the free dependency graph and vulnerability alerts. The PR comparison API returned two changed dependencies and no matching vulnerabilities. GitHub Dependency Review now runs on pull requests alongside the independent scan. The public repository reports secret scanning and push protection enabled, with zero open secret-scanning and Dependabot alerts visible to the current account. This does not establish the absence of secrets or vulnerabilities. No paid security features were enabled.
 
 The scanner generates a local CycloneDX SBOM and scans a local image archive. It downloads advisory databases without sending the image inventory to an external scanning service. The image ID and SBOM hash are reported in CI. The SBOM is ephemeral. Registry digests become available only after an approved publication.
 

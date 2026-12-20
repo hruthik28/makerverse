@@ -6,7 +6,7 @@ CI runs on pull requests and pushes to main. The reusable workflow also verifies
 
 - Frontend runs locked installation, unit tests, TypeScript and production build, and npm audit.
 - Backend runs Maven verification and records the dependency tree.
-- Dependencies resolves all Maven scopes, checks the npm lock inventory and queries OSV for both ecosystems. A matching advisory fails the job. npm audit also checks the npm dependency tree. GitHub Dependency Review remains unavailable while the repository dependency graph is disabled.
+- Dependencies resolves all Maven scopes, checks the npm lock inventory and queries OSV for both ecosystems. A matching advisory fails the job. npm audit also checks the npm dependency tree. GitHub Dependency Review checks PR changes using the enabled dependency graph. It fails for high or critical findings across runtime, development and unknown scopes. The independent scan covers the resolved inventory on every run.
 - Packaged runs disposable PostgreSQL migrations, privilege checks, clock-aware integration suites, backup and isolated recovery, then browser smoke against the packaged application. It builds and scans a local image and validates a locally generated CycloneDX SBOM. The scanner receives an image archive without Docker socket access. Advisory database downloads require network access.
 - Workflow policy tests check action pins, permissions and release gates. The scanner uses the documented clean Trivy 0.69.3 image digest following the upstream supply-chain incident. Update the digest only after reviewing upstream advisories.
 

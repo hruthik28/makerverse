@@ -623,3 +623,6 @@ The isolated PR worktree also passed the frontend build, 19 frontend unit tests,
 The isolated PR branch updates action pins, independent dependency scanning, production configuration validation, disposable recovery checks and protected release workflow controls. The [CI verification report](CI_VERIFICATION_REPORT.md) records historical failures and test scope. The [release checklist](RELEASE_READINESS.md) remains blocked pending target evidence and owner authorization.
 
 Host Maven verification reported 306 tests with 88 environment-dependent skips. Disposable PostgreSQL ran all 306 tests in clock-aware stages. Frontend units and build passed. The local recovery reproduction identified and corrected a missing disposable recovery flag. No production resources or studio activations were created.
+
+
+GitHub dependency graph and vulnerability alerts were enabled through the repository-admin API after confirming free public-repository availability. The PR comparison API returned two changes and no matching vulnerabilities. PR dependency review is pinned to the Node 24 release. Independent scanning remains active.
