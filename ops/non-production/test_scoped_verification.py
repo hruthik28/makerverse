@@ -1,5 +1,7 @@
 """Boundary tests for the standalone scoped verification runner."""
 import hashlib
+import contextlib
+import io
 from pathlib import Path
 import tempfile
 import unittest
@@ -46,6 +48,30 @@ class ScopedVerificationTests(unittest.TestCase):
         self.assertEqual(runner.verified_blob(data, object_id), data)
         with self.assertRaisesRegex(ValueError, "blob identity"):
             runner.verified_blob(data + b"changed", object_id)
+
+    def test_report_distinguishes_unavailable_and_failed_integrity(self):
+        current = {"applicationAndTests": "a" * 64}
+        for error, status, reason in (
+            (runner.HistoricalMaterialUnavailable("PINNED_MANIFEST_UNAVAILABLE"),
+             "HISTORICAL_PROVENANCE_UNRESOLVED", "PINNED_MANIFEST_UNAVAILABLE"),
+            (ValueError("identity mismatch"), "FAILED", "HISTORICAL_INTEGRITY_ERROR"),
+        ):
+            report = {"currentValidation": "NOT_RUN", "historicalStatus": "NOT_RUN",
+                      "historicalChecks": "NOT_RUN"}
+            with patch.object(runner, "source_identity", return_value=current), \
+                 patch.object(runner, "prepare_snapshot", side_effect=error), \
+                 contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(runner.verify(Path("."), "a" * 64, report), 1)
+            self.assertEqual(report["currentValidation"], "PASSED")
+            self.assertEqual(report["historicalStatus"], status)
+            self.assertEqual(report["historicalChecks"], "NOT_RUN")
+            self.assertEqual(report["reason"], reason)
+        with tempfile.TemporaryDirectory() as directory:
+            manifest = Path(directory) / "docs/evidence/campaign/manifest.json"
+            manifest.parent.mkdir(parents=True)
+            manifest.write_text('{"scope":"Local non-production fast-track closure"}', encoding="utf8")
+            with self.assertRaisesRegex(ValueError, "pin mismatch"):
+                runner.historical_manifest(Path(directory))
 
 
 if __name__ == "__main__":
