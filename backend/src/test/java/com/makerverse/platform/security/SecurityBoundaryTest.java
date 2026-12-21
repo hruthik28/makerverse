@@ -49,6 +49,23 @@ class SecurityBoundaryTest {
     private JdbcTemplate jdbc;
 
     @Test
+    void responsesRestrictBrowserExecutionAndReferrerDisclosure() throws Exception {
+        mvc.perform(get("/api/v1/health/live"))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Content-Security-Policy",
+                        "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
+                        + "img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; "
+                        + "base-uri 'self'; frame-ancestors 'none'; form-action 'self'"))
+                .andExpect(header().string("Referrer-Policy", "same-origin"))
+                .andExpect(header().string("X-Content-Type-Options", "nosniff"))
+                .andExpect(header().string("X-Frame-Options", "DENY"));
+        mvc.perform(get("/api/v1/private"))
+                .andExpect(status().isUnauthorized())
+                .andExpect(header().exists("Content-Security-Policy"))
+                .andExpect(header().string("Referrer-Policy", "same-origin"));
+    }
+
+    @Test
     void healthRemainsPublicButUnknownApiRoutesRequireAuthenticationWithoutServletSessions() throws Exception {
         when(jdbc.queryForObject("select 1", Integer.class)).thenReturn(1);
 
