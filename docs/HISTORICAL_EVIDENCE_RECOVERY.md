@@ -60,6 +60,13 @@ verification passed. Historical scoped verification remains
 `PINNED_MANIFEST_UNAVAILABLE`. The published prior evidence manifest passed
 integrity validation.
 
+The retained fast-track manifest was checked separately against its pinned SHA-256.
+Of 58 artifacts, 57 matched exactly and the status document matched its
+pinned historical prefix. The read-only historical verifier returned FAIL
+on the original workspace because current source and the appended status
+document differ from the sealed run. Prior, historical, closure, residual and
+provenance seal checks passed. No historical outputs were regenerated.
+
 The evaluator returned `BLOCKED`. The prior complete regression was reused
 only after verifying identical evaluator source identity and the original
 run-log hash. Its execution remains attributed to the earlier source commit.
@@ -84,7 +91,7 @@ Paper execution custody and registry discrepancy remain unresolved.
 The [audit manifest](evidence/historical-recovery-fd6a804/manifest.json)
 binds the [recovery matrix](evidence/historical-recovery-fd6a804/recovery-matrix.json)
 and [verification summary](evidence/historical-recovery-fd6a804/verification-summary.json).
-Its SHA-256 is `117a0a61e6de15379028115f09401b4ddbb0209b84342df2548a0ecae3717308`.
+Its SHA-256 is `d04320f7a1f9dd9c7fe787782eb1cdc57e8211d1420dfe2387f714a72f8619c1`.
 
 Retain the original bundles under controlled custody. Review their contents
 and obtain authorization before publishing any historical material. If

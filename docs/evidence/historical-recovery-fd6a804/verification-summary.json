@@ -22,5 +22,27 @@
     "NOT_APPLICABLE": 1
   },
   "paperCustody": "UNRESOLVED",
-  "production": "NO_GO"
+  "production": "NO_GO",
+  "historicalSealedAudit": {
+    "pinnedManifestSha256": "ef10c35223104dba4a774a8fb2cae81458c5b9b6608190f863e6b73c577f47c5",
+    "artifactChecks": {
+      "exact": 57,
+      "appendOnlyStatusPrefixMatches": 1,
+      "missing": 0
+    },
+    "originalWorkspaceVerifier": {
+      "command": "python -B ops/non-production/verify_fast_track.py",
+      "exitCode": 1,
+      "priorSeal": "PASS",
+      "historicalSeal": "PASS",
+      "closureSeal": "PASS",
+      "residualSeal": "PASS",
+      "provenanceSeal": "PASS",
+      "failures": [
+        "browserAndSource: Source identity changed",
+        "campaignSeal: Artifact mismatch: docs/PROJECT_STATUS.md"
+      ]
+    },
+    "scope": "Read-only check of retained original workspace. Current source differs from the sealed run. No historical outputs were regenerated."
+  }
 }
