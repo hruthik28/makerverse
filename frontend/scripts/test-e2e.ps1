@@ -2,6 +2,7 @@ param(
     [ValidateSet('PaperProjectPersistencePostgresIntegrationTest', 'PaperProjectHttpPostgresIntegrationTest', 'CoreSchemaPostgresIntegrationTest', 'PostgresMigrationUpgradeIntegrationTest', 'AuthSessionPostgresHttpIntegrationTest', 'EmailOutboxMailpitPostgresIntegrationTest', 'IdentityRetentionPostgresIntegrationTest', 'EncryptionKeyRotationPostgresIntegrationTest', 'BookCalculationPostgresHttpIntegrationTest', 'BookSavedWorkflowPostgresHttpIntegrationTest', 'BrickCalculationPostgresHttpIntegrationTest', 'CursorNoncePostgresIntegrationTest', 'CursorProjectListingPostgresIntegrationTest')]
     [string] $BackendTestFilter,
     [switch] $RunBrowserTests,
+    [switch] $BrowserOnly,
     [switch] $OperationalProbes
 )
 
@@ -280,6 +281,7 @@ try {
     }
     if (-not $healthy) { throw "Disposable backend did not return healthy status within three minutes. Last probe: $lastHealthProbe" }
 
+    if (-not $BrowserOnly) {
     # Failure-path tests substitute commands and never connect to PostgreSQL.
     & docker @dockerContextArgs compose --profile tests --project-name $projectName --file $composeFile exec -T database /bin/sh /ops/postgres/test-disposable-backup.sh
     if ($LASTEXITCODE -ne 0) { throw "Disposable backup harness tests failed (exit $LASTEXITCODE)." }
@@ -306,9 +308,11 @@ try {
     & docker @dockerContextArgs compose --profile tests --project-name $projectName --file $composeFile exec -T -e MAKERVERSE_TEST_DISPOSABLE_DATABASES=true recovery-db /bin/sh /ops/postgres/verify-cross-cluster-disposable.sh $projectName
     if ($LASTEXITCODE -ne 0) { throw "Disposable cross-cluster recovery verification failed (exit $LASTEXITCODE)." }
 
+    }
     & docker @dockerContextArgs compose --profile tests --project-name $projectName --file $composeFile run --build --rm cursor-clock-provisioner
     if ($LASTEXITCODE -ne 0) { throw "Disposable cursor-clock provisioning failed (exit $LASTEXITCODE)." }
 
+    if (-not $BrowserOnly) {
     # Run the complete backend suite in the isolated Compose database, including the
     # PostgreSQL integration test that is intentionally skipped by host-only Maven.
     if ($BackendTestFilter) {
@@ -320,9 +324,10 @@ try {
 
     & docker @dockerContextArgs compose --profile tests --project-name $projectName --file $composeFile run --build --rm cursor-clock-provisioner
     if ($LASTEXITCODE -ne 0) { throw "Disposable cursor-clock reprovisioning failed (exit $LASTEXITCODE)." }
+    }
 
-    if ($BackendTestFilter) {
-        if ($RunBrowserTests) {
+    if ($BackendTestFilter -or $BrowserOnly) {
+        if ($RunBrowserTests -or $BrowserOnly) {
             # Run the browser suite against the same filtered-test database, then
             # enable SMTP only for the disposable application under test.
             [Environment]::SetEnvironmentVariable('MAKERVERSE_EMAIL_DISPATCH_ENABLED', 'true', 'Process')
@@ -358,7 +363,11 @@ try {
             [Environment]::SetEnvironmentVariable('MAKERVERSE_PROJECT_LISTING_TEST_PAGE_SIZE', '2', 'Process')
             Push-Location (Join-Path $PSScriptRoot '..')
             try {
-                & npm run test:e2e:browser
+                if ($BrowserOnly) {
+                    & npx.cmd playwright test --reporter=line,json
+                } else {
+                    & npm run test:e2e:browser
+                }
                 $exitCode = $LASTEXITCODE
             } finally { Pop-Location }
             if ($exitCode -ne 0) { throw "Playwright browser suite failed (exit $exitCode)." }
