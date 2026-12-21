@@ -23,3 +23,5 @@ Use the [capacity validator](../ops/release-dependencies/capacity.py) only with 
 ## Local observations
 
 The [campaign report](PRODUCTION_CLOSURE_REPORT.md) records current local observations. The [historical residual report](V1_FINAL_RESIDUAL_DEFECT_REPORT.md) records database plans, rendering and interrupted exports for its own source identity. Neither establishes a hosted envelope. Full mixed-load, concurrent export and soak measurements on the target remain outstanding.
+
+The [target collection runbook](OD_07_TARGET_CAPACITY_RUNBOOK.md) describes offline verification and the unresolved execution boundary. OD-07 remains pending.

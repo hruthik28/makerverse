@@ -39,3 +39,7 @@ The `collect` command accepts the same config, environment and output arguments 
 The [existing Linux export collector](../ops/readiness/collect_target_resource.py) separately measures CSV and PDF at concurrency one and two with at least two repetitions. Follow the [target collection plan](V1_TARGET_EVIDENCE_COLLECTION_PLAN.md) for its prerequisites. Its cgroup current values do not establish actual container RSS. Capture service RSS and deployed HTTP behavior separately.
 
 Compare only authenticated target measurements with separately approved limits using `ops/readiness/evaluate_resource_limits.py`. Local fixtures and structural validation cannot satisfy resource-target or OD-07.
+
+## Target collection preparation
+
+Follow the [target collection runbook](OD_07_TARGET_CAPACITY_RUNBOOK.md) for the offline plan, evidence verification and execution restrictions. Target execution remains disabled pending an approved integration. The proposed workload and decision boundary remain unchanged.
