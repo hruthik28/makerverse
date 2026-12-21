@@ -606,3 +606,25 @@ The [reconciliation](V1_POST_QA_RECONCILIATION_20261219.md) records all 43 gates
 ## Current-source regression attempt — 2026-12-19
 
 The [attempt report](CURRENT_SOURCE_REGRESSION_ATTEMPT_20261219.md) records the canonical campaign. Source and automation identities remained stable, but Playwright passed 22 and failed 5. The repository rejected the incomplete regression. The visual index also requires reconciliation. No local gates transitioned and release remains blocked. The 18 external requests remain unchanged.
+
+## Production deployment preparation — 2026-12-20
+
+The [deployment plan](DEPLOYMENT.md), [configuration](PRODUCTION_CONFIGURATION.md), [CI/CD guide](CI_CD.md), [rollback plan](ROLLBACK_PLAN.md), [readiness checklist](RELEASE_READINESS.md) and [smoke procedure](PRODUCTION_SMOKE_TEST.md) describe the proposed deployment.
+
+Local frontend units and build passed. Maven verification reported 305 tests with 88 skipped on the host. The disposable Docker harness passed migration checks, PostgreSQL backend tests, packaged readiness and live Playwright smoke checks. The first disposable run failed with an outdated test cursor-key timestamp; the corrected run passed. Frontend dependency audit reported zero vulnerabilities at the time of execution.
+
+Hosted [CI run 4](https://github.com/hruthik28/makerverse/actions/runs/50614333834) passed frontend, backend, packaged PostgreSQL and Playwright verification, and the image scan. Optional dependency review was skipped because the repository dependency graph is disabled. Production target evidence remains pending. No infrastructure was purchased, deployed or released. Existing authorization and acceptance gates remain unchanged.
+
+The isolated PR worktree also passed the frontend build, 19 frontend unit tests, migration checks, PostgreSQL backend tests, packaged startup and live Playwright smoke checks. Linux shell line endings are enforced for Docker-mounted scripts.
+
+
+## PR 1 production preparation remediation — 2026-12-20
+
+The isolated PR branch updates action pins, independent dependency scanning, production configuration validation, disposable recovery checks and protected release workflow controls. The [CI verification report](CI_VERIFICATION_REPORT.md) records historical failures and test scope. The [release checklist](RELEASE_READINESS.md) remains blocked pending target evidence and owner authorization.
+
+Host Maven verification reported 306 tests with 88 environment-dependent skips. Disposable PostgreSQL ran all 306 tests in clock-aware stages. Frontend units and build passed. The local recovery reproduction identified and corrected a missing disposable recovery flag. No production resources or studio activations were created.
+
+
+GitHub dependency graph and vulnerability alerts were enabled through the repository-admin API after confirming free public-repository availability. The PR comparison API returned two changes and no matching vulnerabilities. PR dependency review is pinned to the Node 24 release. Independent scanning remains active.
+
+Hosted [CI run 9](https://github.com/hruthik28/makerverse/actions/runs/50620500284) passed all four jobs with zero check annotations. GitHub Dependency Review ran successfully. The disposable PostgreSQL stages passed all 306 tests. Production authorization and target evidence remain outstanding.

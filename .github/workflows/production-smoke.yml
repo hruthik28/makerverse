@@ -1,0 +1,46 @@
+name: Approved production smoke
+on:
+  workflow_dispatch:
+    inputs:
+      origin:
+        description: Approved production HTTPS origin
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  smoke:
+    if: github.ref == 'refs/heads/main' && vars.MAKERVERSE_RELEASE_AUTHORIZED == 'true'
+    environment: production
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Verify protected environment
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPOSITORY: ${{ github.repository }}
+        run: python3 ops/ci/verify-environment.py "$REPOSITORY" production
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '26'
+          package-manager-cache: false
+      - name: Verify explicitly approved origin
+        env:
+          REQUESTED_ORIGIN: ${{ inputs.origin }}
+          APPROVED_ORIGIN: ${{ vars.MAKERVERSE_PRODUCTION_ORIGIN }}
+        run: |
+          set -euo pipefail
+          test -n "$APPROVED_ORIGIN"
+          test "$REQUESTED_ORIGIN" = "$APPROVED_ORIGIN"
+          python3 -c 'import os, urllib.parse; u=urllib.parse.urlsplit(os.environ["REQUESTED_ORIGIN"]); assert u.scheme == "https" and u.hostname and not u.username and not u.password and not u.path and not u.query and not u.fragment'
+      - run: npm ci
+        working-directory: frontend
+      - run: npx playwright install --with-deps chromium
+        working-directory: frontend
+      - run: npm run test:smoke
+        working-directory: frontend
+        env:
+          MAKERVERSE_SMOKE_URL: ${{ inputs.origin }}

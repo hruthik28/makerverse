@@ -1,0 +1,130 @@
+"""Run migration, persistence and packaged browser checks on disposable CI Docker."""
+import base64
+from datetime import datetime, timedelta, timezone
+import os
+import re
+import secrets
+import socket
+import subprocess
+import sys
+import uuid
+
+
+def main():
+    desktop = sys.argv[1:] == ["--local-desktop"]
+    if sys.argv[1:] and not desktop:
+        raise SystemExit("Only --local-desktop is supported.")
+    if not desktop and (os.environ.get("GITHUB_ACTIONS") != "true"
+                        or os.environ.get("RUNNER_ENVIRONMENT") != "github-hosted"):
+        raise SystemExit("Use a GitHub-hosted runner or explicitly select local desktop.")
+    if os.environ.get("DOCKER_HOST") or os.environ.get("DOCKER_CONTEXT"):
+        raise SystemExit("Explicit Docker endpoints are not permitted.")
+    docker = ["docker", "--context", "desktop-linux"] if desktop else ["docker"]
+    context = ["docker", "context", "inspect"] + (["desktop-linux"] if desktop else [])
+    endpoint = subprocess.check_output(
+        context + ["--format", "{{.Endpoints.docker.Host}}"], text=True
+    ).strip()
+    if desktop and endpoint != "npipe:////./pipe/dockerDesktopLinuxEngine":
+        raise SystemExit("Expected the local Docker Desktop Linux named pipe.")
+    if not desktop and not endpoint.startswith("unix:///var/run/docker.sock"):
+        raise SystemExit("Expected the GitHub-hosted local Docker socket.")
+    for port in (8080, 8025):
+        with socket.socket() as probe:
+            try:
+                probe.bind(("127.0.0.1", port))
+            except OSError:
+                raise SystemExit(f"Local port {port} is already in use.") from None
+    project = "makerverse-e2e-" + uuid.uuid4().hex
+    env = os.environ.copy()
+    for name in (
+        "MAKERVERSE_DB_ADMIN_PASSWORD", "MAKERVERSE_DATABASE_PASSWORD",
+        "MAKERVERSE_MIGRATION_DATABASE_PASSWORD", "MAKERVERSE_RATE_LIMIT_HMAC_KEY",
+        "MAKERVERSE_TEST_CSRF_KEY", "MAKERVERSE_TEST_OUTBOX_KEY",
+        "MAKERVERSE_TEST_RATE_LIMIT_KEY", "MAKERVERSE_TEST_CURSOR_KEY",
+    ):
+        env[name] = base64.b64encode(secrets.token_bytes(32)).decode()
+    env.update({
+        "MAKERVERSE_E2E_PROJECT": project,
+        "MAKERVERSE_TEST_DISPOSABLE_DATABASES": "true",
+        "MAKERVERSE_CURSOR_CLOCK_LINEAGE_ID": str(uuid.uuid4()),
+        "MAKERVERSE_CURSOR_CLOCK_AUTHORITY_EPOCH": str(uuid.uuid4()),
+        "MAKERVERSE_CURSOR_ACTIVE_KEY_ID": "ci-cursor",
+        "MAKERVERSE_CURSOR_ACTIVE_KEY_CREATED_AT": (datetime.now(timezone.utc) - timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "MAKERVERSE_CSRF_KEY_ID": "integration-v1",
+        "MAKERVERSE_CSRF_KEY": env["MAKERVERSE_TEST_CSRF_KEY"],
+        "MAKERVERSE_EMAIL_OUTBOX_KEY_ID": "integration-outbox-v1",
+        "MAKERVERSE_EMAIL_OUTBOX_KEY": env["MAKERVERSE_TEST_OUTBOX_KEY"],
+        "MAKERVERSE_APP_ORIGIN": "http://127.0.0.1:8080",
+    })
+    compose = docker + ["compose", "--project-name", project, "--profile", "tests",
+               "-f", "compose.yaml", "-f", "ops/ci/compose.packaged.yaml"]
+
+    def run(label, command):
+        print("Checking " + label, flush=True)
+        result = subprocess.run(command, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        # Logs can contain database diagnostics. Keep them out of public CI output.
+        summaries = re.findall(r"(?m)^\[INFO\] Tests run: (\d+), Failures: (\d+), Errors: (\d+), Skipped: (\d+)\s*$", result.stdout)
+        if summaries:
+            total, failures, errors, skipped = map(int, summaries[-1])
+            print(f"Maven totals: reported={total} passed={total-failures-errors-skipped} skipped={skipped} failures={failures} errors={errors}", flush=True)
+        if result.returncode:
+            for clue in ("no space left on device", "failed to solve", "failed to fetch",
+                         "failed to compute cache key", "connection refused", "connection reset", "timed out",
+                         "non-resolvable parent POM", "checksum validation failed", "too many requests",
+                         "failed to download", "TLS handshake timeout", "no matching manifest",
+                         "temporary failure in name resolution", "service did not complete successfully",
+                         "unhealthy", "not found", "pull access denied", "no such file or directory",
+                         "Distinct disposable clusters required", "Restored structure or privileges differ",
+                         "Restored table data mismatch", "password authentication failed", "connection refused",
+                         "permission denied", "does not exist", "could not translate host name",
+                         "Archive integrity mismatch", "cleanup failed"):
+                if clue.lower() in result.stdout.lower():
+                    print("Diagnostic category:", clue, flush=True)
+            for line in result.stdout.splitlines():
+                match = re.search(r"Tests run: \d+, Failures: \d+, Errors: \d+, Skipped: \d+(?:.*?<<< (?:FAILURE|ERROR)!)?", line)
+                if match and ("<<<" in line or "[ERROR] Tests run:" in line):
+                    class_name = re.search(r"-- in ([A-Za-z0-9_.$]+)", line)
+                    print(match.group(0), class_name.group(1) if class_name else "", flush=True)
+                failure = re.search(r"\[ERROR\] (?:Failures|Errors): [0-9]+", line)
+                if failure:
+                    print(failure.group(0), flush=True)
+                case = re.search(r"\[ERROR\]\s+([A-Za-z0-9_.$]+(?:\[[0-9]+\])?):[0-9]+.*?»\s+([A-Za-z0-9_.$]+)", line)
+                if case:
+                    print("Failed test", case.group(1), case.group(2), flush=True)
+            if "BUILD FAILURE" in result.stdout:
+                print("Maven build failed.", flush=True)
+            raise RuntimeError(f"{label} failed with exit code {result.returncode}; inspect in an isolated reproduction.")
+
+    try:
+        run("migrations and schema privileges", compose + ["run", "--build", "--rm", "migration-check"])
+        # Clock tests require a fenced schema. HTTP listing tests require a provisioned
+        # clock and fence it on completion, so run those suites separately.
+        ordinary = "*,!PaperProjectHttpPostgresIntegrationTest,!CursorProjectListingPostgresIntegrationTest"
+        run("PostgreSQL backend tests", compose + ["run", "--build", "--rm", "backend-tests",
+            "mvn", "-B", "-Dtest=" + ordinary, "test"])
+        for suite in ("PaperProjectHttpPostgresIntegrationTest", "CursorProjectListingPostgresIntegrationTest"):
+            run("disposable clock provisioning", compose + ["run", "--rm", "cursor-clock-provisioner"])
+            run(suite, compose + ["run", "--rm", "backend-tests", "mvn", "-B", "-Dtest=" + suite, "test"])
+        run("disposable backup and restore", compose + ["exec", "-T", "database", "sh",
+            "/ops/postgres/verify-disposable-backup.sh", project])
+        run("disposable recovery cluster", compose + ["up", "--detach", "--wait", "--wait-timeout", "120", "recovery-db"])
+        run("cross-cluster backup and restore", compose + ["exec", "-T", "recovery-db", "sh",
+            "/ops/postgres/verify-cross-cluster-disposable.sh", project])
+        run("restore disposable clock for packaged startup", compose + ["run", "--rm", "cursor-clock-provisioner"])
+        run("packaged application readiness", compose + ["up", "--build", "--detach", "--wait",
+            "--wait-timeout", "180", "app"])
+        env["MAKERVERSE_SMOKE_URL"] = "http://127.0.0.1:8080"
+        npm = "npm.cmd" if os.name == "nt" else "npm"
+        run("packaged browser smoke", [npm, "--prefix", "frontend", "run", "test:smoke"])
+    finally:
+        # The name is generated here and belongs only to this run.
+        run("disposable cleanup", compose + ["down", "--volumes", "--remove-orphans", "--rmi", "local"])
+        for arguments in (["ps", "--all", "--quiet"], ["volume", "ls", "--quiet"], ["network", "ls", "--quiet"]):
+            remaining = subprocess.check_output(docker + arguments + ["--filter", "label=com.docker.compose.project=" + project], text=True)
+            if remaining.strip():
+                raise RuntimeError("Disposable Compose resources remain.")
+        print("Disposable containers, volumes and networks removed.", flush=True)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,63 @@
+name: Approved production deployment
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: Full candidate commit SHA
+        required: true
+        type: string
+      digest:
+        description: Candidate sha256 digest including prefix
+        required: true
+        type: string
+      evidence:
+        description: Approved release and migration evidence reference
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+  packages: read
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main' && vars.MAKERVERSE_RELEASE_AUTHORIZED == 'true' && vars.MAKERVERSE_DEPLOY_PROVIDER == 'render'
+    environment: production
+    runs-on: ubuntu-latest
+    concurrency:
+      group: production-deployment
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Verify protected environment
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPOSITORY: ${{ github.repository }}
+        run: python3 ops/ci/verify-environment.py "$REPOSITORY" production
+      - name: Verify candidate and request approved deployment
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+          REPOSITORY: ${{ github.repository }}
+          CANDIDATE_COMMIT: ${{ inputs.commit }}
+          CANDIDATE_DIGEST: ${{ inputs.digest }}
+          EVIDENCE_REFERENCE: ${{ inputs.evidence }}
+          ACTOR: ${{ github.actor }}
+        run: |
+          set -euo pipefail
+          [[ "$CANDIDATE_COMMIT" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$CANDIDATE_DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]]
+          test -n "$EVIDENCE_REFERENCE"
+          image="ghcr.io/${REPOSITORY,,}@$CANDIDATE_DIGEST"
+          gh run list --repo "$REPOSITORY" --workflow candidate.yml --commit "$CANDIDATE_COMMIT" --status success --json headSha --jq '.[0].headSha' | grep -Fx "$CANDIDATE_COMMIT" > /dev/null
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$ACTOR" --password-stdin
+          tagged="ghcr.io/${REPOSITORY,,}:$CANDIDATE_COMMIT"
+          docker pull "$tagged"
+          published="$(docker inspect --format '{{index .RepoDigests 0}}' "$tagged")"
+          test "$published" = "$image"
+          docker pull "$image"
+          actual="$(docker inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$image")"
+          test "$actual" = "$CANDIDATE_COMMIT"
+          export CANDIDATE_IMAGE="$image"
+          python3 ops/ci/render-deploy.py

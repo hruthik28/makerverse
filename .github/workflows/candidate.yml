@@ -1,0 +1,52 @@
+name: Publish release candidate
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: read
+  publish:
+    if: github.ref == 'refs/heads/main' && vars.MAKERVERSE_CANDIDATE_PUBLISH_AUTHORIZED == 'true'
+    needs: verify
+    environment: candidate-publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      packages: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Verify protected environment
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPOSITORY: ${{ github.repository }}
+        run: python3 ops/ci/verify-environment.py "$REPOSITORY" candidate-publish
+      - name: Build candidate
+        env:
+          REPOSITORY: ${{ github.repository }}
+          REVISION: ${{ github.sha }}
+        run: docker build --platform linux/amd64 --label "org.opencontainers.image.revision=$REVISION" -t "ghcr.io/${REPOSITORY,,}:$REVISION" .
+      - name: Scan candidate locally
+        run: bash ops/ci/scan-image.sh "ghcr.io/${REPOSITORY,,}:$REVISION"
+        env:
+          REPOSITORY: ${{ github.repository }}
+          REVISION: ${{ github.sha }}
+      - name: Build and publish candidate
+        env:
+          REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPOSITORY: ${{ github.repository }}
+          REVISION: ${{ github.sha }}
+          ACTOR: ${{ github.actor }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          image="ghcr.io/${REPOSITORY,,}"
+          printf '%s' "$REGISTRY_TOKEN" | docker login ghcr.io -u "$ACTOR" --password-stdin
+          docker push "$image:$REVISION"
+          digest="$(docker inspect --format '{{index .RepoDigests 0}}' "$image:$REVISION")"
+          printf 'Candidate commit: %s\n\nImage: %s\n' "$REVISION" "$digest" >> "$GITHUB_STEP_SUMMARY"

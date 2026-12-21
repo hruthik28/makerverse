@@ -61,7 +61,10 @@ test('dashboard filters sample projects and creates a local project in a chosen 
   await page.goto('/');
   await page.screenshot({ path: 'test-results/visual/dashboard-desktop.png', fullPage: true });
   await expect(page.getByRole('status')).toContainText('Application service connected');
-  await expect(page).toHaveScreenshot('dashboard-desktop.png', { fullPage: true });
+  const listingEnabled = Boolean(process.env.MAKERVERSE_E2E_PROJECT?.trim())
+    && process.env.MAKERVERSE_PROJECT_LISTING_UI_ENABLED === 'true';
+  await expect(page.getByRole('link', { name: 'View saved projects' })).toHaveCount(listingEnabled ? 1 : 0);
+  await expect(page).toHaveScreenshot(listingEnabled ? 'dashboard-desktop.png' : 'dashboard-prototype-desktop.png', { fullPage: true });
   await expect(page.getByRole('heading', { name: 'Your projects' })).toBeVisible();
   await expect(page.getByRole('list', { name: 'Projects' }).getByRole('listitem')).toHaveCount(3);
 
