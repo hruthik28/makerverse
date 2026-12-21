@@ -82,11 +82,16 @@ test('authenticated Brick calculation derives, explicitly saves and reopens an o
   await page.getByLabel('Part 1').selectOption('plate2');
   await page.getByLabel('Rotation 1').selectOption('90');
   await expect(page.getByRole('img', { name: 'Isometric preview of 1 placements' })).toBeVisible();
+  await page.getByLabel('X coordinate 1').fill('7');
+  await expect(page.locator('.brick-preview svg title')).toHaveText('plate2 red at 7, 0, 0');
+  await page.getByLabel('X coordinate 1').fill('0');
   await page.getByRole('button', { name: 'Start empty design' }).click();
   await page.getByRole('button', { name: 'Add placement' }).click();
 
   await page.getByLabel('Available quantity for unit / red (leave blank if unknown)').fill('0');
   await page.getByRole('button', { name: 'Add placement' }).click();
+  await page.getByLabel('X coordinate 2').fill('7');
+  await expect(page.locator('.brick-preview svg title')).toHaveText(['unit red at 0, 0, 0', 'unit red at 7, 0, 0']);
   await page.getByLabel('X coordinate 2').fill('1');
   await page.getByRole('button', { name: 'Add placement' }).click();
   await page.getByLabel('X coordinate 3').fill('0');

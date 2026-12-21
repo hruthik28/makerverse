@@ -1,6 +1,6 @@
 import { memo, useId, useLayoutEffect, useMemo, useRef } from 'react';
 import type { BrickCalculation, BrickPart } from '../../api/brickClient';
-import { buildBrickScene, translatedBrickScene, type DraftPlacement } from './brickScene';
+import { buildBrickScene, editedBrickScene, translatedBrickScene, type DraftPlacement } from './brickScene';
 
 const BrickGlyph = memo(function BrickGlyph({ partCode, color, x, y, z, transform, shapeId }: {
   partCode: string; color: string; x: string; y: string; z: string;
@@ -32,6 +32,9 @@ export function BrickPreview({ placements, parts, bounds }: {
     const move = prior && prior.parts === parts && !bounds && !prior.bounds
       ? translatedBrickScene(prior.placements, placements, prior.scene) : null;
     if (move) return { base: prior!.placements, scene: move.scene, offset: move.offset, viewBox: move.viewBox, translated: true };
+    const edit = prior && prior.parts === parts && !bounds && !prior.bounds
+      ? editedBrickScene(prior.placements, placements, prior.scene) : null;
+    if (edit) return { base: placements, scene: edit, offset: [0, 0], viewBox: edit.viewBox, translated: false };
     const scene = buildBrickScene(placements, parts, bounds);
     return { base: placements, scene, offset: [0, 0], viewBox: scene.viewBox, translated: false };
   }, [placements, parts, bounds]);
