@@ -1,6 +1,8 @@
 package com.makerverse.platform.security;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.parallel.Execution;
+import org.junit.jupiter.api.parallel.ExecutionMode;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
@@ -29,6 +31,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
         "makerverse.security.rate-limit.hmac-key=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
 })
 @AutoConfigureMockMvc
+// The methods share a Spring-managed Mockito bean and its reset lifecycle.
+@Execution(ExecutionMode.SAME_THREAD)
 class CsrfHttpFlowTest {
     @Autowired MockMvc mvc;
     @MockitoBean JdbcTemplate jdbc;
