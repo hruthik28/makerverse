@@ -1,5 +1,9 @@
 # V1 final acceptance status
 
+## Current reconciliation — 2026-12-21
+
+The [new assessment](PRODUCTION_READINESS_ASSESSMENT.md) records current-source evaluation failures and the [blocker register](PRODUCTION_BLOCKERS.md) records outstanding decisions. Historical PASS_LOCAL rows below remain tied to their recorded source. They do not establish current acceptance. No formal gate transitions were approved.
+
 ## Current external closure preparation
 
 **Release BLOCKED.** The [2026-12-19 preparation report](V1_EXTERNAL_CLOSURE_READINESS_20261219T1519Z.md) confirms the canonical local baseline and all 43 gate dispositions. External evidence and owner decisions remain outstanding.
