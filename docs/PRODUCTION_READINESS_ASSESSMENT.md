@@ -24,3 +24,5 @@ The [blocker inventory](../ops/readiness/blockers.json) and [registry](../ops/re
 ## Publication
 
 The security change is proposed in [PR #8](https://github.com/hruthik28/makerverse/pull/8). The evidence and tooling branch is stacked on it. Review and integration remain owner decisions. Hosted checks verify the proposed code and do not establish production acceptance.
+
+[PR #9](https://github.com/hruthik28/makerverse/pull/9) contains the evidence and tooling changes. Its [implementation CI](https://github.com/hruthik28/makerverse/actions/runs/50733091815) passed.
