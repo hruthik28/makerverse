@@ -105,7 +105,15 @@ class LedgerModel:
             self.seal('reserved-and-leased', execution)
             return epoch
 
+    @staticmethod
+    def validate_fence(epoch):
+        # All live-authority callers, including gate, must use an exact
+        # positive integer. Python otherwise treats True and 1.0 as equal to 1.
+        if type(epoch) is not int or epoch <= 0:
+            raise ValueError('invalid fencing token')
+
     def live(self, execution, controller, epoch):
+        self.validate_fence(epoch)
         r = self.state['runs'].get(execution)
         a = self.state['auth'].get(execution)
         if (not r or not a or a['status'] != 'consumed' or self.now >= a['end'] or
@@ -127,6 +135,7 @@ class LedgerModel:
     def gate(self, execution, controller, epoch, ledger_available):
         # Simulates an enforcement point that cannot use a cached lease.
         with self.lock:
+            self.validate_fence(epoch)
             if not ledger_available:
                 raise ValueError('authority unavailable')
             self.live(execution, controller, epoch)
@@ -278,6 +287,27 @@ class ProtocolModelTests(unittest.TestCase):
                           lambda: self.ledger.renew('next', 'controller', epoch, 10)):
             with self.assertRaises(ValueError):
                 operation()
+
+    def test_live_and_gate_require_positive_integer_fences(self):
+        epoch = self.running()
+        self.assertEqual(epoch, 1)
+        self.assertEqual(self.ledger.live('exec', 'controller', epoch)['epoch'], epoch)
+        self.ledger.gate('exec', 'controller', epoch, True)
+        for invalid in (True, False, 0, -1, 1.0, 1.5, '1', '', None, [], {}):
+            with self.subTest(token=invalid):
+                with self.assertRaises(ValueError):
+                    self.ledger.live('exec', 'controller', invalid)
+                with self.assertRaises(ValueError):
+                    self.ledger.gate('exec', 'controller', invalid, True)
+        for stale in (epoch + 1,):
+            with self.assertRaises(ValueError):
+                self.ledger.live('exec', 'controller', stale)
+            with self.assertRaises(ValueError):
+                self.ledger.gate('exec', 'controller', stale, True)
+        with self.assertRaises(TypeError):
+            self.ledger.live('exec', 'controller')
+        with self.assertRaises(TypeError):
+            self.ledger.gate('exec', 'controller', ledger_available=True)
 
     def test_revocation_and_expiry(self):
         epoch = self.running()
