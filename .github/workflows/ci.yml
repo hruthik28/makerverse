@@ -37,6 +37,13 @@ jobs:
           java-version: '21'
       - run: mvn -B -C verify
         working-directory: backend
+      - name: Verify security tests with parallel execution enabled
+        working-directory: backend
+        run: >-
+          mvn -B -C -Dtest=CsrfHttpFlowTest,SecurityBoundaryTest
+          -Djunit.jupiter.execution.parallel.enabled=true
+          -Djunit.jupiter.execution.parallel.mode.default=concurrent
+          -Djunit.jupiter.execution.parallel.mode.classes.default=concurrent test
       - run: mvn -B -C dependency:tree
         working-directory: backend
   packaged:
