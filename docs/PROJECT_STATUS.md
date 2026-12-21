@@ -653,3 +653,7 @@ The [recovery audit](HISTORICAL_EVIDENCE_RECOVERY.md) verified seven retained
 local targets against recorded hashes. The targets remain absent from a clean
 repository checkout. Evidence-and-release remains unverified and production
 remains NO_GO.
+
+## OD-07 target capacity preparation
+
+The [collection runbook](OD_07_TARGET_CAPACITY_RUNBOOK.md) and offline planning and verification tool prepare the proposed workload handoff. The independent security review disabled target execution pending an approved, validated isolation integration. Synthetic tests and the disposable local CSV/PDF benchmark passed. The local benchmark verified two repetitions per format and cleanup; native and worker allocation metrics were unavailable. No target was contacted. An authorized collector, representative target measurements, authenticated intake and the owner's numerical decision remain outstanding. WP12 remains IN PROGRESS / NOT ACCEPTED and production remains NO_GO.

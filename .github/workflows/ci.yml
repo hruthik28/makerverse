@@ -121,6 +121,8 @@ jobs:
           python-version: '3.12'
       - name: Test scoped verification
         run: python -B -m unittest discover -s ops/non-production -p test_scoped_verification.py
+      - name: Test OD-07 offline structural verification
+        run: python -B -m unittest discover -s ops/release-dependencies -p test_target_capacity.py -v
       - name: Verify clean checkout and historical provenance status
         run: |
           python -B - <<'PY'
