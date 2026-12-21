@@ -123,6 +123,8 @@ jobs:
         run: python -B -m unittest discover -s ops/non-production -p test_scoped_verification.py
       - name: Test OD-07 offline structural verification
         run: python -B -m unittest discover -s ops/release-dependencies -p test_target_capacity.py -v
+      - name: Test OD-07 boundary design models
+        run: python -B -m unittest discover -s ops/release-dependencies -p test_od07_boundary_design.py -v
       - name: Verify clean checkout and historical provenance status
         run: |
           python -B - <<'PY'
