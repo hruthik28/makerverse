@@ -36,6 +36,13 @@ ADDITIONAL_INPUTS = (
     "frontend/scripts/verify-demo.mjs", "frontend/scripts/verify-demo-playback.mjs",
 )
 
+class HistoricalMaterialUnavailable(FileNotFoundError):
+    """A required historical input is absent and cannot be verified."""
+
+
+class CurrentIdentityMismatch(ValueError):
+    """The supplied current-source identity does not match."""
+
 
 def sha256(data):
     return hashlib.sha256(data).hexdigest()
@@ -62,9 +69,9 @@ def source_identity(root):
 def validate_current(identity, expected):
     if expected is not None:
         if not re.fullmatch(r"[0-9a-f]{64}", expected):
-            raise ValueError("Expected current fingerprint must be a lowercase SHA-256")
+            raise CurrentIdentityMismatch("Expected current fingerprint must be a lowercase SHA-256")
         if identity["applicationAndTests"] != expected:
-            raise ValueError("Current source identity mismatch")
+            raise CurrentIdentityMismatch("Current source identity mismatch")
 
 
 def verified_prefix(data, entry):
@@ -88,9 +95,16 @@ def copy_file(root, destination, name):
 
 def historical_manifest(root):
     for path in (root / "docs/evidence").glob("*/manifest.json"):
-        if sha256(path.read_bytes()) == MANIFEST_SHA256:
-            return path, json.loads(path.read_bytes())
-    raise FileNotFoundError("Pinned historical manifest unavailable")
+        data = path.read_bytes()
+        if sha256(data) == MANIFEST_SHA256:
+            return path, json.loads(data)
+        try:
+            candidate = json.loads(data)
+        except (ValueError, UnicodeError):
+            continue
+        if isinstance(candidate, dict) and candidate.get("scope") == "Local non-production fast-track closure":
+            raise ValueError("Historical manifest pin mismatch")
+    raise HistoricalMaterialUnavailable("PINNED_MANIFEST_UNAVAILABLE")
 
 
 def verified_blob(data, object_id):
@@ -111,7 +125,7 @@ def prepare_snapshot(root, destination):
     expected = json.loads(record)
     for name in ("verify_fast_track.py", "test_fast_track.py"):
         if not (root / "ops/non-production" / name).is_file():
-            raise FileNotFoundError("Historical verifier or tests unavailable")
+            raise HistoricalMaterialUnavailable("HISTORICAL_VERIFIER_UNAVAILABLE")
     names = subprocess.check_output([
         "git", "ls-files", "--cached", "--others", "--exclude-standard", "-z"], cwd=root)
     ignored = subprocess.check_output([
@@ -140,19 +154,19 @@ def prepare_snapshot(root, destination):
         shutil.copyfile(Path(__file__).resolve().parent / name, target)
 
 
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--workspace", type=Path, default=ROOT)
-    parser.add_argument("--expected-current", help="Expected application-and-tests SHA-256")
-    args = parser.parse_args()
-    root = args.workspace.resolve()
+def verify(root, expected, report):
+    phase = "current"
     try:
         current = source_identity(root)
+        report["currentSource"] = current
         print(json.dumps({"currentSource": current}, sort_keys=True), flush=True)
-        validate_current(current, args.expected_current)
+        validate_current(current, expected)
+        report["currentValidation"] = "PASSED" if expected is not None else "REPORTED"
+        phase = "historical"
         with tempfile.TemporaryDirectory(prefix="makerverse-historical-checks-") as directory:
             snapshot = Path(directory)
             prepare_snapshot(root, snapshot)
+            report["historicalChecks"] = "RUNNING"
             env = os.environ.copy()
             env.pop("PYTHONPATH", None)
             for command in (
@@ -161,12 +175,40 @@ def main():
             ):
                 result = subprocess.run(command, cwd=snapshot, env=env)
                 if result.returncode:
+                    report.update(historicalStatus="FAILED", historicalChecks="FAILED",
+                                  reason="HISTORICAL_CHECK_FAILED")
                     return result.returncode
+        report.update(historicalStatus="PASSED", historicalChecks="PASSED")
+        print("Historical snapshot checks passed. Current source identity was reported separately.")
+        return 0
+    except HistoricalMaterialUnavailable as exc:
+        report.update(historicalStatus="HISTORICAL_PROVENANCE_UNRESOLVED", reason=str(exc))
+        print("HISTORICAL_PROVENANCE_UNRESOLVED:", exc, file=sys.stderr)
     except (OSError, ValueError, KeyError, StopIteration, subprocess.CalledProcessError) as exc:
-        print("Verification failed or historical provenance unresolved:", exc, file=sys.stderr)
-        return 1
-    print("Historical snapshot checks passed. Current source identity was reported separately.")
-    return 0
+        if phase == "current":
+            report.update(currentValidation="FAILED", reason="CURRENT_SOURCE_ERROR")
+            if isinstance(exc, CurrentIdentityMismatch):
+                report["reason"] = "CURRENT_IDENTITY_MISMATCH"
+        else:
+            report.update(historicalStatus="FAILED", reason="HISTORICAL_INTEGRITY_ERROR")
+            if report["historicalChecks"] == "RUNNING":
+                report["historicalChecks"] = "FAILED"
+        print("Verification failed:", exc, file=sys.stderr)
+    return 1
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--workspace", type=Path, default=ROOT)
+    parser.add_argument("--expected-current", help="Expected application-and-tests SHA-256")
+    parser.add_argument("--report-json", type=Path, help="Write a machine-readable result")
+    args = parser.parse_args()
+    report = {"currentValidation": "NOT_RUN", "historicalStatus": "NOT_RUN",
+              "historicalChecks": "NOT_RUN"}
+    code = verify(args.workspace.resolve(), args.expected_current, report)
+    if args.report_json:
+        args.report_json.write_text(json.dumps(report, sort_keys=True) + "\n", encoding="utf8")
+    return code
 
 
 if __name__ == "__main__":
