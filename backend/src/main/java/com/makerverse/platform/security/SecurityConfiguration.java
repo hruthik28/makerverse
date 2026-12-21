@@ -44,7 +44,10 @@ public class SecurityConfiguration {
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers(HttpMethod.GET,
                                 "/api/v1/health", "/api/v1/health/live", "/api/v1/health/ready",
-                                "/api/v1/auth/csrf").permitAll()
+                                "/api/v1/auth/csrf",
+                                "/", "/index.html", "/assets/**", "/favicon.svg",
+                                "/landing.html", "/landing.css", "/og-makerverse.png",
+                                "/paper-workspace.png", "/robots.txt", "/sitemap.xml").permitAll()
                         .requestMatchers(HttpMethod.POST,
                                 "/api/v1/auth/registrations", "/api/v1/auth/registrations/resend",
                                 "/api/v1/auth/registrations/verify", "/api/v1/auth/login",
