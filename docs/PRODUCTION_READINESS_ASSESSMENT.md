@@ -21,8 +21,6 @@ The [historical acceptance matrix](V1_FINAL_ACCEPTANCE_STATUS.md) remains bound 
 
 The [blocker inventory](../ops/readiness/blockers.json) and [registry](../ops/readiness/requirements.json) retain their formal criteria. A Windows CRLF checkout can additionally fail raw artifact hash checks. Evaluate historical byte identities from a Git-byte checkout on Linux or with line-ending conversion disabled, and preserve the original sealed files. The current evaluator is blocked even on Git bytes by source identity mismatches.
 
-## Publication
+## Integration
 
-The security change is proposed in [PR #8](https://github.com/hruthik28/makerverse/pull/8). The evidence and tooling branch is stacked on it. Review and integration remain owner decisions. Hosted checks verify the proposed code and do not establish production acceptance.
-
-[PR #9](https://github.com/hruthik28/makerverse/pull/9) contains the evidence and tooling changes. Its [implementation CI](https://github.com/hruthik28/makerverse/actions/runs/50733091815) passed.
+[PR #8](https://github.com/hruthik28/makerverse/pull/8) merged as `99aa1a3400af22025bce064d2e021fb4a0b9995b`. [PR #9](https://github.com/hruthik28/makerverse/pull/9) was retargeted to main and merged as `7da9982ff80905ba17a30189903284f520bf6d27`. The [publication plan](CHANGE_PUBLICATION_PLAN.md) records CI and the intermediate Maven Central rate limit. Hosted checks verify the integrated code and do not establish production acceptance.

@@ -8,11 +8,17 @@ The [assessment](PRODUCTION_READINESS_ASSESSMENT.md) remains **NO_GO**. The [new
 
 The [dependency inventory](evidence/production-closure-a9ce1e92acbe49c096cdc9c4b82203a8/dependencies.json) lists the 199 scanned coordinates. The [manifest](evidence/production-closure-a9ce1e92acbe49c096cdc9c4b82203a8/manifest.json) has SHA-256 `d3f8f79a44a45c5dbf9dd56b4a3dd1d713c74dba0c3af1433eab7c844b544544`. These hashes refer to Git file bytes. The source identity in the summary was independently evaluated on the proposed Git bytes.
 
+## Integration status
+
+[PR #8](https://github.com/hruthik28/makerverse/pull/8) and [PR #9](https://github.com/hruthik28/makerverse/pull/9) were merged in order. The [publication plan](CHANGE_PUBLICATION_PLAN.md) records the merge SHAs and hosted runs. The local observations below retain their original scope and do not authorize release.
+
 ## CSRF investigation
 
 Hosted [run 50722677579](https://github.com/hruthik28/makerverse/actions/runs/50722677579) failed once in `CsrfHttpFlowTest` and passed on retry. The retained log identifies the class and one failure among five tests. The database runner withheld the assertion, so the exact original assertion and cause cannot be recovered from that log.
 
 Eight isolated runs passed all five tests. Forced JUnit parallel execution reproduced interference in the shared Spring Mockito `JdbcTemplate`, including conflicting return types and interaction assertions. Serializing methods in that class restored five passing tests with parallel execution enabled. This fixes a demonstrated isolation defect. It does not prove that the hosted failure had the same cause.
+
+The post-merge parallel audit also reproduced shared-mock interference in `SecurityBoundaryTest`, with authentication responses of 401 where 404 and 503 were expected. Its methods now run on the same thread. CI explicitly exercises both classes with parallel execution enabled. The sealed summary below retains the source identity from the earlier campaign and does not attest this later test change.
 
 The application still checks exact origin or referer and a database-bound CSRF token on unsafe requests. Session cookies and token rotation remain covered by HTTP and PostgreSQL tests. A database failure denies the request. The full backend verification reported 307 tests with 88 skipped on the host. The disposable PostgreSQL run separately exercised the integration suites.
 

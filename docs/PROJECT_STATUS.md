@@ -2,9 +2,7 @@
 
 ## Production blocker closure — 2026-12-21
 
-The [closure report](PRODUCTION_CLOSURE_REPORT.md) records local security, browser, database and failure-injection verification. [PR #8](https://github.com/hruthik28/makerverse/pull/8) proposes the browser headers and CSRF test isolation. Its [hosted CI](https://github.com/hruthik28/makerverse/actions/runs/50731498786) passed. The evidence branch is stacked on that PR. [Production readiness](PRODUCTION_READINESS_ASSESSMENT.md) remains NO_GO and [blockers](PRODUCTION_BLOCKERS.md) retain all formal gates.
-
-[PR #9](https://github.com/hruthik28/makerverse/pull/9) contains the evidence branch. Its [implementation CI](https://github.com/hruthik28/makerverse/actions/runs/50733091815) passed.
+[PR #8](https://github.com/hruthik28/makerverse/pull/8) and [PR #9](https://github.com/hruthik28/makerverse/pull/9) were integrated in order. The [publication plan](CHANGE_PUBLICATION_PLAN.md) records the merge commits and CI runs. The [closure report](PRODUCTION_CLOSURE_REPORT.md) records local security, browser, database and failure-injection verification. [Production readiness](PRODUCTION_READINESS_ASSESSMENT.md) remains NO_GO and [blockers](PRODUCTION_BLOCKERS.md) retain all formal gates.
 
 ## Public repository publication — 2026-12-20
 

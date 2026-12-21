@@ -1,10 +1,10 @@
 # Change publication plan
 
-## Production closure proposals
+## Production closure integration
 
-[PR #8](https://github.com/hruthik28/makerverse/pull/8) proposes browser security headers and CSRF test isolation against main. [Hosted CI](https://github.com/hruthik28/makerverse/actions/runs/50731498786) passed at `c93b8da1ae9dcd694c0564661c12c1b1362db8a0`. The evidence and tooling proposal is stacked on the security branch. Integrate the security PR first if approved, then retarget the evidence PR to main and recheck its diff and CI. No automatic merge or release is authorized.
+[PR #8](https://github.com/hruthik28/makerverse/pull/8) merged into main as `99aa1a3400af22025bce064d2e021fb4a0b9995b`. Its [PR CI](https://github.com/hruthik28/makerverse/actions/runs/50731498786) passed. The [first main run](https://github.com/hruthik28/makerverse/actions/runs/50737801513) encountered Maven Central HTTP 429 before backend tests. The failed job passed on the second attempt.
 
-[PR #9](https://github.com/hruthik28/makerverse/pull/9) contains the evidence and tooling proposal. Its [hosted CI](https://github.com/hruthik28/makerverse/actions/runs/50733091815) passed at `93439a0ba03df7dae8df4376437b861a8483d2ee`. The subsequent documentation update records that run.
+[PR #9](https://github.com/hruthik28/makerverse/pull/9) was retargeted to main after #8 and merged as `7da9982ff80905ba17a30189903284f520bf6d27`. Its [retargeted CI rerun](https://github.com/hruthik28/makerverse/actions/runs/50734033633) passed. The [integrated main CI](https://github.com/hruthik28/makerverse/actions/runs/50738636947) passed all five jobs. No production release was authorized.
 
 ## Controlled integration
 

@@ -2,6 +2,8 @@ package com.makerverse.platform.security;
 
 import com.makerverse.identity.OwnerPrincipal;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.parallel.Execution;
+import org.junit.jupiter.api.parallel.ExecutionMode;
 import jakarta.servlet.http.Cookie;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationContext;
@@ -38,6 +40,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
         "makerverse.email.outbox-key=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
 })
 @AutoConfigureMockMvc
+// These tests change the same Spring-managed JDBC mock.
+@Execution(ExecutionMode.SAME_THREAD)
 class SecurityBoundaryTest {
     @Autowired
     private MockMvc mvc;
