@@ -1,17 +1,18 @@
-"""Prepare a current pending review index while retaining the historical index."""
+"""Prepare current pending review references without changing sealed historical indexes."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
-from evaluate import ROOT, load, sha, source_identity
+from evaluate import ROOT, sha, source_identity
+from visual_review_integrity import ORIGINAL_PIN, PREVIOUS_PIN, pinned_bytes
 
 
 def build():
     original = ROOT / 'docs/closure/visual-review.json'
     previous = ROOT / 'docs/closure/visual-review-current.json'
-    if sha(previous) != '300f6554741cd5f7773e5722c04ab9bcbd7cfcab7a52056ae97b1802f872914d':
-        raise ValueError('Previous review index changed')
-    review = load(original)
+    review = json.loads(pinned_bytes(original, ORIGINAL_PIN))
+    pinned_bytes(previous, PREVIOUS_PIN)
     for item in review['items']:
         path = ROOT / item['evidence']
         if item['id'].startswith('workflow-'):
@@ -19,8 +20,8 @@ def build():
             item['sha256'] = sha(path)
         elif sha(path) != item['sha256']:
             raise ValueError('Historical image changed: ' + item['id'])
-    return dict(review, schemaVersion=3, historicalIndexSha256=sha(original),
-                previousReviewIndexSha256=sha(previous), sourceIdentity=source_identity(),
+    return dict(review, schemaVersion=3, historicalIndexSha256=ORIGINAL_PIN,
+                previousReviewIndexSha256=PREVIOUS_PIN, sourceIdentity=source_identity(),
                 reviewPurpose='Current test source references only. Owner review remains pending. Execution evidence is recorded separately.')
 
 

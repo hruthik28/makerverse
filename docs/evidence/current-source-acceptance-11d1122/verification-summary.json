@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "11d11228dfdffc46589b848c99e0422f55b01b8e",
+  "sourceIdentity": "source-set-sha256:e410cd6c468d204af13952961406f877bceb3b55220639325bf57f213445afb2",
+  "recordedAt": "2026-12-21T07:41:20.715718+00:00",
+  "regression": {
+    "command": "powershell -NoProfile -ExecutionPolicy Bypass -File frontend/scripts/test-e2e.ps1 -OperationalProbes",
+    "startUtc": "2026-12-21T07:31:54.5618884Z",
+    "endUtc": "2026-12-21T07:38:25.5370557Z",
+    "exitCode": 0,
+    "sourceIdentityBeforeRun": "source-set-sha256:e410cd6c468d204af13952961406f877bceb3b55220639325bf57f213445afb2",
+    "sourceIdentityAfterRun": "source-set-sha256:e410cd6c468d204af13952961406f877bceb3b55220639325bf57f213445afb2",
+    "rawLogSha256": "0794f6582062d7625ac982e93cde5288e99c7240a461329c5435030eab713c6b",
+    "runRecordSha256": "17cdee8ecbea81a716fcae420a333cfb23d3e506a95a60c40d89b73b53b1fee6",
+    "backend": {
+      "tests": 307,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "playwright": {
+      "passed": 30
+    },
+    "operationalProbes": "PASS",
+    "disposableCleanup": "PASS"
+  },
+  "checks": [
+    {
+      "command": "npm ci --offline",
+      "result": "PASS"
+    },
+    {
+      "command": "npm run test:unit",
+      "result": "PASS",
+      "tests": 21
+    },
+    {
+      "command": "npm run build",
+      "result": "PASS"
+    },
+    {
+      "command": "python -B -m unittest discover -s ops/readiness -p test_*.py",
+      "result": "PASS",
+      "tests": 37
+    },
+    {
+      "command": "python -B ops/verification/run-current-closure-checks.py",
+      "result": "FAIL",
+      "reason": "Historical visual comparison and seven missing historical link targets on baseline"
+    },
+    {
+      "command": "python -B ops/verification/verify-current-visual.py",
+      "result": "PASS_ON_FIX_BRANCH",
+      "references": 89
+    },
+    {
+      "command": "python -B -m unittest discover -s ops/readiness -p test_visual_review_integrity.py",
+      "result": "PASS_ON_FIX_BRANCH",
+      "tests": 2
+    },
+    {
+      "command": "python -B ops/non-production/run_scoped_verification.py --expected-current <computed-current-fingerprint> --report-json <output>",
+      "result": "CURRENT_PASS_HISTORICAL_PROVENANCE_UNRESOLVED"
+    },
+    {
+      "command": "python -B ops/readiness/audit_paper_history.py",
+      "result": "PASS_AUDIT_CUSTODY_UNRESOLVED"
+    },
+    {
+      "command": "python -B ops/ci/audit_paper_git_objects.py",
+      "result": "ONE_MATCHING_BLOB_CUSTODY_UNRESOLVED"
+    },
+    {
+      "command": "python -B ops/readiness/evaluate.py --evidence <current-evidence> --local-run <run-record> --output <output>",
+      "result": "BLOCKED",
+      "exitCode": 2
+    }
+  ],
+  "historicalSearch": {
+    "reachableCommitsExamined": 38,
+    "distinctSourceTrees": 8,
+    "matchingCommits": 0,
+    "method": "Git blob bytes for evaluator source scope; does not establish absence of uncommitted or external snapshots"
+  },
+  "evaluatorCounts": {
+    "PASS_LOCAL": 20,
+    "BLOCKED_EXTERNAL_EVIDENCE": 10,
+    "IMPLEMENTED_UNVERIFIED": 1,
+    "NOT_APPLICABLE": 1,
+    "BLOCKED_OWNER_DECISION": 3,
+    "NOT_AUTHORIZED": 4,
+    "NOT_SATISFIED": 4
+  },
+  "unresolved": [
+    {
+      "gate": "clock-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE"
+    },
+    {
+      "gate": "cursor-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE"
+    },
+    {
+      "gate": "deployment-configuration",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE"
+    },
+    {
+      "gate": "evidence-and-release",
+      "status": "IMPLEMENTED_UNVERIFIED"
+    },
+    {
+      "gate": "migration-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE"
+    },
+    {
+      "gate": "od07-owner",
+      "status": "BLOCKED_OWNER_DECISION"
+    },
+    {
+      "gate": "paper-activation",
+      "status": "NOT_AUTHORIZED"
+    },
+    {
+      "gate": "paper-history",
+      "status": "NOT_SATISFIED"
+    },
+    {
+      "gate": "paper-owner",
+      "status": "BLOCKED_OWNER_DECISION"
+    },
+    {
+      "gate": "paper-runtime",
+      "status": "NOT_SATISFIED"
+    },
+    {
+      "gate": "proxy-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE"
+    },
+    {
+      "gate": "recovery-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE"
+    },
+    {
+      "gate": "release",
+      "status": "NOT_AUTHORIZED"
+    },
+    {
+      "gate": "resource-policy-comparison",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE"
+    },
+    {
+      "gate": "resource-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE"
+    },
+    {
+      "gate": "rollback-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE"
+    },
+    {
+      "gate": "security-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE"
+    },
+    {
+      "gate": "shared-assistance",
+      "status": "NOT_AUTHORIZED"
+    },
+    {
+      "gate": "shared-assistance-implementation",
+      "status": "NOT_SATISFIED"
+    },
+    {
+      "gate": "shared-workflow",
+      "status": "NOT_AUTHORIZED"
+    },
+    {
+      "gate": "shared-workflow-implementation",
+      "status": "NOT_SATISFIED"
+    },
+    {
+      "gate": "visual-owner",
+      "status": "BLOCKED_OWNER_DECISION"
+    }
+  ],
+  "paper": {
+    "matchingGitBlobs": 1,
+    "originalExecutionCustodyEstablished": false,
+    "registryMatchesManifest": false,
+    "gateAccepted": false
+  },
+  "production": "NO_GO",
+  "rawEvidence": "Raw logs and run records retained locally. They may contain private paths and are not published. Their hashes are recorded above."
+}
