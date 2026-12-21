@@ -8,6 +8,10 @@ The [assessment](PRODUCTION_READINESS_ASSESSMENT.md) remains **NO_GO**. The [new
 
 The [dependency inventory](evidence/production-closure-a9ce1e92acbe49c096cdc9c4b82203a8/dependencies.json) lists the 199 scanned coordinates. The [manifest](evidence/production-closure-a9ce1e92acbe49c096cdc9c4b82203a8/manifest.json) has SHA-256 `d3f8f79a44a45c5dbf9dd56b4a3dd1d713c74dba0c3af1433eab7c844b544544`. These hashes refer to Git file bytes. The source identity in the summary was independently evaluated on the proposed Git bytes.
 
+## Integration status
+
+[PR #8](https://github.com/hruthik28/makerverse/pull/8) and [PR #9](https://github.com/hruthik28/makerverse/pull/9) were merged in order. The [publication plan](CHANGE_PUBLICATION_PLAN.md) records the merge SHAs and hosted runs. The local observations below retain their original scope and do not authorize release.
+
 ## CSRF investigation
 
 Hosted [run 50722677579](https://github.com/hruthik28/makerverse/actions/runs/50722677579) failed once in `CsrfHttpFlowTest` and passed on retry. The retained log identifies the class and one failure among five tests. The database runner withheld the assertion, so the exact original assertion and cause cannot be recovered from that log.
