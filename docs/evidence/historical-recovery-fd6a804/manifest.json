@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "fd6a8041ce0d7a79faacb138835bef0330ebcf9c",
+  "scope": "Recovery audit metadata only. Original historical bundles are not included.",
+  "files": [
+    {
+      "path": "recovery-matrix.json",
+      "bytes": 5805,
+      "sha256": "c94b31bb516b028f7ab1f15b5ee38d1d9d9160da569ebb3c05700c47885ecff7"
+    },
+    {
+      "path": "verification-summary.json",
+      "bytes": 985,
+      "sha256": "f3eab25fc3d3ab9e74a78c4ac5dddbcaad2db4e931e986815a60b6f9f8a1348b"
+    }
+  ]
+}

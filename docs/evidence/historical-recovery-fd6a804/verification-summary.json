@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "fd6a8041ce0d7a79faacb138835bef0330ebcf9c",
+  "sourceIdentity": "source-set-sha256:e410cd6c468d204af13952961406f877bceb3b55220639325bf57f213445afb2",
+  "checks": {
+    "readinessTests": "42 passed",
+    "visual": "89 pending references verified",
+    "focusedInventory": "All checks passed except Test-EvidenceProvenance: 7 missing repository link targets",
+    "currentScoped": "PASSED",
+    "historicalScoped": "HISTORICAL_PROVENANCE_UNRESOLVED: PINNED_MANIFEST_UNAVAILABLE",
+    "publishedPriorManifest": "PASS",
+    "evaluator": "BLOCKED",
+    "localSourceRun": "Prior complete regression reused after confirming identical evaluator source identity"
+  },
+  "evaluatorCounts": {
+    "PASS_LOCAL": 20,
+    "IMPLEMENTED_UNVERIFIED": 1,
+    "BLOCKED_EXTERNAL_EVIDENCE": 10,
+    "BLOCKED_OWNER_DECISION": 3,
+    "NOT_AUTHORIZED": 4,
+    "NOT_SATISFIED": 4,
+    "NOT_APPLICABLE": 1
+  },
+  "paperCustody": "UNRESOLVED",
+  "production": "NO_GO"
+}

@@ -646,3 +646,10 @@ locally re-verified gates against the integrated source. Evidence-and-release
 remains unverified due to missing historical references. Production remains
 NO_GO. The proposed visual verifier correction preserves sealed evidence and
 requires review.
+
+## Historical evidence recovery — 2026-12-21
+
+The [recovery audit](HISTORICAL_EVIDENCE_RECOVERY.md) verified seven retained
+local targets against recorded hashes. The targets remain absent from a clean
+repository checkout. Evidence-and-release remains unverified and production
+remains NO_GO.
