@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "fd6a8041ce0d7a79faacb138835bef0330ebcf9c",
+  "recordedAt": "2026-12-21T08:39:27.835236+00:00",
+  "search": {
+    "localGitHistory": "All local refs and target paths, no historical commits",
+    "remoteBranches": 12,
+    "remoteTags": 0,
+    "pullRequests": 11,
+    "distinctRemoteTipTrees": 21,
+    "matchingRemoteTrees": 0,
+    "retainedActionsArtifacts": 0,
+    "notes": "Remote branch and PR head/merge trees searched. Repository Actions runs begin after the original local campaigns. Original bundles inspected in retained workspace without copying their contents."
+  },
+  "references": [
+    {
+      "target": "feasibility/evidence-runs/20261206T143902Z-immutable",
+      "originalReference": "docs/PROJECT_STATUS.md",
+      "checksumAnchor": "docs/FEASIBILITY_RESULTS.md and associated tracked historical records",
+      "runManifestSha256": "9c7fe4ef85287d0542f16ef67afbdf0ca80d6a0c0dbabed361681568de8c612b",
+      "sourceManifestSha256": "31857a1f6ae1f48124954af6f98f6d0a2f7e24d79d9a649377053388a46ccd43",
+      "runEntriesVerified": 78,
+      "sourceEntriesVerified": 40,
+      "disposition": "LOCAL_BYTES_MATCH_RECORDED_HASHES",
+      "custody": "Retained local bundle matches tracked historical hashes. Independent original execution custody is not established.",
+      "repositoryAvailability": "ABSENT_FROM_REPOSITORY"
+    },
+    {
+      "target": "feasibility/evidence-runs/20261210T151318Z-feasibility",
+      "originalReference": "docs/TEST_STRATEGY.md",
+      "checksumAnchor": "docs/FEASIBILITY_RESULTS.md and associated tracked historical records",
+      "runManifestSha256": "b69d4aa9a0f84393963e22e7a3fa9f9191d27b8fb097517e4e13c432ac684094",
+      "sourceManifestSha256": "ed65c54713dbef370e0dccbc8b54536cb839420f6061cc49060061e29cb87079",
+      "runEntriesVerified": 87,
+      "sourceEntriesVerified": 46,
+      "disposition": "LOCAL_BYTES_MATCH_RECORDED_HASHES",
+      "custody": "Retained local bundle matches tracked historical hashes. Independent original execution custody is not established.",
+      "repositoryAvailability": "ABSENT_FROM_REPOSITORY"
+    },
+    {
+      "target": "feasibility/evidence-runs/20261210T151346Z-feasibility",
+      "originalReference": "docs/TEST_STRATEGY.md",
+      "checksumAnchor": "docs/FEASIBILITY_RESULTS.md and associated tracked historical records",
+      "runManifestSha256": "3fab2b5e1bbc5411e052210bf73be7a5b47c5bd17949ee4af11b821a3e4afa27",
+      "sourceManifestSha256": "ed65c54713dbef370e0dccbc8b54536cb839420f6061cc49060061e29cb87079",
+      "runEntriesVerified": 87,
+      "sourceEntriesVerified": 46,
+      "disposition": "LOCAL_BYTES_MATCH_RECORDED_HASHES",
+      "custody": "Retained local bundle matches tracked historical hashes. Independent original execution custody is not established.",
+      "repositoryAvailability": "ABSENT_FROM_REPOSITORY"
+    },
+    {
+      "target": "feasibility/evidence-runs/20261210T151412Z-feasibility",
+      "originalReference": "docs/TEST_STRATEGY.md",
+      "checksumAnchor": "docs/FEASIBILITY_RESULTS.md and associated tracked historical records",
+      "runManifestSha256": "8198337e6ebf998643499be549b9100e6b8c3c5dcb7e183b77ec975c33989279",
+      "sourceManifestSha256": "ed65c54713dbef370e0dccbc8b54536cb839420f6061cc49060061e29cb87079",
+      "runEntriesVerified": 87,
+      "sourceEntriesVerified": 46,
+      "disposition": "LOCAL_BYTES_MATCH_RECORDED_HASHES",
+      "custody": "Retained local bundle matches tracked historical hashes. Independent original execution custody is not established.",
+      "repositoryAvailability": "ABSENT_FROM_REPOSITORY"
+    },
+    {
+      "target": "feasibility/evidence-runs/20261210T133300Z-ai-oracle-final",
+      "originalReference": "docs/TEST_STRATEGY.md",
+      "checksumAnchor": "docs/FEASIBILITY_RESULTS.md and associated tracked historical records",
+      "runManifestSha256": "cd7cdb405a3283016d32207931b29dd9999782aec3ef899bbd2dcb966b5b1489",
+      "sourceManifestSha256": "7132cfc8789a2eca51ff97e6b56be9316e7c85e0f4cc465f34756b9c4b729069",
+      "runEntriesVerified": 81,
+      "sourceEntriesVerified": 43,
+      "disposition": "LOCAL_BYTES_MATCH_RECORDED_HASHES",
+      "custody": "Retained local bundle matches tracked historical hashes. Independent original execution custody is not established.",
+      "repositoryAvailability": "ABSENT_FROM_REPOSITORY"
+    },
+    {
+      "target": "docs/evidence/qa-accessibility-20261219T132622Z",
+      "originalReference": "docs/PROJECT_STATUS.md",
+      "checksumAnchor": "docs/evidence/qa-accessibility-20261219T132622Z-verification.txt",
+      "manifestSha256": "6dd72651decf49a366c6bd2d7db02d4a0a1348f42b518be3699ee62ee1ac2d06",
+      "entriesVerified": 99,
+      "sourceIdentity": "source-set-sha256:31c08feff52bc4a681453d22641c652bb588970b5f26517e39ee3562cbc055c2",
+      "disposition": "LOCAL_BYTES_MATCH_RECORDED_HASHES",
+      "custody": "Retained bundle matches tracked manifest hash and recorded source identity. Original execution custody is not independently attested.",
+      "repositoryAvailability": "ABSENT_FROM_REPOSITORY"
+    },
+    {
+      "target": "docs/evidence/acceptance-gates-20261219/linux-resource.log",
+      "originalReference": "docs/OD_07_LOCAL_RESOURCE_EVIDENCE.md",
+      "checksumAnchor": "docs/evidence/acceptance-gates-20261219/manifest.json",
+      "sha256": "07e6c15a3bec967f641d319de5358b72e73edd74b1c0162e1437f87405aa63fd",
+      "sourceIdentity": "source-set-sha256:6f40ab1a7f28befeb49164a4ef0784d45b6c6329d3a91423c238a4257575802f",
+      "disposition": "LOCAL_BYTES_MATCH_RECORDED_HASHES",
+      "custody": "Retained log matches the tracked sealed manifest. It records local measurements and does not establish target capacity or approval.",
+      "repositoryAvailability": "ABSENT_FROM_REPOSITORY"
+    }
+  ]
+}
