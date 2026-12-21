@@ -1,27 +1,23 @@
 # Workspace reconciliation
 
-## Decision and scope
+## Integration disposition
 
-The reconciliation compared the local workspace with the existing production-preparation branch and separated focused changes from historical material. Production remains **NO_GO**. The reconciliation did not authorize deployment, release, or activation of separately gated capabilities.
+The controlled integration merged the production CI/CD foundation, scoped verification tooling and CI, browser verification, and Brick rendering in dependency order. The [publication plan](CHANGE_PUBLICATION_PLAN.md) records the PR links and merge commits. This documentation PR records the integration outcome.
 
-The original workspace contained changes beyond the focused PRs. Historical evidence and sealed manifests were preserved locally. This summary excludes private evidence and machine-specific inventories.
+Production remains **NO_GO**. Integration grants no authority to deploy, publish a release, provision infrastructure or activate Paper or other separately gated capabilities. Target-environment evidence and owner authorization remain required.
 
-## Published work
+## Integrated verification
 
-[PR #1](https://github.com/hruthik28/makerverse/pull/1) remains open and ready for review. [PR #2](https://github.com/hruthik28/makerverse/pull/2) is the draft browser verification workstream based on #1. [PR #3](https://github.com/hruthik28/makerverse/pull/3) is the draft Brick rendering workstream based on #2. The recorded head SHAs, hosted run links and retargeting order are in the [publication plan](CHANGE_PUBLICATION_PLAN.md).
+On the integrated code at `b7157afa630f942b1b58f8b540ecd9787c701d28`, local frontend unit tests passed 21/21, TypeScript and the production build passed, and host Maven verification passed with 88 database-dependent tests skipped. The disposable PostgreSQL run passed 281 ordinary tests and the separate 10-test and 15-test suites with no skips. Migration, privilege, backup, cross-cluster recovery, packaged readiness and browser smoke checks passed. Disposable resources were removed.
 
-The browser workstream includes separate Windows dashboard baselines and the Docker context correction required for public assets. The Brick workstream preserves full recalculation for nonuniform changes that cannot use the single-coordinate path, and retains the existing uniform translation path.
-
-## Verification scope
-
-Local Windows verification passed 28 live browser tests on each focused branch. The integrated Brick branch also passed six scene tests, 21 frontend unit tests, the production build, two focused Brick browser tests and a synthetic benchmark through 2,000 placements. The earlier dashboard screenshot mismatch was resolved with the browser workstream baselines. The benchmark measures scene computation and excludes DOM and paint.
-
-Hosted CI passed frontend, backend, packaged and dependency jobs for both focused heads. Dependency Review and security scans passed. The packaged jobs exercised disposable database verification and browser smoke. Full Linux dashboard screenshot parity remains unverified. Host-only Maven verification skipped database-dependent tests that require the disposable database stage.
+The full live Windows Playwright suite passed 28/28, including the separated dashboard baselines. The Brick benchmark checked projection equivalence through 2,000 placements. Its timings cover scene computation and exclude DOM and paint.
 
 ## Historical verification
 
-Two historical Python assertions compared an earlier sealed source identity with the changed current tree. The historical source fingerprint was reproduced from pinned Git objects and verified separately from the current fingerprint. The historical verifier passed on the reconstructed snapshot. The sealed tests and manifests were preserved. Matching the source hash does not establish original execution custody for the Paper artifact.
+The scoped runner passed current-source validation and rejected an incorrect fingerprint. In a clean checkout, historical status remains **HISTORICAL_PROVENANCE_UNRESOLVED** because the pinned historical manifest is unavailable. Separately, the preserved workspace supplied the historical material for a reconstructed snapshot. Its 18 Python tests and sealed verifier passed. Reconstruction does not establish original execution custody for the Paper artifact. Historical manifests and source identities were unchanged.
 
-## Remaining decisions
+## Hosted evidence and limitations
 
-Review and merge authorization remain separate from successful checks. Production requires target evidence and owner authorization for capacity, security, ingress, recovery and rollback. Paper activation and other separately gated capabilities remain unauthorized. Automated accessibility checks do not establish manual screen-reader or physical-device evidence.
+The PR CI runs and dependencies are linked in the publication plan. Dependency Review and security checks passed on the PR runs. The first main CI run for the browser integration encountered an upstream package repository HTTP 403 during Playwright installation. The first main CI run for Brick reported one CsrfHttpFlowTest failure in the disposable database job. Its [failed job was retried](https://github.com/hruthik28/makerverse/actions/runs/50722677579). The local disposable run passed; the hosted log did not identify the failing assertion. The earlier [browser main run](https://github.com/hruthik28/makerverse/actions/runs/50722013590) records the package installation failure.
+
+Automated accessibility checks and local browser tests do not establish manual assistive-technology or physical-device acceptance. The original workspace and private historical evidence remain outside the published changes.

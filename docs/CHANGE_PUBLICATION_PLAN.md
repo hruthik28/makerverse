@@ -1,27 +1,18 @@
 # Change publication plan
 
-## Publication status
+## Controlled integration
 
-The workspace reconciliation identified two focused implementation workstreams. Both are published as stacked draft pull requests. The status below records the GitHub state checked on 2026-12-20.
+The owner authorized the technical integration campaign. The following records the merge order and GitHub merge commits through PR #3. PR #4 carries this documentation update and is awaiting its own checks at the time of writing.
 
-| Pull request | Base | Head SHA | Hosted CI |
+| PR | Scope | Merge commit | Hosted PR CI |
 | --- | --- | --- | --- |
-| [#1 Production CI/CD](https://github.com/hruthik28/makerverse/pull/1) | `main` | `860e9e910e9f422b13c9fd798caa8de311bfaaf1` | [Passed](https://github.com/hruthik28/makerverse/actions/runs/50621163797) |
-| [#2 Workspace browser verification](https://github.com/hruthik28/makerverse/pull/2) | `codex/production-ci-cd` | `a44b76d6688c8e143b62ec15bf57c758689dfef4` | [Passed on attempt 2](https://github.com/hruthik28/makerverse/actions/runs/50649749325) |
-| [#3 Brick rendering](https://github.com/hruthik28/makerverse/pull/3) | `codex/workspace-browser-verification` | `9e6d0e459c208e4dc6588eedd4e2bdb171f6d8c3` | [Passed on attempt 1](https://github.com/hruthik28/makerverse/actions/runs/50650436916) |
+| [#1](https://github.com/hruthik28/makerverse/pull/1) | Production CI/CD foundation | `074847bd63cc5bc47d4145157ad40dd6319ec76e` | [Passed](https://github.com/hruthik28/makerverse/actions/runs/50621163797) |
+| [#5](https://github.com/hruthik28/makerverse/pull/5) | Scoped verification tooling | `f6a0120cfd596314c7da181ef4305921b55de085` | [Passed](https://github.com/hruthik28/makerverse/actions/runs/50655033723) |
+| [#6](https://github.com/hruthik28/makerverse/pull/6) | Scoped verification CI | `65c3c1930df812e03141e4ed8a574890f8c01ee0` | [Passed](https://github.com/hruthik28/makerverse/actions/runs/50657525627) |
+| [#2](https://github.com/hruthik28/makerverse/pull/2) | Browser verification | `400c2f1193c2a31e644f4a006addc64fb1ea8fe1` | [Passed after integration](https://github.com/hruthik28/makerverse/actions/runs/50721350878) |
+| [#3](https://github.com/hruthik28/makerverse/pull/3) | Brick rendering | `b7157afa630f942b1b58f8b540ecd9787c701d28` | [Passed after integration](https://github.com/hruthik28/makerverse/actions/runs/50722048072) |
+| [#4](https://github.com/hruthik28/makerverse/pull/4) | Reconciliation documentation | Pending at time of writing | Verify on the PR |
 
-PR #1 is open and ready for review. PRs #2 and #3 are open drafts. All three were mergeable against their declared bases. The frontend, backend, packaged and dependencies jobs passed on the recorded heads, including Dependency Review and security scans. The first dependency job for #2 encountered a Maven Central HTTP 429 and passed on retry.
+Merge commits preserve the published branch histories. PRs #5 and #6 were retargeted after their dependencies merged. PRs #2 and #3 incorporated current main and received fresh CI runs. PR #4 contains the two reconciliation documents.
 
-## Integration order
-
-1. Review PR #1 and obtain owner approval before merging.
-2. After #1 merges, retarget #2 to `main`, inspect the resulting diff and recheck CI.
-3. After #2 merges, retarget #3 to `main`, inspect the resulting diff and recheck CI.
-
-The stacked heads contain their preceding branches. Merging or retargeting requires the applicable owner decision. Passing CI does not authorize production deployment.
-
-## Scope
-
-PR #2 separates dashboard screenshot baselines, improves the disposable browser runner and includes the required frontend public assets in the Docker build context. PR #3 reuses Brick projections for single-coordinate edits and adds tests and a synthetic benchmark. Each PR has five changed files, with no overlap.
-
-Other workspace changes and historical evidence remain outside these PRs. Further documentation or tooling publication requires its own review. See [workspace reconciliation](WORKSPACE_RECONCILIATION.md) for verification scope and limitations.
+Passing CI does not authorize a production deployment or separately gated capabilities. See [workspace reconciliation](WORKSPACE_RECONCILIATION.md) for verification and limitations.
