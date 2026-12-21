@@ -1,5 +1,9 @@
 # Change publication plan
 
+## Production closure proposals
+
+[PR #8](https://github.com/hruthik28/makerverse/pull/8) proposes browser security headers and CSRF test isolation against main. [Hosted CI](https://github.com/hruthik28/makerverse/actions/runs/50731498786) passed at `c93b8da1ae9dcd694c0564661c12c1b1362db8a0`. The evidence and tooling proposal is stacked on the security branch. Integrate the security PR first if approved, then retarget the evidence PR to main and recheck its diff and CI. No automatic merge or release is authorized.
+
 ## Controlled integration
 
 The owner authorized the technical integration campaign. The following records the merge order and GitHub merge commits for the six campaign PRs.

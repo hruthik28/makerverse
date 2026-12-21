@@ -1,0 +1,16 @@
+{
+  "files": [
+    {
+      "bytes": 23095,
+      "path": "dependencies.json",
+      "sha256": "1dc750a3b6166675dd7f21b6442f9dd100324cd1ae64895f66cb89ae7ef67e4f"
+    },
+    {
+      "bytes": 2538,
+      "path": "summary.json",
+      "sha256": "fa5eb7c59178b623e86e9df587405ad54d5a1de9a1a9f2d27ecc75fcb85cdf2a"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "local-observation-summary"
+}

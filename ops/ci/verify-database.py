@@ -10,10 +10,20 @@ import sys
 import uuid
 
 
+def disposable_environment(environ):
+    """Keep host feature flags and Compose overrides out of disposable runs."""
+    env = {key: value for key, value in environ.items()
+           if not key.upper().startswith(("MAKERVERSE_", "SPRING_", "COMPOSE_"))}
+    env["COMPOSE_DISABLE_ENV_FILE"] = "1"
+    return env
+
+
 def main():
-    desktop = sys.argv[1:] == ["--local-desktop"]
-    if sys.argv[1:] and not desktop:
-        raise SystemExit("Only --local-desktop is supported.")
+    arguments = sys.argv[1:]
+    desktop = arguments == ["--local-desktop"] or arguments == ["--local-desktop", "--operations"]
+    operations = arguments == ["--local-desktop", "--operations"]
+    if arguments and not desktop:
+        raise SystemExit("Use --local-desktop with optional --operations.")
     if not desktop and (os.environ.get("GITHUB_ACTIONS") != "true"
                         or os.environ.get("RUNNER_ENVIRONMENT") != "github-hosted"):
         raise SystemExit("Use a GitHub-hosted runner or explicitly select local desktop.")
@@ -35,7 +45,7 @@ def main():
             except OSError:
                 raise SystemExit(f"Local port {port} is already in use.") from None
     project = "makerverse-e2e-" + uuid.uuid4().hex
-    env = os.environ.copy()
+    env = disposable_environment(os.environ)
     for name in (
         "MAKERVERSE_DB_ADMIN_PASSWORD", "MAKERVERSE_DATABASE_PASSWORD",
         "MAKERVERSE_MIGRATION_DATABASE_PASSWORD", "MAKERVERSE_RATE_LIMIT_HMAC_KEY",
@@ -116,6 +126,10 @@ def main():
         env["MAKERVERSE_SMOKE_URL"] = "http://127.0.0.1:8080"
         npm = "npm.cmd" if os.name == "nt" else "npm"
         run("packaged browser smoke", [npm, "--prefix", "frontend", "run", "test:smoke"])
+        if operations:
+            run("disposable operational probes", ["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass",
+                "-Command", "& './ops/readiness/Test-DisposableOperations.ps1' "
+                "-Project $env:MAKERVERSE_E2E_PROJECT -DockerContextArgs @('--context','desktop-linux')"])
     finally:
         # The name is generated here and belongs only to this run.
         run("disposable cleanup", compose + ["down", "--volumes", "--remove-orphans", "--rmi", "local"])

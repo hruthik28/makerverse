@@ -1,0 +1,89 @@
+{
+  "acceptance": {
+    "externalBlocked": 10,
+    "mainSourceIdentityFailures": 21,
+    "notApplicable": 1,
+    "notAuthorized": 4,
+    "notSatisfied": 4,
+    "ownerBlocked": 3,
+    "production": "NO_GO"
+  },
+  "backend": {
+    "errors": 0,
+    "failures": 0,
+    "reported": 307,
+    "skipped": 88
+  },
+  "baselineCommit": "53b03c617eef9d1c0ee590f288f523b5009d7167",
+  "csrf": {
+    "forcedParallelAfter": "PASS",
+    "forcedParallelBefore": "shared-mock interference",
+    "isolatedRuns": 8,
+    "originalHostedAssertion": "unavailable",
+    "testsPerRun": 5
+  },
+  "dependencies": {
+    "hostedHighCriticalImageFindings": 0,
+    "hostedSbomComponents": 212,
+    "npmAuditAdvisories": 0,
+    "osvCoordinates": 199,
+    "osvMatches": 0
+  },
+  "disposable": {
+    "backupRestore": "PASS",
+    "blockedPoolConnections": 10,
+    "cleanup": "PASS",
+    "crossCluster": "PASS",
+    "liveWithoutDatabase": 200,
+    "memoryChargeBytes": 16777216,
+    "migration": "PASS",
+    "postgresTests": [
+      282,
+      10,
+      15
+    ],
+    "readyRecovered": 200,
+    "readyUnderExhaustion": 503,
+    "readyUnderMemoryPressure": 200,
+    "readyWithoutDatabase": 503
+  },
+  "frontend": {
+    "axe": "PASS",
+    "build": "PASS",
+    "keyboardReflowPassed": 2,
+    "packagedSmoke": "PASS",
+    "unitPassed": 21
+  },
+  "hostedSecurityRun": "https://github.com/hruthik28/makerverse/actions/runs/50731498786",
+  "limitations": [
+    "Local observations are not target attestations.",
+    "Original hosted CSRF assertion unavailable.",
+    "Native image scan covers high and critical findings only.",
+    "Manual accessibility and representative target evidence remain outstanding."
+  ],
+  "localStudio": {
+    "bookCases": 450,
+    "brickEditP50Ms": 0.6,
+    "brickEditP95Ms": 0.9,
+    "brickFullP50Ms": 1.1,
+    "brickFullP95Ms": 1.3,
+    "brickPlacements": 2000,
+    "brickScope": "scene computation excluding DOM and paint",
+    "maxBookPdfBytes": 68479,
+    "maxBookZipBytes": 24580,
+    "paperFamilies": 4,
+    "paperRunsPerFamily": 3
+  },
+  "observedUtc": "2026-12-21T05:05:40.027797+00:00",
+  "paperProvenance": {
+    "gateAccepted": false,
+    "matchingLocalGitBlobs": 1,
+    "originalExecutionCustodyEstablished": false,
+    "reachablePathAssociations": 0,
+    "registryMatchesManifest": false
+  },
+  "schemaVersion": 1,
+  "scope": "local-disposable-and-hosted-ci",
+  "securityCommit": "c93b8da1ae9dcd694c0564661c12c1b1362db8a0",
+  "sourceIdentityGitIndex": "source-set-sha256:8e79e0cf33e5c3473afa6e7ed3fbf5c1d7094b6c3b50b459531f67b97e364491"
+}

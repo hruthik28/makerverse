@@ -1,5 +1,7 @@
 # V1 release-dependency closure
 
+The [2026-12-21 closure report](PRODUCTION_CLOSURE_REPORT.md) records the new local Git object search. One matching blob does not establish original execution custody. The registry mismatch and target dependencies remain unresolved. No historical record was changed.
+
 ## Remaining dependency resolution â€” 2026-12-20
 
 The [focused resolution evidence](evidence/release-resolution-9a5a9ffe6a06479796f20f65ae27244e/manifest.json) has SHA-256 `65a6e5976b07470d4338d95ab75c2f0217618b14ed866ee1d4798fd9ea653c68`. No new authorized submission or original Paper source was found. The incremental search found no matching newly created or modified bytes within its timestamp-based scope. No gate transitioned.

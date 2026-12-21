@@ -62,3 +62,27 @@ test('prototype routes have no axe WCAG 2.2 A/AA or WCAG 2.1 AA violations', asy
   await page.getByRole('button', { name: 'Show workspace properties' }).click();
   await check('mobile workspace inspector expanded');
 });
+
+test('dashboard confirmation supports keyboard dismissal and restores focus', async ({ page }) => {
+  await page.goto('/');
+  const remove = page.getByRole('button', { name: 'Delete Folded study / cube' });
+  await remove.focus();
+  await page.keyboard.press('Enter');
+  const dialog = page.getByRole('dialog', { name: 'Delete Folded study / cube?' });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole('button', { name: 'Keep project' })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(remove).toBeFocused();
+});
+
+test('dashboard reflows at a narrow CSS viewport', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto('/');
+  await expect(page.getByRole('searchbox', { name: 'Search projects by name' })).toBeVisible();
+  const dimensions = await page.evaluate(() => ({
+    content: document.documentElement.scrollWidth,
+    viewport: document.documentElement.clientWidth,
+  }));
+  expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport);
+});

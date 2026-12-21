@@ -81,6 +81,8 @@ jobs:
       - run: python3 ops/ci/test-workflow-policy.py
       - run: python3 ops/ci/test_dependency_scan.py
       - run: python3 ops/ci/test_environment_policy.py
+      - run: python3 -B -m unittest discover -s ops/ci -p test_audit_paper_git_objects.py
+      - run: python3 -B -m unittest discover -s ops/ci -p test_disposable_environment.py
       - name: Lint workflows
         run: |
           set -euo pipefail

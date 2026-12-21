@@ -1,5 +1,7 @@
 # Release readiness
 
+The [production closure campaign](PRODUCTION_CLOSURE_REPORT.md) added local verification and proposed security hardening. [Production remains NO_GO](PRODUCTION_READINESS_ASSESSMENT.md). Target evidence, owner decisions and separate release authorization remain outstanding.
+
 **Decision — BLOCKED.** Preparation and CI do not authorize publication, deployment, merge or release.
 
 | Area | Evidence and remaining work |
