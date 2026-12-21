@@ -100,3 +100,96 @@ jobs:
           fail-on-scopes: runtime, development, unknown
           comment-summary-in-pr: never
           show-openssf-scorecard: false
+  scoped-verification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Test scoped verification
+        run: python -B -m unittest discover -s ops/non-production -p test_scoped_verification.py
+      - name: Verify clean checkout and historical provenance status
+        run: |
+          python -B - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          import sys
+          import tempfile
+
+          def git(*args):
+              return subprocess.check_output(["git", *args])
+
+          if git("status", "--porcelain", "--untracked-files=all"):
+              raise SystemExit("Scoped verification requires a clean checkout")
+          folders = ("frontend/src", "frontend/tests", "frontend/unit-tests", "backend/src")
+          files = ("frontend/package.json", "frontend/package-lock.json",
+                   "frontend/playwright.config.ts", "frontend/vite.config.ts",
+                   "frontend/tsconfig.json", "frontend/.dockerignore",
+                   "frontend/scripts/test-e2e.ps1", "backend/pom.xml", "compose.yaml")
+          tracked = git("ls-files", "-z", "--", *folders).decode("utf8").split("\0")
+          names = sorted(set(filter(None, tracked)) | set(files))
+          digest = hashlib.sha256()
+          for name in names:
+              digest.update(name.encode() + b"\0")
+              digest.update(hashlib.sha256(Path(name).read_bytes()).digest())
+          expected = digest.hexdigest()
+
+          runner = "ops/non-production/run_scoped_verification.py"
+          with tempfile.TemporaryDirectory() as directory:
+              def run(identity, filename):
+                  report = Path(directory) / filename
+                  result = subprocess.run(
+                      [sys.executable, "-B", runner, "--expected-current", identity,
+                       "--report-json", str(report)], capture_output=True, text=True)
+                  if not report.is_file():
+                      print(result.stdout, result.stderr)
+                      raise SystemExit("Scoped runner did not produce a report")
+                  return result, json.loads(report.read_text(encoding="utf8"))
+
+              result, report = run(expected, "actual.json")
+              if (report["currentValidation"] != "PASSED" or
+                      report["currentSource"]["applicationAndTests"] != expected):
+                  raise SystemExit("Current-source verification failed")
+              status = report["historicalStatus"]
+              checks = report["historicalChecks"]
+              if status == "PASSED":
+                  if result.returncode != 0 or checks != "PASSED":
+                      raise SystemExit("Historical success report disagrees with exit code")
+                  detail = "Historical checks passed on the reconstructed snapshot."
+              elif status == "HISTORICAL_PROVENANCE_UNRESOLVED":
+                  if (result.returncode != 1 or checks != "NOT_RUN" or
+                          report.get("reason") != "PINNED_MANIFEST_UNAVAILABLE" or
+                          Path("ops/non-production/verify_fast_track.py").exists()):
+                      raise SystemExit("Unexpected or incomplete historical inputs")
+                  detail = "Historical checks did not run. Pinned historical material is unavailable."
+              else:
+                  raise SystemExit("Historical verification failed: " + str(report.get("reason")))
+
+              wrong = "0" * 64
+              if wrong == expected:
+                  raise SystemExit("Invalid negative-test fixture")
+              rejected, negative = run(wrong, "negative.json")
+              if (rejected.returncode != 1 or negative["currentValidation"] != "FAILED" or
+                      negative.get("reason") != "CURRENT_IDENTITY_MISMATCH" or
+                      negative["historicalChecks"] != "NOT_RUN"):
+                  raise SystemExit("Incorrect current fingerprint was not rejected")
+
+          missing = report["currentSource"].get("missingAdditionalInputs", [])
+          print("Current fingerprint: PASSED", expected)
+          print("Incorrect fingerprint rejection: PASSED")
+          print("Historical status:", status)
+          print(detail)
+          print("Unavailable additional inputs:", ", ".join(missing) or "none")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf8") as summary:
+              summary.write("### Scoped verification\n\n")
+              summary.write("- Current fingerprint and negative check passed.\n")
+              summary.write(f"- Historical status: **{status}**. {detail}\n")
+              summary.write(f"- Unavailable additional inputs: {', '.join(missing) or 'none'}.\n")
+          PY
