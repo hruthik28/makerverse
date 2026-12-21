@@ -1,0 +1,681 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "11d11228dfdffc46589b848c99e0422f55b01b8e",
+  "gates": [
+    {
+      "gate": "paper-four-families-dimensions-and-topology",
+      "requirement": "Paper four families, dimensions and topology",
+      "criterion": "Deterministic valid geometry and rejected invalid nets. PASS LOCAL private",
+      "historicalRecord": "local-paper-four-families-dimensions-and-topology",
+      "historicalSourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "historicalVerifiedAt": "2026-12-19T07:04:03.7910672Z",
+      "historicalArtifacts": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "historicalCommit": "NOT_RECORDED_IN_RUN",
+      "discrepancy": "Historical source-set differs. No matching reachable Git blob tree found in the examined commits.",
+      "currentTests": [
+        "PaperSolidGeneratorTest",
+        "PaperNetGeneratorTest"
+      ],
+      "currentBrowserTests": [],
+      "currentDisposition": "PASS_LOCAL",
+      "currentChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentEvidence": "current-source-regression"
+    },
+    {
+      "gate": "paper-cuts-folds-labels-and-instructions",
+      "requirement": "Paper cuts, folds, labels and instructions",
+      "criterion": "Exact mapping to net. PASS LOCAL private",
+      "historicalRecord": "local-paper-cuts-folds-labels-and-instructions",
+      "historicalSourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "historicalVerifiedAt": "2026-12-19T07:04:03.7910672Z",
+      "historicalArtifacts": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "historicalCommit": "NOT_RECORDED_IN_RUN",
+      "discrepancy": "Historical source-set differs. No matching reachable Git blob tree found in the examined commits.",
+      "currentTests": [
+        "PaperNetMarkingsTest",
+        "PaperAssemblyInstructionsTest"
+      ],
+      "currentBrowserTests": [],
+      "currentDisposition": "PASS_LOCAL",
+      "currentChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentEvidence": "current-source-regression"
+    },
+    {
+      "gate": "paper-sheet-fit-and-estimates",
+      "requirement": "Paper sheet fit and estimates",
+      "criterion": "Distinguish invalid from valid nonfit. PASS LOCAL private",
+      "historicalRecord": "local-paper-sheet-fit-and-estimates",
+      "historicalSourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "historicalVerifiedAt": "2026-12-19T07:04:03.7910672Z",
+      "historicalArtifacts": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "historicalCommit": "NOT_RECORDED_IN_RUN",
+      "discrepancy": "Historical source-set differs. No matching reachable Git blob tree found in the examined commits.",
+      "currentTests": [
+        "PaperSheetLayoutTest",
+        "PaperNetMeasurementsTest",
+        "PaperDesignDerivationTest"
+      ],
+      "currentBrowserTests": [],
+      "currentDisposition": "PASS_LOCAL",
+      "currentChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentEvidence": "current-source-regression"
+    },
+    {
+      "gate": "paper-pdf-and-svg-zip",
+      "requirement": "Paper PDF and SVG ZIP",
+      "criterion": "Deterministic single-sheet output. PASS LOCAL private; runtime export NOT AUTHORIZED",
+      "historicalRecord": "local-paper-pdf-and-svg-zip",
+      "historicalSourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "historicalVerifiedAt": "2026-12-19T07:04:03.7910672Z",
+      "historicalArtifacts": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "historicalCommit": "NOT_RECORDED_IN_RUN",
+      "discrepancy": "Historical source-set differs. No matching reachable Git blob tree found in the examined commits.",
+      "currentTests": [
+        "PaperPdfExportTest",
+        "PaperSvgZipExportTest"
+      ],
+      "currentBrowserTests": [],
+      "currentDisposition": "PASS_LOCAL",
+      "currentChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentEvidence": "current-source-regression"
+    },
+    {
+      "gate": "paper-save-and-canonical-identity",
+      "requirement": "Paper save and canonical identity",
+      "criterion": "Protected canonical vectors and exact input contract. PASS LOCAL",
+      "historicalRecord": "local-paper-save-and-canonical-identity",
+      "historicalSourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "historicalVerifiedAt": "2026-12-19T07:04:03.7910672Z",
+      "historicalArtifacts": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "historicalCommit": "NOT_RECORDED_IN_RUN",
+      "discrepancy": "Historical source-set differs. No matching reachable Git blob tree found in the examined commits.",
+      "currentTests": [
+        "PaperSaveContractTest",
+        "PaperCanonicalizerTest",
+        "PaperRawInputFingerprintTest"
+      ],
+      "currentBrowserTests": [],
+      "currentDisposition": "PASS_LOCAL",
+      "currentChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentEvidence": "current-source-regression"
+    },
+    {
+      "gate": "paper-persistence-and-security",
+      "requirement": "Paper persistence and security",
+      "criterion": "Atomic private writes and disposable HTTP. OD-PAPER-05 NOT SATISFIED; general activation gated",
+      "historicalRecord": "local-paper-persistence-and-security",
+      "historicalSourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "historicalVerifiedAt": "2026-12-19T07:04:03.7910672Z",
+      "historicalArtifacts": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "historicalCommit": "NOT_RECORDED_IN_RUN",
+      "discrepancy": "Historical source-set differs. No matching reachable Git blob tree found in the examined commits.",
+      "currentTests": [
+        "PaperProjectPersistencePostgresIntegrationTest",
+        "PaperProjectHttpPostgresIntegrationTest",
+        "PaperProjectControllerFeatureFlagTest"
+      ],
+      "currentBrowserTests": [],
+      "currentDisposition": "PASS_LOCAL",
+      "currentChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentEvidence": "current-source-regression"
+    },
+    {
+      "gate": "book-sizes-page-counts-and-signatures",
+      "requirement": "Book sizes, page counts and signatures",
+      "criterion": "A5/A6/custom and explicit blank slots. PASS LOCAL",
+      "historicalRecord": "local-book-sizes-page-counts-and-signatures",
+      "historicalSourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "historicalVerifiedAt": "2026-12-19T07:04:03.7910672Z",
+      "historicalArtifacts": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "historicalCommit": "NOT_RECORDED_IN_RUN",
+      "discrepancy": "Historical source-set differs. No matching reachable Git blob tree found in the examined commits.",
+      "currentTests": [
+        "BookConfigurationTest",
+        "BookImpositionPlannerTest"
+      ],
+      "currentBrowserTests": [],
+      "currentDisposition": "PASS_LOCAL",
+      "currentChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentEvidence": "current-source-regression"
+    },
+    {
+      "gate": "book-binding-cover-and-fit",
+      "requirement": "Book binding, cover and fit",
+      "criterion": "Separate saddle and pamphlet rules. PASS LOCAL",
+      "historicalRecord": "local-book-binding-cover-and-fit",
+      "historicalSourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "historicalVerifiedAt": "2026-12-19T07:04:03.7910672Z",
+      "historicalArtifacts": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "historicalCommit": "NOT_RECORDED_IN_RUN",
+      "discrepancy": "Historical source-set differs. No matching reachable Git blob tree found in the examined commits.",
+      "currentTests": [
+        "BookBindingReferenceTest",
+        "BookSheetFitAssessorTest"
+      ],
+      "currentBrowserTests": [],
+      "currentDisposition": "PASS_LOCAL",
+      "currentChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentEvidence": "current-source-regression"
+    },
+    {
+      "gate": "book-saved-revision-and-exports",
+      "requirement": "Book saved revision and exports",
+      "criterion": "Save/reopen and current-head PDF/SVG ZIP. PASS LOCAL",
+      "historicalRecord": "local-book-saved-revision-and-exports",
+      "historicalSourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "historicalVerifiedAt": "2026-12-19T07:04:03.7910672Z",
+      "historicalArtifacts": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "historicalCommit": "NOT_RECORDED_IN_RUN",
+      "discrepancy": "Historical source-set differs. No matching reachable Git blob tree found in the examined commits.",
+      "currentTests": [
+        "BookPrintExporterTest",
+        "BookExportWorkloadTest",
+        "BookSavedWorkflowPostgresHttpIntegrationTest"
+      ],
+      "currentBrowserTests": [
+        "book-calculation.spec.ts"
+      ],
+      "currentDisposition": "PASS_LOCAL",
+      "currentChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentEvidence": "current-source-regression"
+    },
+    {
+      "gate": "brick-catalogue-placements-and-connection-rules",
+      "requirement": "Brick catalogue, placements and connection rules",
+      "criterion": "Synthetic catalogue and deterministic validation. PASS LOCAL",
+      "historicalRecord": "local-brick-catalogue-placements-and-connection-rules",
+      "historicalSourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "historicalVerifiedAt": "2026-12-19T07:04:03.7910672Z",
+      "historicalArtifacts": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "historicalCommit": "NOT_RECORDED_IN_RUN",
+      "discrepancy": "Historical source-set differs. No matching reachable Git blob tree found in the examined commits.",
+      "currentTests": [
+        "BrickDesignAnalyzerTest",
+        "BrickCalculationProjectionTest"
+      ],
+      "currentBrowserTests": [],
+      "currentDisposition": "PASS_LOCAL",
+      "currentChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentEvidence": "current-source-regression"
+    },
+    {
+      "gate": "brick-inventory-instructions-and-preview",
+      "requirement": "Brick inventory, instructions and preview",
+      "criterion": "Consistent quantities, stages and digital preview. PASS LOCAL",
+      "historicalRecord": "local-brick-inventory-instructions-and-preview",
+      "historicalSourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "historicalVerifiedAt": "2026-12-19T07:04:03.7910672Z",
+      "historicalArtifacts": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "historicalCommit": "NOT_RECORDED_IN_RUN",
+      "discrepancy": "Historical source-set differs. No matching reachable Git blob tree found in the examined commits.",
+      "currentTests": [
+        "BrickDesignAnalyzerTest",
+        "BrickCalculationProjectionTest"
+      ],
+      "currentBrowserTests": [
+        "brick-calculation.spec.ts"
+      ],
+      "currentDisposition": "PASS_LOCAL",
+      "currentChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentEvidence": "current-source-regression"
+    },
+    {
+      "gate": "brick-saved-identity-history-and-exports",
+      "requirement": "Brick saved identity, history and exports",
+      "criterion": "Current-head PDF/CSV, historical read-only. PASS LOCAL",
+      "historicalRecord": "local-brick-saved-identity-history-and-exports",
+      "historicalSourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "historicalVerifiedAt": "2026-12-19T07:04:03.7910672Z",
+      "historicalArtifacts": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "historicalCommit": "NOT_RECORDED_IN_RUN",
+      "discrepancy": "Historical source-set differs. No matching reachable Git blob tree found in the examined commits.",
+      "currentTests": [
+        "BrickRevisionExportServiceTest",
+        "BrickCalculationPostgresHttpIntegrationTest",
+        "BrickRevisionHistoryFeatureFlagTest"
+      ],
+      "currentBrowserTests": [
+        "brick-calculation.spec.ts"
+      ],
+      "currentDisposition": "PASS_LOCAL",
+      "currentChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentEvidence": "current-source-regression"
+    },
+    {
+      "gate": "registration-verification-and-reset",
+      "requirement": "Registration, verification and reset",
+      "criterion": "Secure lifecycle and owner session. PASS LOCAL",
+      "historicalRecord": "local-registration-verification-and-reset",
+      "historicalSourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "historicalVerifiedAt": "2026-12-19T07:04:03.7910672Z",
+      "historicalArtifacts": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "historicalCommit": "NOT_RECORDED_IN_RUN",
+      "discrepancy": "Historical source-set differs. No matching reachable Git blob tree found in the examined commits.",
+      "currentTests": [
+        "AuthSessionPostgresHttpIntegrationTest",
+        "EmailOutboxMailpitPostgresIntegrationTest",
+        "IdentityRetentionPostgresIntegrationTest"
+      ],
+      "currentBrowserTests": [
+        "auth-flow.spec.ts"
+      ],
+      "currentDisposition": "PASS_LOCAL",
+      "currentChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentEvidence": "current-source-regression"
+    },
+    {
+      "gate": "password-csrf-and-authorization",
+      "requirement": "Password, CSRF and authorization",
+      "criterion": "Enforced boundaries. PASS LOCAL",
+      "historicalRecord": "local-password-csrf-and-authorization",
+      "historicalSourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "historicalVerifiedAt": "2026-12-19T07:04:03.7910672Z",
+      "historicalArtifacts": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "historicalCommit": "NOT_RECORDED_IN_RUN",
+      "discrepancy": "Historical source-set differs. No matching reachable Git blob tree found in the examined commits.",
+      "currentTests": [
+        "Argon2PasswordHasherTest",
+        "PasswordPolicyTest",
+        "CsrfHttpFlowTest",
+        "SecurityBoundaryTest",
+        "SameOriginPolicyTest"
+      ],
+      "currentBrowserTests": [],
+      "currentDisposition": "PASS_LOCAL",
+      "currentChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentEvidence": "current-source-regression"
+    },
+    {
+      "gate": "cursor-and-key-lifecycle",
+      "requirement": "Cursor and key lifecycle",
+      "criterion": "PASS LOCAL; OR-05 target custody and clock BLOCKED",
+      "historicalRecord": "local-cursor-and-key-lifecycle",
+      "historicalSourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "historicalVerifiedAt": "2026-12-19T07:04:03.7910672Z",
+      "historicalArtifacts": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "historicalCommit": "NOT_RECORDED_IN_RUN",
+      "discrepancy": "Historical source-set differs. No matching reachable Git blob tree found in the examined commits.",
+      "currentTests": [
+        "CursorTokenCipherTest",
+        "CursorClaimsCodecTest",
+        "ConfiguredCursorKeyProviderTest",
+        "CursorNoncePostgresIntegrationTest",
+        "CursorProjectListingPostgresIntegrationTest"
+      ],
+      "currentBrowserTests": [],
+      "currentDisposition": "PASS_LOCAL",
+      "currentChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentEvidence": "current-source-regression"
+    },
+    {
+      "gate": "proxy-trust-and-secret-redaction",
+      "requirement": "Proxy trust and secret redaction",
+      "criterion": "PASS LOCAL; OR-08 deployed path and custody BLOCKED",
+      "historicalRecord": "local-proxy-trust-and-secret-redaction",
+      "historicalSourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "historicalVerifiedAt": "2026-12-19T07:04:03.7910672Z",
+      "historicalArtifacts": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "historicalCommit": "NOT_RECORDED_IN_RUN",
+      "discrepancy": "Historical source-set differs. No matching reachable Git blob tree found in the examined commits.",
+      "currentTests": [
+        "ClientAddressResolverTest",
+        "DeliverySecretCipherTest",
+        "EncryptionKeyRotationPostgresIntegrationTest"
+      ],
+      "currentBrowserTests": [],
+      "currentDisposition": "PASS_LOCAL",
+      "currentChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentEvidence": "current-source-regression"
+    },
+    {
+      "gate": "project-revisions-and-recovery",
+      "requirement": "Project revisions and recovery",
+      "criterion": "Private mutation contract PASS LOCAL. Shared browser recovery/deletion NOT AUTHORIZED",
+      "historicalRecord": "local-project-revisions-and-recovery",
+      "historicalSourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "historicalVerifiedAt": "2026-12-19T07:04:03.7910672Z",
+      "historicalArtifacts": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "historicalCommit": "NOT_RECORDED_IN_RUN",
+      "discrepancy": "Historical source-set differs. No matching reachable Git blob tree found in the examined commits.",
+      "currentTests": [
+        "PaperProjectPersistencePostgresIntegrationTest",
+        "ProjectReceiptRetentionJobTest",
+        "DatabaseClockWatermarkPostgresIntegrationTest"
+      ],
+      "currentBrowserTests": [],
+      "currentDisposition": "PASS_LOCAL",
+      "currentChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentEvidence": "current-source-regression"
+    },
+    {
+      "gate": "schema-and-recovery",
+      "requirement": "Schema and recovery",
+      "criterion": "Disposable PASS; target recovery objectives BLOCKED",
+      "historicalRecord": "local-schema-and-recovery",
+      "historicalSourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "historicalVerifiedAt": "2026-12-19T07:04:03.7910672Z",
+      "historicalArtifacts": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "historicalCommit": "NOT_RECORDED_IN_RUN",
+      "discrepancy": "Historical source-set differs. No matching reachable Git blob tree found in the examined commits.",
+      "currentTests": [
+        "CoreSchemaPostgresIntegrationTest",
+        "PostgresMigrationUpgradeIntegrationTest"
+      ],
+      "currentBrowserTests": [],
+      "currentDisposition": "PASS_LOCAL",
+      "currentChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentEvidence": "current-source-regression"
+    },
+    {
+      "gate": "responsive-and-accessible-workflows",
+      "requirement": "Responsive and accessible workflows",
+      "criterion": "Automated scoped PASS LOCAL; WP11 owner disposition BLOCKED",
+      "historicalRecord": "local-responsive-and-accessible-workflows",
+      "historicalSourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "historicalVerifiedAt": "2026-12-19T07:04:03.7910672Z",
+      "historicalArtifacts": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "historicalCommit": "NOT_RECORDED_IN_RUN",
+      "discrepancy": "Historical source-set differs. No matching reachable Git blob tree found in the examined commits.",
+      "currentTests": [],
+      "currentBrowserTests": [
+        "accessibility.spec.ts",
+        "prototype.spec.ts",
+        "book-calculation.spec.ts",
+        "brick-calculation.spec.ts",
+        "visual-matrix.spec.ts"
+      ],
+      "currentDisposition": "PASS_LOCAL",
+      "currentChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentEvidence": "current-source-regression"
+    },
+    {
+      "gate": "limits-and-load",
+      "requirement": "Limits and load",
+      "criterion": "Local reproducibility PASS; OD-07 target capacity and limits BLOCKED",
+      "historicalRecord": "local-limits-and-load",
+      "historicalSourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "historicalVerifiedAt": "2026-12-19T07:04:03.7910672Z",
+      "historicalArtifacts": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "historicalCommit": "NOT_RECORDED_IN_RUN",
+      "discrepancy": "Historical source-set differs. No matching reachable Git blob tree found in the examined commits.",
+      "currentTests": [
+        "BrickExportAllocationEvidenceTest",
+        "RequestPayloadCandidateTest",
+        "BookExportWorkloadTest"
+      ],
+      "currentBrowserTests": [],
+      "currentDisposition": "PASS_LOCAL",
+      "currentChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentEvidence": "current-source-regression"
+    },
+    {
+      "gate": "evidence-and-release",
+      "requirement": "Evidence and release",
+      "criterion": "Local integrity PASS; release NOT AUTHORIZED",
+      "historicalRecord": "local-evidence-and-release",
+      "historicalSourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "historicalVerifiedAt": "2026-12-19T07:04:03.7910672Z",
+      "historicalArtifacts": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/focused-checks.json",
+          "sha256": "641e5a5685e42eff3ab396099a54d507baa7657c551b8a38e5ac139f6d136120"
+        }
+      ],
+      "historicalCommit": "NOT_RECORDED_IN_RUN",
+      "discrepancy": "Historical source-set differs. No matching reachable Git blob tree found in the examined commits.",
+      "currentTests": [],
+      "currentBrowserTests": [],
+      "currentDisposition": "IMPLEMENTED_UNVERIFIED",
+      "currentChecks": [],
+      "currentEvidence": "Focused evidence validation incomplete"
+    }
+  ]
+}

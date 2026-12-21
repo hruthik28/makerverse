@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "11d11228dfdffc46589b848c99e0422f55b01b8e",
+  "sourceIdentity": "source-set-sha256:e410cd6c468d204af13952961406f877bceb3b55220639325bf57f213445afb2",
+  "scope": "Local software verification only; no target or owner acceptance",
+  "files": [
+    {
+      "path": "gate-matrix.json",
+      "bytes": 30627,
+      "sha256": "4c342a4ef20229f98db2ba7833b3f9883655940cb32a0e57b142f344b0a2624a"
+    },
+    {
+      "path": "verification-summary.json",
+      "bytes": 5454,
+      "sha256": "37de8dc7c98faae9ea06e4028ac72fc745e7db06e2477484f49b83e6e4f0223b"
+    }
+  ]
+}
