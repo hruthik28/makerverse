@@ -628,3 +628,9 @@ Host Maven verification reported 306 tests with 88 environment-dependent skips. 
 GitHub dependency graph and vulnerability alerts were enabled through the repository-admin API after confirming free public-repository availability. The PR comparison API returned two changes and no matching vulnerabilities. PR dependency review is pinned to the Node 24 release. Independent scanning remains active.
 
 Hosted [CI run 9](https://github.com/hruthik28/makerverse/actions/runs/50620500284) passed all four jobs with zero check annotations. GitHub Dependency Review ran successfully. The disposable PostgreSQL stages passed all 306 tests. Production authorization and target evidence remain outstanding.
+
+## Controlled integration — 2026-12-21
+
+PRs #1, #5, #6, #2, #3 and #4 merged in the authorized order. [The publication plan](CHANGE_PUBLICATION_PLAN.md) records merge commits and hosted CI. [Workspace reconciliation](WORKSPACE_RECONCILIATION.md) records the final local regression and historical verification results.
+
+The final campaign main passed hosted CI, the local frontend build and 21 unit tests, disposable PostgreSQL and recovery verification, and 28 live browser tests. Host Maven passed with 88 database-dependent skips, covered separately in the disposable run. Historical reconstruction passed with preserved inputs, while clean-checkout provenance remains unresolved. Production remains NO_GO and separate authorization gates are unchanged.

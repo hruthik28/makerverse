@@ -2,7 +2,7 @@
 
 ## Controlled integration
 
-The owner authorized the technical integration campaign. The following records the merge order and GitHub merge commits through PR #3. PR #4 carries this documentation update and is awaiting its own checks at the time of writing.
+The owner authorized the technical integration campaign. The following records the merge order and GitHub merge commits for the six campaign PRs.
 
 | PR | Scope | Merge commit | Hosted PR CI |
 | --- | --- | --- | --- |
@@ -11,8 +11,8 @@ The owner authorized the technical integration campaign. The following records t
 | [#6](https://github.com/hruthik28/makerverse/pull/6) | Scoped verification CI | `65c3c1930df812e03141e4ed8a574890f8c01ee0` | [Passed](https://github.com/hruthik28/makerverse/actions/runs/50657525627) |
 | [#2](https://github.com/hruthik28/makerverse/pull/2) | Browser verification | `400c2f1193c2a31e644f4a006addc64fb1ea8fe1` | [Passed after integration](https://github.com/hruthik28/makerverse/actions/runs/50721350878) |
 | [#3](https://github.com/hruthik28/makerverse/pull/3) | Brick rendering | `b7157afa630f942b1b58f8b540ecd9787c701d28` | [Passed after integration](https://github.com/hruthik28/makerverse/actions/runs/50722048072) |
-| [#4](https://github.com/hruthik28/makerverse/pull/4) | Reconciliation documentation | Pending at time of writing | Verify on the PR |
+| [#4](https://github.com/hruthik28/makerverse/pull/4) | Reconciliation documentation | `b41f723776825c7f406e118237b89f5379bb5ee5` | [Passed](https://github.com/hruthik28/makerverse/actions/runs/50723940525) |
 
-Merge commits preserve the published branch histories. PRs #5 and #6 were retargeted after their dependencies merged. PRs #2 and #3 incorporated current main and received fresh CI runs. PR #4 contains the two reconciliation documents.
+Merge commits preserve the published branch histories. PRs #5 and #6 were retargeted after their dependencies merged. PRs #2 and #3 incorporated current main and received fresh CI runs. PR #4 contains the two reconciliation documents. The [main CI run](https://github.com/hruthik28/makerverse/actions/runs/50724591884) passed on the PR #4 merge commit.
 
 Passing CI does not authorize a production deployment or separately gated capabilities. See [workspace reconciliation](WORKSPACE_RECONCILIATION.md) for verification and limitations.
