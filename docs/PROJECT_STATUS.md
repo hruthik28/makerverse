@@ -661,3 +661,5 @@ The [collection runbook](OD_07_TARGET_CAPACITY_RUNBOOK.md) and offline planning 
 ## OD-07 execution boundary design
 
 The [proposed architecture](OD_07_EXECUTION_BOUNDARY.md) and [synthetic validation plan](OD_07_ADVERSARIAL_VALIDATION.md) describe the controls and independent evidence required before any future execution. The local models do not establish operational security. Target execution remains disabled, OD-07 BLOCKED, WP12 NOT ACCEPTED and production NO_GO.
+
+The [protocol review](OD_07_AUTHORIZATION_EVIDENCE_REVIEW.md) specifies the proposed transaction, fencing, recovery and receipt rules. Its offline simulation does not satisfy the outstanding operational proof obligations. Gate dispositions remain unchanged.

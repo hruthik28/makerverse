@@ -2,6 +2,10 @@
 
 ## Decision and scope
 
+The [protocol review](OD_07_AUTHORIZATION_EVIDENCE_REVIEW.md) refines this
+proposal's transaction, fencing, recovery and receipt requirements. Those
+requirements govern the proposed protocol where this overview is ambiguous.
+
 This is a proposed design for a separately authorized non-production campaign. It grants no execution authority. The existing `target_capacity.py run` remains disabled. OD-07 is BLOCKED, WP12 is NOT ACCEPTED, and production is NO_GO. No target, collector, credential or infrastructure is supplied. Structural verification is not operational security evidence.
 
 ## Trust model
