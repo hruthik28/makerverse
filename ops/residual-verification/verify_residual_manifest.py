@@ -11,6 +11,15 @@ FILES = ('baseline.json', 'focused-rehydrated.json', 'github-audit.json', 'histo
          'posix-od07.json', 'readiness.json', 'OD07_TARGET_CHECKLIST.md')
 
 
+def unique(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError('Duplicate evidence manifest field')
+        result[key] = value
+    return result
+
+
 def inventory():
     if DIRECTORY.is_symlink() or not DIRECTORY.resolve().is_relative_to(ROOT.resolve()):
         raise ValueError('Unsafe evidence directory')
@@ -28,13 +37,16 @@ def main():
     parser.add_argument('--create', action='store_true')
     args = parser.parse_args()
     manifest = DIRECTORY / 'manifest.json'
+    entries = inventory()
+    if manifest.is_symlink() or manifest.resolve().parent != DIRECTORY.resolve():
+        raise ValueError('Unsafe evidence manifest')
     if args.create:
         with manifest.open('xb') as stream:
-            stream.write((json.dumps(dict(schemaVersion=1, scope='residual-local-evidence', files=inventory()),
+            stream.write((json.dumps(dict(schemaVersion=1, scope='residual-local-evidence', files=entries),
                                      indent=2) + '\n').encode())
         return
-    data = json.loads(manifest.read_bytes())
-    if data != dict(schemaVersion=1, scope='residual-local-evidence', files=inventory()):
+    data = json.loads(manifest.read_bytes(), object_pairs_hook=unique)
+    if data != dict(schemaVersion=1, scope='residual-local-evidence', files=entries):
         raise ValueError('Residual evidence manifest mismatch')
     print('Residual evidence manifest verified')
 

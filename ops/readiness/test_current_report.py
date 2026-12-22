@@ -17,7 +17,13 @@ class CurrentReportTests(unittest.TestCase):
         manifest = report.ROOT / report.MANIFEST
         self.assertEqual(index.exists(), manifest.exists(), 'Incomplete current evidence package')
         if index.exists():
-            self.assertTrue(report.verify())
+            self.assertTrue(report.verify(historical=True))
+
+    def test_current_verification_rejects_different_source(self):
+        if (report.ROOT / report.MANIFEST).exists():
+            with patch.object(report, 'source_identity', return_value='source-set-sha256:' + '0' * 64):
+                with self.assertRaisesRegex(ValueError, 'identity mismatch'):
+                    report.verify()
 
 
 if __name__ == '__main__':

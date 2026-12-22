@@ -11,8 +11,21 @@ function Assert-Reference($Value) {
     if ($Value -isnot [string] -or $Value -cnotmatch '^[A-Za-z0-9][A-Za-z0-9._/-]{0,127}$') { throw 'Invalid evidence reference' }
 }
 try {
-    $json = Get-Content -LiteralPath $ManifestPath -Raw
-    if ($json.Length -gt 16384) { throw 'Manifest too large' }
+    # Bound the input before decoding or parsing, including files that grow
+    # while being read. Do not allocate memory based on an untrusted file size.
+    $buffer = [byte[]]::new(16385)
+    $stream = [IO.File]::OpenRead($ManifestPath)
+    try {
+        $count = 0
+        while ($count -lt $buffer.Length) {
+            $read = $stream.Read($buffer, $count, $buffer.Length - $count)
+            if ($read -eq 0) { break }
+            $count += $read
+        }
+    } finally { $stream.Dispose() }
+    if ($count -gt 16384) { throw 'Manifest too large' }
+    $utf8 = [Text.UTF8Encoding]::new($false, $true)
+    $json = $utf8.GetString($buffer, 0, $count).TrimStart([char]0xFEFF)
     function Assert-UniqueProperties($Element) {
         if ($Element.ValueKind -eq [System.Text.Json.JsonValueKind]::Object) {
             $seen = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)

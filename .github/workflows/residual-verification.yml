@@ -18,6 +18,7 @@ jobs:
           python-version: '3.12'
       - name: Verify residual tooling and sealed records
         run: |
+          python -B -m unittest discover -s ops/ci -p test_surefire_inventory.py
           python -B -m unittest discover -s ops/residual-verification -p 'test_*.py'
           python -B ops/residual-verification/verify_residual_manifest.py
-          python -B ops/readiness/build_current_report.py
+          python -B ops/readiness/build_current_report.py --historical

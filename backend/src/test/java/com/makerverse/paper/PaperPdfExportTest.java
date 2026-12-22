@@ -72,6 +72,47 @@ class PaperPdfExportTest {
                 () -> PaperPdfExport.generate(PROJECT_ID, 0, assessment, landscape));
     }
 
+    @Test
+    void preservesBottomOriginPlacementAndGlyphOrientationOnAsymmetricSheets() {
+        var model = new PaperSolidGenerator.Cuboid(mm("50.0"), mm("10.0"), mm("10.0"));
+        var sheets = List.of(
+                new PaperSheetLayout.Sheet(mm("210"), mm("297"), mm("35"), mm("4"), mm("5"), mm("3"),
+                        List.of(PaperSheetLayout.Orientation.AS_SUPPLIED)),
+                new PaperSheetLayout.Sheet(mm("60"), mm("200"), mm("35"), mm("4"), mm("5"), mm("3"),
+                        List.of(PaperSheetLayout.Orientation.AS_SUPPLIED)));
+        for (var sheet : sheets) {
+            var assessment = PaperDesignDerivation.assess(model, sheet);
+            var placement = assessment.layout().placement();
+            assertEquals(sheet == sheets.getFirst() ? 0 : 90, placement.netRotationDegrees());
+            String pdf = new String(PaperPdfExport.generate(PROJECT_ID, 1, assessment, sheet).bytes(),
+                    StandardCharsets.US_ASCII);
+            var line = assessment.design().markings().cutLines().getFirst();
+            var start = placed(line.start(), placement);
+            var end = placed(line.end(), placement);
+            String command = points(BigDecimal.valueOf(start.x())) + " " + points(BigDecimal.valueOf(start.y()))
+                    + " m " + points(BigDecimal.valueOf(end.x())) + " " + points(BigDecimal.valueOf(end.y())) + " l S\n";
+            assertTrue(pdf.contains(command), "PDF cut lines must use bottom-origin layout coordinates");
+
+            var label = PaperDesignDerivation.panelLabels(assessment.design().net()).getFirst();
+            var pixel = label.pixels().getFirst();
+            double minY = label.pixels().stream().mapToDouble(PaperDesignDerivation.Pixel::y).min().orElseThrow();
+            double maxY = label.pixels().stream().mapToDouble(p -> p.y() + p.size()).max().orElseThrow();
+            double y = minY + maxY - pixel.y() - pixel.size();
+            var a = placed(new PaperNetGenerator.Point(pixel.x(), y), placement);
+            var b = placed(new PaperNetGenerator.Point(pixel.x() + pixel.size(), y + pixel.size()), placement);
+            String rectangle = points(BigDecimal.valueOf(Math.min(a.x(), b.x()))) + " "
+                    + points(BigDecimal.valueOf(Math.min(a.y(), b.y()))) + " "
+                    + points(BigDecimal.valueOf(pixel.size())) + " " + points(BigDecimal.valueOf(pixel.size())) + " re f\n";
+            assertTrue(pdf.contains(rectangle), "PDF glyph placement must match the shared SVG convention");
+        }
+    }
+
+    private static PaperNetGenerator.Point placed(PaperNetGenerator.Point point, PaperSheetLayout.Placement placement) {
+        return placement.netRotationDegrees() == 90
+                ? new PaperNetGenerator.Point(-point.y() + placement.offsetXmm(), point.x() + placement.offsetYmm())
+                : new PaperNetGenerator.Point(point.x() + placement.offsetXmm(), point.y() + placement.offsetYmm());
+    }
+
     private static int occurrences(String text, String token) {
         int count = 0, offset = 0;
         while ((offset = text.indexOf(token, offset)) >= 0) { count++; offset += token.length(); }

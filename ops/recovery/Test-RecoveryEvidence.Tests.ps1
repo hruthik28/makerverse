@@ -29,5 +29,11 @@ try {
         $success = $LASTEXITCODE -eq 0
         if ($success -ne ($case -eq 'valid')) { throw "Unexpected result: $case" }
     }
-    Write-Output 'Recovery manifest synthetic tests passed (8 scenarios).'
+    [IO.File]::WriteAllBytes($path, [byte[]]::new(16385))
+    & pwsh -NoProfile -File $validator -ManifestPath $path *> $null
+    if ($LASTEXITCODE -eq 0) { throw 'Oversized manifest accepted' }
+    [IO.File]::WriteAllBytes($path, [byte[]]@(0xff, 0xfe, 0xff))
+    & pwsh -NoProfile -File $validator -ManifestPath $path *> $null
+    if ($LASTEXITCODE -eq 0) { throw 'Invalid UTF-8 accepted' }
+    Write-Output 'Recovery manifest synthetic tests passed (10 scenarios).'
 } finally { Remove-Item -LiteralPath $dir -Recurse -Force }
