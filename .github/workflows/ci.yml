@@ -57,6 +57,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '26'
@@ -66,6 +67,15 @@ jobs:
       - run: npx playwright install --with-deps chromium
         working-directory: frontend
       - run: python3 ops/ci/verify-database.py
+        env:
+          MAKERVERSE_CI_REGRESSION_PATH: ${{ runner.temp }}/makerverse-regression/receipt.json
+      - name: Upload sanitized current-source regression receipt
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: current-source-regression
+          path: ${{ runner.temp }}/makerverse-regression/receipt.json
+          retention-days: 7
+          if-no-files-found: error
       - name: Build clean and cached images
         run: |
           set -euo pipefail
@@ -148,6 +158,8 @@ jobs:
           python-version: '3.12'
       - name: Test scoped verification
         run: python -B -m unittest discover -s ops/non-production -p test_scoped_verification.py
+      - name: Test current-source evidence validation
+        run: python -B -m unittest discover -s ops/readiness -p 'test_*.py'
       - name: Verify published campaign records
         run: |
           python -B ops/campaign/readiness_report.py

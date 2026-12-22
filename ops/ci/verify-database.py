@@ -7,7 +7,13 @@ import secrets
 import socket
 import subprocess
 import sys
+import tempfile
 import uuid
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "readiness"))
+import ci_regression as receipt
+from evaluate import ROOT, load, source_identity
 
 
 def disposable_environment(environ):
@@ -51,6 +57,18 @@ def main():
     arguments = sys.argv[1:]
     desktop = arguments == ["--local-desktop"] or arguments == ["--local-desktop", "--operations"]
     operations = arguments == ["--local-desktop", "--operations"]
+    receipt_path = os.environ.get("MAKERVERSE_CI_REGRESSION_PATH")
+    if receipt_path and (desktop or os.environ.get("GITHUB_ACTIONS") != "true"):
+        raise SystemExit("Regression receipts require hosted CI.")
+    if receipt_path:
+        start = datetime.now(timezone.utc).isoformat()
+        commit = receipt.git(ROOT, "rev-parse", "HEAD").decode().strip()
+        identity = source_identity()
+        committed, tool_identity = receipt.committed_identities(ROOT, commit)
+        if identity != committed or receipt.working_tool_identity(ROOT) != tool_identity:
+            raise SystemExit("Regression requires exact committed source and tooling.")
+        run_id = os.environ["GITHUB_RUN_ID"]
+    stages, backend = [], {}
     if arguments and not desktop:
         raise SystemExit("Use --local-desktop with optional --operations.")
     if not desktop and (os.environ.get("GITHUB_ACTIONS") != "true"
@@ -140,6 +158,20 @@ def main():
             if "BUILD FAILURE" in result.stdout:
                 print("Maven build failed.", flush=True)
             raise RuntimeError(f"{label} failed with exit code {result.returncode}; inspect in an isolated reproduction.")
+        if receipt_path and label in receipt.STAGES:
+            stages.append(label)
+        if receipt_path and label in ("PostgreSQL backend tests", "PaperProjectHttpPostgresIntegrationTest",
+                                      "CursorProjectListingPostgresIntegrationTest"):
+            group = "ordinary" if label == "PostgreSQL backend tests" else label
+            cases = {}
+            pattern = r"(?m)^\[INFO\] Tests run: (\d+), Failures: (\d+), Errors: (\d+), Skipped: (\d+),.*? -- in ([\w.$]+)\s*$"
+            for count, failures, errors, skipped, name in re.findall(pattern, result.stdout):
+                if int(failures) or int(errors) or int(skipped) or name in cases:
+                    raise RuntimeError("Incomplete or duplicate backend test summary.")
+                cases[name] = int(count)
+            if not cases or not summaries or sum(cases.values()) != int(summaries[-1][0]):
+                raise RuntimeError("Backend class inventory does not match totals.")
+            backend[group] = cases
 
     try:
         run("migrations and schema privileges", compose + ["run", "--build", "--rm", "migration-check"])
@@ -169,8 +201,23 @@ def main():
         env.update(browser_env)
         run("disposable browser application", compose + ["up", "--detach", "--wait", "--wait-timeout", "180",
                                                           "--force-recreate", "app", "mailpit"])
-        run("disposable authenticated browser suite",
-            [npm, "--prefix", "frontend", "run", "test:e2e:browser", "--", *BROWSER_SPECS, "--reporter=line"])
+        browser_command = [npm, "--prefix", "frontend", "run", "test:e2e:browser", "--", *BROWSER_SPECS]
+        if receipt_path:
+            with tempfile.TemporaryDirectory() as temp:
+                import json
+                report = Path(temp) / "browser.json"
+                env["PLAYWRIGHT_JSON_OUTPUT_FILE"] = str(report)
+                run("browser discovery", browser_command + ["--list", "--reporter=json"])
+                discovered = receipt.browser_cases(json.loads(report.read_text(encoding="utf-8")), discovery=True)
+                report.unlink()
+                run("disposable authenticated browser suite", browser_command + ["--reporter=json"])
+                passed = receipt.browser_cases(json.loads(report.read_text(encoding="utf-8")))
+                if passed != discovered:
+                    raise RuntimeError("Executed browser tests differ from discovery.")
+                print(f"Verified browser cases={len(passed)}", flush=True)
+                del env["PLAYWRIGHT_JSON_OUTPUT_FILE"]
+        else:
+            run("disposable authenticated browser suite", browser_command + ["--reporter=line"])
         if operations:
             run("disposable operational probes", ["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass",
                 "-Command", "& './ops/readiness/Test-DisposableOperations.ps1' "
@@ -183,6 +230,16 @@ def main():
             if remaining.strip():
                 raise RuntimeError("Disposable Compose resources remain.")
         print("Disposable containers, volumes and networks removed.", flush=True)
+    if receipt_path:
+        record = dict(schemaVersion=1, repository="hruthik28/makerverse", runId=run_id,
+                      sourceCommit=commit, sourceIdentity=identity, sourceIdentityAfterRun=source_identity(),
+                      toolIdentity=tool_identity, startUtc=start, endUtc=datetime.now(timezone.utc).isoformat(),
+                      exitCode=0, cleanupVerified=True, stages=stages, backend=backend,
+                      browser=dict(discovered=discovered, passed=passed))
+        receipt.validate(ROOT, record, identity)
+        output = Path(receipt_path)
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
