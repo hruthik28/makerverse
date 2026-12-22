@@ -1,4 +1,7 @@
 spring:
+  mail:
+    properties:
+      "[mail.smtp.auth]": "true"
   flyway:
     enabled: false
   datasource:
