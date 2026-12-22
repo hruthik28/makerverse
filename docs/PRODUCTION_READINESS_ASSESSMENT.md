@@ -6,6 +6,8 @@
 
 Engineering fixes cover disposable recovery guards, capacity fixture isolation, production SMTP validation and candidate evidence binding. Automated prototype accessibility and visual checks ran against the clean source checkout. Full authenticated browser acceptance and target operations remain unverified. Hosted checks must be evaluated on the exact integrated commit.
 
+The packaged CI job is configured to run the allowlisted authenticated Book, Brick, account, project and accessibility journeys in its disposable environment. Paper runtime stays disabled for that browser run. The Paper browser integration spec is excluded and its private domain and persistence suites remain part of the backend verification.
+
 The historical regression anchor does not match current source. Its 21 local gate failures remain recorded by the evaluator. No historical fingerprint, manifest, acceptance rule or owner decision was rewritten. Target capacity, key custody, ingress, clock authority, recovery and release authorization remain open.
 
 ## Earlier assessment record

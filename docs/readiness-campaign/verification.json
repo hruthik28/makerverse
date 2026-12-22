@@ -37,7 +37,7 @@
     {
       "command": "python -B -m unittest discover -s ops/ci -p test_*.py",
       "result": "PASS",
-      "tests": 11
+      "tests": 12
     },
     {
       "command": "python -B -m unittest discover -s ops/release-resolution -p test_*.py",
@@ -171,5 +171,12 @@
     "Full authenticated browser campaign: requires disposable services and separately gated Paper setup",
     "Manual accessibility and target security/operations: authorized external evidence required"
   ],
-  "observedAt": "2026-12-22T04:34:34.249284+00:00"
+  "observedAt": "2026-12-22T04:34:34.249284+00:00",
+  "hostedBrowserPlan": {
+    "runner": "ops/ci/verify-database.py",
+    "listedTests": 29,
+    "scope": "allowlisted authenticated Book, Brick, account and project journeys plus prototype accessibility",
+    "paperRuntime": "disabled",
+    "result": "pending hosted CI"
+  }
 }
