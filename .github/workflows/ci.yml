@@ -25,6 +25,11 @@ jobs:
         working-directory: frontend
       - run: npm audit --audit-level=high
         working-directory: frontend
+      - run: npx playwright install --with-deps chromium
+        working-directory: frontend
+      - name: Verify isolated prototype accessibility and visual routes
+        run: npx playwright test tests/accessibility.spec.ts tests/visual-matrix.spec.ts --reporter=line
+        working-directory: frontend
   backend:
     runs-on: ubuntu-latest
     steps:
@@ -143,6 +148,10 @@ jobs:
           python-version: '3.12'
       - name: Test scoped verification
         run: python -B -m unittest discover -s ops/non-production -p test_scoped_verification.py
+      - name: Verify published campaign records
+        run: |
+          python -B ops/campaign/readiness_report.py
+          python -B -m unittest discover -s ops/campaign -p 'test_*.py'
       - name: Test OD-07 offline structural verification
         run: python -B -m unittest discover -s ops/release-dependencies -p test_target_capacity.py -v
       - name: Test OD-07 boundary design models

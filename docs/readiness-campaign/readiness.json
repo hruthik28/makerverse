@@ -1,0 +1,1149 @@
+{
+  "schemaVersion": 1,
+  "scope": "informational-evaluator-inventory",
+  "evaluatedAt": "2026-12-22T04:34:39.467502+00:00",
+  "sourceCommit": "c144388504cb4568ced06126691ee4d1ea6dec08",
+  "sourceIdentity": "source-set-sha256:094235ce18514cc33478311c0e4efa9a64e7912cc7b94d04255d96b3c3c2af24",
+  "productionDecision": "NO_GO",
+  "gates": [
+    {
+      "id": "book-binding-cover-and-fit",
+      "criterion": "Separate saddle and pamphlet rules. PASS LOCAL",
+      "kind": "local",
+      "status": "FAILED",
+      "evidenceReferences": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "evidenceCommit": null,
+      "evidenceSourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "evidenceTimestamp": "2026-12-19T07:04:03.7910672Z",
+      "validation": [
+        "Source identity mismatch"
+      ],
+      "dependencies": [],
+      "remainingDependency": "Run complete regression for Book binding, cover and fit.",
+      "requiredEnvironment": "source-bound local verification",
+      "authorization": "see criterion"
+    },
+    {
+      "id": "book-saved-revision-and-exports",
+      "criterion": "Save/reopen and current-head PDF/SVG ZIP. PASS LOCAL",
+      "kind": "local",
+      "status": "FAILED",
+      "evidenceReferences": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "evidenceCommit": null,
+      "evidenceSourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "evidenceTimestamp": "2026-12-19T07:04:03.7910672Z",
+      "validation": [
+        "Source identity mismatch"
+      ],
+      "dependencies": [],
+      "remainingDependency": "Run complete regression for Book saved revision and exports.",
+      "requiredEnvironment": "source-bound local verification",
+      "authorization": "see criterion"
+    },
+    {
+      "id": "book-sizes-page-counts-and-signatures",
+      "criterion": "A5/A6/custom and explicit blank slots. PASS LOCAL",
+      "kind": "local",
+      "status": "FAILED",
+      "evidenceReferences": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "evidenceCommit": null,
+      "evidenceSourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "evidenceTimestamp": "2026-12-19T07:04:03.7910672Z",
+      "validation": [
+        "Source identity mismatch"
+      ],
+      "dependencies": [],
+      "remainingDependency": "Run complete regression for Book sizes, page counts and signatures.",
+      "requiredEnvironment": "source-bound local verification",
+      "authorization": "see criterion"
+    },
+    {
+      "id": "brick-catalogue-placements-and-connection-rules",
+      "criterion": "Synthetic catalogue and deterministic validation. PASS LOCAL",
+      "kind": "local",
+      "status": "FAILED",
+      "evidenceReferences": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "evidenceCommit": null,
+      "evidenceSourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "evidenceTimestamp": "2026-12-19T07:04:03.7910672Z",
+      "validation": [
+        "Source identity mismatch"
+      ],
+      "dependencies": [],
+      "remainingDependency": "Run complete regression for Brick catalogue, placements and connection rules.",
+      "requiredEnvironment": "source-bound local verification",
+      "authorization": "see criterion"
+    },
+    {
+      "id": "brick-inventory-instructions-and-preview",
+      "criterion": "Consistent quantities, stages and digital preview. PASS LOCAL",
+      "kind": "local",
+      "status": "FAILED",
+      "evidenceReferences": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "evidenceCommit": null,
+      "evidenceSourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "evidenceTimestamp": "2026-12-19T07:04:03.7910672Z",
+      "validation": [
+        "Source identity mismatch"
+      ],
+      "dependencies": [],
+      "remainingDependency": "Run complete regression for Brick inventory, instructions and preview.",
+      "requiredEnvironment": "source-bound local verification",
+      "authorization": "see criterion"
+    },
+    {
+      "id": "brick-saved-identity-history-and-exports",
+      "criterion": "Current-head PDF/CSV, historical read-only. PASS LOCAL",
+      "kind": "local",
+      "status": "FAILED",
+      "evidenceReferences": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "evidenceCommit": null,
+      "evidenceSourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "evidenceTimestamp": "2026-12-19T07:04:03.7910672Z",
+      "validation": [
+        "Source identity mismatch"
+      ],
+      "dependencies": [],
+      "remainingDependency": "Run complete regression for Brick saved identity, history and exports.",
+      "requiredEnvironment": "source-bound local verification",
+      "authorization": "see criterion"
+    },
+    {
+      "id": "clock-target",
+      "criterion": "Provide approved clock lineage, fencing and restart evidence.",
+      "kind": "target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "evidenceReferences": [],
+      "evidenceCommit": null,
+      "evidenceSourceIdentity": null,
+      "evidenceTimestamp": null,
+      "validation": [],
+      "dependencies": [],
+      "remainingDependency": "Provide approved clock lineage, fencing and restart evidence.",
+      "requiredEnvironment": "authorized target",
+      "authorization": "required"
+    },
+    {
+      "id": "cursor-and-key-lifecycle",
+      "criterion": "PASS LOCAL; OR-05 target custody and clock BLOCKED",
+      "kind": "local",
+      "status": "FAILED",
+      "evidenceReferences": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "evidenceCommit": null,
+      "evidenceSourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "evidenceTimestamp": "2026-12-19T07:04:03.7910672Z",
+      "validation": [
+        "Source identity mismatch"
+      ],
+      "dependencies": [],
+      "remainingDependency": "Run complete regression for Cursor and key lifecycle.",
+      "requiredEnvironment": "source-bound local verification",
+      "authorization": "see criterion"
+    },
+    {
+      "id": "cursor-target",
+      "criterion": "Provide target cursor key custody, rotation, revocation and clock evidence.",
+      "kind": "target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "evidenceReferences": [],
+      "evidenceCommit": null,
+      "evidenceSourceIdentity": null,
+      "evidenceTimestamp": null,
+      "validation": [],
+      "dependencies": [],
+      "remainingDependency": "Provide target cursor key custody, rotation, revocation and clock evidence.",
+      "requiredEnvironment": "authorized target",
+      "authorization": "required"
+    },
+    {
+      "id": "deployment-configuration",
+      "criterion": "Validate the intended deployment configuration",
+      "kind": "target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "evidenceReferences": [],
+      "evidenceCommit": null,
+      "evidenceSourceIdentity": null,
+      "evidenceTimestamp": null,
+      "validation": [],
+      "dependencies": [
+        {
+          "id": "schema-and-recovery",
+          "status": "FAILED"
+        }
+      ],
+      "remainingDependency": "Provide authorized target configuration, secret-reference, dependency health and proxy evidence.",
+      "requiredEnvironment": "authorized target",
+      "authorization": "required"
+    },
+    {
+      "id": "evidence-and-release",
+      "criterion": "Local integrity PASS; release NOT AUTHORIZED",
+      "kind": "local",
+      "status": "FAILED",
+      "evidenceReferences": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/focused-checks.json",
+          "sha256": "641e5a5685e42eff3ab396099a54d507baa7657c551b8a38e5ac139f6d136120"
+        }
+      ],
+      "evidenceCommit": null,
+      "evidenceSourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "evidenceTimestamp": "2026-12-19T07:04:03.7910672Z",
+      "validation": [
+        "Source identity mismatch"
+      ],
+      "dependencies": [],
+      "remainingDependency": "Run complete regression for Evidence and release.",
+      "requiredEnvironment": "source-bound local verification",
+      "authorization": "see criterion"
+    },
+    {
+      "id": "legacy-data",
+      "criterion": "External legacy dataset is outside current V1 scope under the recorded owner decision.",
+      "kind": "applicability",
+      "status": "NOT_APPLICABLE",
+      "evidenceReferences": [
+        {
+          "path": "docs/OWNER_DECISIONS.md",
+          "sha256": "86a2cfa5b6e5381132faa1ac72e2a70eee540084eeb93472bcd25b6a3ef5118a",
+          "quote": "| OR-06 | Not applicable to current V1 scope |"
+        }
+      ],
+      "evidenceCommit": null,
+      "evidenceSourceIdentity": null,
+      "evidenceTimestamp": null,
+      "validation": [],
+      "dependencies": [],
+      "remainingDependency": null,
+      "requiredEnvironment": "recorded applicability decision",
+      "authorization": "see criterion"
+    },
+    {
+      "id": "limits-and-load",
+      "criterion": "Local reproducibility PASS; OD-07 target capacity and limits BLOCKED",
+      "kind": "local",
+      "status": "FAILED",
+      "evidenceReferences": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "evidenceCommit": null,
+      "evidenceSourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "evidenceTimestamp": "2026-12-19T07:04:03.7910672Z",
+      "validation": [
+        "Source identity mismatch"
+      ],
+      "dependencies": [],
+      "remainingDependency": "Run complete regression for Limits and load.",
+      "requiredEnvironment": "source-bound local verification",
+      "authorization": "see criterion"
+    },
+    {
+      "id": "migration-target",
+      "criterion": "Verify target migration compatibility",
+      "kind": "target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "evidenceReferences": [],
+      "evidenceCommit": null,
+      "evidenceSourceIdentity": null,
+      "evidenceTimestamp": null,
+      "validation": [],
+      "dependencies": [
+        {
+          "id": "schema-and-recovery",
+          "status": "FAILED"
+        }
+      ],
+      "remainingDependency": "Provide isolated target migration ordering, compatibility, backup and application verification.",
+      "requiredEnvironment": "authorized target",
+      "authorization": "required"
+    },
+    {
+      "id": "od07-owner",
+      "criterion": "Record owner approval of OD-07 numerical limits after target evaluation.",
+      "kind": "owner",
+      "status": "BLOCKED_OWNER_DECISION",
+      "evidenceReferences": [],
+      "evidenceCommit": null,
+      "evidenceSourceIdentity": null,
+      "evidenceTimestamp": null,
+      "validation": [],
+      "dependencies": [
+        {
+          "id": "resource-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        }
+      ],
+      "remainingDependency": "Record owner approval of OD-07 numerical limits after target evaluation.",
+      "requiredEnvironment": "owner decision",
+      "authorization": "required"
+    },
+    {
+      "id": "paper-activation",
+      "criterion": "Obtain separate explicit Paper runtime activation authorization.",
+      "kind": "authorization",
+      "status": "NOT_AUTHORIZED",
+      "evidenceReferences": [],
+      "evidenceCommit": null,
+      "evidenceSourceIdentity": null,
+      "evidenceTimestamp": null,
+      "validation": [],
+      "dependencies": [
+        {
+          "id": "paper-owner",
+          "status": "BLOCKED_OWNER_DECISION"
+        },
+        {
+          "id": "cursor-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "security-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        }
+      ],
+      "remainingDependency": "Obtain separate explicit Paper runtime activation authorization.",
+      "requiredEnvironment": "separately authorized action",
+      "authorization": "required"
+    },
+    {
+      "id": "paper-cuts-folds-labels-and-instructions",
+      "criterion": "Exact mapping to net. PASS LOCAL private",
+      "kind": "local",
+      "status": "FAILED",
+      "evidenceReferences": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "evidenceCommit": null,
+      "evidenceSourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "evidenceTimestamp": "2026-12-19T07:04:03.7910672Z",
+      "validation": [
+        "Source identity mismatch"
+      ],
+      "dependencies": [],
+      "remainingDependency": "Run complete regression for Paper cuts, folds, labels and instructions.",
+      "requiredEnvironment": "source-bound local verification",
+      "authorization": "see criterion"
+    },
+    {
+      "id": "paper-four-families-dimensions-and-topology",
+      "criterion": "Deterministic valid geometry and rejected invalid nets. PASS LOCAL private",
+      "kind": "local",
+      "status": "FAILED",
+      "evidenceReferences": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "evidenceCommit": null,
+      "evidenceSourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "evidenceTimestamp": "2026-12-19T07:04:03.7910672Z",
+      "validation": [
+        "Source identity mismatch"
+      ],
+      "dependencies": [],
+      "remainingDependency": "Run complete regression for Paper four families, dimensions and topology.",
+      "requiredEnvironment": "source-bound local verification",
+      "authorization": "see criterion"
+    },
+    {
+      "id": "paper-history",
+      "criterion": "Supply authentic snapshot matching the seventh historical Paper hash.",
+      "kind": "provenance",
+      "status": "NOT_SATISFIED",
+      "evidenceReferences": [],
+      "evidenceCommit": null,
+      "evidenceSourceIdentity": null,
+      "evidenceTimestamp": null,
+      "validation": [],
+      "dependencies": [],
+      "remainingDependency": "Supply authentic snapshot matching the seventh historical Paper hash.",
+      "requiredEnvironment": "historical custody",
+      "authorization": "see criterion"
+    },
+    {
+      "id": "paper-owner",
+      "criterion": "Record explicit OD-PAPER-05 readiness disposition.",
+      "kind": "owner",
+      "status": "BLOCKED_OWNER_DECISION",
+      "evidenceReferences": [],
+      "evidenceCommit": null,
+      "evidenceSourceIdentity": null,
+      "evidenceTimestamp": null,
+      "validation": [],
+      "dependencies": [
+        {
+          "id": "paper-four-families-dimensions-and-topology",
+          "status": "FAILED"
+        },
+        {
+          "id": "paper-cuts-folds-labels-and-instructions",
+          "status": "FAILED"
+        },
+        {
+          "id": "paper-sheet-fit-and-estimates",
+          "status": "FAILED"
+        },
+        {
+          "id": "paper-pdf-and-svg-zip",
+          "status": "FAILED"
+        },
+        {
+          "id": "paper-save-and-canonical-identity",
+          "status": "FAILED"
+        },
+        {
+          "id": "paper-persistence-and-security",
+          "status": "FAILED"
+        }
+      ],
+      "remainingDependency": "Record explicit OD-PAPER-05 readiness disposition.",
+      "requiredEnvironment": "owner decision",
+      "authorization": "required"
+    },
+    {
+      "id": "paper-pdf-and-svg-zip",
+      "criterion": "Deterministic single-sheet output. PASS LOCAL private; runtime export NOT AUTHORIZED",
+      "kind": "local",
+      "status": "FAILED",
+      "evidenceReferences": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "evidenceCommit": null,
+      "evidenceSourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "evidenceTimestamp": "2026-12-19T07:04:03.7910672Z",
+      "validation": [
+        "Source identity mismatch"
+      ],
+      "dependencies": [],
+      "remainingDependency": "Run complete regression for Paper PDF and SVG ZIP.",
+      "requiredEnvironment": "source-bound local verification",
+      "authorization": "see criterion"
+    },
+    {
+      "id": "paper-persistence-and-security",
+      "criterion": "Atomic private writes and disposable HTTP. OD-PAPER-05 NOT SATISFIED; general activation gated",
+      "kind": "local",
+      "status": "FAILED",
+      "evidenceReferences": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "evidenceCommit": null,
+      "evidenceSourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "evidenceTimestamp": "2026-12-19T07:04:03.7910672Z",
+      "validation": [
+        "Source identity mismatch"
+      ],
+      "dependencies": [],
+      "remainingDependency": "Run complete regression for Paper persistence and security.",
+      "requiredEnvironment": "source-bound local verification",
+      "authorization": "see criterion"
+    },
+    {
+      "id": "paper-runtime",
+      "criterion": "Implement and verify separately authorized Paper runtime.",
+      "kind": "local",
+      "status": "NOT_SATISFIED",
+      "evidenceReferences": [],
+      "evidenceCommit": null,
+      "evidenceSourceIdentity": null,
+      "evidenceTimestamp": null,
+      "validation": [],
+      "dependencies": [
+        {
+          "id": "paper-activation",
+          "status": "NOT_AUTHORIZED"
+        }
+      ],
+      "remainingDependency": "Implement and verify separately authorized Paper runtime.",
+      "requiredEnvironment": "source-bound local verification",
+      "authorization": "see criterion"
+    },
+    {
+      "id": "paper-save-and-canonical-identity",
+      "criterion": "Protected canonical vectors and exact input contract. PASS LOCAL",
+      "kind": "local",
+      "status": "FAILED",
+      "evidenceReferences": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "evidenceCommit": null,
+      "evidenceSourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "evidenceTimestamp": "2026-12-19T07:04:03.7910672Z",
+      "validation": [
+        "Source identity mismatch"
+      ],
+      "dependencies": [],
+      "remainingDependency": "Run complete regression for Paper save and canonical identity.",
+      "requiredEnvironment": "source-bound local verification",
+      "authorization": "see criterion"
+    },
+    {
+      "id": "paper-sheet-fit-and-estimates",
+      "criterion": "Distinguish invalid from valid nonfit. PASS LOCAL private",
+      "kind": "local",
+      "status": "FAILED",
+      "evidenceReferences": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "evidenceCommit": null,
+      "evidenceSourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "evidenceTimestamp": "2026-12-19T07:04:03.7910672Z",
+      "validation": [
+        "Source identity mismatch"
+      ],
+      "dependencies": [],
+      "remainingDependency": "Run complete regression for Paper sheet fit and estimates.",
+      "requiredEnvironment": "source-bound local verification",
+      "authorization": "see criterion"
+    },
+    {
+      "id": "password-csrf-and-authorization",
+      "criterion": "Enforced boundaries. PASS LOCAL",
+      "kind": "local",
+      "status": "FAILED",
+      "evidenceReferences": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "evidenceCommit": null,
+      "evidenceSourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "evidenceTimestamp": "2026-12-19T07:04:03.7910672Z",
+      "validation": [
+        "Source identity mismatch"
+      ],
+      "dependencies": [],
+      "remainingDependency": "Run complete regression for Password, CSRF and authorization.",
+      "requiredEnvironment": "source-bound local verification",
+      "authorization": "see criterion"
+    },
+    {
+      "id": "project-revisions-and-recovery",
+      "criterion": "Private mutation contract PASS LOCAL. Shared browser recovery/deletion NOT AUTHORIZED",
+      "kind": "local",
+      "status": "FAILED",
+      "evidenceReferences": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "evidenceCommit": null,
+      "evidenceSourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "evidenceTimestamp": "2026-12-19T07:04:03.7910672Z",
+      "validation": [
+        "Source identity mismatch"
+      ],
+      "dependencies": [],
+      "remainingDependency": "Run complete regression for Project revisions and recovery.",
+      "requiredEnvironment": "source-bound local verification",
+      "authorization": "see criterion"
+    },
+    {
+      "id": "proxy-target",
+      "criterion": "Provide deployed proxy peers, header overwrite, direct access and request-path evidence.",
+      "kind": "target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "evidenceReferences": [],
+      "evidenceCommit": null,
+      "evidenceSourceIdentity": null,
+      "evidenceTimestamp": null,
+      "validation": [],
+      "dependencies": [],
+      "remainingDependency": "Provide deployed proxy peers, header overwrite, direct access and request-path evidence.",
+      "requiredEnvironment": "authorized target",
+      "authorization": "required"
+    },
+    {
+      "id": "proxy-trust-and-secret-redaction",
+      "criterion": "PASS LOCAL; OR-08 deployed path and custody BLOCKED",
+      "kind": "local",
+      "status": "FAILED",
+      "evidenceReferences": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "evidenceCommit": null,
+      "evidenceSourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "evidenceTimestamp": "2026-12-19T07:04:03.7910672Z",
+      "validation": [
+        "Source identity mismatch"
+      ],
+      "dependencies": [],
+      "remainingDependency": "Run complete regression for Proxy trust and secret redaction.",
+      "requiredEnvironment": "source-bound local verification",
+      "authorization": "see criterion"
+    },
+    {
+      "id": "recovery-target",
+      "criterion": "Provide authorized isolated restore, RPO/RTO, monitoring and cleanup evidence.",
+      "kind": "target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "evidenceReferences": [],
+      "evidenceCommit": null,
+      "evidenceSourceIdentity": null,
+      "evidenceTimestamp": null,
+      "validation": [],
+      "dependencies": [],
+      "remainingDependency": "Provide authorized isolated restore, RPO/RTO, monitoring and cleanup evidence.",
+      "requiredEnvironment": "authorized target",
+      "authorization": "required"
+    },
+    {
+      "id": "registration-verification-and-reset",
+      "criterion": "Secure lifecycle and owner session. PASS LOCAL",
+      "kind": "local",
+      "status": "FAILED",
+      "evidenceReferences": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "evidenceCommit": null,
+      "evidenceSourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "evidenceTimestamp": "2026-12-19T07:04:03.7910672Z",
+      "validation": [
+        "Source identity mismatch"
+      ],
+      "dependencies": [],
+      "remainingDependency": "Run complete regression for Registration, verification and reset.",
+      "requiredEnvironment": "source-bound local verification",
+      "authorization": "see criterion"
+    },
+    {
+      "id": "release",
+      "criterion": "Obtain separate explicit release authorization after all applicable gates pass.",
+      "kind": "authorization",
+      "status": "NOT_AUTHORIZED",
+      "evidenceReferences": [],
+      "evidenceCommit": null,
+      "evidenceSourceIdentity": null,
+      "evidenceTimestamp": null,
+      "validation": [],
+      "dependencies": [
+        {
+          "id": "paper-four-families-dimensions-and-topology",
+          "status": "FAILED"
+        },
+        {
+          "id": "paper-cuts-folds-labels-and-instructions",
+          "status": "FAILED"
+        },
+        {
+          "id": "paper-sheet-fit-and-estimates",
+          "status": "FAILED"
+        },
+        {
+          "id": "paper-pdf-and-svg-zip",
+          "status": "FAILED"
+        },
+        {
+          "id": "paper-save-and-canonical-identity",
+          "status": "FAILED"
+        },
+        {
+          "id": "paper-persistence-and-security",
+          "status": "FAILED"
+        },
+        {
+          "id": "book-sizes-page-counts-and-signatures",
+          "status": "FAILED"
+        },
+        {
+          "id": "book-binding-cover-and-fit",
+          "status": "FAILED"
+        },
+        {
+          "id": "book-saved-revision-and-exports",
+          "status": "FAILED"
+        },
+        {
+          "id": "brick-catalogue-placements-and-connection-rules",
+          "status": "FAILED"
+        },
+        {
+          "id": "brick-inventory-instructions-and-preview",
+          "status": "FAILED"
+        },
+        {
+          "id": "brick-saved-identity-history-and-exports",
+          "status": "FAILED"
+        },
+        {
+          "id": "registration-verification-and-reset",
+          "status": "FAILED"
+        },
+        {
+          "id": "password-csrf-and-authorization",
+          "status": "FAILED"
+        },
+        {
+          "id": "cursor-and-key-lifecycle",
+          "status": "FAILED"
+        },
+        {
+          "id": "proxy-trust-and-secret-redaction",
+          "status": "FAILED"
+        },
+        {
+          "id": "project-revisions-and-recovery",
+          "status": "FAILED"
+        },
+        {
+          "id": "schema-and-recovery",
+          "status": "FAILED"
+        },
+        {
+          "id": "responsive-and-accessible-workflows",
+          "status": "FAILED"
+        },
+        {
+          "id": "limits-and-load",
+          "status": "FAILED"
+        },
+        {
+          "id": "evidence-and-release",
+          "status": "FAILED"
+        },
+        {
+          "id": "visual-owner",
+          "status": "BLOCKED_OWNER_DECISION"
+        },
+        {
+          "id": "od07-owner",
+          "status": "BLOCKED_OWNER_DECISION"
+        },
+        {
+          "id": "cursor-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "proxy-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "security-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "clock-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "recovery-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "paper-activation",
+          "status": "NOT_AUTHORIZED"
+        },
+        {
+          "id": "shared-assistance",
+          "status": "NOT_AUTHORIZED"
+        },
+        {
+          "id": "shared-workflow",
+          "status": "NOT_AUTHORIZED"
+        },
+        {
+          "id": "paper-history",
+          "status": "NOT_SATISFIED"
+        },
+        {
+          "id": "legacy-data",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "id": "paper-runtime",
+          "status": "NOT_SATISFIED"
+        },
+        {
+          "id": "shared-assistance-implementation",
+          "status": "NOT_SATISFIED"
+        },
+        {
+          "id": "shared-workflow-implementation",
+          "status": "NOT_SATISFIED"
+        },
+        {
+          "id": "deployment-configuration",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "migration-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "rollback-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "resource-policy-comparison",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        }
+      ],
+      "remainingDependency": "Obtain separate explicit release authorization after all applicable gates pass.",
+      "requiredEnvironment": "separately authorized action",
+      "authorization": "required"
+    },
+    {
+      "id": "resource-policy-comparison",
+      "criterion": "Compare authenticated target measurements against formally approved OD-07 limits",
+      "kind": "resource-policy",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "evidenceReferences": [],
+      "evidenceCommit": null,
+      "evidenceSourceIdentity": null,
+      "evidenceTimestamp": null,
+      "validation": [],
+      "dependencies": [
+        {
+          "id": "resource-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "od07-owner",
+          "status": "BLOCKED_OWNER_DECISION"
+        }
+      ],
+      "remainingDependency": "Provide authenticated target measurements and approved limits, then verify all measurements against those limits.",
+      "requiredEnvironment": "authorized target and owner decision",
+      "authorization": "required"
+    },
+    {
+      "id": "resource-target",
+      "criterion": "Provide representative target workload, memory and concurrency measurements.",
+      "kind": "target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "evidenceReferences": [],
+      "evidenceCommit": null,
+      "evidenceSourceIdentity": null,
+      "evidenceTimestamp": null,
+      "validation": [],
+      "dependencies": [
+        {
+          "id": "limits-and-load",
+          "status": "FAILED"
+        }
+      ],
+      "remainingDependency": "Provide representative target workload, memory and concurrency measurements.",
+      "requiredEnvironment": "authorized target",
+      "authorization": "required"
+    },
+    {
+      "id": "responsive-and-accessible-workflows",
+      "criterion": "Automated scoped PASS LOCAL; WP11 owner disposition BLOCKED",
+      "kind": "local",
+      "status": "FAILED",
+      "evidenceReferences": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "evidenceCommit": null,
+      "evidenceSourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "evidenceTimestamp": "2026-12-19T07:04:03.7910672Z",
+      "validation": [
+        "Source identity mismatch"
+      ],
+      "dependencies": [],
+      "remainingDependency": "Run complete regression for Responsive and accessible workflows.",
+      "requiredEnvironment": "source-bound local verification",
+      "authorization": "see criterion"
+    },
+    {
+      "id": "rollback-target",
+      "criterion": "Verify target rollback readiness",
+      "kind": "target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "evidenceReferences": [],
+      "evidenceCommit": null,
+      "evidenceSourceIdentity": null,
+      "evidenceTimestamp": null,
+      "validation": [],
+      "dependencies": [
+        {
+          "id": "schema-and-recovery",
+          "status": "FAILED"
+        }
+      ],
+      "remainingDependency": "Provide authorized isolated restore or rollback exercise, irreversible-operation review and recovery objectives.",
+      "requiredEnvironment": "authorized target",
+      "authorization": "required"
+    },
+    {
+      "id": "schema-and-recovery",
+      "criterion": "Disposable PASS; target recovery objectives BLOCKED",
+      "kind": "local",
+      "status": "FAILED",
+      "evidenceReferences": [
+        {
+          "path": "docs/evidence/ai-only-20261219/regression-run.json",
+          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+        },
+        {
+          "path": "docs/evidence/ai-only-20261219/regression.txt",
+          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+        }
+      ],
+      "evidenceCommit": null,
+      "evidenceSourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "evidenceTimestamp": "2026-12-19T07:04:03.7910672Z",
+      "validation": [
+        "Source identity mismatch"
+      ],
+      "dependencies": [],
+      "remainingDependency": "Run complete regression for Schema and recovery.",
+      "requiredEnvironment": "source-bound local verification",
+      "authorization": "see criterion"
+    },
+    {
+      "id": "security-target",
+      "criterion": "Provide target key custody, security behavior and internal findings disposition.",
+      "kind": "target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "evidenceReferences": [],
+      "evidenceCommit": null,
+      "evidenceSourceIdentity": null,
+      "evidenceTimestamp": null,
+      "validation": [],
+      "dependencies": [],
+      "remainingDependency": "Provide target key custody, security behavior and internal findings disposition.",
+      "requiredEnvironment": "authorized target",
+      "authorization": "required"
+    },
+    {
+      "id": "shared-assistance",
+      "criterion": "Obtain scoped owner authorization for shared assistance and verify implementation.",
+      "kind": "authorization",
+      "status": "NOT_AUTHORIZED",
+      "evidenceReferences": [],
+      "evidenceCommit": null,
+      "evidenceSourceIdentity": null,
+      "evidenceTimestamp": null,
+      "validation": [],
+      "dependencies": [],
+      "remainingDependency": "Obtain scoped owner authorization for shared assistance and verify implementation.",
+      "requiredEnvironment": "separately authorized action",
+      "authorization": "required"
+    },
+    {
+      "id": "shared-assistance-implementation",
+      "criterion": "Implement and verify authorized shared assistance.",
+      "kind": "local",
+      "status": "NOT_SATISFIED",
+      "evidenceReferences": [],
+      "evidenceCommit": null,
+      "evidenceSourceIdentity": null,
+      "evidenceTimestamp": null,
+      "validation": [],
+      "dependencies": [
+        {
+          "id": "shared-assistance",
+          "status": "NOT_AUTHORIZED"
+        }
+      ],
+      "remainingDependency": "Implement and verify authorized shared assistance.",
+      "requiredEnvironment": "source-bound local verification",
+      "authorization": "see criterion"
+    },
+    {
+      "id": "shared-workflow",
+      "criterion": "Obtain scoped owner authorization for shared recovery and deletion and verify implementation.",
+      "kind": "authorization",
+      "status": "NOT_AUTHORIZED",
+      "evidenceReferences": [],
+      "evidenceCommit": null,
+      "evidenceSourceIdentity": null,
+      "evidenceTimestamp": null,
+      "validation": [],
+      "dependencies": [],
+      "remainingDependency": "Obtain scoped owner authorization for shared recovery and deletion and verify implementation.",
+      "requiredEnvironment": "separately authorized action",
+      "authorization": "required"
+    },
+    {
+      "id": "shared-workflow-implementation",
+      "criterion": "Implement and verify authorized shared recovery and deletion.",
+      "kind": "local",
+      "status": "NOT_SATISFIED",
+      "evidenceReferences": [],
+      "evidenceCommit": null,
+      "evidenceSourceIdentity": null,
+      "evidenceTimestamp": null,
+      "validation": [],
+      "dependencies": [
+        {
+          "id": "shared-workflow",
+          "status": "NOT_AUTHORIZED"
+        }
+      ],
+      "remainingDependency": "Implement and verify authorized shared recovery and deletion.",
+      "requiredEnvironment": "source-bound local verification",
+      "authorization": "see criterion"
+    },
+    {
+      "id": "visual-owner",
+      "criterion": "Record explicit owner visual disposition against reviewed build.",
+      "kind": "owner",
+      "status": "BLOCKED_OWNER_DECISION",
+      "evidenceReferences": [],
+      "evidenceCommit": null,
+      "evidenceSourceIdentity": null,
+      "evidenceTimestamp": null,
+      "validation": [],
+      "dependencies": [
+        {
+          "id": "responsive-and-accessible-workflows",
+          "status": "FAILED"
+        }
+      ],
+      "remainingDependency": "Record explicit owner visual disposition against reviewed build.",
+      "requiredEnvironment": "owner decision",
+      "authorization": "required"
+    }
+  ]
+}

@@ -24,6 +24,13 @@ frontend/playwright.config.ts text eol=lf
 frontend/tsconfig*.json text eol=lf
 compose.yaml text eol=lf
 docs/OWNER_DECISIONS.md text eol=lf
+docs/PRODUCTION_READINESS_ASSESSMENT.md text eol=lf
+docs/PRODUCTION_RUNBOOK.md text eol=lf
+docs/DEPLOYMENT_READINESS.md text eol=lf
+docs/SECURITY_EVIDENCE_INDEX.md text eol=lf
+docs/RELEASE_BLOCKERS.md text eol=lf
+docs/PROJECT_STATUS.md text eol=lf
+docs/readiness-campaign/** -text
 docs/evidence/** -text
 docs/MVR-VIS-02/** -text
 docs/screens/** -text

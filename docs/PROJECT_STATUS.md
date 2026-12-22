@@ -1,5 +1,11 @@
 # MAKERVERSE Project Status
 
+## Production-readiness campaign — 2026-12-22
+
+The [current assessment](PRODUCTION_READINESS_ASSESSMENT.md) and [gate inventory](readiness-campaign/readiness.json) record local engineering verification and remaining evidence gaps. Production remains NO_GO. OD-07 remains BLOCKED, WP12 NOT ACCEPTED and target execution DISABLED. Paper activation and release remain separately unauthorized.
+
+Disposable recovery guards, capacity fixture isolation, production SMTP configuration and candidate evidence binding were strengthened. [Verification results](readiness-campaign/verification.json) distinguish automated prototype browser checks from full authenticated and target acceptance.
+
 ## CI remediation — 2026-12-22
 
 The [CI remediation record](CI_REMEDIATION_20261222.md) documents the bounded
