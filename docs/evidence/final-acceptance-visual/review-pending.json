@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "scope": "unsigned-visual-review",
+  "sourceCommit": "1357cf305d6ea8b501d9b5e5e4feb0f665886646",
+  "sourceIdentity": "source-set-sha256:7751b7b05c6fc5eb364baa5eb1e8f8a7ff8bbf54d497ec07ceb62085c6b04303",
+  "buildReference": "sha256:8aaec6229ce0c2810c50758221501b837b8f8c55d7a85732d5f18c75dd3b4bb6",
+  "captureManifestSha256": "93c1a5659e12f10488072887a11c0e20fcfd422fade6b7b3ce9eaf94c003ccdf",
+  "browserVersion": "159.0.8154.6",
+  "items": [
+    {
+      "id": "dashboard-desktop",
+      "image": "dashboard-desktop.png",
+      "sha256": "c1992562a27cb7899396022941e513eb8fb952f134f824cbd2aca38f38753f89",
+      "route": "/",
+      "width": 1440,
+      "height": 960,
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "findings": null
+    },
+    {
+      "id": "dashboard-narrow",
+      "image": "dashboard-narrow.png",
+      "sha256": "d2b295fa1181b7a1ecddd5bde1149b4e2fd63c5e3b02b8098b12c255660f1c01",
+      "route": "/",
+      "width": 390,
+      "height": 844,
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "findings": null
+    },
+    {
+      "id": "paper-shell",
+      "image": "paper-shell.png",
+      "sha256": "45f3cb19ebf8abebb273c5d713b4be33d9eb47065466bc166703cdf4aab8d9d6",
+      "route": "/#/workspace/p1/paper",
+      "width": 1440,
+      "height": 960,
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "findings": null
+    },
+    {
+      "id": "book-shell",
+      "image": "book-shell.png",
+      "sha256": "70925b17d45f0b8a3db9e0e50e106f21caafd6773e1bc57d42f2c557c16c9ca7",
+      "route": "/#/workspace/p2/book",
+      "width": 1440,
+      "height": 960,
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "findings": null
+    },
+    {
+      "id": "brick-shell",
+      "image": "brick-shell.png",
+      "sha256": "f93a1be16221672307e33d9560d835bf777821168121d0f1dd453c2976be4efd",
+      "route": "/#/workspace/p3/brick",
+      "width": 1440,
+      "height": 960,
+      "disposition": "PENDING",
+      "reviewer": null,
+      "reviewedAt": null,
+      "findings": null
+    }
+  ],
+  "ownerDecision": null
+}

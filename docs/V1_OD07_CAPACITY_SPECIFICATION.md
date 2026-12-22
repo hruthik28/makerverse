@@ -36,7 +36,7 @@ python -B ops/release-dependencies/capacity.py verify <new-directory> --sha256 <
 
 The `collect` command accepts the same config, environment and output arguments and reads normalized JSONL from local standard input. The approved telemetry adapter supplies observations using the fields in `SAMPLE`. Unknown fields, invalid numbers, out-of-window times, missing coverage, incorrect source identity and incomplete profiles are rejected before output creation. Expected rejection statuses are counted separately from errors. Retain the original telemetry under controlled custody. The report records nearest-rank percentiles and hashes of the input bytes. It makes no authority or approval claim.
 
-The [existing Linux export collector](../ops/readiness/collect_target_resource.py) separately measures CSV and PDF at concurrency one and two with at least two repetitions. Follow the [target collection plan](V1_TARGET_EVIDENCE_COLLECTION_PLAN.md) for its prerequisites. Its cgroup current values do not establish actual container RSS. Capture service RSS and deployed HTTP behavior separately.
+The [retained export parser](../ops/readiness/collect_target_resource.py) validates existing CSV and PDF samples at concurrency one and two with at least two repetitions. Target execution is disabled pending an independently reviewed boundary. Follow the [target collection plan](V1_TARGET_EVIDENCE_COLLECTION_PLAN.md) for its prerequisites. Its cgroup current values do not establish actual container RSS. Capture service RSS and deployed HTTP behavior separately.
 
 Compare only authenticated target measurements with separately approved limits using `ops/readiness/evaluate_resource_limits.py`. Local fixtures and structural validation cannot satisfy resource-target or OD-07.
 

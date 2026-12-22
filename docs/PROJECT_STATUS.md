@@ -1,5 +1,16 @@
 # MAKERVERSE Project Status
 
+## Final external acceptance preparation
+
+The [execution package](FINAL_EXTERNAL_ACCEPTANCE_EXECUTION_PACKAGE.md) and
+[gate register snapshot](external-acceptance-register.json) reconcile the
+baseline with the original and supplemental evaluators. The imported main CI
+receipt establishes disposable local evidence only. The new offline control
+center, signed-intake checks and pending synthetic visual review do not grant
+target or owner acceptance. OD-07 remains BLOCKED, WP12 NOT ACCEPTED,
+Paper activation unauthorized and production NO_GO.
+
+
 ## Current-source acceptance reconciliation
 
 The [current gate matrix](current-source-closure/readiness.json) records the

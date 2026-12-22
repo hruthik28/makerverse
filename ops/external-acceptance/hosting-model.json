@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "scope": "illustrative-monthly-usd",
+  "providers": {
+    "Render": {
+      "perInstance": "25",
+      "fixed": [
+        "55",
+        "10",
+        "25",
+        "35"
+      ]
+    },
+    "DigitalOcean": {
+      "perInstance": "25",
+      "fixed": [
+        "130",
+        "11.50",
+        "35"
+      ]
+    },
+    "AWS": {
+      "perInstance": "40",
+      "fixed": [
+        "90",
+        "20",
+        "30",
+        "45",
+        "50"
+      ]
+    }
+  }
+}

@@ -12,7 +12,7 @@ The [workload](../ops/release-dependencies/workloads.json) proposes 20,000 proje
 python -B ops/release-dependencies/target_capacity.py plan
 ~~~
 
-The plan is informational and grants no execution authority. The [capacity validator](../ops/release-dependencies/capacity.py) checks coverage and computes nearest-rank percentiles. The [variant validator](../ops/release-resolution/coverage.py) checks case identities and assertions against distinct samples. The [Linux export collector](../ops/readiness/collect_target_resource.py) exercises isolated in-process exports. It does not drive deployed HTTP traffic.
+The plan is informational and grants no execution authority. The [capacity validator](../ops/release-dependencies/capacity.py) checks coverage and computes nearest-rank percentiles. The [variant validator](../ops/release-resolution/coverage.py) checks case identities and assertions against distinct samples. The [retained export parser](../ops/readiness/collect_target_resource.py) verifies existing samples. Its target execution CLI is disabled. In-process samples cannot drive or establish deployed HTTP capacity.
 
 ## Execution is disabled
 

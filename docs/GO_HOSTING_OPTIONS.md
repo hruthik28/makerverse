@@ -31,10 +31,19 @@ large egress, support, taxes, mail and incident staffing are extra.
 | Option | Monthly assumptions | Monthly | Annual |
 | --- | --- | ---: | ---: |
 | Render | 2 × $25 compute, $55 database, $10 storage, $25 workspace, $35 monitoring and backup allowance | $175 | $2,100 |
-| DigitalOcean | 2 × $25 compute, $130 database allowance, $11.50 storage, $35 monitoring and backup allowance | $216.50 | $2,598 |
+| DigitalOcean | 2 × $25 compute, $130 database allowance, $11.50 storage, $35 monitoring and backup allowance | $226.50 | $2,718 |
 | AWS | 2 × $40 compute, $90 database, $20 storage, $30 load balancer, $45 NAT, $50 secrets, logs and backups | $315 | $3,780 |
 
-Annual totals multiply the monthly estimates by 12. Confirm regional rates,
+Annual totals multiply the monthly estimates by 12. The DigitalOcean total
+is corrected to match its listed components. The [cost model](../ops/external-acceptance/hosting-model.json)
+and [decision worksheet](../ops/external-acceptance/hosting-decision.template.json)
+support sensitivity review. Run `python -B ops/external-acceptance/hosting_cost.py --instances 2 --extra-monthly-usd 0`
+for the illustrative baseline. Vary instance count and add estimated standby,
+egress, support, monitoring and retention costs with the extra monthly input.
+Obtain provider-specific quotes for actual tiers and regions. Render paid
+Postgres PITR retains three days on Hobby and seven on Pro or higher according
+to the provider recovery documentation. Confirm this window against approved
+retention and independent backup requirements. Confirm regional rates,
 storage minimums, workspace tiers, provisioned versus consumed resources,
 egress and restore-instance charges in each calculator. DigitalOcean
 Advanced database pricing starts at $130 per month plus storage according to

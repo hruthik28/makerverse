@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "scope": "unsigned-operational-worksheet",
+  "sourceCommit": null,
+  "sourceIdentity": null,
+  "artifactDigest": null,
+  "configurationDigest": null,
+  "environmentId": null,
+  "authorizationReference": null,
+  "operatorReference": null,
+  "reviewerReference": null,
+  "incidentCommander": null,
+  "rollbackAuthority": null,
+  "monitoringOwner": null,
+  "alertRouteReference": null,
+  "alertDeliveryObservation": null,
+  "startedUtc": null,
+  "finishedUtc": null,
+  "backup": {
+    "sha256": null,
+    "custodyReference": null,
+    "recoveryPointUtc": null,
+    "integrityObservation": null
+  },
+  "migration": {
+    "catalogSha256": null,
+    "compatibilityObservation": null,
+    "irreversibleReviewReference": null
+  },
+  "restore": {
+    "sourceClusterFingerprint": null,
+    "destinationClusterFingerprint": null,
+    "rpoLimitSeconds": null,
+    "rtoLimitSeconds": null,
+    "observedDataLossSeconds": null,
+    "observedRecoverySeconds": null,
+    "verificationReference": null
+  },
+  "rollback": {
+    "previousImageDigest": null,
+    "schemaCompatibilityReference": null,
+    "healthObservation": null,
+    "decisionReference": null
+  },
+  "cleanupReference": null,
+  "failedAttempts": [],
+  "evidence": []
+}

@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "scope": "synthetic-prototype",
+  "identity": {
+    "commit": "1357cf305d6ea8b501d9b5e5e4feb0f665886646",
+    "frontendSourceSha256": "20d4e958ab9af350affe7c7a03497438cc31ae0169a31955f009b9023a295ea3",
+    "browser": "159.0.8154.6"
+  },
+  "entries": [
+    {
+      "id": "dashboard-desktop",
+      "route": "/",
+      "width": 1440,
+      "height": 960,
+      "sha256": "c1992562a27cb7899396022941e513eb8fb952f134f824cbd2aca38f38753f89"
+    },
+    {
+      "id": "dashboard-narrow",
+      "route": "/",
+      "width": 390,
+      "height": 844,
+      "sha256": "d2b295fa1181b7a1ecddd5bde1149b4e2fd63c5e3b02b8098b12c255660f1c01"
+    },
+    {
+      "id": "paper-shell",
+      "route": "/#/workspace/p1/paper",
+      "width": 1440,
+      "height": 960,
+      "sha256": "45f3cb19ebf8abebb273c5d713b4be33d9eb47065466bc166703cdf4aab8d9d6"
+    },
+    {
+      "id": "book-shell",
+      "route": "/#/workspace/p2/book",
+      "width": 1440,
+      "height": 960,
+      "sha256": "70925b17d45f0b8a3db9e0e50e106f21caafd6773e1bc57d42f2c557c16c9ca7"
+    },
+    {
+      "id": "brick-shell",
+      "route": "/#/workspace/p3/brick",
+      "width": 1440,
+      "height": 960,
+      "sha256": "f93a1be16221672307e33d9560d835bf777821168121d0f1dd453c2976be4efd"
+    }
+  ],
+  "comparison": null,
+  "ownerDisposition": "PENDING"
+}

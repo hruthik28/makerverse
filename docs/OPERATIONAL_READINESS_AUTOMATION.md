@@ -34,4 +34,4 @@ This produces instrumented raw measurements, a summary and an integrity index ou
 
 Probe version 3 uses a bounded disposable database lock and concurrent application requests to observe application pool exhaustion, readiness failure and recovery. A bounded 16 MiB tmpfs charge in the app container records cgroup usage and readiness before and after cleanup. These checks cover the measured local conditions. They do not establish host-wide pressure tolerance or target capacity. The live probe requires the sanctioned disposable regression.
 
-The opt-in `collect_target_resource.py` collector retains export bytes and checks CSV quantities or PDF structure. Its in-process workload remains limited as described in the [resource handoff](closure/resource.md). The isolated benchmark and the target collector require separate environment identity and authorized execution.
+The retained-sample parser in `collect_target_resource.py` checks CSV quantities and PDF structure. Its target execution CLI is disabled pending an independently reviewed boundary. See the [resource handoff](closure/resource.md) for offline validation.

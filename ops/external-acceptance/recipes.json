@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "gates": {
+    "visual-owner": {
+      "action": "Obtain owner review of the exact build and reviewed images.",
+      "permission": "Accountable visual owner; separate manual reviewers",
+      "input": "Build digest, screenshot index and completed manual sessions",
+      "procedure": "Capture synthetic states, verify image hashes and record per-state findings and explicit owner disposition.",
+      "evidence": "Signed build-bound review and finding dispositions",
+      "route": "docs/GO_VISUAL_PROTOTYPE.md",
+      "safety": "Synthetic accounts only; no Paper runtime."
+    },
+    "resource-target": {
+      "action": "Collect representative capacity and variant measurements in an independently authorized isolated environment.",
+      "permission": "Environment owner and isolated execution authority",
+      "input": "Approved artifact, workload, environment, time window, independent custody and resource telemetry",
+      "procedure": "Use the OD-07 runbook to arrange a separately reviewed execution boundary; collect the approved matrix, independent telemetry and failed attempts. Validate manifest and variant traces offline.",
+      "evidence": "Signed target submission, resource manifest, traces, cleanup and independent hashes",
+      "route": "docs/OD_07_TARGET_CAPACITY_RUNBOOK.md",
+      "safety": "Current runner is disabled; no target contact or private Paper execution without separate permission."
+    },
+    "od07-owner": {
+      "action": "Decide numerical limits and workflow consequences using authenticated representative measurements.",
+      "permission": "Accountable OD-07 owner",
+      "input": "Verified target measurements, configuration digest and proposed limits",
+      "procedure": "Compare each measured resource and workload boundary with the proposed limits; record accepted values, accounting, exceptions and decision.",
+      "evidence": "Signed numerical decision and approved limits bound to target evidence",
+      "route": "docs/V1_OD07_DECISION_RECORD.md",
+      "safety": "Do not infer ceilings from local measurements or approve values automatically."
+    },
+    "cursor-target": {
+      "action": "Verify key custody, rotation, revocation, retained decryption and nonce uniqueness.",
+      "permission": "Security owner and authorized isolated operator",
+      "input": "Scoped exercise authorization, key identifiers, database and clock lineage",
+      "procedure": "Exercise approved synthetic key lifecycle and record independent redacted results for each target check.",
+      "evidence": "Signed cursor submission and security handoff manifest",
+      "route": "docs/closure/SECURITY_TARGET_HANDOFF.md",
+      "safety": "No key material or credentials in evidence; stop on missing authority."
+    },
+    "proxy-target": {
+      "action": "Verify actual ingress peer trust and direct-access denial.",
+      "permission": "Ingress owner and security reviewer",
+      "input": "Approved isolated ingress, peer ranges and synthetic request plan",
+      "procedure": "Correlate HTTPS ingress requests, spoofed and duplicate header replacement and denied direct requests with independent network observations.",
+      "evidence": "Signed proxy submission and redacted ingress evidence",
+      "route": "docs/closure/SECURITY_TARGET_HANDOFF.md",
+      "safety": "No public target probing; use only approved isolated paths."
+    },
+    "security-target": {
+      "action": "Verify target authentication, CSRF, ownership, rate limits, database grants and security findings.",
+      "permission": "Security reviewer and authorized operator",
+      "input": "Approved synthetic accounts, effective configuration, image digest and scan reports",
+      "procedure": "Exercise the documented security handoff; compare effective grants and scan digest, record findings disposition and rotation evidence.",
+      "evidence": "Signed security submission, review and handoff manifest",
+      "route": "docs/GO_SECURITY_TARGET_CHECKLIST.md",
+      "safety": "Redact tokens, headers and connection strings; stop on unauthorized scope."
+    },
+    "clock-target": {
+      "action": "Verify trusted clock lineage, epoch fencing and failure behavior.",
+      "permission": "Database authority and security reviewer",
+      "input": "Approved isolated clock lineage and restart exercise",
+      "procedure": "Observe monotonicity, restart, stale epoch rejection and unavailable authority behavior; retain independent observations.",
+      "evidence": "Signed clock submission and security handoff",
+      "route": "docs/closure/SECURITY_TARGET_HANDOFF.md",
+      "safety": "No changes to live clock authority or production data."
+    },
+    "recovery-target": {
+      "action": "Exercise isolated cross-cluster restoration and measure recovery.",
+      "permission": "Recovery operator and independent reviewer",
+      "input": "Approved separate clusters, backup, RPO/RTO and cleanup authorization",
+      "procedure": "Restore into an empty isolated destination; compare backup, history, schema, data, ownership and grants, measure recovery and cleanup.",
+      "evidence": "Signed recovery submission and recovery manifest",
+      "route": "docs/CROSS_CLUSTER_RECOVERY_PROCEDURE.md",
+      "safety": "Distinct cluster identities; never restore over a live database."
+    },
+    "paper-owner": {
+      "action": "Record criterion-level OD-PAPER-05 readiness decision.",
+      "permission": "Accountable Paper readiness owner",
+      "input": "Private domain evidence, provenance limitations, authenticated security and resource decisions",
+      "procedure": "Review the Paper matrix and outstanding exceptions; record each criterion, rationale and evidence reference.",
+      "evidence": "Signed readiness disposition with criterion references",
+      "route": "docs/closure/PAPER_OWNER_REVIEW.md",
+      "safety": "Readiness does not activate Paper; preserve unresolved historical custody."
+    },
+    "paper-activation": {
+      "action": "Decide separately whether to authorize bounded Paper runtime activation.",
+      "permission": "Accountable activation authority",
+      "input": "Satisfied Paper readiness, cursor and security gates plus exact activation scope",
+      "procedure": "Review prerequisite results and specify authorized capabilities and expiration in a separate decision.",
+      "evidence": "Signed scoped authorization; later implementation and verification remain separate",
+      "route": "docs/closure/PAPER_OWNER_REVIEW.md",
+      "safety": "Keep Paper runtime disabled until separately authorized and verified."
+    },
+    "shared-assistance": {
+      "action": "Decide whether to authorize bounded shared assistance implementation.",
+      "permission": "Product owner",
+      "input": "Bounded scope, resource contracts and security review",
+      "procedure": "Review the proposed scope and document approval or deferral; implement and test only after authorization.",
+      "evidence": "Signed scoped authorization or explicit deferral",
+      "route": "docs/closure/V1_PAPER_SHARED_CLOSURE_DOSSIER.md",
+      "safety": "No shared capability activation."
+    },
+    "shared-workflow": {
+      "action": "Decide whether to authorize shared recovery and deletion workflows.",
+      "permission": "Product owner",
+      "input": "Bounded workflow, conflict and retention contracts",
+      "procedure": "Review exact scope, deletion and recovery consequences; record the decision before implementation.",
+      "evidence": "Signed scoped authorization or deferral",
+      "route": "docs/closure/V1_PAPER_SHARED_CLOSURE_DOSSIER.md",
+      "safety": "No shared workflow activation."
+    },
+    "paper-history": {
+      "action": "Recover original execution custody or record the unresolved discrepancy.",
+      "permission": "Historical evidence custodian",
+      "input": "Pinned sealed manifest, registry and authentic original execution records",
+      "procedure": "Scan reachable objects and path history; compare manifest and registry; require independently attributable execution records and permitted disposition.",
+      "evidence": "Custody record or formal discrepancy report retaining unresolved status",
+      "route": "docs/GO_PAPER_VERIFICATION.md",
+      "safety": "Never rewrite sealed hashes or infer execution from matching bytes."
+    },
+    "legacy-data": {
+      "action": "Retain the registered OR-06 applicability decision.",
+      "permission": "Registered decision owner",
+      "input": "Existing OR-06 decision record",
+      "procedure": "Verify the registered decision quotation and artifact hash through the original evaluator.",
+      "evidence": "Unchanged validated applicability record",
+      "route": "docs/OWNER_DECISIONS.md",
+      "safety": "Do not replace the formal applicability decision."
+    },
+    "release": {
+      "action": "Obtain a separate release decision after every mandatory prerequisite passes.",
+      "permission": "Release authority",
+      "input": "Complete original evaluator result, signed evidence and release scope",
+      "procedure": "Review all prerequisite dispositions and explicit release scope; record a signed decision in controlled custody.",
+      "evidence": "Signed release authorization with artifact and source binding",
+      "route": "docs/RELEASE_CRITERIA.md",
+      "safety": "No deployment or release is performed by this tool."
+    },
+    "paper-runtime": {
+      "action": "Implement and verify only after scoped Paper activation authorization.",
+      "permission": "Authorized engineering owner",
+      "input": "Signed activation decision and approved implementation scope",
+      "procedure": "Follow the approved scope, add runtime and isolation tests, and submit source-bound regression evidence.",
+      "evidence": "Reviewed implementation and source-bound tests",
+      "route": "docs/closure/PAPER_OWNER_REVIEW.md",
+      "safety": "No implementation before separate authorization."
+    },
+    "shared-assistance-implementation": {
+      "action": "Implement the separately authorized assistance scope.",
+      "permission": "Authorized engineering owner",
+      "input": "Signed assistance scope and resource contract",
+      "procedure": "Implement and verify the approved bounded scope with focused tests and source-bound regression.",
+      "evidence": "Reviewed implementation and test evidence",
+      "route": "docs/closure/V1_PAPER_SHARED_CLOSURE_DOSSIER.md",
+      "safety": "No implementation before separate authorization."
+    },
+    "shared-workflow-implementation": {
+      "action": "Implement the separately authorized shared workflow scope.",
+      "permission": "Authorized engineering owner",
+      "input": "Signed workflow scope and recovery/deletion contract",
+      "procedure": "Implement approved recovery and deletion behavior, verify isolation and submit source-bound regression.",
+      "evidence": "Reviewed implementation and test evidence",
+      "route": "docs/closure/V1_PAPER_SHARED_CLOSURE_DOSSIER.md",
+      "safety": "No implementation before separate authorization."
+    },
+    "deployment-configuration": {
+      "action": "Verify effective deployment configuration and dependencies.",
+      "permission": "Deployment owner and independent reviewer",
+      "input": "Approved isolated target, immutable image digest, redacted configuration",
+      "procedure": "Compare effective secret references, proxy, clock, TLS and dependency health with the approved configuration.",
+      "evidence": "Signed deployment submission and redacted configuration",
+      "route": "docs/GO_DEPLOYMENT_RUNBOOK.md",
+      "safety": "No production deployment or secret values."
+    },
+    "migration-target": {
+      "action": "Verify migration ordering and application compatibility.",
+      "permission": "Database migration owner",
+      "input": "Approved isolated database, backup hash, migration catalog and rollback review",
+      "procedure": "Restore a verified backup into an empty destination, apply reviewed migrations and check schema, data and application compatibility.",
+      "evidence": "Signed migration submission, backup and migration reports",
+      "route": "docs/CROSS_CLUSTER_RECOVERY_PROCEDURE.md",
+      "safety": "No live database changes; stop on irreversible uncertainty."
+    },
+    "rollback-target": {
+      "action": "Verify rollback and recovery against approved objectives.",
+      "permission": "Incident and recovery owner",
+      "input": "Compatible previous image, isolated recovery destination, approved RPO/RTO",
+      "procedure": "Exercise rollback on the isolated environment, verify monitoring and data integrity, record timing and cleanup.",
+      "evidence": "Signed rollback submission and recovery manifest",
+      "route": "docs/GO_DEPLOYMENT_RUNBOOK.md",
+      "safety": "Never restore over live data; cutover needs separate authorization."
+    },
+    "resource-policy-comparison": {
+      "action": "Compare authenticated measurements against owner-approved limits.",
+      "permission": "Resource policy owner",
+      "input": "Signed target and numerical decision attestations for the same environment",
+      "procedure": "Run the resource comparison validator and review remaining workload variants and workflow consequences.",
+      "evidence": "Authenticated comparison and criterion-level decision record",
+      "route": "docs/V1_OD07_DECISION_RECORD.md",
+      "safety": "No numerical approval is generated by the comparison."
+    },
+    "evidence-and-release": {
+      "action": "Retain the verified supplemental local result and refresh source-bound evidence when it expires.",
+      "permission": "CI evidence custodian",
+      "input": "Successful hosted receipt, independently pinned digest and retained evidence",
+      "procedure": "The original gate remains implemented unverified. Validate the independent focused inventory and hosted receipt through the supplemental evaluator. Refresh after expiry or source change.",
+      "evidence": "Fresh source-bound regression receipt and focused integrity manifest",
+      "route": "docs/GO_CONVERSION_CAMPAIGN.md",
+      "safety": "Local CI cannot establish target evidence or release authorization."
+    }
+  }
+}

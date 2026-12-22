@@ -44,3 +44,8 @@ docs/screens/** -text
 feasibility/evidence/** -text
 feasibility/evidence-runs/** -text
 frontend/evidence-runs/** -text
+
+# New acceptance evidence must retain the reviewed bytes on every platform.
+docs/go-current-evidence/** -text
+docs/external-acceptance-register.json text eol=lf
+ops/external-acceptance/*.json text eol=lf
