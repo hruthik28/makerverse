@@ -115,7 +115,7 @@ def main():
         for suite in ("PaperProjectHttpPostgresIntegrationTest", "CursorProjectListingPostgresIntegrationTest"):
             run("disposable clock provisioning", compose + ["run", "--rm", "cursor-clock-provisioner"])
             run(suite, compose + ["run", "--rm", "backend-tests", "mvn", "-B", "-Dtest=" + suite, "test"])
-        run("disposable backup and restore", compose + ["exec", "-T", "database", "sh",
+        run("disposable backup and restore", compose + ["exec", "-T", "-e", "MAKERVERSE_TEST_DISPOSABLE_DATABASES=true", "database", "sh",
             "/ops/postgres/verify-disposable-backup.sh", project])
         run("disposable recovery cluster", compose + ["up", "--detach", "--wait", "--wait-timeout", "120", "recovery-db"])
         run("cross-cluster backup and restore", compose + ["exec", "-T", "recovery-db", "sh",

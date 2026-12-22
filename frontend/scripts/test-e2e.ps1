@@ -289,7 +289,7 @@ try {
     if ($LASTEXITCODE -ne 0) { throw "Disposable cross-cluster harness tests failed (exit $LASTEXITCODE)." }
 
     # Execute only in this runner's uniquely named disposable database service.
-    & docker @dockerContextArgs compose --profile tests --project-name $projectName --file $composeFile exec -T database /bin/sh /ops/postgres/verify-disposable-backup.sh $projectName
+    & docker @dockerContextArgs compose --profile tests --project-name $projectName --file $composeFile exec -T -e MAKERVERSE_TEST_DISPOSABLE_DATABASES=true database /bin/sh /ops/postgres/verify-disposable-backup.sh $projectName
     if ($LASTEXITCODE -ne 0) { throw "Disposable backup/restore verification failed (exit $LASTEXITCODE)." }
 
     # A second cluster exists only in this disposable project and uses tmpfs.
