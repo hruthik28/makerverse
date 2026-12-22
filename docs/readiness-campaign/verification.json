@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "scope": "local-observations",
-  "sourceCommit": "c144388504cb4568ced06126691ee4d1ea6dec08",
-  "sourceIdentity": "source-set-sha256:094235ce18514cc33478311c0e4efa9a64e7912cc7b94d04255d96b3c3c2af24",
+  "sourceCommit": "75d7d12162e6c55f373a4d4c83bc3c823535e530",
+  "sourceIdentity": "source-set-sha256:1f623b7c9713da3f69c877bb7b51388a80caf8de7529e21213eb1b205993f986",
   "checks": [
     {
       "command": "mvn -B -C verify",
@@ -171,12 +171,17 @@
     "Full authenticated browser campaign: requires disposable services and separately gated Paper setup",
     "Manual accessibility and target security/operations: authorized external evidence required"
   ],
-  "observedAt": "2026-12-22T04:34:34.249284+00:00",
+  "observedAt": "2026-12-22T04:56:07.104895+00:00",
   "hostedBrowserPlan": {
     "runner": "ops/ci/verify-database.py",
     "listedTests": 29,
     "scope": "allowlisted authenticated Book, Brick, account and project journeys plus prototype accessibility",
     "paperRuntime": "disabled",
     "result": "pending hosted CI"
+  },
+  "linuxSnapshotBaselines": {
+    "run": "https://github.com/hruthik28/makerverse/actions/runs/50975573905",
+    "scope": "four reviewed synthetic prototype screenshots",
+    "verification": "pending final hosted CI"
   }
 }
