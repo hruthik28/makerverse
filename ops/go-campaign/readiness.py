@@ -9,7 +9,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'ops/readiness'))
-from evaluate import evaluate, load, registry_identity, source_identity  # noqa: E402
+from evaluate import evaluate, load, registry_identity, safe, source_identity  # noqa: E402
+from ci_regression import committed_identities, working_tool_identity  # noqa: E402
 
 ENVIRONMENT = {
     'local': 'Source-bound local or disposable hosted regression',
@@ -22,10 +23,21 @@ ENVIRONMENT = {
 }
 
 
-def inventory(root=ROOT, now=None):
+def verify_checkout(root):
+    status = subprocess.check_output(['git', 'status', '--porcelain', '--untracked-files=all'], cwd=root)
+    if status:
+        raise ValueError('A clean checkout is required')
+    commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
+    identity, tools = committed_identities(root, commit)
+    if identity != source_identity(root) or tools != working_tool_identity(root):
+        raise ValueError('Committed source or tooling identity mismatch')
+    return commit
+
+
+def inventory(root=ROOT, now=None, evidence_path='ops/readiness/current-evidence.json'):
     now = now or dt.datetime.now(dt.timezone.utc)
     registry = load(root / 'ops/readiness/requirements.json')
-    evidence = load(root / 'ops/readiness/current-evidence.json')
+    evidence = load(safe(root, evidence_path))
     blockers = {b['id']: b for b in load(root / 'ops/readiness/blockers.json')['blockers']}
     identity = source_identity(root)
     results = evaluate(root, registry, evidence, identity, now)
@@ -63,6 +75,7 @@ def inventory(root=ROOT, now=None):
         'sourceCommit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip(),
         'sourceIdentity': identity,
         'registrySha256': registry_identity(registry),
+        'selectedEvidence': evidence_path,
         'productionDecision': 'NO_GO',
         'counts': dict(Counter(r['status'] for r in rows)),
         'gates': rows,
@@ -75,8 +88,12 @@ def inventory(root=ROOT, now=None):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--output', type=Path, required=True, help='New report file outside sealed evidence')
+    parser.add_argument('--evidence', default='ops/readiness/current-evidence.json')
+    parser.add_argument('--require-clean', action='store_true')
     args = parser.parse_args()
-    report = inventory()
+    if args.require_clean:
+        verify_checkout(ROOT)
+    report = inventory(evidence_path=args.evidence)
     with args.output.open('x', encoding='utf-8', newline='\n') as stream:
         json.dump(report, stream, indent=2, ensure_ascii=False)
         stream.write('\n')

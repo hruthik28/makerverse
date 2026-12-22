@@ -27,7 +27,12 @@ jobs:
           python -B -m unittest discover -s ops/release-dependencies -p 'test_*.py'
           pwsh -NoProfile -File ops/recovery/Test-RecoveryEvidence.Tests.ps1
       - name: Report current gate dispositions
-        run: python -B ops/go-campaign/readiness.py --output "${RUNNER_TEMP}/readiness.json"
+        run: |
+          if [ -f docs/go-current-evidence/run-51052350250/evidence.json ]; then
+            python -B ops/go-campaign/readiness.py --require-clean --evidence docs/go-current-evidence/run-51052350250/evidence.json --output "${RUNNER_TEMP}/readiness.json"
+          else
+            python -B ops/go-campaign/readiness.py --require-clean --output "${RUNNER_TEMP}/readiness.json"
+          fi
       - name: Upload informational gate report
         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7
         with:
