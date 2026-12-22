@@ -1,0 +1,58 @@
+name: Readiness preparation
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  readiness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Verify readiness tooling and sealed historical records
+        run: |
+          python -B ops/go-campaign/render_register.py --check
+          python -B -m unittest discover -s ops/go-campaign -p 'test_*.py'
+          python -B -m unittest discover -s ops/residual-verification -p 'test_*.py'
+          python -B ops/residual-verification/verify_residual_manifest.py
+          python -B ops/readiness/build_current_report.py --historical
+          python -B -m unittest discover -s ops/release-dependencies -p 'test_*.py'
+          pwsh -NoProfile -File ops/recovery/Test-RecoveryEvidence.Tests.ps1
+      - name: Report current gate dispositions
+        run: python -B ops/go-campaign/readiness.py --output "${RUNNER_TEMP}/readiness.json"
+      - name: Upload informational gate report
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7
+        with:
+          name: readiness-gate-report
+          path: ${{ runner.temp }}/readiness.json
+          retention-days: 7
+          if-no-files-found: error
+  accessibility:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '26'
+          package-manager-cache: false
+      - run: npm ci
+        working-directory: frontend
+      - run: npx playwright install --with-deps chromium firefox webkit
+        working-directory: frontend
+      - run: npx playwright test --config=playwright.accessibility.config.ts --reporter=line
+        working-directory: frontend
+      - name: Compare synthetic visual captures
+        working-directory: frontend
+        run: |
+          MAKERVERSE_VISUAL_MODE=capture npx playwright test --config=playwright.visual-prototype.config.ts
+          MAKERVERSE_VISUAL_MODE=compare npx playwright test --config=playwright.visual-prototype.config.ts

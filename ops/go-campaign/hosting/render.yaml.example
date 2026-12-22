@@ -1,0 +1,43 @@
+# Planning template only. Render does not discover this .example file.
+# Replace placeholders and obtain approval before creating any resources.
+services:
+  - type: web
+    name: __SERVICE_NAME__
+    runtime: docker
+    region: frankfurt
+    plan: __APP_PLAN__
+    dockerfilePath: ./Dockerfile
+    autoDeployTrigger: "off"
+    healthCheckPath: /api/v1/health/ready
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: production
+      - key: MAKERVERSE_APP_ORIGIN
+        sync: false
+      - key: MAKERVERSE_PUBLIC_ORIGIN
+        sync: false
+      - key: MAKERVERSE_DATABASE_URL
+        sync: false
+      - key: MAKERVERSE_DATABASE_USER
+        value: makerverse_app
+      - key: MAKERVERSE_DATABASE_PASSWORD
+        sync: false
+      - key: MAKERVERSE_CSRF_KEY_ID
+        sync: false
+      - key: MAKERVERSE_CSRF_KEY
+        sync: false
+      - key: MAKERVERSE_EMAIL_OUTBOX_KEY_ID
+        sync: false
+      - key: MAKERVERSE_EMAIL_OUTBOX_KEY
+        sync: false
+      - key: MAKERVERSE_RATE_LIMIT_HMAC_KEY
+        sync: false
+      - key: MAKERVERSE_EMAIL_DISPATCH_ENABLED
+        value: "false"
+      - key: MAKERVERSE_TRUSTED_PROXY_ENABLED
+        value: "false"
+databases:
+  - name: __DATABASE_NAME__
+    region: frankfurt
+    plan: __DATABASE_PLAN__
+    databaseName: makerverse

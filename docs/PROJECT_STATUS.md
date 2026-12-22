@@ -698,3 +698,11 @@ The [supplemental evaluation](residual-closure/readiness.json) records local
 integrity for the rehydrated scope. The original clean-checkout evaluation and
 historical custody limitations remain unchanged. Production remains NO_GO,
 OD-07 BLOCKED, WP12 NOT ACCEPTED and target execution DISABLED.
+
+## Autonomous GO conversion preparation
+
+The [campaign tracker](GO_CONVERSION_CAMPAIGN.md) records local corrections,
+verification and remaining external requirements. Production remains NO_GO.
+OD-07 remains BLOCKED, WP12 NOT ACCEPTED, target execution DISABLED and Paper
+and shared capabilities separately gated. The original historical evidence
+and acceptance rules remain unchanged.
