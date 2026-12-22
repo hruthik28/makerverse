@@ -50,7 +50,7 @@ Structural verification cannot establish that a collector ran, measured the decl
 | High | run and verify accepted collector-controlled paths and reread mutable files after hashing. A writer could redirect or substitute evidence. | Private POSIX verification, no-follow descriptor traversal, link rejection, size limits and byte snapshots added. |
 | Medium | telemetry_check and the original preflight relied on declared observations and Paper permission. A malicious collector could fabricate a consistent report. | Structural results remain unauthenticated. Independent target attestation and separate Paper permission are required. |
 
-The existing [CI workflow](../.github/workflows/ci.yml) does not run the OD-07 test suite. Hosted validation requires a separately scoped workflow change before publication can be treated as covered by CI.
+The [CI workflow](../.github/workflows/ci.yml) runs target-capacity structural verification, execution-boundary synthetic tests and authorization/evidence protocol simulation. Successful hosted CI establishes only the offline structural and synthetic behavior tested. It does not establish actual VM or process isolation, durable distributed transaction or quorum guarantees, operational fencing at every enforcement point, trusted target execution or independent teardown, authenticated target telemetry or representative capacity measurements. OD-07 remains BLOCKED, WP12 remains NOT ACCEPTED and production remains NO_GO.
 
 ## Remaining measurements
 

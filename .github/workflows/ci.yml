@@ -125,6 +125,8 @@ jobs:
         run: python -B -m unittest discover -s ops/release-dependencies -p test_target_capacity.py -v
       - name: Test OD-07 boundary design models
         run: python -B -m unittest discover -s ops/release-dependencies -p test_od07_boundary_design.py -v
+      - name: Test OD-07 authorization and evidence protocol model
+        run: python -B -m unittest discover -s ops/release-dependencies -p test_od07_protocol_model.py -v
       - name: Verify clean checkout and historical provenance status
         run: |
           python -B - <<'PY'
