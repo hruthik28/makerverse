@@ -5,7 +5,8 @@ image="${1:?Provide the local image tag}"
 scratch="$(mktemp -d)"
 trap 'rm -rf -- "$scratch"' EXIT
 scanner="ghcr.io/aquasecurity/trivy@sha256:7228e304ae0f610a1fad937baa463598cadac0c2ac4027cc68f3a8b997115689"
-docker image inspect "$image" --format 'Local image ID {{.Id}}'
+image_id="$(docker image inspect "$image" --format '{{.Id}}')"
+printf 'Local image ID %s\n' "$image_id"
 docker save "$image" -o "$scratch/image.tar"
 docker run --rm --read-only --user "$(id -u):$(id -g)" --cap-drop ALL --security-opt no-new-privileges \
   --tmpfs /tmp:rw,nosuid,nodev \
@@ -17,7 +18,8 @@ docker run --rm --read-only --user "$(id -u):$(id -g)" --cap-drop ALL --security
   --mount "type=bind,src=$scratch,dst=/scan" "$scanner" \
   --timeout 15m --cache-dir /scan/cache image --no-progress --input /scan/image.tar --scanners vuln \
   --skip-db-update --skip-java-db-update --format cyclonedx --output /scan/sbom.json
-python3 - "$scratch/sbom.json" "$scratch/findings.json" <<'PYTHON'
+scan_status=0
+python3 - "$scratch/sbom.json" "$scratch/findings.json" <<'PYTHON' || scan_status=$?
 import hashlib
 import json
 from pathlib import Path
@@ -37,3 +39,29 @@ print("SBOM SHA256:", hashlib.sha256(sbom).hexdigest())
 if issues:
     raise SystemExit("High or critical findings require remediation.")
 PYTHON
+if [[ -n "${MAKERVERSE_IMAGE_EVIDENCE:-}" ]]; then
+  container=""
+  cleanup_container() {
+    if [[ -n "$container" ]]; then docker rm "$container" >/dev/null || true; fi
+    rm -rf -- "$scratch"
+  }
+  trap cleanup_container EXIT
+  evidence_status=0
+  scanner_info="$(docker run --rm --read-only --cap-drop ALL --security-opt no-new-privileges "$scanner" --version)" || evidence_status=$?
+  scanner_version="$(printf '%s\n' "$scanner_info" | sed -n 's/^Version: \([0-9][0-9.]*\)$/\1/p' | head -n 1)"
+  if [[ "$evidence_status" == 0 ]]; then
+    container="$(docker create "$image")" || evidence_status=$?
+  fi
+  if [[ "$evidence_status" == 0 ]]; then
+    docker cp "$container:/app/app.jar" "$scratch/app.jar" || evidence_status=$?
+  fi
+  if [[ "$evidence_status" == 0 ]]; then
+    python3 ops/ci/security_evidence.py "$scratch/sbom.json" "$scratch/findings.json" \
+      "$scratch/cache" "$image_id" "$scanner_version" "$scratch/app.jar" "$MAKERVERSE_IMAGE_EVIDENCE" || evidence_status=$?
+  fi
+  if [[ "$evidence_status" != 0 ]]; then
+    echo "Sanitized image evidence collection failed." >&2
+    if [[ "$scan_status" == 0 ]]; then scan_status=$evidence_status; fi
+  fi
+fi
+exit "$scan_status"

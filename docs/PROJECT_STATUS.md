@@ -1,5 +1,12 @@
 # MAKERVERSE Project Status
 
+## CI remediation — 2026-12-22
+
+The [CI remediation record](CI_REMEDIATION_20261222.md) documents the bounded
+Brick export handoff, managed Tomcat update and sanitized scanner evidence.
+Local verification and its limitations are recorded there. OD-07 remains
+BLOCKED, WP12 NOT ACCEPTED, target execution DISABLED and production NO_GO.
+
 ## Production blocker closure — 2026-12-21
 
 [PR #8](https://github.com/hruthik28/makerverse/pull/8) and [PR #9](https://github.com/hruthik28/makerverse/pull/9) were integrated in order. The [publication plan](CHANGE_PUBLICATION_PLAN.md) records the merge commits and CI runs. The [closure report](PRODUCTION_CLOSURE_REPORT.md) records local security, browser, database and failure-injection verification. [Production readiness](PRODUCTION_READINESS_ASSESSMENT.md) remains NO_GO and [blockers](PRODUCTION_BLOCKERS.md) retain all formal gates.

@@ -4,6 +4,10 @@
 
 **NO_GO.** Local engineering and hosted CI do not authorize release. No target environment, production credentials, DNS, deployment or gated runtime was activated in this campaign. See the [blocker register](PRODUCTION_BLOCKERS.md) and [resource policy proposal](PRODUCTION_RESOURCE_POLICY.md).
 
+The [CI remediation record](CI_REMEDIATION_20261222.md) describes the local
+export and dependency verification and the outstanding hosted image checks.
+It supplies no target acceptance or release authorization.
+
 ## Evidence boundaries
 
 | Scope | Disposition |
