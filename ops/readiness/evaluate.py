@@ -265,6 +265,8 @@ def evaluate(root, registry, evidence, identity, now, trusted=None, local_run=No
                     from ci_regression import validate
                     if r.get('scope') != 'local' or r.get('status') != 'PASS_LOCAL':
                         raise ValueError('Local evidence scope or status mismatch')
+                    if (now - when).total_seconds() > registry['localAnchor']['runMaxAgeSeconds']:
+                        raise ValueError('Selected CI regression is too old for current acceptance')
                     if r['ciRegression'] not in refs:
                         raise ValueError('CI regression receipt not bound')
                     run = load(safe(root, r['ciRegression']))

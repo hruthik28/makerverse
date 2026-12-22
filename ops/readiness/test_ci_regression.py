@@ -1,6 +1,9 @@
 """Tests for source-bound regression receipts and gate isolation."""
 import copy
 from pathlib import Path
+import hashlib
+import json
+import tempfile
 import unittest
 from unittest.mock import patch
 
@@ -63,6 +66,23 @@ class ReceiptTests(unittest.TestCase):
         for status, results in [('skipped', []), ('expected', [dict(status='passed', retry=1)])]:
             with self.assertRaises(ValueError):
                 ci.browser_cases(report(status, results))
+
+    def test_evaluator_enforces_existing_regression_age_limit(self):
+        from evaluate import evaluate
+        now = dt.datetime.now(dt.timezone.utc)
+        with tempfile.TemporaryDirectory() as tmp, patch.object(ci, 'validate', return_value=True):
+            root = Path(tmp)
+            registry = dict(schemaVersion=1, localAnchor=dict(runMaxAgeSeconds=86400),
+                            gates=[dict(id='local', kind='local', closure='Run checks')])
+            record = dict(id='record', gate='local', scope='local', status='PASS_LOCAL',
+                          provenance='current', sourceIdentity=self.identity, ciRegression='receipt.json')
+            for age, expected in [(60, 'PASS_LOCAL'), (86401, 'FAILED')]:
+                record['verifiedAt'] = (now - dt.timedelta(seconds=age)).isoformat()
+                data = json.dumps(dict(endUtc=record['verifiedAt'])).encode()
+                (root / 'receipt.json').write_bytes(data)
+                record['artifacts'] = [dict(path='receipt.json', sha256=hashlib.sha256(data).hexdigest())]
+                results = evaluate(root, registry, dict(schemaVersion=1, records=[record]), self.identity, now)
+                self.assertEqual(results[0]['status'], expected)
 
 
 if __name__ == '__main__':
