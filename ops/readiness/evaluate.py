@@ -261,6 +261,19 @@ def evaluate(root, registry, evidence, identity, now, trusted=None, local_run=No
                     if violations:
                         raise ValueError('Approved resource limits exceeded')
                     checks.append('Authenticated target measurements satisfy approved OD-07 limits')
+                elif kind == 'local' and 'ciRegression' in r:
+                    from ci_regression import validate
+                    if r.get('scope') != 'local' or r.get('status') != 'PASS_LOCAL':
+                        raise ValueError('Local evidence scope or status mismatch')
+                    if (now - when).total_seconds() > registry['localAnchor']['runMaxAgeSeconds']:
+                        raise ValueError('Selected CI regression is too old for current acceptance')
+                    if r['ciRegression'] not in refs:
+                        raise ValueError('CI regression receipt not bound')
+                    run = load(safe(root, r['ciRegression']))
+                    validate(root, run, identity, gate)
+                    if timestamp(run['endUtc']) != when:
+                        raise ValueError('CI regression timestamp mismatch')
+                    checks.append('Source-bound disposable CI regression verified')
                 elif kind == 'local':
                     if r.get('scope') != 'local' or r.get('status') != 'PASS_LOCAL':
                         raise ValueError('Local evidence scope or status mismatch')

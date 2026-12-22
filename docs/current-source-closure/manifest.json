@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "scope": "current-source-disposable",
+  "sourceIdentity": "source-set-sha256:1f623b7c9713da3f69c877bb7b51388a80caf8de7529e21213eb1b205993f986",
+  "testedCommit": "53268e80ce0d8ed81b9e39c29efdd773ff611b1e",
+  "ciRun": "https://github.com/hruthik28/makerverse/actions/runs/50989484468",
+  "artifacts": [
+    {
+      "path": "ops/readiness/current-evidence.json",
+      "sha256": "ead58cfca86c914a0879e6cd53e9140283d744fabae3a14db5211e838b1538f3"
+    },
+    {
+      "path": "docs/current-source-closure/ci-regression.json",
+      "sha256": "420e54f6588b2203f521807a19d7c29a4318ad76023ba63f420e8f244ae48d88"
+    },
+    {
+      "path": "docs/current-source-closure/readiness.json",
+      "sha256": "16bb92eceda7eff2e18a84a15f9180049195ed76a340210dda6e70d6c55faf9b"
+    },
+    {
+      "path": "docs/current-source-closure/provenance.json",
+      "sha256": "291e4268aad04891e12016921e76c07d9e59b89a4098904dd03efd17915c7331"
+    },
+    {
+      "path": "docs/current-source-closure/focused.json",
+      "sha256": "ecc0605820b856b28ed6746d5d9f2d013e123b014707efc743bd9b3d1c9ed399"
+    },
+    {
+      "path": "docs/current-source-closure/verification.json",
+      "sha256": "921094be2fbc742681480ae42619b050089c65998739cbb0ad974d6b2bd67669"
+    },
+    {
+      "path": "docs/PRODUCTION_READINESS_ASSESSMENT.md",
+      "sha256": "5e2b8a9dc4392d16ffeacdd261513fc48bfc91df8c6821248d17d05a14f5d1d1"
+    },
+    {
+      "path": "docs/RELEASE_BLOCKERS.md",
+      "sha256": "ea09ddfc56679f7510c0c4a4ec30a98d27bf036da8c27289a09311f40cb57544"
+    },
+    {
+      "path": "docs/PROJECT_STATUS.md",
+      "sha256": "e0e356b858eb8bba9467b32be30b99f2ad3e7716f786e3d080d1e295a75a6154"
+    },
+    {
+      "path": "docs/CURRENT_SOURCE_CLOSURE.md",
+      "sha256": "09d0b82a7cbdb797b8320067f1db4c87ae338983a2bbc95d6b17c076362c7138"
+    }
+  ]
+}

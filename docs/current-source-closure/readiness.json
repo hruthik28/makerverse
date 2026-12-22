@@ -1,0 +1,1489 @@
+{
+  "schemaVersion": 1,
+  "evaluatedAt": "2026-12-22T06:35:45.612379+00:00",
+  "baselineCommit": "3f2ddb5e7bd0c00c529aaa648ea1ce0ae868f267",
+  "testedCommit": "53268e80ce0d8ed81b9e39c29efdd773ff611b1e",
+  "sourceIdentity": "source-set-sha256:1f623b7c9713da3f69c877bb7b51388a80caf8de7529e21213eb1b205993f986",
+  "ciRun": "https://github.com/hruthik28/makerverse/actions/runs/50989484468",
+  "registrySha256": "efe5febdf16b933a5e3a9c89a9b5329dac02433d692155e557ed889dda957d99",
+  "productionDecision": "NO_GO",
+  "counts": {
+    "PASS_LOCAL": 20,
+    "BLOCKED_EXTERNAL_EVIDENCE": 10,
+    "IMPLEMENTED_UNVERIFIED": 1,
+    "NOT_APPLICABLE": 1,
+    "BLOCKED_OWNER_DECISION": 3,
+    "NOT_AUTHORIZED": 4,
+    "NOT_SATISFIED": 4
+  },
+  "gates": [
+    {
+      "id": "book-binding-cover-and-fit",
+      "criterion": "Separate saddle and pamphlet rules. PASS LOCAL",
+      "previousDisposition": "FAILED",
+      "implementation": "book/BookSheetFitAssessor and binding planners",
+      "historicalEvidence": {
+        "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+        "commit": "NOT_RECORDED",
+        "artifacts": [
+          {
+            "path": "docs/evidence/ai-only-20261219/regression-run.json",
+            "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+          },
+          {
+            "path": "docs/evidence/ai-only-20261219/regression.txt",
+            "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+          }
+        ],
+        "disposition": "STALE_FOR_CURRENT_SOURCE"
+      },
+      "requiredTests": [
+        "BookBindingReferenceTest",
+        "BookSheetFitAssessorTest"
+      ],
+      "requiredBrowserTests": [],
+      "evidence": [
+        "docs/current-source-closure/ci-regression.json"
+      ],
+      "validation": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "requiredEnvironment": "Disposable CI or local verification",
+      "requiredAuthorization": "Existing non-production engineering scope",
+      "missingEvidence": null,
+      "automatedClosurePath": "Source-bound CI receipt",
+      "dependencies": [],
+      "finalDisposition": "PASS_LOCAL"
+    },
+    {
+      "id": "book-saved-revision-and-exports",
+      "criterion": "Save/reopen and current-head PDF/SVG ZIP. PASS LOCAL",
+      "previousDisposition": "FAILED",
+      "implementation": "platform/book/BookCalculationController, book/BookPrintExporter",
+      "historicalEvidence": {
+        "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+        "commit": "NOT_RECORDED",
+        "artifacts": [
+          {
+            "path": "docs/evidence/ai-only-20261219/regression-run.json",
+            "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+          },
+          {
+            "path": "docs/evidence/ai-only-20261219/regression.txt",
+            "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+          }
+        ],
+        "disposition": "STALE_FOR_CURRENT_SOURCE"
+      },
+      "requiredTests": [
+        "BookPrintExporterTest",
+        "BookExportWorkloadTest",
+        "BookSavedWorkflowPostgresHttpIntegrationTest"
+      ],
+      "requiredBrowserTests": [
+        "book-calculation.spec.ts"
+      ],
+      "evidence": [
+        "docs/current-source-closure/ci-regression.json"
+      ],
+      "validation": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "requiredEnvironment": "Disposable CI or local verification",
+      "requiredAuthorization": "Existing non-production engineering scope",
+      "missingEvidence": null,
+      "automatedClosurePath": "Source-bound CI receipt",
+      "dependencies": [],
+      "finalDisposition": "PASS_LOCAL"
+    },
+    {
+      "id": "book-sizes-page-counts-and-signatures",
+      "criterion": "A5/A6/custom and explicit blank slots. PASS LOCAL",
+      "previousDisposition": "FAILED",
+      "implementation": "book/BookConfiguration, BookImpositionPlanner",
+      "historicalEvidence": {
+        "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+        "commit": "NOT_RECORDED",
+        "artifacts": [
+          {
+            "path": "docs/evidence/ai-only-20261219/regression-run.json",
+            "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+          },
+          {
+            "path": "docs/evidence/ai-only-20261219/regression.txt",
+            "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+          }
+        ],
+        "disposition": "STALE_FOR_CURRENT_SOURCE"
+      },
+      "requiredTests": [
+        "BookConfigurationTest",
+        "BookImpositionPlannerTest"
+      ],
+      "requiredBrowserTests": [],
+      "evidence": [
+        "docs/current-source-closure/ci-regression.json"
+      ],
+      "validation": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "requiredEnvironment": "Disposable CI or local verification",
+      "requiredAuthorization": "Existing non-production engineering scope",
+      "missingEvidence": null,
+      "automatedClosurePath": "Source-bound CI receipt",
+      "dependencies": [],
+      "finalDisposition": "PASS_LOCAL"
+    },
+    {
+      "id": "brick-catalogue-placements-and-connection-rules",
+      "criterion": "Synthetic catalogue and deterministic validation. PASS LOCAL",
+      "previousDisposition": "FAILED",
+      "implementation": "brick/BrickDesignAnalyzer, BrickCatalogueRelease",
+      "historicalEvidence": {
+        "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+        "commit": "NOT_RECORDED",
+        "artifacts": [
+          {
+            "path": "docs/evidence/ai-only-20261219/regression-run.json",
+            "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+          },
+          {
+            "path": "docs/evidence/ai-only-20261219/regression.txt",
+            "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+          }
+        ],
+        "disposition": "STALE_FOR_CURRENT_SOURCE"
+      },
+      "requiredTests": [
+        "BrickDesignAnalyzerTest",
+        "BrickCalculationProjectionTest"
+      ],
+      "requiredBrowserTests": [],
+      "evidence": [
+        "docs/current-source-closure/ci-regression.json"
+      ],
+      "validation": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "requiredEnvironment": "Disposable CI or local verification",
+      "requiredAuthorization": "Existing non-production engineering scope",
+      "missingEvidence": null,
+      "automatedClosurePath": "Source-bound CI receipt",
+      "dependencies": [],
+      "finalDisposition": "PASS_LOCAL"
+    },
+    {
+      "id": "brick-inventory-instructions-and-preview",
+      "criterion": "Consistent quantities, stages and digital preview. PASS LOCAL",
+      "previousDisposition": "FAILED",
+      "implementation": "brick/BrickDesignAnalyzer, frontend/src",
+      "historicalEvidence": {
+        "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+        "commit": "NOT_RECORDED",
+        "artifacts": [
+          {
+            "path": "docs/evidence/ai-only-20261219/regression-run.json",
+            "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+          },
+          {
+            "path": "docs/evidence/ai-only-20261219/regression.txt",
+            "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+          }
+        ],
+        "disposition": "STALE_FOR_CURRENT_SOURCE"
+      },
+      "requiredTests": [
+        "BrickDesignAnalyzerTest",
+        "BrickCalculationProjectionTest"
+      ],
+      "requiredBrowserTests": [
+        "brick-calculation.spec.ts"
+      ],
+      "evidence": [
+        "docs/current-source-closure/ci-regression.json"
+      ],
+      "validation": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "requiredEnvironment": "Disposable CI or local verification",
+      "requiredAuthorization": "Existing non-production engineering scope",
+      "missingEvidence": null,
+      "automatedClosurePath": "Source-bound CI receipt",
+      "dependencies": [],
+      "finalDisposition": "PASS_LOCAL"
+    },
+    {
+      "id": "brick-saved-identity-history-and-exports",
+      "criterion": "Current-head PDF/CSV, historical read-only. PASS LOCAL",
+      "previousDisposition": "FAILED",
+      "implementation": "platform/brick/BrickRevisionExportService",
+      "historicalEvidence": {
+        "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+        "commit": "NOT_RECORDED",
+        "artifacts": [
+          {
+            "path": "docs/evidence/ai-only-20261219/regression-run.json",
+            "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+          },
+          {
+            "path": "docs/evidence/ai-only-20261219/regression.txt",
+            "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+          }
+        ],
+        "disposition": "STALE_FOR_CURRENT_SOURCE"
+      },
+      "requiredTests": [
+        "BrickRevisionExportServiceTest",
+        "BrickCalculationPostgresHttpIntegrationTest",
+        "BrickRevisionHistoryFeatureFlagTest"
+      ],
+      "requiredBrowserTests": [
+        "brick-calculation.spec.ts"
+      ],
+      "evidence": [
+        "docs/current-source-closure/ci-regression.json"
+      ],
+      "validation": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "requiredEnvironment": "Disposable CI or local verification",
+      "requiredAuthorization": "Existing non-production engineering scope",
+      "missingEvidence": null,
+      "automatedClosurePath": "Source-bound CI receipt",
+      "dependencies": [],
+      "finalDisposition": "PASS_LOCAL"
+    },
+    {
+      "id": "clock-target",
+      "criterion": "Provide approved clock lineage, fencing and restart evidence.",
+      "previousDisposition": "BLOCKED_EXTERNAL_EVIDENCE",
+      "implementation": "See governing requirement",
+      "historicalEvidence": null,
+      "requiredTests": [],
+      "requiredBrowserTests": [],
+      "evidence": [],
+      "validation": [],
+      "requiredEnvironment": "Authorized target environment",
+      "requiredAuthorization": "Authorized clock authority owner",
+      "missingEvidence": "Approved lineage/epoch, restart, nonregression and unavailable authority fail-closed evidence.",
+      "automatedClosurePath": "pwsh -File ops/security/Test-TargetSecurityEvidence.ps1 -ManifestPath <directory>/manifest.json",
+      "dependencies": [],
+      "finalDisposition": "BLOCKED_EXTERNAL_EVIDENCE"
+    },
+    {
+      "id": "cursor-and-key-lifecycle",
+      "criterion": "PASS LOCAL; OR-05 target custody and clock BLOCKED",
+      "previousDisposition": "FAILED",
+      "implementation": "platform/security/CursorTokenCipher, ConfiguredCursorKeyProvider",
+      "historicalEvidence": {
+        "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+        "commit": "NOT_RECORDED",
+        "artifacts": [
+          {
+            "path": "docs/evidence/ai-only-20261219/regression-run.json",
+            "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+          },
+          {
+            "path": "docs/evidence/ai-only-20261219/regression.txt",
+            "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+          }
+        ],
+        "disposition": "STALE_FOR_CURRENT_SOURCE"
+      },
+      "requiredTests": [
+        "CursorTokenCipherTest",
+        "CursorClaimsCodecTest",
+        "ConfiguredCursorKeyProviderTest",
+        "CursorNoncePostgresIntegrationTest",
+        "CursorProjectListingPostgresIntegrationTest"
+      ],
+      "requiredBrowserTests": [],
+      "evidence": [
+        "docs/current-source-closure/ci-regression.json"
+      ],
+      "validation": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "requiredEnvironment": "Disposable CI or local verification",
+      "requiredAuthorization": "Existing non-production engineering scope",
+      "missingEvidence": null,
+      "automatedClosurePath": "Source-bound CI receipt",
+      "dependencies": [],
+      "finalDisposition": "PASS_LOCAL"
+    },
+    {
+      "id": "cursor-target",
+      "criterion": "Provide target cursor key custody, rotation, revocation and clock evidence.",
+      "previousDisposition": "BLOCKED_EXTERNAL_EVIDENCE",
+      "implementation": "See governing requirement",
+      "historicalEvidence": null,
+      "requiredTests": [],
+      "requiredBrowserTests": [],
+      "evidence": [],
+      "validation": [],
+      "requiredEnvironment": "Authorized target environment",
+      "requiredAuthorization": "Deployment security owner",
+      "missingEvidence": "Target key custody, rotation, revocation, retained decryption and clock evidence.",
+      "automatedClosurePath": "pwsh -File ops/closure/Test-SecurityHandoff.ps1 -Directory <directory> -ExpectedEnvironmentId <id>",
+      "dependencies": [],
+      "finalDisposition": "BLOCKED_EXTERNAL_EVIDENCE"
+    },
+    {
+      "id": "deployment-configuration",
+      "criterion": "Validate the intended deployment configuration",
+      "previousDisposition": "BLOCKED_EXTERNAL_EVIDENCE",
+      "implementation": "See governing requirement",
+      "historicalEvidence": null,
+      "requiredTests": [],
+      "requiredBrowserTests": [],
+      "evidence": [],
+      "validation": [],
+      "requiredEnvironment": "Authorized target environment",
+      "requiredAuthorization": "Deployment owner",
+      "missingEvidence": "Authorized target configuration, secret references, dependency health and proxy evidence.",
+      "automatedClosurePath": "pwsh -File ops/security/Test-RedactedSecurityConfiguration.ps1 -Path <redacted-config.json>",
+      "dependencies": [
+        {
+          "id": "schema-and-recovery",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "finalDisposition": "BLOCKED_EXTERNAL_EVIDENCE"
+    },
+    {
+      "id": "evidence-and-release",
+      "criterion": "Local integrity PASS; release NOT AUTHORIZED",
+      "previousDisposition": "FAILED",
+      "implementation": "ops/verification, docs/evidence",
+      "historicalEvidence": {
+        "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+        "commit": "NOT_RECORDED",
+        "artifacts": [
+          {
+            "path": "docs/evidence/ai-only-20261219/regression-run.json",
+            "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+          },
+          {
+            "path": "docs/evidence/ai-only-20261219/regression.txt",
+            "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+          },
+          {
+            "path": "docs/evidence/ai-only-20261219/focused-checks.json",
+            "sha256": "641e5a5685e42eff3ab396099a54d507baa7657c551b8a38e5ac139f6d136120"
+          }
+        ],
+        "disposition": "STALE_FOR_CURRENT_SOURCE"
+      },
+      "requiredTests": [],
+      "requiredBrowserTests": [],
+      "evidence": [],
+      "validation": [],
+      "requiredEnvironment": "Disposable CI or local verification",
+      "requiredAuthorization": "Existing non-production engineering scope",
+      "missingEvidence": "Run complete regression for Evidence and release.",
+      "automatedClosurePath": "Full focused inventory including historical references",
+      "dependencies": [],
+      "finalDisposition": "IMPLEMENTED_UNVERIFIED"
+    },
+    {
+      "id": "legacy-data",
+      "criterion": "External legacy dataset is outside current V1 scope under the recorded owner decision.",
+      "previousDisposition": "NOT_APPLICABLE",
+      "implementation": "See governing requirement",
+      "historicalEvidence": null,
+      "requiredTests": [],
+      "requiredBrowserTests": [],
+      "evidence": [],
+      "validation": [],
+      "requiredEnvironment": "Recorded scope decision",
+      "requiredAuthorization": "Owner if scope changes",
+      "missingEvidence": null,
+      "automatedClosurePath": "Review docs/OWNER_DECISIONS.md OR-06",
+      "dependencies": [],
+      "finalDisposition": "NOT_APPLICABLE"
+    },
+    {
+      "id": "limits-and-load",
+      "criterion": "Local reproducibility PASS; OD-07 target capacity and limits BLOCKED",
+      "previousDisposition": "FAILED",
+      "implementation": "platform/brick/BrickRevisionExportService, ops/measure-brick-export-memory.sh",
+      "historicalEvidence": {
+        "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+        "commit": "NOT_RECORDED",
+        "artifacts": [
+          {
+            "path": "docs/evidence/ai-only-20261219/regression-run.json",
+            "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+          },
+          {
+            "path": "docs/evidence/ai-only-20261219/regression.txt",
+            "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+          }
+        ],
+        "disposition": "STALE_FOR_CURRENT_SOURCE"
+      },
+      "requiredTests": [
+        "BrickExportAllocationEvidenceTest",
+        "RequestPayloadCandidateTest",
+        "BookExportWorkloadTest"
+      ],
+      "requiredBrowserTests": [],
+      "evidence": [
+        "docs/current-source-closure/ci-regression.json"
+      ],
+      "validation": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "requiredEnvironment": "Disposable CI or local verification",
+      "requiredAuthorization": "Existing non-production engineering scope",
+      "missingEvidence": null,
+      "automatedClosurePath": "Source-bound CI receipt",
+      "dependencies": [],
+      "finalDisposition": "PASS_LOCAL"
+    },
+    {
+      "id": "migration-target",
+      "criterion": "Verify target migration compatibility",
+      "previousDisposition": "BLOCKED_EXTERNAL_EVIDENCE",
+      "implementation": "See governing requirement",
+      "historicalEvidence": null,
+      "requiredTests": [],
+      "requiredBrowserTests": [],
+      "evidence": [],
+      "validation": [],
+      "requiredEnvironment": "Authorized target environment",
+      "requiredAuthorization": "Authorized environment operator",
+      "missingEvidence": "Isolated migration ordering, compatibility, backup and application checks.",
+      "automatedClosurePath": "pwsh -File ops/recovery/Test-RecoveryEvidence.ps1 -ManifestPath <manifest>",
+      "dependencies": [
+        {
+          "id": "schema-and-recovery",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "finalDisposition": "BLOCKED_EXTERNAL_EVIDENCE"
+    },
+    {
+      "id": "od07-owner",
+      "criterion": "Record owner approval of OD-07 numerical limits after target evaluation.",
+      "previousDisposition": "BLOCKED_OWNER_DECISION",
+      "implementation": "See governing requirement",
+      "historicalEvidence": null,
+      "requiredTests": [],
+      "requiredBrowserTests": [],
+      "evidence": [],
+      "validation": [],
+      "requiredEnvironment": "Accountable owner decision",
+      "requiredAuthorization": "Owner",
+      "missingEvidence": "Explicit OD-07 decision referencing target measurements and approved limits.",
+      "automatedClosurePath": "python -B ops/readiness/decision_package.py --evaluation <evaluation.json> --output <new-file>",
+      "dependencies": [
+        {
+          "id": "resource-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        }
+      ],
+      "finalDisposition": "BLOCKED_OWNER_DECISION"
+    },
+    {
+      "id": "paper-activation",
+      "criterion": "Obtain separate explicit Paper runtime activation authorization.",
+      "previousDisposition": "NOT_AUTHORIZED",
+      "implementation": "See governing requirement",
+      "historicalEvidence": null,
+      "requiredTests": [],
+      "requiredBrowserTests": [],
+      "evidence": [],
+      "validation": [],
+      "requiredEnvironment": "Explicit scoped authorization",
+      "requiredAuthorization": "Owner",
+      "missingEvidence": "Separate explicit scoped activation authorization after prerequisite gates.",
+      "automatedClosurePath": "python -B ops/readiness/decision_package.py --evaluation <evaluation.json> --output <new-file>",
+      "dependencies": [
+        {
+          "id": "paper-owner",
+          "status": "BLOCKED_OWNER_DECISION"
+        },
+        {
+          "id": "cursor-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "security-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        }
+      ],
+      "finalDisposition": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "paper-cuts-folds-labels-and-instructions",
+      "criterion": "Exact mapping to net. PASS LOCAL private",
+      "previousDisposition": "FAILED",
+      "implementation": "paper/PaperNetMarkings, PaperAssemblyInstructions",
+      "historicalEvidence": {
+        "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+        "commit": "NOT_RECORDED",
+        "artifacts": [
+          {
+            "path": "docs/evidence/ai-only-20261219/regression-run.json",
+            "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+          },
+          {
+            "path": "docs/evidence/ai-only-20261219/regression.txt",
+            "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+          }
+        ],
+        "disposition": "STALE_FOR_CURRENT_SOURCE"
+      },
+      "requiredTests": [
+        "PaperNetMarkingsTest",
+        "PaperAssemblyInstructionsTest"
+      ],
+      "requiredBrowserTests": [],
+      "evidence": [
+        "docs/current-source-closure/ci-regression.json"
+      ],
+      "validation": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "requiredEnvironment": "Disposable CI or local verification",
+      "requiredAuthorization": "Existing non-production engineering scope",
+      "missingEvidence": null,
+      "automatedClosurePath": "Source-bound CI receipt",
+      "dependencies": [],
+      "finalDisposition": "PASS_LOCAL"
+    },
+    {
+      "id": "paper-four-families-dimensions-and-topology",
+      "criterion": "Deterministic valid geometry and rejected invalid nets. PASS LOCAL private",
+      "previousDisposition": "FAILED",
+      "implementation": "paper/PaperSolidGenerator, PaperNetGenerator",
+      "historicalEvidence": {
+        "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+        "commit": "NOT_RECORDED",
+        "artifacts": [
+          {
+            "path": "docs/evidence/ai-only-20261219/regression-run.json",
+            "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+          },
+          {
+            "path": "docs/evidence/ai-only-20261219/regression.txt",
+            "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+          }
+        ],
+        "disposition": "STALE_FOR_CURRENT_SOURCE"
+      },
+      "requiredTests": [
+        "PaperSolidGeneratorTest",
+        "PaperNetGeneratorTest"
+      ],
+      "requiredBrowserTests": [],
+      "evidence": [
+        "docs/current-source-closure/ci-regression.json"
+      ],
+      "validation": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "requiredEnvironment": "Disposable CI or local verification",
+      "requiredAuthorization": "Existing non-production engineering scope",
+      "missingEvidence": null,
+      "automatedClosurePath": "Source-bound CI receipt",
+      "dependencies": [],
+      "finalDisposition": "PASS_LOCAL"
+    },
+    {
+      "id": "paper-history",
+      "criterion": "Supply authentic snapshot matching the seventh historical Paper hash.",
+      "previousDisposition": "NOT_SATISFIED",
+      "implementation": "See governing requirement",
+      "historicalEvidence": null,
+      "requiredTests": [],
+      "requiredBrowserTests": [],
+      "evidence": [],
+      "validation": [],
+      "requiredEnvironment": "Original historical custody",
+      "requiredAuthorization": "Evidence custodian",
+      "missingEvidence": "Authentic original bytes matching recorded SHA-256, or formally disposition limitation.",
+      "automatedClosurePath": "python -B ops/verification/search-paper-provenance.py",
+      "dependencies": [],
+      "finalDisposition": "NOT_SATISFIED"
+    },
+    {
+      "id": "paper-owner",
+      "criterion": "Record explicit OD-PAPER-05 readiness disposition.",
+      "previousDisposition": "BLOCKED_OWNER_DECISION",
+      "implementation": "See governing requirement",
+      "historicalEvidence": null,
+      "requiredTests": [],
+      "requiredBrowserTests": [],
+      "evidence": [],
+      "validation": [],
+      "requiredEnvironment": "Accountable owner decision",
+      "requiredAuthorization": "Owner",
+      "missingEvidence": "Criterion-by-criterion readiness decision with evidence references.",
+      "automatedClosurePath": "python -B ops/readiness/decision_package.py --evaluation <evaluation.json> --output <new-file>",
+      "dependencies": [
+        {
+          "id": "paper-four-families-dimensions-and-topology",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-cuts-folds-labels-and-instructions",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-sheet-fit-and-estimates",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-pdf-and-svg-zip",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-save-and-canonical-identity",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-persistence-and-security",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "finalDisposition": "BLOCKED_OWNER_DECISION"
+    },
+    {
+      "id": "paper-pdf-and-svg-zip",
+      "criterion": "Deterministic single-sheet output. PASS LOCAL private; runtime export NOT AUTHORIZED",
+      "previousDisposition": "FAILED",
+      "implementation": "paper/PaperPdfExport, PaperSvgZipExport",
+      "historicalEvidence": {
+        "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+        "commit": "NOT_RECORDED",
+        "artifacts": [
+          {
+            "path": "docs/evidence/ai-only-20261219/regression-run.json",
+            "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+          },
+          {
+            "path": "docs/evidence/ai-only-20261219/regression.txt",
+            "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+          }
+        ],
+        "disposition": "STALE_FOR_CURRENT_SOURCE"
+      },
+      "requiredTests": [
+        "PaperPdfExportTest",
+        "PaperSvgZipExportTest"
+      ],
+      "requiredBrowserTests": [],
+      "evidence": [
+        "docs/current-source-closure/ci-regression.json"
+      ],
+      "validation": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "requiredEnvironment": "Disposable CI or local verification",
+      "requiredAuthorization": "Existing non-production engineering scope",
+      "missingEvidence": null,
+      "automatedClosurePath": "Source-bound CI receipt",
+      "dependencies": [],
+      "finalDisposition": "PASS_LOCAL"
+    },
+    {
+      "id": "paper-persistence-and-security",
+      "criterion": "Atomic private writes and disposable HTTP. OD-PAPER-05 NOT SATISFIED; general activation gated",
+      "previousDisposition": "FAILED",
+      "implementation": "platform/projects/PaperProjectPersistence, PaperProjectController",
+      "historicalEvidence": {
+        "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+        "commit": "NOT_RECORDED",
+        "artifacts": [
+          {
+            "path": "docs/evidence/ai-only-20261219/regression-run.json",
+            "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+          },
+          {
+            "path": "docs/evidence/ai-only-20261219/regression.txt",
+            "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+          }
+        ],
+        "disposition": "STALE_FOR_CURRENT_SOURCE"
+      },
+      "requiredTests": [
+        "PaperProjectPersistencePostgresIntegrationTest",
+        "PaperProjectHttpPostgresIntegrationTest",
+        "PaperProjectControllerFeatureFlagTest"
+      ],
+      "requiredBrowserTests": [],
+      "evidence": [
+        "docs/current-source-closure/ci-regression.json"
+      ],
+      "validation": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "requiredEnvironment": "Disposable CI or local verification",
+      "requiredAuthorization": "Existing non-production engineering scope",
+      "missingEvidence": null,
+      "automatedClosurePath": "Source-bound CI receipt",
+      "dependencies": [],
+      "finalDisposition": "PASS_LOCAL"
+    },
+    {
+      "id": "paper-runtime",
+      "criterion": "Implement and verify separately authorized Paper runtime.",
+      "previousDisposition": "NOT_SATISFIED",
+      "implementation": "Separately gated",
+      "historicalEvidence": null,
+      "requiredTests": [],
+      "requiredBrowserTests": [],
+      "evidence": [],
+      "validation": [],
+      "requiredEnvironment": "Disposable CI or local verification",
+      "requiredAuthorization": "Owner then authorized implementation",
+      "missingEvidence": "Authorized runtime, editor and exports with contract, security and browser tests.",
+      "automatedClosurePath": "python -B ops/readiness/evaluate.py --output <new-directory>",
+      "dependencies": [
+        {
+          "id": "paper-activation",
+          "status": "NOT_AUTHORIZED"
+        }
+      ],
+      "finalDisposition": "NOT_SATISFIED"
+    },
+    {
+      "id": "paper-save-and-canonical-identity",
+      "criterion": "Protected canonical vectors and exact input contract. PASS LOCAL",
+      "previousDisposition": "FAILED",
+      "implementation": "paper/PaperSaveContract, platform/projects/PaperCanonicalizer",
+      "historicalEvidence": {
+        "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+        "commit": "NOT_RECORDED",
+        "artifacts": [
+          {
+            "path": "docs/evidence/ai-only-20261219/regression-run.json",
+            "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+          },
+          {
+            "path": "docs/evidence/ai-only-20261219/regression.txt",
+            "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+          }
+        ],
+        "disposition": "STALE_FOR_CURRENT_SOURCE"
+      },
+      "requiredTests": [
+        "PaperSaveContractTest",
+        "PaperCanonicalizerTest",
+        "PaperRawInputFingerprintTest"
+      ],
+      "requiredBrowserTests": [],
+      "evidence": [
+        "docs/current-source-closure/ci-regression.json"
+      ],
+      "validation": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "requiredEnvironment": "Disposable CI or local verification",
+      "requiredAuthorization": "Existing non-production engineering scope",
+      "missingEvidence": null,
+      "automatedClosurePath": "Source-bound CI receipt",
+      "dependencies": [],
+      "finalDisposition": "PASS_LOCAL"
+    },
+    {
+      "id": "paper-sheet-fit-and-estimates",
+      "criterion": "Distinguish invalid from valid nonfit. PASS LOCAL private",
+      "previousDisposition": "FAILED",
+      "implementation": "paper/PaperSheetLayout, PaperNetMeasurements, PaperDesignDerivation",
+      "historicalEvidence": {
+        "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+        "commit": "NOT_RECORDED",
+        "artifacts": [
+          {
+            "path": "docs/evidence/ai-only-20261219/regression-run.json",
+            "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+          },
+          {
+            "path": "docs/evidence/ai-only-20261219/regression.txt",
+            "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+          }
+        ],
+        "disposition": "STALE_FOR_CURRENT_SOURCE"
+      },
+      "requiredTests": [
+        "PaperSheetLayoutTest",
+        "PaperNetMeasurementsTest",
+        "PaperDesignDerivationTest"
+      ],
+      "requiredBrowserTests": [],
+      "evidence": [
+        "docs/current-source-closure/ci-regression.json"
+      ],
+      "validation": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "requiredEnvironment": "Disposable CI or local verification",
+      "requiredAuthorization": "Existing non-production engineering scope",
+      "missingEvidence": null,
+      "automatedClosurePath": "Source-bound CI receipt",
+      "dependencies": [],
+      "finalDisposition": "PASS_LOCAL"
+    },
+    {
+      "id": "password-csrf-and-authorization",
+      "criterion": "Enforced boundaries. PASS LOCAL",
+      "previousDisposition": "FAILED",
+      "implementation": "identity/PasswordPolicy, platform/security",
+      "historicalEvidence": {
+        "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+        "commit": "NOT_RECORDED",
+        "artifacts": [
+          {
+            "path": "docs/evidence/ai-only-20261219/regression-run.json",
+            "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+          },
+          {
+            "path": "docs/evidence/ai-only-20261219/regression.txt",
+            "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+          }
+        ],
+        "disposition": "STALE_FOR_CURRENT_SOURCE"
+      },
+      "requiredTests": [
+        "Argon2PasswordHasherTest",
+        "PasswordPolicyTest",
+        "CsrfHttpFlowTest",
+        "SecurityBoundaryTest",
+        "SameOriginPolicyTest"
+      ],
+      "requiredBrowserTests": [],
+      "evidence": [
+        "docs/current-source-closure/ci-regression.json"
+      ],
+      "validation": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "requiredEnvironment": "Disposable CI or local verification",
+      "requiredAuthorization": "Existing non-production engineering scope",
+      "missingEvidence": null,
+      "automatedClosurePath": "Source-bound CI receipt",
+      "dependencies": [],
+      "finalDisposition": "PASS_LOCAL"
+    },
+    {
+      "id": "project-revisions-and-recovery",
+      "criterion": "Private mutation contract PASS LOCAL. Shared browser recovery/deletion NOT AUTHORIZED",
+      "previousDisposition": "FAILED",
+      "implementation": "platform/projects/PaperProjectPersistence, shared persistence",
+      "historicalEvidence": {
+        "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+        "commit": "NOT_RECORDED",
+        "artifacts": [
+          {
+            "path": "docs/evidence/ai-only-20261219/regression-run.json",
+            "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+          },
+          {
+            "path": "docs/evidence/ai-only-20261219/regression.txt",
+            "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+          }
+        ],
+        "disposition": "STALE_FOR_CURRENT_SOURCE"
+      },
+      "requiredTests": [
+        "PaperProjectPersistencePostgresIntegrationTest",
+        "ProjectReceiptRetentionJobTest",
+        "DatabaseClockWatermarkPostgresIntegrationTest"
+      ],
+      "requiredBrowserTests": [],
+      "evidence": [
+        "docs/current-source-closure/ci-regression.json"
+      ],
+      "validation": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "requiredEnvironment": "Disposable CI or local verification",
+      "requiredAuthorization": "Existing non-production engineering scope",
+      "missingEvidence": null,
+      "automatedClosurePath": "Source-bound CI receipt",
+      "dependencies": [],
+      "finalDisposition": "PASS_LOCAL"
+    },
+    {
+      "id": "proxy-target",
+      "criterion": "Provide deployed proxy peers, header overwrite, direct access and request-path evidence.",
+      "previousDisposition": "BLOCKED_EXTERNAL_EVIDENCE",
+      "implementation": "See governing requirement",
+      "historicalEvidence": null,
+      "requiredTests": [],
+      "requiredBrowserTests": [],
+      "evidence": [],
+      "validation": [],
+      "requiredEnvironment": "Authorized target environment",
+      "requiredAuthorization": "Deployment security owner",
+      "missingEvidence": "Reviewed trusted peers, sanitized headers, denied direct access and correlated request path.",
+      "automatedClosurePath": "pwsh -File ops/closure/Test-SecurityHandoff.ps1 -Directory <directory> -ExpectedEnvironmentId <id>",
+      "dependencies": [],
+      "finalDisposition": "BLOCKED_EXTERNAL_EVIDENCE"
+    },
+    {
+      "id": "proxy-trust-and-secret-redaction",
+      "criterion": "PASS LOCAL; OR-08 deployed path and custody BLOCKED",
+      "previousDisposition": "FAILED",
+      "implementation": "platform/security/ClientAddressResolver, delivery encryption",
+      "historicalEvidence": {
+        "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+        "commit": "NOT_RECORDED",
+        "artifacts": [
+          {
+            "path": "docs/evidence/ai-only-20261219/regression-run.json",
+            "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+          },
+          {
+            "path": "docs/evidence/ai-only-20261219/regression.txt",
+            "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+          }
+        ],
+        "disposition": "STALE_FOR_CURRENT_SOURCE"
+      },
+      "requiredTests": [
+        "ClientAddressResolverTest",
+        "DeliverySecretCipherTest",
+        "EncryptionKeyRotationPostgresIntegrationTest"
+      ],
+      "requiredBrowserTests": [],
+      "evidence": [
+        "docs/current-source-closure/ci-regression.json"
+      ],
+      "validation": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "requiredEnvironment": "Disposable CI or local verification",
+      "requiredAuthorization": "Existing non-production engineering scope",
+      "missingEvidence": null,
+      "automatedClosurePath": "Source-bound CI receipt",
+      "dependencies": [],
+      "finalDisposition": "PASS_LOCAL"
+    },
+    {
+      "id": "recovery-target",
+      "criterion": "Provide authorized isolated restore, RPO/RTO, monitoring and cleanup evidence.",
+      "previousDisposition": "BLOCKED_EXTERNAL_EVIDENCE",
+      "implementation": "See governing requirement",
+      "historicalEvidence": null,
+      "requiredTests": [],
+      "requiredBrowserTests": [],
+      "evidence": [],
+      "validation": [],
+      "requiredEnvironment": "Authorized target environment",
+      "requiredAuthorization": "Authorized environment operator",
+      "missingEvidence": "Isolated restore, integrity, RPO/RTO, monitoring and cleanup evidence.",
+      "automatedClosurePath": "pwsh -File ops/recovery/Test-RecoveryEvidence.ps1 -ManifestPath <manifest>",
+      "dependencies": [],
+      "finalDisposition": "BLOCKED_EXTERNAL_EVIDENCE"
+    },
+    {
+      "id": "registration-verification-and-reset",
+      "criterion": "Secure lifecycle and owner session. PASS LOCAL",
+      "previousDisposition": "FAILED",
+      "implementation": "platform/security, identity",
+      "historicalEvidence": {
+        "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+        "commit": "NOT_RECORDED",
+        "artifacts": [
+          {
+            "path": "docs/evidence/ai-only-20261219/regression-run.json",
+            "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+          },
+          {
+            "path": "docs/evidence/ai-only-20261219/regression.txt",
+            "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+          }
+        ],
+        "disposition": "STALE_FOR_CURRENT_SOURCE"
+      },
+      "requiredTests": [
+        "AuthSessionPostgresHttpIntegrationTest",
+        "EmailOutboxMailpitPostgresIntegrationTest",
+        "IdentityRetentionPostgresIntegrationTest"
+      ],
+      "requiredBrowserTests": [
+        "auth-flow.spec.ts"
+      ],
+      "evidence": [
+        "docs/current-source-closure/ci-regression.json"
+      ],
+      "validation": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "requiredEnvironment": "Disposable CI or local verification",
+      "requiredAuthorization": "Existing non-production engineering scope",
+      "missingEvidence": null,
+      "automatedClosurePath": "Source-bound CI receipt",
+      "dependencies": [],
+      "finalDisposition": "PASS_LOCAL"
+    },
+    {
+      "id": "release",
+      "criterion": "Obtain separate explicit release authorization after all applicable gates pass.",
+      "previousDisposition": "NOT_AUTHORIZED",
+      "implementation": "See governing requirement",
+      "historicalEvidence": null,
+      "requiredTests": [],
+      "requiredBrowserTests": [],
+      "evidence": [],
+      "validation": [],
+      "requiredEnvironment": "Explicit scoped authorization",
+      "requiredAuthorization": "Owner",
+      "missingEvidence": "All applicable gates passed and explicit release decision.",
+      "automatedClosurePath": "python -B ops/readiness/evaluate.py --output <new-directory>",
+      "dependencies": [
+        {
+          "id": "paper-four-families-dimensions-and-topology",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-cuts-folds-labels-and-instructions",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-sheet-fit-and-estimates",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-pdf-and-svg-zip",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-save-and-canonical-identity",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-persistence-and-security",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "book-sizes-page-counts-and-signatures",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "book-binding-cover-and-fit",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "book-saved-revision-and-exports",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "brick-catalogue-placements-and-connection-rules",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "brick-inventory-instructions-and-preview",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "brick-saved-identity-history-and-exports",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "registration-verification-and-reset",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "password-csrf-and-authorization",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "cursor-and-key-lifecycle",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "proxy-trust-and-secret-redaction",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "project-revisions-and-recovery",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "schema-and-recovery",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "responsive-and-accessible-workflows",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "limits-and-load",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "evidence-and-release",
+          "status": "IMPLEMENTED_UNVERIFIED"
+        },
+        {
+          "id": "visual-owner",
+          "status": "BLOCKED_OWNER_DECISION"
+        },
+        {
+          "id": "od07-owner",
+          "status": "BLOCKED_OWNER_DECISION"
+        },
+        {
+          "id": "cursor-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "proxy-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "security-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "clock-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "recovery-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "paper-activation",
+          "status": "NOT_AUTHORIZED"
+        },
+        {
+          "id": "shared-assistance",
+          "status": "NOT_AUTHORIZED"
+        },
+        {
+          "id": "shared-workflow",
+          "status": "NOT_AUTHORIZED"
+        },
+        {
+          "id": "paper-history",
+          "status": "NOT_SATISFIED"
+        },
+        {
+          "id": "legacy-data",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "id": "paper-runtime",
+          "status": "NOT_SATISFIED"
+        },
+        {
+          "id": "shared-assistance-implementation",
+          "status": "NOT_SATISFIED"
+        },
+        {
+          "id": "shared-workflow-implementation",
+          "status": "NOT_SATISFIED"
+        },
+        {
+          "id": "deployment-configuration",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "migration-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "rollback-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "resource-policy-comparison",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        }
+      ],
+      "finalDisposition": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "resource-policy-comparison",
+      "criterion": "Compare authenticated target measurements against formally approved OD-07 limits",
+      "previousDisposition": "BLOCKED_EXTERNAL_EVIDENCE",
+      "implementation": "See governing requirement",
+      "historicalEvidence": null,
+      "requiredTests": [],
+      "requiredBrowserTests": [],
+      "evidence": [],
+      "validation": [],
+      "requiredEnvironment": "Authorized target and numerical owner decision",
+      "requiredAuthorization": "Owner and environment operator",
+      "missingEvidence": "Authenticated target measurements and approved limits with comparison.",
+      "automatedClosurePath": "python -B ops/readiness/evaluate_resource_limits.py --help",
+      "dependencies": [
+        {
+          "id": "resource-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "od07-owner",
+          "status": "BLOCKED_OWNER_DECISION"
+        }
+      ],
+      "finalDisposition": "BLOCKED_EXTERNAL_EVIDENCE"
+    },
+    {
+      "id": "resource-target",
+      "criterion": "Provide representative target workload, memory and concurrency measurements.",
+      "previousDisposition": "BLOCKED_EXTERNAL_EVIDENCE",
+      "implementation": "See governing requirement",
+      "historicalEvidence": null,
+      "requiredTests": [],
+      "requiredBrowserTests": [],
+      "evidence": [],
+      "validation": [],
+      "requiredEnvironment": "Authorized target environment",
+      "requiredAuthorization": "Authorized environment operator",
+      "missingEvidence": "Representative target identity, workload, resource accounting and correctness evidence.",
+      "automatedClosurePath": "python -B ops/closure-resource/validate.py <directory>/manifest.json",
+      "dependencies": [
+        {
+          "id": "limits-and-load",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "finalDisposition": "BLOCKED_EXTERNAL_EVIDENCE"
+    },
+    {
+      "id": "responsive-and-accessible-workflows",
+      "criterion": "Automated scoped PASS LOCAL; WP11 owner disposition BLOCKED",
+      "previousDisposition": "FAILED",
+      "implementation": "frontend/src, frontend/tests",
+      "historicalEvidence": {
+        "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+        "commit": "NOT_RECORDED",
+        "artifacts": [
+          {
+            "path": "docs/evidence/ai-only-20261219/regression-run.json",
+            "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+          },
+          {
+            "path": "docs/evidence/ai-only-20261219/regression.txt",
+            "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+          }
+        ],
+        "disposition": "STALE_FOR_CURRENT_SOURCE"
+      },
+      "requiredTests": [],
+      "requiredBrowserTests": [
+        "accessibility.spec.ts",
+        "prototype.spec.ts",
+        "book-calculation.spec.ts",
+        "brick-calculation.spec.ts",
+        "visual-matrix.spec.ts"
+      ],
+      "evidence": [
+        "docs/current-source-closure/ci-regression.json"
+      ],
+      "validation": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "requiredEnvironment": "Disposable CI or local verification",
+      "requiredAuthorization": "Existing non-production engineering scope",
+      "missingEvidence": null,
+      "automatedClosurePath": "Source-bound CI receipt",
+      "dependencies": [],
+      "finalDisposition": "PASS_LOCAL"
+    },
+    {
+      "id": "rollback-target",
+      "criterion": "Verify target rollback readiness",
+      "previousDisposition": "BLOCKED_EXTERNAL_EVIDENCE",
+      "implementation": "See governing requirement",
+      "historicalEvidence": null,
+      "requiredTests": [],
+      "requiredBrowserTests": [],
+      "evidence": [],
+      "validation": [],
+      "requiredEnvironment": "Authorized target environment",
+      "requiredAuthorization": "Authorized environment operator",
+      "missingEvidence": "Isolated restore or rollback, irreversible-operation review and recovery objectives.",
+      "automatedClosurePath": "pwsh -File ops/recovery/Test-RecoveryEvidence.ps1 -ManifestPath <manifest>",
+      "dependencies": [
+        {
+          "id": "schema-and-recovery",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "finalDisposition": "BLOCKED_EXTERNAL_EVIDENCE"
+    },
+    {
+      "id": "schema-and-recovery",
+      "criterion": "Disposable PASS; target recovery objectives BLOCKED",
+      "previousDisposition": "FAILED",
+      "implementation": "backend/src/main/resources/db/migration, ops recovery scripts",
+      "historicalEvidence": {
+        "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+        "commit": "NOT_RECORDED",
+        "artifacts": [
+          {
+            "path": "docs/evidence/ai-only-20261219/regression-run.json",
+            "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+          },
+          {
+            "path": "docs/evidence/ai-only-20261219/regression.txt",
+            "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+          }
+        ],
+        "disposition": "STALE_FOR_CURRENT_SOURCE"
+      },
+      "requiredTests": [
+        "CoreSchemaPostgresIntegrationTest",
+        "PostgresMigrationUpgradeIntegrationTest"
+      ],
+      "requiredBrowserTests": [],
+      "evidence": [
+        "docs/current-source-closure/ci-regression.json"
+      ],
+      "validation": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "requiredEnvironment": "Disposable CI or local verification",
+      "requiredAuthorization": "Existing non-production engineering scope",
+      "missingEvidence": null,
+      "automatedClosurePath": "Source-bound CI receipt",
+      "dependencies": [],
+      "finalDisposition": "PASS_LOCAL"
+    },
+    {
+      "id": "security-target",
+      "criterion": "Provide target key custody, security behavior and internal findings disposition.",
+      "previousDisposition": "BLOCKED_EXTERNAL_EVIDENCE",
+      "implementation": "See governing requirement",
+      "historicalEvidence": null,
+      "requiredTests": [],
+      "requiredBrowserTests": [],
+      "evidence": [],
+      "validation": [],
+      "requiredEnvironment": "Authorized target environment",
+      "requiredAuthorization": "Deployment security owner",
+      "missingEvidence": "Redacted target security behavior, custody and internal findings disposition.",
+      "automatedClosurePath": "python -B ops/closure/validate-security-review.py <review.json> --environment <id>",
+      "dependencies": [],
+      "finalDisposition": "BLOCKED_EXTERNAL_EVIDENCE"
+    },
+    {
+      "id": "shared-assistance",
+      "criterion": "Obtain scoped owner authorization for shared assistance and verify implementation.",
+      "previousDisposition": "NOT_AUTHORIZED",
+      "implementation": "See governing requirement",
+      "historicalEvidence": null,
+      "requiredTests": [],
+      "requiredBrowserTests": [],
+      "evidence": [],
+      "validation": [],
+      "requiredEnvironment": "Explicit scoped authorization",
+      "requiredAuthorization": "Owner",
+      "missingEvidence": "Explicit scope and resource contracts, then implement and verify.",
+      "automatedClosurePath": "python -B ops/readiness/decision_package.py --evaluation <evaluation.json> --output <new-file>",
+      "dependencies": [],
+      "finalDisposition": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "shared-assistance-implementation",
+      "criterion": "Implement and verify authorized shared assistance.",
+      "previousDisposition": "NOT_SATISFIED",
+      "implementation": "Separately gated",
+      "historicalEvidence": null,
+      "requiredTests": [],
+      "requiredBrowserTests": [],
+      "evidence": [],
+      "validation": [],
+      "requiredEnvironment": "Disposable CI or local verification",
+      "requiredAuthorization": "Owner then authorized implementation",
+      "missingEvidence": "Approved scope and verified deterministic suggestions and template workflows.",
+      "automatedClosurePath": "python -B ops/readiness/evaluate.py --output <new-directory>",
+      "dependencies": [
+        {
+          "id": "shared-assistance",
+          "status": "NOT_AUTHORIZED"
+        }
+      ],
+      "finalDisposition": "NOT_SATISFIED"
+    },
+    {
+      "id": "shared-workflow",
+      "criterion": "Obtain scoped owner authorization for shared recovery and deletion and verify implementation.",
+      "previousDisposition": "NOT_AUTHORIZED",
+      "implementation": "See governing requirement",
+      "historicalEvidence": null,
+      "requiredTests": [],
+      "requiredBrowserTests": [],
+      "evidence": [],
+      "validation": [],
+      "requiredEnvironment": "Explicit scoped authorization",
+      "requiredAuthorization": "Owner",
+      "missingEvidence": "Scoped authorization followed by implementation and workflow tests.",
+      "automatedClosurePath": "python -B ops/readiness/decision_package.py --evaluation <evaluation.json> --output <new-file>",
+      "dependencies": [],
+      "finalDisposition": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "shared-workflow-implementation",
+      "criterion": "Implement and verify authorized shared recovery and deletion.",
+      "previousDisposition": "NOT_SATISFIED",
+      "implementation": "Separately gated",
+      "historicalEvidence": null,
+      "requiredTests": [],
+      "requiredBrowserTests": [],
+      "evidence": [],
+      "validation": [],
+      "requiredEnvironment": "Disposable CI or local verification",
+      "requiredAuthorization": "Owner then authorized implementation",
+      "missingEvidence": "Approved shared scope and verified browser, recovery, deletion and isolation workflows.",
+      "automatedClosurePath": "python -B ops/readiness/evaluate.py --output <new-directory>",
+      "dependencies": [
+        {
+          "id": "shared-workflow",
+          "status": "NOT_AUTHORIZED"
+        }
+      ],
+      "finalDisposition": "NOT_SATISFIED"
+    },
+    {
+      "id": "visual-owner",
+      "criterion": "Record explicit owner visual disposition against reviewed build.",
+      "previousDisposition": "BLOCKED_OWNER_DECISION",
+      "implementation": "See governing requirement",
+      "historicalEvidence": null,
+      "requiredTests": [],
+      "requiredBrowserTests": [],
+      "evidence": [],
+      "validation": [],
+      "requiredEnvironment": "Accountable owner decision",
+      "requiredAuthorization": "Owner",
+      "missingEvidence": "Build-bound visual review with explicit disposition and unresolved findings.",
+      "automatedClosurePath": "python -B docs/closure/visual-verify.py",
+      "dependencies": [
+        {
+          "id": "responsive-and-accessible-workflows",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "finalDisposition": "BLOCKED_OWNER_DECISION"
+    }
+  ]
+}

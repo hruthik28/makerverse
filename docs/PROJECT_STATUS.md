@@ -1,5 +1,18 @@
 # MAKERVERSE Project Status
 
+## Current-source acceptance reconciliation
+
+The [current gate matrix](current-source-closure/readiness.json) records the
+source-bound disposable evidence and remaining requirements for all 43 gates.
+The [manifest](current-source-closure/manifest.json) binds the current record.
+Historical evidence and acceptance criteria remain unchanged. The
+[provenance report](current-source-closure/provenance.json) distinguishes Git
+byte matches from original execution custody.
+
+Production remains NO_GO. OD-07 remains BLOCKED, WP12 NOT ACCEPTED and target
+execution DISABLED. Paper activation, shared capabilities and release remain
+separately gated.
+
 ## Production-readiness campaign — 2026-12-22
 
 The [current assessment](PRODUCTION_READINESS_ASSESSMENT.md) and [gate inventory](readiness-campaign/readiness.json) record local engineering verification and remaining evidence gaps. Production remains NO_GO. OD-07 remains BLOCKED, WP12 NOT ACCEPTED and target execution DISABLED. Paper activation and release remain separately unauthorized.

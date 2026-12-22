@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "scope": "local-disposable-focused",
+  "sourceCommit": "53268e80ce0d8ed81b9e39c29efdd773ff611b1e",
+  "sourceIdentity": "source-set-sha256:1f623b7c9713da3f69c877bb7b51388a80caf8de7529e21213eb1b205993f986",
+  "startUtc": "2026-12-22T06:32:59.614473+00:00",
+  "endUtc": "2026-12-22T06:33:48.896106+00:00",
+  "exitCode": 1,
+  "checks": [
+    {
+      "directory": ".",
+      "command": [
+        "python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "ops/verification",
+        "-p",
+        "test_*.py"
+      ],
+      "exitCode": 0,
+      "startUtc": "2026-12-22T06:32:59.708743+00:00",
+      "endUtc": "2026-12-22T06:32:59.909415+00:00",
+      "outputSha256": "5e1b7aa332211ee12fc3b0312a9d22204c1e8c140fe54b2a230b97b66d8f8427"
+    },
+    {
+      "directory": ".",
+      "command": [
+        "python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "ops/closure-resource",
+        "-p",
+        "test_*.py"
+      ],
+      "exitCode": 0,
+      "startUtc": "2026-12-22T06:32:59.909520+00:00",
+      "endUtc": "2026-12-22T06:33:00.199377+00:00",
+      "outputSha256": "723786d417fd0d044c32a7a8cb5595382e83db3a20de1a5ca14f4374eb0d2aa2"
+    },
+    {
+      "directory": ".",
+      "command": [
+        "python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "ops/closure",
+        "-p",
+        "test_*.py"
+      ],
+      "exitCode": 0,
+      "startUtc": "2026-12-22T06:33:00.199484+00:00",
+      "endUtc": "2026-12-22T06:33:00.383067+00:00",
+      "outputSha256": "d583b2f424efe77f848b8079f78e0d458c464fcf3b93cef2af34b215f16e3dc1"
+    },
+    {
+      "directory": ".",
+      "command": [
+        "python.exe",
+        "-B",
+        "ops/verification/verify-current-visual.py"
+      ],
+      "exitCode": 0,
+      "startUtc": "2026-12-22T06:33:00.383188+00:00",
+      "endUtc": "2026-12-22T06:33:00.644842+00:00",
+      "outputSha256": "8385527b064c3149da786139710c6515b913b559a6456de18bc7ce9727844178"
+    },
+    {
+      "directory": ".",
+      "command": [
+        "python.exe",
+        "-B",
+        "docs/closure/visual-archive-verify.py"
+      ],
+      "exitCode": 0,
+      "startUtc": "2026-12-22T06:33:00.644915+00:00",
+      "endUtc": "2026-12-22T06:33:00.887263+00:00",
+      "outputSha256": "de050e92ccf38707381f6d8803c68a0a4e71a35a6e6ddfd4e689ad3b86c97de4"
+    },
+    {
+      "directory": ".",
+      "command": [
+        "pwsh",
+        "-NoProfile",
+        "-File",
+        "ops/security/Test-RedactedSecurityConfiguration.Tests.ps1"
+      ],
+      "exitCode": 0,
+      "startUtc": "2026-12-22T06:33:00.887452+00:00",
+      "endUtc": "2026-12-22T06:33:08.711331+00:00",
+      "outputSha256": "93bc60d28ef5c7b02441f2a9cec1ef215ec1a503442e74012d46689f088f2ea2"
+    },
+    {
+      "directory": ".",
+      "command": [
+        "pwsh",
+        "-NoProfile",
+        "-File",
+        "ops/security/Test-TargetSecurityEvidence.Tests.ps1"
+      ],
+      "exitCode": 0,
+      "startUtc": "2026-12-22T06:33:08.711423+00:00",
+      "endUtc": "2026-12-22T06:33:14.028737+00:00",
+      "outputSha256": "0cf40a3f9758738787c8ad42bce34c64b741b7d6f4a1e99b28fd26d4e3cd6eaf"
+    },
+    {
+      "directory": ".",
+      "command": [
+        "pwsh",
+        "-NoProfile",
+        "-File",
+        "ops/closure/Test-SecurityHandoff.Tests.ps1"
+      ],
+      "exitCode": 0,
+      "startUtc": "2026-12-22T06:33:14.028866+00:00",
+      "endUtc": "2026-12-22T06:33:21.610706+00:00",
+      "outputSha256": "0bb64f8c7bdeb130b332c1140416c56a231f5b007b8a5fe4a22528b3ec532389"
+    },
+    {
+      "directory": ".",
+      "command": [
+        "pwsh",
+        "-NoProfile",
+        "-File",
+        "ops/recovery/Test-RecoveryEvidence.Tests.ps1"
+      ],
+      "exitCode": 0,
+      "startUtc": "2026-12-22T06:33:21.610811+00:00",
+      "endUtc": "2026-12-22T06:33:26.682121+00:00",
+      "outputSha256": "bc68923b20320b8cb8cd40d132a8db91dbd51dc8c8f9edf23d185d72da6f7cf5"
+    },
+    {
+      "directory": ".",
+      "command": [
+        "pwsh",
+        "-NoProfile",
+        "-File",
+        "ops/verification/Test-WP14Blockers.Tests.ps1"
+      ],
+      "exitCode": 0,
+      "startUtc": "2026-12-22T06:33:26.682236+00:00",
+      "endUtc": "2026-12-22T06:33:38.803556+00:00",
+      "outputSha256": "d5a4db41899977f9ab49eb5996b8a3cc5797fd653ec49d551bea3aee2a1b6b92"
+    },
+    {
+      "directory": ".",
+      "command": [
+        "pwsh",
+        "-NoProfile",
+        "-File",
+        "ops/verification/Test-WP14Evidence.Tests.ps1"
+      ],
+      "exitCode": 0,
+      "startUtc": "2026-12-22T06:33:38.803664+00:00",
+      "endUtc": "2026-12-22T06:33:46.123545+00:00",
+      "outputSha256": "0ed54d42c61d9152c5432f72ed5960e100e229ae003bfc2dac95b40c0e83af05"
+    },
+    {
+      "directory": ".",
+      "command": [
+        "pwsh",
+        "-NoProfile",
+        "-File",
+        "ops/verification/Test-EvidenceProvenance.ps1"
+      ],
+      "exitCode": 1,
+      "startUtc": "2026-12-22T06:33:46.123645+00:00",
+      "endUtc": "2026-12-22T06:33:46.994310+00:00",
+      "outputSha256": "cbb931cd60ca0dc3e5e00ad96303ce2e1bb0f1a7289a7996b87c53d7a5f43490",
+      "integrityCounts": {
+        "artifactEntries": 262,
+        "localLinks": 444,
+        "failures": 7
+      }
+    },
+    {
+      "directory": "frontend",
+      "command": [
+        "npm.cmd",
+        "run",
+        "test:unit"
+      ],
+      "exitCode": 0,
+      "startUtc": "2026-12-22T06:33:46.994414+00:00",
+      "endUtc": "2026-12-22T06:33:47.861349+00:00",
+      "outputSha256": "b4e1544fb0b4443c52596d9386ed91e6bd69503f4b133d81ffad54a9f4d62dea"
+    },
+    {
+      "directory": "frontend",
+      "command": [
+        "npm.cmd",
+        "run",
+        "build"
+      ],
+      "exitCode": 0,
+      "startUtc": "2026-12-22T06:33:47.861476+00:00",
+      "endUtc": "2026-12-22T06:33:48.802270+00:00",
+      "outputSha256": "73a2f2dbde293ea14155d50c8f5c9a43abfb185217a6ba2b39dc187c922c56fd"
+    }
+  ],
+  "limitation": "Historical evidence link targets are absent from a clean repository checkout."
+}
