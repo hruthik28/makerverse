@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import uuid
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "readiness"))
@@ -51,6 +52,36 @@ BROWSER_SPECS = (
     "tests/book-calculation.spec.ts", "tests/brick-calculation.spec.ts", "tests/prototype.spec.ts",
     "tests/qa-accessibility-closure.spec.ts", "tests/visual-matrix.spec.ts",
 )
+
+
+def surefire_inventory(directory, total):
+    """Read per-suite Surefire XML instead of relying on console formatting."""
+    files = sorted(directory.glob("TEST-*.xml"))
+    if not files or len(files) > 1000:
+        raise RuntimeError("Missing or excessive backend test reports.")
+    cases = {}
+    for path in files:
+        if path.is_symlink() or not path.is_file() or path.stat().st_size > 16 * 1024 * 1024:
+            raise RuntimeError("Unsafe backend test report.")
+        try:
+            suite = ET.parse(path).getroot()
+            name = suite.attrib["name"]
+            count = int(suite.attrib["tests"])
+            failures = [int(suite.attrib[key]) for key in ("failures", "errors", "skipped")]
+            flakes = int(suite.attrib.get("flakes", "0"))
+        except (ET.ParseError, KeyError, ValueError) as error:
+            raise RuntimeError("Invalid backend test report.") from error
+        if (suite.tag != "testsuite" or not re.fullmatch(r"[A-Za-z0-9_.$]+Test(?:\$[A-Za-z0-9_$]+)?", name)
+                or name in cases or count < 1 or any(failures) or flakes != 0
+                or len(suite.findall("testcase")) != count
+                or any(child.tag in {"failure", "error", "skipped", "flakyFailure", "flakyError",
+                                      "rerunFailure", "rerunError"}
+                       for case in suite.findall("testcase") for child in case)):
+            raise RuntimeError("Incomplete or duplicate backend test report.")
+        cases[name] = count
+    if sum(cases.values()) != total:
+        raise RuntimeError("Backend class inventory does not match totals.")
+    return cases
 
 
 def main():
@@ -116,7 +147,7 @@ def main():
     compose = docker + ["compose", "--project-name", project, "--profile", "tests",
                "-f", "compose.yaml", "-f", "ops/ci/compose.packaged.yaml"]
 
-    def run(label, command):
+    def run(label, command, report_directory=None):
         print("Checking " + label, flush=True)
         result = subprocess.run(command, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         # Logs can contain database diagnostics. Keep them out of public CI output.
@@ -160,29 +191,34 @@ def main():
             raise RuntimeError(f"{label} failed with exit code {result.returncode}; inspect in an isolated reproduction.")
         if receipt_path and label in receipt.STAGES:
             stages.append(label)
-        if receipt_path and label in ("PostgreSQL backend tests", "PaperProjectHttpPostgresIntegrationTest",
-                                      "CursorProjectListingPostgresIntegrationTest"):
+        if report_directory is not None:
             group = "ordinary" if label == "PostgreSQL backend tests" else label
-            cases = {}
-            pattern = r"(?m)^\[INFO\] Tests run: (\d+), Failures: (\d+), Errors: (\d+), Skipped: (\d+),.*? -- in ([\w.$]+)\s*$"
-            for count, failures, errors, skipped, name in re.findall(pattern, result.stdout):
-                if int(failures) or int(errors) or int(skipped) or name in cases:
-                    raise RuntimeError("Incomplete or duplicate backend test summary.")
-                cases[name] = int(count)
-            if not cases or not summaries or sum(cases.values()) != int(summaries[-1][0]):
-                raise RuntimeError("Backend class inventory does not match totals.")
-            backend[group] = cases
+            if len(summaries) != 1 or any(int(n) for n in summaries[0][1:]):
+                raise RuntimeError("Incomplete backend Maven totals.")
+            backend[group] = surefire_inventory(report_directory, int(summaries[0][0]))
+
+    def run_backend(label, selection, build=False):
+        command = compose + ["run"] + (["--build"] if build else []) + ["--rm"]
+        if not receipt_path:
+            run(label, command + ["backend-tests", "mvn", "-B", "-Dtest=" + selection, "test"])
+            return
+        # Each invocation gets an empty private directory, so stale reports cannot
+        # contribute to the inventory. The container writes only disposable reports.
+        with tempfile.TemporaryDirectory(prefix="makerverse-surefire-") as temporary:
+            reports = Path(temporary).resolve()
+            mount = str(reports) + ":/workspace/target/surefire-reports"
+            run(label, command + ["--volume", mount, "backend-tests", "mvn", "-B",
+                                  "-Dtest=" + selection, "test"], reports)
 
     try:
         run("migrations and schema privileges", compose + ["run", "--build", "--rm", "migration-check"])
         # Clock tests require a fenced schema. HTTP listing tests require a provisioned
         # clock and fence it on completion, so run those suites separately.
         ordinary = "*,!PaperProjectHttpPostgresIntegrationTest,!CursorProjectListingPostgresIntegrationTest"
-        run("PostgreSQL backend tests", compose + ["run", "--build", "--rm", "backend-tests",
-            "mvn", "-B", "-Dtest=" + ordinary, "test"])
+        run_backend("PostgreSQL backend tests", ordinary, build=True)
         for suite in ("PaperProjectHttpPostgresIntegrationTest", "CursorProjectListingPostgresIntegrationTest"):
             run("disposable clock provisioning", compose + ["run", "--rm", "cursor-clock-provisioner"])
-            run(suite, compose + ["run", "--rm", "backend-tests", "mvn", "-B", "-Dtest=" + suite, "test"])
+            run_backend(suite, suite)
         run("disposable backup and restore", compose + ["exec", "-T", "-e", "MAKERVERSE_TEST_DISPOSABLE_DATABASES=true", "database", "sh",
             "/ops/postgres/verify-disposable-backup.sh", project])
         run("disposable recovery cluster", compose + ["up", "--detach", "--wait", "--wait-timeout", "120", "recovery-db"])

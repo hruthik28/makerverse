@@ -6,9 +6,11 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
+import tempfile
+from contextlib import contextmanager
 
 from evaluate import ROOT, evaluate, load, registry_identity, sha, source_identity, timestamp, verify_artifact
-from ci_regression import committed_identities, validate
+from ci_regression import TOOLS, committed_identities, validate
 
 DIRECTORY = 'docs/current-source-closure'
 INDEX = 'ops/readiness/current-evidence.json'
@@ -111,6 +113,36 @@ def generate(run_url):
                          artifacts=[dict(path=p, sha256=sha(ROOT / p)) for p in files]))
 
 
+@contextmanager
+def historical_validation_root(receipt):
+    # Validate sealed evidence with the exact tool bytes recorded at its commit.
+    # The temporary directory is inside the repository so Git can resolve the
+    # pinned objects. Current evaluation never uses this historical overlay.
+    commit = receipt['sourceCommit']
+    with tempfile.TemporaryDirectory(prefix='.historical-verification-', dir=ROOT) as directory:
+        root = Path(directory)
+        for name in TOOLS:
+            data = subprocess.check_output(['git', 'show', commit + ':' + name], cwd=ROOT)
+            if name in ('ops/readiness/evaluate.py', 'ops/readiness/ci_regression.py'):
+                if (ROOT / name).read_bytes().replace(b'\r\n', b'\n') != data.replace(b'\r\n', b'\n'):
+                    raise ValueError('Historical evaluator implementation differs')
+            destination = root / name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_bytes(data)
+        index = load(ROOT / INDEX)
+        paths = {a['path'] for r in index['records'] for a in r.get('artifacts', [])}
+        paths.update(g['decision']['path'] for g in load(ROOT / 'ops/readiness/requirements.json')['gates']
+                     if 'decision' in g)
+        for name in paths:
+            source = (ROOT / name).resolve()
+            if not source.is_relative_to(ROOT) or not source.is_file():
+                raise ValueError('Invalid historical artifact')
+            destination = root / name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_bytes(source.read_bytes())
+        yield root
+
+
 def verify(historical=False):
     manifest = load(ROOT / MANIFEST)
     expected = {INDEX, RECEIPT, DIRECTORY + '/readiness.json', DIRECTORY + '/provenance.json',
@@ -135,7 +167,8 @@ def verify(historical=False):
     # Git objects. The default mode still requires the working source identity.
     identity = (committed_identities(ROOT, receipt['sourceCommit'])[0]
                 if historical else source_identity())
-    validate(ROOT, receipt, identity)
+    if not historical:
+        validate(ROOT, receipt, identity)
     verify_hosted(receipt)
     if (manifest['sourceIdentity'] != identity or manifest['testedCommit'] != receipt['sourceCommit'] or
             manifest['ciRun'] != 'https://github.com/hruthik28/makerverse/actions/runs/' + receipt['runId']):
@@ -145,7 +178,12 @@ def verify(historical=False):
     as_of = timestamp(report['evaluatedAt'])
     if as_of > dt.datetime.now(dt.timezone.utc) or as_of < timestamp(receipt['endUtc']):
         raise ValueError('Invalid recorded evaluation time')
-    results = evaluate(ROOT, registry, load(ROOT / INDEX), identity, as_of)
+    if historical:
+        with historical_validation_root(receipt) as historical_root:
+            validate(historical_root, receipt, identity)
+            results = evaluate(historical_root, registry, load(ROOT / INDEX), identity, as_of)
+    else:
+        results = evaluate(ROOT, registry, load(ROOT / INDEX), identity, as_of)
     if (report['productionDecision'] != 'NO_GO' or report['sourceIdentity'] != identity or
             report['registrySha256'] != registry_identity(registry) or
             {g['id']: g['finalDisposition'] for g in report['gates']} != {g['id']: g['status'] for g in results} or
