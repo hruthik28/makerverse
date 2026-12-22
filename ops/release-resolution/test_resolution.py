@@ -3,14 +3,22 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import coverage as coverage_check
 import resolve as resolution
 
 
 class CoverageTests(unittest.TestCase):
+    # The sealed synthetic package describes its own historical source identity.
+    # Keep production validation bound to the current source outside these tests.
+    FIXTURE_SOURCE_IDENTITY = 'source-set-sha256:f7f7f432ffd478993f35c51dfdb8e200b9e98223c0e4bf80e4d36979f574f697'
+
     @classmethod
     def setUpClass(cls):
+        identity = patch.object(resolution.c, 'source_identity', return_value=cls.FIXTURE_SOURCE_IDENTITY)
+        identity.start()
+        cls.addClassCleanup(identity.stop)
         cls.tmp = tempfile.TemporaryDirectory()
         cls.root = Path(cls.tmp.name)
         cls.capacity = resolution.BASE / 'fixture-package'
@@ -48,6 +56,11 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(result['cases'], len(coverage_check.cases()))
         self.assertFalse(result['authorityVerified'])
         self.assertEqual(result['environmentKind'], 'local-fixture')
+
+    def test_fixture_rejects_different_current_source_identity(self):
+        with patch.object(resolution.c, 'source_identity', return_value='source-set-sha256:' + '0' * 64):
+            with self.assertRaisesRegex(ValueError, 'Source identity mismatch'):
+                coverage_check.validate(self.capacity, self.pin, self.index)
 
     def test_missing_case_and_traversal_rejected(self):
         data = json.loads(self.index.read_text())
