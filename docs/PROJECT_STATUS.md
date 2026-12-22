@@ -706,3 +706,11 @@ verification and remaining external requirements. Production remains NO_GO.
 OD-07 remains BLOCKED, WP12 NOT ACCEPTED, target execution DISABLED and Paper
 and shared capabilities separately gated. The original historical evidence
 and acceptance rules remain unchanged.
+
+## Current GO conversion evidence
+
+The [campaign assessment](GO_CONVERSION_CAMPAIGN.md) records the hosted
+source-bound regression and separate supplemental local verification.
+The original evaluation remains BLOCKED with 20 local passes. Supplemental
+local integrity records 21 local passes. Both retain production NO_GO.
+Target, owner, manual accessibility and activation decisions remain open.

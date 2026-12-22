@@ -95,3 +95,82 @@ supply production measurements, manual evidence or approval. The new
 readiness workflow reports current dispositions and runs local checks without
 contacting a target. No scheduled job repeatedly probes external systems.
 Historical manifests, fingerprints and evaluator rules remain unchanged.
+
+## Verified campaign results
+
+PR [#20](https://github.com/hruthik28/makerverse/pull/20) merged as
+`ff53ec3ce4ef6d2a1b9101374cf1d9863dffaac8` after
+[CI](https://github.com/hruthik28/makerverse/actions/runs/51052298174).
+Its final head was `2593b9ebc4b100e6a60dce4b4dd134310eeb53f1`.
+
+PR [#21](https://github.com/hruthik28/makerverse/pull/21) merged as
+`71a122479d7b340bccc535ed05dd453f94c7ff28` after
+[CI](https://github.com/hruthik28/makerverse/actions/runs/51052350250),
+[readiness](https://github.com/hruthik28/makerverse/actions/runs/51052350557)
+and [residual verification](https://github.com/hruthik28/makerverse/actions/runs/51052350178).
+Its tested head was `a856251479613f90a942b8f6711589f293b16f79`.
+The merged main source and CI tooling identities matched that tested head.
+
+The [source-bound evidence](go-current-evidence/run-51052350250/manifest.json)
+records the sanitized hosted receipt, independently checked artifact digests,
+14 successful disposable focused checks, and seven retained-byte matches.
+The hosted run verified 313 backend cases and 29 browser cases. Dependency
+Review passed and the hosted dependency and image scans reported zero findings.
+A prior packaged run failed console-based Maven inventory reconciliation.
+The exact missing console line was unavailable in the sanitized log.
+The corrected runner checks fresh Surefire XML reports against the Maven total.
+An earlier build failure exposed only a generic build diagnostic, and its
+precise external cause was not established.
+
+The original evaluator returned BLOCKED with 20 PASS_LOCAL, 10
+BLOCKED_EXTERNAL_EVIDENCE, 3 BLOCKED_OWNER_DECISION, 4 NOT_AUTHORIZED, 4
+NOT_SATISFIED, 1 IMPLEMENTED_UNVERIFIED and 1 NOT_APPLICABLE. The separate
+supplemental assessment returned 21 PASS_LOCAL and the same remaining
+dispositions. The additional local result reflects the disposable rehydration
+checks and retained-byte hashes. It establishes no historical execution
+custody or target approval. The sealed legacy supplemental package remains
+bound to its historical source and rejects the changed source.
+
+Recheck the new supplemental assessment while evidence is within the
+governing freshness window.
+
+```sh
+python -B ops/go-campaign/evaluate_current_supplemental.py --directory docs/go-current-evidence/run-51052350250 --output NEW_REPORT.json
+```
+
+The committed assessment files are dated snapshots. After expiry, collect a
+new authorized hosted receipt and repeat the disposable focused validation.
+Do not edit the sealed baseline. The hosted artifact and evidence metadata
+contain no retained historical bundles.
+
+## Authorized evidence validation
+
+The commands below validate already collected evidence. Replace placeholders
+with independently supplied values in the controlled operator environment.
+They do not authorize collection or execute a workload.
+
+```sh
+python -B ops/release-dependencies/target_capacity.py plan
+python -B ops/release-dependencies/target_capacity.py verify NEW_PRIVATE_DIRECTORY --sha256 INDEPENDENT_MANIFEST_SHA256 --policy TRUST_POLICY_JSON --policy-sha256 INDEPENDENT_POLICY_SHA256
+python -B ops/readiness/evaluate_resource_limits.py --manifest TARGET_MANIFEST --limits APPROVED_LIMITS --trust-policy TRUST_POLICY --trust-sha256 INDEPENDENT_TRUST_SHA256 --target-attestation TARGET_ATTESTATION --limit-attestation LIMIT_ATTESTATION
+```
+
+The target runner has no enabled execution command. A separate approved
+execution boundary, representative environment, authenticated operator,
+workload approval and independent evidence custody are prerequisites. Paper
+requires separate permission. Preserve failed and incomplete attempts.
+
+For security and recovery, use the existing validators after the authorized
+operator has collected evidence.
+
+```powershell
+pwsh -NoProfile -File ops/closure/Test-SecurityHandoff.ps1 -Directory EVIDENCE_DIRECTORY -ExpectedEnvironmentId APPROVED_ENVIRONMENT_ID
+pwsh -NoProfile -File ops/recovery/Test-RecoveryEvidence.ps1 -ManifestPath RECOVERY_MANIFEST
+```
+
+Review the governing [target collection plan](V1_TARGET_EVIDENCE_COLLECTION_PLAN.md)
+and [security handoff](closure/SECURITY_TARGET_HANDOFF.md) for the exact
+attribution, freshness and evidence contract. Recovery objectives, retention,
+DNS and TLS, ingress, secret custody, incident ownership and release approval
+must be supplied by the accountable parties. Manual accessibility and visual
+dispositions require the actual reviewers.

@@ -24,12 +24,12 @@ AUDIT = DIRECTORY + '/historical-audit.json'
 RECEIPT = 'docs/current-source-closure/ci-regression.json'
 
 
-def validate_inventory(root, report, audit, identity, now, max_age):
+def validate_inventory(root, report, audit, identity, now, max_age, *, audit_path=AUDIT):
     if (report.get('schemaVersion') != 1 or report.get('scope') != 'local-disposable-rehydrated' or
             report.get('cleanupVerified') is not True or
             report.get('sourceIdentityBeforeRun') != identity or report.get('sourceIdentityAfterRun') != identity or
             committed_identities(root, report['sourceCommit'])[0] != identity or
-            report.get('historicalAuditSha256') != sha(root / AUDIT)):
+            report.get('historicalAuditSha256') != sha(root / audit_path)):
         raise ValueError('Focused source, cleanup or audit binding mismatch')
     start, end = timestamp(report['startUtc']), timestamp(report['endUtc'])
     if not start <= end <= now or (now - end).total_seconds() > max_age:

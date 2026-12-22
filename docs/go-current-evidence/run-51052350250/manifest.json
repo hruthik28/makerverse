@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "scope": "current-local-verification",
+  "files": {
+    "ci-regression.json": "73e0941e92743d11c1534534d3c122daf3b511dac569c0a1973b0a11a595ce92",
+    "evidence.json": "8f21e70efbcef4b1c5ecd0d13007fa979cf047ed8b1df82c0da4dfeea04d6826",
+    "audit.json": "22b3750853560a4745b6ed8fa37e5be0d34b4087df96cd6e4f6b20112948ee2c",
+    "focused.json": "1eb12f895acf6056e4eb223fa96a3ac8e0be7dc91eaede1852aab93a06eb5c2a",
+    "verification.json": "9d35630cf2f5bea7039cdab44231c52852916cbd681e70e899ba2c1409f90dd2"
+  }
+}

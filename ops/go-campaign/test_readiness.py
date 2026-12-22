@@ -2,6 +2,7 @@
 import importlib.util
 from pathlib import Path
 import unittest
+from unittest.mock import patch
 
 SPEC = importlib.util.spec_from_file_location('go_readiness', Path(__file__).with_name('readiness.py'))
 MODULE = importlib.util.module_from_spec(SPEC)
@@ -16,7 +17,12 @@ class ReadinessTests(unittest.TestCase):
         self.assertEqual(report['productionDecision'], 'NO_GO')
         self.assertTrue(all(g['closureTest'] and g['environment'] for g in report['gates']))
 
-    def test_external_gates_are_not_promoted_without_attestation(self):
+    def test_checkout_rejects_uncommitted_changes(self):
+        with patch.object(MODULE.subprocess, 'check_output', return_value=b' M source'):
+            with self.assertRaisesRegex(ValueError, 'clean checkout'):
+                MODULE.verify_checkout(MODULE.ROOT)
+
+
         report = MODULE.inventory()
         for gate in report['gates']:
             if gate['kind'] in ('target', 'owner', 'authorization', 'resource-policy'):

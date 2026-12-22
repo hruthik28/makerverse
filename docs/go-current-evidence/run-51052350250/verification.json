@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "scope": "hosted-disposable-ci",
+  "sourceCommit": "a856251479613f90a942b8f6711589f293b16f79",
+  "runId": "51052350250",
+  "runAttempt": 1,
+  "conclusion": "success",
+  "receiptSha256": "73e0941e92743d11c1534534d3c122daf3b511dac569c0a1973b0a11a595ce92",
+  "jobs": [
+    {
+      "name": "dependencies",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Review pull request dependencies",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "packaged",
+      "conclusion": "success",
+      "steps": []
+    },
+    {
+      "name": "backend",
+      "conclusion": "success",
+      "steps": []
+    },
+    {
+      "name": "scoped-verification",
+      "conclusion": "success",
+      "steps": []
+    },
+    {
+      "name": "frontend",
+      "conclusion": "success",
+      "steps": []
+    }
+  ],
+  "security": {
+    "image-security-evidence": {
+      "artifactId": 17545092243,
+      "archiveSha256": "sha256:66cf289c69262410d830976009f6e74429d775adfbe2834526e5a2306a04e18e",
+      "status": "PASSED",
+      "findings": 0,
+      "scanner": "Trivy"
+    },
+    "dependency-security-evidence": {
+      "artifactId": 17544058944,
+      "archiveSha256": "sha256:fa08e9235bf227338623bfd3da87dc22ce19e6b032d2285357bb309638663f8d",
+      "status": "PASSED",
+      "findings": 0,
+      "scanner": "OSV querybatch"
+    }
+  }
+}
