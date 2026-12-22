@@ -72,6 +72,16 @@ jobs:
           test "$cached" = "$repeated"
           printf 'Repeated cached filesystem/config fingerprint %s\n' "$cached"
       - run: bash ops/ci/scan-image.sh makerverse:ci
+        env:
+          MAKERVERSE_IMAGE_EVIDENCE: ${{ runner.temp }}/makerverse-image-evidence/image.json
+      - name: Upload sanitized image security evidence
+        if: always()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: image-security-evidence
+          path: ${{ runner.temp }}/makerverse-image-evidence/image.json
+          retention-days: 7
+          if-no-files-found: warn
   dependencies:
     runs-on: ubuntu-latest
     steps:
@@ -85,8 +95,19 @@ jobs:
       - run: mvn -B -C org.apache.maven.plugins:maven-dependency-plugin:3.11.0:list -DincludeScope=test -DoutputFile=target/ci-dependencies.txt
         working-directory: backend
       - run: python3 ops/ci/scan-dependencies.py
+        env:
+          MAKERVERSE_DEPENDENCY_EVIDENCE: ${{ runner.temp }}/makerverse-dependency-evidence/dependencies.json
+      - name: Upload sanitized dependency security evidence
+        if: always()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: dependency-security-evidence
+          path: ${{ runner.temp }}/makerverse-dependency-evidence/dependencies.json
+          retention-days: 7
+          if-no-files-found: warn
       - run: python3 ops/ci/test-workflow-policy.py
       - run: python3 ops/ci/test_dependency_scan.py
+      - run: python3 -B ops/ci/test_security_evidence.py
       - run: python3 ops/ci/test_environment_policy.py
       - run: python3 -B -m unittest discover -s ops/ci -p test_audit_paper_git_objects.py
       - run: python3 -B -m unittest discover -s ops/ci -p test_disposable_environment.py

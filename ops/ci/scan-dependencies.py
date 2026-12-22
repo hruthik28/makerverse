@@ -1,5 +1,6 @@
 """Check all locked npm and resolved Maven packages against OSV locally orchestrated."""
 import json
+import os
 from pathlib import Path
 import re
 import sys
@@ -69,6 +70,9 @@ def main():
     print("OSV checked", len(packages), "unique npm and Maven coordinates.")
     for (ecosystem, name, version), advisory in findings:
         print(ecosystem, name, version, advisory)
+    if destination := os.environ.get("MAKERVERSE_DEPENDENCY_EVIDENCE"):
+        from security_evidence import dependency_report
+        dependency_report(destination, len(packages), findings, "FAILED" if findings else "PASSED")
     if findings:
         raise SystemExit("Known advisories require review and remediation.")
     print("No matching advisories returned by OSV at scan time.")

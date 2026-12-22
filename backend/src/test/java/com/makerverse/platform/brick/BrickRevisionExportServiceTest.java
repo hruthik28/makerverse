@@ -12,6 +12,9 @@ import java.util.UUID;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -20,6 +23,151 @@ class BrickRevisionExportServiceTest {
     private static final UUID PROJECT = UUID.fromString("60000000-0000-4000-8000-000000000001");
     private static final UUID REVISION = UUID.fromString("60000000-0000-4000-8000-000000000002");
     private static final String DIGEST = java.util.HexFormat.of().formatHex(RELEASE.contentSha256());
+
+    @Test
+    void completedResultsCanBeReusedWhileBothWorkersAreStillInAfterExecute() throws Exception {
+        verifyHandoffBoundary(false);
+    }
+
+    @Test
+    void shutdownCancelsAdmittedWorkWaitingForWorkerHandoff() throws Exception {
+        verifyHandoffBoundary(true);
+    }
+
+    @Test
+    void directHandoffRejectsAfterBothResultsArePublishedBeforeWorkersAreAvailable() throws Exception {
+        var started = new CountDownLatch(2);
+        var complete = new CountDownLatch(1);
+        var transitioning = new CountDownLatch(2);
+        var resume = new CountDownLatch(1);
+        var executor = new ThreadPoolExecutor(2, 2, 0, TimeUnit.MILLISECONDS,
+                new java.util.concurrent.SynchronousQueue<>()) {
+            @Override protected void afterExecute(Runnable task, Throwable failure) {
+                transitioning.countDown();
+                try { resume.await(); }
+                catch (InterruptedException interrupted) { Thread.currentThread().interrupt(); }
+            }
+        };
+        try {
+            java.util.concurrent.Callable<Integer> work = () -> {
+                started.countDown();
+                complete.await();
+                return 1;
+            };
+            var first = executor.submit(work);
+            var second = executor.submit(work);
+            assertTrue(started.await(2, TimeUnit.SECONDS));
+            complete.countDown();
+            assertEquals(1, first.get(2, TimeUnit.SECONDS));
+            assertEquals(1, second.get(2, TimeUnit.SECONDS));
+            assertTrue(transitioning.await(2, TimeUnit.SECONDS));
+            assertThrows(java.util.concurrent.RejectedExecutionException.class, () -> executor.submit(work));
+        } finally {
+            complete.countDown();
+            resume.countDown();
+            executor.shutdownNow();
+        }
+        assertTrue(executor.awaitTermination(2, TimeUnit.SECONDS));
+    }
+
+    private void verifyHandoffBoundary(boolean shutdown) throws Exception {
+        var entered = new CountDownLatch(2);
+        var finish = new CountDownLatch(1);
+        var transitioning = new CountDownLatch(2);
+        var resumeWorkers = new CountDownLatch(1);
+        var queued = new CountDownLatch(1);
+        var submissions = new AtomicInteger();
+        var configured = BrickRevisionExportService.newExecutor(2);
+        var handoffQueue = configured.getQueue();
+        configured.shutdown();
+        var executor = new ThreadPoolExecutor(2, 2, 0, TimeUnit.MILLISECONDS, handoffQueue) {
+            @Override public void execute(Runnable task) {
+                super.execute(task);
+                if (submissions.incrementAndGet() == 3) queued.countDown();
+            }
+            @Override protected void afterExecute(Runnable task, Throwable failure) {
+                transitioning.countDown();
+                try { resumeWorkers.await(); }
+                catch (InterruptedException interrupted) { Thread.currentThread().interrupt(); }
+            }
+        };
+        var service = new BrickRevisionExportService((id, version) -> {
+            entered.countDown();
+            try { finish.await(); }
+            catch (InterruptedException interrupted) {
+                Thread.currentThread().interrupt();
+                throw new BrickExportTimeoutException();
+            }
+            return RELEASE;
+        }, 10_000_000, 10, 2, executor);
+        try (var callers = Executors.newFixedThreadPool(3)) {
+            var saved = saved(design("handoff", List.of(placement("a", 0))));
+            try {
+                var first = callers.submit(() -> service.generate(saved, BrickRevisionExportService.Format.CSV));
+                var second = callers.submit(() -> service.generate(saved, BrickRevisionExportService.Format.CSV));
+                assertTrue(entered.await(2, TimeUnit.SECONDS));
+                finish.countDown();
+                assertArrayEquals(first.get(2, TimeUnit.SECONDS).bytes(), second.get(2, TimeUnit.SECONDS).bytes());
+                assertTrue(transitioning.await(2, TimeUnit.SECONDS), "both workers must still be transitioning");
+                var third = callers.submit(() -> service.generate(saved, BrickRevisionExportService.Format.CSV));
+                assertTrue(queued.await(2, TimeUnit.SECONDS), "the next admission must reach the bounded queue");
+                if (shutdown) {
+                    service.stop();
+                    var error = assertThrows(java.util.concurrent.ExecutionException.class,
+                            () -> third.get(2, TimeUnit.SECONDS));
+                    assertInstanceOf(BrickExportTimeoutException.class, error.getCause());
+                } else {
+                    resumeWorkers.countDown();
+                    assertArrayEquals(first.get().bytes(), third.get(2, TimeUnit.SECONDS).bytes());
+                }
+            } finally {
+                finish.countDown();
+                resumeWorkers.countDown();
+                service.stop();
+            }
+        }
+        assertTrue(executor.awaitTermination(2, TimeUnit.SECONDS));
+        assertEquals(0, service.lifecycle().callers());
+        assertTrue(executor.getQueue().isEmpty());
+    }
+
+    @Test
+    void timedOutUncooperativeWorkerRetainsAdmissionUntilItExits() throws Exception {
+        var entered = new CountDownLatch(1);
+        var release = new CountDownLatch(1);
+        var exited = new CountDownLatch(1);
+        var calls = new AtomicInteger();
+        var executor = new ThreadPoolExecutor(1, 1, 0, TimeUnit.MILLISECONDS, new ArrayBlockingQueue<>(1)) {
+            @Override protected void afterExecute(Runnable task, Throwable failure) { exited.countDown(); }
+        };
+        var service = new BrickRevisionExportService((id, version) -> {
+            if (calls.incrementAndGet() == 1) {
+                entered.countDown();
+                boolean done = false;
+                while (!done) {
+                    try { release.await(); done = true; }
+                    catch (InterruptedException ignored) { /* model an uncooperative dependency */ }
+                }
+            }
+            return RELEASE;
+        }, 10_000_000, 1, 1, executor);
+        try (var callers = Executors.newSingleThreadExecutor()) {
+            var saved = saved(design("timeout", List.of(placement("a", 0))));
+            try {
+                var first = callers.submit(() -> assertThrows(BrickExportTimeoutException.class,
+                        () -> service.generate(saved, BrickRevisionExportService.Format.CSV)));
+                assertTrue(entered.await(2, TimeUnit.SECONDS));
+                assertNotNull(first.get(3, TimeUnit.SECONDS));
+                assertThrows(BrickExportCapacityException.class,
+                        () -> service.generate(saved, BrickRevisionExportService.Format.CSV));
+                release.countDown();
+                assertTrue(exited.await(2, TimeUnit.SECONDS));
+                assertTrue(service.generate(saved, BrickRevisionExportService.Format.CSV).bytes().length > 0);
+            } finally { release.countDown(); service.stop(); }
+        }
+        assertTrue(executor.awaitTermination(2, TimeUnit.SECONDS));
+        assertEquals(0, service.lifecycle().callers());
+    }
 
     @Test
     void bothFormatsAreDeterministicAndCarryTheExactSavedIdentity() {
