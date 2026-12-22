@@ -17,6 +17,8 @@ also records the unresolved historical link targets.
 
 The earlier blocker assessment below preserves the prior campaign context.
 
+## Previous campaign assessment
+
 **Decision remains NO_GO.** The [gate inventory](readiness-campaign/readiness.json) records the evaluator result and its precise criteria. The [existing blocker register](PRODUCTION_BLOCKERS.md) and [target collection plan](V1_TARGET_EVIDENCE_COLLECTION_PLAN.md) remain authoritative for formal decisions.
 
 | Gate | Minimum closure evidence |

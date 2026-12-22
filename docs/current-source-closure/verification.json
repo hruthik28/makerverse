@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "scope": "hosted-disposable-ci",
+  "sourceCommit": "53268e80ce0d8ed81b9e39c29efdd773ff611b1e",
+  "runId": "50989484468",
+  "runAttempt": 2,
+  "conclusion": "success",
+  "jobs": [
+    {
+      "name": "backend",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run mvn -B -C verify",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify security tests with parallel execution enabled",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run mvn -B -C dependency:tree",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "dependencies",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run mvn -B -C org.apache.maven.plugins:maven-dependency-plugin:3.11.0:list -DincludeScope=test -DoutputFile=target/ci-dependencies.txt",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python3 ops/ci/scan-dependencies.py",
+          "conclusion": "success"
+        },
+        {
+          "name": "Upload sanitized dependency security evidence",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python3 ops/ci/test-workflow-policy.py",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python3 ops/ci/test_dependency_scan.py",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python3 -B ops/ci/test_security_evidence.py",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python3 -B ops/ci/test_candidate_evidence.py",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python3 ops/ci/test_environment_policy.py",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python3 -B -m unittest discover -s ops/ci -p test_audit_paper_git_objects.py",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python3 -B -m unittest discover -s ops/ci -p test_disposable_environment.py",
+          "conclusion": "success"
+        },
+        {
+          "name": "Lint workflows",
+          "conclusion": "success"
+        },
+        {
+          "name": "Review pull request dependencies",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "frontend",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run test:unit",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run build",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm audit --audit-level=high",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npx playwright install --with-deps chromium",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify isolated prototype accessibility and visual routes",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "packaged",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npx playwright install --with-deps chromium",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python3 ops/ci/verify-database.py",
+          "conclusion": "success"
+        },
+        {
+          "name": "Upload sanitized current-source regression receipt",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build clean and cached images",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run bash ops/ci/scan-image.sh makerverse:ci",
+          "conclusion": "success"
+        },
+        {
+          "name": "Upload sanitized image security evidence",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "scoped-verification",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test scoped verification",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test current-source evidence validation",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify published campaign records",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test OD-07 offline structural verification",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test OD-07 boundary design models",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test OD-07 authorization and evidence protocol model",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify clean checkout and historical provenance status",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "security": {
+    "image-security-evidence": {
+      "artifactId": 17519066050,
+      "archiveSha256": "sha256:e709769cd109afc6ecac7e38d6c85f00ad9cf08ffc20ebd45c9b2364b1dd9b50",
+      "status": "PASSED",
+      "findings": 0,
+      "componentCount": 212,
+      "scanner": "Trivy",
+      "scannerVersion": "0.69.3",
+      "sbomSha256": "cd00b031855c1df2077fdcc478516bfbe27be203cded853ced7d548dd55ea421",
+      "runtimeJarConsistency": "PASSED",
+      "tomcatComponents": 3
+    },
+    "dependency-security-evidence": {
+      "artifactId": 17517683529,
+      "archiveSha256": "sha256:735893ad23eecd4c17923df8296675b64d5541f89015718337f0db97c10e64fc",
+      "status": "PASSED",
+      "findings": 0,
+      "coordinates": 199,
+      "scanner": "OSV querybatch"
+    }
+  },
+  "regressionArtifact": {
+    "id": 17519255089,
+    "archiveSha256": "sha256:cfda58af49bc0184ddc54a883005e99ec9ff0fc84f1f07771dec01af446cade0"
+  },
+  "limitations": [
+    "Initial dependencies attempt encountered Maven Central HTTP 429. The failed job passed on retry.",
+    "Hosted disposable evidence does not establish target acceptance."
+  ]
+}

@@ -21,7 +21,7 @@ Paper runtime and release remain separately unauthorized. Disposable checks
 cannot establish target capacity, operational key custody, recovery objectives,
 manual accessibility acceptance or accountable owner decisions.
 
-## Current campaign disposition
+## Previous campaign disposition
 
 **NO_GO.** The [machine-readable gate matrix](readiness-campaign/readiness.json) records each criterion, evidence identity, evaluator result and remaining dependency. The [verification record](readiness-campaign/verification.json) distinguishes local checks from hosted and target evidence. The [release blockers](RELEASE_BLOCKERS.md) identify the minimum external closure requirements.
 

@@ -1,0 +1,345 @@
+{
+  "schemaVersion": 1,
+  "records": [
+    {
+      "id": "local-paper-four-families-dimensions-and-topology",
+      "gate": "paper-four-families-dimensions-and-topology",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-22T06:29:05.852734+00:00",
+      "sourceIdentity": "source-set-sha256:1f623b7c9713da3f69c877bb7b51388a80caf8de7529e21213eb1b205993f986",
+      "commit": "53268e80ce0d8ed81b9e39c29efdd773ff611b1e",
+      "ciRegression": "docs/current-source-closure/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/current-source-closure/ci-regression.json",
+          "sha256": "420e54f6588b2203f521807a19d7c29a4318ad76023ba63f420e8f244ae48d88"
+        }
+      ]
+    },
+    {
+      "id": "local-paper-cuts-folds-labels-and-instructions",
+      "gate": "paper-cuts-folds-labels-and-instructions",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-22T06:29:05.852734+00:00",
+      "sourceIdentity": "source-set-sha256:1f623b7c9713da3f69c877bb7b51388a80caf8de7529e21213eb1b205993f986",
+      "commit": "53268e80ce0d8ed81b9e39c29efdd773ff611b1e",
+      "ciRegression": "docs/current-source-closure/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/current-source-closure/ci-regression.json",
+          "sha256": "420e54f6588b2203f521807a19d7c29a4318ad76023ba63f420e8f244ae48d88"
+        }
+      ]
+    },
+    {
+      "id": "local-paper-sheet-fit-and-estimates",
+      "gate": "paper-sheet-fit-and-estimates",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-22T06:29:05.852734+00:00",
+      "sourceIdentity": "source-set-sha256:1f623b7c9713da3f69c877bb7b51388a80caf8de7529e21213eb1b205993f986",
+      "commit": "53268e80ce0d8ed81b9e39c29efdd773ff611b1e",
+      "ciRegression": "docs/current-source-closure/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/current-source-closure/ci-regression.json",
+          "sha256": "420e54f6588b2203f521807a19d7c29a4318ad76023ba63f420e8f244ae48d88"
+        }
+      ]
+    },
+    {
+      "id": "local-paper-pdf-and-svg-zip",
+      "gate": "paper-pdf-and-svg-zip",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-22T06:29:05.852734+00:00",
+      "sourceIdentity": "source-set-sha256:1f623b7c9713da3f69c877bb7b51388a80caf8de7529e21213eb1b205993f986",
+      "commit": "53268e80ce0d8ed81b9e39c29efdd773ff611b1e",
+      "ciRegression": "docs/current-source-closure/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/current-source-closure/ci-regression.json",
+          "sha256": "420e54f6588b2203f521807a19d7c29a4318ad76023ba63f420e8f244ae48d88"
+        }
+      ]
+    },
+    {
+      "id": "local-paper-save-and-canonical-identity",
+      "gate": "paper-save-and-canonical-identity",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-22T06:29:05.852734+00:00",
+      "sourceIdentity": "source-set-sha256:1f623b7c9713da3f69c877bb7b51388a80caf8de7529e21213eb1b205993f986",
+      "commit": "53268e80ce0d8ed81b9e39c29efdd773ff611b1e",
+      "ciRegression": "docs/current-source-closure/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/current-source-closure/ci-regression.json",
+          "sha256": "420e54f6588b2203f521807a19d7c29a4318ad76023ba63f420e8f244ae48d88"
+        }
+      ]
+    },
+    {
+      "id": "local-paper-persistence-and-security",
+      "gate": "paper-persistence-and-security",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-22T06:29:05.852734+00:00",
+      "sourceIdentity": "source-set-sha256:1f623b7c9713da3f69c877bb7b51388a80caf8de7529e21213eb1b205993f986",
+      "commit": "53268e80ce0d8ed81b9e39c29efdd773ff611b1e",
+      "ciRegression": "docs/current-source-closure/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/current-source-closure/ci-regression.json",
+          "sha256": "420e54f6588b2203f521807a19d7c29a4318ad76023ba63f420e8f244ae48d88"
+        }
+      ]
+    },
+    {
+      "id": "local-book-sizes-page-counts-and-signatures",
+      "gate": "book-sizes-page-counts-and-signatures",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-22T06:29:05.852734+00:00",
+      "sourceIdentity": "source-set-sha256:1f623b7c9713da3f69c877bb7b51388a80caf8de7529e21213eb1b205993f986",
+      "commit": "53268e80ce0d8ed81b9e39c29efdd773ff611b1e",
+      "ciRegression": "docs/current-source-closure/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/current-source-closure/ci-regression.json",
+          "sha256": "420e54f6588b2203f521807a19d7c29a4318ad76023ba63f420e8f244ae48d88"
+        }
+      ]
+    },
+    {
+      "id": "local-book-binding-cover-and-fit",
+      "gate": "book-binding-cover-and-fit",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-22T06:29:05.852734+00:00",
+      "sourceIdentity": "source-set-sha256:1f623b7c9713da3f69c877bb7b51388a80caf8de7529e21213eb1b205993f986",
+      "commit": "53268e80ce0d8ed81b9e39c29efdd773ff611b1e",
+      "ciRegression": "docs/current-source-closure/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/current-source-closure/ci-regression.json",
+          "sha256": "420e54f6588b2203f521807a19d7c29a4318ad76023ba63f420e8f244ae48d88"
+        }
+      ]
+    },
+    {
+      "id": "local-book-saved-revision-and-exports",
+      "gate": "book-saved-revision-and-exports",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-22T06:29:05.852734+00:00",
+      "sourceIdentity": "source-set-sha256:1f623b7c9713da3f69c877bb7b51388a80caf8de7529e21213eb1b205993f986",
+      "commit": "53268e80ce0d8ed81b9e39c29efdd773ff611b1e",
+      "ciRegression": "docs/current-source-closure/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/current-source-closure/ci-regression.json",
+          "sha256": "420e54f6588b2203f521807a19d7c29a4318ad76023ba63f420e8f244ae48d88"
+        }
+      ]
+    },
+    {
+      "id": "local-brick-catalogue-placements-and-connection-rules",
+      "gate": "brick-catalogue-placements-and-connection-rules",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-22T06:29:05.852734+00:00",
+      "sourceIdentity": "source-set-sha256:1f623b7c9713da3f69c877bb7b51388a80caf8de7529e21213eb1b205993f986",
+      "commit": "53268e80ce0d8ed81b9e39c29efdd773ff611b1e",
+      "ciRegression": "docs/current-source-closure/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/current-source-closure/ci-regression.json",
+          "sha256": "420e54f6588b2203f521807a19d7c29a4318ad76023ba63f420e8f244ae48d88"
+        }
+      ]
+    },
+    {
+      "id": "local-brick-inventory-instructions-and-preview",
+      "gate": "brick-inventory-instructions-and-preview",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-22T06:29:05.852734+00:00",
+      "sourceIdentity": "source-set-sha256:1f623b7c9713da3f69c877bb7b51388a80caf8de7529e21213eb1b205993f986",
+      "commit": "53268e80ce0d8ed81b9e39c29efdd773ff611b1e",
+      "ciRegression": "docs/current-source-closure/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/current-source-closure/ci-regression.json",
+          "sha256": "420e54f6588b2203f521807a19d7c29a4318ad76023ba63f420e8f244ae48d88"
+        }
+      ]
+    },
+    {
+      "id": "local-brick-saved-identity-history-and-exports",
+      "gate": "brick-saved-identity-history-and-exports",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-22T06:29:05.852734+00:00",
+      "sourceIdentity": "source-set-sha256:1f623b7c9713da3f69c877bb7b51388a80caf8de7529e21213eb1b205993f986",
+      "commit": "53268e80ce0d8ed81b9e39c29efdd773ff611b1e",
+      "ciRegression": "docs/current-source-closure/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/current-source-closure/ci-regression.json",
+          "sha256": "420e54f6588b2203f521807a19d7c29a4318ad76023ba63f420e8f244ae48d88"
+        }
+      ]
+    },
+    {
+      "id": "local-registration-verification-and-reset",
+      "gate": "registration-verification-and-reset",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-22T06:29:05.852734+00:00",
+      "sourceIdentity": "source-set-sha256:1f623b7c9713da3f69c877bb7b51388a80caf8de7529e21213eb1b205993f986",
+      "commit": "53268e80ce0d8ed81b9e39c29efdd773ff611b1e",
+      "ciRegression": "docs/current-source-closure/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/current-source-closure/ci-regression.json",
+          "sha256": "420e54f6588b2203f521807a19d7c29a4318ad76023ba63f420e8f244ae48d88"
+        }
+      ]
+    },
+    {
+      "id": "local-password-csrf-and-authorization",
+      "gate": "password-csrf-and-authorization",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-22T06:29:05.852734+00:00",
+      "sourceIdentity": "source-set-sha256:1f623b7c9713da3f69c877bb7b51388a80caf8de7529e21213eb1b205993f986",
+      "commit": "53268e80ce0d8ed81b9e39c29efdd773ff611b1e",
+      "ciRegression": "docs/current-source-closure/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/current-source-closure/ci-regression.json",
+          "sha256": "420e54f6588b2203f521807a19d7c29a4318ad76023ba63f420e8f244ae48d88"
+        }
+      ]
+    },
+    {
+      "id": "local-cursor-and-key-lifecycle",
+      "gate": "cursor-and-key-lifecycle",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-22T06:29:05.852734+00:00",
+      "sourceIdentity": "source-set-sha256:1f623b7c9713da3f69c877bb7b51388a80caf8de7529e21213eb1b205993f986",
+      "commit": "53268e80ce0d8ed81b9e39c29efdd773ff611b1e",
+      "ciRegression": "docs/current-source-closure/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/current-source-closure/ci-regression.json",
+          "sha256": "420e54f6588b2203f521807a19d7c29a4318ad76023ba63f420e8f244ae48d88"
+        }
+      ]
+    },
+    {
+      "id": "local-proxy-trust-and-secret-redaction",
+      "gate": "proxy-trust-and-secret-redaction",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-22T06:29:05.852734+00:00",
+      "sourceIdentity": "source-set-sha256:1f623b7c9713da3f69c877bb7b51388a80caf8de7529e21213eb1b205993f986",
+      "commit": "53268e80ce0d8ed81b9e39c29efdd773ff611b1e",
+      "ciRegression": "docs/current-source-closure/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/current-source-closure/ci-regression.json",
+          "sha256": "420e54f6588b2203f521807a19d7c29a4318ad76023ba63f420e8f244ae48d88"
+        }
+      ]
+    },
+    {
+      "id": "local-project-revisions-and-recovery",
+      "gate": "project-revisions-and-recovery",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-22T06:29:05.852734+00:00",
+      "sourceIdentity": "source-set-sha256:1f623b7c9713da3f69c877bb7b51388a80caf8de7529e21213eb1b205993f986",
+      "commit": "53268e80ce0d8ed81b9e39c29efdd773ff611b1e",
+      "ciRegression": "docs/current-source-closure/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/current-source-closure/ci-regression.json",
+          "sha256": "420e54f6588b2203f521807a19d7c29a4318ad76023ba63f420e8f244ae48d88"
+        }
+      ]
+    },
+    {
+      "id": "local-schema-and-recovery",
+      "gate": "schema-and-recovery",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-22T06:29:05.852734+00:00",
+      "sourceIdentity": "source-set-sha256:1f623b7c9713da3f69c877bb7b51388a80caf8de7529e21213eb1b205993f986",
+      "commit": "53268e80ce0d8ed81b9e39c29efdd773ff611b1e",
+      "ciRegression": "docs/current-source-closure/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/current-source-closure/ci-regression.json",
+          "sha256": "420e54f6588b2203f521807a19d7c29a4318ad76023ba63f420e8f244ae48d88"
+        }
+      ]
+    },
+    {
+      "id": "local-responsive-and-accessible-workflows",
+      "gate": "responsive-and-accessible-workflows",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-22T06:29:05.852734+00:00",
+      "sourceIdentity": "source-set-sha256:1f623b7c9713da3f69c877bb7b51388a80caf8de7529e21213eb1b205993f986",
+      "commit": "53268e80ce0d8ed81b9e39c29efdd773ff611b1e",
+      "ciRegression": "docs/current-source-closure/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/current-source-closure/ci-regression.json",
+          "sha256": "420e54f6588b2203f521807a19d7c29a4318ad76023ba63f420e8f244ae48d88"
+        }
+      ]
+    },
+    {
+      "id": "local-limits-and-load",
+      "gate": "limits-and-load",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-22T06:29:05.852734+00:00",
+      "sourceIdentity": "source-set-sha256:1f623b7c9713da3f69c877bb7b51388a80caf8de7529e21213eb1b205993f986",
+      "commit": "53268e80ce0d8ed81b9e39c29efdd773ff611b1e",
+      "ciRegression": "docs/current-source-closure/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/current-source-closure/ci-regression.json",
+          "sha256": "420e54f6588b2203f521807a19d7c29a4318ad76023ba63f420e8f244ae48d88"
+        }
+      ]
+    }
+  ]
+}
