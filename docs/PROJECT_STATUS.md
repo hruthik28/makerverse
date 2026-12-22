@@ -689,3 +689,12 @@ The [collection runbook](OD_07_TARGET_CAPACITY_RUNBOOK.md) and offline planning 
 The [proposed architecture](OD_07_EXECUTION_BOUNDARY.md) and [synthetic validation plan](OD_07_ADVERSARIAL_VALIDATION.md) describe the controls and independent evidence required before any future execution. The local models do not establish operational security. Target execution remains disabled, OD-07 BLOCKED, WP12 NOT ACCEPTED and production NO_GO.
 
 The [protocol review](OD_07_AUTHORIZATION_EVIDENCE_REVIEW.md) specifies the proposed transaction, fencing, recovery and receipt rules. Its offline simulation does not satisfy the outstanding operational proof obligations. Gate dispositions remain unchanged.
+
+## Residual evidence reconciliation
+
+The [residual report](RESIDUAL_GATE_EXHAUSTION.md) records the seven retained
+historical targets, the complete rehydrated local inventory and remaining gates.
+The [supplemental evaluation](residual-closure/readiness.json) records local
+integrity for the rehydrated scope. The original clean-checkout evaluation and
+historical custody limitations remain unchanged. Production remains NO_GO,
+OD-07 BLOCKED, WP12 NOT ACCEPTED and target execution DISABLED.

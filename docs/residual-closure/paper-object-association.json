@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "expectedSha256": "3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+  "originalPath": "backend/src/test/java/com/makerverse/platform/projects/PaperProjectPersistencePostgresIntegrationTest.java",
+  "matchingBlobCount": 1,
+  "matchingLocalTreeReferences": 1,
+  "commitsContainingBlob": [],
+  "executionCustodyEstablished": false,
+  "localCommitAvailabilityEstablished": false,
+  "hostedAvailabilityEstablished": false
+}

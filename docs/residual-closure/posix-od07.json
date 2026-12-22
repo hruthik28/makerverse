@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "scope": "local-posix-offline-od07",
+  "sourceCommit": "5f173fea349191b7ccc5d7578d93fc3bb5756d1e",
+  "startUtc": "2026-12-22T08:34:37.222128+00:00",
+  "endUtc": "2026-12-22T08:34:55.196834+00:00",
+  "passed": 44,
+  "exitCode": 0,
+  "skipped": 0,
+  "cleanupVerified": true,
+  "outputSha256": "84b7df80bc41270aae046222b959d8b140674fb3172779c1a24bd86553cdf4e5"
+}

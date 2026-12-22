@@ -1,0 +1,15 @@
+{
+  "expectedSourceSha256": "3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+  "gateAccepted": false,
+  "manifestSha256": "8ae7e1c5a8030629289f465a83e1534fdc190b97deec17f5647bca7873f8208c",
+  "matchingBlobCount": 1,
+  "objectCounts": {
+    "blob": 5528,
+    "commit": 76,
+    "tree": 2809
+  },
+  "observedUtc": "2026-12-22T08:22:37.567054+00:00",
+  "originalExecutionCustodyEstablished": false,
+  "reachablePathCommits": [],
+  "registryMatchesManifest": false
+}

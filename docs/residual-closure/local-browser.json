@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "scope": "local-prototype-browser",
+  "sourceCommit": "5f173fea349191b7ccc5d7578d93fc3bb5756d1e",
+  "sourceIdentity": "source-set-sha256:1f623b7c9713da3f69c877bb7b51388a80caf8de7529e21213eb1b205993f986",
+  "startUtc": "2026-12-22T08:31:07.935499+00:00",
+  "endUtc": "2026-12-22T08:31:57.225197+00:00",
+  "passed": 7,
+  "skipped": 0,
+  "retried": 0,
+  "exitCode": 0,
+  "outputSha256": "85a3f95c65acc0b6ab781f6ccb08933257315d7530aaa92a61e8967080c32739",
+  "limitations": [
+    "Prototype visual and accessibility tests only",
+    "Authenticated journeys require disposable backend and database"
+  ],
+  "cleanupVerified": true
+}
