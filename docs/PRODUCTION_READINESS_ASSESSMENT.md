@@ -1,5 +1,26 @@
 # Production readiness assessment
 
+## Current-source closure
+
+**NO_GO.** The [current readiness matrix](current-source-closure/readiness.json)
+evaluates the source-bound disposable regression separately from historical
+records. The [integrity manifest](current-source-closure/manifest.json) binds
+the new evidence and this assessment. The previous campaign below remains a
+historical record.
+
+The current index can be evaluated with
+`python -B ops/readiness/evaluate.py --evidence ops/readiness/current-evidence.json --output <new-directory>`.
+The evaluator returns exit code 2 while release is blocked. Verify the package
+with `python -B ops/readiness/build_current_report.py`. The
+[focused inventory](current-source-closure/focused.json) retains its historical
+reference failures. The [provenance reconciliation](current-source-closure/provenance.json)
+records available Git bytes and the limits of historical custody.
+
+OD-07 remains BLOCKED, WP12 NOT ACCEPTED and target execution DISABLED.
+Paper runtime and release remain separately unauthorized. Disposable checks
+cannot establish target capacity, operational key custody, recovery objectives,
+manual accessibility acceptance or accountable owner decisions.
+
 ## Current campaign disposition
 
 **NO_GO.** The [machine-readable gate matrix](readiness-campaign/readiness.json) records each criterion, evidence identity, evaluator result and remaining dependency. The [verification record](readiness-campaign/verification.json) distinguishes local checks from hosted and target evidence. The [release blockers](RELEASE_BLOCKERS.md) identify the minimum external closure requirements.

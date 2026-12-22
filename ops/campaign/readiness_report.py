@@ -18,6 +18,12 @@ FILES = (
     "docs/readiness-campaign/visual-captures.json", "docs/readiness-campaign/dependency-security.json",
 )
 MANIFEST = "docs/readiness-campaign/manifest.json"
+HISTORICAL_COMMIT = "3f2ddb5e7bd0c00c529aaa648ea1ce0ae868f267"
+MUTABLE_DOCUMENTS = {
+    "docs/PRODUCTION_READINESS_ASSESSMENT.md",
+    "docs/RELEASE_BLOCKERS.md",
+    "docs/PROJECT_STATUS.md",
+}
 
 
 def digest(path):
@@ -73,8 +79,21 @@ def verify(root):
         raise ValueError("Unexpected manifest scope")
     for name in FILES:
         path = root / name
-        if path.is_symlink() or not path.resolve().is_relative_to(root.resolve()) or digest(path) != data["files"][name]:
+        if path.is_symlink() or not path.resolve().is_relative_to(root.resolve()):
             raise ValueError("Manifest mismatch: " + name)
+        if digest(path) != data["files"][name]:
+            # The campaign sealed these documents at the baseline. Verify their
+            # exact historical Git bytes when their current versions advance.
+            if name not in MUTABLE_DOCUMENTS:
+                raise ValueError("Manifest mismatch: " + name)
+            try:
+                historical = subprocess.check_output(
+                    ["git", "-C", str(root), "show", HISTORICAL_COMMIT + ":" + name],
+                    stderr=subprocess.DEVNULL)
+            except subprocess.CalledProcessError as error:
+                raise ValueError("Manifest mismatch: " + name) from error
+            if hashlib.sha256(historical).hexdigest() != data["files"][name]:
+                raise ValueError("Manifest mismatch: " + name)
     report = json.loads((root / "docs/readiness-campaign/readiness.json").read_bytes())
     registry = json.loads((root / "ops/readiness/requirements.json").read_bytes())
     if (report["productionDecision"] != "NO_GO" or

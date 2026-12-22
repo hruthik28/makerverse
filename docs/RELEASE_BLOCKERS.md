@@ -1,5 +1,22 @@
 # Release blockers
 
+## Current-source closure
+
+**NO_GO.** Consult the [current gate matrix](current-source-closure/readiness.json)
+for the disposition and closure path of all 43 gates. The source-bound local
+regression does not authorize release or any gated capability.
+
+Remaining requirements include representative authorized target capacity
+measurements and the OD-07 numerical decision, OD-PAPER-05 readiness and
+separate activation authorization, target cursor and security evidence,
+trusted clock and ingress evidence, WP14 target deployment and recovery,
+manual accessibility and physical-device review, hosting and operational
+ownership, original Paper execution custody, and explicit release
+authorization. The [focused inventory](current-source-closure/focused.json)
+also records the unresolved historical link targets.
+
+The earlier blocker assessment below preserves the prior campaign context.
+
 **Decision remains NO_GO.** The [gate inventory](readiness-campaign/readiness.json) records the evaluator result and its precise criteria. The [existing blocker register](PRODUCTION_BLOCKERS.md) and [target collection plan](V1_TARGET_EVIDENCE_COLLECTION_PLAN.md) remain authoritative for formal decisions.
 
 | Gate | Minimum closure evidence |

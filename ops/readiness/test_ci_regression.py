@@ -12,7 +12,7 @@ import datetime as dt
 class ReceiptTests(unittest.TestCase):
     def setUp(self):
         self.identity = 'source-set-sha256:' + 'a' * 64
-        cases = sorted(f'{ci.SPECS[i % len(ci.SPECS)]}:{i:040x}:default' for i in range(24))
+        cases = sorted(f'{ci.SPECS[i % len(ci.SPECS)]}:{0:020x}-{i:020x}:default' for i in range(24))
         self.record = dict(schemaVersion=1, repository='hruthik28/makerverse', runId='123',
                            sourceCommit='b' * 40, sourceIdentity=self.identity,
                            sourceIdentityAfterRun=self.identity, toolIdentity='c' * 64,

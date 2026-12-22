@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "scope": "local-disposable-focused",
+  "sourceCommit": "d74cd859239dee7112e2668e8b359440f25884c6",
+  "sourceIdentity": "source-set-sha256:1f623b7c9713da3f69c877bb7b51388a80caf8de7529e21213eb1b205993f986",
+  "startUtc": "2026-12-22T06:01:10.939403+00:00",
+  "endUtc": "2026-12-22T06:02:01.147588+00:00",
+  "exitCode": 1,
+  "checks": [
+    {
+      "directory": ".",
+      "check": "test_*.py",
+      "exitCode": 0,
+      "startUtc": "2026-12-22T06:01:11.028680+00:00",
+      "endUtc": "2026-12-22T06:01:11.230421+00:00",
+      "outputSha256": "13ea485c4f1bd4a8ed955a07f379544a2ff16d3c111b69f3bd183bf85eb746d7"
+    },
+    {
+      "directory": ".",
+      "check": "test_*.py",
+      "exitCode": 0,
+      "startUtc": "2026-12-22T06:01:11.230530+00:00",
+      "endUtc": "2026-12-22T06:01:11.565530+00:00",
+      "outputSha256": "96024184012b35e59983d87f2feef751313364acb5d667a42499aaedd16d607a"
+    },
+    {
+      "directory": ".",
+      "check": "test_*.py",
+      "exitCode": 0,
+      "startUtc": "2026-12-22T06:01:11.565670+00:00",
+      "endUtc": "2026-12-22T06:01:11.750744+00:00",
+      "outputSha256": "e1e66e29993c907beaaba713d7b2d0960b586bc35c2deb7dd2177b1b7dcc0e7b"
+    },
+    {
+      "directory": ".",
+      "check": "ops/verification/verify-current-visual.py",
+      "exitCode": 0,
+      "startUtc": "2026-12-22T06:01:11.750828+00:00",
+      "endUtc": "2026-12-22T06:01:12.005096+00:00",
+      "outputSha256": "8385527b064c3149da786139710c6515b913b559a6456de18bc7ce9727844178"
+    },
+    {
+      "directory": ".",
+      "check": "docs/closure/visual-archive-verify.py",
+      "exitCode": 0,
+      "startUtc": "2026-12-22T06:01:12.005186+00:00",
+      "endUtc": "2026-12-22T06:01:12.244561+00:00",
+      "outputSha256": "de050e92ccf38707381f6d8803c68a0a4e71a35a6e6ddfd4e689ad3b86c97de4"
+    },
+    {
+      "directory": ".",
+      "check": "ops/security/Test-RedactedSecurityConfiguration.Tests.ps1",
+      "exitCode": 0,
+      "startUtc": "2026-12-22T06:01:12.244751+00:00",
+      "endUtc": "2026-12-22T06:01:20.236909+00:00",
+      "outputSha256": "93bc60d28ef5c7b02441f2a9cec1ef215ec1a503442e74012d46689f088f2ea2"
+    },
+    {
+      "directory": ".",
+      "check": "ops/security/Test-TargetSecurityEvidence.Tests.ps1",
+      "exitCode": 0,
+      "startUtc": "2026-12-22T06:01:20.237019+00:00",
+      "endUtc": "2026-12-22T06:01:25.773429+00:00",
+      "outputSha256": "0cf40a3f9758738787c8ad42bce34c64b741b7d6f4a1e99b28fd26d4e3cd6eaf"
+    },
+    {
+      "directory": ".",
+      "check": "ops/closure/Test-SecurityHandoff.Tests.ps1",
+      "exitCode": 0,
+      "startUtc": "2026-12-22T06:01:25.773522+00:00",
+      "endUtc": "2026-12-22T06:01:33.315267+00:00",
+      "outputSha256": "0bb64f8c7bdeb130b332c1140416c56a231f5b007b8a5fe4a22528b3ec532389"
+    },
+    {
+      "directory": ".",
+      "check": "ops/recovery/Test-RecoveryEvidence.Tests.ps1",
+      "exitCode": 0,
+      "startUtc": "2026-12-22T06:01:33.315363+00:00",
+      "endUtc": "2026-12-22T06:01:38.259404+00:00",
+      "outputSha256": "bc68923b20320b8cb8cd40d132a8db91dbd51dc8c8f9edf23d185d72da6f7cf5"
+    },
+    {
+      "directory": ".",
+      "check": "ops/verification/Test-WP14Blockers.Tests.ps1",
+      "exitCode": 0,
+      "startUtc": "2026-12-22T06:01:38.259511+00:00",
+      "endUtc": "2026-12-22T06:01:50.299628+00:00",
+      "outputSha256": "d5a4db41899977f9ab49eb5996b8a3cc5797fd653ec49d551bea3aee2a1b6b92"
+    },
+    {
+      "directory": ".",
+      "check": "ops/verification/Test-WP14Evidence.Tests.ps1",
+      "exitCode": 0,
+      "startUtc": "2026-12-22T06:01:50.299730+00:00",
+      "endUtc": "2026-12-22T06:01:58.210640+00:00",
+      "outputSha256": "0ed54d42c61d9152c5432f72ed5960e100e229ae003bfc2dac95b40c0e83af05"
+    },
+    {
+      "directory": ".",
+      "check": "ops/verification/Test-EvidenceProvenance.ps1",
+      "exitCode": 1,
+      "startUtc": "2026-12-22T06:01:58.210767+00:00",
+      "endUtc": "2026-12-22T06:01:59.228861+00:00",
+      "outputSha256": "7aa727d78b57ad6fa165b1d0cf679b7124de419757ce78076ba47eb6d7dc51f9"
+    },
+    {
+      "directory": "frontend",
+      "check": "test:unit",
+      "exitCode": 0,
+      "startUtc": "2026-12-22T06:01:59.228959+00:00",
+      "endUtc": "2026-12-22T06:02:00.087245+00:00",
+      "outputSha256": "0160254298cfc319a88e700eadd2e0f97fdcbbcb64086450856609b7a1f76876"
+    },
+    {
+      "directory": "frontend",
+      "check": "build",
+      "exitCode": 0,
+      "startUtc": "2026-12-22T06:02:00.087366+00:00",
+      "endUtc": "2026-12-22T06:02:01.059017+00:00",
+      "outputSha256": "599b9e0bb741ef21cc471f38284fdded412317e92c26ae07c2987bab99b90fd2"
+    }
+  ],
+  "limitation": "Historical evidence link targets are absent from a clean repository checkout."
+}

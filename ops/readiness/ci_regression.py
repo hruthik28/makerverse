@@ -141,7 +141,7 @@ def validate(root, receipt, identity, gate=None):
             raise ValueError('Missing isolated backend suite')
     expected, actual = receipt['browser']['discovered'], receipt['browser']['passed']
     if (not isinstance(expected, list) or expected != sorted(set(expected)) or actual != expected or
-            len(expected) < 20 or any(not re.fullmatch(r'[a-z0-9.-]+\.spec\.ts:[a-f0-9]+:(?:chromium|default)', x) for x in expected) or
+            len(expected) < 20 or any(not re.fullmatch(r'[a-z0-9.-]+\.spec\.ts:[a-f0-9]{20}-[a-f0-9]{20}:(?:chromium|default)', x) for x in expected) or
             {x.split(':')[0] for x in expected} != set(SPECS)):
         raise ValueError('Incomplete or inconsistent browser inventory')
     if gate:
