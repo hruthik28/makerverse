@@ -7,33 +7,6 @@ on:
 permissions:
   contents: read
 jobs:
-  snapshot-preparation:
-    if: github.event_name == 'pull_request' && github.head_ref == 'codex/production-readiness-campaign'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
-        with:
-          node-version: '26'
-          package-manager-cache: false
-      - run: npm ci
-        working-directory: frontend
-      - run: npx playwright install --with-deps chromium
-        working-directory: frontend
-      - name: Prepare missing Linux prototype baselines for review
-        working-directory: frontend
-        run: |
-          MAKERVERSE_E2E_PROJECT=makerverse-e2e-snapshot MAKERVERSE_PROJECT_LISTING_UI_ENABLED=true \
-            npx playwright test tests/prototype.spec.ts --grep 'dashboard filters sample projects|tablet and small-screen workspace' --update-snapshots=missing
-          npx playwright test tests/prototype.spec.ts --grep 'dashboard filters sample projects' --update-snapshots=missing
-      - uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
-        with:
-          name: linux-prototype-baselines-for-review
-          path: frontend/tests/prototype.spec.ts-snapshots/*-linux.png
-          retention-days: 7
-          if-no-files-found: error
   frontend:
     runs-on: ubuntu-latest
     steps:
