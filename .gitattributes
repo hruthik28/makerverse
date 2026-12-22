@@ -1,6 +1,36 @@
 # Preserve the bytes of sealed evidence and its manifests across platforms.
 *.sh text eol=lf
+ops/**/*.py text eol=lf
+ops/**/*.ps1 text eol=lf
+ops/readiness/*.json text eol=lf
+ops/closure/*.json text eol=lf
+ops/closure-resource/*.json text eol=lf
+ops/security/*.json text eol=lf
+ops/recovery/*.json text eol=lf
+ops/verification/*.json text eol=lf
+frontend/scripts/*.json text eol=lf
+frontend/scripts/*.ps1 text eol=lf
+docs/closure/visual-verify.py text eol=lf
 ops/postgres/*.sql text eol=lf
+# Current-source fingerprints and the sealed owner record use Git blob bytes.
+backend/src/** text=auto eol=lf
+frontend/src/** text=auto eol=lf
+frontend/tests/** text=auto eol=lf
+backend/pom.xml text eol=lf
+frontend/package.json text eol=lf
+frontend/package-lock.json text eol=lf
+frontend/vite.config.ts text eol=lf
+frontend/playwright.config.ts text eol=lf
+frontend/tsconfig*.json text eol=lf
+compose.yaml text eol=lf
+docs/OWNER_DECISIONS.md text eol=lf
+docs/PRODUCTION_READINESS_ASSESSMENT.md text eol=lf
+docs/PRODUCTION_RUNBOOK.md text eol=lf
+docs/DEPLOYMENT_READINESS.md text eol=lf
+docs/SECURITY_EVIDENCE_INDEX.md text eol=lf
+docs/RELEASE_BLOCKERS.md text eol=lf
+docs/PROJECT_STATUS.md text eol=lf
+docs/readiness-campaign/** -text
 docs/evidence/** -text
 docs/MVR-VIS-02/** -text
 docs/screens/** -text

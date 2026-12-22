@@ -3,6 +3,8 @@ set -eu
 
 # Called by the sanctioned runner inside its label-scoped disposable database container.
 project=${1:?Disposable Compose project required}
+[ "${MAKERVERSE_TEST_DISPOSABLE_DATABASES:-}" = true ] ||
+  { echo "Disposable database flag required" >&2; exit 1; }
 case "$project" in
   makerverse-e2e-*) ;;
   *) echo "Disposable project required" >&2; exit 1 ;;

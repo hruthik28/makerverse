@@ -14,17 +14,32 @@ class ProductionConfigurationValidatorTest {
         String url = "jdbc:postgresql://db.example.org/app?sslmode=verify-full";
         assertThrows(IllegalStateException.class, () -> new ProductionConfigurationValidator(
                 "https://example.org", "https://example.org", url, "makerverse_migrator",
-                true, true, "mail.example.org", "sender@example.org", false, false, "test", 10, 2, environment));
+                true, true, "mail.example.org", "test-user", "test-password", "sender@example.org", false, false, "test", 10, 2, environment));
         assertThrows(IllegalStateException.class, () -> new ProductionConfigurationValidator(
                 "https://example.org", "https://example.org", url, "makerverse_app",
-                true, true, "mail.example.org", "sender@example.org", true, false, "test", 10, 2, environment));
+                true, true, "mail.example.org", "test-user", "test-password", "sender@example.org", true, false, "test", 10, 2, environment));
         environment.setActiveProfiles("production", "makerverse-disposable-e2e");
         assertThrows(IllegalStateException.class, () -> new ProductionConfigurationValidator(
                 "https://example.org", "https://example.org", url, "makerverse_app",
-                true, true, "mail.example.org", "sender@example.org", false, false, "test", 10, 2, environment));
+                true, true, "mail.example.org", "test-user", "test-password", "sender@example.org", false, false, "test", 10, 2, environment));
         assertTrue(ProductionConfigurationValidator.validPool(10, 2));
         assertFalse(ProductionConfigurationValidator.validPool(21, 2));
         assertFalse(ProductionConfigurationValidator.validPool(2, 3));
+    }
+
+    @Test
+    void requiresProductionMailCredentials() {
+        var environment = new MockEnvironment();
+        String url = "jdbc:postgresql://db.example.org/app?sslmode=verify-full";
+        for (String[] credentials : new String[][] {{"", "test-password"}, {"test-user", " "}}) {
+            assertThrows(IllegalStateException.class, () -> new ProductionConfigurationValidator(
+                    "https://example.org", "https://example.org", url, "makerverse_app",
+                    true, true, "mail.example.org", credentials[0], credentials[1], "sender@example.org",
+                    false, false, "test", 10, 2, environment));
+        }
+        new ProductionConfigurationValidator("https://example.org", "https://example.org", url, "makerverse_app",
+                true, true, "mail.example.org", "test-user", "test-password", "sender@example.org",
+                false, false, "test", 10, 2, environment);
     }
 
     @Test

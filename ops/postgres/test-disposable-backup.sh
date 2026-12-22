@@ -53,8 +53,10 @@ for command in psql mktemp createdb pg_dump pg_restore dropdb rm; do
 done
 
 project=makerverse-e2e-0123456789abcdef0123456789abcdef
-for scenario in success create_failure dump_failure archive_failure restore_failure integrity_failure history_mismatch count_mismatch schema_mismatch drop_failure dump_cleanup_failure interrupted wrong_database invalid_project; do
+for scenario in success create_failure dump_failure archive_failure restore_failure integrity_failure history_mismatch count_mismatch schema_mismatch drop_failure dump_cleanup_failure interrupted wrong_database invalid_project missing_flag; do
   export TEST_ROOT="$root" CASE="$scenario"
+  export MAKERVERSE_TEST_DISPOSABLE_DATABASES=true
+  [ "$scenario" != missing_flag ] || MAKERVERSE_TEST_DISPOSABLE_DATABASES=false
   : > "$root/calls"
   candidate=$project
   [ "$scenario" != invalid_project ] || candidate=makerverse-production
@@ -72,8 +74,8 @@ for scenario in success create_failure dump_failure archive_failure restore_fail
         echo "Unexpected database cleanup: $scenario" >&2; exit 1
       fi ;;
   esac
-  if [ "$scenario" = invalid_project ] && [ -s "$root/calls" ]; then
-    echo "Invalid project invoked commands" >&2; exit 1
+  if { [ "$scenario" = invalid_project ] || [ "$scenario" = missing_flag ]; } && [ -s "$root/calls" ]; then
+    echo "Rejected context invoked commands" >&2; exit 1
   fi
   case "$scenario" in
     history_mismatch) expected='Restored migration history differs' ;;
@@ -105,4 +107,4 @@ for scenario in success create_failure dump_failure archive_failure restore_fail
   fi
   /bin/rm -rf -- "$root/scratch"
 done
-echo "Disposable backup failure-path tests passed (14 scenarios)."
+echo "Disposable backup failure-path tests passed (15 scenarios)."

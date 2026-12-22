@@ -18,6 +18,35 @@ def disposable_environment(environ):
     return env
 
 
+def browser_environment(env):
+    """Enable private Book/Brick journeys only in the generated disposable project."""
+    project = env.get("MAKERVERSE_E2E_PROJECT", "")
+    if not re.fullmatch(r"makerverse-e2e-[0-9a-f]{32}", project):
+        raise ValueError("A generated disposable project is required.")
+    return dict(env, MAKERVERSE_SPRING_PROFILES_ACTIVE="makerverse-disposable-e2e",
+                MAKERVERSE_APP_ORIGIN="http://127.0.0.1:5173",
+                MAKERVERSE_PUBLIC_ORIGIN="https://mailpit-test.makerverse.invalid",
+                MAKERVERSE_EMAIL_FROM="no-reply@makerverse.invalid",
+                MAKERVERSE_EMAIL_DISPATCH_ENABLED="true",
+                MAKERVERSE_CURSOR_ENABLED="true", MAKERVERSE_CURSOR_LISTING_ENABLED="true",
+                MAKERVERSE_CURSOR_ACTIVE_KEY_BASE64=env["MAKERVERSE_TEST_CURSOR_KEY"],
+                MAKERVERSE_PROJECT_SHELL_CREATION_ENABLED="true",
+                MAKERVERSE_PROJECT_DETAIL_ENABLED="true", MAKERVERSE_PROJECT_RENAME_ENABLED="true",
+                MAKERVERSE_PROJECT_LISTING_UI_ENABLED="true", MAKERVERSE_PROJECT_LISTING_TEST_PAGE_SIZE="2",
+                MAKERVERSE_BOOK_CALCULATION_ENABLED="true", MAKERVERSE_BOOK_PERSISTENCE_ENABLED="true",
+                MAKERVERSE_BOOK_EXPORT_ENABLED="true", MAKERVERSE_BRICK_CALCULATION_ENABLED="true",
+                MAKERVERSE_BRICK_PERSISTENCE_ENABLED="true", MAKERVERSE_BRICK_REVISION_HISTORY_ENABLED="true",
+                MAKERVERSE_BRICK_SAVED_EXPORT_ENABLED="true", MAKERVERSE_BRICK_SAVED_EXPORT_UI_ENABLED="true",
+                MAKERVERSE_PAPER_INTEGRATION_ENABLED="false", MAKERVERSE_API_TARGET="http://127.0.0.1:8080")
+
+
+BROWSER_SPECS = (
+    "tests/accessibility.spec.ts", "tests/auth-flow.spec.ts", "tests/auth-pacing.spec.ts",
+    "tests/book-calculation.spec.ts", "tests/brick-calculation.spec.ts", "tests/prototype.spec.ts",
+    "tests/qa-accessibility-closure.spec.ts", "tests/visual-matrix.spec.ts",
+)
+
+
 def main():
     arguments = sys.argv[1:]
     desktop = arguments == ["--local-desktop"] or arguments == ["--local-desktop", "--operations"]
@@ -38,7 +67,7 @@ def main():
         raise SystemExit("Expected the local Docker Desktop Linux named pipe.")
     if not desktop and not endpoint.startswith("unix:///var/run/docker.sock"):
         raise SystemExit("Expected the GitHub-hosted local Docker socket.")
-    for port in (8080, 8025):
+    for port in (8080, 8025, 5173):
         with socket.socket() as probe:
             try:
                 probe.bind(("127.0.0.1", port))
@@ -77,7 +106,14 @@ def main():
         if summaries:
             total, failures, errors, skipped = map(int, summaries[-1])
             print(f"Maven totals: reported={total} passed={total-failures-errors-skipped} skipped={skipped} failures={failures} errors={errors}", flush=True)
+        for count, outcome in re.findall(r"(?m)^\s*(\d+) (passed|failed|skipped) \([^)]+\)", result.stdout):
+            print(f"Browser tests {outcome}={count}", flush=True)
         if result.returncode:
+            for location in sorted(set(re.findall(r"\[chromium\] › (tests/[a-z0-9.-]+\.ts:\d+:\d+)", result.stdout))):
+                if re.search(r"\d+\) \[chromium\] › " + re.escape(location), result.stdout):
+                    print("Failed browser test:", location, flush=True)
+            for matcher in sorted(set(re.findall(r"Error: expect\([^\n]*?\)\.(to[A-Za-z]+)\(", result.stdout))):
+                print("Browser assertion:", matcher, flush=True)
             for clue in ("no space left on device", "failed to solve", "failed to fetch",
                          "failed to compute cache key", "connection refused", "connection reset", "timed out",
                          "non-resolvable parent POM", "checksum validation failed", "too many requests",
@@ -115,7 +151,7 @@ def main():
         for suite in ("PaperProjectHttpPostgresIntegrationTest", "CursorProjectListingPostgresIntegrationTest"):
             run("disposable clock provisioning", compose + ["run", "--rm", "cursor-clock-provisioner"])
             run(suite, compose + ["run", "--rm", "backend-tests", "mvn", "-B", "-Dtest=" + suite, "test"])
-        run("disposable backup and restore", compose + ["exec", "-T", "database", "sh",
+        run("disposable backup and restore", compose + ["exec", "-T", "-e", "MAKERVERSE_TEST_DISPOSABLE_DATABASES=true", "database", "sh",
             "/ops/postgres/verify-disposable-backup.sh", project])
         run("disposable recovery cluster", compose + ["up", "--detach", "--wait", "--wait-timeout", "120", "recovery-db"])
         run("cross-cluster backup and restore", compose + ["exec", "-T", "recovery-db", "sh",
@@ -126,6 +162,15 @@ def main():
         env["MAKERVERSE_SMOKE_URL"] = "http://127.0.0.1:8080"
         npm = "npm.cmd" if os.name == "nt" else "npm"
         run("packaged browser smoke", [npm, "--prefix", "frontend", "run", "test:smoke"])
+        # The public Paper runtime stays disabled. Its private domain and
+        # persistence suites run above. Exercise the remaining browser journeys
+        # against this isolated app and its loopback-only Mailpit.
+        browser_env = browser_environment(env)
+        env.update(browser_env)
+        run("disposable browser application", compose + ["up", "--detach", "--wait", "--wait-timeout", "180",
+                                                          "--force-recreate", "app", "mailpit"])
+        run("disposable authenticated browser suite",
+            [npm, "--prefix", "frontend", "run", "test:e2e:browser", "--", *BROWSER_SPECS, "--reporter=line"])
         if operations:
             run("disposable operational probes", ["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass",
                 "-Command", "& './ops/readiness/Test-DisposableOperations.ps1' "

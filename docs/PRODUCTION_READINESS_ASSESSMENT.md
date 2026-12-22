@@ -1,5 +1,17 @@
 # Production readiness assessment
 
+## Current campaign disposition
+
+**NO_GO.** The [machine-readable gate matrix](readiness-campaign/readiness.json) records each criterion, evidence identity, evaluator result and remaining dependency. The [verification record](readiness-campaign/verification.json) distinguishes local checks from hosted and target evidence. The [release blockers](RELEASE_BLOCKERS.md) identify the minimum external closure requirements.
+
+Engineering fixes cover disposable recovery guards, capacity fixture isolation, production SMTP validation and candidate evidence binding. Automated prototype accessibility and visual checks ran against the clean source checkout. Full authenticated browser acceptance and target operations remain unverified. Hosted checks must be evaluated on the exact integrated commit.
+
+The packaged CI job is configured to run the allowlisted authenticated Book, Brick, account, project and accessibility journeys in its disposable environment. Paper runtime stays disabled for that browser run. The Paper browser integration spec is excluded and its private domain and persistence suites remain part of the backend verification.
+
+The historical regression anchor does not match current source. Its 21 local gate failures remain recorded by the evaluator. No historical fingerprint, manifest, acceptance rule or owner decision was rewritten. Target capacity, key custody, ingress, clock authority, recovery and release authorization remain open.
+
+## Earlier assessment record
+
 ## Decision
 
 **NO_GO.** Local engineering and hosted CI do not authorize release. No target environment, production credentials, DNS, deployment or gated runtime was activated in this campaign. See the [blocker register](PRODUCTION_BLOCKERS.md) and [resource policy proposal](PRODUCTION_RESOURCE_POLICY.md).

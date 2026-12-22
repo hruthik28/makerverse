@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "scope": "published-campaign-records",
+  "files": {
+    "docs/PRODUCTION_READINESS_ASSESSMENT.md": "1b4d27a905a0a60b29720e03996ad89695c9acfd78888b01229eb301c8b83ebb",
+    "docs/PRODUCTION_RUNBOOK.md": "4dda02ae03801ed1799c35a26c63962cc7f24ea5e03c7fbe3c82545f87d04532",
+    "docs/DEPLOYMENT_READINESS.md": "435758a40596b48e460063978af04e3e039f7d3f0dbabd4f1a27bbc2903ca936",
+    "docs/SECURITY_EVIDENCE_INDEX.md": "7a4da899d8d016a139d7d581e70da0209500f571d5c3aae0f18c978c3443e276",
+    "docs/RELEASE_BLOCKERS.md": "6e1e2fc62bd3af914c3c9966d5d3fc44a556fd98d073e3323399df5cf9619613",
+    "docs/PROJECT_STATUS.md": "006769cbb47f1ef0ebd402ec162e47c86d7c298419139be5d21c6bcfc3449bfc",
+    "docs/readiness-campaign/BASELINE_GATES.md": "3dfca21467414b3967d3304ee1f6edb81a8c23a7aa7d9e4f4ac93def8824c4cb",
+    "docs/readiness-campaign/baseline.json": "c74b1b6ad25f0c9af80ecc44fbbca95a100400e97b5aad99f1a704ce2d86ec52",
+    "docs/readiness-campaign/readiness.json": "cb86518d4f3e0c869c1619a8076de24e67268a7f68118ddc9455b43c71e05863",
+    "docs/readiness-campaign/verification.json": "59bbaa39a23e2d8fff9df0ce7ba05085153f4d3b1b45b7cb6321e352ef7c7189",
+    "docs/readiness-campaign/visual-captures.json": "ba4887579322f99cb3673dab2b245669ec351a72e962a453a89405c17c67ae7d",
+    "docs/readiness-campaign/dependency-security.json": "ac68fb597b2af6594321452d28614c14ba052d1ac9ec2701eaa895eb34ee2c93"
+  }
+}

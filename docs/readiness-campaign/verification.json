@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "scope": "local-observations",
+  "sourceCommit": "75d7d12162e6c55f373a4d4c83bc3c823535e530",
+  "sourceIdentity": "source-set-sha256:1f623b7c9713da3f69c877bb7b51388a80caf8de7529e21213eb1b205993f986",
+  "checks": [
+    {
+      "command": "mvn -B -C verify",
+      "result": "PASS",
+      "tests": 312,
+      "passed": 224,
+      "skipped": 88,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "command": "npm ci && npm run test:unit && npm run build",
+      "result": "PASS",
+      "unitTests": 21,
+      "typescript": "PASS"
+    },
+    {
+      "command": "npm audit --audit-level=high",
+      "result": "PASS",
+      "reportedVulnerabilities": 0
+    },
+    {
+      "command": "mvn -B -C org.apache.maven.plugins:maven-dependency-plugin:3.11.0:list -DincludeScope=test -DoutputFile=target/ci-dependencies.txt; python -B ops/ci/scan-dependencies.py",
+      "result": "PASS",
+      "osvCoordinates": 199
+    },
+    {
+      "command": "python -B -m unittest discover -s ops/readiness -p test_*.py",
+      "result": "PASS",
+      "tests": 42
+    },
+    {
+      "command": "python -B -m unittest discover -s ops/ci -p test_*.py",
+      "result": "PASS",
+      "tests": 12
+    },
+    {
+      "command": "python -B -m unittest discover -s ops/release-resolution -p test_*.py",
+      "result": "PASS",
+      "tests": 8
+    },
+    {
+      "command": "python -B -m unittest discover -s ops/release-dependencies -p test_*.py",
+      "result": "PASS_WITH_SKIPS",
+      "tests": 44,
+      "passed": 41,
+      "skipped": 3
+    },
+    {
+      "command": "python -B -m unittest discover -s ops/non-production -p test_*.py",
+      "result": "PASS",
+      "tests": 3
+    },
+    {
+      "command": "python -B ops/readiness/verify_migrations.py",
+      "result": "PASS",
+      "catalogMigrations": 19,
+      "targetVerified": false
+    },
+    {
+      "command": "npx playwright test tests/accessibility.spec.ts tests/visual-matrix.spec.ts --reporter=line",
+      "result": "PASS",
+      "tests": 7,
+      "prototypeCaptures": 60,
+      "scope": "local prototype, backend unavailable"
+    },
+    {
+      "command": "graphify update <scoped-source-copy> --no-cluster",
+      "result": "PASS",
+      "nodes": 2521,
+      "edges": 7090,
+      "scope": "code graph; documentation links reviewed against source"
+    },
+    {
+      "command": "git archive with core.autocrlf true and false",
+      "result": "PASS",
+      "sourceIdentityMatch": true,
+      "ownerRecordHashMatch": true,
+      "migrationCatalogMatch": true
+    },
+    {
+      "command": "node scripts/benchmark-brick-edit.mjs",
+      "result": "PASS",
+      "scope": "Scene computation for a single Z-coordinate edit. Excludes DOM and paint.",
+      "browser": "159.0.8154.6",
+      "results": [
+        {
+          "count": 10,
+          "full": {
+            "p50": 0,
+            "p95": 0.10000000055879354
+          },
+          "edit": {
+            "p50": 0,
+            "p95": 0.09999999962747097
+          }
+        },
+        {
+          "count": 100,
+          "full": {
+            "p50": 0,
+            "p95": 0.19999999925494194
+          },
+          "edit": {
+            "p50": 0,
+            "p95": 0.09999999962747097
+          }
+        },
+        {
+          "count": 500,
+          "full": {
+            "p50": 0.09999999962747097,
+            "p95": 0.20000000018626451
+          },
+          "edit": {
+            "p50": 0,
+            "p95": 0.20000000018626451
+          }
+        },
+        {
+          "count": 1000,
+          "full": {
+            "p50": 0.20000000018626451,
+            "p95": 0.2999999998137355
+          },
+          "edit": {
+            "p50": 0.10000000055879354,
+            "p95": 0.2999999998137355
+          }
+        },
+        {
+          "count": 2000,
+          "full": {
+            "p50": 0.39999999944120646,
+            "p95": 0.5
+          },
+          "edit": {
+            "p50": 0.2999999998137355,
+            "p95": 0.40000000037252903
+          }
+        }
+      ]
+    },
+    {
+      "command": "python -B ops/release-dependencies/target_capacity.py plan",
+      "result": "PASS",
+      "repeatedOutputIdentical": true,
+      "disabledRunRejected": true
+    },
+    {
+      "command": "python -B -m unittest discover -s ops/closure-resource -p test_*.py",
+      "result": "PASS",
+      "tests": 2
+    }
+  ],
+  "versions": {
+    "python": "3.13.5",
+    "node": "26.13.1",
+    "npm": "12.2.3",
+    "java": "21.0.8",
+    "maven": "3.9.11"
+  },
+  "notRunLocally": [
+    "PostgreSQL integration and recovery suites: Docker engine unavailable",
+    "Packaged image scan and SBOM: Docker engine unavailable",
+    "Full authenticated browser campaign: requires disposable services and separately gated Paper setup",
+    "Manual accessibility and target security/operations: authorized external evidence required"
+  ],
+  "observedAt": "2026-12-22T04:56:07.104895+00:00",
+  "hostedBrowserPlan": {
+    "runner": "ops/ci/verify-database.py",
+    "listedTests": 29,
+    "scope": "allowlisted authenticated Book, Brick, account and project journeys plus prototype accessibility",
+    "paperRuntime": "disabled",
+    "result": "pending hosted CI"
+  },
+  "linuxSnapshotBaselines": {
+    "run": "https://github.com/hruthik28/makerverse/actions/runs/50975573905",
+    "scope": "four reviewed synthetic prototype screenshots",
+    "verification": "pending final hosted CI"
+  }
+}

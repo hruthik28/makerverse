@@ -36,17 +36,35 @@ jobs:
         env:
           REPOSITORY: ${{ github.repository }}
           REVISION: ${{ github.sha }}
-      - name: Build and publish candidate
+          MAKERVERSE_IMAGE_EVIDENCE: ${{ runner.temp }}/candidate-evidence/image.json
+      - name: Publish verified candidate
         env:
           REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPOSITORY: ${{ github.repository }}
           REVISION: ${{ github.sha }}
           ACTOR: ${{ github.actor }}
+          EVIDENCE_DIRECTORY: ${{ runner.temp }}/candidate-evidence
         shell: bash
         run: |
           set -euo pipefail
           image="ghcr.io/${REPOSITORY,,}"
+          tagged="$image:$REVISION"
+          test "$(git rev-parse HEAD)" = "$REVISION"
+          image_id="$(docker image inspect --format '{{.Id}}' "$tagged")"
+          revision="$(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$tagged")"
+          python3 ops/ci/candidate_evidence.py "$EVIDENCE_DIRECTORY/image.json" "$image_id" "$REVISION" "$revision"
           printf '%s' "$REGISTRY_TOKEN" | docker login ghcr.io -u "$ACTOR" --password-stdin
-          docker push "$image:$REVISION"
-          digest="$(docker inspect --format '{{index .RepoDigests 0}}' "$image:$REVISION")"
+          docker push "$tagged"
+          test "$(docker image inspect --format '{{.Id}}' "$tagged")" = "$image_id"
+          digest="$(docker inspect --format '{{index .RepoDigests 0}}' "$tagged")"
+          python3 ops/ci/candidate_evidence.py "$EVIDENCE_DIRECTORY/image.json" "$image_id" "$REVISION" "$revision" \
+            --published "$digest" --repository "$REPOSITORY" --output "$EVIDENCE_DIRECTORY/manifest.json"
           printf 'Candidate commit: %s\n\nImage: %s\n' "$REVISION" "$digest" >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload sanitized candidate evidence
+        if: always()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: candidate-security-evidence
+          path: ${{ runner.temp }}/candidate-evidence/*.json
+          retention-days: 7
+          if-no-files-found: warn

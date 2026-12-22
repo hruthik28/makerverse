@@ -24,6 +24,8 @@ public final class ProductionConfigurationValidator {
             @Value("${MAKERVERSE_EMAIL_DISPATCH_ENABLED:false}") boolean emailEnabled,
             @Value("${MAKERVERSE_SMTP_STARTTLS:false}") boolean startTls,
             @Value("${MAKERVERSE_SMTP_HOST:}") String smtpHost,
+            @Value("${MAKERVERSE_SMTP_USERNAME:}") String smtpUsername,
+            @Value("${MAKERVERSE_SMTP_PASSWORD:}") String smtpPassword,
             @Value("${MAKERVERSE_EMAIL_FROM:}") String emailFrom,
             @Value("${makerverse.migrations.run:false}") boolean migrationsRequested,
             @Value("${spring.flyway.enabled:false}") boolean automaticFlyway,
@@ -36,7 +38,8 @@ public final class ProductionConfigurationValidator {
                 || databasePassword.isBlank() || migrationsRequested || automaticFlyway
                 || !validPool(maximumPoolSize, minimumIdle)
                 || Arrays.asList(environment.getActiveProfiles()).contains("makerverse-disposable-e2e")
-                || !emailEnabled || !startTls || smtpHost.isBlank() || emailFrom.isBlank()) {
+                || !emailEnabled || !startTls || smtpHost.isBlank() || smtpUsername.isBlank()
+                || smtpPassword.isBlank() || emailFrom.isBlank()) {
             throw new IllegalStateException("Production configuration is incomplete or insecure.");
         }
     }
