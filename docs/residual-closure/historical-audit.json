@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "scope": "historical-reference-audit",
+  "sourceCommit": "5f173fea349191b7ccc5d7578d93fc3bb5756d1e",
+  "gitBlobsScanned": 5528,
+  "matchingReferenceBlobs": 562,
+  "reachableReferencePaths": [
+    ".gitignore",
+    "docs/ACCEPTANCE_GATES_EXHAUSTION_20261219.md",
+    "docs/AI_ONLY_EVIDENCE_INDEX.md",
+    "docs/EXTERNAL_VALIDATION_EXECUTION_PACKAGE.md",
+    "docs/FEASIBILITY_RESULTS.md",
+    "docs/OD_07_LOCAL_RESOURCE_EVIDENCE.md",
+    "docs/OWNER_DECISIONS_REQUIRED.md",
+    "docs/PHASE_7_ELIGIBILITY_READINESS_ASSESSMENT.md",
+    "docs/PHASE_7_MOBILIZATION_PLAN.md",
+    "docs/PROJECT_STATUS.md",
+    "docs/QA_REPORT.md",
+    "docs/TEST_STRATEGY.md",
+    "docs/V1_POST_QA_RECONCILIATION_20261219.md",
+    "docs/closure/BLOCKER_REGISTER.md",
+    "docs/closure/POST_QA_EVIDENCE_GRAPH.json",
+    "docs/evidence/acceptance-gates-20261219/manifest.json",
+    "docs/evidence/ai-only-20261219/graph-audit.json",
+    "docs/evidence/blocker-resolution-20261219/graph-audit.json",
+    "docs/evidence/historical-recovery-fd6a804/recovery-matrix.json",
+    "docs/evidence/qa-accessibility-20261219T132622Z-verification.txt",
+    "feasibility/evidence-runs/20261206T142341Z-baseline/RUN-SHA256SUMS.txt",
+    "feasibility/evidence/T09-repeat/manifest.txt",
+    "feasibility/evidence/T10-repeat/manifest.txt",
+    "ops/post-qa/reconcile.py",
+    "ops/post-qa/render_report.py"
+  ],
+  "references": [
+    {
+      "target": "feasibility/evidence-runs/20261206T143902Z-immutable",
+      "originalReference": "docs/PROJECT_STATUS.md",
+      "checksumAnchor": "docs/FEASIBILITY_RESULTS.md and associated tracked historical records",
+      "anchors": {
+        "RUN-SHA256SUMS.txt": "9c7fe4ef85287d0542f16ef67afbdf0ca80d6a0c0dbabed361681568de8c612b",
+        "SOURCE-SHA256SUMS.txt": "31857a1f6ae1f48124954af6f98f6d0a2f7e24d79d9a649377053388a46ccd43"
+      },
+      "verifiedMemberCount": 118,
+      "disposition": "RETAINED_BYTES_MATCH_RECORDED_HASHES",
+      "custody": "Original execution custody remains unestablished",
+      "repositoryAvailability": "ABSENT_FROM_CHECKOUT",
+      "gitMatchingHashCount": 75
+    },
+    {
+      "target": "feasibility/evidence-runs/20261210T151318Z-feasibility",
+      "originalReference": "docs/TEST_STRATEGY.md",
+      "checksumAnchor": "docs/FEASIBILITY_RESULTS.md and associated tracked historical records",
+      "anchors": {
+        "RUN-SHA256SUMS.txt": "b69d4aa9a0f84393963e22e7a3fa9f9191d27b8fb097517e4e13c432ac684094",
+        "SOURCE-SHA256SUMS.txt": "ed65c54713dbef370e0dccbc8b54536cb839420f6061cc49060061e29cb87079"
+      },
+      "verifiedMemberCount": 133,
+      "disposition": "RETAINED_BYTES_MATCH_RECORDED_HASHES",
+      "custody": "Original execution custody remains unestablished",
+      "repositoryAvailability": "ABSENT_FROM_CHECKOUT",
+      "gitMatchingHashCount": 80
+    },
+    {
+      "target": "feasibility/evidence-runs/20261210T151346Z-feasibility",
+      "originalReference": "docs/TEST_STRATEGY.md",
+      "checksumAnchor": "docs/FEASIBILITY_RESULTS.md and associated tracked historical records",
+      "anchors": {
+        "RUN-SHA256SUMS.txt": "3fab2b5e1bbc5411e052210bf73be7a5b47c5bd17949ee4af11b821a3e4afa27",
+        "SOURCE-SHA256SUMS.txt": "ed65c54713dbef370e0dccbc8b54536cb839420f6061cc49060061e29cb87079"
+      },
+      "verifiedMemberCount": 133,
+      "disposition": "RETAINED_BYTES_MATCH_RECORDED_HASHES",
+      "custody": "Original execution custody remains unestablished",
+      "repositoryAvailability": "ABSENT_FROM_CHECKOUT",
+      "gitMatchingHashCount": 80
+    },
+    {
+      "target": "feasibility/evidence-runs/20261210T151412Z-feasibility",
+      "originalReference": "docs/TEST_STRATEGY.md",
+      "checksumAnchor": "docs/FEASIBILITY_RESULTS.md and associated tracked historical records",
+      "anchors": {
+        "RUN-SHA256SUMS.txt": "8198337e6ebf998643499be549b9100e6b8c3c5dcb7e183b77ec975c33989279",
+        "SOURCE-SHA256SUMS.txt": "ed65c54713dbef370e0dccbc8b54536cb839420f6061cc49060061e29cb87079"
+      },
+      "verifiedMemberCount": 133,
+      "disposition": "RETAINED_BYTES_MATCH_RECORDED_HASHES",
+      "custody": "Original execution custody remains unestablished",
+      "repositoryAvailability": "ABSENT_FROM_CHECKOUT",
+      "gitMatchingHashCount": 80
+    },
+    {
+      "target": "feasibility/evidence-runs/20261210T133300Z-ai-oracle-final",
+      "originalReference": "docs/TEST_STRATEGY.md",
+      "checksumAnchor": "docs/FEASIBILITY_RESULTS.md and associated tracked historical records",
+      "anchors": {
+        "RUN-SHA256SUMS.txt": "cd7cdb405a3283016d32207931b29dd9999782aec3ef899bbd2dcb966b5b1489",
+        "SOURCE-SHA256SUMS.txt": "7132cfc8789a2eca51ff97e6b56be9316e7c85e0f4cc465f34756b9c4b729069"
+      },
+      "verifiedMemberCount": 124,
+      "disposition": "RETAINED_BYTES_MATCH_RECORDED_HASHES",
+      "custody": "Original execution custody remains unestablished",
+      "repositoryAvailability": "ABSENT_FROM_CHECKOUT",
+      "gitMatchingHashCount": 78
+    },
+    {
+      "target": "docs/evidence/qa-accessibility-20261219T132622Z",
+      "originalReference": "docs/PROJECT_STATUS.md",
+      "checksumAnchor": "docs/evidence/qa-accessibility-20261219T132622Z-verification.txt",
+      "anchors": {
+        "manifest.json": "6dd72651decf49a366c6bd2d7db02d4a0a1348f42b518be3699ee62ee1ac2d06"
+      },
+      "verifiedMemberCount": 99,
+      "disposition": "RETAINED_BYTES_MATCH_RECORDED_HASHES",
+      "custody": "Original execution custody remains unestablished",
+      "repositoryAvailability": "ABSENT_FROM_CHECKOUT",
+      "gitMatchingHashCount": 2
+    },
+    {
+      "target": "docs/evidence/acceptance-gates-20261219/linux-resource.log",
+      "originalReference": "docs/OD_07_LOCAL_RESOURCE_EVIDENCE.md",
+      "checksumAnchor": "docs/evidence/acceptance-gates-20261219/manifest.json",
+      "anchors": {
+        "file": "07e6c15a3bec967f641d319de5358b72e73edd74b1c0162e1437f87405aa63fd"
+      },
+      "verifiedMemberCount": 1,
+      "disposition": "RETAINED_BYTES_MATCH_RECORDED_HASHES",
+      "custody": "Original execution custody remains unestablished",
+      "repositoryAvailability": "ABSENT_FROM_CHECKOUT",
+      "gitMatchingHashCount": 0
+    }
+  ],
+  "limitations": [
+    "Git object hashes establish byte identity only.",
+    "Retained original bundles remain outside the clean checkout.",
+    "No private historical bytes are copied into this report."
+  ]
+}

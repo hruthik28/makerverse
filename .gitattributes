@@ -27,7 +27,11 @@ docs/OWNER_DECISIONS.md text eol=lf
 docs/PRODUCTION_READINESS_ASSESSMENT.md text eol=lf
 docs/RELEASE_BLOCKERS.md text eol=lf
 docs/CURRENT_SOURCE_CLOSURE.md text eol=lf
+docs/CONFIGURATION_FINGERPRINT_VECTORS.json text eol=lf
+docs/CONFIGURATION_FINGERPRINT_INPUT_VECTORS.json text eol=lf
 docs/current-source-closure/** -text
+docs/residual-closure/** text eol=lf
+docs/RESIDUAL_GATE_EXHAUSTION.md text eol=lf
 docs/PRODUCTION_RUNBOOK.md text eol=lf
 docs/DEPLOYMENT_READINESS.md text eol=lf
 docs/SECURITY_EVIDENCE_INDEX.md text eol=lf

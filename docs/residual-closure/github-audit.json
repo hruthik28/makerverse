@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "scope": "github-historical-artifact-search",
+  "observedAt": "2026-12-22T08:21:31.149969+00:00",
+  "workflowRunCount": 61,
+  "releaseCount": 0,
+  "releaseAssetCount": 0,
+  "artifacts": [
+    {
+      "id": 17520642013,
+      "name": "dependency-security-evidence",
+      "digest": "sha256:5ed33e59f11b5347ba476e55e6ab613c79859d539986f97bcd2fae262e5a68ac",
+      "expired": false,
+      "disposition": "SEARCHED",
+      "matchingHashes": []
+    },
+    {
+      "id": 17520085421,
+      "name": "current-source-regression",
+      "digest": "sha256:e6100cfa70ea5e1f8d9e96ccfe5590fef7b91b7573a7918b6bd3ff25649df248",
+      "expired": false,
+      "disposition": "SEARCHED",
+      "matchingHashes": []
+    },
+    {
+      "id": 17519936969,
+      "name": "current-source-regression",
+      "digest": "sha256:d9bdc6187a8ea602fa0c9e2415d3438cb0380dd4abd832c63f85bdcaa0f2229f",
+      "expired": false,
+      "disposition": "SEARCHED",
+      "matchingHashes": []
+    },
+    {
+      "id": 17519255089,
+      "name": "current-source-regression",
+      "digest": "sha256:cfda58af49bc0184ddc54a883005e99ec9ff0fc84f1f07771dec01af446cade0",
+      "expired": false,
+      "disposition": "SEARCHED",
+      "matchingHashes": []
+    },
+    {
+      "id": 17519066050,
+      "name": "image-security-evidence",
+      "digest": "sha256:e709769cd109afc6ecac7e38d6c85f00ad9cf08ffc20ebd45c9b2364b1dd9b50",
+      "expired": false,
+      "disposition": "SEARCHED",
+      "matchingHashes": []
+    },
+    {
+      "id": 17519049075,
+      "name": "image-security-evidence",
+      "digest": "sha256:e14a4203860a4fad16b3029096f3cda6efdf5de745bcf24008b9dbc90f137e9e",
+      "expired": false,
+      "disposition": "SEARCHED",
+      "matchingHashes": []
+    },
+    {
+      "id": 17518588876,
+      "name": "image-security-evidence",
+      "digest": "sha256:9a47f8c9baf016e16a4e86edc8c134bb21f22754f7a375774da3fe3be7488cf1",
+      "expired": false,
+      "disposition": "SEARCHED",
+      "matchingHashes": []
+    },
+    {
+      "id": 17517778931,
+      "name": "dependency-security-evidence",
+      "digest": "sha256:b0f595fc15438f017a5fb8947083988fb5ed80b3fa06226190649eb6be9b8e61",
+      "expired": false,
+      "disposition": "SEARCHED",
+      "matchingHashes": []
+    },
+    {
+      "id": 17517683529,
+      "name": "dependency-security-evidence",
+      "digest": "sha256:735893ad23eecd4c17923df8296675b64d5541f89015718337f0db97c10e64fc",
+      "expired": false,
+      "disposition": "SEARCHED",
+      "matchingHashes": []
+    },
+    {
+      "id": 17517213795,
+      "name": "image-security-evidence",
+      "digest": "sha256:a7c6b4613f9117cf423d957ceb0e67f6e0e975e0851e1a2f774b75211f78819e",
+      "expired": false,
+      "disposition": "SEARCHED",
+      "matchingHashes": []
+    },
+    {
+      "id": 17516578193,
+      "name": "current-source-regression",
+      "digest": "sha256:c27277bdf345ceec240f530d495ee0b58571e9969e8d7186e86c3c5f5ee779a7",
+      "expired": false,
+      "disposition": "SEARCHED",
+      "matchingHashes": []
+    },
+    {
+      "id": 17516078744,
+      "name": "dependency-security-evidence",
+      "digest": "sha256:fec605c582417e18593d0ade13c0c9a2163af5f3afc570c5c331beec898b29e4",
+      "expired": false,
+      "disposition": "SEARCHED",
+      "matchingHashes": []
+    },
+    {
+      "id": 17515949305,
+      "name": "dependency-security-evidence",
+      "digest": "sha256:2560cf4b3dd9a249a51c12ab762f599334460741e9c2f3bbf9512b2201065082",
+      "expired": false,
+      "disposition": "SEARCHED",
+      "matchingHashes": []
+    },
+    {
+      "id": 17513458001,
+      "name": "dependency-security-evidence",
+      "digest": "sha256:fbd17407669ddff974b76aaa5a2587baa15f89fd769583eb9a143dc8cc62ce99",
+      "expired": false,
+      "disposition": "SEARCHED",
+      "matchingHashes": []
+    },
+    {
+      "id": 17513379037,
+      "name": "image-security-evidence",
+      "digest": "sha256:15c739be8e61ec6e70a0f68ec4d778d337e5d0cba2ff9a09440fb8e018467b98",
+      "expired": false,
+      "disposition": "SEARCHED",
+      "matchingHashes": []
+    },
+    {
+      "id": 17513056236,
+      "name": "linux-prototype-baselines-for-review",
+      "digest": "sha256:e3e079d9cabac1d17d582cbffb922d8239c7885b9977fe451c5e1514bbcdb112",
+      "expired": false,
+      "disposition": "SEARCHED",
+      "matchingHashes": []
+    },
+    {
+      "id": 17512726029,
+      "name": "dependency-security-evidence",
+      "digest": "sha256:96cd0d065d14cc63b2f25d9114e95dd92d03e30fedf2305b326979751b39dbe8",
+      "expired": false,
+      "disposition": "SEARCHED",
+      "matchingHashes": []
+    },
+    {
+      "id": 17512703546,
+      "name": "image-security-evidence",
+      "digest": "sha256:e01af3401d8331c51682187ddcc16b1442e7993cd062b5c30c1fb118a78bb17c",
+      "expired": false,
+      "disposition": "SEARCHED",
+      "matchingHashes": []
+    },
+    {
+      "id": 17512185839,
+      "name": "dependency-security-evidence",
+      "digest": "sha256:331066a7ede099ff49fb39e61d5c7a4e3dbff9a6e8c5e9e40c5522c022dc34f0",
+      "expired": false,
+      "disposition": "SEARCHED",
+      "matchingHashes": []
+    },
+    {
+      "id": 17512051395,
+      "name": "image-security-evidence",
+      "digest": "sha256:8f1e44962e31c6270d9b3f06ae3b6723ee46db8fa5ff02f492c1f8c152af692b",
+      "expired": false,
+      "disposition": "SEARCHED",
+      "matchingHashes": []
+    },
+    {
+      "id": 17512028707,
+      "name": "dependency-security-evidence",
+      "digest": "sha256:2a99843daf6818774daaa79a1ed0b231767f3342497447e0c6a845bc68caa2f0",
+      "expired": false,
+      "disposition": "SEARCHED",
+      "matchingHashes": []
+    },
+    {
+      "id": 17511651940,
+      "name": "dependency-security-evidence",
+      "digest": "sha256:8d8483b757d9963ec849ac7ecfdc1f8ac705d695bc3d80ab5facea7814a64b68",
+      "expired": false,
+      "disposition": "SEARCHED",
+      "matchingHashes": []
+    },
+    {
+      "id": 17509095714,
+      "name": "dependency-security-evidence",
+      "digest": "sha256:e7bc97f59f014e35af6dc07336278b387f0218c0be56ba6da9ae2c83959168ab",
+      "expired": false,
+      "disposition": "SEARCHED",
+      "matchingHashes": []
+    },
+    {
+      "id": 17508871687,
+      "name": "image-security-evidence",
+      "digest": "sha256:89edd05149f0332447dba972fd0317cadd92802cabc6ff5c15a757ecff2fabe9",
+      "expired": false,
+      "disposition": "SEARCHED",
+      "matchingHashes": []
+    },
+    {
+      "id": 17508867859,
+      "name": "image-security-evidence",
+      "digest": "sha256:5bb20e495d33c1d4bc27e1e4f6775ca8d688e7119b77e470f72284da352a75c9",
+      "expired": false,
+      "disposition": "SEARCHED",
+      "matchingHashes": []
+    },
+    {
+      "id": 17508568605,
+      "name": "image-security-evidence",
+      "digest": "sha256:33d15da66fe2598b3e78f8215839fb83c008dccf1fb8a62453ac05bec26f91b1",
+      "expired": false,
+      "disposition": "SEARCHED",
+      "matchingHashes": []
+    },
+    {
+      "id": 17508507141,
+      "name": "dependency-security-evidence",
+      "digest": "sha256:fc3275dded0f5ee078edeac5f2c8dc11894c1d8b70282812d5869bb46a02fc51",
+      "expired": false,
+      "disposition": "SEARCHED",
+      "matchingHashes": []
+    },
+    {
+      "id": 17508478066,
+      "name": "dependency-security-evidence",
+      "digest": "sha256:41c5b533b8443afc296b4598e5a17940836adce607782bae9406da307722c663",
+      "expired": false,
+      "disposition": "SEARCHED",
+      "matchingHashes": []
+    }
+  ],
+  "limitations": [
+    "Only currently retained Actions artifacts and published release assets are discoverable.",
+    "Archive member hashes establish byte identity and cannot establish execution custody."
+  ]
+}

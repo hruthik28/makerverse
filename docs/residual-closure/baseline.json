@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "5f173fea349191b7ccc5d7578d93fc3bb5756d1e",
+  "pr18Merged": true,
+  "mainCiRun": "50993858975",
+  "mainCiConclusion": "success",
+  "jobs": [
+    {
+      "name": "dependencies",
+      "conclusion": "success"
+    },
+    {
+      "name": "frontend",
+      "conclusion": "success"
+    },
+    {
+      "name": "packaged",
+      "conclusion": "success"
+    },
+    {
+      "name": "backend",
+      "conclusion": "success"
+    },
+    {
+      "name": "scoped-verification",
+      "conclusion": "success"
+    }
+  ],
+  "environmentMetadataHttpStatus": 200,
+  "environments": [],
+  "repositoryVariablesHttpStatus": 200,
+  "releaseConfiguration": {},
+  "limitation": "Repository metadata does not prove a provisioned or authorized target environment."
+}

@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "scope": "residual-local-evidence",
+  "files": [
+    {
+      "path": "baseline.json",
+      "sha256": "1c34f20a59a373c01c1945edea0828216c54140e6dc11023d2a7071e371ea749"
+    },
+    {
+      "path": "focused-rehydrated.json",
+      "sha256": "1a75a91f6c8a0404de6c0e85b3e38d2ecf74c9c21ded584c4b93fda387ea28d3"
+    },
+    {
+      "path": "github-audit.json",
+      "sha256": "082b5b69077f4e50b30b18d4b86054b0ef4d06a0a95c1d116a2423dbb3271861"
+    },
+    {
+      "path": "historical-audit.json",
+      "sha256": "60243bbc9af13f55b16b9dd4df97840ad6359262272cd99b041be7ae7a1090dd"
+    },
+    {
+      "path": "local-browser.json",
+      "sha256": "0c9ea671c0ab886167f5a15519543e85659f72b6a649ee6453444992d3121762"
+    },
+    {
+      "path": "paper-git-audit.json",
+      "sha256": "62edb5e519a6cca82291bcb80e27a2f91be8ebdc7c6b86a163cd6dba9af8dcaf"
+    },
+    {
+      "path": "paper-object-association.json",
+      "sha256": "441056b78859c8e83471b5dc056d1f47df88b0fb41b5a7264219d18825931a55"
+    },
+    {
+      "path": "posix-od07.json",
+      "sha256": "c5dd602f72bb87644f77d1595fd82fd45d0ee006e9cf8e642b9ce768bdcf5c0d"
+    },
+    {
+      "path": "readiness.json",
+      "sha256": "8fee865601c9176be58ab12709da28b610df595dde891f828665b1c2170c3cdf"
+    },
+    {
+      "path": "OD07_TARGET_CHECKLIST.md",
+      "sha256": "299f6b736de5db63af84618b846f777d0cd24b420f06173b4c37a7b23f83aabf"
+    }
+  ]
+}

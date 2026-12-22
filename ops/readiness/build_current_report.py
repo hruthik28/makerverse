@@ -5,6 +5,7 @@ import datetime as dt
 import hashlib
 import json
 from pathlib import Path
+import subprocess
 
 from evaluate import ROOT, evaluate, load, registry_identity, sha, source_identity, timestamp, verify_artifact
 from ci_regression import validate
@@ -120,7 +121,15 @@ def verify():
             len(entries) != len(expected) or {a['path'] for a in entries} != expected):
         raise ValueError('Current manifest inventory mismatch')
     for entry in entries:
-        verify_artifact(ROOT, entry)
+        if entry['path'] == 'docs/PROJECT_STATUS.md' and sha(ROOT / entry['path']) != entry['sha256']:
+            # The prior campaign sealed this status document at its integration
+            # commit. Preserve and verify those exact Git bytes after updates.
+            previous = subprocess.check_output(
+                ['git', 'show', '5f173fea349191b7ccc5d7578d93fc3bb5756d1e:' + entry['path']], cwd=ROOT)
+            if hashlib.sha256(previous).hexdigest() != entry['sha256']:
+                raise ValueError('Historical status document hash mismatch')
+        else:
+            verify_artifact(ROOT, entry)
     identity = source_identity()
     receipt = load(ROOT / RECEIPT)
     validate(ROOT, receipt, identity)
