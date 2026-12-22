@@ -76,7 +76,7 @@ jobs:
           MAKERVERSE_IMAGE_EVIDENCE: ${{ runner.temp }}/makerverse-image-evidence/image.json
       - name: Upload sanitized image security evidence
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
         with:
           name: image-security-evidence
           path: ${{ runner.temp }}/makerverse-image-evidence/image.json
@@ -99,7 +99,7 @@ jobs:
           MAKERVERSE_DEPENDENCY_EVIDENCE: ${{ runner.temp }}/makerverse-dependency-evidence/dependencies.json
       - name: Upload sanitized dependency security evidence
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
         with:
           name: dependency-security-evidence
           path: ${{ runner.temp }}/makerverse-dependency-evidence/dependencies.json

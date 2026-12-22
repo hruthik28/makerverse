@@ -42,8 +42,10 @@ PYTHON
 if [[ -n "${MAKERVERSE_IMAGE_EVIDENCE:-}" ]]; then
   container=""
   cleanup_container() {
-    if [[ -n "$container" ]]; then docker rm "$container" >/dev/null || true; fi
-    rm -rf -- "$scratch"
+    local cleanup_status=0
+    if [[ -n "$container" ]]; then docker rm "$container" >/dev/null || cleanup_status=$?; fi
+    rm -rf -- "$scratch" || cleanup_status=$?
+    return "$cleanup_status"
   }
   trap cleanup_container EXIT
   evidence_status=0
@@ -62,6 +64,11 @@ if [[ -n "${MAKERVERSE_IMAGE_EVIDENCE:-}" ]]; then
   if [[ "$evidence_status" != 0 ]]; then
     echo "Sanitized image evidence collection failed." >&2
     if [[ "$scan_status" == 0 ]]; then scan_status=$evidence_status; fi
+  fi
+  trap - EXIT
+  if ! cleanup_container; then
+    echo "Image evidence cleanup failed." >&2
+    if [[ "$scan_status" == 0 ]]; then scan_status=1; fi
   fi
 fi
 exit "$scan_status"
