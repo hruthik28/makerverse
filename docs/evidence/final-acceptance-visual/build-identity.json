@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "scope": "frontend-build-tree",
+  "sourceCommit": "1357cf305d6ea8b501d9b5e5e4feb0f665886646",
+  "sourceIdentity": "source-set-sha256:7751b7b05c6fc5eb364baa5eb1e8f8a7ff8bbf54d497ec07ceb62085c6b04303",
+  "buildReference": "sha256:8aaec6229ce0c2810c50758221501b837b8f8c55d7a85732d5f18c75dd3b4bb6",
+  "files": [
+    {
+      "path": "assets/index-Yip6UhlR.js",
+      "sha256": "c9276d02406108411175f7df351ae525ed75bf831277b1b441f48e87e3d9dd82"
+    },
+    {
+      "path": "assets/index-zauHUzNu.css",
+      "sha256": "defe500167e9a26e4a24f29f636c7877bdc978fe9886e931586cd2b7a48a87d1"
+    },
+    {
+      "path": "favicon.svg",
+      "sha256": "f164cd2446af43ac2f1f56dd542f4b05a74ef8af5e1944e19c671c0b968c2b9c"
+    },
+    {
+      "path": "index.html",
+      "sha256": "f6b6b60d8d0ed55461ecf871a94d4ac6c98add0188226ff9560bf964b4a4c73b"
+    },
+    {
+      "path": "landing.css",
+      "sha256": "c5cf00146c803d1ee2b6b9346b07f092c2207cae7ef5e69947c38aa6cd896c80"
+    },
+    {
+      "path": "landing.html",
+      "sha256": "2204dcb464fd08630ea709e7648edec726311b1a0c2f19316c514f171a9a7877"
+    },
+    {
+      "path": "og-makerverse.png",
+      "sha256": "b1dc2b153643107c9dad53d761c0cab0ceb505d30f3fd43722ff0069adf1dd24"
+    },
+    {
+      "path": "paper-workspace.png",
+      "sha256": "6bd8e915a2191edf70bfd78ff2ff4a953f0bab3bbde25e0bedf1d44045a4d2d6"
+    },
+    {
+      "path": "robots.txt",
+      "sha256": "331ea9090db0c9f6f597bd9840fd5b171830f6e0b3ba1cb24dfa91f0c95aedc1"
+    },
+    {
+      "path": "sitemap.xml",
+      "sha256": "32149a7459757288d1e1092b11d79c1dc5006aef31bbff9f84df5c31392949d3"
+    }
+  ]
+}

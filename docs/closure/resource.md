@@ -31,18 +31,18 @@ The measurement file is JSON containing the run's identity, workload, duration, 
 
 For the local Linux harness, run `sh ops/closure-resource/run-local-linux.sh` inside a disposable container with the repository mounted read-only at `/source`, JDK 21, Maven, procfs and cgroup v2. This executes two isolated invocations per format and removes its temporary workspace. It remains local evidence.
 
-## Opt-in target-equivalent collection
+## Target-equivalent evidence
 
-An authorized environment operator can collect retained synthetic export files on an approved, isolated Linux environment with JDK 21, Maven, procfs, and a finite cgroup v2 memory limit. Use a new evidence directory outside the repository. Supply controlled, non-secret references for the approved environment, authorization, reviewer, configuration and workload.
+The target collector is disabled pending an independently reviewed execution
+boundary. The old reference-only opt-in did not authenticate authority or
+isolation. Obtain separately authorized evidence through the controlled
+operator process and validate existing files offline.
 
 ```sh
-python -B ops/readiness/collect_target_resource.py --target-equivalent \
-  --environment-id ENV-ID --authorization-reference AUTH-REF --reviewer REVIEWER-ID \
-  --configuration-reference CONFIG-REF --workload-reference WORKLOAD-REF \
-  --output /evidence/new-run --repetitions 2 --timeout-seconds 180
-python -B ops/closure-resource/validate.py /evidence/new-run/manifest.json
+python -B ops/closure-resource/validate.py RESOURCE_MANIFEST
 ```
 
-The collector runs each format and concurrency in a separate Maven test JVM, retains the generated file, checks concurrent byte equality, and independently checks CSV quantities or PDF framing, cross-reference and placement count. It records JVM process CPU time and 10 ms sampled RSS, heap, nonheap and cgroup memory. Both container and cgroup peak fields use the same sampled cgroup current value, including Maven and other processes in that cgroup. This is a sampled high-water estimate and may miss short peaks. The temporary source copy is removed before the manifest is written. Failed collections retain partial evidence and a failure note.
-
-The workload exercises the in-process export service using a synthetic catalogue. It does not establish deployed HTTP, database, background workload, or production capacity behavior. Record those observations separately where required. The operator's explicit environment selection and independent signed target evidence remain necessary. OD-07 limits require separate owner approval.
+The validator checks retained output, measurement and correctness hashes.
+In-process samples cannot establish deployed HTTP capacity. Record independent
+service, container, database, ingress and recovery observations separately.
+OD-07 numerical approval and WP12 acceptance remain separate decisions.

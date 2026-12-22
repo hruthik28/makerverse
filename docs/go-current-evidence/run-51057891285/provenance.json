@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "scope": "reviewed-hosted-disposable-ci",
+  "sourceCommit": "1357cf305d6ea8b501d9b5e5e4feb0f665886646",
+  "runId": "51057891285",
+  "runUrl": "https://github.com/hruthik28/makerverse/actions/runs/51057891285",
+  "conclusion": "success",
+  "receipt": {
+    "artifactId": 17545354783,
+    "archiveSha256": "4b47532ae6547714b2969e4bb9056204320b4a50d76c4ba9c1c14587fe5ef73a",
+    "sha256": "661a10aa70af0a7a9d7c62a05600368d3262d331092b9d666cc7abd6f03a7479"
+  },
+  "jobs": {
+    "frontend": "success",
+    "backend": "success",
+    "packaged": "success",
+    "dependencies": "success",
+    "scoped-verification": "success"
+  },
+  "dependencyReview": "SKIPPED_NOT_PULL_REQUEST",
+  "security": {
+    "image-security-evidence": {
+      "artifactId": 17547831672,
+      "archiveSha256": "7cfaeb0f8f6e1d17b5fc67b39967cff36c1dbf595b64d1cccf2e99a8bd588078",
+      "status": "PASSED",
+      "findings": 0
+    },
+    "dependency-security-evidence": {
+      "artifactId": 17546576639,
+      "archiveSha256": "ab93f0f72966b17670c0f2c53d1a3e5033754ba6e227e3506ae1bb11e257cf96",
+      "status": "PASSED",
+      "findings": 0
+    }
+  },
+  "limitations": [
+    "GitHub metadata and archive digests were checked during import. This record is not a target attestation.",
+    "Dependency Review runs on pull requests and was skipped on this main push."
+  ]
+}

@@ -4,21 +4,14 @@ No target environment has been accessed. These procedures require an authorized 
 
 ## WP12 workload and capacity
 
-Record CPU quota, container limit, JVM settings, topology, background workload, catalogue and configuration fingerprints. Confirm representativeness with the deployment owner. The [collector](../../ops/readiness/collect_target_resource.py) runs synthetic in-process exports on Linux with JDK 21, Maven, procfs and cgroup v2. It does not measure deployed HTTP or establish target capacity by itself.
-
-On the authorized isolated host, use a new evidence directory outside the source tree. Replace each placeholder with an approved non-secret reference.
+Record CPU quota, container limit, JVM settings, topology, background workload, catalogue and configuration fingerprints. Confirm representativeness with the deployment owner. The [retained sample parser](../../ops/readiness/collect_target_resource.py)
+validates existing export observations. Target collection is disabled until an
+independently reviewed execution boundary exists. Use the approved external
+operator process to collect representative evidence, then validate it offline.
 
 ```sh
-python -B ops/readiness/collect_target_resource.py --target-equivalent \
-  --environment-id ENV-ID --authorization-reference AUTH-REF --reviewer REVIEWER-ID \
-  --configuration-reference CONFIG-REF --workload-reference WORKLOAD-REF \
-  --output /evidence/new-run --repetitions 2 --timeout-seconds 180
-python -B ops/closure-resource/validate.py /evidence/new-run/manifest.json
+python -B ops/closure-resource/validate.py RESOURCE_MANIFEST
 ```
-
-Expect exit 0 and at least two independent runs per CSV and PDF format at concurrency one and two. Verify retained output hashes, quantities and PDF structure. Record CPU, latency, process RSS, heap, nonheap and cgroup usage. The collector samples memory and uses cgroup current for both container and cgroup fields. Collect actual container RSS separately where required. Record deployed HTTP, database contention, excess admission, timeout and worker recovery observations under the approved workload. Compare against owner-approved limits only after the separate OD-07 decision.
-
-On failure retain partial outputs and the failure record. Confirm removal of the temporary source copy and test-owned processes. Retain evidence according to the approved custody policy.
 
 ## OR-05, OR-08 and trusted clock
 

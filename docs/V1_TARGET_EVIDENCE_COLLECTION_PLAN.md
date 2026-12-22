@@ -44,17 +44,18 @@ The [machine-readable plan](../ops/release-dependencies/plan.py) derives exact g
 
 ## Commands for authorized collection and offline validation
 
-On the authorized isolated Linux host with JDK 21, Maven and cgroup v2, use a new evidence directory outside the source tree. References are controlled identifiers, not credentials.
+Target collection is disabled. The former opt-in flag and reference strings did
+not authenticate an execution boundary. Use a separately reviewed and
+authorized isolated execution system, then validate the collected package
+offline. The following commands only verify existing evidence.
 
 ```sh
-python -B ops/readiness/collect_target_resource.py --target-equivalent \
-  --environment-id ENV-ID --authorization-reference AUTH-REF --reviewer AUTHORITY-REF \
-  --configuration-reference CONFIG-REF --workload-reference WORKLOAD-REF \
-  --output /evidence/new-run --repetitions 2 --timeout-seconds 180
-python -B ops/closure-resource/validate.py /evidence/new-run/manifest.json
+python -B ops/closure-resource/validate.py RESOURCE_MANIFEST
+python -B ops/readiness/evaluate_resource_limits.py --manifest RESOURCE_MANIFEST --limits APPROVED_LIMITS --trust-policy TRUST_POLICY --trust-sha256 INDEPENDENT_PIN --target-attestation TARGET_ID --limit-attestation OWNER_ID
 ```
 
-The collector runs synthetic in-process exports. It cannot establish deployed HTTP capacity. Retain failed runs and confirm cleanup of positively identified test-owned resources.
+The retained export parser can validate in-process samples. Such samples cannot
+establish deployed HTTP capacity. Retain failed runs and verify cleanup.
 
 For other gates, collect actual redacted observations using the authorized environmentâ€™s approved ingress, secret-store, database and telemetry interfaces. The recovery procedure defines backup and restore steps. The project deliberately supplies no arbitrary target connection or key-rotation command.
 

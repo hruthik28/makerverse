@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Unsigned target collection worksheet",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "scope",
+    "gate",
+    "sourceIdentity",
+    "environmentId",
+    "authorizationReference",
+    "artifactDigest",
+    "configurationDigest",
+    "operatorReference",
+    "independentReviewerReference",
+    "windowStartUtc",
+    "windowEndUtc",
+    "cleanupVerified",
+    "checks"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "scope": {
+      "const": "unsigned-collection-worksheet"
+    },
+    "gate": {
+      "type": "string"
+    },
+    "sourceIdentity": {
+      "type": "string",
+      "pattern": "^source-set-sha256:[0-9a-f]{64}$"
+    },
+    "environmentId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "authorizationReference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "artifactDigest": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "configurationDigest": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "operatorReference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "independentReviewerReference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "windowStartUtc": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "windowEndUtc": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "cleanupVerified": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "result",
+          "observedAt",
+          "expected",
+          "observed",
+          "evidence"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "result": {
+            "enum": [
+              "NOT_EXECUTED",
+              "BLOCKED",
+              "FAIL",
+              "PASS"
+            ]
+          },
+          "observedAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "expected": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "observed": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "path": {
+                  "type": "string"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

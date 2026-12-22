@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "scope": "unsigned-planning-only",
+  "sourceCommit": null,
+  "sourceIdentity": null,
+  "provider": null,
+  "region": null,
+  "dataResidencyAssessment": null,
+  "estimatedMonthlyUsd": null,
+  "approvedBudgetReference": null,
+  "database": {
+    "edition": null,
+    "version": null,
+    "availability": null,
+    "connectionBudget": null,
+    "tlsVerification": null
+  },
+  "secretManagement": {
+    "custodian": null,
+    "rotationProcedure": null,
+    "revocationProcedure": null
+  },
+  "recovery": {
+    "rpoSeconds": null,
+    "rtoSeconds": null,
+    "retention": null,
+    "independentBackupCustodian": null
+  },
+  "operations": {
+    "serviceOwner": null,
+    "onCall": null,
+    "alertRouting": null,
+    "incidentCommander": null,
+    "rollbackAuthority": null
+  },
+  "network": {
+    "dnsOwner": null,
+    "certificateOwner": null,
+    "ingressPolicyReference": null
+  },
+  "procurement": {
+    "approvalReference": null,
+    "provisioningAuthorization": null
+  },
+  "decision": null,
+  "decidedAt": null,
+  "rationale": null
+}

@@ -1,0 +1,39 @@
+name: External acceptance preflight
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  offline-acceptance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Verify offline register
+        run: python -B ops/external-acceptance/control_center.py --check-register
+      - name: Run local acceptance and evidence tests
+        run: |
+          python -B ops/external-acceptance/verify_visual_snapshot.py
+          python -B -m unittest discover -s ops/external-acceptance -p 'test_*.py'
+          python -B -m unittest discover -s ops/external-intake -p 'test_*.py'
+          python -B -m unittest discover -s ops/closure-resource -p 'test_*.py'
+          python -B -m unittest discover -s ops/closure -p 'test_*.py'
+          python -B -m unittest discover -s ops/readiness -p 'test_*.py'
+      - name: Verify retained snapshot integrity
+        run: python -B ops/external-acceptance/control_center.py --snapshot-integrity
+      - name: Monitor original and supplemental dispositions
+        run: python -B ops/external-acceptance/control_center.py --require-clean --monitor --report-only --output "$RUNNER_TEMP/external-acceptance.json"
+      - name: Verify recovery and WP14 evidence validators
+        run: |
+          pwsh -NoProfile -File ops/closure/Test-SecurityHandoff.Tests.ps1
+          pwsh -NoProfile -File ops/recovery/Test-RecoveryEvidence.Tests.ps1
+          pwsh -NoProfile -File ops/verification/Test-WP14Evidence.Tests.ps1
+          pwsh -NoProfile -File ops/verification/Test-WP14Blockers.Tests.ps1
