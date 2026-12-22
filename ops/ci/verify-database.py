@@ -109,6 +109,11 @@ def main():
         for count, outcome in re.findall(r"(?m)^\s*(\d+) (passed|failed|skipped) \([^)]+\)", result.stdout):
             print(f"Browser tests {outcome}={count}", flush=True)
         if result.returncode:
+            for location in sorted(set(re.findall(r"\[chromium\] › (tests/[a-z0-9.-]+\.ts:\d+:\d+)", result.stdout))):
+                if re.search(r"\d+\) \[chromium\] › " + re.escape(location), result.stdout):
+                    print("Failed browser test:", location, flush=True)
+            for matcher in sorted(set(re.findall(r"Error: expect\([^\n]*?\)\.(to[A-Za-z]+)\(", result.stdout))):
+                print("Browser assertion:", matcher, flush=True)
             for clue in ("no space left on device", "failed to solve", "failed to fetch",
                          "failed to compute cache key", "connection refused", "connection reset", "timed out",
                          "non-resolvable parent POM", "checksum validation failed", "too many requests",
