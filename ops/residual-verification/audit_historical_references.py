@@ -157,5 +157,6 @@ if __name__ == '__main__':
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     result = audit(args.retained_root.resolve())
-    args.output.write_bytes((json.dumps(result, indent=2) + '\n').encode())
+    with args.output.open('xb') as stream:
+        stream.write((json.dumps(result, indent=2) + '\n').encode())
     print('Verified retained targets:', len(result['references']), 'Git blobs:', result['gitBlobsScanned'])

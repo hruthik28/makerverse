@@ -55,7 +55,11 @@ def stamp(value):
 
 
 def number(value, minimum=0):
-    if type(value) not in (int, float) or not math.isfinite(value) or value < minimum:
+    try:
+        valid = type(value) in (int, float) and math.isfinite(value) and value >= minimum
+    except OverflowError:
+        valid = False
+    if not valid:
         raise ValueError('Invalid numeric observation')
     return value
 
@@ -161,6 +165,17 @@ def summarize(meta, config, observations, identity):
             ordered = sorted(intervals)
             if any(a[1] >= b[0] for a, b in zip(ordered, ordered[1:])):
                 raise ValueError('Repetition intervals overlap: ' + name + '/' + phase)
+        # The reviewed proposal specifies warmup before measured phases. A
+        # structurally complete set of samples can still falsify that ordering.
+        for run_id in sorted(run_ids):
+            previous_end = None
+            for phase in config['phases']:
+                if phase not in profile.get('phases', config['phases']):
+                    continue
+                times = [at for at, _ in groups[(name, phase, run_id)]]
+                if previous_end is not None and min(times) <= previous_end:
+                    raise ValueError('Phase order or overlap invalid: ' + name + '/' + run_id)
+                previous_end = max(times)
     return dict(schemaVersion=1, environment=meta, results=results, authorityVerified=False,
                 approvedLimits=False, releaseAuthorized=False,
                 limitations=['Telemetry authenticity and representativeness require authenticated intake.',

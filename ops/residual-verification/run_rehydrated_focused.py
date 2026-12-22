@@ -119,7 +119,8 @@ def main():
                   cleanupVerified=not parent.exists())
     if not report['cleanupVerified']:
         raise ValueError('Disposable checkout cleanup failed')
-    args.output.write_bytes((json.dumps(report, indent=2) + '\n').encode())
+    with args.output.open('xb') as stream:
+        stream.write((json.dumps(report, indent=2) + '\n').encode())
 
 
 if __name__ == '__main__':

@@ -104,5 +104,6 @@ if __name__ == '__main__':
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     result = evaluate_residual(args.retained_root)
-    args.output.write_bytes((json.dumps(result, indent=2) + '\n').encode())
+    with args.output.open('xb') as stream:
+        stream.write((json.dumps(result, indent=2) + '\n').encode())
     print('Supplemental local integrity verified; production NO_GO')

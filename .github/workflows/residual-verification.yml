@@ -20,4 +20,4 @@ jobs:
         run: |
           python -B -m unittest discover -s ops/residual-verification -p 'test_*.py'
           python -B ops/residual-verification/verify_residual_manifest.py
-          python -B ops/readiness/build_current_report.py
+          python -B ops/readiness/build_current_report.py --historical

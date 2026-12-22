@@ -75,6 +75,20 @@ class CapacityTests(unittest.TestCase):
         for value in ('{"a":1,"a":2}', '{"a":NaN}'):
             with self.assertRaises(ValueError):
                 c.parse(value)
+        for value in (True, float('inf'), float('nan'), 10**1000):
+            with self.assertRaises(ValueError):
+                c.number(value)
+
+    def test_rejects_overlapping_and_reordered_phases(self):
+        from datetime import timedelta
+        for shift in (-1, -1100):
+            rows = copy.deepcopy(self.rows)
+            for row in rows:
+                if row['runId'] == 'run-0' and row['profile'] == 'book' and row['phase'] == 'steady':
+                    at = c.stamp(row['at']) + timedelta(seconds=shift)
+                    row['at'] = at.isoformat()
+            with self.assertRaises(ValueError):
+                c.summarize(self.meta, self.config, rows, self.identity)
 
     def test_repetitions_and_mixed_workload_are_required(self):
         with self.assertRaises(ValueError):

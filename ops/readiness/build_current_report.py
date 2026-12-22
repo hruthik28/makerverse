@@ -8,7 +8,7 @@ from pathlib import Path
 import subprocess
 
 from evaluate import ROOT, evaluate, load, registry_identity, sha, source_identity, timestamp, verify_artifact
-from ci_regression import validate
+from ci_regression import committed_identities, validate
 
 DIRECTORY = 'docs/current-source-closure'
 INDEX = 'ops/readiness/current-evidence.json'
@@ -111,7 +111,7 @@ def generate(run_url):
                          artifacts=[dict(path=p, sha256=sha(ROOT / p)) for p in files]))
 
 
-def verify():
+def verify(historical=False):
     manifest = load(ROOT / MANIFEST)
     expected = {INDEX, RECEIPT, DIRECTORY + '/readiness.json', DIRECTORY + '/provenance.json',
                 DIRECTORY + '/focused.json', VERIFICATION, 'docs/PRODUCTION_READINESS_ASSESSMENT.md',
@@ -130,8 +130,11 @@ def verify():
                 raise ValueError('Historical status document hash mismatch')
         else:
             verify_artifact(ROOT, entry)
-    identity = source_identity()
     receipt = load(ROOT / RECEIPT)
+    # Historical verification authenticates the sealed receipt against its exact
+    # Git objects. The default mode still requires the working source identity.
+    identity = (committed_identities(ROOT, receipt['sourceCommit'])[0]
+                if historical else source_identity())
     validate(ROOT, receipt, identity)
     verify_hosted(receipt)
     if (manifest['sourceIdentity'] != identity or manifest['testedCommit'] != receipt['sourceCommit'] or
@@ -155,9 +158,13 @@ def verify():
 if __name__ == '__main__':
     p = argparse.ArgumentParser()
     p.add_argument('--generate', metavar='CI_RUN_URL')
+    p.add_argument('--historical', action='store_true', help='Verify the sealed source at its recorded Git commit')
     args = p.parse_args()
+    if args.generate and args.historical:
+        p.error('--generate and --historical are mutually exclusive')
     if args.generate:
         generate(args.generate)
     else:
-        verify()
-        print('Current closure manifest and evaluator verified')
+        verify(historical=args.historical)
+        print('Sealed closure manifest and evaluator verified' if args.historical else
+              'Current closure manifest and evaluator verified')
