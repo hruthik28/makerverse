@@ -46,3 +46,10 @@ backend/src/main/resources/**
 **/*.log
 **/.*
 **/.*/**
+
+# Public Supabase CA for isolated acceptance TLS verification.
+!ops/
+ops/**
+!ops/acceptance/
+ops/acceptance/**
+!ops/acceptance/supabase-root-2021.crt

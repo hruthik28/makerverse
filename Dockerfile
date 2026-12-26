@@ -27,6 +27,7 @@ RUN apt-get update \
        curl=7.81.0-1ubuntu1.32 libcurl4=7.81.0-1ubuntu1.32 \
        wget=1.21.2-2ubuntu1.6 perl-base=5.34.0-3ubuntu1.13 dpkg=1.21.1ubuntu2.7 \
     && rm -rf /var/lib/apt/lists/*
+COPY ops/acceptance/supabase-root-2021.crt /app/supabase-root-2021.crt
 WORKDIR /app
 COPY --from=build --chmod=0444 /workspace/target/makerverse-app-0.1.0-SNAPSHOT.jar app.jar
 USER 10001:10001
