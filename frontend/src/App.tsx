@@ -40,6 +40,9 @@ function readLocation() {
   if (screen === 'auth' || screen === 'verify-email' || screen === 'reset-password') return { screen: 'auth' as Screen, studio: 'paper' as Studio, id: '' };
   if (screen === 'book-calculation') return { screen: 'book-calculation' as Screen, studio: 'book' as Studio, id: '' };
   if (screen === 'brick-calculation') return { screen: 'brick-calculation' as Screen, studio: 'brick' as Studio, id: '' };
+  if (__MAKERVERSE_PERSISTENT_ACCEPTANCE_UI__) {
+    return { screen: 'dashboard' as Screen, studio: 'book' as Studio, id: '', liveListing: true };
+  }
   if (screen === 'new') return { screen: 'new' as Screen, studio: 'paper' as Studio, id: '' };
   if (screen === 'workspace') return { screen: 'workspace' as Screen, studio: (route[2] || 'paper') as Studio, id: route[1] || 'p1' };
   if (['materials', 'validation', 'instructions', 'export'].includes(screen)) return { screen: screen as Screen, studio: (route[2] || 'paper') as Studio, id: route[1] || 'p1' };
@@ -188,14 +191,14 @@ function App() {
           </>}
         </div>
         <div className="topbar-actions">
-          <span className="prototype-pill"><span aria-hidden="true" />Prototype</span>
+          {!__MAKERVERSE_PERSISTENT_ACCEPTANCE_UI__ && <span className="prototype-pill"><span aria-hidden="true" />Prototype</span>}
           <button className="avatar-button" type="button" aria-label={route.liveListing ? 'Account' : 'Sign in or manage your account'} onClick={() => { window.location.hash = '#/auth'; }}>{route.liveListing ? 'Account' : 'Sign in'}</button>
         </div>
       </header>
 
       <div className={`prototype-note ${activePage ? 'prototype-note--wide' : ''}`} role="note">
         <span className="prototype-note-mark" aria-hidden="true">i</span>
-        {route.screen === 'brick-revision-history' || route.screen === 'brick-revision-view'
+        {__MAKERVERSE_PERSISTENT_ACCEPTANCE_UI__ ? 'Persistent acceptance environment. Paper and shared capabilities are disabled.' : route.screen === 'brick-revision-history' || route.screen === 'brick-revision-view'
           ? 'Disposable integration view. Brick revision data is read only.'
           : route.liveListing ? 'Disposable integration view. Manage saved project metadata.'
           : 'Prototype preview. Sample designs are illustrations; changes stay in this browser session.'}
@@ -213,7 +216,13 @@ function App() {
           <aside className="project-rail" aria-label="Project navigation">
             <div className="rail-top"><span className="rail-label">Workspace</span><a className="rail-link is-current" href="#/projects" aria-current="page"><span className="rail-icon" aria-hidden="true">▦</span>Projects</a></div>
             <div className="rail-bottom"><span className="rail-label">Studios</span>
-              {(['paper', 'book', 'brick'] as Studio[]).map((key) => <button className="rail-link" type="button" key={key} onClick={() => { setNewStudio(key); window.location.hash = '#/new'; }}><span className={`studio-dot studio-dot--${key}`} aria-hidden="true" />{studioNames[key]}</button>)}
+              {(__MAKERVERSE_PERSISTENT_ACCEPTANCE_UI__ ? ['book', 'brick'] : ['paper', 'book', 'brick']).map((value) => {
+                const key = value as Studio;
+                return <button className="rail-link" type="button" key={key} onClick={() => {
+                  if (__MAKERVERSE_PERSISTENT_ACCEPTANCE_UI__) window.location.hash = `#/${key}-calculation`;
+                  else { setNewStudio(key); window.location.hash = '#/new'; }
+                }}><span className={`studio-dot studio-dot--${key}`} aria-hidden="true" />{studioNames[key]}</button>;
+              })}
             </div>
             <p className="rail-footnote"><a href="/landing.html">About MAKERVERSE</a></p>
           </aside>
@@ -239,7 +248,7 @@ function App() {
               <div className="page-heading">
                 <div><p className="eyebrow">Project room</p><h1>{route.liveListing ? 'Your saved projects' : title}</h1><p className="lede">{route.liveListing ? 'Browse project metadata saved to your account.' : 'Find your work and pick up where the last idea left off.'}</p></div>
                 <div className="dashboard-actions">
-                  {__MAKERVERSE_DISPOSABLE_LISTING_UI_ENABLED__ && <a className="button button--secondary" href={route.liveListing ? '#/projects' : '#/projects?mode=live'}>{route.liveListing ? 'Prototype dashboard' : 'View saved projects'}</a>}
+                  {__MAKERVERSE_DISPOSABLE_LISTING_UI_ENABLED__ && !__MAKERVERSE_PERSISTENT_ACCEPTANCE_UI__ && <a className="button button--secondary" href={route.liveListing ? '#/projects' : '#/projects?mode=live'}>{route.liveListing ? 'Prototype dashboard' : 'View saved projects'}</a>}
                   {!route.liveListing && <a className="button button--primary" href="#/new"><span aria-hidden="true">＋</span> New project</a>}
                 </div>
               </div>

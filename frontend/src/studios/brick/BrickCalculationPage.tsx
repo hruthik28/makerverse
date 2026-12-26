@@ -5,6 +5,7 @@ import type { AuthUser } from '../../api/authClient';
 import { calculateBrick, createSavedBrickConfiguration, exportSavedBrickRevision, getBrickCatalogue, reopenBrickRevision, saveBrickRevision } from '../../api/brickClient';
 import type { BrickCalculation, BrickCalculationInput, BrickCatalogue, BrickPlacementInput, BrickSavedConfiguration } from '../../api/brickClient';
 import { BrickPreview } from './BrickPreview';
+import { savedProjectSelection } from '../../projects/savedProjectSelection';
 import './brick-calculation.css';
 
 type PlacementDraft = Omit<BrickPlacementInput, 'placementId' | 'x' | 'y' | 'z'> & {
@@ -30,6 +31,7 @@ const demoCoordinates: Record<string, Array<[number, number, number, string]>> =
 };
 
 export default function BrickCalculationPage() {
+  const selection = __MAKERVERSE_PERSISTENT_ACCEPTANCE_UI__ ? savedProjectSelection(window.location.hash) : null;
   const [user, setUser] = useState<AuthUser | null>(null);
   const [sessionState, setSessionState] = useState<'checking' | 'signed-out' | 'ready' | 'unavailable'>('checking');
   const [placements, setPlacements] = useState<PlacementDraft[]>([newPlacement()]);
@@ -40,8 +42,8 @@ export default function BrickCalculationPage() {
   const [fieldErrors, setFieldErrors] = useState<Readonly<Record<string, string>>>({});
   const [savedProjectId, setSavedProjectId] = useState('');
   const [savedVersion, setSavedVersion] = useState<number | null>(null);
-  const [reopenProjectId, setReopenProjectId] = useState('');
-  const [reopenVersion, setReopenVersion] = useState('1');
+  const [reopenProjectId, setReopenProjectId] = useState(selection?.projectId ?? '');
+  const [reopenVersion, setReopenVersion] = useState(selection?.revision ?? '1');
   const [saveNotice, setSaveNotice] = useState('');
   const [catalogue, setCatalogue] = useState<BrickCatalogue | null>(null);
   const [catalogueError, setCatalogueError] = useState('');

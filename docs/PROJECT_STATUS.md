@@ -750,3 +750,12 @@ Disposable database, backup/restore, browser and operational checks passed.
 These checks do not authorize deployment or Paper activation. The hosted
 acceptance service remains separate and its database isolation and recovery
 have not been independently established.
+
+## Persistent acceptance preparation
+
+The dedicated persistent acceptance profile and authenticated Book and Brick
+workflow passed a local disposable TLS PostgreSQL and browser verification.
+The existing hosted service remains unchanged. Database isolation, backup and
+restore, target security and capacity, manual accessibility and Paper approval
+remain outstanding. See [persistent acceptance](PERSISTENT_ACCEPTANCE.md).
+Production remains NO_GO.

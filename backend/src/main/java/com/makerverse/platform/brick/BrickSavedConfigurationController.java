@@ -29,7 +29,7 @@ import java.util.UUID;
 
 /** Authenticated, Brick-only saved configuration boundary, enabled solely in disposable E2E. */
 @RestController
-@Profile("makerverse-disposable-e2e")
+@Profile({"makerverse-disposable-e2e", "persistent-acceptance"})
 @ConditionalOnProperty(name = "makerverse.brick.persistence.enabled", havingValue = "true")
 @RequestMapping("/api/v1/brick/saved-configurations")
 public final class BrickSavedConfigurationController {

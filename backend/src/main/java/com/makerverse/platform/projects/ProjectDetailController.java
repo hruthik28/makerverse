@@ -17,7 +17,7 @@ import java.util.UUID;
 
 /** Disposable-only owner-scoped project metadata read; exposes no revision or studio content. */
 @RestController
-@Profile("makerverse-disposable-e2e")
+@Profile({"makerverse-disposable-e2e", "persistent-acceptance"})
 @ConditionalOnProperty(name = "makerverse.projects.detail-enabled", havingValue = "true")
 public final class ProjectDetailController {
     private final ProjectListingPersistence persistence;

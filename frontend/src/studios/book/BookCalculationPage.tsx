@@ -6,6 +6,7 @@ import { calculateBook, createSavedBook, exportBook, reopenBook, saveBookRevisio
 import type { BookCalculation, BookCalculationInput, SavedBook } from '../../api/bookClient';
 import { listProjects } from '../../api/projectListingClient';
 import type { ProjectSummary } from '../../api/projectListingClient';
+import { savedProjectSelection } from '../../projects/savedProjectSelection';
 import './book-calculation.css';
 
 const pageCounts = Array.from({ length: 15 }, (_, index) => String(8 + index * 4));
@@ -34,6 +35,7 @@ function mutationDeadline() {
 }
 
 export default function BookCalculationPage() {
+  const selection = __MAKERVERSE_PERSISTENT_ACCEPTANCE_UI__ ? savedProjectSelection(window.location.hash) : null;
   const [user, setUser] = useState<AuthUser | null>(null);
   const [sessionState, setSessionState] = useState<'checking' | 'signed-out' | 'ready' | 'unavailable'>('checking');
   const [input, setInput] = useState(emptyInput);
@@ -43,8 +45,8 @@ export default function BookCalculationPage() {
   const [fieldErrors, setFieldErrors] = useState<Readonly<Record<string, string>>>({});
   const [saved, setSaved] = useState<SavedBook | null>(null);
   const [savedInputKey, setSavedInputKey] = useState('');
-  const [projectId, setProjectId] = useState('');
-  const [revision, setRevision] = useState('1');
+  const [projectId, setProjectId] = useState(selection?.projectId ?? '');
+  const [revision, setRevision] = useState(selection?.revision ?? '1');
   const [notice, setNotice] = useState('');
   const [saveUnknown, setSaveUnknown] = useState(false);
   const pendingSave = useRef<PendingBookSave | null>(null);

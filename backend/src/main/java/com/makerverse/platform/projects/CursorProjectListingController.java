@@ -30,7 +30,7 @@ import java.util.UUID;
 
 /** Opt-in disposable authenticated project metadata listing; never registered in ordinary runtime. */
 @RestController
-@Profile("makerverse-disposable-e2e")
+@Profile({"makerverse-disposable-e2e", "persistent-acceptance"})
 @ConditionalOnProperty(name = "makerverse.security.cursor.listing-enabled", havingValue = "true")
 public final class CursorProjectListingController {
     private static final int DEFAULT_LIMIT = 20;

@@ -21,7 +21,7 @@ import java.util.UUID;
 
 /** Brick-only revision persistence. It shares core project identity tables but never calls Paper persistence. */
 @Repository
-@Profile("makerverse-disposable-e2e")
+@Profile({"makerverse-disposable-e2e", "persistent-acceptance"})
 @ConditionalOnProperty(name = "makerverse.brick.persistence.enabled", havingValue = "true")
 public class BrickProjectPersistence {
     private static final int REVISION_LIMIT = 100;

@@ -21,7 +21,7 @@ import java.util.concurrent.Semaphore;
 
 /** Exports the exact owner-verified current Book revision in the disposable environment. */
 @Service
-@Profile("makerverse-disposable-e2e")
+@Profile({"makerverse-disposable-e2e", "persistent-acceptance"})
 @ConditionalOnProperty(name = {"makerverse.book.persistence.enabled", "makerverse.book.export.enabled"}, havingValue = "true")
 public final class BookSavedRevisionExportController {
     private static final int MAX_BYTES = 8 * 1024 * 1024;

@@ -21,7 +21,7 @@ import java.util.UUID;
 
 /** Disposable-only studio-neutral metadata shell creation. No studio runtime is invoked. */
 @RestController
-@Profile("makerverse-disposable-e2e")
+@Profile({"makerverse-disposable-e2e", "persistent-acceptance"})
 @ConditionalOnProperty(name = "makerverse.projects.shell-creation-enabled", havingValue = "true")
 public final class ProjectShellCreationController {
     private static final Set<String> FIELDS = Set.of("operationId", "name", "studio");

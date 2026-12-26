@@ -23,7 +23,7 @@ import java.util.UUID;
 
 /** Fenced, owner-scoped Book mutations using the shared durable intent/attempt ledger. */
 @Service
-@Profile("makerverse-disposable-e2e")
+@Profile({"makerverse-disposable-e2e", "persistent-acceptance"})
 @ConditionalOnProperty(name = "makerverse.book.persistence.enabled", havingValue = "true")
 public final class BookMutationCoordinator {
     private final MutationRecoveryStore store = new MutationRecoveryStore();
