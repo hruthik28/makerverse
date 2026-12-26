@@ -56,7 +56,7 @@ limitations. Assemble the five files listed by `CORE_FILES` and their manifest
 in the new directory. Run the original evaluator independently, then run
 
     python -B ops/go-campaign/evaluate_current_supplemental.py --directory .local/renewal --verify-github --output NEW_OUTPUT_JSON
-    python -B ops/external-acceptance/control_center.py --require-clean --monitor --report-only --supplemental-directory .local/renewal --verify-github
+    python -B ops/external-acceptance/control_center.py --require-clean --monitor --report-only --evidence .local/renewal/evidence.json --supplemental-directory .local/renewal --verify-github
 
 The authenticated path intentionally refuses offline verification. The default
 monitor can report an expired retained snapshot without promoting it. Retain
