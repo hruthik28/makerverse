@@ -1,5 +1,13 @@
 # MAKERVERSE Project Status
 
+## Final readiness closure campaign
+
+The [final report](FINAL_READINESS_REPORT.md) and
+[43-gate matrix](FINAL_GATE_MATRIX.json) record the verified main baseline
+and remaining accountable actions. The [reproduction guide](VERIFICATION_REPRODUCTION.md)
+distinguishes local checks from external evidence. Production remains
+NO_GO. No target access, activation or deployment was authorized.
+
 ## Final external acceptance preparation
 
 The [execution package](FINAL_EXTERNAL_ACCEPTANCE_EXECUTION_PACKAGE.md) and

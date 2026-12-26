@@ -363,3 +363,47 @@ MVR-VIS-02 is a separate outstanding owner disposition, not part of the particip
 | Production release/Phase 7 | Automated verification after authorized production implementation. | OR-09 remains Not authorized. No implementation or release is started by this decision. |
 
 No result or gate is passed solely by this decision. Continue repository-resolvable AI verification and keep non-substitutable criteria open. If a binding criterion cannot be satisfied under the no-external-person constraint, report it as a real blocker rather than relabeling it optional or passed.
+
+## Final readiness campaign - outstanding decisions
+
+These requests are unsigned. No choice or authorization has been made by
+this campaign. The [gate matrix](FINAL_GATE_MATRIX.json) remains the
+authoritative report of the evaluated dispositions.
+
+| Gate | Accountable authority | Decision and consequences |
+| --- | --- | --- |
+| od07-owner | Resource policy owner | Approve measured numerical limits, request changes and repeat affected measurements, or defer. Lower limits can reject supported workflows; higher limits increase resource exposure. Approval needs authenticated target measurements and explicit workflow consequences. See [OD-07](V1_OD07_DECISION_RECORD.md). |
+| paper-owner | Product owner | Record satisfied, changes required or insufficient evidence for each OD-PAPER-05 criterion. Assess subtype, canonical bytes, atomicity, recovery, security, resources and historical custody. A positive readiness decision still needs separate activation authorization. See [Paper review](closure/PAPER_OWNER_REVIEW.md). |
+| visual-owner | Accountable visual owner | Approve, reject or defer the exact reviewed build and captures after finding dispositions. Rejection requires correction and another review. Automated comparisons supply no owner approval. See [visual procedure](GO_VISUAL_PROTOTYPE.md). |
+| paper-activation | Paper activation authority | Explicitly authorize a bounded environment, routes, limits, rollback and security controls, or keep the runtime disabled. General UI, COPY and exports require their own approved scope. |
+| shared-assistance | Product owner | Authorize a bounded versioned template and suggestion scope for named studios, or defer. Specify dimensions, profile pins, confirmation, limits and unsupported inputs. Deferral leaves implementation unauthorized. |
+| shared-workflow | Product owner | Authorize bounded shared revision recovery and confirmed deletion for named studios, or defer. Define ownership, version conflicts, retention and replay. Permanent deletion needs an approved recovery policy. |
+| release | Release authority | Authorize the exact artifact and environment only after all applicable mandatory gates pass, or defer. Release authorization does not perform deployment. |
+
+The implementation gates `paper-runtime`, `shared-assistance-implementation`
+and `shared-workflow-implementation` remain NOT_SATISFIED. Only the
+separately authorized engineering owner may implement and verify their
+approved scope. Existing private studio workflows confer no shared approval.
+
+The `paper-history` evidence custodian must supply authentic bytes and
+custody for the recorded hash. If unavailable, the owner must explicitly
+record the discrepancy and its consequences. Such a record does not
+silently satisfy the hash requirement.
+
+Hosting and operations owners must separately decide provider, region,
+residency, budget, backup retention, recovery objectives, alert ownership
+and environment access. See [hosting options](GO_HOSTING_OPTIONS.md).
+No provider choice, procurement or production credential is implied.
+
+## Prepare a decision record
+
+For each owner or authorization gate, create a new unsigned worksheet
+in a controlled location.
+
+    python -B ops/external-acceptance/decision_worksheet.py --gate GATE_ID --output NEW_WORKSHEET_JSON
+
+Use the exact source identity, artifact and configuration digests, evidence
+references, criterion values, rationale, workflow consequences, authority
+reference and decision time. Leave the worksheet pending until the actual
+authority acts. Submit the separately signed attestation with the independent
+trust policy to the original evaluator. The worksheet cannot sign or authorize.
