@@ -42,6 +42,18 @@ The original execution path allowed authorization reuse, policy and executable s
 
 Structural verification cannot establish that a collector ran, measured the declared target, used the stated units or truthfully asserted recovery and correctness. A malicious collector can fabricate a consistent package. Independent authenticated target attestation and the owner's numerical decision remain mandatory. Hashes establish integrity of the supplied bytes only.
 
+For target intake, the retained export manifest must also record
+`sourceIdentity`, `authorizationReference`, `artifactSha256` and
+`configurationSha256`. The first two must match the signed target submission.
+The target reviewer must independently establish the artifact and configuration
+identities before signing the manifest reference. Structural validation alone
+cannot establish that those identities describe the measured deployment.
+The standalone historical structure check remains available for older records.
+The target comparison requires approved duration, output-size and service-RSS
+limits. Their values must come from the separately signed owner policy.
+That policy must bind the same artifact and configuration digests as the
+authenticated measurement manifest, as required by the OD-07 decision record.
+
 | Severity | Original location and exploit condition | Disposition |
 | --- | --- | --- |
 | High | authorize and run accepted the same signed record repeatedly during its validity window. An operator could replay a costly collection. | Execution disabled. Single-use enforcement requires the approved execution boundary. |

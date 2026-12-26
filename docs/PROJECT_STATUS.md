@@ -733,3 +733,10 @@ source-bound regression and separate supplemental local verification.
 The original evaluation remains BLOCKED with 20 local passes. Supplemental
 local integrity records 21 local passes. Both retain production NO_GO.
 Target, owner, manual accessibility and activation decisions remain open.
+
+## Five-workstream offline verification
+
+The [closure review](FIVE_WORKSTREAM_CLOSURE_REVIEW.md) records offline
+evidence guard improvements and the outstanding external decisions. No gate
+is promoted. OD-07 remains blocked, WP12 and WP14 remain unaccepted, Paper
+activation remains unauthorized, and production remains NO_GO.

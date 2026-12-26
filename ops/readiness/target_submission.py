@@ -124,6 +124,7 @@ def validate(root, artifacts, gate, identity, environment, verified_at, now, max
         spec.loader.exec_module(module)
         module.validate(attachments['resource-manifest'])
         resource = load(attachments['resource-manifest'])
+        module.validate_target_binding(resource, identity, authorization)
         if resource['environmentId'] != environment or timestamp(resource['observedAt']) > observed:
             raise ValueError('Resource environment or time mismatch')
         if not any((root / a['path']).resolve() == attachments['resource-manifest'] for a in artifacts):

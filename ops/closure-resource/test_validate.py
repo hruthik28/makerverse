@@ -11,6 +11,17 @@ spec.loader.exec_module(resource)
 
 
 class ValidationTests(unittest.TestCase):
+    def test_target_binding_rejects_replayed_or_unidentified_measurements(self):
+        identity = 'source-set-sha256:' + 'a' * 64
+        data = dict(sourceIdentity=identity, authorizationReference='test-only',
+                    artifactSha256='b' * 64, configurationSha256='c' * 64)
+        resource.validate_target_binding(data, identity, 'test-only')
+        for field, value in (('sourceIdentity', 'source-set-sha256:' + 'd' * 64),
+                             ('authorizationReference', 'other'),
+                             ('artifactSha256', ''), ('configurationSha256', None)):
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                resource.validate_target_binding(dict(data, **{field: value}), identity, 'test-only')
+
     def test_rejects_incomplete_and_accepts_structural_fixture(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

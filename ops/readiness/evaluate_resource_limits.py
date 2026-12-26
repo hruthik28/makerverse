@@ -12,6 +12,20 @@ METRICS = {'durationMs', 'cpuMs', 'jvmRssBytes', 'heapBytes', 'nonHeapBytes', 'c
            'containerPeakBytes', 'cgroupPeakBytes', 'artifactBytes'}
 
 
+def validate_policy_coverage(policy):
+    # These dimensions are identified by the governing resource specification.
+    # The numerical values must come from a separately signed owner policy.
+    limits = policy.get('limits')
+    if not isinstance(limits, dict) or not {'durationMs', 'artifactBytes', 'jvmRssBytes'} <= set(limits):
+        raise ValueError('Approved export duration, size and RSS limits required')
+
+
+def validate_policy_identity(data, policy):
+    for key in ('artifactSha256', 'configurationSha256'):
+        if not data.get(key) or policy.get(key) != data[key]:
+            raise ValueError('Approved resource policy identity mismatch: ' + key)
+
+
 def compare(runs, policy):
     limits = policy.get('limits')
     if policy.get('schemaVersion') != 1 or not isinstance(limits, dict) or not limits or not set(limits) <= METRICS:
@@ -25,7 +39,7 @@ def compare(runs, policy):
             value = run[metric]
             if type(value) not in (int, float) or not math.isfinite(value) or value <= 0:
                 raise ValueError('Invalid measurement')
-            if value > limit:
+            if value > limit or (metric == 'jvmRssBytes' and value == limit):
                 violations.append(dict(runId=run['runId'], metric=metric, value=value, limit=limit))
     return violations
 
@@ -46,8 +60,11 @@ def validate_comparison(manifest, limits, records, target_id, owner_id, identity
                 or ('expiresAt' in record and timestamp(record['expiresAt']) < now)):
             raise ValueError('Attestation does not authorize this comparison')
     data, policy = load(manifest), load(limits)
+    module.validate_target_binding(data, identity, target.get('authorizationReference'))
     if target['environmentId'] != data['environmentId'] or policy.get('environmentId') != data['environmentId']:
         raise ValueError('Environment mismatch')
+    validate_policy_coverage(policy)
+    validate_policy_identity(data, policy)
     return compare(data['runs'], policy)
 
 

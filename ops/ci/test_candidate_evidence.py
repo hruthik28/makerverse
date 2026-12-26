@@ -1,6 +1,7 @@
 import unittest
 
 from candidate_evidence import validate
+from test_verify_wp14_candidate import CandidateVerificationTest  # Run with candidate evidence checks.
 
 
 class CandidateEvidenceTest(unittest.TestCase):

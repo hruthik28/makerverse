@@ -1,20 +1,30 @@
+-- Read-only history shape check after the Flyway migration runner has validated
+-- checksums against the packaged migrations. This query does not replace Flyway.
 BEGIN TRANSACTION READ ONLY;
 DO $$
-DECLARE
-    missing_versions TEXT;
 BEGIN
-    SELECT string_agg(expected.version, ', ' ORDER BY expected.version)
-    INTO missing_versions
-    FROM (VALUES ('1'), ('2'), ('3'), ('4'), ('5'), ('6'), ('7'), ('8'), ('9'), ('10'), ('11'), ('12'), ('13'), ('14'), ('15'), ('16'), ('17'), ('18'), ('19')) AS expected(version)
-    WHERE NOT EXISTS (
-        SELECT 1
-        FROM public.flyway_schema_history AS history
-        WHERE history.version = expected.version
-          AND history.success
-    );
+    IF (SELECT count(*) FROM public.flyway_schema_history) <> 19 THEN
+        RAISE EXCEPTION 'Unexpected Flyway history row count';
+    END IF;
 
-    IF missing_versions IS NOT NULL THEN
-        RAISE EXCEPTION 'Required successful Flyway migrations are missing: %', missing_versions;
+    -- Installed rank defines application order. Checking the complete ordered
+    -- sequence also rejects missing, duplicate, future and failed entries.
+    IF EXISTS (
+        SELECT 1
+        FROM (
+            SELECT version, type, script, checksum, success,
+                   row_number() OVER (ORDER BY installed_rank) AS ordinal
+            FROM public.flyway_schema_history
+        ) AS history
+        WHERE version IS DISTINCT FROM CAST(ordinal AS text)
+           OR type IS DISTINCT FROM 'SQL'
+           OR success IS DISTINCT FROM TRUE
+           OR checksum IS NULL
+           OR script IS NULL
+           OR script !~ '^V[1-9][0-9]*__.+[.]sql$'
+           OR split_part(script, '__', 1) IS DISTINCT FROM ('V' || version)
+    ) THEN
+        RAISE EXCEPTION 'Flyway history is incomplete, failed or out of order';
     END IF;
 END $$;
 COMMIT;

@@ -35,7 +35,31 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPOSITORY: ${{ github.repository }}
         run: python3 ops/ci/verify-environment.py "$REPOSITORY" production
-      - name: Verify candidate and request approved deployment
+      - name: Verify candidate publication and release evidence
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPOSITORY: ${{ github.repository }}
+          CANDIDATE_COMMIT: ${{ inputs.commit }}
+          CANDIDATE_DIGEST: ${{ inputs.digest }}
+          EVIDENCE_REFERENCE: ${{ inputs.evidence }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$CANDIDATE_COMMIT" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$CANDIDATE_DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]]
+          test -n "$EVIDENCE_REFERENCE"
+          evidence_dir="$(mktemp -d)"
+          trap 'rm -rf -- "$evidence_dir"' EXIT
+          run_id="$(gh run list --repo "$REPOSITORY" --workflow candidate.yml --commit "$CANDIDATE_COMMIT" --status success --json databaseId --jq '.[0].databaseId')"
+          [[ "$run_id" =~ ^[0-9]+$ ]]
+          gh api "repos/$REPOSITORY/actions/runs/$run_id" > "$evidence_dir/run.json"
+          gh api "repos/$REPOSITORY/actions/runs/$run_id/jobs?per_page=100" > "$evidence_dir/jobs.json"
+          gh run download "$run_id" --repo "$REPOSITORY" --name candidate-security-evidence --dir "$evidence_dir/artifact"
+          python3 ops/ci/verify_wp14_candidate.py --run "$evidence_dir/run.json" \
+            --jobs "$evidence_dir/jobs.json" --manifest "$evidence_dir/artifact/manifest.json" \
+            --scan "$evidence_dir/artifact/image.json" \
+            --repository "$REPOSITORY" --commit "$CANDIDATE_COMMIT" --digest "$CANDIDATE_DIGEST"
+      - name: Request approved deployment
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}

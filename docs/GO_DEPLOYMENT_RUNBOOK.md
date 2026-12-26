@@ -61,3 +61,12 @@ Disposable CI proves only the exercised local paths. Target key custody,
 ingress, retention, recovery objectives and release authorization require
 independent evidence. The [blocker register](PRODUCTION_BLOCKERS.md) remains
 authoritative for open gates.
+
+## Deployment evidence guard
+
+The protected workflow checks the successful candidate publication job and its
+source and image manifest. Release and migration approval verification is not
+implemented. A free-text evidence reference cannot authorize deployment.
+The workflow therefore stops before requesting a deployment until an
+approved authenticated verifier is implemented and reviewed. Do not remove
+the guard or enable production deployment to work around it.
