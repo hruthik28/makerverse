@@ -101,7 +101,7 @@ public class BrickProjectPersistence {
                      WHERE id=? AND project_id=? AND owner_user_id=? AND studio_type='BRICK'
                     """, rs -> rs.next() ? rs.getLong(1) : null, revisionId, projectId, ownerId);
             if (requestedVersion == null) throw new BrickProjectNotFoundException();
-            if (requestedVersion != currentVersion) {
+            if (!requestedVersion.equals(currentVersion)) {
                 UUID headRevisionId = jdbc.query("""
                         SELECT id FROM project_revision
                          WHERE project_id=? AND owner_user_id=? AND version=? AND studio_type='BRICK'
