@@ -228,6 +228,26 @@ def main():
         if args.monitor and expired_snapshot and stale_only and result['productionDecision'] == 'NO_GO':
             print('Snapshot expired. Fresh independently verified evidence is required.')
             return 0
+        # A changed checkout cannot inherit acceptance from an older snapshot.
+        # Monitor mode may report that expected condition after verifying the
+        # archived bytes and their pinned source, without promoting any gate.
+        source_changed = result['supplemental'].get('reason') == 'CI source or tooling identity mismatch'
+        mismatch_checks = {'Source identity mismatch', 'Expired evidence',
+                           'Selected CI regression is too old for current acceptance'}
+        mismatch_only = bool(failed) and all(r['kind'] == 'local' and
+            set(r['checks']) & mismatch_checks and
+            set(r['checks']) <= mismatch_checks | {'artifact hashes, timestamp and source identity verified'}
+            for r in failed)
+        if args.monitor and source_changed and mismatch_only and result['productionDecision'] == 'NO_GO':
+            directory = safe(ROOT, args.supplemental_directory + '/manifest.json').parent
+            verify_manifest(directory)
+            receipt = load(directory / 'ci-regression.json')
+            from build_current_report import historical_validation_root
+            with historical_validation_root(receipt) as historical_root:
+                validate_ci(historical_root, receipt, receipt['sourceIdentity'])
+            validate_hosted(load(directory / 'verification.json'), receipt, sha(directory / 'ci-regression.json'))
+            print('Snapshot belongs to a different source. Fresh evidence is required.')
+            return 0
         if failed or not supplemental_valid:
             return 1
         return 0 if args.report_only or result['productionDecision'] == 'GO' else 2
