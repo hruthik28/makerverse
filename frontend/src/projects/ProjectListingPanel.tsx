@@ -94,7 +94,11 @@ export default function ProjectListingPanel() {
   }
 
   return <>
-    <form className="project-shell-form" onSubmit={createShell} aria-label="Create project shell">
+    {__MAKERVERSE_PERSISTENT_ACCEPTANCE_UI__ && <div className="dashboard-actions">
+      <a className="button button--primary" href="#/book-calculation">New Book</a>
+      <a className="button button--primary" href="#/brick-calculation">New Brick</a>
+    </div>}
+    {!__MAKERVERSE_PERSISTENT_ACCEPTANCE_UI__ && <form className="project-shell-form" onSubmit={createShell} aria-label="Create project shell">
       <div className="project-shell-form__fields">
         <label className="filter-control" htmlFor="project-shell-name"><span>Project name</span>
           <input id="project-shell-name" name="name" value={shellName} maxLength={120} required autoComplete="off"
@@ -123,7 +127,7 @@ export default function ProjectListingPanel() {
         {createError.fieldErrors['/name'] && <p id="project-shell-name-error">Enter a project name of 1 to 120 characters.</p>}
         {createError.fieldErrors['/studio'] && <p>Choose a supported studio.</p>}
       </div>}
-    </form>
+    </form>}
     <section className="project-tools" aria-label="Saved project list controls">
       <form className="live-list-search" onSubmit={search}>
         <label className="search-control"><span className="search-icon" aria-hidden="true">⌕</span><span className="visually-hidden">Search saved projects by name</span>
@@ -133,7 +137,7 @@ export default function ProjectListingPanel() {
       </form>
       <div className="filter-control"><label htmlFor="saved-studio-filter">Studio</label>
         <select id="saved-studio-filter" value={studio ?? ''} onChange={(event) => { setStudio((event.target.value || null) as ProjectStudio | null); resetPage(); }}>
-          <option value="">All studios</option><option value="PAPER">Paper</option><option value="BOOK">Book</option><option value="BRICK">Brick</option>
+          <option value="">All studios</option>{!__MAKERVERSE_PERSISTENT_ACCEPTANCE_UI__ && <option value="PAPER">Paper</option>}<option value="BOOK">Book</option><option value="BRICK">Brick</option>
         </select>
       </div>
       <div className="filter-control"><label htmlFor="saved-sort-projects">Sort by</label>
@@ -166,6 +170,8 @@ export default function ProjectListingPanel() {
             <span className={`project-studio project-studio--${meta.className}`}>{meta.label}</span>
             <time className="project-date" dateTime={project.updatedAt}>{displayDate(project.updatedAt)}</time>
             <span className="project-version">{project.currentVersion === 0 ? 'Not started' : `Revision ${project.currentVersion}`}</span>
+            {__MAKERVERSE_PERSISTENT_ACCEPTANCE_UI__ && project.currentVersion > 0 && project.studio !== 'PAPER' &&
+              <a className="button button--secondary" href={`#/${project.studio.toLowerCase()}-calculation?projectId=${project.id}&revision=${project.currentVersion}`}>Open studio</a>}
           </li>;
         })}
       </ul>

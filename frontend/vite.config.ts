@@ -4,11 +4,12 @@ import { disposableBrickExportUiEnabled, disposableListingUiEnabled } from './sr
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, '.', 'MAKERVERSE_');
-  const listingUiEnabled = disposableListingUiEnabled(
+  const persistentAcceptanceUi = process.env.MAKERVERSE_PERSISTENT_ACCEPTANCE_UI === 'true';
+  const listingUiEnabled = persistentAcceptanceUi || disposableListingUiEnabled(
     process.env.MAKERVERSE_E2E_PROJECT,
     process.env.MAKERVERSE_PROJECT_LISTING_UI_ENABLED,
   );
-  const brickExportUiEnabled = disposableBrickExportUiEnabled(
+  const brickExportUiEnabled = persistentAcceptanceUi || disposableBrickExportUiEnabled(
     process.env.MAKERVERSE_E2E_PROJECT,
     process.env.MAKERVERSE_BRICK_SAVED_EXPORT_UI_ENABLED,
   );
@@ -18,6 +19,7 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [react()],
     define: {
+      __MAKERVERSE_PERSISTENT_ACCEPTANCE_UI__: JSON.stringify(persistentAcceptanceUi),
       __MAKERVERSE_DISPOSABLE_LISTING_UI_ENABLED__: JSON.stringify(listingUiEnabled),
       __MAKERVERSE_DISPOSABLE_BRICK_EXPORT_UI_ENABLED__: JSON.stringify(brickExportUiEnabled),
       __MAKERVERSE_PROJECT_LIST_PAGE_SIZE__: JSON.stringify(projectListingPageSize),

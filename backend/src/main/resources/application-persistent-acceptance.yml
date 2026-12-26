@@ -1,0 +1,40 @@
+spring:
+  flyway:
+    enabled: false
+  datasource:
+    url: ${MAKERVERSE_DATABASE_URL}
+    username: ${MAKERVERSE_DATABASE_USER}
+    password: ${MAKERVERSE_DATABASE_PASSWORD}
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+makerverse:
+  migrations:
+    run: false
+  book:
+    calculation:
+      enabled: true
+    persistence:
+      enabled: true
+    export:
+      enabled: true
+  brick:
+    calculation:
+      enabled: true
+    persistence:
+      enabled: true
+    history:
+      enabled: true
+    export:
+      enabled: true
+  projects:
+    shell-creation-enabled: true
+    detail-enabled: true
+    rename-enabled: true
+  security:
+    cursor:
+      enabled: true
+      listing-enabled: true
+  paper:
+    integration:
+      enabled: false

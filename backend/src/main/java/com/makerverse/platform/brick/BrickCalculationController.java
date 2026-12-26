@@ -24,7 +24,7 @@ import java.util.UUID;
 
 /** Opt-in authenticated disposable calculation/export boundary with no persistence dependency. */
 @RestController
-@Profile("makerverse-disposable-e2e")
+@Profile({"makerverse-disposable-e2e", "persistent-acceptance"})
 @ConditionalOnProperty(name = "makerverse.brick.calculation.enabled", havingValue = "true")
 public final class BrickCalculationController {
     private static final int LOCAL_CANDIDATE_MAX_PLACEMENTS = 2_000;

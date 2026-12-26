@@ -30,7 +30,7 @@ import java.util.Optional;
 
 /** Owner-scoped Brick current-head export. It is absent unless the disposable profile and both server flags are active. */
 @RestController
-@Profile("makerverse-disposable-e2e")
+@Profile({"makerverse-disposable-e2e", "persistent-acceptance"})
 @ConditionalOnExpression("(${makerverse.brick.persistence.enabled:false} and ${makerverse.brick.export.enabled:false}) or (${makerverse.book.persistence.enabled:false} and ${makerverse.book.export.enabled:false})")
 public final class BrickSavedRevisionExportController {
     private static final int MAX_REQUEST_BYTES = 1_024;
