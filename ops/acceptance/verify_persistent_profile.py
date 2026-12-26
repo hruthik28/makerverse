@@ -145,6 +145,9 @@ try {
   const download=await downloadPromise;
   const bytes=await readFile(await download.path());
   assert.equal(bytes.subarray(0,4).toString(),'%PDF');
+  assert.equal(download.suggestedFilename(),'book-'+id+'-r2.pdf');
+  assert.ok(bytes.includes(Buffer.from('MAKERVERSE Book construction guide')));
+  assert.ok(bytes.toString('latin1').trimEnd().endsWith('%%EOF'));
   await page.goto(origin+'/#/projects');
   await page.locator('[data-project-id="'+brick+'"]').getByRole('link',{name:'Open studio'}).click();
   await page.getByRole('button',{name:'Reopen saved revision'}).click();
@@ -156,7 +159,18 @@ try {
    const file=await pending;
    const content=await readFile(await file.path());
    assert.ok(content.length>0);
-   if (magic) assert.equal(content.subarray(0,4).toString(),magic);
+   if (magic) {
+    assert.equal(content.subarray(0,4).toString(),magic);
+    assert.ok(content.includes(Buffer.from('Project ID: '+brick)));
+    assert.ok(content.includes(Buffer.from('Revision version: 1')));
+    assert.ok(content.toString('latin1').trimEnd().endsWith('%%EOF'));
+   } else {
+    const csv=content.toString('utf8');
+    assert.ok(csv.includes('# projectId: '+brick+'\r\n'));
+    assert.ok(csv.includes('# revisionVersion: 1\r\n'));
+    assert.ok(csv.includes('partId,description,color,requiredQuantity,availableQuantity,missingQuantity\r\n'));
+    assert.ok(csv.trimEnd().split('\r\n').at(-1).split(',').length>=6);
+   }
   }
   await page.goto(origin+'/#/auth');
   await page.getByRole('button',{name:'Sign out'}).click();
@@ -178,7 +192,11 @@ def browser(stage, origin, project=""):
     p = subprocess.run(["node", "--input-type=module", "-e", browser_script], cwd=ROOT / "frontend",
                        env=e, capture_output=True, text=True, timeout=150)
     if p.returncode:
-        raise RuntimeError("Local browser stage failed: " + stage)
+        detail = p.stderr[-3000:]
+        for value in e.values():
+            if len(value) >= 8:
+                detail = detail.replace(value, "[redacted]")
+        raise RuntimeError("Local browser stage failed: " + stage + "\n" + detail)
     return p.stdout.strip()
 
 
