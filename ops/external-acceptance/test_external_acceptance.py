@@ -5,6 +5,8 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import shutil
+from types import SimpleNamespace
 
 import control_center as center
 import hosting_cost
@@ -13,9 +15,39 @@ import datetime as dt
 from unittest.mock import patch
 import manual_package as manual
 import target_intake
+import evaluate_current_supplemental as supplemental
 
 
 class RegisterTests(unittest.TestCase):
+    def test_expired_snapshot_still_validates_focused_inventory(self):
+        source = center.ROOT / 'docs/go-current-evidence/run-51052350250'
+        receipt = center.load(source / 'ci-regression.json')
+        end = supplemental.timestamp(receipt['endUtc'])
+        max_age = center.load(center.ROOT / 'ops/readiness/requirements.json')['localAnchor']['runMaxAgeSeconds']
+
+        class FrozenDatetime(dt.datetime):
+            @classmethod
+            def now(cls, tz=None):
+                return end + dt.timedelta(seconds=max_age + 1)
+
+        with tempfile.TemporaryDirectory(dir=center.ROOT) as temporary:
+            directory = Path(temporary) / 'snapshot'
+            shutil.copytree(source, directory)
+            clock = SimpleNamespace(datetime=FrozenDatetime, timezone=dt.timezone)
+            with patch.object(supplemental, 'dt', clock):
+                with self.assertRaisesRegex(ValueError, 'CI receipt expired'):
+                    supplemental.evaluate_current(directory)
+                focused = directory / 'focused.json'
+                report = center.load(focused)
+                report['checks'] = []
+                focused.write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
+                manifest_path = directory / 'manifest.json'
+                manifest = center.load(manifest_path)
+                manifest['files']['focused.json'] = hashlib.sha256(focused.read_bytes()).hexdigest()
+                manifest_path.write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
+                with self.assertRaisesRegex(ValueError, 'Incomplete focused check inventory'):
+                    supplemental.evaluate_current(directory)
+
     def test_all_governing_gates_have_unique_recipes_and_valid_routes(self):
         registry = center.load(center.ROOT / 'ops/readiness/requirements.json')
         recipes = center.validate_recipes(registry, center.load(center.RECIPES))

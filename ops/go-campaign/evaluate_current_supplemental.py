@@ -72,16 +72,26 @@ def evaluate_current(directory):
     validate_ci(ROOT, receipt, identity)
     validate_hosted(load(directory / 'verification.json'), receipt, sha(receipt_path))
     max_age = registry['localAnchor']['runMaxAgeSeconds']
-    if not 0 <= (now - timestamp(receipt['endUtc'])).total_seconds() <= max_age:
-        raise ValueError('CI receipt expired')
+    age = (now - timestamp(receipt['endUtc'])).total_seconds()
+    if age < 0:
+        raise ValueError('CI receipt is in the future')
+    expired = age > max_age
     audit = load(directory / 'audit.json')
     report = load(directory / 'focused.json')
     if audit.get('sourceCommit') != receipt['sourceCommit'] or report.get('sourceCommit') != receipt['sourceCommit']:
         raise ValueError('Focused source commit mismatch')
-    validate_inventory(ROOT, report, audit, identity, now, max_age, audit_path=relative + '/audit.json')
+    # Expiration must not hide a malformed inventory from the monitor.
+    validate_inventory(ROOT, report, audit, identity, now, float('inf') if expired else max_age,
+                       audit_path=relative + '/audit.json')
     results = evaluate(ROOT, registry, load(directory / 'evidence.json'), identity, now)
-    if any(r['status'] == 'FAILED' for r in results):
+    failed = [r for r in results if r['status'] == 'FAILED']
+    stale_checks = {'Expired evidence', 'Selected CI regression is too old for current acceptance'}
+    if any(not (expired and r['kind'] == 'local' and set(r['checks']) & stale_checks and
+                set(r['checks']) <= stale_checks | {'artifact hashes, timestamp and source identity verified'})
+           for r in failed):
         raise ValueError('Original evaluator rejected evidence')
+    if expired:
+        raise ValueError('CI receipt expired')
     gate = next(r for r in results if r['id'] == 'evidence-and-release')
     definition = next(g for g in registry['gates'] if g['id'] == gate['id'])
     if gate['status'] != 'IMPLEMENTED_UNVERIFIED' or definition['kind'] != 'local' or not definition.get('offlineValidation'):
