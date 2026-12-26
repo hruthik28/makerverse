@@ -34,7 +34,7 @@ public final class ProductionConfigurationValidator {
             @Value("${spring.datasource.hikari.minimum-idle:2}") int minimumIdle,
             Environment environment) {
         if (!validOrigin(origin) || !origin.equals(publicOrigin)
-                || !validDatabaseUrl(databaseUrl) || !"makerverse_app".equals(databaseUser)
+                || !validDatabaseUrl(databaseUrl) || !validDatabaseUser(databaseUrl, databaseUser)
                 || databasePassword.isBlank() || migrationsRequested || automaticFlyway
                 || !validPool(maximumPoolSize, minimumIdle)
                 || Arrays.asList(environment.getActiveProfiles()).contains("makerverse-disposable-e2e")
@@ -55,6 +55,18 @@ public final class ProductionConfigurationValidator {
                     && uri.getRawUserInfo() == null && uri.getRawQuery() == null
                     && uri.getRawFragment() == null && "".equals(uri.getRawPath())
                     && (uri.getPort() == -1 || uri.getPort() == 443);
+        } catch (IllegalArgumentException invalid) {
+            return false;
+        }
+    }
+
+    static boolean validDatabaseUser(String databaseUrl, String user) {
+        if ("makerverse_app".equals(user)) return true;
+        if (user == null || !user.matches("makerverse_app\\.[a-z0-9]{20}")) return false;
+        try {
+            if (!databaseUrl.startsWith("jdbc:postgresql://")) return false;
+            String host = URI.create(databaseUrl.substring(5)).getHost();
+            return host != null && host.matches("aws-[0-9]+-[a-z0-9-]+\\.pooler\\.supabase\\.com");
         } catch (IllegalArgumentException invalid) {
             return false;
         }

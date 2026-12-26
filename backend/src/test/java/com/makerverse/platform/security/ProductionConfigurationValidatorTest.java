@@ -51,6 +51,22 @@ class ProductionConfigurationValidatorTest {
     }
 
     @Test
+    void acceptsOnlyTheRestrictedRoleOnSupabaseSessionPoolers() {
+        String pooler = "jdbc:postgresql://aws-1-ap-southeast-1.pooler.supabase.com:5432/postgres?sslmode=verify-full";
+        String user = "makerverse_app.abcdefghijklmnopqrst";
+        assertTrue(ProductionConfigurationValidator.validDatabaseUser(pooler, user));
+        assertFalse(ProductionConfigurationValidator.validDatabaseUser(pooler, "makerverse_migrator.abcdefghijklmnopqrst"));
+        assertFalse(ProductionConfigurationValidator.validDatabaseUser(pooler, "makerverse_app.short"));
+        assertFalse(ProductionConfigurationValidator.validDatabaseUser(
+                "jdbc:postgresql://aws-1-ap-southeast-1.pooler.supabase.com.example.org/postgres?sslmode=verify-full", user));
+        assertFalse(ProductionConfigurationValidator.validDatabaseUser(
+                "jdbc:postgresql://db.example.org/postgres?sslmode=verify-full", user));
+        new ProductionConfigurationValidator("https://example.org", "https://example.org", pooler, user,
+                true, true, "mail.example.org", "test-user", "test-password", "sender@example.org",
+                false, false, "test", 10, 2, new MockEnvironment());
+    }
+
+    @Test
     void requiresVerifiedDatabaseTlsAndSeparateCredentials() {
         assertTrue(ProductionConfigurationValidator.validDatabaseUrl("jdbc:postgresql://db.example.org/app?sslmode=verify-full"));
         assertFalse(ProductionConfigurationValidator.validDatabaseUrl("jdbc:postgresql://db.example.org/app?sslmode=require"));
