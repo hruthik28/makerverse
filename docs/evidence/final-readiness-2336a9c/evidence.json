@@ -1,0 +1,345 @@
+{
+  "schemaVersion": 1,
+  "records": [
+    {
+      "id": "local-paper-four-families-dimensions-and-topology",
+      "gate": "paper-four-families-dimensions-and-topology",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-26T08:10:28.547834+00:00",
+      "sourceIdentity": "source-set-sha256:7751b7b05c6fc5eb364baa5eb1e8f8a7ff8bbf54d497ec07ceb62085c6b04303",
+      "commit": "2336a9ca01d4d4f3645d2bc5c148ebe29b5d2e26",
+      "ciRegression": "docs/evidence/final-readiness-2336a9c/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/evidence/final-readiness-2336a9c/ci-regression.json",
+          "sha256": "51c0b13d762b811622e2ff576468bb380944a265223f0442074ac5e1fcb20bb3"
+        }
+      ]
+    },
+    {
+      "id": "local-paper-cuts-folds-labels-and-instructions",
+      "gate": "paper-cuts-folds-labels-and-instructions",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-26T08:10:28.547834+00:00",
+      "sourceIdentity": "source-set-sha256:7751b7b05c6fc5eb364baa5eb1e8f8a7ff8bbf54d497ec07ceb62085c6b04303",
+      "commit": "2336a9ca01d4d4f3645d2bc5c148ebe29b5d2e26",
+      "ciRegression": "docs/evidence/final-readiness-2336a9c/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/evidence/final-readiness-2336a9c/ci-regression.json",
+          "sha256": "51c0b13d762b811622e2ff576468bb380944a265223f0442074ac5e1fcb20bb3"
+        }
+      ]
+    },
+    {
+      "id": "local-paper-sheet-fit-and-estimates",
+      "gate": "paper-sheet-fit-and-estimates",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-26T08:10:28.547834+00:00",
+      "sourceIdentity": "source-set-sha256:7751b7b05c6fc5eb364baa5eb1e8f8a7ff8bbf54d497ec07ceb62085c6b04303",
+      "commit": "2336a9ca01d4d4f3645d2bc5c148ebe29b5d2e26",
+      "ciRegression": "docs/evidence/final-readiness-2336a9c/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/evidence/final-readiness-2336a9c/ci-regression.json",
+          "sha256": "51c0b13d762b811622e2ff576468bb380944a265223f0442074ac5e1fcb20bb3"
+        }
+      ]
+    },
+    {
+      "id": "local-paper-pdf-and-svg-zip",
+      "gate": "paper-pdf-and-svg-zip",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-26T08:10:28.547834+00:00",
+      "sourceIdentity": "source-set-sha256:7751b7b05c6fc5eb364baa5eb1e8f8a7ff8bbf54d497ec07ceb62085c6b04303",
+      "commit": "2336a9ca01d4d4f3645d2bc5c148ebe29b5d2e26",
+      "ciRegression": "docs/evidence/final-readiness-2336a9c/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/evidence/final-readiness-2336a9c/ci-regression.json",
+          "sha256": "51c0b13d762b811622e2ff576468bb380944a265223f0442074ac5e1fcb20bb3"
+        }
+      ]
+    },
+    {
+      "id": "local-paper-save-and-canonical-identity",
+      "gate": "paper-save-and-canonical-identity",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-26T08:10:28.547834+00:00",
+      "sourceIdentity": "source-set-sha256:7751b7b05c6fc5eb364baa5eb1e8f8a7ff8bbf54d497ec07ceb62085c6b04303",
+      "commit": "2336a9ca01d4d4f3645d2bc5c148ebe29b5d2e26",
+      "ciRegression": "docs/evidence/final-readiness-2336a9c/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/evidence/final-readiness-2336a9c/ci-regression.json",
+          "sha256": "51c0b13d762b811622e2ff576468bb380944a265223f0442074ac5e1fcb20bb3"
+        }
+      ]
+    },
+    {
+      "id": "local-paper-persistence-and-security",
+      "gate": "paper-persistence-and-security",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-26T08:10:28.547834+00:00",
+      "sourceIdentity": "source-set-sha256:7751b7b05c6fc5eb364baa5eb1e8f8a7ff8bbf54d497ec07ceb62085c6b04303",
+      "commit": "2336a9ca01d4d4f3645d2bc5c148ebe29b5d2e26",
+      "ciRegression": "docs/evidence/final-readiness-2336a9c/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/evidence/final-readiness-2336a9c/ci-regression.json",
+          "sha256": "51c0b13d762b811622e2ff576468bb380944a265223f0442074ac5e1fcb20bb3"
+        }
+      ]
+    },
+    {
+      "id": "local-book-sizes-page-counts-and-signatures",
+      "gate": "book-sizes-page-counts-and-signatures",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-26T08:10:28.547834+00:00",
+      "sourceIdentity": "source-set-sha256:7751b7b05c6fc5eb364baa5eb1e8f8a7ff8bbf54d497ec07ceb62085c6b04303",
+      "commit": "2336a9ca01d4d4f3645d2bc5c148ebe29b5d2e26",
+      "ciRegression": "docs/evidence/final-readiness-2336a9c/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/evidence/final-readiness-2336a9c/ci-regression.json",
+          "sha256": "51c0b13d762b811622e2ff576468bb380944a265223f0442074ac5e1fcb20bb3"
+        }
+      ]
+    },
+    {
+      "id": "local-book-binding-cover-and-fit",
+      "gate": "book-binding-cover-and-fit",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-26T08:10:28.547834+00:00",
+      "sourceIdentity": "source-set-sha256:7751b7b05c6fc5eb364baa5eb1e8f8a7ff8bbf54d497ec07ceb62085c6b04303",
+      "commit": "2336a9ca01d4d4f3645d2bc5c148ebe29b5d2e26",
+      "ciRegression": "docs/evidence/final-readiness-2336a9c/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/evidence/final-readiness-2336a9c/ci-regression.json",
+          "sha256": "51c0b13d762b811622e2ff576468bb380944a265223f0442074ac5e1fcb20bb3"
+        }
+      ]
+    },
+    {
+      "id": "local-book-saved-revision-and-exports",
+      "gate": "book-saved-revision-and-exports",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-26T08:10:28.547834+00:00",
+      "sourceIdentity": "source-set-sha256:7751b7b05c6fc5eb364baa5eb1e8f8a7ff8bbf54d497ec07ceb62085c6b04303",
+      "commit": "2336a9ca01d4d4f3645d2bc5c148ebe29b5d2e26",
+      "ciRegression": "docs/evidence/final-readiness-2336a9c/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/evidence/final-readiness-2336a9c/ci-regression.json",
+          "sha256": "51c0b13d762b811622e2ff576468bb380944a265223f0442074ac5e1fcb20bb3"
+        }
+      ]
+    },
+    {
+      "id": "local-brick-catalogue-placements-and-connection-rules",
+      "gate": "brick-catalogue-placements-and-connection-rules",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-26T08:10:28.547834+00:00",
+      "sourceIdentity": "source-set-sha256:7751b7b05c6fc5eb364baa5eb1e8f8a7ff8bbf54d497ec07ceb62085c6b04303",
+      "commit": "2336a9ca01d4d4f3645d2bc5c148ebe29b5d2e26",
+      "ciRegression": "docs/evidence/final-readiness-2336a9c/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/evidence/final-readiness-2336a9c/ci-regression.json",
+          "sha256": "51c0b13d762b811622e2ff576468bb380944a265223f0442074ac5e1fcb20bb3"
+        }
+      ]
+    },
+    {
+      "id": "local-brick-inventory-instructions-and-preview",
+      "gate": "brick-inventory-instructions-and-preview",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-26T08:10:28.547834+00:00",
+      "sourceIdentity": "source-set-sha256:7751b7b05c6fc5eb364baa5eb1e8f8a7ff8bbf54d497ec07ceb62085c6b04303",
+      "commit": "2336a9ca01d4d4f3645d2bc5c148ebe29b5d2e26",
+      "ciRegression": "docs/evidence/final-readiness-2336a9c/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/evidence/final-readiness-2336a9c/ci-regression.json",
+          "sha256": "51c0b13d762b811622e2ff576468bb380944a265223f0442074ac5e1fcb20bb3"
+        }
+      ]
+    },
+    {
+      "id": "local-brick-saved-identity-history-and-exports",
+      "gate": "brick-saved-identity-history-and-exports",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-26T08:10:28.547834+00:00",
+      "sourceIdentity": "source-set-sha256:7751b7b05c6fc5eb364baa5eb1e8f8a7ff8bbf54d497ec07ceb62085c6b04303",
+      "commit": "2336a9ca01d4d4f3645d2bc5c148ebe29b5d2e26",
+      "ciRegression": "docs/evidence/final-readiness-2336a9c/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/evidence/final-readiness-2336a9c/ci-regression.json",
+          "sha256": "51c0b13d762b811622e2ff576468bb380944a265223f0442074ac5e1fcb20bb3"
+        }
+      ]
+    },
+    {
+      "id": "local-registration-verification-and-reset",
+      "gate": "registration-verification-and-reset",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-26T08:10:28.547834+00:00",
+      "sourceIdentity": "source-set-sha256:7751b7b05c6fc5eb364baa5eb1e8f8a7ff8bbf54d497ec07ceb62085c6b04303",
+      "commit": "2336a9ca01d4d4f3645d2bc5c148ebe29b5d2e26",
+      "ciRegression": "docs/evidence/final-readiness-2336a9c/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/evidence/final-readiness-2336a9c/ci-regression.json",
+          "sha256": "51c0b13d762b811622e2ff576468bb380944a265223f0442074ac5e1fcb20bb3"
+        }
+      ]
+    },
+    {
+      "id": "local-password-csrf-and-authorization",
+      "gate": "password-csrf-and-authorization",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-26T08:10:28.547834+00:00",
+      "sourceIdentity": "source-set-sha256:7751b7b05c6fc5eb364baa5eb1e8f8a7ff8bbf54d497ec07ceb62085c6b04303",
+      "commit": "2336a9ca01d4d4f3645d2bc5c148ebe29b5d2e26",
+      "ciRegression": "docs/evidence/final-readiness-2336a9c/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/evidence/final-readiness-2336a9c/ci-regression.json",
+          "sha256": "51c0b13d762b811622e2ff576468bb380944a265223f0442074ac5e1fcb20bb3"
+        }
+      ]
+    },
+    {
+      "id": "local-cursor-and-key-lifecycle",
+      "gate": "cursor-and-key-lifecycle",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-26T08:10:28.547834+00:00",
+      "sourceIdentity": "source-set-sha256:7751b7b05c6fc5eb364baa5eb1e8f8a7ff8bbf54d497ec07ceb62085c6b04303",
+      "commit": "2336a9ca01d4d4f3645d2bc5c148ebe29b5d2e26",
+      "ciRegression": "docs/evidence/final-readiness-2336a9c/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/evidence/final-readiness-2336a9c/ci-regression.json",
+          "sha256": "51c0b13d762b811622e2ff576468bb380944a265223f0442074ac5e1fcb20bb3"
+        }
+      ]
+    },
+    {
+      "id": "local-proxy-trust-and-secret-redaction",
+      "gate": "proxy-trust-and-secret-redaction",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-26T08:10:28.547834+00:00",
+      "sourceIdentity": "source-set-sha256:7751b7b05c6fc5eb364baa5eb1e8f8a7ff8bbf54d497ec07ceb62085c6b04303",
+      "commit": "2336a9ca01d4d4f3645d2bc5c148ebe29b5d2e26",
+      "ciRegression": "docs/evidence/final-readiness-2336a9c/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/evidence/final-readiness-2336a9c/ci-regression.json",
+          "sha256": "51c0b13d762b811622e2ff576468bb380944a265223f0442074ac5e1fcb20bb3"
+        }
+      ]
+    },
+    {
+      "id": "local-project-revisions-and-recovery",
+      "gate": "project-revisions-and-recovery",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-26T08:10:28.547834+00:00",
+      "sourceIdentity": "source-set-sha256:7751b7b05c6fc5eb364baa5eb1e8f8a7ff8bbf54d497ec07ceb62085c6b04303",
+      "commit": "2336a9ca01d4d4f3645d2bc5c148ebe29b5d2e26",
+      "ciRegression": "docs/evidence/final-readiness-2336a9c/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/evidence/final-readiness-2336a9c/ci-regression.json",
+          "sha256": "51c0b13d762b811622e2ff576468bb380944a265223f0442074ac5e1fcb20bb3"
+        }
+      ]
+    },
+    {
+      "id": "local-schema-and-recovery",
+      "gate": "schema-and-recovery",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-26T08:10:28.547834+00:00",
+      "sourceIdentity": "source-set-sha256:7751b7b05c6fc5eb364baa5eb1e8f8a7ff8bbf54d497ec07ceb62085c6b04303",
+      "commit": "2336a9ca01d4d4f3645d2bc5c148ebe29b5d2e26",
+      "ciRegression": "docs/evidence/final-readiness-2336a9c/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/evidence/final-readiness-2336a9c/ci-regression.json",
+          "sha256": "51c0b13d762b811622e2ff576468bb380944a265223f0442074ac5e1fcb20bb3"
+        }
+      ]
+    },
+    {
+      "id": "local-responsive-and-accessible-workflows",
+      "gate": "responsive-and-accessible-workflows",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-26T08:10:28.547834+00:00",
+      "sourceIdentity": "source-set-sha256:7751b7b05c6fc5eb364baa5eb1e8f8a7ff8bbf54d497ec07ceb62085c6b04303",
+      "commit": "2336a9ca01d4d4f3645d2bc5c148ebe29b5d2e26",
+      "ciRegression": "docs/evidence/final-readiness-2336a9c/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/evidence/final-readiness-2336a9c/ci-regression.json",
+          "sha256": "51c0b13d762b811622e2ff576468bb380944a265223f0442074ac5e1fcb20bb3"
+        }
+      ]
+    },
+    {
+      "id": "local-limits-and-load",
+      "gate": "limits-and-load",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-26T08:10:28.547834+00:00",
+      "sourceIdentity": "source-set-sha256:7751b7b05c6fc5eb364baa5eb1e8f8a7ff8bbf54d497ec07ceb62085c6b04303",
+      "commit": "2336a9ca01d4d4f3645d2bc5c148ebe29b5d2e26",
+      "ciRegression": "docs/evidence/final-readiness-2336a9c/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/evidence/final-readiness-2336a9c/ci-regression.json",
+          "sha256": "51c0b13d762b811622e2ff576468bb380944a265223f0442074ac5e1fcb20bb3"
+        }
+      ]
+    }
+  ]
+}

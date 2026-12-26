@@ -1,0 +1,1263 @@
+{
+  "schemaVersion": 1,
+  "evaluatedAt": "2026-12-26T08:37:34.918153+00:00",
+  "sourceCommit": "2336a9ca01d4d4f3645d2bc5c148ebe29b5d2e26",
+  "sourceIdentity": "source-set-sha256:7751b7b05c6fc5eb364baa5eb1e8f8a7ff8bbf54d497ec07ceb62085c6b04303",
+  "registrySha256": "efe5febdf16b933a5e3a9c89a9b5329dac02433d692155e557ed889dda957d99",
+  "workingTreeClean": true,
+  "originalCounts": {
+    "PASS_LOCAL": 20,
+    "BLOCKED_EXTERNAL_EVIDENCE": 10,
+    "IMPLEMENTED_UNVERIFIED": 1,
+    "NOT_APPLICABLE": 1,
+    "BLOCKED_OWNER_DECISION": 3,
+    "NOT_AUTHORIZED": 4,
+    "NOT_SATISFIED": 4
+  },
+  "supplemental": {
+    "status": "VALID",
+    "counts": {
+      "PASS_LOCAL": 21,
+      "BLOCKED_EXTERNAL_EVIDENCE": 10,
+      "NOT_APPLICABLE": 1,
+      "BLOCKED_OWNER_DECISION": 3,
+      "NOT_AUTHORIZED": 4,
+      "NOT_SATISFIED": 4
+    },
+    "gates": {
+      "book-binding-cover-and-fit": "PASS_LOCAL",
+      "book-saved-revision-and-exports": "PASS_LOCAL",
+      "book-sizes-page-counts-and-signatures": "PASS_LOCAL",
+      "brick-catalogue-placements-and-connection-rules": "PASS_LOCAL",
+      "brick-inventory-instructions-and-preview": "PASS_LOCAL",
+      "brick-saved-identity-history-and-exports": "PASS_LOCAL",
+      "clock-target": "BLOCKED_EXTERNAL_EVIDENCE",
+      "cursor-and-key-lifecycle": "PASS_LOCAL",
+      "cursor-target": "BLOCKED_EXTERNAL_EVIDENCE",
+      "deployment-configuration": "BLOCKED_EXTERNAL_EVIDENCE",
+      "evidence-and-release": "PASS_LOCAL",
+      "legacy-data": "NOT_APPLICABLE",
+      "limits-and-load": "PASS_LOCAL",
+      "migration-target": "BLOCKED_EXTERNAL_EVIDENCE",
+      "od07-owner": "BLOCKED_OWNER_DECISION",
+      "paper-activation": "NOT_AUTHORIZED",
+      "paper-cuts-folds-labels-and-instructions": "PASS_LOCAL",
+      "paper-four-families-dimensions-and-topology": "PASS_LOCAL",
+      "paper-history": "NOT_SATISFIED",
+      "paper-owner": "BLOCKED_OWNER_DECISION",
+      "paper-pdf-and-svg-zip": "PASS_LOCAL",
+      "paper-persistence-and-security": "PASS_LOCAL",
+      "paper-runtime": "NOT_SATISFIED",
+      "paper-save-and-canonical-identity": "PASS_LOCAL",
+      "paper-sheet-fit-and-estimates": "PASS_LOCAL",
+      "password-csrf-and-authorization": "PASS_LOCAL",
+      "project-revisions-and-recovery": "PASS_LOCAL",
+      "proxy-target": "BLOCKED_EXTERNAL_EVIDENCE",
+      "proxy-trust-and-secret-redaction": "PASS_LOCAL",
+      "recovery-target": "BLOCKED_EXTERNAL_EVIDENCE",
+      "registration-verification-and-reset": "PASS_LOCAL",
+      "release": "NOT_AUTHORIZED",
+      "resource-policy-comparison": "BLOCKED_EXTERNAL_EVIDENCE",
+      "resource-target": "BLOCKED_EXTERNAL_EVIDENCE",
+      "responsive-and-accessible-workflows": "PASS_LOCAL",
+      "rollback-target": "BLOCKED_EXTERNAL_EVIDENCE",
+      "schema-and-recovery": "PASS_LOCAL",
+      "security-target": "BLOCKED_EXTERNAL_EVIDENCE",
+      "shared-assistance": "NOT_AUTHORIZED",
+      "shared-assistance-implementation": "NOT_SATISFIED",
+      "shared-workflow": "NOT_AUTHORIZED",
+      "shared-workflow-implementation": "NOT_SATISFIED",
+      "visual-owner": "BLOCKED_OWNER_DECISION"
+    }
+  },
+  "closureCounts": {
+    "closed": 21,
+    "target_evidence": 10,
+    "unsatisfied": 5,
+    "owner_decision": 2,
+    "authorization": 4,
+    "manual_acceptance": 1
+  },
+  "productionDecision": "NO_GO",
+  "releaseAuthorizationVerified": false,
+  "gates": [
+    {
+      "gateId": "book-binding-cover-and-fit",
+      "requirement": "Book binding, cover and fit",
+      "kind": "local",
+      "originalDisposition": "PASS_LOCAL",
+      "supplementalDisposition": "PASS_LOCAL",
+      "closureStatus": "closed",
+      "dependencies": [],
+      "authorityType": "Governing requirement owner",
+      "requiredPermission": "Local source-bound verification only",
+      "requiredInput": "Source-bound regression receipt",
+      "externalAction": "Run complete regression for Book binding, cover and fit.",
+      "collectionProcedure": "Run source-bound disposable regression.",
+      "expectedEvidence": "Run complete regression for Book binding, cover and fit.",
+      "safetyPreconditions": "Disposable local environment only",
+      "procedureReference": "docs/GO_CONVERSION_CAMPAIGN.md",
+      "validationCommand": "python -B ops/readiness/evaluate.py --output NEW_DIRECTORY",
+      "acceptanceCommand": "python -B ops/readiness/evaluate.py --evidence EVIDENCE_JSON --trust-policy POLICY_JSON --trust-sha256 INDEPENDENT_SHA256 --output NEW_DIRECTORY",
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ]
+    },
+    {
+      "gateId": "book-saved-revision-and-exports",
+      "requirement": "Book saved revision and exports",
+      "kind": "local",
+      "originalDisposition": "PASS_LOCAL",
+      "supplementalDisposition": "PASS_LOCAL",
+      "closureStatus": "closed",
+      "dependencies": [],
+      "authorityType": "Governing requirement owner",
+      "requiredPermission": "Local source-bound verification only",
+      "requiredInput": "Source-bound regression receipt",
+      "externalAction": "Run complete regression for Book saved revision and exports.",
+      "collectionProcedure": "Run source-bound disposable regression.",
+      "expectedEvidence": "Run complete regression for Book saved revision and exports.",
+      "safetyPreconditions": "Disposable local environment only",
+      "procedureReference": "docs/GO_CONVERSION_CAMPAIGN.md",
+      "validationCommand": "python -B ops/readiness/evaluate.py --output NEW_DIRECTORY",
+      "acceptanceCommand": "python -B ops/readiness/evaluate.py --evidence EVIDENCE_JSON --trust-policy POLICY_JSON --trust-sha256 INDEPENDENT_SHA256 --output NEW_DIRECTORY",
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ]
+    },
+    {
+      "gateId": "book-sizes-page-counts-and-signatures",
+      "requirement": "Book sizes, page counts and signatures",
+      "kind": "local",
+      "originalDisposition": "PASS_LOCAL",
+      "supplementalDisposition": "PASS_LOCAL",
+      "closureStatus": "closed",
+      "dependencies": [],
+      "authorityType": "Governing requirement owner",
+      "requiredPermission": "Local source-bound verification only",
+      "requiredInput": "Source-bound regression receipt",
+      "externalAction": "Run complete regression for Book sizes, page counts and signatures.",
+      "collectionProcedure": "Run source-bound disposable regression.",
+      "expectedEvidence": "Run complete regression for Book sizes, page counts and signatures.",
+      "safetyPreconditions": "Disposable local environment only",
+      "procedureReference": "docs/GO_CONVERSION_CAMPAIGN.md",
+      "validationCommand": "python -B ops/readiness/evaluate.py --output NEW_DIRECTORY",
+      "acceptanceCommand": "python -B ops/readiness/evaluate.py --evidence EVIDENCE_JSON --trust-policy POLICY_JSON --trust-sha256 INDEPENDENT_SHA256 --output NEW_DIRECTORY",
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ]
+    },
+    {
+      "gateId": "brick-catalogue-placements-and-connection-rules",
+      "requirement": "Brick catalogue, placements and connection rules",
+      "kind": "local",
+      "originalDisposition": "PASS_LOCAL",
+      "supplementalDisposition": "PASS_LOCAL",
+      "closureStatus": "closed",
+      "dependencies": [],
+      "authorityType": "Governing requirement owner",
+      "requiredPermission": "Local source-bound verification only",
+      "requiredInput": "Source-bound regression receipt",
+      "externalAction": "Run complete regression for Brick catalogue, placements and connection rules.",
+      "collectionProcedure": "Run source-bound disposable regression.",
+      "expectedEvidence": "Run complete regression for Brick catalogue, placements and connection rules.",
+      "safetyPreconditions": "Disposable local environment only",
+      "procedureReference": "docs/GO_CONVERSION_CAMPAIGN.md",
+      "validationCommand": "python -B ops/readiness/evaluate.py --output NEW_DIRECTORY",
+      "acceptanceCommand": "python -B ops/readiness/evaluate.py --evidence EVIDENCE_JSON --trust-policy POLICY_JSON --trust-sha256 INDEPENDENT_SHA256 --output NEW_DIRECTORY",
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ]
+    },
+    {
+      "gateId": "brick-inventory-instructions-and-preview",
+      "requirement": "Brick inventory, instructions and preview",
+      "kind": "local",
+      "originalDisposition": "PASS_LOCAL",
+      "supplementalDisposition": "PASS_LOCAL",
+      "closureStatus": "closed",
+      "dependencies": [],
+      "authorityType": "Governing requirement owner",
+      "requiredPermission": "Local source-bound verification only",
+      "requiredInput": "Source-bound regression receipt",
+      "externalAction": "Run complete regression for Brick inventory, instructions and preview.",
+      "collectionProcedure": "Run source-bound disposable regression.",
+      "expectedEvidence": "Run complete regression for Brick inventory, instructions and preview.",
+      "safetyPreconditions": "Disposable local environment only",
+      "procedureReference": "docs/GO_CONVERSION_CAMPAIGN.md",
+      "validationCommand": "python -B ops/readiness/evaluate.py --output NEW_DIRECTORY",
+      "acceptanceCommand": "python -B ops/readiness/evaluate.py --evidence EVIDENCE_JSON --trust-policy POLICY_JSON --trust-sha256 INDEPENDENT_SHA256 --output NEW_DIRECTORY",
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ]
+    },
+    {
+      "gateId": "brick-saved-identity-history-and-exports",
+      "requirement": "Brick saved identity, history and exports",
+      "kind": "local",
+      "originalDisposition": "PASS_LOCAL",
+      "supplementalDisposition": "PASS_LOCAL",
+      "closureStatus": "closed",
+      "dependencies": [],
+      "authorityType": "Governing requirement owner",
+      "requiredPermission": "Local source-bound verification only",
+      "requiredInput": "Source-bound regression receipt",
+      "externalAction": "Run complete regression for Brick saved identity, history and exports.",
+      "collectionProcedure": "Run source-bound disposable regression.",
+      "expectedEvidence": "Run complete regression for Brick saved identity, history and exports.",
+      "safetyPreconditions": "Disposable local environment only",
+      "procedureReference": "docs/GO_CONVERSION_CAMPAIGN.md",
+      "validationCommand": "python -B ops/readiness/evaluate.py --output NEW_DIRECTORY",
+      "acceptanceCommand": "python -B ops/readiness/evaluate.py --evidence EVIDENCE_JSON --trust-policy POLICY_JSON --trust-sha256 INDEPENDENT_SHA256 --output NEW_DIRECTORY",
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ]
+    },
+    {
+      "gateId": "clock-target",
+      "requirement": "Provide approved clock lineage, fencing and restart evidence.",
+      "kind": "target",
+      "originalDisposition": "BLOCKED_EXTERNAL_EVIDENCE",
+      "supplementalDisposition": "BLOCKED_EXTERNAL_EVIDENCE",
+      "closureStatus": "target_evidence",
+      "dependencies": [],
+      "authorityType": "Authorized clock authority owner",
+      "requiredPermission": "Database authority and security reviewer",
+      "requiredInput": "Approved isolated clock lineage and restart exercise",
+      "externalAction": "Verify trusted clock lineage, epoch fencing and failure behavior.",
+      "collectionProcedure": "Observe monotonicity, restart, stale epoch rejection and unavailable authority behavior; retain independent observations.",
+      "expectedEvidence": "Signed clock submission and security handoff",
+      "safetyPreconditions": "No changes to live clock authority or production data.",
+      "procedureReference": "docs/closure/SECURITY_TARGET_HANDOFF.md",
+      "validationCommand": "python -B ops/external-acceptance/target_intake.py inspect --evidence EVIDENCE_JSON --trust-policy TRUST_POLICY --trust-sha256 INDEPENDENT_PIN --gate clock-target --environment ENV_ID --authorization-reference AUTH_REF",
+      "acceptanceCommand": "python -B ops/readiness/evaluate.py --evidence EVIDENCE_JSON --trust-policy POLICY_JSON --trust-sha256 INDEPENDENT_SHA256 --output NEW_DIRECTORY",
+      "checks": []
+    },
+    {
+      "gateId": "cursor-and-key-lifecycle",
+      "requirement": "Cursor and key lifecycle",
+      "kind": "local",
+      "originalDisposition": "PASS_LOCAL",
+      "supplementalDisposition": "PASS_LOCAL",
+      "closureStatus": "closed",
+      "dependencies": [],
+      "authorityType": "Governing requirement owner",
+      "requiredPermission": "Local source-bound verification only",
+      "requiredInput": "Source-bound regression receipt",
+      "externalAction": "Run complete regression for Cursor and key lifecycle.",
+      "collectionProcedure": "Run source-bound disposable regression.",
+      "expectedEvidence": "Run complete regression for Cursor and key lifecycle.",
+      "safetyPreconditions": "Disposable local environment only",
+      "procedureReference": "docs/GO_CONVERSION_CAMPAIGN.md",
+      "validationCommand": "python -B ops/readiness/evaluate.py --output NEW_DIRECTORY",
+      "acceptanceCommand": "python -B ops/readiness/evaluate.py --evidence EVIDENCE_JSON --trust-policy POLICY_JSON --trust-sha256 INDEPENDENT_SHA256 --output NEW_DIRECTORY",
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ]
+    },
+    {
+      "gateId": "cursor-target",
+      "requirement": "Provide target cursor key custody, rotation, revocation and clock evidence.",
+      "kind": "target",
+      "originalDisposition": "BLOCKED_EXTERNAL_EVIDENCE",
+      "supplementalDisposition": "BLOCKED_EXTERNAL_EVIDENCE",
+      "closureStatus": "target_evidence",
+      "dependencies": [],
+      "authorityType": "Deployment security owner",
+      "requiredPermission": "Security owner and authorized isolated operator",
+      "requiredInput": "Scoped exercise authorization, key identifiers, database and clock lineage",
+      "externalAction": "Verify key custody, rotation, revocation, retained decryption and nonce uniqueness.",
+      "collectionProcedure": "Exercise approved synthetic key lifecycle and record independent redacted results for each target check.",
+      "expectedEvidence": "Signed cursor submission and security handoff manifest",
+      "safetyPreconditions": "No key material or credentials in evidence; stop on missing authority.",
+      "procedureReference": "docs/closure/SECURITY_TARGET_HANDOFF.md",
+      "validationCommand": "python -B ops/external-acceptance/target_intake.py inspect --evidence EVIDENCE_JSON --trust-policy TRUST_POLICY --trust-sha256 INDEPENDENT_PIN --gate cursor-target --environment ENV_ID --authorization-reference AUTH_REF",
+      "acceptanceCommand": "python -B ops/readiness/evaluate.py --evidence EVIDENCE_JSON --trust-policy POLICY_JSON --trust-sha256 INDEPENDENT_SHA256 --output NEW_DIRECTORY",
+      "checks": []
+    },
+    {
+      "gateId": "deployment-configuration",
+      "requirement": "Validate the intended deployment configuration",
+      "kind": "target",
+      "originalDisposition": "BLOCKED_EXTERNAL_EVIDENCE",
+      "supplementalDisposition": "BLOCKED_EXTERNAL_EVIDENCE",
+      "closureStatus": "target_evidence",
+      "dependencies": [
+        {
+          "id": "schema-and-recovery",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "authorityType": "Deployment owner",
+      "requiredPermission": "Deployment owner and independent reviewer",
+      "requiredInput": "Approved isolated target, immutable image digest, redacted configuration",
+      "externalAction": "Verify effective deployment configuration and dependencies.",
+      "collectionProcedure": "Compare effective secret references, proxy, clock, TLS and dependency health with the approved configuration.",
+      "expectedEvidence": "Signed deployment submission and redacted configuration",
+      "safetyPreconditions": "No production deployment or secret values.",
+      "procedureReference": "docs/GO_DEPLOYMENT_RUNBOOK.md",
+      "validationCommand": "python -B ops/external-acceptance/target_intake.py inspect --evidence EVIDENCE_JSON --trust-policy TRUST_POLICY --trust-sha256 INDEPENDENT_PIN --gate deployment-configuration --environment ENV_ID --authorization-reference AUTH_REF",
+      "acceptanceCommand": "python -B ops/readiness/evaluate.py --evidence EVIDENCE_JSON --trust-policy POLICY_JSON --trust-sha256 INDEPENDENT_SHA256 --output NEW_DIRECTORY",
+      "checks": []
+    },
+    {
+      "gateId": "evidence-and-release",
+      "requirement": "Evidence and release",
+      "kind": "local",
+      "originalDisposition": "IMPLEMENTED_UNVERIFIED",
+      "supplementalDisposition": "PASS_LOCAL",
+      "closureStatus": "unsatisfied",
+      "dependencies": [],
+      "authorityType": "Governing requirement owner",
+      "requiredPermission": "CI evidence custodian",
+      "requiredInput": "Successful hosted receipt, independently pinned digest and retained evidence",
+      "externalAction": "Retain the verified supplemental local result and refresh source-bound evidence when it expires.",
+      "collectionProcedure": "The original gate remains implemented unverified. Validate the independent focused inventory and hosted receipt through the supplemental evaluator. Refresh after expiry or source change.",
+      "expectedEvidence": "Fresh source-bound regression receipt and focused integrity manifest",
+      "safetyPreconditions": "Local CI cannot establish target evidence or release authorization.",
+      "procedureReference": "docs/GO_CONVERSION_CAMPAIGN.md",
+      "validationCommand": "python -B ops/readiness/evaluate.py --output NEW_DIRECTORY",
+      "acceptanceCommand": "python -B ops/readiness/evaluate.py --evidence EVIDENCE_JSON --trust-policy POLICY_JSON --trust-sha256 INDEPENDENT_SHA256 --output NEW_DIRECTORY",
+      "checks": []
+    },
+    {
+      "gateId": "legacy-data",
+      "requirement": "External legacy dataset is outside current V1 scope under the recorded owner decision.",
+      "kind": "applicability",
+      "originalDisposition": "NOT_APPLICABLE",
+      "supplementalDisposition": "NOT_APPLICABLE",
+      "closureStatus": "closed",
+      "dependencies": [],
+      "authorityType": "Owner if scope changes",
+      "requiredPermission": "Registered decision owner",
+      "requiredInput": "Existing OR-06 decision record",
+      "externalAction": "Retain the registered OR-06 applicability decision.",
+      "collectionProcedure": "Verify the registered decision quotation and artifact hash through the original evaluator.",
+      "expectedEvidence": "Unchanged validated applicability record",
+      "safetyPreconditions": "Do not replace the formal applicability decision.",
+      "procedureReference": "docs/OWNER_DECISIONS.md",
+      "validationCommand": "Review docs/OWNER_DECISIONS.md OR-06",
+      "acceptanceCommand": "python -B ops/readiness/evaluate.py --evidence EVIDENCE_JSON --trust-policy POLICY_JSON --trust-sha256 INDEPENDENT_SHA256 --output NEW_DIRECTORY",
+      "checks": []
+    },
+    {
+      "gateId": "limits-and-load",
+      "requirement": "Limits and load",
+      "kind": "local",
+      "originalDisposition": "PASS_LOCAL",
+      "supplementalDisposition": "PASS_LOCAL",
+      "closureStatus": "closed",
+      "dependencies": [],
+      "authorityType": "Governing requirement owner",
+      "requiredPermission": "Local source-bound verification only",
+      "requiredInput": "Source-bound regression receipt",
+      "externalAction": "Run complete regression for Limits and load.",
+      "collectionProcedure": "Run source-bound disposable regression.",
+      "expectedEvidence": "Run complete regression for Limits and load.",
+      "safetyPreconditions": "Disposable local environment only",
+      "procedureReference": "docs/GO_CONVERSION_CAMPAIGN.md",
+      "validationCommand": "python -B ops/readiness/evaluate.py --output NEW_DIRECTORY",
+      "acceptanceCommand": "python -B ops/readiness/evaluate.py --evidence EVIDENCE_JSON --trust-policy POLICY_JSON --trust-sha256 INDEPENDENT_SHA256 --output NEW_DIRECTORY",
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ]
+    },
+    {
+      "gateId": "migration-target",
+      "requirement": "Verify target migration compatibility",
+      "kind": "target",
+      "originalDisposition": "BLOCKED_EXTERNAL_EVIDENCE",
+      "supplementalDisposition": "BLOCKED_EXTERNAL_EVIDENCE",
+      "closureStatus": "target_evidence",
+      "dependencies": [
+        {
+          "id": "schema-and-recovery",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "authorityType": "Authorized environment operator",
+      "requiredPermission": "Database migration owner",
+      "requiredInput": "Approved isolated database, backup hash, migration catalog and rollback review",
+      "externalAction": "Verify migration ordering and application compatibility.",
+      "collectionProcedure": "Restore a verified backup into an empty destination, apply reviewed migrations and check schema, data and application compatibility.",
+      "expectedEvidence": "Signed migration submission, backup and migration reports",
+      "safetyPreconditions": "No live database changes; stop on irreversible uncertainty.",
+      "procedureReference": "docs/CROSS_CLUSTER_RECOVERY_PROCEDURE.md",
+      "validationCommand": "python -B ops/external-acceptance/target_intake.py inspect --evidence EVIDENCE_JSON --trust-policy TRUST_POLICY --trust-sha256 INDEPENDENT_PIN --gate migration-target --environment ENV_ID --authorization-reference AUTH_REF",
+      "acceptanceCommand": "python -B ops/readiness/evaluate.py --evidence EVIDENCE_JSON --trust-policy POLICY_JSON --trust-sha256 INDEPENDENT_SHA256 --output NEW_DIRECTORY",
+      "checks": []
+    },
+    {
+      "gateId": "od07-owner",
+      "requirement": "Record owner approval of OD-07 numerical limits after target evaluation.",
+      "kind": "owner",
+      "originalDisposition": "BLOCKED_OWNER_DECISION",
+      "supplementalDisposition": "BLOCKED_OWNER_DECISION",
+      "closureStatus": "owner_decision",
+      "dependencies": [
+        {
+          "id": "resource-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        }
+      ],
+      "authorityType": "Owner",
+      "requiredPermission": "Accountable OD-07 owner",
+      "requiredInput": "Verified target measurements, configuration digest and proposed limits",
+      "externalAction": "Decide numerical limits and workflow consequences using authenticated representative measurements.",
+      "collectionProcedure": "Compare each measured resource and workload boundary with the proposed limits; record accepted values, accounting, exceptions and decision.",
+      "expectedEvidence": "Signed numerical decision and approved limits bound to target evidence",
+      "safetyPreconditions": "Do not infer ceilings from local measurements or approve values automatically.",
+      "procedureReference": "docs/V1_OD07_DECISION_RECORD.md",
+      "validationCommand": "python -B ops/readiness/decision_package.py --evaluation <evaluation.json> --output <new-file>",
+      "acceptanceCommand": "python -B ops/readiness/evaluate.py --evidence EVIDENCE_JSON --trust-policy POLICY_JSON --trust-sha256 INDEPENDENT_SHA256 --output NEW_DIRECTORY",
+      "checks": []
+    },
+    {
+      "gateId": "paper-activation",
+      "requirement": "Obtain separate explicit Paper runtime activation authorization.",
+      "kind": "authorization",
+      "originalDisposition": "NOT_AUTHORIZED",
+      "supplementalDisposition": "NOT_AUTHORIZED",
+      "closureStatus": "authorization",
+      "dependencies": [
+        {
+          "id": "paper-owner",
+          "status": "BLOCKED_OWNER_DECISION"
+        },
+        {
+          "id": "cursor-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "security-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        }
+      ],
+      "authorityType": "Owner",
+      "requiredPermission": "Accountable activation authority",
+      "requiredInput": "Satisfied Paper readiness, cursor and security gates plus exact activation scope",
+      "externalAction": "Decide separately whether to authorize bounded Paper runtime activation.",
+      "collectionProcedure": "Review prerequisite results and specify authorized capabilities and expiration in a separate decision.",
+      "expectedEvidence": "Signed scoped authorization; later implementation and verification remain separate",
+      "safetyPreconditions": "Keep Paper runtime disabled until separately authorized and verified.",
+      "procedureReference": "docs/closure/PAPER_OWNER_REVIEW.md",
+      "validationCommand": "python -B ops/readiness/decision_package.py --evaluation <evaluation.json> --output <new-file>",
+      "acceptanceCommand": "python -B ops/readiness/evaluate.py --evidence EVIDENCE_JSON --trust-policy POLICY_JSON --trust-sha256 INDEPENDENT_SHA256 --output NEW_DIRECTORY",
+      "checks": []
+    },
+    {
+      "gateId": "paper-cuts-folds-labels-and-instructions",
+      "requirement": "Paper cuts, folds, labels and instructions",
+      "kind": "local",
+      "originalDisposition": "PASS_LOCAL",
+      "supplementalDisposition": "PASS_LOCAL",
+      "closureStatus": "closed",
+      "dependencies": [],
+      "authorityType": "Governing requirement owner",
+      "requiredPermission": "Local source-bound verification only",
+      "requiredInput": "Source-bound regression receipt",
+      "externalAction": "Run complete regression for Paper cuts, folds, labels and instructions.",
+      "collectionProcedure": "Run source-bound disposable regression.",
+      "expectedEvidence": "Run complete regression for Paper cuts, folds, labels and instructions.",
+      "safetyPreconditions": "Disposable local environment only",
+      "procedureReference": "docs/GO_CONVERSION_CAMPAIGN.md",
+      "validationCommand": "python -B ops/readiness/evaluate.py --output NEW_DIRECTORY",
+      "acceptanceCommand": "python -B ops/readiness/evaluate.py --evidence EVIDENCE_JSON --trust-policy POLICY_JSON --trust-sha256 INDEPENDENT_SHA256 --output NEW_DIRECTORY",
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ]
+    },
+    {
+      "gateId": "paper-four-families-dimensions-and-topology",
+      "requirement": "Paper four families, dimensions and topology",
+      "kind": "local",
+      "originalDisposition": "PASS_LOCAL",
+      "supplementalDisposition": "PASS_LOCAL",
+      "closureStatus": "closed",
+      "dependencies": [],
+      "authorityType": "Governing requirement owner",
+      "requiredPermission": "Local source-bound verification only",
+      "requiredInput": "Source-bound regression receipt",
+      "externalAction": "Run complete regression for Paper four families, dimensions and topology.",
+      "collectionProcedure": "Run source-bound disposable regression.",
+      "expectedEvidence": "Run complete regression for Paper four families, dimensions and topology.",
+      "safetyPreconditions": "Disposable local environment only",
+      "procedureReference": "docs/GO_CONVERSION_CAMPAIGN.md",
+      "validationCommand": "python -B ops/readiness/evaluate.py --output NEW_DIRECTORY",
+      "acceptanceCommand": "python -B ops/readiness/evaluate.py --evidence EVIDENCE_JSON --trust-policy POLICY_JSON --trust-sha256 INDEPENDENT_SHA256 --output NEW_DIRECTORY",
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ]
+    },
+    {
+      "gateId": "paper-history",
+      "requirement": "Supply authentic snapshot matching the seventh historical Paper hash.",
+      "kind": "provenance",
+      "originalDisposition": "NOT_SATISFIED",
+      "supplementalDisposition": "NOT_SATISFIED",
+      "closureStatus": "unsatisfied",
+      "dependencies": [],
+      "authorityType": "Evidence custodian",
+      "requiredPermission": "Historical evidence custodian",
+      "requiredInput": "Pinned sealed manifest, registry and authentic original execution records",
+      "externalAction": "Recover original execution custody or record the unresolved discrepancy.",
+      "collectionProcedure": "Scan reachable objects and path history; compare manifest and registry; require independently attributable execution records and permitted disposition.",
+      "expectedEvidence": "Custody record or formal discrepancy report retaining unresolved status",
+      "safetyPreconditions": "Never rewrite sealed hashes or infer execution from matching bytes.",
+      "procedureReference": "docs/GO_PAPER_VERIFICATION.md",
+      "validationCommand": "python -B ops/verification/search-paper-provenance.py",
+      "acceptanceCommand": "python -B ops/readiness/evaluate.py --evidence EVIDENCE_JSON --trust-policy POLICY_JSON --trust-sha256 INDEPENDENT_SHA256 --output NEW_DIRECTORY",
+      "checks": []
+    },
+    {
+      "gateId": "paper-owner",
+      "requirement": "Record explicit OD-PAPER-05 readiness disposition.",
+      "kind": "owner",
+      "originalDisposition": "BLOCKED_OWNER_DECISION",
+      "supplementalDisposition": "BLOCKED_OWNER_DECISION",
+      "closureStatus": "owner_decision",
+      "dependencies": [
+        {
+          "id": "paper-four-families-dimensions-and-topology",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-cuts-folds-labels-and-instructions",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-sheet-fit-and-estimates",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-pdf-and-svg-zip",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-save-and-canonical-identity",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-persistence-and-security",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "authorityType": "Owner",
+      "requiredPermission": "Accountable Paper readiness owner",
+      "requiredInput": "Private domain evidence, provenance limitations, authenticated security and resource decisions",
+      "externalAction": "Record criterion-level OD-PAPER-05 readiness decision.",
+      "collectionProcedure": "Review the Paper matrix and outstanding exceptions; record each criterion, rationale and evidence reference.",
+      "expectedEvidence": "Signed readiness disposition with criterion references",
+      "safetyPreconditions": "Readiness does not activate Paper; preserve unresolved historical custody.",
+      "procedureReference": "docs/closure/PAPER_OWNER_REVIEW.md",
+      "validationCommand": "python -B ops/readiness/decision_package.py --evaluation <evaluation.json> --output <new-file>",
+      "acceptanceCommand": "python -B ops/readiness/evaluate.py --evidence EVIDENCE_JSON --trust-policy POLICY_JSON --trust-sha256 INDEPENDENT_SHA256 --output NEW_DIRECTORY",
+      "checks": []
+    },
+    {
+      "gateId": "paper-pdf-and-svg-zip",
+      "requirement": "Paper PDF and SVG ZIP",
+      "kind": "local",
+      "originalDisposition": "PASS_LOCAL",
+      "supplementalDisposition": "PASS_LOCAL",
+      "closureStatus": "closed",
+      "dependencies": [],
+      "authorityType": "Governing requirement owner",
+      "requiredPermission": "Local source-bound verification only",
+      "requiredInput": "Source-bound regression receipt",
+      "externalAction": "Run complete regression for Paper PDF and SVG ZIP.",
+      "collectionProcedure": "Run source-bound disposable regression.",
+      "expectedEvidence": "Run complete regression for Paper PDF and SVG ZIP.",
+      "safetyPreconditions": "Disposable local environment only",
+      "procedureReference": "docs/GO_CONVERSION_CAMPAIGN.md",
+      "validationCommand": "python -B ops/readiness/evaluate.py --output NEW_DIRECTORY",
+      "acceptanceCommand": "python -B ops/readiness/evaluate.py --evidence EVIDENCE_JSON --trust-policy POLICY_JSON --trust-sha256 INDEPENDENT_SHA256 --output NEW_DIRECTORY",
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ]
+    },
+    {
+      "gateId": "paper-persistence-and-security",
+      "requirement": "Paper persistence and security",
+      "kind": "local",
+      "originalDisposition": "PASS_LOCAL",
+      "supplementalDisposition": "PASS_LOCAL",
+      "closureStatus": "closed",
+      "dependencies": [],
+      "authorityType": "Governing requirement owner",
+      "requiredPermission": "Local source-bound verification only",
+      "requiredInput": "Source-bound regression receipt",
+      "externalAction": "Run complete regression for Paper persistence and security.",
+      "collectionProcedure": "Run source-bound disposable regression.",
+      "expectedEvidence": "Run complete regression for Paper persistence and security.",
+      "safetyPreconditions": "Disposable local environment only",
+      "procedureReference": "docs/GO_CONVERSION_CAMPAIGN.md",
+      "validationCommand": "python -B ops/readiness/evaluate.py --output NEW_DIRECTORY",
+      "acceptanceCommand": "python -B ops/readiness/evaluate.py --evidence EVIDENCE_JSON --trust-policy POLICY_JSON --trust-sha256 INDEPENDENT_SHA256 --output NEW_DIRECTORY",
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ]
+    },
+    {
+      "gateId": "paper-runtime",
+      "requirement": "Implement and verify separately authorized Paper runtime.",
+      "kind": "local",
+      "originalDisposition": "NOT_SATISFIED",
+      "supplementalDisposition": "NOT_SATISFIED",
+      "closureStatus": "unsatisfied",
+      "dependencies": [
+        {
+          "id": "paper-activation",
+          "status": "NOT_AUTHORIZED"
+        }
+      ],
+      "authorityType": "Owner then authorized implementation",
+      "requiredPermission": "Authorized engineering owner",
+      "requiredInput": "Signed activation decision and approved implementation scope",
+      "externalAction": "Implement and verify only after scoped Paper activation authorization.",
+      "collectionProcedure": "Follow the approved scope, add runtime and isolation tests, and submit source-bound regression evidence.",
+      "expectedEvidence": "Reviewed implementation and source-bound tests",
+      "safetyPreconditions": "No implementation before separate authorization.",
+      "procedureReference": "docs/closure/PAPER_OWNER_REVIEW.md",
+      "validationCommand": "python -B ops/readiness/evaluate.py --output <new-directory>",
+      "acceptanceCommand": "python -B ops/readiness/evaluate.py --evidence EVIDENCE_JSON --trust-policy POLICY_JSON --trust-sha256 INDEPENDENT_SHA256 --output NEW_DIRECTORY",
+      "checks": []
+    },
+    {
+      "gateId": "paper-save-and-canonical-identity",
+      "requirement": "Paper save and canonical identity",
+      "kind": "local",
+      "originalDisposition": "PASS_LOCAL",
+      "supplementalDisposition": "PASS_LOCAL",
+      "closureStatus": "closed",
+      "dependencies": [],
+      "authorityType": "Governing requirement owner",
+      "requiredPermission": "Local source-bound verification only",
+      "requiredInput": "Source-bound regression receipt",
+      "externalAction": "Run complete regression for Paper save and canonical identity.",
+      "collectionProcedure": "Run source-bound disposable regression.",
+      "expectedEvidence": "Run complete regression for Paper save and canonical identity.",
+      "safetyPreconditions": "Disposable local environment only",
+      "procedureReference": "docs/GO_CONVERSION_CAMPAIGN.md",
+      "validationCommand": "python -B ops/readiness/evaluate.py --output NEW_DIRECTORY",
+      "acceptanceCommand": "python -B ops/readiness/evaluate.py --evidence EVIDENCE_JSON --trust-policy POLICY_JSON --trust-sha256 INDEPENDENT_SHA256 --output NEW_DIRECTORY",
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ]
+    },
+    {
+      "gateId": "paper-sheet-fit-and-estimates",
+      "requirement": "Paper sheet fit and estimates",
+      "kind": "local",
+      "originalDisposition": "PASS_LOCAL",
+      "supplementalDisposition": "PASS_LOCAL",
+      "closureStatus": "closed",
+      "dependencies": [],
+      "authorityType": "Governing requirement owner",
+      "requiredPermission": "Local source-bound verification only",
+      "requiredInput": "Source-bound regression receipt",
+      "externalAction": "Run complete regression for Paper sheet fit and estimates.",
+      "collectionProcedure": "Run source-bound disposable regression.",
+      "expectedEvidence": "Run complete regression for Paper sheet fit and estimates.",
+      "safetyPreconditions": "Disposable local environment only",
+      "procedureReference": "docs/GO_CONVERSION_CAMPAIGN.md",
+      "validationCommand": "python -B ops/readiness/evaluate.py --output NEW_DIRECTORY",
+      "acceptanceCommand": "python -B ops/readiness/evaluate.py --evidence EVIDENCE_JSON --trust-policy POLICY_JSON --trust-sha256 INDEPENDENT_SHA256 --output NEW_DIRECTORY",
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ]
+    },
+    {
+      "gateId": "password-csrf-and-authorization",
+      "requirement": "Password, CSRF and authorization",
+      "kind": "local",
+      "originalDisposition": "PASS_LOCAL",
+      "supplementalDisposition": "PASS_LOCAL",
+      "closureStatus": "closed",
+      "dependencies": [],
+      "authorityType": "Governing requirement owner",
+      "requiredPermission": "Local source-bound verification only",
+      "requiredInput": "Source-bound regression receipt",
+      "externalAction": "Run complete regression for Password, CSRF and authorization.",
+      "collectionProcedure": "Run source-bound disposable regression.",
+      "expectedEvidence": "Run complete regression for Password, CSRF and authorization.",
+      "safetyPreconditions": "Disposable local environment only",
+      "procedureReference": "docs/GO_CONVERSION_CAMPAIGN.md",
+      "validationCommand": "python -B ops/readiness/evaluate.py --output NEW_DIRECTORY",
+      "acceptanceCommand": "python -B ops/readiness/evaluate.py --evidence EVIDENCE_JSON --trust-policy POLICY_JSON --trust-sha256 INDEPENDENT_SHA256 --output NEW_DIRECTORY",
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ]
+    },
+    {
+      "gateId": "project-revisions-and-recovery",
+      "requirement": "Project revisions and recovery",
+      "kind": "local",
+      "originalDisposition": "PASS_LOCAL",
+      "supplementalDisposition": "PASS_LOCAL",
+      "closureStatus": "closed",
+      "dependencies": [],
+      "authorityType": "Governing requirement owner",
+      "requiredPermission": "Local source-bound verification only",
+      "requiredInput": "Source-bound regression receipt",
+      "externalAction": "Run complete regression for Project revisions and recovery.",
+      "collectionProcedure": "Run source-bound disposable regression.",
+      "expectedEvidence": "Run complete regression for Project revisions and recovery.",
+      "safetyPreconditions": "Disposable local environment only",
+      "procedureReference": "docs/GO_CONVERSION_CAMPAIGN.md",
+      "validationCommand": "python -B ops/readiness/evaluate.py --output NEW_DIRECTORY",
+      "acceptanceCommand": "python -B ops/readiness/evaluate.py --evidence EVIDENCE_JSON --trust-policy POLICY_JSON --trust-sha256 INDEPENDENT_SHA256 --output NEW_DIRECTORY",
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ]
+    },
+    {
+      "gateId": "proxy-target",
+      "requirement": "Provide deployed proxy peers, header overwrite, direct access and request-path evidence.",
+      "kind": "target",
+      "originalDisposition": "BLOCKED_EXTERNAL_EVIDENCE",
+      "supplementalDisposition": "BLOCKED_EXTERNAL_EVIDENCE",
+      "closureStatus": "target_evidence",
+      "dependencies": [],
+      "authorityType": "Deployment security owner",
+      "requiredPermission": "Ingress owner and security reviewer",
+      "requiredInput": "Approved isolated ingress, peer ranges and synthetic request plan",
+      "externalAction": "Verify actual ingress peer trust and direct-access denial.",
+      "collectionProcedure": "Correlate HTTPS ingress requests, spoofed and duplicate header replacement and denied direct requests with independent network observations.",
+      "expectedEvidence": "Signed proxy submission and redacted ingress evidence",
+      "safetyPreconditions": "No public target probing; use only approved isolated paths.",
+      "procedureReference": "docs/closure/SECURITY_TARGET_HANDOFF.md",
+      "validationCommand": "python -B ops/external-acceptance/target_intake.py inspect --evidence EVIDENCE_JSON --trust-policy TRUST_POLICY --trust-sha256 INDEPENDENT_PIN --gate proxy-target --environment ENV_ID --authorization-reference AUTH_REF",
+      "acceptanceCommand": "python -B ops/readiness/evaluate.py --evidence EVIDENCE_JSON --trust-policy POLICY_JSON --trust-sha256 INDEPENDENT_SHA256 --output NEW_DIRECTORY",
+      "checks": []
+    },
+    {
+      "gateId": "proxy-trust-and-secret-redaction",
+      "requirement": "Proxy trust and secret redaction",
+      "kind": "local",
+      "originalDisposition": "PASS_LOCAL",
+      "supplementalDisposition": "PASS_LOCAL",
+      "closureStatus": "closed",
+      "dependencies": [],
+      "authorityType": "Governing requirement owner",
+      "requiredPermission": "Local source-bound verification only",
+      "requiredInput": "Source-bound regression receipt",
+      "externalAction": "Run complete regression for Proxy trust and secret redaction.",
+      "collectionProcedure": "Run source-bound disposable regression.",
+      "expectedEvidence": "Run complete regression for Proxy trust and secret redaction.",
+      "safetyPreconditions": "Disposable local environment only",
+      "procedureReference": "docs/GO_CONVERSION_CAMPAIGN.md",
+      "validationCommand": "python -B ops/readiness/evaluate.py --output NEW_DIRECTORY",
+      "acceptanceCommand": "python -B ops/readiness/evaluate.py --evidence EVIDENCE_JSON --trust-policy POLICY_JSON --trust-sha256 INDEPENDENT_SHA256 --output NEW_DIRECTORY",
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ]
+    },
+    {
+      "gateId": "recovery-target",
+      "requirement": "Provide authorized isolated restore, RPO/RTO, monitoring and cleanup evidence.",
+      "kind": "target",
+      "originalDisposition": "BLOCKED_EXTERNAL_EVIDENCE",
+      "supplementalDisposition": "BLOCKED_EXTERNAL_EVIDENCE",
+      "closureStatus": "target_evidence",
+      "dependencies": [],
+      "authorityType": "Authorized environment operator",
+      "requiredPermission": "Recovery operator and independent reviewer",
+      "requiredInput": "Approved separate clusters, backup, RPO/RTO and cleanup authorization",
+      "externalAction": "Exercise isolated cross-cluster restoration and measure recovery.",
+      "collectionProcedure": "Restore into an empty isolated destination; compare backup, history, schema, data, ownership and grants, measure recovery and cleanup.",
+      "expectedEvidence": "Signed recovery submission and recovery manifest",
+      "safetyPreconditions": "Distinct cluster identities; never restore over a live database.",
+      "procedureReference": "docs/CROSS_CLUSTER_RECOVERY_PROCEDURE.md",
+      "validationCommand": "python -B ops/external-acceptance/target_intake.py inspect --evidence EVIDENCE_JSON --trust-policy TRUST_POLICY --trust-sha256 INDEPENDENT_PIN --gate recovery-target --environment ENV_ID --authorization-reference AUTH_REF",
+      "acceptanceCommand": "python -B ops/readiness/evaluate.py --evidence EVIDENCE_JSON --trust-policy POLICY_JSON --trust-sha256 INDEPENDENT_SHA256 --output NEW_DIRECTORY",
+      "checks": []
+    },
+    {
+      "gateId": "registration-verification-and-reset",
+      "requirement": "Registration, verification and reset",
+      "kind": "local",
+      "originalDisposition": "PASS_LOCAL",
+      "supplementalDisposition": "PASS_LOCAL",
+      "closureStatus": "closed",
+      "dependencies": [],
+      "authorityType": "Governing requirement owner",
+      "requiredPermission": "Local source-bound verification only",
+      "requiredInput": "Source-bound regression receipt",
+      "externalAction": "Run complete regression for Registration, verification and reset.",
+      "collectionProcedure": "Run source-bound disposable regression.",
+      "expectedEvidence": "Run complete regression for Registration, verification and reset.",
+      "safetyPreconditions": "Disposable local environment only",
+      "procedureReference": "docs/GO_CONVERSION_CAMPAIGN.md",
+      "validationCommand": "python -B ops/readiness/evaluate.py --output NEW_DIRECTORY",
+      "acceptanceCommand": "python -B ops/readiness/evaluate.py --evidence EVIDENCE_JSON --trust-policy POLICY_JSON --trust-sha256 INDEPENDENT_SHA256 --output NEW_DIRECTORY",
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ]
+    },
+    {
+      "gateId": "release",
+      "requirement": "Obtain separate explicit release authorization after all applicable gates pass.",
+      "kind": "authorization",
+      "originalDisposition": "NOT_AUTHORIZED",
+      "supplementalDisposition": "NOT_AUTHORIZED",
+      "closureStatus": "authorization",
+      "dependencies": [
+        {
+          "id": "paper-four-families-dimensions-and-topology",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-cuts-folds-labels-and-instructions",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-sheet-fit-and-estimates",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-pdf-and-svg-zip",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-save-and-canonical-identity",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-persistence-and-security",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "book-sizes-page-counts-and-signatures",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "book-binding-cover-and-fit",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "book-saved-revision-and-exports",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "brick-catalogue-placements-and-connection-rules",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "brick-inventory-instructions-and-preview",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "brick-saved-identity-history-and-exports",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "registration-verification-and-reset",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "password-csrf-and-authorization",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "cursor-and-key-lifecycle",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "proxy-trust-and-secret-redaction",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "project-revisions-and-recovery",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "schema-and-recovery",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "responsive-and-accessible-workflows",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "limits-and-load",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "evidence-and-release",
+          "status": "IMPLEMENTED_UNVERIFIED"
+        },
+        {
+          "id": "visual-owner",
+          "status": "BLOCKED_OWNER_DECISION"
+        },
+        {
+          "id": "od07-owner",
+          "status": "BLOCKED_OWNER_DECISION"
+        },
+        {
+          "id": "cursor-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "proxy-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "security-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "clock-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "recovery-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "paper-activation",
+          "status": "NOT_AUTHORIZED"
+        },
+        {
+          "id": "shared-assistance",
+          "status": "NOT_AUTHORIZED"
+        },
+        {
+          "id": "shared-workflow",
+          "status": "NOT_AUTHORIZED"
+        },
+        {
+          "id": "paper-history",
+          "status": "NOT_SATISFIED"
+        },
+        {
+          "id": "legacy-data",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "id": "paper-runtime",
+          "status": "NOT_SATISFIED"
+        },
+        {
+          "id": "shared-assistance-implementation",
+          "status": "NOT_SATISFIED"
+        },
+        {
+          "id": "shared-workflow-implementation",
+          "status": "NOT_SATISFIED"
+        },
+        {
+          "id": "deployment-configuration",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "migration-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "rollback-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "resource-policy-comparison",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        }
+      ],
+      "authorityType": "Owner",
+      "requiredPermission": "Release authority",
+      "requiredInput": "Complete original evaluator result, signed evidence and release scope",
+      "externalAction": "Obtain a separate release decision after every mandatory prerequisite passes.",
+      "collectionProcedure": "Review all prerequisite dispositions and explicit release scope; record a signed decision in controlled custody.",
+      "expectedEvidence": "Signed release authorization with artifact and source binding",
+      "safetyPreconditions": "No deployment or release is performed by this tool.",
+      "procedureReference": "docs/RELEASE_CRITERIA.md",
+      "validationCommand": "python -B ops/readiness/evaluate.py --output <new-directory>",
+      "acceptanceCommand": "python -B ops/readiness/evaluate.py --evidence EVIDENCE_JSON --trust-policy POLICY_JSON --trust-sha256 INDEPENDENT_SHA256 --output NEW_DIRECTORY",
+      "checks": []
+    },
+    {
+      "gateId": "resource-policy-comparison",
+      "requirement": "Compare authenticated target measurements against formally approved OD-07 limits",
+      "kind": "resource-policy",
+      "originalDisposition": "BLOCKED_EXTERNAL_EVIDENCE",
+      "supplementalDisposition": "BLOCKED_EXTERNAL_EVIDENCE",
+      "closureStatus": "target_evidence",
+      "dependencies": [
+        {
+          "id": "resource-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "od07-owner",
+          "status": "BLOCKED_OWNER_DECISION"
+        }
+      ],
+      "authorityType": "Owner and environment operator",
+      "requiredPermission": "Resource policy owner",
+      "requiredInput": "Signed target and numerical decision attestations for the same environment",
+      "externalAction": "Compare authenticated measurements against owner-approved limits.",
+      "collectionProcedure": "Run the resource comparison validator and review remaining workload variants and workflow consequences.",
+      "expectedEvidence": "Authenticated comparison and criterion-level decision record",
+      "safetyPreconditions": "No numerical approval is generated by the comparison.",
+      "procedureReference": "docs/V1_OD07_DECISION_RECORD.md",
+      "validationCommand": "python -B ops/readiness/evaluate_resource_limits.py --manifest RESOURCE_MANIFEST --limits APPROVED_LIMITS --trust-policy TRUST_POLICY --trust-sha256 INDEPENDENT_PIN --target-attestation TARGET_ID --limit-attestation OWNER_ID",
+      "acceptanceCommand": "python -B ops/readiness/evaluate.py --evidence EVIDENCE_JSON --trust-policy POLICY_JSON --trust-sha256 INDEPENDENT_SHA256 --output NEW_DIRECTORY",
+      "checks": []
+    },
+    {
+      "gateId": "resource-target",
+      "requirement": "Provide representative target workload, memory and concurrency measurements.",
+      "kind": "target",
+      "originalDisposition": "BLOCKED_EXTERNAL_EVIDENCE",
+      "supplementalDisposition": "BLOCKED_EXTERNAL_EVIDENCE",
+      "closureStatus": "target_evidence",
+      "dependencies": [
+        {
+          "id": "limits-and-load",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "authorityType": "Authorized environment operator",
+      "requiredPermission": "Environment owner and isolated execution authority",
+      "requiredInput": "Approved artifact, workload, environment, time window, independent custody and resource telemetry",
+      "externalAction": "Collect representative capacity and variant measurements in an independently authorized isolated environment.",
+      "collectionProcedure": "Use the OD-07 runbook to arrange a separately reviewed execution boundary; collect the approved matrix, independent telemetry and failed attempts. Validate manifest and variant traces offline.",
+      "expectedEvidence": "Signed target submission, resource manifest, traces, cleanup and independent hashes",
+      "safetyPreconditions": "Current runner is disabled; no target contact or private Paper execution without separate permission.",
+      "procedureReference": "docs/OD_07_TARGET_CAPACITY_RUNBOOK.md",
+      "validationCommand": "python -B ops/external-acceptance/target_intake.py inspect --evidence EVIDENCE_JSON --trust-policy TRUST_POLICY --trust-sha256 INDEPENDENT_PIN --gate resource-target --environment ENV_ID --authorization-reference AUTH_REF",
+      "acceptanceCommand": "python -B ops/readiness/evaluate.py --evidence EVIDENCE_JSON --trust-policy POLICY_JSON --trust-sha256 INDEPENDENT_SHA256 --output NEW_DIRECTORY",
+      "checks": []
+    },
+    {
+      "gateId": "responsive-and-accessible-workflows",
+      "requirement": "Responsive and accessible workflows",
+      "kind": "local",
+      "originalDisposition": "PASS_LOCAL",
+      "supplementalDisposition": "PASS_LOCAL",
+      "closureStatus": "closed",
+      "dependencies": [],
+      "authorityType": "Governing requirement owner",
+      "requiredPermission": "Local source-bound verification only",
+      "requiredInput": "Source-bound regression receipt",
+      "externalAction": "Run complete regression for Responsive and accessible workflows.",
+      "collectionProcedure": "Run source-bound disposable regression.",
+      "expectedEvidence": "Run complete regression for Responsive and accessible workflows.",
+      "safetyPreconditions": "Disposable local environment only",
+      "procedureReference": "docs/GO_CONVERSION_CAMPAIGN.md",
+      "validationCommand": "python -B ops/readiness/evaluate.py --output NEW_DIRECTORY",
+      "acceptanceCommand": "python -B ops/readiness/evaluate.py --evidence EVIDENCE_JSON --trust-policy POLICY_JSON --trust-sha256 INDEPENDENT_SHA256 --output NEW_DIRECTORY",
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ]
+    },
+    {
+      "gateId": "rollback-target",
+      "requirement": "Verify target rollback readiness",
+      "kind": "target",
+      "originalDisposition": "BLOCKED_EXTERNAL_EVIDENCE",
+      "supplementalDisposition": "BLOCKED_EXTERNAL_EVIDENCE",
+      "closureStatus": "target_evidence",
+      "dependencies": [
+        {
+          "id": "schema-and-recovery",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "authorityType": "Authorized environment operator",
+      "requiredPermission": "Incident and recovery owner",
+      "requiredInput": "Compatible previous image, isolated recovery destination, approved RPO/RTO",
+      "externalAction": "Verify rollback and recovery against approved objectives.",
+      "collectionProcedure": "Exercise rollback on the isolated environment, verify monitoring and data integrity, record timing and cleanup.",
+      "expectedEvidence": "Signed rollback submission and recovery manifest",
+      "safetyPreconditions": "Never restore over live data; cutover needs separate authorization.",
+      "procedureReference": "docs/GO_DEPLOYMENT_RUNBOOK.md",
+      "validationCommand": "python -B ops/external-acceptance/target_intake.py inspect --evidence EVIDENCE_JSON --trust-policy TRUST_POLICY --trust-sha256 INDEPENDENT_PIN --gate rollback-target --environment ENV_ID --authorization-reference AUTH_REF",
+      "acceptanceCommand": "python -B ops/readiness/evaluate.py --evidence EVIDENCE_JSON --trust-policy POLICY_JSON --trust-sha256 INDEPENDENT_SHA256 --output NEW_DIRECTORY",
+      "checks": []
+    },
+    {
+      "gateId": "schema-and-recovery",
+      "requirement": "Schema and recovery",
+      "kind": "local",
+      "originalDisposition": "PASS_LOCAL",
+      "supplementalDisposition": "PASS_LOCAL",
+      "closureStatus": "closed",
+      "dependencies": [],
+      "authorityType": "Governing requirement owner",
+      "requiredPermission": "Local source-bound verification only",
+      "requiredInput": "Source-bound regression receipt",
+      "externalAction": "Run complete regression for Schema and recovery.",
+      "collectionProcedure": "Run source-bound disposable regression.",
+      "expectedEvidence": "Run complete regression for Schema and recovery.",
+      "safetyPreconditions": "Disposable local environment only",
+      "procedureReference": "docs/GO_CONVERSION_CAMPAIGN.md",
+      "validationCommand": "python -B ops/readiness/evaluate.py --output NEW_DIRECTORY",
+      "acceptanceCommand": "python -B ops/readiness/evaluate.py --evidence EVIDENCE_JSON --trust-policy POLICY_JSON --trust-sha256 INDEPENDENT_SHA256 --output NEW_DIRECTORY",
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ]
+    },
+    {
+      "gateId": "security-target",
+      "requirement": "Provide target key custody, security behavior and internal findings disposition.",
+      "kind": "target",
+      "originalDisposition": "BLOCKED_EXTERNAL_EVIDENCE",
+      "supplementalDisposition": "BLOCKED_EXTERNAL_EVIDENCE",
+      "closureStatus": "target_evidence",
+      "dependencies": [],
+      "authorityType": "Deployment security owner",
+      "requiredPermission": "Security reviewer and authorized operator",
+      "requiredInput": "Approved synthetic accounts, effective configuration, image digest and scan reports",
+      "externalAction": "Verify target authentication, CSRF, ownership, rate limits, database grants and security findings.",
+      "collectionProcedure": "Exercise the documented security handoff; compare effective grants and scan digest, record findings disposition and rotation evidence.",
+      "expectedEvidence": "Signed security submission, review and handoff manifest",
+      "safetyPreconditions": "Redact tokens, headers and connection strings; stop on unauthorized scope.",
+      "procedureReference": "docs/GO_SECURITY_TARGET_CHECKLIST.md",
+      "validationCommand": "python -B ops/external-acceptance/target_intake.py inspect --evidence EVIDENCE_JSON --trust-policy TRUST_POLICY --trust-sha256 INDEPENDENT_PIN --gate security-target --environment ENV_ID --authorization-reference AUTH_REF",
+      "acceptanceCommand": "python -B ops/readiness/evaluate.py --evidence EVIDENCE_JSON --trust-policy POLICY_JSON --trust-sha256 INDEPENDENT_SHA256 --output NEW_DIRECTORY",
+      "checks": []
+    },
+    {
+      "gateId": "shared-assistance",
+      "requirement": "Obtain scoped owner authorization for shared assistance and verify implementation.",
+      "kind": "authorization",
+      "originalDisposition": "NOT_AUTHORIZED",
+      "supplementalDisposition": "NOT_AUTHORIZED",
+      "closureStatus": "authorization",
+      "dependencies": [],
+      "authorityType": "Owner",
+      "requiredPermission": "Product owner",
+      "requiredInput": "Bounded scope, resource contracts and security review",
+      "externalAction": "Decide whether to authorize bounded shared assistance implementation.",
+      "collectionProcedure": "Review the proposed scope and document approval or deferral; implement and test only after authorization.",
+      "expectedEvidence": "Signed scoped authorization or explicit deferral",
+      "safetyPreconditions": "No shared capability activation.",
+      "procedureReference": "docs/closure/V1_PAPER_SHARED_CLOSURE_DOSSIER.md",
+      "validationCommand": "python -B ops/readiness/decision_package.py --evaluation <evaluation.json> --output <new-file>",
+      "acceptanceCommand": "python -B ops/readiness/evaluate.py --evidence EVIDENCE_JSON --trust-policy POLICY_JSON --trust-sha256 INDEPENDENT_SHA256 --output NEW_DIRECTORY",
+      "checks": []
+    },
+    {
+      "gateId": "shared-assistance-implementation",
+      "requirement": "Implement and verify authorized shared assistance.",
+      "kind": "local",
+      "originalDisposition": "NOT_SATISFIED",
+      "supplementalDisposition": "NOT_SATISFIED",
+      "closureStatus": "unsatisfied",
+      "dependencies": [
+        {
+          "id": "shared-assistance",
+          "status": "NOT_AUTHORIZED"
+        }
+      ],
+      "authorityType": "Owner then authorized implementation",
+      "requiredPermission": "Authorized engineering owner",
+      "requiredInput": "Signed assistance scope and resource contract",
+      "externalAction": "Implement the separately authorized assistance scope.",
+      "collectionProcedure": "Implement and verify the approved bounded scope with focused tests and source-bound regression.",
+      "expectedEvidence": "Reviewed implementation and test evidence",
+      "safetyPreconditions": "No implementation before separate authorization.",
+      "procedureReference": "docs/closure/V1_PAPER_SHARED_CLOSURE_DOSSIER.md",
+      "validationCommand": "python -B ops/readiness/evaluate.py --output <new-directory>",
+      "acceptanceCommand": "python -B ops/readiness/evaluate.py --evidence EVIDENCE_JSON --trust-policy POLICY_JSON --trust-sha256 INDEPENDENT_SHA256 --output NEW_DIRECTORY",
+      "checks": []
+    },
+    {
+      "gateId": "shared-workflow",
+      "requirement": "Obtain scoped owner authorization for shared recovery and deletion and verify implementation.",
+      "kind": "authorization",
+      "originalDisposition": "NOT_AUTHORIZED",
+      "supplementalDisposition": "NOT_AUTHORIZED",
+      "closureStatus": "authorization",
+      "dependencies": [],
+      "authorityType": "Owner",
+      "requiredPermission": "Product owner",
+      "requiredInput": "Bounded workflow, conflict and retention contracts",
+      "externalAction": "Decide whether to authorize shared recovery and deletion workflows.",
+      "collectionProcedure": "Review exact scope, deletion and recovery consequences; record the decision before implementation.",
+      "expectedEvidence": "Signed scoped authorization or deferral",
+      "safetyPreconditions": "No shared workflow activation.",
+      "procedureReference": "docs/closure/V1_PAPER_SHARED_CLOSURE_DOSSIER.md",
+      "validationCommand": "python -B ops/readiness/decision_package.py --evaluation <evaluation.json> --output <new-file>",
+      "acceptanceCommand": "python -B ops/readiness/evaluate.py --evidence EVIDENCE_JSON --trust-policy POLICY_JSON --trust-sha256 INDEPENDENT_SHA256 --output NEW_DIRECTORY",
+      "checks": []
+    },
+    {
+      "gateId": "shared-workflow-implementation",
+      "requirement": "Implement and verify authorized shared recovery and deletion.",
+      "kind": "local",
+      "originalDisposition": "NOT_SATISFIED",
+      "supplementalDisposition": "NOT_SATISFIED",
+      "closureStatus": "unsatisfied",
+      "dependencies": [
+        {
+          "id": "shared-workflow",
+          "status": "NOT_AUTHORIZED"
+        }
+      ],
+      "authorityType": "Owner then authorized implementation",
+      "requiredPermission": "Authorized engineering owner",
+      "requiredInput": "Signed workflow scope and recovery/deletion contract",
+      "externalAction": "Implement the separately authorized shared workflow scope.",
+      "collectionProcedure": "Implement approved recovery and deletion behavior, verify isolation and submit source-bound regression.",
+      "expectedEvidence": "Reviewed implementation and test evidence",
+      "safetyPreconditions": "No implementation before separate authorization.",
+      "procedureReference": "docs/closure/V1_PAPER_SHARED_CLOSURE_DOSSIER.md",
+      "validationCommand": "python -B ops/readiness/evaluate.py --output <new-directory>",
+      "acceptanceCommand": "python -B ops/readiness/evaluate.py --evidence EVIDENCE_JSON --trust-policy POLICY_JSON --trust-sha256 INDEPENDENT_SHA256 --output NEW_DIRECTORY",
+      "checks": []
+    },
+    {
+      "gateId": "visual-owner",
+      "requirement": "Record explicit owner visual disposition against reviewed build.",
+      "kind": "owner",
+      "originalDisposition": "BLOCKED_OWNER_DECISION",
+      "supplementalDisposition": "BLOCKED_OWNER_DECISION",
+      "closureStatus": "manual_acceptance",
+      "dependencies": [
+        {
+          "id": "responsive-and-accessible-workflows",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "authorityType": "Owner",
+      "requiredPermission": "Accountable visual owner; separate manual reviewers",
+      "requiredInput": "Build digest, screenshot index and completed manual sessions",
+      "externalAction": "Obtain owner review of the exact build and reviewed images.",
+      "collectionProcedure": "Capture synthetic states, verify image hashes and record per-state findings and explicit owner disposition.",
+      "expectedEvidence": "Signed build-bound review and finding dispositions",
+      "safetyPreconditions": "Synthetic accounts only; no Paper runtime.",
+      "procedureReference": "docs/GO_VISUAL_PROTOTYPE.md",
+      "validationCommand": "python -B ops/external-acceptance/manual_package.py inspect-visual --review REVIEW_JSON --directory CAPTURE_DIRECTORY --manifest-sha256 INDEPENDENT_PIN --build-sha256 BUILD_DIGEST",
+      "acceptanceCommand": "python -B ops/readiness/evaluate.py --evidence EVIDENCE_JSON --trust-policy POLICY_JSON --trust-sha256 INDEPENDENT_SHA256 --output NEW_DIRECTORY",
+      "checks": []
+    }
+  ],
+  "limitations": [
+    "Offline evaluation grants no authorization and performs no deployment.",
+    "Supplemental results apply only to the separately validated local snapshot.",
+    "Manual accessibility remains separate from automated local checks."
+  ]
+}

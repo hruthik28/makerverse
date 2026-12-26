@@ -21,6 +21,7 @@ jobs:
         run: |
           python -B ops/go-campaign/render_register.py --check
           python -B -m unittest discover -s ops/go-campaign -p 'test_*.py'
+          python -B -m unittest discover -s ops/final-closure -p 'test_*.py'
           python -B -m unittest discover -s ops/residual-verification -p 'test_*.py'
           python -B ops/residual-verification/verify_residual_manifest.py
           python -B ops/readiness/build_current_report.py --historical
