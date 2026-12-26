@@ -1,0 +1,538 @@
+{
+  "scanner": "Trivy 0.77.0",
+  "image": "sha256:7676b6c34f7e9fbfc2f68992cdd4e8e0b2ba07c0f4a16b14905096fb1e22aba8",
+  "reportSha256": "938ef19bf062182cb167d09539830efb86b690568f1ccc1035fa47fc18a3ea42",
+  "findings": [
+    {
+      "VulnerabilityID": "CVE-2026-102473",
+      "PkgName": "dash",
+      "InstalledVersion": "0.5.11+git20210903+057cd650a4ed-3build1",
+      "FixedVersion": "",
+      "Severity": "MEDIUM",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-102473"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-102474",
+      "PkgName": "dash",
+      "InstalledVersion": "0.5.11+git20210903+057cd650a4ed-3build1",
+      "FixedVersion": "",
+      "Severity": "MEDIUM",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-102474"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-105712",
+      "PkgName": "dirmngr",
+      "InstalledVersion": "2.2.27-3ubuntu2.5",
+      "FixedVersion": "",
+      "Severity": "LOW",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-105712"
+    },
+    {
+      "VulnerabilityID": "CVE-2022-27943",
+      "PkgName": "gcc-12-base",
+      "InstalledVersion": "12.3.0-1ubuntu1~22.04.5",
+      "FixedVersion": "",
+      "Severity": "LOW",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2022-27943"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-105712",
+      "PkgName": "gnupg",
+      "InstalledVersion": "2.2.27-3ubuntu2.5",
+      "FixedVersion": "",
+      "Severity": "LOW",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-105712"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-105712",
+      "PkgName": "gnupg-l10n",
+      "InstalledVersion": "2.2.27-3ubuntu2.5",
+      "FixedVersion": "",
+      "Severity": "LOW",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-105712"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-105712",
+      "PkgName": "gnupg-utils",
+      "InstalledVersion": "2.2.27-3ubuntu2.5",
+      "FixedVersion": "",
+      "Severity": "LOW",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-105712"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-105712",
+      "PkgName": "gpg",
+      "InstalledVersion": "2.2.27-3ubuntu2.5",
+      "FixedVersion": "",
+      "Severity": "LOW",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-105712"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-105712",
+      "PkgName": "gpg-agent",
+      "InstalledVersion": "2.2.27-3ubuntu2.5",
+      "FixedVersion": "",
+      "Severity": "LOW",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-105712"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-105712",
+      "PkgName": "gpg-wks-client",
+      "InstalledVersion": "2.2.27-3ubuntu2.5",
+      "FixedVersion": "",
+      "Severity": "LOW",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-105712"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-105712",
+      "PkgName": "gpg-wks-server",
+      "InstalledVersion": "2.2.27-3ubuntu2.5",
+      "FixedVersion": "",
+      "Severity": "LOW",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-105712"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-105712",
+      "PkgName": "gpgconf",
+      "InstalledVersion": "2.2.27-3ubuntu2.5",
+      "FixedVersion": "",
+      "Severity": "LOW",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-105712"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-105712",
+      "PkgName": "gpgsm",
+      "InstalledVersion": "2.2.27-3ubuntu2.5",
+      "FixedVersion": "",
+      "Severity": "LOW",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-105712"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-105712",
+      "PkgName": "gpgv",
+      "InstalledVersion": "2.2.27-3ubuntu2.5",
+      "FixedVersion": "",
+      "Severity": "LOW",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-105712"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-121757",
+      "PkgName": "libc-bin",
+      "InstalledVersion": "2.35-0ubuntu3.20",
+      "FixedVersion": "",
+      "Severity": "MEDIUM",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-121757"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-145112",
+      "PkgName": "libc-bin",
+      "InstalledVersion": "2.35-0ubuntu3.20",
+      "FixedVersion": "",
+      "Severity": "MEDIUM",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-145112"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-121757",
+      "PkgName": "libc6",
+      "InstalledVersion": "2.35-0ubuntu3.20",
+      "FixedVersion": "",
+      "Severity": "MEDIUM",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-121757"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-145112",
+      "PkgName": "libc6",
+      "InstalledVersion": "2.35-0ubuntu3.20",
+      "FixedVersion": "",
+      "Severity": "MEDIUM",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-145112"
+    },
+    {
+      "VulnerabilityID": "CVE-2025-66382",
+      "PkgName": "libexpat1",
+      "InstalledVersion": "2.4.7-1ubuntu0.14",
+      "FixedVersion": "",
+      "Severity": "MEDIUM",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-66382"
+    },
+    {
+      "VulnerabilityID": "CVE-2022-27943",
+      "PkgName": "libgcc-s1",
+      "InstalledVersion": "12.3.0-1ubuntu1~22.04.5",
+      "FixedVersion": "",
+      "Severity": "LOW",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2022-27943"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-127039",
+      "PkgName": "libgnutls30",
+      "InstalledVersion": "3.7.3-4ubuntu1.9",
+      "FixedVersion": "",
+      "Severity": "MEDIUM",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-127039"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-67693",
+      "PkgName": "libgnutls30",
+      "InstalledVersion": "3.7.3-4ubuntu1.9",
+      "FixedVersion": "",
+      "Severity": "MEDIUM",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-67693"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-88647",
+      "PkgName": "libgnutls30",
+      "InstalledVersion": "3.7.3-4ubuntu1.9",
+      "FixedVersion": "",
+      "Severity": "MEDIUM",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-88647"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-88648",
+      "PkgName": "libgnutls30",
+      "InstalledVersion": "3.7.3-4ubuntu1.9",
+      "FixedVersion": "",
+      "Severity": "MEDIUM",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-88648"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-95184",
+      "PkgName": "libgnutls30",
+      "InstalledVersion": "3.7.3-4ubuntu1.9",
+      "FixedVersion": "",
+      "Severity": "MEDIUM",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-95184"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-95210",
+      "PkgName": "libgnutls30",
+      "InstalledVersion": "3.7.3-4ubuntu1.9",
+      "FixedVersion": "",
+      "Severity": "MEDIUM",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-95210"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-131917",
+      "PkgName": "libgssapi-krb5-2",
+      "InstalledVersion": "1.19.2-2ubuntu0.13",
+      "FixedVersion": "",
+      "Severity": "MEDIUM",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-131917"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-131917",
+      "PkgName": "libk5crypto3",
+      "InstalledVersion": "1.19.2-2ubuntu0.13",
+      "FixedVersion": "",
+      "Severity": "MEDIUM",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-131917"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-131917",
+      "PkgName": "libkrb5-3",
+      "InstalledVersion": "1.19.2-2ubuntu0.13",
+      "FixedVersion": "",
+      "Severity": "MEDIUM",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-131917"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-131917",
+      "PkgName": "libkrb5support0",
+      "InstalledVersion": "1.19.2-2ubuntu0.13",
+      "FixedVersion": "",
+      "Severity": "MEDIUM",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-131917"
+    },
+    {
+      "VulnerabilityID": "CVE-2022-41409",
+      "PkgName": "libpcre2-8-0",
+      "InstalledVersion": "10.39-3ubuntu0.2",
+      "FixedVersion": "",
+      "Severity": "LOW",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2022-41409"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-112060",
+      "PkgName": "librtmp1",
+      "InstalledVersion": "2.4+20151223.gitfa8646d.1-2build4",
+      "FixedVersion": "",
+      "Severity": "MEDIUM",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-112060"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-112061",
+      "PkgName": "librtmp1",
+      "InstalledVersion": "2.4+20151223.gitfa8646d.1-2build4",
+      "FixedVersion": "",
+      "Severity": "MEDIUM",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-112061"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-145576",
+      "PkgName": "libsqlite3-0",
+      "InstalledVersion": "3.37.2-2ubuntu0.10",
+      "FixedVersion": "",
+      "Severity": "MEDIUM",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-145576"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-145577",
+      "PkgName": "libsqlite3-0",
+      "InstalledVersion": "3.37.2-2ubuntu0.10",
+      "FixedVersion": "",
+      "Severity": "MEDIUM",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-145577"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-154739",
+      "PkgName": "libsqlite3-0",
+      "InstalledVersion": "3.37.2-2ubuntu0.10",
+      "FixedVersion": "",
+      "Severity": "MEDIUM",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-154739"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-154740",
+      "PkgName": "libsqlite3-0",
+      "InstalledVersion": "3.37.2-2ubuntu0.10",
+      "FixedVersion": "",
+      "Severity": "MEDIUM",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-154740"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-120666",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.0.2-0ubuntu1.31",
+      "FixedVersion": "",
+      "Severity": "MEDIUM",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-120666"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-121481",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.0.2-0ubuntu1.31",
+      "FixedVersion": "",
+      "Severity": "MEDIUM",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-121481"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-95690",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.0.2-0ubuntu1.31",
+      "FixedVersion": "",
+      "Severity": "MEDIUM",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-95690"
+    },
+    {
+      "VulnerabilityID": "CVE-2022-27943",
+      "PkgName": "libstdc++6",
+      "InstalledVersion": "12.3.0-1ubuntu1~22.04.5",
+      "FixedVersion": "",
+      "Severity": "LOW",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2022-27943"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-40228",
+      "PkgName": "libsystemd0",
+      "InstalledVersion": "249.11-0ubuntu3.23",
+      "FixedVersion": "",
+      "Severity": "LOW",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-40228"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-104357",
+      "PkgName": "libtirpc-common",
+      "InstalledVersion": "1.3.2-2ubuntu0.1",
+      "FixedVersion": "",
+      "Severity": "MEDIUM",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-104357"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-141999",
+      "PkgName": "libtirpc-common",
+      "InstalledVersion": "1.3.2-2ubuntu0.1",
+      "FixedVersion": "",
+      "Severity": "MEDIUM",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-141999"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-85231",
+      "PkgName": "libtirpc-common",
+      "InstalledVersion": "1.3.2-2ubuntu0.1",
+      "FixedVersion": "",
+      "Severity": "MEDIUM",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-85231"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-85977",
+      "PkgName": "libtirpc-common",
+      "InstalledVersion": "1.3.2-2ubuntu0.1",
+      "FixedVersion": "",
+      "Severity": "MEDIUM",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-85977"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-104357",
+      "PkgName": "libtirpc3",
+      "InstalledVersion": "1.3.2-2ubuntu0.1",
+      "FixedVersion": "",
+      "Severity": "MEDIUM",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-104357"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-141999",
+      "PkgName": "libtirpc3",
+      "InstalledVersion": "1.3.2-2ubuntu0.1",
+      "FixedVersion": "",
+      "Severity": "MEDIUM",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-141999"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-85231",
+      "PkgName": "libtirpc3",
+      "InstalledVersion": "1.3.2-2ubuntu0.1",
+      "FixedVersion": "",
+      "Severity": "MEDIUM",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-85231"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-85977",
+      "PkgName": "libtirpc3",
+      "InstalledVersion": "1.3.2-2ubuntu0.1",
+      "FixedVersion": "",
+      "Severity": "MEDIUM",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-85977"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-40228",
+      "PkgName": "libudev1",
+      "InstalledVersion": "249.11-0ubuntu3.23",
+      "FixedVersion": "",
+      "Severity": "LOW",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-40228"
+    },
+    {
+      "VulnerabilityID": "CVE-2022-4899",
+      "PkgName": "libzstd1",
+      "InstalledVersion": "1.4.8+dfsg-3build1",
+      "FixedVersion": "",
+      "Severity": "LOW",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2022-4899"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-121757",
+      "PkgName": "locales",
+      "InstalledVersion": "2.35-0ubuntu3.20",
+      "FixedVersion": "",
+      "Severity": "MEDIUM",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-121757"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-145112",
+      "PkgName": "locales",
+      "InstalledVersion": "2.35-0ubuntu3.20",
+      "FixedVersion": "",
+      "Severity": "MEDIUM",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-145112"
+    },
+    {
+      "VulnerabilityID": "CVE-2024-56433",
+      "PkgName": "login",
+      "InstalledVersion": "1:4.8.1-2ubuntu2.3",
+      "FixedVersion": "",
+      "Severity": "LOW",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-56433"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-120666",
+      "PkgName": "openssl",
+      "InstalledVersion": "3.0.2-0ubuntu1.31",
+      "FixedVersion": "",
+      "Severity": "MEDIUM",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-120666"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-121481",
+      "PkgName": "openssl",
+      "InstalledVersion": "3.0.2-0ubuntu1.31",
+      "FixedVersion": "",
+      "Severity": "MEDIUM",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-121481"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-95690",
+      "PkgName": "openssl",
+      "InstalledVersion": "3.0.2-0ubuntu1.31",
+      "FixedVersion": "",
+      "Severity": "MEDIUM",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-95690"
+    },
+    {
+      "VulnerabilityID": "CVE-2024-56433",
+      "PkgName": "passwd",
+      "InstalledVersion": "1:4.8.1-2ubuntu2.3",
+      "FixedVersion": "",
+      "Severity": "LOW",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-56433"
+    }
+  ]
+}

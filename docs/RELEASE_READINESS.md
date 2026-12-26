@@ -25,3 +25,11 @@ The [production closure campaign](PRODUCTION_CLOSURE_REPORT.md) added local veri
 - [ ] Record the owner decision and remove temporary authorization.
 
 No production infrastructure, credentials, domains, certificates or studio activation were created during preparation.
+
+## Candidate security check — 2026-12-26
+
+The locally built candidate image passed the high and critical vulnerability threshold in Trivy. The [security audit](SECURITY_AUDIT.md) lists remaining medium and low findings and the scope of the scans. Hosted CI must still verify the pushed candidate. Production target evidence and release authorization remain outstanding.
+
+## Candidate evidence and outstanding gates — 2026-12-26
+
+The [source-bound PR receipt](go-current-evidence/run-51928919257/ci-regression.json) supports 20 local gates. The local evaluator returned `BLOCKED`. The retained supplemental snapshot still refers to an older source identity, and the hosted binding requires a successful main-branch run. No historical receipt was rewritten. Production target evidence, owner decisions, and release authorization remain outstanding.

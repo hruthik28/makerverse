@@ -66,3 +66,21 @@ Reviewed the application source, database migrations, local operational configur
 The current follow-up records a corrected High build-toolchain finding. Earlier local review found no confirmed Critical or High application vulnerability. The CSRF race was corrected and has focused regression coverage. No external certification or penetration test is claimed. Remaining security actions include the authorized OR-05 review, cursor and clock authority evidence, OR-08 proxy and access-control observations, and environment-bound configuration verification. See the [completion matrix](V1_FINAL_COMPLETION_MATRIX.md) for dependencies and owners.
 
 The local `npm audit --offline --json` returned zero advisories for 95 dependencies. This uses cached advisory information. A current Java advisory database was unavailable locally, so Java dependency vulnerability coverage remains incomplete. The prior [dependency audit](evidence/readiness-dependency-audit-f989f3eb99fc4ae1bb8f5ec321fb2c7b/manifest.json) remains historical evidence.
+
+## Candidate security verification — 2026-12-26
+
+Trivy 0.77.0 scanned the candidate image `sha256:7676b6c34f7e9fbfc2f68992cdd4e8e0b2ba07c0f4a16b14905096fb1e22aba8`. The result contained 39 medium and 20 low findings, no high or critical findings, and no listed fixed versions for the remaining findings. See the [sanitized inventory](evidence/security-audit-20261226.json). These are scanner results and do not establish exploitability or overall security.
+
+The earlier local image contained Tomcat 11.0.27, flagged for [CVE-2026-118028](https://tomcat.apache.org/security-11). The application does not configure RewriteValve in the reviewed source. The candidate pins Tomcat 11.0.30 and checks the runtime version in `EmbeddedTomcatVersionTest`. The Dockerfile also pins available Ubuntu updates for glibc, Expat, and Kerberos.
+
+An online npm audit reported zero advisories. Network-isolated Trivy secret scans of backend and frontend source reported no matches. The broad workspace scan was stopped during traversal. Git history and external secret stores were not scanned. Independent review and target controls remain outstanding.
+
+## Candidate security verification â€” 2026-12-26
+
+Trivy 0.77.0 scanned the candidate image `sha256:7676b6c34f7e9fbfc2f68992cdd4e8e0b2ba07c0f4a16b14905096fb1e22aba8`. The result contained 39 medium and 20 low findings, no high or critical findings, and no listed fixed versions for the remaining findings. See the [sanitized inventory](evidence/security-audit-20261226.json). These results do not establish exploitability or overall security.
+
+An earlier local image contained Tomcat 11.0.27, flagged for [CVE-2026-118028](https://tomcat.apache.org/security-11). The application does not configure RewriteValve in the reviewed source. The candidate pins Tomcat 11.0.30 and checks the runtime version in `EmbeddedTomcatVersionTest`. The Dockerfile also pins available Ubuntu updates for glibc, Expat, and Kerberos.
+
+An online npm audit reported zero advisories. Network-isolated Trivy secret scans of backend and frontend source reported no matches. The broad workspace scan was stopped during traversal. Git history and external secret stores were not scanned. Independent review and target controls remain outstanding.
+
+The isolated candidate passed `python -B ops/ci/verify-database.py --local-desktop` with exit code 0. The PostgreSQL runs reported 289, 10, and 15 passing tests respectively with no skips or failures. Packaged smoke passed 2 browser tests and the authenticated browser suite passed 29. Backup, restore, and disposable cleanup completed. Frontend units passed 21/21 and the build passed.
