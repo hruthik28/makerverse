@@ -4,10 +4,17 @@
 SELECT current_database() = 'makerverse_acceptance'
   AND :'confirm_database' = 'makerverse_acceptance'
   AND current_user NOT IN ('makerverse_app', 'makerverse_acceptance_app')
+  AND current_user !~ '^makerverse_acceptance_app(_[a-z0-9]+)?$'
   AND EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'makerverse_app' AND NOT rolcanlogin
               AND NOT rolsuper AND NOT rolcreatedb AND NOT rolcreaterole AND NOT rolreplication AND NOT rolbypassrls)
   AND EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'makerverse_migrator'
               AND NOT rolsuper AND NOT rolcreatedb AND NOT rolcreaterole AND NOT rolreplication AND NOT rolbypassrls)
+  AND NOT EXISTS (SELECT 1 FROM pg_roles r WHERE r.rolname <> 'makerverse_app'
+                  AND pg_has_role('makerverse_app', r.oid, 'MEMBER'))
+  AND NOT EXISTS (SELECT 1 FROM pg_shdepend d JOIN pg_roles r ON r.oid=d.refobjid
+                  WHERE d.refclassid='pg_authid'::regclass AND r.rolname='makerverse_app'
+                    AND d.deptype='o' AND (d.dbid=0 OR d.dbid=(SELECT oid FROM pg_database
+                                                            WHERE datname=current_database())))
   AS acceptance_database_confirmed \gset
 \if :acceptance_database_confirmed
 BEGIN;

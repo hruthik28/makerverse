@@ -33,6 +33,10 @@ Use a separate migration identity, `makerverse_migrator`, and distinct
 credentials for every environment. Do not reuse production credentials.
 The application rejects combined profiles, automatic migrations, enabled Paper,
 unexpected database identities and excessive role membership.
+It also rejects database or object ownership, direct login ACLs, excess
+effective table and sequence privileges, grant options and unapproved
+security-definer functions. The check uses PostgreSQL 17 privilege metadata.
+It does not establish provider resource isolation or backup custody.
 
 Set `SPRING_PROFILES_ACTIVE=persistent-acceptance` and build with
 `--build-arg MAKERVERSE_PERSISTENT_ACCEPTANCE_UI=true`. Configure the HTTPS
