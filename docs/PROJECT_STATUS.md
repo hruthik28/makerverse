@@ -740,3 +740,13 @@ The [closure review](FIVE_WORKSTREAM_CLOSURE_REVIEW.md) records offline
 evidence guard improvements and the outstanding external decisions. No gate
 is promoted. OD-07 remains blocked, WP12 and WP14 remain unaccepted, Paper
 activation remains unauthorized, and production remains NO_GO.
+
+## Brick saved-export reliability
+
+Corrected the current-revision comparison for boxed database versions and
+deferred browser object URL cleanup to match the other export views. The
+PostgreSQL regression covers current and stale revisions above version 127.
+Disposable database, backup/restore, browser and operational checks passed.
+These checks do not authorize deployment or Paper activation. The hosted
+acceptance service remains separate and its database isolation and recovery
+have not been independently established.

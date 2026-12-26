@@ -447,6 +447,47 @@ class BrickCalculationPostgresHttpIntegrationTest {
     }
 
     @Test
+    void currentAndStaleExportsCompareVersionsByValueAboveLongCache() throws Exception {
+        clearExportRateLimitBuckets();
+        var owner = login();
+        var created = mvc.perform(postJson(owner, "/api/v1/brick/saved-configurations", createRequest(validPlacements(), "[]")))
+                .andExpect(status().isCreated()).andReturn().getResponse();
+        UUID projectId = UUID.fromString(com.jayway.jsonpath.JsonPath.read(created.getContentAsString(), "$.projectId"));
+        UUID first = UUID.fromString(com.jayway.jsonpath.JsonPath.read(created.getContentAsString(), "$.revisionId"));
+        createdProjects.add(projectId);
+        var saved = mvc.perform(postJson(owner, "/api/v1/brick/saved-configurations/" + projectId + "/revisions",
+                        "{\"expectedVersion\":1," + createRequest(validPlacements(), "[]").substring(1)))
+                .andExpect(status().isOk()).andReturn().getResponse();
+        UUID second = UUID.fromString(com.jayway.jsonpath.JsonPath.read(saved.getContentAsString(), "$.revisionId"));
+
+        // Seed high revision numbers in the disposable database without generating 126 extra revisions.
+        try (var migration = DriverManager.getConnection(required("MAKERVERSE_TEST_DATABASE_URL"), "makerverse_migrator",
+                required("MAKERVERSE_TEST_MIGRATOR_PASSWORD"))) {
+            migration.setAutoCommit(false);
+            try (var revisions = migration.prepareStatement("UPDATE project_revision SET version=? WHERE id=? AND project_id=?");
+                 var project = migration.prepareStatement("UPDATE project SET current_version=? WHERE id=? AND owner_user_id=?")) {
+                revisions.setLong(1, 127); revisions.setObject(2, first); revisions.setObject(3, projectId);
+                assertEquals(1, revisions.executeUpdate());
+                revisions.setLong(1, 128); revisions.setObject(2, second);
+                assertEquals(1, revisions.executeUpdate());
+                project.setLong(1, 128); project.setObject(2, projectId); project.setObject(3, userId);
+                assertEquals(1, project.executeUpdate());
+                migration.commit();
+            } catch (Exception | AssertionError failure) {
+                migration.rollback();
+                throw failure;
+            }
+        }
+        String path = "/api/v1/projects/" + projectId + "/exports";
+        mvc.perform(postJson(owner, path, exportRequest(second.toString(), "CSV")))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Content-Disposition", "attachment; filename=\"makerverse-brick-" + projectId + "-r128.csv\""));
+        mvc.perform(postJson(owner, path, exportRequest(first.toString(), "CSV")))
+                .andExpect(status().isConflict()).andExpect(jsonPath("$.code").value("EXPORT_REVISION_STALE"))
+                .andExpect(jsonPath("$.currentVersion").value(128));
+    }
+
+    @Test
     void savedRevisionExportRequiresExactCurrentRevisionAndIsReadOnlyAndOwnerScoped() throws Exception {
         clearExportRateLimitBuckets();
         AuthenticatedSession owner = login();

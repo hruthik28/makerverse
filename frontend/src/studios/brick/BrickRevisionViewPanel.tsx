@@ -46,7 +46,7 @@ export default function BrickRevisionViewPanel({ projectId, version, revisionId 
       anchor.href = url;
       anchor.download = `makerverse-brick-${projectId}-r${loaded.revisionVersion}.${format}`;
       anchor.click();
-      URL.revokeObjectURL(url);
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     } catch (reason) {
       setExportError(reason instanceof AuthApiError ? reason : new AuthApiError(0, 'The Brick export failed.'));
     } finally { setExporting(null); }
