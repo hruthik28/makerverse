@@ -52,7 +52,10 @@ def verify_import():
             set(provenance['security']) != {'image-security-evidence', 'dependency-security-evidence'} or
             any(r['status'] != 'PASSED' or r['findings'] != 0 for r in provenance['security'].values())):
         raise ValueError('Reviewed hosted receipt provenance mismatch')
-    validate_ci(ROOT, receipt, source_identity(ROOT))
+    # The imported receipt describes its recorded commit, not the current checkout.
+    from build_current_report import historical_validation_root
+    with historical_validation_root(receipt) as historical_root:
+        validate_ci(historical_root, receipt, receipt['sourceIdentity'])
     return True
 
 
@@ -191,7 +194,9 @@ def main():
             receipt = load(directory / 'ci-regression.json')
             # Verify the archived receipt against its pinned Git source and tools.
             # Current acceptance still requires the working source and tools.
-            validate_ci(ROOT, receipt, receipt['sourceIdentity'])
+            from build_current_report import historical_validation_root
+            with historical_validation_root(receipt) as historical_root:
+                validate_ci(historical_root, receipt, receipt['sourceIdentity'])
             validate_hosted(load(directory / 'verification.json'), receipt, sha(directory / 'ci-regression.json'))
             print('Retained snapshot integrity verified; freshness and authority remain separate')
             return 0
