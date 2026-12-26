@@ -203,7 +203,7 @@ export default function BrickCalculationPage({ calculationOnly = false }: { calc
       <span>Brick Studio · local calculation</span><a href="#/auth">Account</a></header>
     <main id="brick-main" className="brick-calc-main" tabIndex={-1}>
       <div className="brick-calc-heading"><p className="brick-calc-kicker">Local Brick workspace</p>
-        <h1>Brick calculation</h1><p>Arrange synthetic grid parts, review digital stages, and save a revision to export its instructions and parts list.</p>
+        <h1>Brick calculation</h1><p>{calculationOnly ? 'Arrange synthetic grid parts and review digital stages. Designs are temporary.' : 'Arrange synthetic grid parts, review digital stages, and save a revision to export its instructions and parts list.'}</p>
         <p className="brick-calc-caveat">Synthetic digital model only. It does not validate real-part compatibility, supply, physical assembly, or structural strength.</p></div>
       {sessionState === 'checking' && <p role="status">Checking your account…</p>}
       {sessionState === 'unavailable' && <p role="alert">Account status is unavailable. Refresh after the local service is running.</p>}

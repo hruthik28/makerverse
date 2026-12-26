@@ -224,7 +224,7 @@ export default function BookCalculationPage({ calculationOnly = false }: { calcu
     <header className="book-calc-header"><a href="#/projects" aria-label="MAKERVERSE projects">◇ makerverse</a><span>Book Studio</span><a href="#/auth">Account</a></header>
     <main id="book-calc-main" className="book-calc-main" tabIndex={-1}>
       <div className="book-calc-heading"><p className="book-calc-kicker">Book Studio</p><h1>Book calculation</h1>
-        <p>Plan folded sheets, binding marks and covers. Save a revision to export its construction sheets.</p></div>
+        <p>{calculationOnly ? 'Plan folded sheets, binding marks and covers. Calculations are temporary.' : 'Plan folded sheets, binding marks and covers. Save a revision to export its construction sheets.'}</p></div>
       {sessionState === 'checking' && <p role="status">Checking your account…</p>}
       {sessionState === 'unavailable' && <p className="book-calc-message" role="alert">Account status is unavailable. Refresh after the local service is running.</p>}
       {sessionState === 'signed-out' && <section className="book-calc-card book-calc-gate" aria-labelledby="book-auth-title">
