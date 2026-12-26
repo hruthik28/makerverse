@@ -46,6 +46,8 @@ class PersistentAcceptanceValidatorTest {
         var connection = mock(Connection.class);
         var statement = mock(PreparedStatement.class);
         var result = mock(ResultSet.class);
+        var privileges = mock(PreparedStatement.class);
+        var restricted = mock(ResultSet.class);
         when(source.getConnection()).thenReturn(connection);
         when(connection.prepareStatement("SELECT current_database(), current_user, "
                 + "rolsuper, rolcreatedb, rolcreaterole, rolreplication, rolbypassrls, "
@@ -53,6 +55,10 @@ class PersistentAcceptanceValidatorTest {
                 + "EXISTS (SELECT 1 FROM pg_roles r WHERE r.rolname NOT IN (current_user, 'makerverse_app') "
                 + "AND pg_has_role(current_user, r.oid, 'MEMBER')) "
                 + "FROM pg_roles WHERE rolname = current_user")).thenReturn(statement);
+        when(connection.prepareStatement(PersistentAcceptanceValidator.RESTRICTED_OBJECTS)).thenReturn(privileges);
+        when(privileges.executeQuery()).thenReturn(restricted);
+        when(restricted.next()).thenReturn(true);
+        when(restricted.getBoolean(1)).thenReturn(true);
         when(statement.executeQuery()).thenReturn(result);
         when(result.next()).thenReturn(true);
         when(result.getString(1)).thenReturn("makerverse_acceptance");
@@ -64,7 +70,12 @@ class PersistentAcceptanceValidatorTest {
         when(result.getString(1)).thenReturn("makerverse_acceptance");
         when(result.getBoolean(3)).thenReturn(true);
         assertThrows(IllegalStateException.class, () -> new PersistentAcceptanceValidator(configuration(), source));
-        verify(connection, times(3)).close();
+        when(result.getBoolean(3)).thenReturn(false);
+        when(restricted.getBoolean(1)).thenReturn(false);
+        assertThrows(IllegalStateException.class, () -> new PersistentAcceptanceValidator(configuration(), source));
+        when(restricted.next()).thenReturn(false);
+        assertThrows(IllegalStateException.class, () -> new PersistentAcceptanceValidator(configuration(), source));
+        verify(connection, times(5)).close();
     }
 
     @Test
