@@ -103,7 +103,7 @@ def validation_command(gate, kind, fallback):
     return fallback
 
 
-def report(evidence=DEFAULT, supplement=SUPPLEMENT, policy=None, pin=None):
+def report(evidence=DEFAULT, supplement=SUPPLEMENT, policy=None, pin=None, verify_github=False):
     if evidence == DEFAULT:
         verify_import()
     registry = load(ROOT / 'ops/readiness/requirements.json')
@@ -114,7 +114,8 @@ def report(evidence=DEFAULT, supplement=SUPPLEMENT, policy=None, pin=None):
     trust = trusted_records(ROOT, policy, pin)
     results = evaluate(ROOT, registry, load(safe(ROOT, evidence)), identity, now, trust)
     try:
-        supplemental = evaluate_current(safe(ROOT, supplement + '/manifest.json').parent)
+        supplemental = evaluate_current(safe(ROOT, supplement + '/manifest.json').parent,
+                                        verify_github=verify_github)
         supplemental = {'status': 'VALID', 'counts': supplemental['counts'],
                         'gates': {g['id']: g['status'] for g in supplemental['gates']}}
     except (ValueError, KeyError, TypeError, OSError) as error:
@@ -169,6 +170,7 @@ def main():
     p.add_argument('--supplemental-directory', default=SUPPLEMENT)
     p.add_argument('--trust-policy', type=Path)
     p.add_argument('--trust-sha256')
+    p.add_argument('--verify-github', action='store_true', help='Authenticate current hosted evidence with GitHub')
     p.add_argument('--output', type=Path)
     p.add_argument('--require-clean', action='store_true')
     p.add_argument('--run-local', action='store_true')
@@ -196,7 +198,8 @@ def main():
         if args.run_local:
             for command in LOCAL_CHECKS:
                 subprocess.run([sys.executable, '-B', *command], cwd=ROOT, check=True)
-        result = report(args.evidence, args.supplemental_directory, args.trust_policy, args.trust_sha256)
+        result = report(args.evidence, args.supplemental_directory, args.trust_policy, args.trust_sha256,
+                        args.verify_github)
         if args.output:
             with args.output.open('x', encoding='utf-8', newline='\n') as f:
                 json.dump(result, f, indent=2, ensure_ascii=True)

@@ -58,7 +58,7 @@ def verify_manifest(directory):
     return True
 
 
-def evaluate_current(directory):
+def evaluate_current(directory, *, verify_github=False):
     directory = directory.resolve()
     if not directory.is_relative_to(ROOT) or not directory.is_dir():
         raise ValueError('Repository evidence directory required')
@@ -70,7 +70,6 @@ def evaluate_current(directory):
     now = dt.datetime.now(dt.timezone.utc)
     registry = load(ROOT / 'ops/readiness/requirements.json')
     validate_ci(ROOT, receipt, identity)
-    validate_hosted(load(directory / 'verification.json'), receipt, sha(receipt_path))
     max_age = registry['localAnchor']['runMaxAgeSeconds']
     age = (now - timestamp(receipt['endUtc'])).total_seconds()
     if age < 0:
@@ -92,6 +91,10 @@ def evaluate_current(directory):
         raise ValueError('Original evaluator rejected evidence')
     if expired:
         raise ValueError('CI receipt expired')
+    if not verify_github:
+        raise ValueError('Authenticated hosted verification required')
+    from github_hosted_binding import verify
+    verify(ROOT, directory, load(directory / 'verification.json'))
     gate = next(r for r in results if r['id'] == 'evidence-and-release')
     definition = next(g for g in registry['gates'] if g['id'] == gate['id'])
     if gate['status'] != 'IMPLEMENTED_UNVERIFIED' or definition['kind'] != 'local' or not definition.get('offlineValidation'):
@@ -115,8 +118,9 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser()
     p.add_argument('--directory', type=Path, required=True)
     p.add_argument('--output', type=Path, required=True)
+    p.add_argument('--verify-github', action='store_true')
     args = p.parse_args()
-    result = evaluate_current(args.directory)
+    result = evaluate_current(args.directory, verify_github=args.verify_github)
     with args.output.open('x', encoding='utf-8') as stream:
         json.dump(result, stream, indent=2)
         stream.write('\n')

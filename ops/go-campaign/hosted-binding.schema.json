@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Authenticated main CI and dependency review binding",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "scope", "repository", "sourceCommit", "sourceIdentity", "toolIdentity", "bindingToolIdentity", "baseSha", "runId", "runAttempt", "ciWorkflowId", "reviewRunId", "reviewAttempt", "reviewWorkflowId", "ciInterval", "reviewInterval", "receiptSha256", "artifacts", "conclusion"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "scope": {"const": "github-authenticated-main-ci-and-review"},
+    "repository": {"const": "hruthik28/makerverse"},
+    "sourceCommit": {"$ref": "#/$defs/sha"},
+    "baseSha": {"$ref": "#/$defs/sha"},
+    "sourceIdentity": {"type": "string", "pattern": "^source-set-sha256:[0-9a-f]{64}$"},
+    "toolIdentity": {"$ref": "#/$defs/hash"},
+    "bindingToolIdentity": {"$ref": "#/$defs/hash"},
+    "runId": {"$ref": "#/$defs/id"},
+    "reviewRunId": {"$ref": "#/$defs/id"},
+    "runAttempt": {"type": "integer", "minimum": 1},
+    "reviewAttempt": {"type": "integer", "minimum": 1},
+    "ciWorkflowId": {"type": "integer", "minimum": 1},
+    "reviewWorkflowId": {"type": "integer", "minimum": 1},
+    "ciInterval": {"$ref": "#/$defs/interval"},
+    "reviewInterval": {"$ref": "#/$defs/interval"},
+    "receiptSha256": {"$ref": "#/$defs/hash"},
+    "conclusion": {"const": "success"},
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["current-source-regression", "image-security-evidence", "dependency-security-evidence", "main-dependency-review"],
+      "properties": {
+        "current-source-regression": {"$ref": "#/$defs/artifact"},
+        "image-security-evidence": {"$ref": "#/$defs/artifact"},
+        "dependency-security-evidence": {"$ref": "#/$defs/artifact"},
+        "main-dependency-review": {"$ref": "#/$defs/artifact"}
+      }
+    }
+  },
+  "$defs": {
+    "sha": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "id": {"type": "string", "pattern": "^[1-9][0-9]*$"},
+    "interval": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "string", "format": "date-time"}},
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["artifactId", "archiveSha256", "memberSha256", "createdAt"],
+      "properties": {
+        "artifactId": {"type": "integer", "minimum": 1},
+        "archiveSha256": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+        "memberSha256": {"$ref": "#/$defs/hash"},
+        "createdAt": {"type": "string", "format": "date-time"}
+      }
+    }
+  }
+}
