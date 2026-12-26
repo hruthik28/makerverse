@@ -16,9 +16,19 @@ from unittest.mock import patch
 import manual_package as manual
 import target_intake
 import evaluate_current_supplemental as supplemental
+import ci_regression as ci
+import evaluate_residual as residual
 
 
 class RegisterTests(unittest.TestCase):
+    def test_ci_rejects_a_different_source_identity(self):
+        receipt = center.load(center.ROOT / 'docs/go-current-evidence/run-51052350250/ci-regression.json')
+        identities = (receipt['sourceIdentity'], receipt['toolIdentity'])
+        with (patch.object(ci, 'committed_identities', return_value=identities),
+              patch.object(ci, 'working_tool_identity', return_value=identities[1])):
+            with self.assertRaisesRegex(ValueError, 'CI source or tooling identity mismatch'):
+                ci.validate(center.ROOT, receipt, 'source-set-sha256:' + '0' * 64)
+
     def test_expired_snapshot_still_validates_focused_inventory(self):
         source = center.ROOT / 'docs/go-current-evidence/run-51052350250'
         receipt = center.load(source / 'ci-regression.json')
@@ -34,7 +44,14 @@ class RegisterTests(unittest.TestCase):
             directory = Path(temporary) / 'snapshot'
             shutil.copytree(source, directory)
             clock = SimpleNamespace(datetime=FrozenDatetime, timezone=dt.timezone)
-            with patch.object(supplemental, 'dt', clock):
+            # This test exercises expiration and focused inventory validation against
+            # a retained historical receipt. Bind the fixture's identities locally.
+            identities = (receipt['sourceIdentity'], receipt['toolIdentity'])
+            with (patch.object(supplemental, 'dt', clock),
+                  patch.object(supplemental, 'source_identity', return_value=identities[0]),
+                  patch.object(ci, 'committed_identities', return_value=identities),
+                  patch.object(ci, 'working_tool_identity', return_value=identities[1]),
+                  patch.object(residual, 'committed_identities', return_value=identities)):
                 with self.assertRaisesRegex(ValueError, 'CI receipt expired'):
                     supplemental.evaluate_current(directory)
                 focused = directory / 'focused.json'
