@@ -305,6 +305,39 @@ try:
                  "MAKERVERSE_CURSOR_ACTIVE_KEY_ID", "MAKERVERSE_CURSOR_ACTIVE_KEY_CREATED_AT",
                  "MAKERVERSE_CURSOR_CLOCK_LINEAGE_ID", "MAKERVERSE_CURSOR_CLOCK_AUTHORITY_EPOCH",
                  "MAKERVERSE_CURSOR_ACTIVE_KEY_BASE64"]
+        # A reachable database with the right name must still reject excessive
+        # privileges. Exercise both direct and inherited grants on the real server.
+        for grant, revoke in [
+            ("GRANT UPDATE ON public.project_revision TO makerverse_acceptance_app;",
+             "REVOKE UPDATE ON public.project_revision FROM makerverse_acceptance_app;"),
+            ("GRANT UPDATE ON public.project_revision TO makerverse_app;",
+             "REVOKE UPDATE ON public.project_revision FROM makerverse_app;"),
+            ("GRANT SELECT ON public.project_revision TO makerverse_app WITH GRANT OPTION;",
+             "REVOKE GRANT OPTION FOR SELECT ON public.project_revision FROM makerverse_app;"),
+            ("GRANT EXECUTE ON FUNCTION public.prune_project_revisions_core(timestamptz,integer,uuid,boolean) TO makerverse_app;",
+             "REVOKE EXECUTE ON FUNCTION public.prune_project_revisions_core(timestamptz,integer,uuid,boolean) FROM makerverse_app;"),
+            ("ALTER DATABASE makerverse_acceptance OWNER TO makerverse_acceptance_app;",
+             "ALTER DATABASE makerverse_acceptance OWNER TO postgres;")]:
+            sql(grant)
+            try:
+                rejected = subprocess.run(DOCKER + ["run", "--rm", *common,
+                    *[part for name in names for part in ("-e", name)], IMAGE], env=env, text=True,
+                    capture_output=True, timeout=120)
+                expected = ["database ownership or object privileges"]
+                if grant.startswith("ALTER DATABASE"):
+                    expected.append("database identity or privileges")
+                if (rejected.returncode == 0 or not any(
+                        "Persistent acceptance configuration is invalid: " + reason in rejected.stdout + rejected.stderr
+                        for reason in expected)):
+                    lines = [line[:500] for line in (rejected.stdout + rejected.stderr).splitlines()
+                             if "Caused by:" in line or "Exception encountered" in line]
+                    detail = "\n".join(lines[-5:])
+                    for value in env.values():
+                        if len(value) >= 8:
+                            detail = detail.replace(value, "[redacted]")
+                    raise RuntimeError("Disposable privilege rejection was not established\n" + detail)
+            finally:
+                sql(revoke)
         docker("run", "-d", "--name", app, *common, "-p", "127.0.0.1::8080",
                *[part for name in names for part in ("-e", name)], IMAGE)
         if docker("inspect", "--format", "{{.State.Running}}", app) != "true":
