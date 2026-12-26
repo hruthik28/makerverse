@@ -1,8 +1,12 @@
 """Reporting tests. Synthetic records cannot establish acceptance."""
 import copy
+import hashlib
+import json
+from pathlib import Path
+import tempfile
 import unittest
 
-from build_final_readiness import build
+from build_final_readiness import build, verify_snapshot
 
 
 def fixture():
@@ -22,6 +26,33 @@ def fixture():
 
 
 class ReportTests(unittest.TestCase):
+    def test_reporting_snapshot_rejects_tampering_and_missing_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            def put(name, value):
+                (root / name).write_text(json.dumps(value), encoding='utf-8')
+            def digest(name):
+                return hashlib.sha256((root / name).read_bytes()).hexdigest()
+            put('audit.json', {})
+            put('ci-regression.json', dict(sourceCommit='a'))
+            put('focused.json', dict(sourceCommit='a', historicalAuditSha256=digest('audit.json')))
+            put('verification.json', dict(sourceCommit='a', sourceIdentity='i',
+                                          receiptSha256=digest('ci-regression.json')))
+            put('control.json', dict(sourceCommit='a', sourceIdentity='i'))
+            put('evidence.json', {})
+            core = ['audit.json', 'ci-regression.json', 'focused.json', 'verification.json', 'evidence.json']
+            put('manifest.json', dict(scope='current-local-verification',
+                                      files={n: digest(n) for n in core}))
+            put('snapshot-manifest.json', dict(schemaVersion=1, scope='retained-readiness-report',
+                sourceCommit='a', files={n: digest(n) for n in core + ['control.json', 'manifest.json']}))
+            verify_snapshot(root)
+            (root / 'audit.json').write_text('{} ', encoding='utf-8')
+            with self.assertRaises(ValueError):
+                verify_snapshot(root)
+            (root / 'audit.json').unlink()
+            with self.assertRaises(ValueError):
+                verify_snapshot(root)
+
     def test_preserves_all_authoritative_dispositions(self):
         control, binding, registry = fixture()
         control['gates'][0].update(originalDisposition='PASS_LOCAL')

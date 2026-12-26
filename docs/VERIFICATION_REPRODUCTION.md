@@ -94,8 +94,13 @@ Run the focused reporting tests and produce a new matrix from the verified
 control output, the baseline control output and the authenticated binding.
 
     python -B -m unittest discover -s ops/final-closure -p 'test_*.py'
-    python -B ops/final-closure/build_final_readiness.py --before BEFORE_CONTROL_JSON --control NEW_CONTROL_JSON --binding BINDING_JSON --output NEW_MATRIX_JSON
+    python -B ops/final-closure/build_final_readiness.py --before BEFORE_CONTROL_JSON --control NEW_CONTROL_JSON --binding BINDING_JSON --evidence-package docs/evidence/final-readiness-2336a9c --output NEW_MATRIX_JSON
 
 The report generator checks inventory, source binding and report age.
 Its input must come from the authenticated control run. It does not
 authenticate GitHub independently or change evaluator results.
+The included snapshot is tied to the recorded source commit. For a new
+evaluation, retain a new source-bound package and use the corresponding path.
+Snapshot hash validation establishes byte integrity only. Use the supplemental
+evaluator with GitHub verification to authenticate hosted evidence and check
+freshness at the time of evaluation.

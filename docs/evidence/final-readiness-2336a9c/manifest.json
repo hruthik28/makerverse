@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "scope": "current-local-verification",
+  "files": {
+    "audit.json": "4f743a4acbcb8f193121e456ce4d69fd92c5912f56880f4be3eb003ade6b774f",
+    "focused.json": "02d33b27dd29101205126d763a0879b72d0257e88f4e5a7cec8b5a8d991faf24",
+    "verification.json": "dec13e60c9b9a1bb8b6ba423b146189346bde414ce2d6ddf0509780c1ebf5e4b",
+    "ci-regression.json": "51c0b13d762b811622e2ff576468bb380944a265223f0442074ac5e1fcb20bb3",
+    "evidence.json": "d2968cf4151f547b27667618309e5403257d47b2fe27a0c215bf23c34611c4f4"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "artifacts": {
+    "current-source-regression": {
+      "archiveSha256": "sha256:3f0cd938b39b7e528fcb611fbd48a33e31d0175b388f1e5e4881da93ef63a457",
+      "artifactId": 17901645055,
+      "createdAt": "2026-12-26T08:10:29Z",
+      "memberSha256": "51c0b13d762b811622e2ff576468bb380944a265223f0442074ac5e1fcb20bb3"
+    },
+    "dependency-security-evidence": {
+      "archiveSha256": "sha256:15992dcf5321f8780f8a6e8606a5761871c1bad9bdb34010f3a3d99c500ee834",
+      "artifactId": 17900981982,
+      "createdAt": "2026-12-26T08:04:32Z",
+      "memberSha256": "ac68fb597b2af6594321452d28614c14ba052d1ac9ec2701eaa895eb34ee2c93"
+    },
+    "image-security-evidence": {
+      "archiveSha256": "sha256:a771db7e6dc68923786f26618dc67ccf3f7ad14529b26ec1f4fc01edeb85a65d",
+      "artifactId": 17901415950,
+      "createdAt": "2026-12-26T08:11:18Z",
+      "memberSha256": "ef4edf1ae47942ec61ba957f35b9027c247fa6fdd6206b85a99132c4af6d76dd"
+    },
+    "main-dependency-review": {
+      "archiveSha256": "sha256:b79fa345c0e5c1e77873f456c73c9f63fc3421b11472ca76017f19e5d64f9872",
+      "artifactId": 17900028644,
+      "createdAt": "2026-12-26T08:04:35Z",
+      "memberSha256": "6477092b4171141bfd59f0917cd682b2378bd0e5949bde8008498995714b1449"
+    }
+  },
+  "baseSha": "fe28d7a56579580445c8c1bc84c0d120da62fa5f",
+  "bindingToolIdentity": "384b2397313481d6b6af8ce6e0f579ef6c845c87c7c82f4803acda77c3e0c6b0",
+  "ciInterval": [
+    "2026-12-26T08:04:04+00:00",
+    "2026-12-26T08:11:22+00:00"
+  ],
+  "ciWorkflowId": 461237648,
+  "conclusion": "success",
+  "receiptSha256": "51c0b13d762b811622e2ff576468bb380944a265223f0442074ac5e1fcb20bb3",
+  "repository": "hruthik28/makerverse",
+  "reviewAttempt": 1,
+  "reviewInterval": [
+    "2026-12-26T08:04:04+00:00",
+    "2026-12-26T08:04:39+00:00"
+  ],
+  "reviewRunId": "51919252484",
+  "reviewWorkflowId": 468925630,
+  "runAttempt": 1,
+  "runId": "51919252400",
+  "schemaVersion": 1,
+  "scope": "github-authenticated-main-ci-and-review",
+  "sourceCommit": "2336a9ca01d4d4f3645d2bc5c148ebe29b5d2e26",
+  "sourceIdentity": "source-set-sha256:7751b7b05c6fc5eb364baa5eb1e8f8a7ff8bbf54d497ec07ceb62085c6b04303",
+  "toolIdentity": "deabc69158f64fa91a4fef38d7e5f750cbe7e0c59b1cdc39c71ddcd3b3900696"
+}
