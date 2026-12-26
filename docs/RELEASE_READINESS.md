@@ -25,3 +25,7 @@ The [production closure campaign](PRODUCTION_CLOSURE_REPORT.md) added local veri
 - [ ] Record the owner decision and remove temporary authorization.
 
 No production infrastructure, credentials, domains, certificates or studio activation were created during preparation.
+
+## Candidate security check — 2026-12-26
+
+The locally built candidate image passed the high and critical vulnerability threshold in Trivy. The [security audit](SECURITY_AUDIT.md) lists remaining medium and low findings and the scope of the scans. Hosted CI must still verify the pushed candidate. Production target evidence and release authorization remain outstanding.

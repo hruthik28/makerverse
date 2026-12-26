@@ -725,3 +725,9 @@ source-bound regression and separate supplemental local verification.
 The original evaluation remains BLOCKED with 20 local passes. Supplemental
 local integrity records 21 local passes. Both retain production NO_GO.
 Target, owner, manual accessibility and activation decisions remain open.
+
+## Candidate security verification — 2026-12-26
+
+The [security audit](SECURITY_AUDIT.md) records the patched candidate image scan, dependency update, and remaining limitations. Candidate CI and production deployment remain separate gates.
+
+The isolated candidate passed the disposable PostgreSQL, backup and restore, and packaged browser campaign. Frontend units passed 21/21. See the [security audit](SECURITY_AUDIT.md) for scope and residual findings.

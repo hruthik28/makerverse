@@ -26,6 +26,10 @@ RUN apt-get update \
     && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
        curl=7.81.0-1ubuntu1.32 libcurl4=7.81.0-1ubuntu1.32 \
        wget=1.21.2-2ubuntu1.6 perl-base=5.34.0-3ubuntu1.13 dpkg=1.21.1ubuntu2.7 \
+       libc6=2.35-0ubuntu3.20 libc-bin=2.35-0ubuntu3.20 locales=2.35-0ubuntu3.20 \
+       libexpat1=2.4.7-1ubuntu0.14 \
+       libgssapi-krb5-2=1.19.2-2ubuntu0.13 libk5crypto3=1.19.2-2ubuntu0.13 \
+       libkrb5-3=1.19.2-2ubuntu0.13 libkrb5support0=1.19.2-2ubuntu0.13 \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY --from=build --chmod=0444 /workspace/target/makerverse-app-0.1.0-SNAPSHOT.jar app.jar
