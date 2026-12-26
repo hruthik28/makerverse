@@ -26,6 +26,8 @@ jobs:
           python -B ops/residual-verification/verify_residual_manifest.py
           python -B ops/readiness/build_current_report.py --historical
           python -B -m unittest discover -s ops/release-dependencies -p 'test_*.py'
+          python -B -m unittest discover -s ops/postgres -p 'test_*.py'
+          python -B -m unittest discover -s ops/ci -p 'test_verify_wp14_candidate.py'
           pwsh -NoProfile -File ops/recovery/Test-RecoveryEvidence.Tests.ps1
       - name: Report current gate dispositions
         run: |

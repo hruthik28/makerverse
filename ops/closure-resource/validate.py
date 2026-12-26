@@ -16,6 +16,19 @@ def unique(pairs):
     return result
 
 
+def validate_target_binding(data, source_identity, authorization):
+    """Bind the retained measurements to the signed target submission."""
+    if (not isinstance(source_identity, str) or
+            not re.fullmatch(r'source-set-sha256:[0-9a-f]{64}', source_identity) or
+            not isinstance(authorization, str) or not authorization.strip() or
+            data.get('sourceIdentity') != source_identity or
+            data.get('authorizationReference') != authorization):
+        raise ValueError('Resource source or authorization mismatch')
+    for key in ('artifactSha256', 'configurationSha256'):
+        if not isinstance(data.get(key), str) or not re.fullmatch(r'[0-9a-f]{64}', data[key]):
+            raise ValueError('Resource identity required: ' + key)
+
+
 def validate(path):
     path = Path(path).resolve()
     data = json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=unique)

@@ -1,0 +1,69 @@
+"""Offline validation of a candidate's GitHub run and published scan manifest.
+
+This does not authenticate release or migration approval. No such approval
+verifier is currently configured, so deployment must remain blocked.
+"""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+
+from candidate_evidence import validate as validate_scan
+
+
+def validate(run, jobs, manifest, scan_bytes, repository, commit, digest):
+    if not re.fullmatch(r'[0-9a-f]{40}', commit) or not re.fullmatch(r'sha256:[0-9a-f]{64}', digest):
+        raise ValueError('Invalid candidate identity')
+    if not re.fullmatch(r'[a-z0-9_.-]+/[a-z0-9_.-]+', repository.lower()):
+        raise ValueError('Invalid repository')
+    if (run.get('head_sha') != commit or run.get('head_branch') != 'main'
+            or run.get('event') != 'workflow_dispatch' or run.get('conclusion') != 'success'
+            or run.get('path') != '.github/workflows/candidate.yml'):
+        raise ValueError('Candidate workflow did not succeed on main')
+    # Reject truncated job listings, including reruns with ambiguous publish jobs.
+    entries = jobs.get('jobs', [])
+    if jobs.get('total_count') != len(entries):
+        raise ValueError('Incomplete job listing')
+    publish = [job for job in entries if job.get('name') == 'publish']
+    if len(publish) != 1 or publish[0].get('conclusion') != 'success':
+        raise ValueError('Candidate publication was not successful')
+    expected = f'ghcr.io/{repository.lower()}@{digest}'
+    if (manifest.get('sourceCommit') != commit or manifest.get('publishedImage') != expected
+            or not re.fullmatch(r'sha256:[0-9a-f]{64}', manifest.get('localImageId', ''))
+            or not re.fullmatch(r'[0-9a-f]{64}', manifest.get('sbomSha256', ''))
+            or not re.fullmatch(r'[0-9a-f]{64}', manifest.get('scanEvidenceSha256', ''))):
+        raise ValueError('Candidate manifest does not match')
+    if hashlib.sha256(scan_bytes).hexdigest() != manifest['scanEvidenceSha256']:
+        raise ValueError('Candidate scan evidence hash does not match')
+    scan = json.loads(scan_bytes)
+    validate_scan(scan, manifest['localImageId'], commit, commit)
+    if scan['sbomSha256'] != manifest['sbomSha256']:
+        raise ValueError('Candidate SBOM identity does not match')
+
+
+def verify_release_authorization(reference, commit, digest):
+    # A free-text dispatch reference cannot authenticate owner approval or
+    # migration compatibility. Keep this closed until an approved verifier exists.
+    raise ValueError('Authenticated release and migration evidence verification is not configured')
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    for name in ('run', 'jobs', 'manifest', 'scan'):
+        parser.add_argument('--' + name, required=True, type=Path)
+    for name in ('repository', 'commit', 'digest'):
+        parser.add_argument('--' + name, required=True)
+    args = parser.parse_args()
+    try:
+        documents = [json.loads(path.read_text(encoding='utf-8')) for path in
+                     (args.run, args.jobs, args.manifest)]
+        validate(*documents, args.scan.read_bytes(), args.repository, args.commit, args.digest)
+        verify_release_authorization(os.environ.get('EVIDENCE_REFERENCE', ''), args.commit, args.digest)
+    except (OSError, ValueError, TypeError, AttributeError):
+        raise SystemExit('Deployment evidence verification failed; deployment remains blocked.') from None
+
+
+if __name__ == '__main__':
+    main()
