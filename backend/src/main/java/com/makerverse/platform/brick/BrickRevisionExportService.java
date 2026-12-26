@@ -32,7 +32,7 @@ import java.util.concurrent.atomic.AtomicLong;
 
 /** Bounded, in-memory artifact generation from one persistence-verified current Brick revision. */
 @Service
-@Profile("makerverse-disposable-e2e")
+@Profile({"makerverse-disposable-e2e", "persistent-acceptance"})
 @ConditionalOnProperty(name = {"makerverse.brick.persistence.enabled", "makerverse.brick.export.enabled"},
         havingValue = "true")
 public final class BrickRevisionExportService {
