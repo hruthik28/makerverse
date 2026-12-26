@@ -189,7 +189,9 @@ def main():
             verify_import()
             verify_manifest(directory)
             receipt = load(directory / 'ci-regression.json')
-            validate_ci(ROOT, receipt, source_identity(ROOT))
+            # Verify the archived receipt against its pinned Git source and tools.
+            # Current acceptance still requires the working source and tools.
+            validate_ci(ROOT, receipt, receipt['sourceIdentity'])
             validate_hosted(load(directory / 'verification.json'), receipt, sha(directory / 'ci-regression.json'))
             print('Retained snapshot integrity verified; freshness and authority remain separate')
             return 0
