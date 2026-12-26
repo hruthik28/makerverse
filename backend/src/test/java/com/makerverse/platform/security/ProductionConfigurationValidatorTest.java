@@ -51,6 +51,18 @@ class ProductionConfigurationValidatorTest {
     }
 
     @Test
+    void diagnosticsNameInvalidSettingsWithoutDisclosingValues() {
+        var failure = assertThrows(IllegalStateException.class, () -> new ProductionConfigurationValidator(
+                "https://example.org", "https://example.org",
+                "jdbc:postgresql://db.example.org/app?sslmode=verify-full", "makerverse_app",
+                false, true, "mail.example.org", "test-user", "private-test-password", "sender@example.org",
+                false, false, "private-db-password", 10, 2, new MockEnvironment()));
+        assertTrue(failure.getMessage().contains("MAKERVERSE_EMAIL_DISPATCH_ENABLED"));
+        assertFalse(failure.getMessage().contains("private-test-password"));
+        assertFalse(failure.getMessage().contains("private-db-password"));
+    }
+
+    @Test
     void acceptsOnlyTheRestrictedRoleOnSupabaseSessionPoolers() {
         String pooler = "jdbc:postgresql://aws-1-ap-southeast-1.pooler.supabase.com:5432/postgres?sslmode=verify-full";
         String user = "makerverse_app.abcdefghijklmnopqrst";

@@ -33,14 +33,25 @@ public final class ProductionConfigurationValidator {
             @Value("${spring.datasource.hikari.maximum-pool-size:10}") int maximumPoolSize,
             @Value("${spring.datasource.hikari.minimum-idle:2}") int minimumIdle,
             Environment environment) {
-        if (!validOrigin(origin) || !origin.equals(publicOrigin)
-                || !validDatabaseUrl(databaseUrl) || !validDatabaseUser(databaseUrl, databaseUser)
-                || databasePassword.isBlank() || migrationsRequested || automaticFlyway
-                || !validPool(maximumPoolSize, minimumIdle)
-                || Arrays.asList(environment.getActiveProfiles()).contains("makerverse-disposable-e2e")
-                || !emailEnabled || !startTls || smtpHost.isBlank() || smtpUsername.isBlank()
-                || smtpPassword.isBlank() || emailFrom.isBlank()) {
-            throw new IllegalStateException("Production configuration is incomplete or insecure.");
+        var invalid = new java.util.ArrayList<String>();
+        if (!validOrigin(origin)) invalid.add("MAKERVERSE_APP_ORIGIN");
+        if (!origin.equals(publicOrigin)) invalid.add("MAKERVERSE_PUBLIC_ORIGIN");
+        if (!validDatabaseUrl(databaseUrl)) invalid.add("MAKERVERSE_DATABASE_URL");
+        if (!validDatabaseUser(databaseUrl, databaseUser)) invalid.add("MAKERVERSE_DATABASE_USER");
+        if (databasePassword.isBlank()) invalid.add("MAKERVERSE_DATABASE_PASSWORD");
+        if (migrationsRequested || automaticFlyway) invalid.add("migration execution");
+        if (!validPool(maximumPoolSize, minimumIdle)) invalid.add("database pool limits");
+        if (Arrays.asList(environment.getActiveProfiles()).contains("makerverse-disposable-e2e"))
+            invalid.add("active profiles");
+        if (!emailEnabled) invalid.add("MAKERVERSE_EMAIL_DISPATCH_ENABLED");
+        if (!startTls) invalid.add("MAKERVERSE_SMTP_STARTTLS");
+        if (smtpHost.isBlank()) invalid.add("MAKERVERSE_SMTP_HOST");
+        if (smtpUsername.isBlank()) invalid.add("MAKERVERSE_SMTP_USERNAME");
+        if (smtpPassword.isBlank()) invalid.add("MAKERVERSE_SMTP_PASSWORD");
+        if (emailFrom.isBlank()) invalid.add("MAKERVERSE_EMAIL_FROM");
+        if (!invalid.isEmpty()) {
+            throw new IllegalStateException("Production configuration is incomplete or insecure. Check: "
+                    + String.join(", ", invalid));
         }
     }
 
