@@ -21,7 +21,7 @@ import java.math.BigDecimal;
 
 /** Opt-in authenticated calculation boundary; this controller has no persistence dependencies. */
 @RestController
-@Profile("makerverse-disposable-e2e")
+@Profile({"makerverse-disposable-e2e", "hosted-acceptance"})
 @ConditionalOnProperty(name = "makerverse.book.calculation.enabled", havingValue = "true")
 public final class BookCalculationController {
     public record Margins(String topMm, String rightMm, String bottomMm, String leftMm) { }

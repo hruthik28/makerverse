@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { getHealth } from './api/client';
+import HostedWorkspace from './HostedWorkspace';
 import AuthExperience from './auth/AuthExperience';
 import BookCalculationPage from './studios/book/BookCalculationPage';
 import BrickCalculationPage from './studios/brick/BrickCalculationPage';
@@ -27,6 +28,14 @@ const seedProjects: Project[] = [
 
 function readLocation() {
   const hash = window.location.hash;
+  if (__MAKERVERSE_HOSTED_CALCULATIONS_UI_ENABLED__) {
+    const page = hash.replace(/^#\/?/, '').split(/[/?]/)[0];
+    if (page === 'auth' || page === 'verify-email' || page === 'reset-password')
+      return { screen: 'auth' as Screen, studio: 'paper' as Studio, id: '' };
+    if (page === 'book-calculation') return { screen: 'book-calculation' as Screen, studio: 'book' as Studio, id: '' };
+    if (page === 'brick-calculation') return { screen: 'brick-calculation' as Screen, studio: 'brick' as Studio, id: '' };
+    return { screen: 'dashboard' as Screen, studio: 'paper' as Studio, id: '' };
+  }
   const brickRevision = liveBrickRevisionSelection(hash, __MAKERVERSE_DISPOSABLE_LISTING_UI_ENABLED__);
   if (brickRevision) return { screen: 'brick-revision-view' as const, studio: 'brick' as const,
     id: brickRevision.projectId, revisionVersion: brickRevision.version, revisionId: brickRevision.revisionId, liveListing: true };
@@ -161,8 +170,9 @@ function App() {
   }, [route.screen, current?.name, title]);
 
   if (route.screen === 'auth') return <AuthExperience key={window.location.hash.split('?')[0]} />;
-  if (route.screen === 'book-calculation') return <BookCalculationPage />;
-  if (route.screen === 'brick-calculation') return <BrickCalculationPage />;
+  if (route.screen === 'book-calculation') return <BookCalculationPage calculationOnly={__MAKERVERSE_HOSTED_CALCULATIONS_UI_ENABLED__} />;
+  if (route.screen === 'brick-calculation') return <BrickCalculationPage calculationOnly={__MAKERVERSE_HOSTED_CALCULATIONS_UI_ENABLED__} />;
+  if (__MAKERVERSE_HOSTED_CALCULATIONS_UI_ENABLED__) return <HostedWorkspace />;
 
   return (
     <div className="app-frame">

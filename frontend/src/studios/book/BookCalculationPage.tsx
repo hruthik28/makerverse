@@ -33,7 +33,7 @@ function mutationDeadline() {
   return new Date(Date.now() + 120_000).toISOString().replace(/\.(\d{3})Z$/, (_, milliseconds: string) => `.${milliseconds}000Z`);
 }
 
-export default function BookCalculationPage() {
+export default function BookCalculationPage({ calculationOnly = false }: { calculationOnly?: boolean }) {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [sessionState, setSessionState] = useState<'checking' | 'signed-out' | 'ready' | 'unavailable'>('checking');
   const [input, setInput] = useState(emptyInput);
@@ -278,7 +278,7 @@ export default function BookCalculationPage() {
           <p className="book-calc-hint">After the first calculation, edits update the preview automatically.</p>
         </form>
         {result && <BookResults result={result} />}
-        <section className="book-calc-card book-calc-actions" aria-label="Book project">
+        {!calculationOnly && <section className="book-calc-card book-calc-actions" aria-label="Book project">
           <h2>Project and exports</h2>
           <div className="book-calc-action-row">
             <button type="button" disabled={!result || busy || saveUnknown || Boolean(saved && !saved.current)} onClick={() => void saveProject()}>
@@ -306,7 +306,7 @@ export default function BookCalculationPage() {
             </button>
           </li>)}</ul> : <p>No saved Books found.</p>)}
           {notice && <p role="status">{notice}</p>}
-        </section>
+        </section>}
       </>}
     </main>
   </div>;

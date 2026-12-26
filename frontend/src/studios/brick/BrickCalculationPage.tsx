@@ -29,7 +29,7 @@ const demoCoordinates: Record<string, Array<[number, number, number, string]>> =
     [0, 0, 3, 'unit'], [1, 0, 3, 'unit'], [0, 0, 4, 'plate2'], [0, 0, 5, 'unit']],
 };
 
-export default function BrickCalculationPage() {
+export default function BrickCalculationPage({ calculationOnly = false }: { calculationOnly?: boolean }) {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [sessionState, setSessionState] = useState<'checking' | 'signed-out' | 'ready' | 'unavailable'>('checking');
   const [placements, setPlacements] = useState<PlacementDraft[]>([newPlacement()]);
@@ -268,11 +268,11 @@ export default function BrickCalculationPage() {
           {error && <p className="brick-calc-error" role="alert">{error}</p>}
           {fieldErrors['/configuration/placements'] && <p role="alert">{fieldErrors['/configuration/placements']}</p>}
           <button className="brick-calc-button" type="submit" disabled={busy || placements.length === 0 || !catalogue}>{busy ? 'Calculating…' : 'Calculate Brick design'}</button>
-          <p className="brick-calc-hint">Calculations are temporary. A project is created only when you select Save.</p>
+          <p className="brick-calc-hint">Calculations are temporary. { !calculationOnly && 'A project is created only when you select Save.' }</p>
         </form>
         {result && <BrickResults result={result} onDownload={download} busy={busy}
           canExport={Boolean(savedRevisionId && savedProjectId && !historical)} />}
-        <section className="brick-calc-card brick-save-card" aria-labelledby="brick-save-title">
+        {!calculationOnly && <section className="brick-calc-card brick-save-card" aria-labelledby="brick-save-title">
           <h2 id="brick-save-title">Save or reopen a Brick revision</h2>
           <p>Saving is explicit. Revisions retain their exact immutable synthetic catalogue release.</p>
           {historical && <p>Historical revision is read only for saving. Load a demo to start a new project.</p>}
@@ -289,7 +289,7 @@ export default function BrickCalculationPage() {
           </form>
           {saveNotice && <p role="status">{saveNotice}</p>}
           {error && <p className="brick-calc-error" role="alert">{error}</p>}
-        </section>
+        </section>}
       </>}
     </main>
   </div>;

@@ -550,3 +550,6 @@ td:not(:first-child) { font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+.hosted-studios { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.hosted-studios section { border: 1px solid #b6c2c5; border-radius: 12px; padding: 1.25rem; background: #fff; }

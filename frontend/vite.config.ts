@@ -18,6 +18,7 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [react()],
     define: {
+      __MAKERVERSE_HOSTED_CALCULATIONS_UI_ENABLED__: JSON.stringify(process.env.MAKERVERSE_HOSTED_CALCULATIONS_UI_ENABLED === 'true'),
       __MAKERVERSE_DISPOSABLE_LISTING_UI_ENABLED__: JSON.stringify(listingUiEnabled),
       __MAKERVERSE_DISPOSABLE_BRICK_EXPORT_UI_ENABLED__: JSON.stringify(brickExportUiEnabled),
       __MAKERVERSE_PROJECT_LIST_PAGE_SIZE__: JSON.stringify(projectListingPageSize),
