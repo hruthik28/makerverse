@@ -1,0 +1,345 @@
+{
+  "schemaVersion": 1,
+  "records": [
+    {
+      "id": "local-paper-four-families-dimensions-and-topology",
+      "gate": "paper-four-families-dimensions-and-topology",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-26T09:41:36.162730+00:00",
+      "sourceIdentity": "source-set-sha256:1d2212f5b2e268a17d291d40e051c1586ef3f7d07865b074200e74307137b37f",
+      "commit": "baf20867f15415c8926d7750ed0ae70e3e503e8a",
+      "ciRegression": "docs/go-current-evidence/run-51928919257/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/go-current-evidence/run-51928919257/ci-regression.json",
+          "sha256": "e626f6186692cdb0a6b5ca53c7cfa159025fae7223c55cd3160980dd572823fd"
+        }
+      ]
+    },
+    {
+      "id": "local-paper-cuts-folds-labels-and-instructions",
+      "gate": "paper-cuts-folds-labels-and-instructions",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-26T09:41:36.162730+00:00",
+      "sourceIdentity": "source-set-sha256:1d2212f5b2e268a17d291d40e051c1586ef3f7d07865b074200e74307137b37f",
+      "commit": "baf20867f15415c8926d7750ed0ae70e3e503e8a",
+      "ciRegression": "docs/go-current-evidence/run-51928919257/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/go-current-evidence/run-51928919257/ci-regression.json",
+          "sha256": "e626f6186692cdb0a6b5ca53c7cfa159025fae7223c55cd3160980dd572823fd"
+        }
+      ]
+    },
+    {
+      "id": "local-paper-sheet-fit-and-estimates",
+      "gate": "paper-sheet-fit-and-estimates",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-26T09:41:36.162730+00:00",
+      "sourceIdentity": "source-set-sha256:1d2212f5b2e268a17d291d40e051c1586ef3f7d07865b074200e74307137b37f",
+      "commit": "baf20867f15415c8926d7750ed0ae70e3e503e8a",
+      "ciRegression": "docs/go-current-evidence/run-51928919257/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/go-current-evidence/run-51928919257/ci-regression.json",
+          "sha256": "e626f6186692cdb0a6b5ca53c7cfa159025fae7223c55cd3160980dd572823fd"
+        }
+      ]
+    },
+    {
+      "id": "local-paper-pdf-and-svg-zip",
+      "gate": "paper-pdf-and-svg-zip",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-26T09:41:36.162730+00:00",
+      "sourceIdentity": "source-set-sha256:1d2212f5b2e268a17d291d40e051c1586ef3f7d07865b074200e74307137b37f",
+      "commit": "baf20867f15415c8926d7750ed0ae70e3e503e8a",
+      "ciRegression": "docs/go-current-evidence/run-51928919257/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/go-current-evidence/run-51928919257/ci-regression.json",
+          "sha256": "e626f6186692cdb0a6b5ca53c7cfa159025fae7223c55cd3160980dd572823fd"
+        }
+      ]
+    },
+    {
+      "id": "local-paper-save-and-canonical-identity",
+      "gate": "paper-save-and-canonical-identity",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-26T09:41:36.162730+00:00",
+      "sourceIdentity": "source-set-sha256:1d2212f5b2e268a17d291d40e051c1586ef3f7d07865b074200e74307137b37f",
+      "commit": "baf20867f15415c8926d7750ed0ae70e3e503e8a",
+      "ciRegression": "docs/go-current-evidence/run-51928919257/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/go-current-evidence/run-51928919257/ci-regression.json",
+          "sha256": "e626f6186692cdb0a6b5ca53c7cfa159025fae7223c55cd3160980dd572823fd"
+        }
+      ]
+    },
+    {
+      "id": "local-paper-persistence-and-security",
+      "gate": "paper-persistence-and-security",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-26T09:41:36.162730+00:00",
+      "sourceIdentity": "source-set-sha256:1d2212f5b2e268a17d291d40e051c1586ef3f7d07865b074200e74307137b37f",
+      "commit": "baf20867f15415c8926d7750ed0ae70e3e503e8a",
+      "ciRegression": "docs/go-current-evidence/run-51928919257/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/go-current-evidence/run-51928919257/ci-regression.json",
+          "sha256": "e626f6186692cdb0a6b5ca53c7cfa159025fae7223c55cd3160980dd572823fd"
+        }
+      ]
+    },
+    {
+      "id": "local-book-sizes-page-counts-and-signatures",
+      "gate": "book-sizes-page-counts-and-signatures",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-26T09:41:36.162730+00:00",
+      "sourceIdentity": "source-set-sha256:1d2212f5b2e268a17d291d40e051c1586ef3f7d07865b074200e74307137b37f",
+      "commit": "baf20867f15415c8926d7750ed0ae70e3e503e8a",
+      "ciRegression": "docs/go-current-evidence/run-51928919257/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/go-current-evidence/run-51928919257/ci-regression.json",
+          "sha256": "e626f6186692cdb0a6b5ca53c7cfa159025fae7223c55cd3160980dd572823fd"
+        }
+      ]
+    },
+    {
+      "id": "local-book-binding-cover-and-fit",
+      "gate": "book-binding-cover-and-fit",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-26T09:41:36.162730+00:00",
+      "sourceIdentity": "source-set-sha256:1d2212f5b2e268a17d291d40e051c1586ef3f7d07865b074200e74307137b37f",
+      "commit": "baf20867f15415c8926d7750ed0ae70e3e503e8a",
+      "ciRegression": "docs/go-current-evidence/run-51928919257/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/go-current-evidence/run-51928919257/ci-regression.json",
+          "sha256": "e626f6186692cdb0a6b5ca53c7cfa159025fae7223c55cd3160980dd572823fd"
+        }
+      ]
+    },
+    {
+      "id": "local-book-saved-revision-and-exports",
+      "gate": "book-saved-revision-and-exports",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-26T09:41:36.162730+00:00",
+      "sourceIdentity": "source-set-sha256:1d2212f5b2e268a17d291d40e051c1586ef3f7d07865b074200e74307137b37f",
+      "commit": "baf20867f15415c8926d7750ed0ae70e3e503e8a",
+      "ciRegression": "docs/go-current-evidence/run-51928919257/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/go-current-evidence/run-51928919257/ci-regression.json",
+          "sha256": "e626f6186692cdb0a6b5ca53c7cfa159025fae7223c55cd3160980dd572823fd"
+        }
+      ]
+    },
+    {
+      "id": "local-brick-catalogue-placements-and-connection-rules",
+      "gate": "brick-catalogue-placements-and-connection-rules",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-26T09:41:36.162730+00:00",
+      "sourceIdentity": "source-set-sha256:1d2212f5b2e268a17d291d40e051c1586ef3f7d07865b074200e74307137b37f",
+      "commit": "baf20867f15415c8926d7750ed0ae70e3e503e8a",
+      "ciRegression": "docs/go-current-evidence/run-51928919257/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/go-current-evidence/run-51928919257/ci-regression.json",
+          "sha256": "e626f6186692cdb0a6b5ca53c7cfa159025fae7223c55cd3160980dd572823fd"
+        }
+      ]
+    },
+    {
+      "id": "local-brick-inventory-instructions-and-preview",
+      "gate": "brick-inventory-instructions-and-preview",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-26T09:41:36.162730+00:00",
+      "sourceIdentity": "source-set-sha256:1d2212f5b2e268a17d291d40e051c1586ef3f7d07865b074200e74307137b37f",
+      "commit": "baf20867f15415c8926d7750ed0ae70e3e503e8a",
+      "ciRegression": "docs/go-current-evidence/run-51928919257/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/go-current-evidence/run-51928919257/ci-regression.json",
+          "sha256": "e626f6186692cdb0a6b5ca53c7cfa159025fae7223c55cd3160980dd572823fd"
+        }
+      ]
+    },
+    {
+      "id": "local-brick-saved-identity-history-and-exports",
+      "gate": "brick-saved-identity-history-and-exports",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-26T09:41:36.162730+00:00",
+      "sourceIdentity": "source-set-sha256:1d2212f5b2e268a17d291d40e051c1586ef3f7d07865b074200e74307137b37f",
+      "commit": "baf20867f15415c8926d7750ed0ae70e3e503e8a",
+      "ciRegression": "docs/go-current-evidence/run-51928919257/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/go-current-evidence/run-51928919257/ci-regression.json",
+          "sha256": "e626f6186692cdb0a6b5ca53c7cfa159025fae7223c55cd3160980dd572823fd"
+        }
+      ]
+    },
+    {
+      "id": "local-registration-verification-and-reset",
+      "gate": "registration-verification-and-reset",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-26T09:41:36.162730+00:00",
+      "sourceIdentity": "source-set-sha256:1d2212f5b2e268a17d291d40e051c1586ef3f7d07865b074200e74307137b37f",
+      "commit": "baf20867f15415c8926d7750ed0ae70e3e503e8a",
+      "ciRegression": "docs/go-current-evidence/run-51928919257/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/go-current-evidence/run-51928919257/ci-regression.json",
+          "sha256": "e626f6186692cdb0a6b5ca53c7cfa159025fae7223c55cd3160980dd572823fd"
+        }
+      ]
+    },
+    {
+      "id": "local-password-csrf-and-authorization",
+      "gate": "password-csrf-and-authorization",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-26T09:41:36.162730+00:00",
+      "sourceIdentity": "source-set-sha256:1d2212f5b2e268a17d291d40e051c1586ef3f7d07865b074200e74307137b37f",
+      "commit": "baf20867f15415c8926d7750ed0ae70e3e503e8a",
+      "ciRegression": "docs/go-current-evidence/run-51928919257/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/go-current-evidence/run-51928919257/ci-regression.json",
+          "sha256": "e626f6186692cdb0a6b5ca53c7cfa159025fae7223c55cd3160980dd572823fd"
+        }
+      ]
+    },
+    {
+      "id": "local-cursor-and-key-lifecycle",
+      "gate": "cursor-and-key-lifecycle",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-26T09:41:36.162730+00:00",
+      "sourceIdentity": "source-set-sha256:1d2212f5b2e268a17d291d40e051c1586ef3f7d07865b074200e74307137b37f",
+      "commit": "baf20867f15415c8926d7750ed0ae70e3e503e8a",
+      "ciRegression": "docs/go-current-evidence/run-51928919257/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/go-current-evidence/run-51928919257/ci-regression.json",
+          "sha256": "e626f6186692cdb0a6b5ca53c7cfa159025fae7223c55cd3160980dd572823fd"
+        }
+      ]
+    },
+    {
+      "id": "local-proxy-trust-and-secret-redaction",
+      "gate": "proxy-trust-and-secret-redaction",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-26T09:41:36.162730+00:00",
+      "sourceIdentity": "source-set-sha256:1d2212f5b2e268a17d291d40e051c1586ef3f7d07865b074200e74307137b37f",
+      "commit": "baf20867f15415c8926d7750ed0ae70e3e503e8a",
+      "ciRegression": "docs/go-current-evidence/run-51928919257/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/go-current-evidence/run-51928919257/ci-regression.json",
+          "sha256": "e626f6186692cdb0a6b5ca53c7cfa159025fae7223c55cd3160980dd572823fd"
+        }
+      ]
+    },
+    {
+      "id": "local-project-revisions-and-recovery",
+      "gate": "project-revisions-and-recovery",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-26T09:41:36.162730+00:00",
+      "sourceIdentity": "source-set-sha256:1d2212f5b2e268a17d291d40e051c1586ef3f7d07865b074200e74307137b37f",
+      "commit": "baf20867f15415c8926d7750ed0ae70e3e503e8a",
+      "ciRegression": "docs/go-current-evidence/run-51928919257/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/go-current-evidence/run-51928919257/ci-regression.json",
+          "sha256": "e626f6186692cdb0a6b5ca53c7cfa159025fae7223c55cd3160980dd572823fd"
+        }
+      ]
+    },
+    {
+      "id": "local-schema-and-recovery",
+      "gate": "schema-and-recovery",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-26T09:41:36.162730+00:00",
+      "sourceIdentity": "source-set-sha256:1d2212f5b2e268a17d291d40e051c1586ef3f7d07865b074200e74307137b37f",
+      "commit": "baf20867f15415c8926d7750ed0ae70e3e503e8a",
+      "ciRegression": "docs/go-current-evidence/run-51928919257/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/go-current-evidence/run-51928919257/ci-regression.json",
+          "sha256": "e626f6186692cdb0a6b5ca53c7cfa159025fae7223c55cd3160980dd572823fd"
+        }
+      ]
+    },
+    {
+      "id": "local-responsive-and-accessible-workflows",
+      "gate": "responsive-and-accessible-workflows",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-26T09:41:36.162730+00:00",
+      "sourceIdentity": "source-set-sha256:1d2212f5b2e268a17d291d40e051c1586ef3f7d07865b074200e74307137b37f",
+      "commit": "baf20867f15415c8926d7750ed0ae70e3e503e8a",
+      "ciRegression": "docs/go-current-evidence/run-51928919257/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/go-current-evidence/run-51928919257/ci-regression.json",
+          "sha256": "e626f6186692cdb0a6b5ca53c7cfa159025fae7223c55cd3160980dd572823fd"
+        }
+      ]
+    },
+    {
+      "id": "local-limits-and-load",
+      "gate": "limits-and-load",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-26T09:41:36.162730+00:00",
+      "sourceIdentity": "source-set-sha256:1d2212f5b2e268a17d291d40e051c1586ef3f7d07865b074200e74307137b37f",
+      "commit": "baf20867f15415c8926d7750ed0ae70e3e503e8a",
+      "ciRegression": "docs/go-current-evidence/run-51928919257/ci-regression.json",
+      "artifacts": [
+        {
+          "path": "docs/go-current-evidence/run-51928919257/ci-regression.json",
+          "sha256": "e626f6186692cdb0a6b5ca53c7cfa159025fae7223c55cd3160980dd572823fd"
+        }
+      ]
+    }
+  ]
+}

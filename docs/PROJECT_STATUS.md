@@ -731,3 +731,7 @@ Target, owner, manual accessibility and activation decisions remain open.
 The [security audit](SECURITY_AUDIT.md) records the patched candidate image scan, dependency update, and remaining limitations. Candidate CI and production deployment remain separate gates.
 
 The isolated candidate passed the disposable PostgreSQL, backup and restore, and packaged browser campaign. Frontend units passed 21/21. See the [security audit](SECURITY_AUDIT.md) for scope and residual findings.
+
+## Candidate source-bound evidence — 2026-12-26
+
+The [CI receipt](go-current-evidence/run-51928919257/ci-regression.json) from [PR CI](https://github.com/hruthik28/makerverse/actions/runs/51928919257) binds to source commit `baf20867f15415c8926d7750ed0ae70e3e503e8a`. The GitHub artifact archive digest and receipt SHA-256 were checked before preparing the [local evidence records](go-current-evidence/run-51928919257/evidence.json). The local evaluator returned 20 `PASS_LOCAL` gates and `BLOCKED` release. These records do not establish main-branch hosted binding or target authorization.
