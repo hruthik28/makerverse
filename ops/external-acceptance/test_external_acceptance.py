@@ -34,7 +34,10 @@ class RegisterTests(unittest.TestCase):
             directory = Path(temporary) / 'snapshot'
             shutil.copytree(source, directory)
             clock = SimpleNamespace(datetime=FrozenDatetime, timezone=dt.timezone)
-            with patch.object(supplemental, 'dt', clock):
+            # Exercise the historical snapshot as its own source identity.
+            # Production validation still checks the actual checkout identity.
+            with patch.object(supplemental, 'dt', clock), patch.object(
+                    supplemental, 'source_identity', return_value=receipt['sourceIdentity']):
                 with self.assertRaisesRegex(ValueError, 'CI receipt expired'):
                     supplemental.evaluate_current(directory)
                 focused = directory / 'focused.json'
@@ -47,6 +50,12 @@ class RegisterTests(unittest.TestCase):
                 manifest_path.write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
                 with self.assertRaisesRegex(ValueError, 'Incomplete focused check inventory'):
                     supplemental.evaluate_current(directory)
+
+    def test_snapshot_rejects_a_different_source_identity(self):
+        directory = center.ROOT / 'docs/go-current-evidence/run-51052350250'
+        with patch.object(supplemental, 'source_identity', return_value='source-set-sha256:' + '0' * 64):
+            with self.assertRaisesRegex(ValueError, 'CI source or tooling identity mismatch'):
+                supplemental.evaluate_current(directory)
 
     def test_all_governing_gates_have_unique_recipes_and_valid_routes(self):
         registry = center.load(center.ROOT / 'ops/readiness/requirements.json')
