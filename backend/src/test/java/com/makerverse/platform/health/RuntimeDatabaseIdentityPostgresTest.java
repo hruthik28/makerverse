@@ -7,21 +7,23 @@ import org.springframework.jdbc.datasource.DriverManagerDataSource;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-@EnabledIfEnvironmentVariable(named = "MAKERVERSE_DIAGNOSTIC_TEST_JDBC_URL", matches = "jdbc:postgresql://127\\.0\\.0\\.1:[0-9]+/makerverse_diagnostic_test")
+@EnabledIfEnvironmentVariable(named = "MAKERVERSE_TEST_DATABASE_URL", matches = ".+")
 class RuntimeDatabaseIdentityPostgresTest {
     @Test
     void readsActualConnectionMetadataFromIsolatedPostgres() {
-        String url = System.getenv("MAKERVERSE_DIAGNOSTIC_TEST_JDBC_URL");
-        var datasource = new DriverManagerDataSource(url, "postgres",
-                System.getenv("MAKERVERSE_DIAGNOSTIC_TEST_DATABASE_PASSWORD"));
+        String url = System.getenv("MAKERVERSE_TEST_DATABASE_URL");
+        String role = System.getenv("MAKERVERSE_TEST_DATABASE_USER");
+        var datasource = new DriverManagerDataSource(url, role,
+                System.getenv("MAKERVERSE_TEST_DATABASE_PASSWORD"));
         var identity = new RuntimeDatabaseIdentity(new JdbcTemplate(datasource)).inspect();
-        assertEquals("127.0.0.1", identity.connectionHost());
-        assertEquals("makerverse_diagnostic_test", identity.database());
-        assertEquals("postgres", identity.role());
+        assertNotNull(identity.connectionHost());
+        assertNotNull(identity.database());
+        assertEquals(role, identity.role());
         assertEquals(Boolean.FALSE, identity.serverTls());
-        assertTrue(identity.superuser());
-        assertTrue(identity.databaseCreate());
-        assertTrue(identity.selectableTables() >= 0);
-        assertTrue(identity.truncatableTables() >= 0);
+        assertFalse(identity.superuser());
+        assertFalse(identity.createDatabase());
+        assertFalse(identity.createRole());
+        assertTrue(identity.selectableTables() > 0);
+        assertEquals(0, identity.truncatableTables());
     }
 }
