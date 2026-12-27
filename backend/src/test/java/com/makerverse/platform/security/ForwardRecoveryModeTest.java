@@ -77,6 +77,24 @@ class ForwardRecoveryModeTest {
     }
 
     @Test
+    void recoveryWebContextDoesNotRegisterScheduledJobs() {
+        new org.springframework.boot.test.context.runner.WebApplicationContextRunner()
+                .withInitializer(context -> context.getEnvironment().setActiveProfiles(
+                        "production", "production-studios", "forward-recovery"))
+                .withPropertyValues("makerverse.email.dispatch.enabled=true")
+                .withUserConfiguration(com.makerverse.identity.AccountDataCleanup.class,
+                        com.makerverse.identity.EmailOutboxDispatcher.class,
+                        com.makerverse.platform.projects.ProjectReceiptRetentionJob.class,
+                        com.makerverse.platform.projects.ProjectRevisionRetentionJob.class)
+                .run(context -> {
+                    assertFalse(context.containsBean("accountDataCleanup"));
+                    assertFalse(context.containsBean("emailOutboxDispatcher"));
+                    assertFalse(context.containsBean("projectReceiptRetentionJob"));
+                    assertFalse(context.containsBean("projectRevisionRetentionJob"));
+                });
+    }
+
+    @Test
     void normalModePreservesExistingBehavior() throws Exception {
         check(new ForwardRecoveryFilter(new ForwardRecoveryMode(new MockEnvironment())),
                 "POST", "/api/v1/project-shells", true);

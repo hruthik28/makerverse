@@ -19,9 +19,18 @@ from release_authorization import parse  # noqa: E402
 from verify_wp14_candidate import validate  # noqa: E402
 
 REPOSITORY = "hruthik28/makerverse"
+# Reviewed Git blob identities. Changes require an explicit review of the
+# publication boundary before updating these pins.
+PUBLICATION_SOURCES = {
+    ".github/workflows/candidate.yml": "687a598bc8e653fa7d89df2cfdaf8f4348014a38",
+    "ops/ci/verify-environment.py": "2d6f83d50ecb5984326bdcffafe2bfb0a03004ad",
+    "ops/ci/scan-image.sh": "9177a1e20823f4827a4946b40a4e088a6f7ea791",
+    "ops/ci/security_evidence.py": "caa47d6f4983b974608e4070e805df27bd0c9ec5",
+    "ops/ci/candidate_evidence.py": "5afcc7ca3c602412b7c0a868c4fad752c7c15d5e",
+}
 CHECKS = {"isolatedRestore", "candidateCreateUpdateRestart", "recoveryReadExports",
           "dataIntegrity", "migrationCompatibility", "interruptedDeploymentRecovery",
-          "cleanState", "populatedState"}
+          "cleanState", "populatedState", "businessWritesRejected", "backgroundJobsDisabled"}
 
 
 def validate_receipt(raw, pin, candidate_commit, candidate_digest, recovery_commit, recovery_digest):
@@ -30,9 +39,9 @@ def validate_receipt(raw, pin, candidate_commit, candidate_digest, recovery_comm
             or any(not re.fullmatch(r"sha256:[0-9a-f]{64}", d or "") for d in (candidate_digest, recovery_digest))):
         raise ValueError("Invalid independently pinned recovery identity")
     report = parse(raw)
-    if (not isinstance(report, dict) or set(report) != {"schemaVersion", "mode", "candidate", "recovery",
+    if (not isinstance(report, dict) or set(report) != {"schemaVersion", "mode", "recoveryMode", "candidate", "recovery",
                                                         "snapshotSha256", "checks"}
-            or report["schemaVersion"] != 1 or report["mode"] != "forward"
+            or report["schemaVersion"] != 1 or report["mode"] != "forward" or report["recoveryMode"] != "read-only"
             or report["candidate"] != {"commit": candidate_commit, "digest": candidate_digest}
             or report["recovery"] != {"commit": recovery_commit, "digest": recovery_digest}
             or not re.fullmatch(r"[0-9a-f]{64}", report["snapshotSha256"])
@@ -40,6 +49,13 @@ def validate_receipt(raw, pin, candidate_commit, candidate_digest, recovery_comm
             or any(value is not True for value in report["checks"].values())):
         raise ValueError("Incomplete or mismatched forward rehearsal")
     return report
+
+
+def verify_publication_sources(api, commit):
+    for path, expected in PUBLICATION_SOURCES.items():
+        source = api.get("/contents/" + path + "?ref=" + commit)
+        if source.get("type") != "file" or source.get("sha") != expected:
+            raise ValueError("Unreviewed publication workflow or verifier")
 
 
 def published_artifact(api, run_id, commit, image_digest, now=None):
@@ -59,6 +75,7 @@ def published_artifact(api, run_id, commit, image_digest, now=None):
             or run["workflow_id"] != workflow["id"] or workflow["path"] != ".github/workflows/candidate.yml"
             or run["status"] != "completed" or run["conclusion"] != "success"):
         raise ValueError("Candidate workflow provenance mismatch")
+    verify_publication_sources(api, commit)
     ancestry = api.get("/compare/" + commit + "...main")
     if ancestry["merge_base_commit"]["sha"] != commit or ancestry["status"] not in ("ahead", "identical"):
         raise ValueError("Published source is not on main")
@@ -69,6 +86,11 @@ def published_artifact(api, run_id, commit, image_digest, now=None):
     if jobs["total_count"] != len(jobs["jobs"]) or any(
             j["status"] != "completed" or j["conclusion"] != "success" for j in jobs["jobs"]):
         raise ValueError("Incomplete candidate jobs")
+    publish = [job for job in jobs["jobs"] if job.get("name") == "publish"]
+    if len(publish) != 1 or not any(
+            step.get("name") == "Verify protected environment" and step.get("conclusion") == "success"
+            for step in publish[0].get("steps", [])):
+        raise ValueError("Protected publication verification did not pass")
     listing = api.get("/actions/runs/" + str(run_id) + "/artifacts?per_page=100")
     if listing["total_count"] != len(listing["artifacts"]):
         raise ValueError("Incomplete candidate artifacts")
@@ -110,7 +132,7 @@ def main():
         recovery = published_artifact(api, args.recovery_run, args.recovery_commit, args.recovery_digest)
     except (OSError, ValueError, TypeError, KeyError, zipfile.BadZipFile):
         raise SystemExit("Forward recovery evidence verification failed.") from None
-    print(json.dumps({"status": "VERIFIED_EVIDENCE_ONLY", "mode": receipt["mode"],
+    print(json.dumps({"status": "VERIFIED_EVIDENCE_ONLY", "mode": receipt["mode"], "recoveryMode": receipt["recoveryMode"],
                       "candidate": candidate, "recovery": recovery,
                       "snapshotSha256": receipt["snapshotSha256"],
                       "sameArtifact": args.candidate_digest == args.recovery_digest}, sort_keys=True))

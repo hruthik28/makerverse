@@ -6,18 +6,19 @@ import zipfile
 from unittest.mock import patch
 from datetime import datetime, timezone
 
-from forward_recovery import validate_receipt, published_artifact
+from forward_recovery import validate_receipt, published_artifact, PUBLICATION_SOURCES
 
 
 class ForwardRecoveryTests(unittest.TestCase):
     def receipt(self):
-        return dict(schemaVersion=1, mode="forward",
+        return dict(schemaVersion=1, mode="forward", recoveryMode="read-only",
                     candidate=dict(commit="a" * 40, digest="sha256:" + "1" * 64),
                     recovery=dict(commit="b" * 40, digest="sha256:" + "2" * 64),
                     snapshotSha256="3" * 64,
                     checks=dict.fromkeys(("isolatedRestore", "candidateCreateUpdateRestart",
                                          "recoveryReadExports", "dataIntegrity", "migrationCompatibility",
-                                         "interruptedDeploymentRecovery", "cleanState", "populatedState"), True))
+                                         "interruptedDeploymentRecovery", "cleanState", "populatedState",
+                                         "businessWritesRejected", "backgroundJobsDisabled"), True))
 
     def verify(self, receipt, pin=None):
         raw = json.dumps(receipt, sort_keys=True).encode()
@@ -46,10 +47,14 @@ class ForwardRecoveryTests(unittest.TestCase):
                     return run
                 if path.startswith("/actions/workflows/"):
                     return dict(id=5, path=".github/workflows/candidate.yml")
+                if path.startswith("/contents/"):
+                    name = path.removeprefix("/contents/").split("?")[0]
+                    return dict(type="file", sha=PUBLICATION_SOURCES[name])
                 if path.startswith("/compare/"):
                     return dict(merge_base_commit={"sha": commit}, status="ahead")
                 if "/jobs?" in path:
-                    return dict(total_count=1, jobs=[dict(status="completed", conclusion="success")])
+                    return dict(total_count=1, jobs=[dict(name="publish", status="completed", conclusion="success",
+                                steps=[dict(name="Verify protected environment", conclusion="success")])])
                 if "/artifacts?" in path:
                     return dict(total_count=1, artifacts=[item])
                 raise AssertionError(path)
@@ -59,6 +64,14 @@ class ForwardRecoveryTests(unittest.TestCase):
             published_artifact(API(), "12", commit, "sha256:" + "1" * 64,
                                datetime(2026, 1, 2, tzinfo=timezone.utc))
             scan.assert_called_once()
+        class ChangedWorkflow(API):
+            def get(self, path):
+                if path.startswith("/contents/"):
+                    return dict(type="file", sha="0" * 40)
+                return super().get(path)
+        with self.assertRaises(ValueError):
+            published_artifact(ChangedWorkflow(), "12", commit, "sha256:" + "1" * 64,
+                               datetime(2026, 1, 2, tzinfo=timezone.utc))
         item["digest"] = "sha256:" + "0" * 64
         with self.assertRaises(ValueError):
             published_artifact(API(), "12", commit, "sha256:" + "1" * 64,
@@ -77,7 +90,7 @@ class ForwardRecoveryTests(unittest.TestCase):
                 self.verify(receipt)
 
     def test_rejects_identity_mismatch_and_historical_rollback(self):
-        for change in (dict(mode="historical-rollback"), dict(snapshotSha256="unknown"),
+        for change in (dict(mode="historical-rollback"), dict(recoveryMode="normal"), dict(snapshotSha256="unknown"),
                        dict(recovery=dict(commit="c" * 40, digest="sha256:" + "2" * 64))):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 self.verify(dict(self.receipt(), **change))
