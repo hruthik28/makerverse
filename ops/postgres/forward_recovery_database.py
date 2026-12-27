@@ -74,6 +74,17 @@ def verify_role_separation(run, db, docker_env, app_password):
         raise ValueError("Application TCP identity verification failed")
 
 
+def verified_migration_prefix(files, rows):
+    """Require an exact, nonempty prefix of the reviewed migration history."""
+    if not isinstance(rows, list) or not 0 < len(rows) <= len(files):
+        raise ValueError("Invalid snapshot migration history length")
+    expected = [[str(int(file.name.split("__")[0][1:])), file.name,
+                 migration_checksum(file.read_bytes()), True] for file in files[:len(rows)]]
+    if rows != expected:
+        raise ValueError("Snapshot migration history differs from source")
+    return len(rows)
+
+
 def provision(*, run, dx, sql, db, root, output, snapshot_dir, snapshot_sha256, project, docker_env):
     """Initialize only the caller's uniquely named disposable container."""
     if not re.fullmatch(r"mv-forward-[0-9a-f]{12}-db", db):
@@ -118,15 +129,17 @@ def provision(*, run, dx, sql, db, root, output, snapshot_dir, snapshot_sha256, 
                    key=lambda p: int(p.name.split("__")[0][1:]))
     if not files:
         raise ValueError("Migration files required")
-    for rank, file in enumerate(files, 1):
-        raw = file.read_bytes()
-        sql("SET ROLE makerverse_migrator;\n" + raw.decode("utf-8-sig"))
-        version = str(int(file.name.split("__")[0][1:]))
-        # Synthetic history mirrors the applied SQL. Snapshot history replaces it below.
-        sql("SET ROLE makerverse_migrator; INSERT INTO flyway_schema_history "
-            "(installed_rank,version,description,type,script,checksum,installed_by,execution_time,success) "
-            f"VALUES ({rank},'{version}','rehearsal','SQL','{file.name}',{migration_checksum(raw)},"
-            "'makerverse_migrator',0,true);")
+    def apply_files(selected, first_rank):
+        for rank, file in enumerate(selected, first_rank):
+            raw = file.read_bytes()
+            sql("SET ROLE makerverse_migrator;\n" + raw.decode("utf-8-sig"))
+            version = str(int(file.name.split("__")[0][1:]))
+            sql("SET ROLE makerverse_migrator; INSERT INTO flyway_schema_history "
+                "(installed_rank,version,description,type,script,checksum,installed_by,execution_time,success) "
+                f"VALUES ({rank},'{version}','rehearsal','SQL','{file.name}',{migration_checksum(raw)},"
+                "'makerverse_migrator',0,true);")
+
+    prefix = len(files)
     if snapshot_dir:
         folder = Path(snapshot_dir)
         cipher = (folder / "application-snapshot.pgp").read_bytes()
@@ -143,6 +156,15 @@ def provision(*, run, dx, sql, db, root, output, snapshot_dir, snapshot_sha256, 
                        + project + "' AND (pg_read_file('/run/keys/snapshot.json')::jsonb->>'database') = 'postgres';")
         if identity.strip() != b"t":
             raise ValueError("Snapshot source identity mismatch")
+        import json
+        history = json.loads(sql("SELECT jsonb_agg(jsonb_build_array(x->>'version',x->>'script',"
+                                 "(x->>'checksum')::integer,(x->>'success')::boolean) "
+                                 "ORDER BY (x->>'installed_rank')::integer) FROM "
+                                 "jsonb_array_elements(pg_read_file('/run/keys/snapshot.json')::jsonb"
+                                 "->'tables'->'flyway_schema_history') x;"))
+        prefix = verified_migration_prefix(files, history)
+    apply_files(files[:prefix], 1)
+    if snapshot_dir:
         load = "SET session_replication_role=replica; TRUNCATE " + ",".join("public." + t for t in TABLES) + " CASCADE;\n"
         for table in TABLES:
             load += (f"INSERT INTO public.{table} OVERRIDING SYSTEM VALUE SELECT * FROM "
@@ -160,6 +182,7 @@ def provision(*, run, dx, sql, db, root, output, snapshot_dir, snapshot_sha256, 
             if equal.strip() != b"t":
                 raise ValueError("Snapshot row equality failed")
         verify_foreign_keys(sql)
+        apply_files(files[prefix:], prefix + 1)
     verify_migrations(sql, root)
     grants = (root / "ops/postgres/reconcile-roles.sql").read_text(encoding="utf-8")
     grants = grants.replace("DATABASE makerverse ", "DATABASE makerverse_production ")
