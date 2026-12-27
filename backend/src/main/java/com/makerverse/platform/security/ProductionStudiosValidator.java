@@ -46,24 +46,30 @@ public final class ProductionStudiosValidator {
                 "makerverse.email.from", "makerverse.email.outbox-key-id", "makerverse.email.outbox-key",
                 "makerverse.security.csrf.active-key-id", "makerverse.security.csrf.active-key",
                 "makerverse.security.rate-limit.hmac-key"}) required(environment, setting);
-        try (var connection = dataSource.getConnection();
-             var statement = connection.prepareStatement("SELECT current_database(), current_user, "
-                     + "rolsuper, rolcreatedb, rolcreaterole, rolreplication, rolbypassrls, "
-                     + "pg_has_role(current_user, 'makerverse_app', 'USAGE'), "
-                     + "EXISTS (SELECT 1 FROM pg_roles r WHERE r.rolname NOT IN (current_user, 'makerverse_app') "
-                     + "AND pg_has_role(current_user, r.oid, 'MEMBER')) "
-                     + "FROM pg_roles WHERE rolname = current_user");
-             var result = statement.executeQuery()) {
-            if (!result.next() || !database.equals(result.getString(1)) || !role.equals(result.getString(2))
-                    || result.getBoolean(3) || result.getBoolean(4) || result.getBoolean(5)
-                    || result.getBoolean(6) || result.getBoolean(7) || !result.getBoolean(8)
-                    || result.getBoolean(9)) {
-                throw invalid("database identity or privileges");
+        try (var connection = dataSource.getConnection()) {
+            // Validate the URL reported by the actual connection as well as the
+            // configured property. Never include the URL in an error or log.
+            if (!url.equals(connection.getMetaData().getURL())) {
+                throw invalid("database connection endpoint");
             }
-            try (var privileges = connection.prepareStatement(PersistentAcceptanceValidator.RESTRICTED_OBJECTS);
-                 var restricted = privileges.executeQuery()) {
-                if (!restricted.next() || !restricted.getBoolean(1)) {
-                    throw invalid("database ownership or object privileges");
+            try (var statement = connection.prepareStatement("SELECT current_database(), current_user, "
+                    + "rolsuper, rolcreatedb, rolcreaterole, rolreplication, rolbypassrls, "
+                    + "pg_has_role(current_user, 'makerverse_app', 'USAGE'), "
+                    + "EXISTS (SELECT 1 FROM pg_roles r WHERE r.rolname NOT IN (current_user, 'makerverse_app') "
+                    + "AND pg_has_role(current_user, r.oid, 'MEMBER')) "
+                    + "FROM pg_roles WHERE rolname = current_user");
+                 var result = statement.executeQuery()) {
+                if (!result.next() || !database.equals(result.getString(1)) || !role.equals(result.getString(2))
+                        || result.getBoolean(3) || result.getBoolean(4) || result.getBoolean(5)
+                        || result.getBoolean(6) || result.getBoolean(7) || !result.getBoolean(8)
+                        || result.getBoolean(9)) {
+                    throw invalid("database identity or privileges");
+                }
+                try (var privileges = connection.prepareStatement(PersistentAcceptanceValidator.RESTRICTED_OBJECTS);
+                     var restricted = privileges.executeQuery()) {
+                    if (!restricted.next() || !restricted.getBoolean(1)) {
+                        throw invalid("database ownership or object privileges");
+                    }
                 }
             }
         } catch (SQLException unavailable) {
