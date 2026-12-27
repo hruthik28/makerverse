@@ -1,5 +1,10 @@
 # MAKERVERSE Project Status
 
+## Production gate campaign
+
+The [campaign](PRODUCTION_GATE_CAMPAIGN.md) records delegated scope decisions, provider observations and outstanding target evidence. Render deployment now checks the service and image binding. Production remains NO_GO. No provider changes were made.
+
+
 ## Final readiness closure campaign
 
 The [final report](FINAL_READINESS_REPORT.md) and

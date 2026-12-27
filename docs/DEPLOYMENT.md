@@ -51,3 +51,17 @@ Install frontend dependencies and Chromium, then run the disposable harness desc
 ## Incident diagnostics
 
 Check liveness and readiness separately, then inspect restricted structured logs by request ID. Review database pool saturation, migration status, mail outbox failures and recent changes. Keep credentials, request bodies and tokens out of incident records. Escalate integrity or isolation failures immediately and follow the [Rollback plan](ROLLBACK_PLAN.md).
+
+
+## Render target binding
+
+The protected image deployment adapter requires `MAKERVERSE_RENDER_SERVICE_ID`,
+`RENDER_DEPLOY_HOOK` and `RENDER_API_KEY` in the production environment.
+The API credential needs service read access. The adapter verifies the exact
+service identity, image repository, disabled auto-deploy and image-backed
+configuration before requesting a deploy. Never log the hook or token.
+
+A Git-backed Docker service cannot use this image override. A commit-based
+Render build does not establish the scanned image digest. Review the
+[production gate campaign](PRODUCTION_GATE_CAMPAIGN.md) and verify recovery
+before changing the service backing. Changing backing may trigger deployment.
