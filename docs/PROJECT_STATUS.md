@@ -1,5 +1,12 @@
 # MAKERVERSE Project Status
 
+## Brick layout and keyboard navigation
+
+The Brick placement editor now gives each placement its own grid row and
+keeps the add control at its intended height. Unfocused skip links are
+clipped until keyboard focus. Browser regression checks cover both behaviors.
+These local checks do not establish manual accessibility or release approval.
+
 ## Render transition adapter
 
 The guarded adapter now binds an existing image Build Source using the

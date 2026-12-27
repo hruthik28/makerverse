@@ -14,8 +14,10 @@
 .brick-calc-card label { display: grid; gap: .35rem; color: #2b3d32; font-size: .94rem; }
 .brick-calc-card input, .brick-calc-card select { min-height: 44px; width: 100%; padding: .55rem .65rem; border: 1px solid #aebbb2; border-radius: 7px; background: #fff; color: #18211d; font: inherit; }
 .brick-calc-card input:focus, .brick-calc-card select:focus, .brick-calc-button:focus-visible, .brick-calc-secondary:focus-visible, .brick-calc-downloads button:focus-visible { outline: 3px solid #21855c; outline-offset: 2px; }
-.brick-calc-placement { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)); gap: .75rem; padding: 1rem; border: 1px solid #e2e8e3; border-radius: 8px; }
+.brick-calc-placement { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)); gap: .75rem; padding: 1rem; border: 1px solid #e2e8e3; border-radius: 8px; }
 .brick-calc-placement h3 { grid-column: 1 / -1; margin: 0; font-size: 1rem; }
+.brick-calc-card fieldset > .brick-calc-secondary { align-self: start; }
+.brick-calc-card fieldset > .brick-calc-hint { grid-column: 1 / -1; }
 .brick-calc-button, .brick-calc-secondary, .brick-calc-downloads button { min-height: 44px; padding: .65rem 1rem; border: 1px solid #1d6247; border-radius: 8px; background: #1d6247; color: white; font: inherit; font-weight: 700; cursor: pointer; text-align: center; text-decoration: none; }
 .brick-calc-button:disabled, .brick-calc-secondary:disabled, .brick-calc-downloads button:disabled { opacity: .55; cursor: not-allowed; }
 .brick-calc-secondary { width: fit-content; background: white; color: #1d6247; }

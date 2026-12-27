@@ -79,6 +79,8 @@ test('authenticated Brick calculation derives, explicitly saves and reopens an o
   await page.getByRole('button', { name: 'Start empty design' }).click();
   await expect(page.getByRole('button', { name: 'Calculate Brick design' })).toBeDisabled();
   await page.getByRole('button', { name: 'Add placement' }).click();
+  const addPlacementBox = await page.getByRole('button', { name: 'Add placement' }).boundingBox();
+  expect(addPlacementBox?.height).toBeLessThanOrEqual(48);
   await page.getByLabel('Part 1').selectOption('plate2');
   await page.getByLabel('Rotation 1').selectOption('90');
   await expect(page.getByRole('img', { name: 'Isometric preview of 1 placements' })).toBeVisible();
