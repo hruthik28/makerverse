@@ -21,7 +21,9 @@ class SnapshotTests(unittest.TestCase):
             snapshot.validate_connection(env)
             for change in (dict(PGHOST="db.other.supabase.co"), dict(PGSSLMODE="require"),
                            dict(PGDATABASE="other"), dict(PGSSLROOTCERT="missing"),
-                           dict(PGPASSWORD="")):
+                           dict(PGPASSWORD=""), dict(PGPORT="5432,5433"),
+                           dict(PGHOST="evil.example,region.pooler.supabase.com",
+                                PGUSER="reader." + snapshot.PROJECT)):
                 with self.subTest(change=list(change)), self.assertRaises(ValueError):
                     snapshot.validate_connection(dict(env, **change))
             snapshot.validate_connection(dict(env, PGHOST="region.pooler.supabase.com",

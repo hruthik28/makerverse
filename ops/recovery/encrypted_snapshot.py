@@ -30,9 +30,13 @@ def validate_connection(env):
     host = env.get("PGHOST", "")
     user = env.get("PGUSER", "")
     direct = host == f"db.{PROJECT}.supabase.co"
-    pooler = host.endswith(".pooler.supabase.com") and user.endswith("." + PROJECT)
+    pooler = (re.fullmatch(r"[a-z0-9-]+(?:\.[a-z0-9-]+)*\.pooler\.supabase\.com", host)
+              and user.endswith("." + PROJECT))
     if not (direct or pooler) or env.get("PGDATABASE") != "postgres":
         raise ValueError("Unexpected database binding")
+    port = env.get("PGPORT", "5432")
+    if not re.fullmatch(r"[0-9]{1,5}", port) or not 1 <= int(port) <= 65535:
+        raise ValueError("Invalid database port")
     if env.get("PGSSLMODE") != "verify-full" or not Path(env.get("PGSSLROOTCERT", "")).is_file():
         raise ValueError("Verified TLS and a CA file are required")
     if not user or not (env.get("PGPASSWORD") or env.get("PGPASSFILE")):
