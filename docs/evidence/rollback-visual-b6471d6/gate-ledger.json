@@ -1,0 +1,298 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "b6471d68bb97e92cb1411d8d46820c4b04a53d15",
+  "sourceIdentity": "source-set-sha256:d012d489bfd0f720fdeb1e124eeb023287db96d5c688e5dfb0ff3e6fb4da9c88",
+  "registrySha256": "efe5febdf16b933a5e3a9c89a9b5329dac02433d692155e557ed889dda957d99",
+  "release": "NO_GO",
+  "scope": "Baseline authenticated hosted local-evidence renewal; target evidence remains unverified",
+  "gates": [
+    {
+      "id": "book-binding-cover-and-fit",
+      "status": "PASS_LOCAL",
+      "dependencies": []
+    },
+    {
+      "id": "book-saved-revision-and-exports",
+      "status": "PASS_LOCAL",
+      "dependencies": []
+    },
+    {
+      "id": "book-sizes-page-counts-and-signatures",
+      "status": "PASS_LOCAL",
+      "dependencies": []
+    },
+    {
+      "id": "brick-catalogue-placements-and-connection-rules",
+      "status": "PASS_LOCAL",
+      "dependencies": []
+    },
+    {
+      "id": "brick-inventory-instructions-and-preview",
+      "status": "PASS_LOCAL",
+      "dependencies": []
+    },
+    {
+      "id": "brick-saved-identity-history-and-exports",
+      "status": "PASS_LOCAL",
+      "dependencies": []
+    },
+    {
+      "id": "clock-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "dependencies": []
+    },
+    {
+      "id": "cursor-and-key-lifecycle",
+      "status": "PASS_LOCAL",
+      "dependencies": []
+    },
+    {
+      "id": "cursor-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "dependencies": []
+    },
+    {
+      "id": "deployment-configuration",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "dependencies": [
+        "schema-and-recovery"
+      ]
+    },
+    {
+      "id": "evidence-and-release",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "dependencies": []
+    },
+    {
+      "id": "legacy-data",
+      "status": "NOT_APPLICABLE",
+      "dependencies": []
+    },
+    {
+      "id": "limits-and-load",
+      "status": "PASS_LOCAL",
+      "dependencies": []
+    },
+    {
+      "id": "migration-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "dependencies": [
+        "schema-and-recovery"
+      ]
+    },
+    {
+      "id": "od07-owner",
+      "status": "BLOCKED_OWNER_DECISION",
+      "dependencies": [
+        "resource-target"
+      ]
+    },
+    {
+      "id": "paper-activation",
+      "status": "NOT_AUTHORIZED",
+      "dependencies": [
+        "paper-owner",
+        "cursor-target",
+        "security-target"
+      ]
+    },
+    {
+      "id": "paper-cuts-folds-labels-and-instructions",
+      "status": "PASS_LOCAL",
+      "dependencies": []
+    },
+    {
+      "id": "paper-four-families-dimensions-and-topology",
+      "status": "PASS_LOCAL",
+      "dependencies": []
+    },
+    {
+      "id": "paper-history",
+      "status": "NOT_SATISFIED",
+      "dependencies": []
+    },
+    {
+      "id": "paper-owner",
+      "status": "BLOCKED_OWNER_DECISION",
+      "dependencies": [
+        "paper-four-families-dimensions-and-topology",
+        "paper-cuts-folds-labels-and-instructions",
+        "paper-sheet-fit-and-estimates",
+        "paper-pdf-and-svg-zip",
+        "paper-save-and-canonical-identity",
+        "paper-persistence-and-security"
+      ]
+    },
+    {
+      "id": "paper-pdf-and-svg-zip",
+      "status": "PASS_LOCAL",
+      "dependencies": []
+    },
+    {
+      "id": "paper-persistence-and-security",
+      "status": "PASS_LOCAL",
+      "dependencies": []
+    },
+    {
+      "id": "paper-runtime",
+      "status": "NOT_SATISFIED",
+      "dependencies": [
+        "paper-activation"
+      ]
+    },
+    {
+      "id": "paper-save-and-canonical-identity",
+      "status": "PASS_LOCAL",
+      "dependencies": []
+    },
+    {
+      "id": "paper-sheet-fit-and-estimates",
+      "status": "PASS_LOCAL",
+      "dependencies": []
+    },
+    {
+      "id": "password-csrf-and-authorization",
+      "status": "PASS_LOCAL",
+      "dependencies": []
+    },
+    {
+      "id": "project-revisions-and-recovery",
+      "status": "PASS_LOCAL",
+      "dependencies": []
+    },
+    {
+      "id": "proxy-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "dependencies": []
+    },
+    {
+      "id": "proxy-trust-and-secret-redaction",
+      "status": "PASS_LOCAL",
+      "dependencies": []
+    },
+    {
+      "id": "recovery-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "dependencies": []
+    },
+    {
+      "id": "registration-verification-and-reset",
+      "status": "PASS_LOCAL",
+      "dependencies": []
+    },
+    {
+      "id": "release",
+      "status": "NOT_AUTHORIZED",
+      "dependencies": [
+        "paper-four-families-dimensions-and-topology",
+        "paper-cuts-folds-labels-and-instructions",
+        "paper-sheet-fit-and-estimates",
+        "paper-pdf-and-svg-zip",
+        "paper-save-and-canonical-identity",
+        "paper-persistence-and-security",
+        "book-sizes-page-counts-and-signatures",
+        "book-binding-cover-and-fit",
+        "book-saved-revision-and-exports",
+        "brick-catalogue-placements-and-connection-rules",
+        "brick-inventory-instructions-and-preview",
+        "brick-saved-identity-history-and-exports",
+        "registration-verification-and-reset",
+        "password-csrf-and-authorization",
+        "cursor-and-key-lifecycle",
+        "proxy-trust-and-secret-redaction",
+        "project-revisions-and-recovery",
+        "schema-and-recovery",
+        "responsive-and-accessible-workflows",
+        "limits-and-load",
+        "evidence-and-release",
+        "visual-owner",
+        "od07-owner",
+        "cursor-target",
+        "proxy-target",
+        "security-target",
+        "clock-target",
+        "recovery-target",
+        "paper-activation",
+        "shared-assistance",
+        "shared-workflow",
+        "paper-history",
+        "legacy-data",
+        "paper-runtime",
+        "shared-assistance-implementation",
+        "shared-workflow-implementation",
+        "deployment-configuration",
+        "migration-target",
+        "rollback-target",
+        "resource-policy-comparison"
+      ]
+    },
+    {
+      "id": "resource-policy-comparison",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "dependencies": [
+        "resource-target",
+        "od07-owner"
+      ]
+    },
+    {
+      "id": "resource-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "dependencies": [
+        "limits-and-load"
+      ]
+    },
+    {
+      "id": "responsive-and-accessible-workflows",
+      "status": "PASS_LOCAL",
+      "dependencies": []
+    },
+    {
+      "id": "rollback-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "dependencies": [
+        "schema-and-recovery"
+      ]
+    },
+    {
+      "id": "schema-and-recovery",
+      "status": "PASS_LOCAL",
+      "dependencies": []
+    },
+    {
+      "id": "security-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "dependencies": []
+    },
+    {
+      "id": "shared-assistance",
+      "status": "NOT_AUTHORIZED",
+      "dependencies": []
+    },
+    {
+      "id": "shared-assistance-implementation",
+      "status": "NOT_SATISFIED",
+      "dependencies": [
+        "shared-assistance"
+      ]
+    },
+    {
+      "id": "shared-workflow",
+      "status": "NOT_AUTHORIZED",
+      "dependencies": []
+    },
+    {
+      "id": "shared-workflow-implementation",
+      "status": "NOT_SATISFIED",
+      "dependencies": [
+        "shared-workflow"
+      ]
+    },
+    {
+      "id": "visual-owner",
+      "status": "BLOCKED_OWNER_DECISION",
+      "dependencies": [
+        "responsive-and-accessible-workflows"
+      ]
+    }
+  ]
+}

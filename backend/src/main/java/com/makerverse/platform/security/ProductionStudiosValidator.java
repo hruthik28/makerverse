@@ -6,6 +6,7 @@ import org.springframework.stereotype.Component;
 import javax.sql.DataSource;
 import java.sql.SQLException;
 import java.util.Arrays;
+import java.util.Set;
 
 /** Explicit production studio activation with a dedicated restricted database login. */
 @Component
@@ -19,7 +20,9 @@ public final class ProductionStudiosValidator {
         String url = required(environment, "spring.datasource.url");
         String user = required(environment, "spring.datasource.username");
         required(environment, "spring.datasource.password");
-        if (!(environment.getActiveProfiles().length == 2 && Arrays.asList(environment.getActiveProfiles()).containsAll(java.util.List.of("production", "production-studios")))
+        var profiles = Set.copyOf(Arrays.asList(environment.getActiveProfiles()));
+        if (!(profiles.equals(Set.of("production", "production-studios"))
+                || profiles.equals(Set.of("production", "production-studios", "forward-recovery")))
                 || !validEndpoint(url, host, port, database) || !validRole(role) || !role.equals(user)
                 || !validOrigin(required(environment, "makerverse.security.allowed-origin"))
                 || !required(environment, "makerverse.security.allowed-origin").equals(

@@ -6,6 +6,10 @@ The guarded adapter now binds an existing image Build Source using the
 documented service update field. Synthetic tests pass. Live linking and
 deployment remain unverified and unauthorized. Production remains NO_GO.
 
+## Rollback recovery campaign
+
+The [campaign record](ROLLBACK_RECOVERY_CAMPAIGN.md) documents the historical profile restriction, protected recovery evidence, target observations and remaining release gates. Production remains NO_GO.
+
 ## Protected recovery tooling
 
 The [protected backup procedure](PROTECTED_DATABASE_RECOVERY.md) provides a

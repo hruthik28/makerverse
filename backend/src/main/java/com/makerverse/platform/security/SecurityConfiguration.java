@@ -38,7 +38,7 @@ public class SecurityConfiguration {
     @Bean
     SecurityFilterChain applicationSecurity(HttpSecurity http, RequestTraceFilter traceFilter,
                                             SecurityContextRepository securityContextRepository,
-                                            CsrfOriginFilter csrfOriginFilter) throws Exception {
+                                            CsrfOriginFilter csrfOriginFilter, ForwardRecoveryMode recoveryMode) throws Exception {
         return http
                 .headers(headers -> headers
                         .contentSecurityPolicy(csp -> csp.policyDirectives(
@@ -87,6 +87,7 @@ public class SecurityConfiguration {
                 .securityContext(context -> context.securityContextRepository(securityContextRepository))
                 .addFilterBefore(traceFilter, SecurityContextHolderFilter.class)
                 .addFilterAfter(csrfOriginFilter, AuthorizationFilter.class)
+                .addFilterAfter(new ForwardRecoveryFilter(recoveryMode), CsrfOriginFilter.class)
                 .build();
     }
 

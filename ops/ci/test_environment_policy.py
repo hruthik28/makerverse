@@ -26,7 +26,18 @@ from test_render_deploy import RenderDeployTests
 
 
 from test_render_transition import TransitionTests
+from test_forward_recovery import ForwardRecoveryTests
 
+import sys
+
+
+
+
+# Run the isolated rehearsal's safety tests without colliding with the CI
+# verifier's similarly named module.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "postgres"))
+RecoveryPolicyTest = runpy.run_path(str(Path(__file__).resolve().parents[1] /
+                                         "postgres" / "test_forward_recovery.py"))["RecoveryPolicyTest"]
 
 if __name__ == "__main__":
     unittest.main()
