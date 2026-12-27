@@ -286,7 +286,8 @@ def main():
             counts=exercise(pwd)
             if verify_migrations(sql, ROOT) != migration_count:
                 raise ValueError("Migration history changed")
-            report=dict(schemaVersion=1,mode="forward",recoveryMode="read-only",
+            report=dict(schemaVersion=1,status="PASS_LOCAL",evidenceKind="unsigned-local-rehearsal",
+                mode="forward",recoveryMode="read-only",
                 state="clean" if OPTIONS.clean else "populated",
                 candidate=dict(commit=SOURCE,localDockerConfigId=IMAGE),
                 recovery=dict(commit=RECOVERY_SOURCE,localDockerConfigId=RECOVERY_IMAGE),

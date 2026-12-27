@@ -1,5 +1,7 @@
 {
   "schemaVersion": 1,
+  "status": "PASS_LOCAL",
+  "evidenceKind": "unsigned-local-rehearsal",
   "mode": "forward",
   "recoveryMode": "read-only",
   "state": "populated",
