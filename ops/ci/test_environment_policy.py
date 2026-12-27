@@ -25,5 +25,8 @@ class EnvironmentPolicyTest(unittest.TestCase):
 from test_render_deploy import RenderDeployTests
 
 
+from test_render_transition import TransitionTests
+
+
 if __name__ == "__main__":
     unittest.main()

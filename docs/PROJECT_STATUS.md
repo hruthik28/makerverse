@@ -1,5 +1,9 @@
 # MAKERVERSE Project Status
 
+## Provider operations and recovery
+
+The [provider operations evidence](AI_PROVIDER_OPERATIONS.md) records the isolated restore, rollback compatibility failure, guarded Render transition and remaining target gates. Production remains NO_GO. No production deployment or database changes were made.
+
 ## Current-main release evidence renewal
 
 The protected release verifier can renew eligible local records from
@@ -786,4 +790,3 @@ Brick with dedicated database identity and privilege checks. Disposable TLS
 PostgreSQL browser verification passed persistence, exports, ownership denial
 and Paper shell rejection. Target isolation, recovery, capacity, security and
 release authorization remain outstanding. Production remains NO_GO.
-

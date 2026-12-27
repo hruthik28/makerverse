@@ -72,6 +72,16 @@ jobs:
           RENDER_SERVICE_ID: ${{ vars.MAKERVERSE_RENDER_SERVICE_ID }}
           RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
           MAKERVERSE_RELEASE_SERVICE_ID: ${{ vars.MAKERVERSE_RELEASE_SERVICE_ID }}
+          MAKERVERSE_RENDER_TRANSITION_AUTHORIZED: ${{ vars.MAKERVERSE_RENDER_TRANSITION_AUTHORIZED }}
+          MAKERVERSE_RENDER_OWNER_ID: ${{ vars.MAKERVERSE_RENDER_OWNER_ID }}
+          MAKERVERSE_RENDER_REGISTRY_CREDENTIAL_ID: ${{ vars.MAKERVERSE_RENDER_REGISTRY_CREDENTIAL_ID }}
+          MAKERVERSE_RENDER_PREVIOUS_DEPLOY_ID: ${{ vars.MAKERVERSE_RENDER_PREVIOUS_DEPLOY_ID }}
+          MAKERVERSE_RENDER_PREVIOUS_COMMIT: ${{ vars.MAKERVERSE_RENDER_PREVIOUS_COMMIT }}
+          MAKERVERSE_RELEASE_TRUST_SHA256: ${{ vars.MAKERVERSE_RELEASE_TRUST_SHA256 }}
+          MAKERVERSE_RELEASE_TRUST_POLICY_B64: ${{ secrets.MAKERVERSE_RELEASE_TRUST_POLICY_B64 }}
+          MAKERVERSE_RELEASE_EVIDENCE_B64: ${{ secrets.MAKERVERSE_RELEASE_EVIDENCE_B64 }}
+          MAKERVERSE_V1_TRUST_POLICY_B64: ${{ secrets.MAKERVERSE_V1_TRUST_POLICY_B64 }}
+          MAKERVERSE_V1_TRUST_SHA256: ${{ vars.MAKERVERSE_V1_TRUST_SHA256 }}
           REPOSITORY: ${{ github.repository }}
           CANDIDATE_COMMIT: ${{ inputs.commit }}
           CANDIDATE_DIGEST: ${{ inputs.digest }}
@@ -95,4 +105,7 @@ jobs:
           actual="$(docker inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$image")"
           test "$actual" = "$CANDIDATE_COMMIT"
           export CANDIDATE_IMAGE="$image"
+          if [[ "$MAKERVERSE_RENDER_TRANSITION_AUTHORIZED" == "true" ]]; then
+            python3 ops/ci/render_transition.py
+          fi
           python3 ops/ci/render-deploy.py

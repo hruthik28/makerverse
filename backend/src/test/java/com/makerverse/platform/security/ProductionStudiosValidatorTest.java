@@ -5,6 +5,7 @@ import org.springframework.mock.env.MockEnvironment;
 
 import javax.sql.DataSource;
 import java.sql.Connection;
+import java.sql.DatabaseMetaData;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 
@@ -48,6 +49,9 @@ class ProductionStudiosValidatorTest {
         var result = mock(ResultSet.class);
         var privileges = mock(PreparedStatement.class);
         var restricted = mock(ResultSet.class);
+        var metadata = mock(DatabaseMetaData.class);
+        when(connection.getMetaData()).thenReturn(metadata);
+        when(metadata.getURL()).thenReturn("jdbc:postgresql://db.example.org/makerverse_production?sslmode=verify-full");
         when(source.getConnection()).thenReturn(connection);
         when(connection.prepareStatement("SELECT current_database(), current_user, "
                 + "rolsuper, rolcreatedb, rolcreaterole, rolreplication, rolbypassrls, "
@@ -65,6 +69,11 @@ class ProductionStudiosValidatorTest {
         when(result.getString(2)).thenReturn("makerverse_production_app");
         when(result.getBoolean(8)).thenReturn(true);
         assertDoesNotThrow(() -> new ProductionStudiosValidator(configuration(), source));
+        when(metadata.getURL()).thenReturn("jdbc:postgresql://other.example.org/makerverse_production?sslmode=verify-full");
+        assertThrows(IllegalStateException.class, () -> new ProductionStudiosValidator(configuration(), source));
+        when(metadata.getURL()).thenReturn("jdbc:postgresql://db.example.org/makerverse_production?sslmode=require");
+        assertThrows(IllegalStateException.class, () -> new ProductionStudiosValidator(configuration(), source));
+        when(metadata.getURL()).thenReturn("jdbc:postgresql://db.example.org/makerverse_production?sslmode=verify-full");
         when(result.getString(1)).thenReturn("another_database");
         assertThrows(IllegalStateException.class, () -> new ProductionStudiosValidator(configuration(), source));
         when(result.getString(1)).thenReturn("makerverse_production");
@@ -75,7 +84,7 @@ class ProductionStudiosValidatorTest {
         assertThrows(IllegalStateException.class, () -> new ProductionStudiosValidator(configuration(), source));
         when(restricted.next()).thenReturn(false);
         assertThrows(IllegalStateException.class, () -> new ProductionStudiosValidator(configuration(), source));
-        verify(connection, times(5)).close();
+        verify(connection, times(7)).close();
     }
 
     @Test
