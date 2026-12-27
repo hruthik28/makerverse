@@ -29,3 +29,27 @@ The protected local snapshot and DPAPI key still exist. Their controlled restore
 Production remains NO_GO until the applicable authorization, target security, recovery and acceptance gates pass. No production deployment, paid upgrade or destructive production operation was performed.
 
 The [baseline ledger and dependency graph](evidence/rollback-visual-b6471d6/gate-ledger.json) record all 43 gate statuses and 60 edges at the verified baseline. Reevaluate against the integrated commit using authenticated hosted evidence.
+
+## Recovery compatibility matrix
+
+| Operation | Historical source | Candidate | Read-only forward recovery |
+| --- | --- | --- | --- |
+| Production-profile saved Book and Brick reads | 404 from profile exclusion | PASS_LOCAL | PASS_LOCAL |
+| Candidate create, update and restart | Not supported by historical profile | PASS_LOCAL | Writes rejected with 503 |
+| Read both candidate revisions and export | Unverified for historical artifact | PASS_LOCAL | PASS_LOCAL |
+| Interrupted deployment recovery | Original artifact unavailable | Candidate writes retained | PASS_LOCAL on clean and restored data |
+| Flyway and data integrity | Historical artifact unverified | 19 checksums verified | 19 checksums verified, both revisions retained |
+
+The [clean](evidence/forward-recovery-clean.json) and [populated](evidence/forward-recovery-populated.json) transcripts record unsigned local results, exact source commits and local Docker configuration IDs. The populated run restored the protected actual application snapshot and checked 22 tables. It retained two Book and two Brick revisions after interruption. The new profile rejects business mutations while allowing authenticated reads, exports and necessary session/security writes. Cleanup and outbound dispatch jobs are excluded in that profile. This is forward recovery for interruption or write-path failure. It cannot repair a defective shared read path and does not prove historical-artifact rollback.
+
+The [rehearsal](FORWARD_RECOVERY_REHEARSAL.md) can be repeated on a local isolated Docker engine. The [evidence verifier](FORWARD_RECOVERY.md) requires independently pinned rehearsal evidence and protected published image provenance. Its output grants no release authorization. The local configuration IDs cannot substitute for registry manifest digests.
+
+## Backup automation
+
+The [encrypted snapshot utility](ENCRYPTED_LOGICAL_BACKUP.md) provides an opt-in, read-only application export with pinned public-key encryption, TLS verification, row-security failure checks and private POSIX output. Synthetic isolated PostgreSQL encryption, decryption and failure tests passed. A recurring production schedule was not activated because the existing interfaces do not establish a protected runner credential and independent retention destination. The tool does not provide a provider-managed backup or full cluster recovery.
+
+## Remaining blockers
+
+Historical rollback remains unproven, and no original deployed image digest is available. Published recovery and candidate digests, independently trusted rehearsal custody, protected release environments and scoped authorization remain unavailable. The Render transition, runtime database role and client TLS, target migration, trusted ingress, authenticated security and cursor checks, SMTP and alert delivery, representative target capacity and build-bound authorization remain unverified. Local visual review does not resolve the owner visual gate. OD-07 requires representative target measurements and attributable approval. Paper remains disabled and shared workflows remain excluded.
+
+Production remains NO_GO. The release evaluator and its mandatory gates were not weakened.
