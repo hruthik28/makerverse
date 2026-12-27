@@ -9,6 +9,13 @@ The production release remains NO_GO pending the original release gates.
 The [delegated release dispositions](DELEGATED_RELEASE_DISPOSITIONS.md) record
 the capacity, visual and scope decisions with their evidence limits.
 
+## Database trigger search paths
+
+A forward migration pins application trigger search paths after the database
+advisor identified mutable paths. The disposable migration check verifies the
+function signatures, invoker mode and configured paths. Existing hosted
+databases have not been changed. Production remains NO_GO.
+
 ## Brick layout and keyboard navigation
 
 The Brick placement editor now gives each placement its own grid row and
