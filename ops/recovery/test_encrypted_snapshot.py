@@ -132,6 +132,20 @@ class PostgreSqlSnapshotTest(unittest.TestCase):
             self.assertEqual(set(payload["tables"]), set(snapshot.TABLES))
             self.assertTrue(all(rows == [{"id": 1}] for rows in payload["tables"].values()))
             self.assertIn("cursor_nonce_counter_seq", payload["sequences"])
+            sql("create role snapshot_reader; grant usage on schema public to snapshot_reader; "
+                "grant select on all tables in schema public to snapshot_reader; "
+                "grant select on all sequences in schema public to snapshot_reader; "
+                'alter table public."app_user" enable row level security; '
+                'create policy restricted on public."app_user" using (false);')
+            # A restricted reader must fail instead of producing a partial backup.
+            restricted = subprocess.run(
+                ["docker", "exec", "-i", container, "psql", "-X", "-q", "-A", "-t",
+                 "-U", "postgres", "-v", "ON_ERROR_STOP=1"],
+                input=("set role snapshot_reader;\n" + snapshot.snapshot_sql(key)).encode(),
+                capture_output=True, timeout=120)
+            self.assertNotEqual(restricted.returncode, 0)
+            self.assertIn(b"row-level security", restricted.stderr)
+            self.assertEqual(restricted.stdout.strip(), b"")
             sql("create table public.unexpected_application_table (id integer);")
             self.assertEqual(sql(snapshot.snapshot_sql(key)).strip(), b"")
         finally:

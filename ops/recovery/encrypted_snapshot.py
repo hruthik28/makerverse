@@ -60,6 +60,7 @@ def snapshot_sql(key):
         for name in TABLES)
     return f"""begin isolation level repeatable read read only;
 set local search_path = pg_catalog, extensions, public;
+set local row_security = off;
 set local statement_timeout = '300s';
 select replace(encode(pgp_pub_encrypt_bytea(
   convert_to(jsonb_build_object(
