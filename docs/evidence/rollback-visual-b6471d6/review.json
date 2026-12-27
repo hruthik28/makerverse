@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "build": {
+    "source_commit": "b6471d68bb97e92cb1411d8d46820c4b04a53d15",
+    "working_tree_clean": true,
+    "image_id": "sha256:216edcca5fbb0e1f8b599b5624d4b5e5166fb7f683065df2fa891524cf093d49",
+    "scope": "Local disposable TLS PostgreSQL and synthetic accounts; manual approval outstanding"
+  },
+  "captures": [
+    {
+      "file": "book-revision.png",
+      "sha256": "3d1da40b28a448b13eeb665f4376f1bdf4e5c68f1d73fa79cb661a32b309e36f",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "fullPage": true
+    },
+    {
+      "file": "brick-revision.png",
+      "sha256": "3a3085f5cada53e8d2dc34fce33afbea6f215e3ac935199ca5f08033088d42a4",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "fullPage": true
+    },
+    {
+      "file": "project-list.png",
+      "sha256": "224762059fb4caf247046d2984efb0c149f5679565ad91428e3355c72ed46879",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "fullPage": true
+    }
+  ],
+  "review": {
+    "kind": "separate AI review",
+    "scope": "Local synthetic desktop captures only",
+    "findings": [
+      "Book setup labels and controls are readable. Long staple-mark ID lists increase scrolling.",
+      "Brick synthetic-only warning and controls are visible. Skip link appearance may reflect keyboard focus during capture.",
+      "Project list distinguishes studios, actions, revisions, search and pagination. No obvious blocking overlap was found."
+    ],
+    "limitations": [
+      "No physical assistive technology was observed.",
+      "No owner visual approval or target acceptance is asserted."
+    ]
+  }
+}

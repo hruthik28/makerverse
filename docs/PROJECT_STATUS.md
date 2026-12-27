@@ -1,5 +1,9 @@
 # MAKERVERSE Project Status
 
+## Rollback recovery campaign
+
+The [campaign record](ROLLBACK_RECOVERY_CAMPAIGN.md) documents the historical profile restriction, protected recovery evidence, target observations and remaining release gates. Production remains NO_GO.
+
 ## Provider operations and recovery
 
 The [provider operations evidence](AI_PROVIDER_OPERATIONS.md) records the isolated restore, rollback compatibility failure, guarded Render transition and remaining target gates. Production remains NO_GO. No production deployment or database changes were made.
