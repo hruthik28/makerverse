@@ -1,5 +1,12 @@
 # MAKERVERSE Project Status
 
+## Database trigger search paths
+
+A forward migration pins application trigger search paths after the database
+advisor identified mutable paths. The disposable migration check verifies the
+function signatures, invoker mode and configured paths. Existing hosted
+databases have not been changed. Production remains NO_GO.
+
 ## Brick layout and keyboard navigation
 
 The Brick placement editor now gives each placement its own grid row and
