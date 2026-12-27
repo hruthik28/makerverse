@@ -759,3 +759,11 @@ The existing hosted service remains unchanged. Database isolation, backup and
 restore, target security and capacity, manual accessibility and Paper approval
 remain outstanding. See [persistent acceptance](PERSISTENT_ACCEPTANCE.md).
 Production remains NO_GO.
+# Production studio preparation
+
+The opt-in production studio profile and candidate build now support Book and
+Brick with dedicated database identity and privilege checks. Disposable TLS
+PostgreSQL browser verification passed persistence, exports, ownership denial
+and Paper shell rejection. Target isolation, recovery, capacity, security and
+release authorization remain outstanding. Production remains NO_GO.
+

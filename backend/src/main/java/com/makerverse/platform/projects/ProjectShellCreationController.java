@@ -7,6 +7,7 @@ import com.makerverse.platform.security.ClientAddressResolver;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Profile;
+import org.springframework.core.env.Environment;
 import org.springframework.http.CacheControl;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -21,7 +22,7 @@ import java.util.UUID;
 
 /** Disposable-only studio-neutral metadata shell creation. No studio runtime is invoked. */
 @RestController
-@Profile({"makerverse-disposable-e2e", "persistent-acceptance"})
+@Profile({"makerverse-disposable-e2e", "persistent-acceptance", "production-studios"})
 @ConditionalOnProperty(name = "makerverse.projects.shell-creation-enabled", havingValue = "true")
 public final class ProjectShellCreationController {
     private static final Set<String> FIELDS = Set.of("operationId", "name", "studio");
@@ -30,12 +31,14 @@ public final class ProjectShellCreationController {
     private final ProjectShellPersistence persistence;
     private final PersistentRateLimiter limits;
     private final ClientAddressResolver addresses;
+    private final boolean productionStudios;
 
     public ProjectShellCreationController(ProjectShellPersistence persistence, PersistentRateLimiter limits,
-                                         ClientAddressResolver addresses) {
+                                         ClientAddressResolver addresses, Environment environment) {
         this.persistence = persistence;
         this.limits = limits;
         this.addresses = addresses;
+        this.productionStudios = environment.matchesProfiles("production-studios");
     }
 
     @PostMapping("/api/v1/project-shells")
@@ -49,7 +52,7 @@ public final class ProjectShellCreationController {
                 .cacheControl(CacheControl.noStore()).body(result);
     }
 
-    private static Input validate(JsonNode body) {
+    private Input validate(JsonNode body) {
         if (body == null || !body.isObject()) throw invalid("/", "OBJECT_REQUIRED");
         var fields = new java.util.HashSet<String>();
         body.propertyNames().forEach(fields::add);
@@ -65,7 +68,8 @@ public final class ProjectShellCreationController {
         } catch (IllegalArgumentException exception) { throw invalid("/operationId", "UUID_REQUIRED"); }
 
         JsonNode studio = body.get("studio");
-        if (studio == null || !studio.isTextual() || !STUDIOS.contains(studio.textValue()))
+        if (studio == null || !studio.isTextual() || !STUDIOS.contains(studio.textValue())
+                || (productionStudios && "PAPER".equals(studio.textValue())))
             throw invalid("/studio", "STUDIO_UNSUPPORTED");
 
         JsonNode rawName = body.get("name");

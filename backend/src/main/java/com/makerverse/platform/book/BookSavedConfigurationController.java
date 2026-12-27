@@ -20,7 +20,7 @@ import java.time.Instant;
 import java.util.UUID;
 
 @RestController
-@Profile({"makerverse-disposable-e2e", "persistent-acceptance"})
+@Profile({"makerverse-disposable-e2e", "persistent-acceptance", "production-studios"})
 @ConditionalOnProperty(name = "makerverse.book.persistence.enabled", havingValue = "true")
 @RequestMapping("/api/v1/book/saved-configurations")
 public final class BookSavedConfigurationController {

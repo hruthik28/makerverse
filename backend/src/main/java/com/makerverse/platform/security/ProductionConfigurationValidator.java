@@ -34,7 +34,8 @@ public final class ProductionConfigurationValidator {
             @Value("${spring.datasource.hikari.minimum-idle:2}") int minimumIdle,
             Environment environment) {
         if (!validOrigin(origin) || !origin.equals(publicOrigin)
-                || !validDatabaseUrl(databaseUrl) || !"makerverse_app".equals(databaseUser)
+                || !validDatabaseUrl(databaseUrl) || !(Arrays.asList(environment.getActiveProfiles()).contains("production-studios")
+                        ? ProductionStudiosValidator.validRole(databaseUser) : "makerverse_app".equals(databaseUser))
                 || databasePassword.isBlank() || migrationsRequested || automaticFlyway
                 || !validPool(maximumPoolSize, minimumIdle)
                 || Arrays.asList(environment.getActiveProfiles()).contains("makerverse-disposable-e2e")
