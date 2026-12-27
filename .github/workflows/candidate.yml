@@ -17,6 +17,8 @@ jobs:
       contents: read
       actions: read
       packages: write
+      id-token: write
+      attestations: write
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -41,6 +43,7 @@ jobs:
           REVISION: ${{ github.sha }}
           MAKERVERSE_IMAGE_EVIDENCE: ${{ runner.temp }}/candidate-evidence/image.json
       - name: Publish verified candidate
+        id: publish-image
         env:
           REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPOSITORY: ${{ github.repository }}
@@ -62,7 +65,14 @@ jobs:
           digest="$(docker inspect --format '{{index .RepoDigests 0}}' "$tagged")"
           python3 ops/ci/candidate_evidence.py "$EVIDENCE_DIRECTORY/image.json" "$image_id" "$REVISION" "$revision" \
             --published "$digest" --repository "$REPOSITORY" --output "$EVIDENCE_DIRECTORY/manifest.json"
+          printf 'image=%s\ndigest=%s\n' "$image" "${digest#*@}" >> "$GITHUB_OUTPUT"
           printf 'Candidate commit: %s\n\nImage: %s\n' "$REVISION" "$digest" >> "$GITHUB_STEP_SUMMARY"
+      - name: Attest published image provenance
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
+        with:
+          subject-name: ${{ steps.publish-image.outputs.image }}
+          subject-digest: ${{ steps.publish-image.outputs.digest }}
+          push-to-registry: true
       - name: Upload sanitized candidate evidence
         if: always()
         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0

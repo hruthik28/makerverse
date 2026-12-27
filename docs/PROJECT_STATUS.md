@@ -1,5 +1,13 @@
 # MAKERVERSE Project Status
 
+## Candidate provenance verification
+
+The protected candidate workflow records GitHub build provenance for the
+published image digest. The deployment workflow requires verification of the
+candidate workflow, main ref and source commit before requesting deployment.
+Publication and live attestation verification still require the existing
+protected environments and release authorizations. Production remains NO_GO.
+
 ## TLS-terminating ingress header
 
 Security responses include a host-only HSTS policy even when the servlet

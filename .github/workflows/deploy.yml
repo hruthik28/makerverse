@@ -18,6 +18,7 @@ permissions:
   contents: read
   actions: read
   packages: read
+  attestations: read
 jobs:
   deploy:
     if: github.ref == 'refs/heads/main' && vars.MAKERVERSE_RELEASE_AUTHORIZED == 'true' && vars.MAKERVERSE_DEPLOY_PROVIDER == 'render'
@@ -98,6 +99,7 @@ jobs:
           image="ghcr.io/${REPOSITORY,,}@$CANDIDATE_DIGEST"
           gh run list --repo "$REPOSITORY" --workflow candidate.yml --commit "$CANDIDATE_COMMIT" --status success --json headSha --jq '.[0].headSha' | grep -Fx "$CANDIDATE_COMMIT" > /dev/null
           printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$ACTOR" --password-stdin
+          python3 ops/ci/verify_candidate_provenance.py "$REPOSITORY" "$CANDIDATE_COMMIT" "$CANDIDATE_DIGEST"
           tagged="ghcr.io/${REPOSITORY,,}:$CANDIDATE_COMMIT"
           docker pull "$tagged"
           published="$(docker inspect --format '{{index .RepoDigests 0}}' "$tagged")"
