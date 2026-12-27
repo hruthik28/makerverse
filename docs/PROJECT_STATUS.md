@@ -1,5 +1,13 @@
 # MAKERVERSE Project Status
 
+## Production recovery closure
+
+The [recovery closure](PRODUCTION_RECOVERY_CLOSURE.md) records observed HTTPS
+health, the local synthetic rollback rehearsal and remaining external
+requirements. The [protected verifier](RELEASE_AUTHORIZATION_VERIFICATION.md)
+requires independently pinned trust and genuine scoped attestations.
+Production remains NO_GO. No live deployment or database change was made.
+
 ## Production gate campaign
 
 The [campaign](PRODUCTION_GATE_CAMPAIGN.md) records delegated scope decisions, provider observations and outstanding target evidence. Render deployment now checks the service and image binding. Production remains NO_GO. No provider changes were made.

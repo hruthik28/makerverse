@@ -9,6 +9,7 @@ import json
 import os
 from pathlib import Path
 import re
+import subprocess
 
 from candidate_evidence import validate as validate_scan
 
@@ -44,9 +45,32 @@ def validate(run, jobs, manifest, scan_bytes, repository, commit, digest):
 
 
 def verify_release_authorization(reference, commit, digest):
-    # A free-text dispatch reference cannot authenticate owner approval or
-    # migration compatibility. Keep this closed until an approved verifier exists.
-    raise ValueError('Authenticated release and migration evidence verification is not configured')
+    from release_authorization import decode, verify, ROOT, source_identity, parse
+    from evaluate import evaluate, trusted_records
+    import datetime as dt
+    import tempfile
+    import subprocess
+    required = ('MAKERVERSE_RELEASE_SERVICE_ID', 'MAKERVERSE_RELEASE_TRUST_POLICY_B64',
+                'MAKERVERSE_RELEASE_TRUST_SHA256', 'MAKERVERSE_RELEASE_EVIDENCE_B64',
+                'MAKERVERSE_V1_TRUST_POLICY_B64', 'MAKERVERSE_V1_TRUST_SHA256')
+    if not all(os.environ.get(name) for name in required):
+        raise ValueError('Protected release trust configuration is not configured')
+    checkout = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
+    dirty = subprocess.check_output(['git', 'status', '--porcelain', '--untracked-files=all'], cwd=ROOT)
+    if checkout != commit or dirty:
+        raise ValueError('Verifier checkout differs from candidate')
+    service, policy, pin, evidence, v1_policy, v1_pin = (os.environ[name] for name in required)
+    registry = parse((ROOT / 'ops/readiness/requirements.json').read_bytes())
+    current = parse((ROOT / 'ops/readiness/current-evidence.json').read_bytes())
+    identity = source_identity(ROOT)
+    # The independent pin is supplied by the protected environment, never the bundle.
+    with tempfile.TemporaryDirectory() as directory:
+        policy_path = Path(directory) / 'policy.json'
+        policy_path.write_bytes(decode(v1_policy))
+        trusted = trusted_records(ROOT, policy_path, v1_pin)
+    evaluated = evaluate(ROOT, registry, current, identity, dt.datetime.now(dt.timezone.utc), trusted)
+    return verify(reference, commit, digest, service, decode(policy), pin, decode(evidence),
+                  identity, registry, evaluated)
 
 
 def main():
@@ -61,8 +85,9 @@ def main():
                      (args.run, args.jobs, args.manifest)]
         validate(*documents, args.scan.read_bytes(), args.repository, args.commit, args.digest)
         verify_release_authorization(os.environ.get('EVIDENCE_REFERENCE', ''), args.commit, args.digest)
-    except (OSError, ValueError, TypeError, AttributeError):
+    except (OSError, ValueError, TypeError, AttributeError, KeyError, subprocess.CalledProcessError):
         raise SystemExit('Deployment evidence verification failed; deployment remains blocked.') from None
+    print('Candidate and scoped release authorization verified.')
 
 
 if __name__ == '__main__':

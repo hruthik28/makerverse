@@ -42,6 +42,12 @@ jobs:
           CANDIDATE_COMMIT: ${{ inputs.commit }}
           CANDIDATE_DIGEST: ${{ inputs.digest }}
           EVIDENCE_REFERENCE: ${{ inputs.evidence }}
+          MAKERVERSE_RELEASE_SERVICE_ID: ${{ vars.MAKERVERSE_RELEASE_SERVICE_ID }}
+          MAKERVERSE_RELEASE_TRUST_SHA256: ${{ vars.MAKERVERSE_RELEASE_TRUST_SHA256 }}
+          MAKERVERSE_RELEASE_TRUST_POLICY_B64: ${{ secrets.MAKERVERSE_RELEASE_TRUST_POLICY_B64 }}
+          MAKERVERSE_RELEASE_EVIDENCE_B64: ${{ secrets.MAKERVERSE_RELEASE_EVIDENCE_B64 }}
+          MAKERVERSE_V1_TRUST_POLICY_B64: ${{ secrets.MAKERVERSE_V1_TRUST_POLICY_B64 }}
+          MAKERVERSE_V1_TRUST_SHA256: ${{ vars.MAKERVERSE_V1_TRUST_SHA256 }}
         shell: bash
         run: |
           set -euo pipefail
@@ -65,6 +71,7 @@ jobs:
           RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
           RENDER_SERVICE_ID: ${{ vars.MAKERVERSE_RENDER_SERVICE_ID }}
           RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+          MAKERVERSE_RELEASE_SERVICE_ID: ${{ vars.MAKERVERSE_RELEASE_SERVICE_ID }}
           REPOSITORY: ${{ github.repository }}
           CANDIDATE_COMMIT: ${{ inputs.commit }}
           CANDIDATE_DIGEST: ${{ inputs.digest }}
@@ -72,6 +79,8 @@ jobs:
           ACTOR: ${{ github.actor }}
         run: |
           set -euo pipefail
+          test -n "$MAKERVERSE_RELEASE_SERVICE_ID"
+          test "$RENDER_SERVICE_ID" = "$MAKERVERSE_RELEASE_SERVICE_ID"
           [[ "$CANDIDATE_COMMIT" =~ ^[0-9a-f]{40}$ ]]
           [[ "$CANDIDATE_DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]]
           test -n "$EVIDENCE_REFERENCE"

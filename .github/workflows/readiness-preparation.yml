@@ -28,6 +28,8 @@ jobs:
           python -B -m unittest discover -s ops/release-dependencies -p 'test_*.py'
           python -B -m unittest discover -s ops/postgres -p 'test_*.py'
           python -B -m unittest discover -s ops/ci -p 'test_verify_wp14_candidate.py'
+          python -B -m unittest discover -s ops/ci -p 'test_release_authorization.py'
+          python -B -m unittest discover -s ops/ci -p 'test_render_deploy_binding.py'
           pwsh -NoProfile -File ops/recovery/Test-RecoveryEvidence.Tests.ps1
       - name: Report current gate dispositions
         run: |
