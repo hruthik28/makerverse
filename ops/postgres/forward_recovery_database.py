@@ -1,0 +1,161 @@
+"""Disposable database setup for the forward-recovery rehearsal.
+
+All plaintext stays inside the network-isolated PostgreSQL container's tmpfs.
+"""
+import ctypes
+import hashlib
+from pathlib import Path
+import re
+import secrets
+import subprocess
+import time
+import zlib
+
+TABLES = ("app_user", "auth_email_outbox", "auth_session", "book_configuration",
+          "brick_catalogue_release", "brick_configuration", "cursor_nonce_key_prefix",
+          "database_clock_watermark", "email_verification_token", "flyway_schema_history",
+          "idempotency_record", "mutation_recovery_attempt", "mutation_recovery_record",
+          "paper_configuration", "paper_sheet_profile", "paper_stock_profile",
+          "password_reset_token", "pre_auth_session", "project", "project_operation_receipt",
+          "project_revision", "rate_limit_bucket")
+
+
+def dpapi_unprotect(cipher):
+    """Unprotect a CurrentUser DPAPI blob without writing the key to disk."""
+    from ctypes import wintypes
+    class Blob(ctypes.Structure):
+        _fields_ = [("size", wintypes.DWORD), ("data", ctypes.POINTER(ctypes.c_ubyte))]
+    buffer = (ctypes.c_ubyte * len(cipher)).from_buffer_copy(cipher)
+    source, target = Blob(len(cipher), buffer), Blob()
+    if not ctypes.windll.crypt32.CryptUnprotectData(ctypes.byref(source), None, None, None,
+                                                     None, 0, ctypes.byref(target)):
+        raise RuntimeError("DPAPI key unavailable")
+    try:
+        return ctypes.string_at(target.data, target.size)
+    finally:
+        ctypes.windll.kernel32.LocalFree(target.data)
+
+
+def migration_checksum(raw):
+    crc = 0
+    for line in raw.decode("utf-8-sig").splitlines():
+        crc = zlib.crc32(line.encode("utf-8"), crc)
+    return crc if crc < 2**31 else crc - 2**32
+
+
+def provision(*, run, dx, sql, db, root, output, snapshot_dir, snapshot_sha256, project):
+    """Initialize only the caller's uniquely named disposable container."""
+    if not re.fullmatch(r"mv-forward-[0-9a-f]{12}-db", db):
+        raise ValueError("Disposable database name required")
+    root = Path(root)
+    if bool(snapshot_dir) != bool(snapshot_sha256) or bool(snapshot_dir) != bool(project):
+        raise ValueError("Snapshot directory, checksum and project must be supplied together")
+    if snapshot_sha256 and not re.fullmatch(r"[0-9a-f]{64}", snapshot_sha256):
+        raise ValueError("Invalid snapshot checksum")
+    if project and not re.fullmatch(r"[a-z0-9]{20}", project):
+        raise ValueError("Invalid project identity")
+    run(["docker", "run", "-d", "--pull", "never", "--log-driver", "none", "--name", db,
+         "--label", "makerverse.forward-recovery=" + db[:-3],
+         "--network", "none", "--tmpfs", "/var/lib/postgresql/data:rw",
+         "--tmpfs", "/run/keys:rw,exec,mode=0700", "-e", "POSTGRES_HOST_AUTH_METHOD=trust",
+         "postgres:17"])
+    for _ in range(120):
+        try:
+            dx(db, "pg_isready", "-h", "127.0.0.1", "-U", "postgres")
+            break
+        except RuntimeError:
+            time.sleep(1)
+    else:
+        raise RuntimeError("PostgreSQL startup timeout")
+    dx(db, "sh", "-c", "mkdir -p /run/keys/gpg; chmod 700 /run/keys/gpg; chown -R postgres:postgres /run/keys")
+    sql("CREATE ROLE makerverse_migrator LOGIN; CREATE ROLE makerverse_app LOGIN;", "postgres")
+    sql("CREATE DATABASE makerverse_production OWNER makerverse_migrator;", "postgres")
+    sql("GRANT USAGE, CREATE ON SCHEMA public TO makerverse_migrator; "
+        "GRANT USAGE ON SCHEMA public TO makerverse_app;")
+    sql("SET ROLE makerverse_migrator; CREATE TABLE public.flyway_schema_history "
+        "(installed_rank INTEGER NOT NULL PRIMARY KEY, version VARCHAR(50), description VARCHAR(200) NOT NULL, "
+        "type VARCHAR(20) NOT NULL, script VARCHAR(1000) NOT NULL, checksum INTEGER, installed_by VARCHAR(100) NOT NULL, "
+        "installed_on TIMESTAMP NOT NULL DEFAULT now(), execution_time INTEGER NOT NULL, success BOOLEAN NOT NULL);")
+    files = sorted((root / "backend/src/main/resources/db/migration").glob("V*__*.sql"),
+                   key=lambda p: int(p.name.split("__")[0][1:]))
+    if not files:
+        raise ValueError("Migration files required")
+    for rank, file in enumerate(files, 1):
+        raw = file.read_bytes()
+        sql("SET ROLE makerverse_migrator;\n" + raw.decode("utf-8-sig"))
+        version = str(int(file.name.split("__")[0][1:]))
+        # Synthetic history mirrors the applied SQL. Snapshot history replaces it below.
+        sql("SET ROLE makerverse_migrator; INSERT INTO flyway_schema_history "
+            "(installed_rank,version,description,type,script,checksum,installed_by,execution_time,success) "
+            f"VALUES ({rank},'{version}','rehearsal','SQL','{file.name}',{migration_checksum(raw)},"
+            "'makerverse_migrator',0,true);")
+    if snapshot_dir:
+        folder = Path(snapshot_dir)
+        cipher = (folder / "application-snapshot.pgp").read_bytes()
+        if hashlib.sha256(cipher).hexdigest() != snapshot_sha256:
+            raise ValueError("Snapshot checksum mismatch")
+        key = dpapi_unprotect((folder / "recovery-key.dpapi").read_bytes())
+        try:
+            dx("-i", db, "gpg", "--homedir", "/run/keys/gpg", "--batch", "--import", data=key)
+        finally:
+            del key
+        dx("-i", db, "sh", "-c", "umask 077; gpg --homedir /run/keys/gpg --batch --decrypt "
+           "> /run/keys/snapshot.json 2>/dev/null && chown postgres:postgres /run/keys/snapshot.json", data=cipher)
+        identity = sql("SELECT (pg_read_file('/run/keys/snapshot.json')::jsonb->>'project') = '"
+                       + project + "' AND (pg_read_file('/run/keys/snapshot.json')::jsonb->>'database') = 'postgres';")
+        if identity.strip() != b"t":
+            raise ValueError("Snapshot source identity mismatch")
+        load = "SET session_replication_role=replica; TRUNCATE " + ",".join("public." + t for t in TABLES) + " CASCADE;\n"
+        for table in TABLES:
+            load += (f"INSERT INTO public.{table} OVERRIDING SYSTEM VALUE SELECT * FROM "
+                     f"jsonb_populate_recordset(NULL::public.{table}, "
+                     f"pg_read_file('/run/keys/snapshot.json')::jsonb->'tables'->'{table}');\n")
+        load += ("SELECT setval('public.cursor_nonce_counter_seq', "
+                 "(pg_read_file('/run/keys/snapshot.json')::jsonb->'sequences'->'cursor_nonce_counter_seq'->>'last_value')::bigint, "
+                 "(pg_read_file('/run/keys/snapshot.json')::jsonb->'sequences'->'cursor_nonce_counter_seq'->>'is_called')::boolean);"
+                 " SET session_replication_role=origin;")
+        sql(load)
+        for table in TABLES:
+            equal = sql(f"SELECT coalesce((SELECT jsonb_agg(to_jsonb(t) ORDER BY to_jsonb(t)::text) "
+                        f"FROM public.{table} t),'[]'::jsonb) = coalesce((SELECT jsonb_agg(x ORDER BY x::text) "
+                        f"FROM jsonb_array_elements(pg_read_file('/run/keys/snapshot.json')::jsonb->'tables'->'{table}') x),'[]'::jsonb);")
+            if equal.strip() != b"t":
+                raise ValueError("Snapshot row equality failed")
+        sql("""DO $$ DECLARE r record; BEGIN
+          FOR r IN SELECT conrelid::regclass AS tbl, conname, pg_get_constraintdef(oid) AS definition
+            FROM pg_constraint WHERE contype='f' AND connamespace='public'::regnamespace LOOP
+            EXECUTE format('ALTER TABLE %s DROP CONSTRAINT %I',r.tbl,r.conname);
+            EXECUTE format('ALTER TABLE %s ADD CONSTRAINT %I %s NOT VALID',r.tbl,r.conname,r.definition);
+            EXECUTE format('ALTER TABLE %s VALIDATE CONSTRAINT %I',r.tbl,r.conname);
+          END LOOP; END $$;""")
+    verify_migrations(sql, root)
+    grants = (root / "ops/postgres/reconcile-roles.sql").read_text(encoding="utf-8")
+    grants = grants.replace("DATABASE makerverse ", "DATABASE makerverse_production ")
+    grants = grants[grants.index("REVOKE ALL ON DATABASE"):]
+    password = secrets.token_hex(32)
+    sql("ALTER ROLE makerverse_app PASSWORD '" + password + "'; ALTER ROLE makerverse_migrator PASSWORD '" + password + "';")
+    sql("REVOKE EXECUTE ON ALL FUNCTIONS IN SCHEMA public FROM PUBLIC;")
+    sql(grants)
+    sql("ALTER ROLE makerverse_app NOLOGIN; CREATE ROLE makerverse_production_app LOGIN INHERIT NOSUPERUSER "
+        "NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS PASSWORD '" + password +
+        "' IN ROLE makerverse_app; REVOKE TEMP ON DATABASE makerverse_production FROM PUBLIC;")
+    dx(db, "sh", "-c", "openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=localhost "
+       "-addext subjectAltName=DNS:localhost -keyout /run/keys/server.key -out /run/keys/server.crt "
+       ">/dev/null 2>&1; chown postgres:postgres /run/keys/server.*; chmod 600 /run/keys/server.key; chmod 644 /run/keys/server.crt")
+    for setting in ("ssl_cert_file='/run/keys/server.crt'", "ssl_key_file='/run/keys/server.key'", "ssl=on"):
+        sql("ALTER SYSTEM SET " + setting + ";", "postgres")
+    sql("SELECT pg_reload_conf();", "postgres")
+    (Path(output) / "server.crt").write_bytes(dx(db, "cat", "/run/keys/server.crt"))
+    return password
+
+
+def verify_migrations(sql, root):
+    import json
+    files = sorted((Path(root) / "backend/src/main/resources/db/migration").glob("V*__*.sql"),
+                   key=lambda p: int(p.name.split("__")[0][1:]))
+    rows = json.loads(sql("SELECT jsonb_agg(jsonb_build_array(version,checksum,success) "
+                          "ORDER BY installed_rank) FROM flyway_schema_history;"))
+    expected = [[str(int(f.name.split("__")[0][1:])), migration_checksum(f.read_bytes()), True] for f in files]
+    if rows != expected:
+        raise ValueError("Flyway history differs from source migrations")
+    return len(expected)

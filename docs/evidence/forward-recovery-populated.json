@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "mode": "forward",
+  "recoveryMode": "read-only",
+  "state": "populated",
+  "candidate": {
+    "commit": "b6471d68bb97e92cb1411d8d46820c4b04a53d15",
+    "localDockerConfigId": "sha256:765e0b4090ec01d806132cdc2f4e33df09f160ced0c7f159e23a0e667ee4475f"
+  },
+  "recovery": {
+    "commit": "9df7e59461a3436465e9167503e172b7c4d48d9e",
+    "localDockerConfigId": "sha256:88c1f7c8ab3beb728aef02fe3289ff2496aa00bc5d58ac20551d426280ec6169"
+  },
+  "snapshotSha256": "ceeccce2ffb129ba51210b4dfad9579728090b6a08feb0aba018ff7ea0f08a02",
+  "migrationCount": 19,
+  "checks": {
+    "isolatedRestore": true,
+    "candidateCreateUpdateRestart": true,
+    "recoveryReadExports": true,
+    "dataIntegrity": true,
+    "migrationCompatibility": true,
+    "interruptedDeploymentRecovery": true,
+    "businessWritesRejected": true,
+    "backgroundJobsDisabled": true
+  },
+  "counts": {
+    "book": 2,
+    "brick": 2
+  },
+  "completedAt": "2026-12-27T10:59:09.816077+00:00",
+  "limitations": [
+    "Scheduled-job exclusions checked in source; no independent runtime bean inventory",
+    "Local Docker configuration IDs are not published manifest digests",
+    "Read-only forward recovery is not historical-artifact rollback",
+    "No production connection or writes"
+  ],
+  "cleanupConfirmed": true
+}
