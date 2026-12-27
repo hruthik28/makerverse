@@ -10,6 +10,21 @@ The migration record uses kind `target`, gate `migration-target`, decision `VERI
 
 The protected deploy hook must identify the same Render service as the signed records. The workflow compares the protected service identifiers and retains the Render API check for an image-backed service with matching repository and automatic deployment disabled. The workflow still requires candidate publication, scan verification and protected environment approval. No policy, keys, approvals or target evidence are created by this change. Missing configuration or unsatisfied gates prevents deployment.
 
+## Current-main local evidence
+
+The protected verifier renews eligible local gate records from the latest
+successful current-main CI and dependency-review runs. It rechecks the
+workflow definitions, run attempts, job results, artifact hashes and source
+identity through the existing authenticated GitHub binding. A newer failed or
+pending run blocks renewal. The temporary index is kept under the ignored
+local directory and removed after verification. Non-local records remain
+unchanged. This does not satisfy the separate focused-validation, target,
+provenance, owner or release gates.
+
+The verifier still requires genuine independently pinned V1 evidence and
+signed release and migration records. An informational supplemental pass
+cannot replace the original evaluator's focused-validation requirement.
+
 ## Local rollback rehearsal
 
 Build the previous source into a local Docker image with the
