@@ -67,6 +67,29 @@ class AuthorizationTests(unittest.TestCase):
             pin or hashlib.sha256(policy).hexdigest(), json.dumps(self.bundle).encode(),
             self.identity, self.registry, self.evaluated, self.now)
 
+    def test_owner_governance_v2_uses_one_pinned_owner_key(self):
+        from governance_v2 import POLICY_SHA256
+        self.policy = dict(schemaVersion=2, governancePolicySha256=POLICY_SHA256,
+                           ownerKeyId='0', keys=[dict(self.policy['keys'][0],
+                           kinds=['authorization', 'target'], gates=['release', 'migration-target'])])
+        self.bundle['migration']['keyId'] = '0'
+        self.bundle['migration']['authorityIdentity'] = 'authority-0'
+        original_sign = self.sign
+        def sign_owner():
+            for name in ('release', 'migration'):
+                record = self.bundle[name]
+                n, private = self.material[0]
+                size = (n.bit_length() + 7) // 8
+                digest = bytes.fromhex('3031300d060960864801650304020105000420') + hashlib.sha256(signing_bytes(record)).digest()
+                encoded = b'\x00\x01' + b'\xff' * (size - len(digest) - 3) + b'\x00' + digest
+                record['signature'] = base64.b64encode(pow(int.from_bytes(encoded, 'big'), private, n).to_bytes(size, 'big')).decode()
+        sign_owner()
+        self.assertEqual(self.verify()['status'], 'VERIFIED')
+        self.policy['governancePolicySha256'] = '0' * 64
+        with self.assertRaises(ValueError):
+            self.verify()
+
+
     def test_valid_signed_records(self):
         self.assertEqual(self.verify()['status'], 'VERIFIED')
 

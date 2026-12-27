@@ -43,7 +43,20 @@ def verify(reference, commit, digest, service, policy_bytes, pin, bundle_bytes,
             hashlib.sha256(policy_bytes).hexdigest() != pin):
         raise ValueError('Invalid candidate or independent trust pin')
     policy = parse(policy_bytes)
-    if set(policy) != {'schemaVersion', 'keys'} or policy['schemaVersion'] != 1 or not policy['keys']:
+    version = policy.get('schemaVersion')
+    if version == 1:
+        if set(policy) != {'schemaVersion', 'keys'} or not policy['keys']:
+            raise ValueError('Invalid release trust policy')
+    elif version == 2:
+        from governance_v2 import POLICY_SHA256, policy_identity, POLICY
+        governance = parse(POLICY.read_bytes())
+        if (set(policy) != {'schemaVersion', 'keys', 'governancePolicySha256', 'ownerKeyId'} or
+                policy['governancePolicySha256'] != POLICY_SHA256 or
+                policy_identity(governance) != POLICY_SHA256 or
+                not isinstance(policy['keys'], list) or len(policy['keys']) != 1 or
+                policy['keys'][0].get('keyId') != policy['ownerKeyId']):
+            raise ValueError('Invalid owner governance trust policy')
+    else:
         raise ValueError('Invalid release trust policy')
     keys = {}
     for key in policy['keys']:
@@ -74,10 +87,17 @@ def verify(reference, commit, digest, service, policy_bytes, pin, bundle_bytes,
         verify_signature(record, key)
     if bundle['release']['id'] != reference or bundle['release']['id'] == bundle['migration']['id']:
         raise ValueError('Authorization reference mismatch')
-    if (bundle['release']['keyId'] == bundle['migration']['keyId'] or
-            bundle['release']['authorityIdentity'] == bundle['migration']['authorityIdentity'] or
-            keys[bundle['release']['keyId']]['modulusHex'] == keys[bundle['migration']['keyId']]['modulusHex']):
-        raise ValueError('Independent release and migration authorities required')
+    if version == 1:
+        if (bundle['release']['keyId'] == bundle['migration']['keyId'] or
+                bundle['release']['authorityIdentity'] == bundle['migration']['authorityIdentity'] or
+                keys[bundle['release']['keyId']]['modulusHex'] == keys[bundle['migration']['keyId']]['modulusHex']):
+            raise ValueError('Independent release and migration authorities required')
+    else:
+        owner = keys[policy['ownerKeyId']]
+        if any(record['keyId'] != policy['ownerKeyId'] or
+               record['authorityIdentity'] != owner['authorityIdentity'] for record in bundle.values()
+               if isinstance(record, dict)):
+            raise ValueError('Both decisions must be signed by the pinned owner')
     migration = bundle['migration']['evidence']
     checks = {'isolatedRestore', 'backupVerified', 'migrationOrdering', 'backwardCompatibility',
               'rollbackVerified', 'dataIntegrity', 'leastPrivilege'}
