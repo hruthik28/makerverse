@@ -1,5 +1,12 @@
 # MAKERVERSE Project Status
 
+## Forward-recovery migration ordering
+
+The isolated recovery rehearsal now verifies the snapshot's exact migration
+prefix, restores against that schema, and applies pending migrations afterward.
+This is local recovery tooling evidence. Production authorization remains
+separate and the production decision remains NO_GO.
+
 ## Database trigger search paths
 
 A forward migration pins application trigger search paths after the database

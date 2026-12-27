@@ -19,6 +19,21 @@ class RecoveryPolicyTest(unittest.TestCase):
             expected -= 2**32
         self.assertEqual(database.migration_checksum(b"SELECT 1;\r\nSELECT 2;\n"), expected)
 
+    def test_snapshot_history_must_be_exact_reviewed_prefix(self):
+        root = Path(__file__).resolve().parents[2]
+        files = sorted((root / "backend/src/main/resources/db/migration").glob("V*__*.sql"),
+                       key=lambda p: int(p.name.split("__")[0][1:]))
+        rows = [[str(i), file.name, database.migration_checksum(file.read_bytes()), True]
+                for i, file in enumerate(files, 1)]
+        self.assertEqual(database.verified_migration_prefix(files, rows[:-1]), len(files) - 1)
+        self.assertEqual(database.verified_migration_prefix(files, rows), len(files))
+        invalid = [[], rows[1:], list(reversed(rows)), rows + [rows[-1]],
+                   [[*rows[0][:2], 0, True], *rows[1:]],
+                   [[*rows[0][:3], False], *rows[1:]]]
+        for history in invalid:
+            with self.subTest(length=len(history)), self.assertRaises(ValueError):
+                database.verified_migration_prefix(files, history)
+
     def test_rejects_non_disposable_database_before_docker(self):
         with self.assertRaises(ValueError):
             database.provision(run=None, dx=None, sql=None, db="production", root=Path("."),
