@@ -6,6 +6,9 @@ The Docker allowlist includes the saved-project selection module. The
 build-context check and full disposable cross-studio regression passed locally.
 The production release remains NO_GO pending the original release gates.
 
+The [delegated release dispositions](DELEGATED_RELEASE_DISPOSITIONS.md) record
+the capacity, visual and scope decisions with their evidence limits.
+
 ## Brick layout and keyboard navigation
 
 The Brick placement editor now gives each placement its own grid row and
