@@ -1,5 +1,11 @@
 # MAKERVERSE Project Status
 
+## TLS-terminating ingress header
+
+Security responses include a host-only HSTS policy even when the servlet
+connection is HTTP behind TLS termination. The application does not trust
+forwarded protocol headers. Live verification remains a release gate.
+
 ## Frontend image build context
 
 The Docker allowlist includes the saved-project selection module. The

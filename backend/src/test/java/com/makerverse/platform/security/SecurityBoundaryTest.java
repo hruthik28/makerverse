@@ -70,6 +70,19 @@ class SecurityBoundaryTest {
     }
 
     @Test
+    void transportSecurityIsPresentBehindTlsTerminatingIngress() throws Exception {
+        mvc.perform(get("/api/v1/health/live").secure(false))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Strict-Transport-Security", "max-age=31536000"));
+        mvc.perform(get("/api/v1/health/live").secure(true))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Strict-Transport-Security", "max-age=31536000"));
+        mvc.perform(get("/api/v1/private").secure(false))
+                .andExpect(status().isUnauthorized())
+                .andExpect(header().string("Strict-Transport-Security", "max-age=31536000"));
+    }
+
+    @Test
     void healthRemainsPublicButUnknownApiRoutesRequireAuthenticationWithoutServletSessions() throws Exception {
         when(jdbc.queryForObject("select 1", Integer.class)).thenReturn(1);
 
