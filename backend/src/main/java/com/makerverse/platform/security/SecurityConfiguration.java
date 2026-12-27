@@ -41,6 +41,12 @@ public class SecurityConfiguration {
                                             CsrfOriginFilter csrfOriginFilter, ForwardRecoveryMode recoveryMode) throws Exception {
         return http
                 .headers(headers -> headers
+                        // TLS terminates at the trusted ingress. Browsers ignore HSTS
+                        // over HTTP, so no forwarded-protocol header needs to be trusted.
+                        .httpStrictTransportSecurity(hsts -> hsts
+                                .requestMatcher(request -> true)
+                                .includeSubDomains(false)
+                                .maxAgeInSeconds(31536000))
                         .contentSecurityPolicy(csp -> csp.policyDirectives(
                                 "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
                                 + "img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; "
