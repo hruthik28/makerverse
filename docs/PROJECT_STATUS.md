@@ -1,5 +1,11 @@
 # MAKERVERSE Project Status
 
+## Render transition adapter
+
+The guarded adapter now binds an existing image Build Source using the
+documented service update field. Synthetic tests pass. Live linking and
+deployment remain unverified and unauthorized. Production remains NO_GO.
+
 ## Protected recovery tooling
 
 The [protected backup procedure](PROTECTED_DATABASE_RECOVERY.md) provides a

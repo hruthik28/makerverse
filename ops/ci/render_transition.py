@@ -6,7 +6,7 @@ import urllib.error
 import urllib.request
 
 
-def plan(service, service_id, owner_id, repository, image, credential_id):
+def plan(service, service_id, owner_id, repository, image, source_id, source):
     if (not re.fullmatch(r"srv-[a-z0-9]+", service_id)
             or not re.fullmatch(r"[a-z]+-[a-z0-9]+", owner_id)
             or not re.fullmatch(r"[a-z0-9_.-]+/[a-z0-9_.-]+", repository.lower())
@@ -19,12 +19,14 @@ def plan(service, service_id, owner_id, repository, image, credential_id):
             or service.get("serviceDetails", {}).get("runtime") != "docker"
             or service.get("serviceDetails", {}).get("plan") != "free"):
         raise ValueError("Unexpected Render source configuration")
-    if credential_id and not re.fullmatch(r"[a-z]+-[a-z0-9]+", credential_id):
-        raise ValueError("Invalid registry credential reference")
-    image_config = {"ownerId": owner_id, "imageUrl": image}
-    if credential_id:
-        image_config["registryCredentialId"] = credential_id
-    return {"image": image_config, "serviceDetails": {"runtime": "image"}, "autoDeployTrigger": "off"}
+    if (not re.fullmatch(r"[a-z]+-[a-z0-9]+", source_id)
+            or source.get("id") != source_id or source.get("ownerId") != owner_id
+            or source.get("git") or (source.get("image") or {}).get("imageUrl") != image
+            or any(link.get("id") != service_id for link in source.get("serviceLinks", []))):
+        raise ValueError("Expected an isolated, pre-existing image build source")
+    # Render's current update endpoint links an existing Build Source.
+    # Do not combine this with serviceDetails or create a source implicitly.
+    return {"buildSourceId": source_id, "autoDeployTrigger": "off"}
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -82,8 +84,13 @@ def main():
         token = env["RENDER_API_KEY"]
         path = "services/" + service_id
         service = request(token, path)
+        source_id = env["MAKERVERSE_RENDER_IMAGE_BUILD_SOURCE_ID"]
+        if not re.fullmatch(r"[a-z]+-[a-z0-9]+", source_id):
+            raise ValueError("Invalid build source reference")
+        result = request(token, "build-sources/" + source_id)
+        source = result.get("buildSource", result)
         payload = plan(service, service_id, env["MAKERVERSE_RENDER_OWNER_ID"], repository, image,
-                       env.get("MAKERVERSE_RENDER_REGISTRY_CREDENTIAL_ID", ""))
+                       source_id, source)
         verify_live_deploy(request(token, path + "/deploys?limit=20"),
                            env["MAKERVERSE_RENDER_PREVIOUS_DEPLOY_ID"],
                            env["MAKERVERSE_RENDER_PREVIOUS_COMMIT"])
@@ -91,7 +98,8 @@ def main():
         request(token, path, "PATCH", payload)
         updated = request(token, path)
         deploy.validate_service(updated, service_id, image)
-        if updated.get("imagePath") != image or updated.get("ownerId") != service.get("ownerId"):
+        if (updated.get("imagePath") != image or updated.get("ownerId") != service.get("ownerId")
+                or updated.get("buildSourceId") != source_id):
             raise ValueError("Updated image binding could not be verified")
     except (KeyError, ValueError, TypeError, OSError, AttributeError):
         raise SystemExit("Render transition failed. Inspect service configuration before retrying.") from None

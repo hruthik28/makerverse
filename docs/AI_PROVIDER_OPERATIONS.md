@@ -4,6 +4,19 @@
 
 The designated Render service remains the target. Book and Brick are in scope. Paper and shared workflows remain deferred under the existing policy. Production remains NO_GO until the signed release and migration requirements pass. No provider configuration, paid plan, or live database changes were made during this investigation.
 
+## Build Source adapter correction
+
+The transition adapter now requires a pre-existing image Build Source and
+links it using the documented `buildSourceId` service update field. It checks
+the workspace, exact digest and existing service links before requesting the
+configuration change. It does not create a Build Source or trigger a deploy.
+The release workflow still requires its signed authorization and explicit
+transition opt-in. The protected variable
+`MAKERVERSE_RENDER_IMAGE_BUILD_SOURCE_ID` must identify the verified source.
+This is tested with synthetic API responses only. Live linking, provider
+permissions, registry access and rollback remain unverified. No provider
+configuration was changed by this correction.
+
 ## Provider compatibility
 
 The inspected service is Git-backed Docker on the free plan with automatic deployments off. It serves the existing acceptance branch. A read-only HTTPS browser check reached the application and both health endpoints returned 200 after an initial 503 during startup. This establishes availability for the old deployment only.
