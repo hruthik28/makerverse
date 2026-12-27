@@ -1,5 +1,9 @@
 # MAKERVERSE Project Status
 
+## Rollback recovery campaign
+
+The [campaign record](ROLLBACK_RECOVERY_CAMPAIGN.md) documents the historical profile restriction, protected recovery evidence, target observations and remaining release gates. Production remains NO_GO.
+
 ## Protected recovery tooling
 
 The [protected backup procedure](PROTECTED_DATABASE_RECOVERY.md) provides a
