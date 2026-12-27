@@ -16,6 +16,7 @@
 !src/auth/auth.css
 !src/auth/AuthExperience.tsx
 !src/projects/listingFeature.ts
+!src/projects/savedProjectSelection.ts
 !src/projects/ProjectDetailPanel.tsx
 !src/projects/ProjectListingPanel.tsx
 !src/studios/book/book-calculation.css

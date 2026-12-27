@@ -1,5 +1,13 @@
 # QA bug tracker
 
+## Frontend container build context
+
+The current-source build-context check caught the saved-project selection module
+being excluded from the frontend image. The allowlist now includes
+`src/projects/savedProjectSelection.ts`. The existing build-context check and
+the full disposable cross-studio regression passed locally after the fix.
+Production was not changed.
+
 | ID | Severity | Status | Reproduction and resolution |
 | --- | --- | --- | --- |
 | QA-001 | Low | Fixed | Open the application in Chromium with no declared favicon. The browser requested `/favicon.ico` and logged 404. Added an SVG icon and explicit link in `frontend/index.html`. The new Playwright check failed before the fix and passed afterward. |

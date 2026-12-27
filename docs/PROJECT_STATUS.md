@@ -1,5 +1,14 @@
 # MAKERVERSE Project Status
 
+## Frontend image build context
+
+The Docker allowlist includes the saved-project selection module. The
+build-context check and full disposable cross-studio regression passed locally.
+The production release remains NO_GO pending the original release gates.
+
+The [delegated release dispositions](DELEGATED_RELEASE_DISPOSITIONS.md) record
+the capacity, visual and scope decisions with their evidence limits.
+
 ## Forward-recovery migration ordering
 
 The isolated recovery rehearsal now verifies the snapshot's exact migration
