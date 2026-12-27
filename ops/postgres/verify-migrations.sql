@@ -3,7 +3,7 @@
 BEGIN TRANSACTION READ ONLY;
 DO $$
 BEGIN
-    IF (SELECT count(*) FROM public.flyway_schema_history) <> 19 THEN
+    IF (SELECT count(*) FROM public.flyway_schema_history) <> 20 THEN
         RAISE EXCEPTION 'Unexpected Flyway history row count';
     END IF;
 
@@ -25,6 +25,38 @@ BEGIN
            OR split_part(script, '__', 1) IS DISTINCT FROM ('V' || version)
     ) THEN
         RAISE EXCEPTION 'Flyway history is incomplete, failed or out of order';
+    END IF;
+END $$;
+
+-- Verify the application trigger functions have a fixed search path.
+DO $$
+DECLARE
+    invalid_functions TEXT;
+BEGIN
+    SELECT string_agg(expected.name, ', ' ORDER BY expected.name)
+    INTO invalid_functions
+    FROM (VALUES
+        ('validate_auth_email_outbox_token_expiry'),
+        ('enforce_paper_revision_snapshot'),
+        ('guard_mutation_recovery_record'),
+        ('check_mutation_recovery_attempt_count'),
+        ('guard_mutation_recovery_attempt'),
+        ('guard_paper_save_idempotency_record'),
+        ('guard_paper_profile_immutable'),
+        ('reject_brick_catalogue_release_mutation'),
+        ('enforce_brick_revision_snapshot'),
+        ('enforce_book_revision_snapshot')
+    ) AS expected(name)
+    WHERE NOT EXISTS (
+        SELECT 1 FROM pg_catalog.pg_proc AS p
+        JOIN pg_catalog.pg_namespace AS n ON n.oid = p.pronamespace
+        WHERE n.nspname = 'public' AND p.proname = expected.name
+          AND p.pronargs = 0 AND NOT p.prosecdef
+          AND p.prorettype = 'pg_catalog.trigger'::regtype
+          AND p.proconfig @> ARRAY['search_path=pg_catalog, public, pg_temp']
+    );
+    IF invalid_functions IS NOT NULL THEN
+        RAISE EXCEPTION 'Trigger search path verification failed: %', invalid_functions;
     END IF;
 END $$;
 COMMIT;

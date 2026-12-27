@@ -113,7 +113,7 @@ class OperationsTests(unittest.TestCase):
             folder = Path(directory)
             log = folder / 'regression.log'
             run = folder / 'run.json'
-            markers = ('Successfully validated 19 migrations\nDisposable backup failure-path tests passed\n'
+            markers = ('Successfully validated 20 migrations\nDisposable backup failure-path tests passed\n'
                        'Disposable cross-cluster failure-path tests passed\nVolume makerverse-e2e-\n'
                        + successful_playwright_log(27))
             def write(data):

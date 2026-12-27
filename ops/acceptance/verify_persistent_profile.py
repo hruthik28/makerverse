@@ -398,6 +398,7 @@ try:
         else:
             raise RuntimeError("Persistent application did not become ready")
         browser("register", origin)
+        sql((ROOT / "ops/postgres/verify-migrations.sql").read_text(encoding="utf-8"))
         sql("UPDATE app_user SET registration_status='ACTIVE', email_verified_at=now(), "
             "registration_expires_at=NULL WHERE email_normalized IN ('owner@example.invalid','other@example.invalid');")
         project = browser("save", origin)
