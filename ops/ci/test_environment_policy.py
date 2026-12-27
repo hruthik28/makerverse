@@ -26,6 +26,7 @@ from test_render_deploy import RenderDeployTests
 
 
 from test_render_transition import TransitionTests
+from test_forward_recovery import ForwardRecoveryTests
 
 
 if __name__ == "__main__":
