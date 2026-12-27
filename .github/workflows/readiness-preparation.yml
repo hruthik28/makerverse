@@ -31,7 +31,14 @@ jobs:
           python -B -m unittest discover -s ops/ci -p 'test_release_authorization.py'
           python -B -m unittest discover -s ops/ci -p 'test_current_release_evidence.py'
           python -B -m unittest discover -s ops/ci -p 'test_render_deploy_binding.py'
+          python -B -m unittest discover -s ops/recovery -p 'test_protected_backup.py'
           pwsh -NoProfile -File ops/recovery/Test-RecoveryEvidence.Tests.ps1
+      - name: Rehearse protected backup with isolated synthetic PostgreSQL
+        env:
+          MAKERVERSE_RUN_BACKUP_INTEGRATION: '1'
+        run: |
+          docker pull postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9
+          python -B -m unittest discover -s ops/recovery -p 'test_protected_backup_integration.py'
       - name: Report current gate dispositions
         run: |
           if [ -f docs/go-current-evidence/run-51052350250/evidence.json ]; then
