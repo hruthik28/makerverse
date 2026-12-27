@@ -63,6 +63,8 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+          RENDER_SERVICE_ID: ${{ vars.MAKERVERSE_RENDER_SERVICE_ID }}
+          RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
           REPOSITORY: ${{ github.repository }}
           CANDIDATE_COMMIT: ${{ inputs.commit }}
           CANDIDATE_DIGEST: ${{ inputs.digest }}

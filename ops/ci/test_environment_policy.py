@@ -22,5 +22,8 @@ class EnvironmentPolicyTest(unittest.TestCase):
         self.assertFalse(protected(environment, policies))
 
 
+from test_render_deploy import RenderDeployTests
+
+
 if __name__ == "__main__":
     unittest.main()
