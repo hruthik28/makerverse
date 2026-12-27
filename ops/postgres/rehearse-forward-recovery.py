@@ -18,7 +18,8 @@ import uuid
 import argparse
 import re
 import tempfile
-from forward_recovery_database import provision as provision_database, verify_migrations
+from forward_recovery_database import (provision as provision_database, verify_migrations,
+                                       project_fingerprints, verify_foreign_keys)
 
 ROOT = Path(__file__).resolve().parents[2]
 RUN = "mv-forward-" + uuid.uuid4().hex[:12]
@@ -34,7 +35,8 @@ def client_environment():
     return {key: os.environ[key] for key in allowed if key in os.environ}
 
 def run(args, data=None, env=None, allow=False):
-    p = subprocess.run(args, input=data, capture_output=True, env=env or client_environment())
+    p = subprocess.run(args, input=data, capture_output=True, env=env or client_environment(),
+                       timeout=300)
     if p.returncode and not allow:
         raise RuntimeError("command failed")
     return p.stdout
@@ -88,7 +90,7 @@ def provision():
     stage = "isolated database restore"
     return provision_database(run=run, dx=dx, sql=sql, db=DB, root=ROOT, output=OUT,
                               snapshot_dir=OPTIONS.snapshot_dir, snapshot_sha256=OPTIONS.snapshot_sha256,
-                              project=OPTIONS.project)
+                              project=OPTIONS.project, docker_env=client_environment())
 
 def start(pwd, recovery=False):
     global stage
@@ -244,7 +246,7 @@ def exercise(pwd):
     stage = "integrity"
     counts=json.loads(sql("SELECT jsonb_build_object('book',(SELECT count(*) FROM book_configuration b JOIN project_revision r ON r.id=b.revision_id WHERE r.project_id='"+book["projectId"]+"'),'brick',(SELECT count(*) FROM brick_configuration b JOIN project_revision r ON r.id=b.revision_id WHERE r.project_id='"+brick["projectId"]+"'));"))
     assert counts=={"book":2,"brick":2}
-    return counts
+    return counts, (book["projectId"], brick["projectId"])
 
 def main():
     global OUT, IMAGE, SOURCE, RECOVERY_IMAGE, RECOVERY_SOURCE, OPTIONS, stage
@@ -282,8 +284,12 @@ def main():
             OUT = Path(temp)
             pwd=provision()
             migration_count=verify_migrations(sql, ROOT)
+            existing=project_fingerprints(sql)
             start(pwd)
-            counts=exercise(pwd)
+            counts, created_projects=exercise(pwd)
+            if project_fingerprints(sql, created_projects) != existing:
+                raise ValueError("Pre-existing project records changed")
+            verify_foreign_keys(sql)
             if verify_migrations(sql, ROOT) != migration_count:
                 raise ValueError("Migration history changed")
             report=dict(schemaVersion=1,status="PASS_LOCAL",evidenceKind="unsigned-local-rehearsal",
@@ -295,7 +301,9 @@ def main():
                 checks=dict(isolatedRestore=not OPTIONS.clean,candidateCreateUpdateRestart=True,
                     recoveryReadExports=True,dataIntegrity=True,migrationCompatibility=True,
                     interruptedDeploymentRecovery=True,businessWritesRejected=True,
-                    backgroundJobsDisabled=True),
+                    backgroundJobsDisabled=True,preExistingProjectsPreserved=True,
+                    foreignKeysValidated=True,tcpPasswordRequired=True,roleSeparationVerified=True),
+                preExistingCounts={table: value["count"] for table, value in existing.items()},
                 counts=counts,completedAt=datetime.datetime.now(datetime.timezone.utc).isoformat(),
                 limitations=["Scheduled-job exclusions checked in source; no independent runtime bean inventory",
                              "Local Docker configuration IDs are not published manifest digests",
@@ -303,6 +311,13 @@ def main():
                              "No production connection or writes"])
     except Exception as exc:
         print("FAIL_LOCAL at",stage,"category",type(exc).__name__)
+        safe = ("TCP authentication is not restricted to SCRAM",
+                "Unauthenticated TCP superuser access was accepted",
+                "Application password accepted for a privileged role",
+                "Application TCP identity verification failed",
+                "Pre-existing project records changed")
+        if str(exc) in safe:
+            print(str(exc))
         return 1
     finally:
         if local_verified:

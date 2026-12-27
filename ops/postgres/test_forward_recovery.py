@@ -22,13 +22,41 @@ class RecoveryPolicyTest(unittest.TestCase):
     def test_rejects_non_disposable_database_before_docker(self):
         with self.assertRaises(ValueError):
             database.provision(run=None, dx=None, sql=None, db="production", root=Path("."),
-                               output=Path("."), snapshot_dir=None, snapshot_sha256=None, project=None)
+                               output=Path("."), snapshot_dir=None, snapshot_sha256=None, project=None,
+                               docker_env={})
 
     def test_rejects_unbound_snapshot_before_docker(self):
         with self.assertRaises(ValueError):
             database.provision(run=None, dx=None, sql=None, db="mv-forward-0123456789ab-db",
                                root=Path("."), output=Path("."), snapshot_dir=Path("private"),
-                               snapshot_sha256="bad", project="a" * 20)
+                               snapshot_sha256="bad", project="a" * 20, docker_env={})
+
+    def test_rejects_trust_authentication(self):
+        with self.assertRaises(ValueError):
+            database.verify_tcp_password_required(None, lambda *_: b"f", "disposable")
+        with self.assertRaises(ValueError):
+            database.verify_tcp_password_required(lambda *_: b"", lambda *_: b"t", "disposable")
+
+    def test_rejects_privileged_role_login_with_application_password(self):
+        with self.assertRaises(ValueError):
+            database.verify_role_separation(lambda *_, **__: b"", "disposable", {}, "synthetic")
+
+    def test_admin_password_is_not_in_docker_arguments(self):
+        class Captured(Exception):
+            pass
+        calls = []
+        def capture(args, **kwargs):
+            calls.append((args, kwargs))
+            raise Captured()
+        with self.assertRaises(Captured):
+            database.provision(run=capture, dx=None, sql=None, db="mv-forward-0123456789ab-db",
+                               root=Path("."), output=Path("."), snapshot_dir=None,
+                               snapshot_sha256=None, project=None, docker_env={"PATH": "bin"})
+        args, kwargs = calls[0]
+        self.assertIn(database.POSTGRES_IMAGE, args)
+        self.assertIn("POSTGRES_PASSWORD", args)
+        self.assertNotIn(kwargs["env"]["POSTGRES_PASSWORD"], args)
+        self.assertEqual(kwargs["env"]["PATH"], "bin")
 
     def test_rejects_docker_overrides_before_connecting(self):
         with patch.dict(rehearsal.os.environ, {"DOCKER_HOST": "tcp://remote"}, clear=True), \

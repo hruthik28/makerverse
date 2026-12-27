@@ -18,6 +18,8 @@ TABLES = ("app_user", "auth_email_outbox", "auth_session", "book_configuration",
           "paper_configuration", "paper_sheet_profile", "paper_stock_profile",
           "password_reset_token", "pre_auth_session", "project", "project_operation_receipt",
           "project_revision", "rate_limit_bucket")
+POSTGRES_IMAGE = ("postgres@sha256:"
+                  "97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9")
 
 
 def dpapi_unprotect(cipher):
@@ -43,7 +45,36 @@ def migration_checksum(raw):
     return crc if crc < 2**31 else crc - 2**32
 
 
-def provision(*, run, dx, sql, db, root, output, snapshot_dir, snapshot_sha256, project):
+def verify_tcp_password_required(dx, sql, db):
+    # Local socket administration is intentional. The application shares the
+    # network namespace, so TCP must never accept an unauthenticated superuser.
+    unsafe = sql("SELECT count(*) > 0 AND bool_and(auth_method = 'scram-sha-256' AND error IS NULL) "
+                 "FROM pg_hba_file_rules WHERE type LIKE 'host%';", "postgres")
+    if unsafe.strip() != b"t":
+        raise ValueError("TCP authentication is not restricted to SCRAM")
+    try:
+        dx(db, "sh", "-c", "PGPASSWORD= PGPASSFILE=/dev/null psql -X -w -h 127.0.0.1 "
+           "-U postgres -d postgres -c 'SELECT 1'")
+    except RuntimeError:
+        return
+    raise ValueError("Unauthenticated TCP superuser access was accepted")
+
+def verify_role_separation(run, db, docker_env, app_password):
+    env = {**docker_env, "PGPASSWORD": app_password}
+    prefix = ["docker", "exec", "-e", "PGPASSWORD", db, "psql", "-X", "-w", "-h", "127.0.0.1"]
+    for role in ("postgres", "makerverse_migrator"):
+        try:
+            run(prefix + ["-U", role, "-d", "postgres", "-c", "SELECT 1"], env=env)
+        except RuntimeError:
+            continue
+        raise ValueError("Application password accepted for a privileged role")
+    identity = run(prefix + ["-U", "makerverse_production_app", "-d", "makerverse_production",
+                             "-t", "-A", "-c", "SELECT current_user"], env=env)
+    if identity.strip() != b"makerverse_production_app":
+        raise ValueError("Application TCP identity verification failed")
+
+
+def provision(*, run, dx, sql, db, root, output, snapshot_dir, snapshot_sha256, project, docker_env):
     """Initialize only the caller's uniquely named disposable container."""
     if not re.fullmatch(r"mv-forward-[0-9a-f]{12}-db", db):
         raise ValueError("Disposable database name required")
@@ -54,11 +85,17 @@ def provision(*, run, dx, sql, db, root, output, snapshot_dir, snapshot_sha256, 
         raise ValueError("Invalid snapshot checksum")
     if project and not re.fullmatch(r"[a-z0-9]{20}", project):
         raise ValueError("Invalid project identity")
+    # Separate random admin password is passed only in the Docker process
+    # environment. It is never included in the application environment.
+    admin_env = {**docker_env, "POSTGRES_PASSWORD": secrets.token_urlsafe(48)}
     run(["docker", "run", "-d", "--pull", "never", "--log-driver", "none", "--name", db,
          "--label", "makerverse.forward-recovery=" + db[:-3],
          "--network", "none", "--tmpfs", "/var/lib/postgresql/data:rw",
-         "--tmpfs", "/run/keys:rw,exec,mode=0700", "-e", "POSTGRES_HOST_AUTH_METHOD=trust",
-         "postgres:17"])
+         "--tmpfs", "/run/keys:rw,exec,mode=0700", "-e", "POSTGRES_PASSWORD",
+         "-e", "POSTGRES_INITDB_ARGS=--auth-local=trust --auth-host=scram-sha-256",
+         "-e", "POSTGRES_HOST_AUTH_METHOD=scram-sha-256",
+         POSTGRES_IMAGE], env=admin_env)
+    del admin_env
     for _ in range(120):
         try:
             dx(db, "pg_isready", "-h", "127.0.0.1", "-U", "postgres")
@@ -67,8 +104,9 @@ def provision(*, run, dx, sql, db, root, output, snapshot_dir, snapshot_sha256, 
             time.sleep(1)
     else:
         raise RuntimeError("PostgreSQL startup timeout")
+    verify_tcp_password_required(dx, sql, db)
     dx(db, "sh", "-c", "mkdir -p /run/keys/gpg; chmod 700 /run/keys/gpg; chown -R postgres:postgres /run/keys")
-    sql("CREATE ROLE makerverse_migrator LOGIN; CREATE ROLE makerverse_app LOGIN;", "postgres")
+    sql("CREATE ROLE makerverse_migrator NOLOGIN; CREATE ROLE makerverse_app NOLOGIN;", "postgres")
     sql("CREATE DATABASE makerverse_production OWNER makerverse_migrator;", "postgres")
     sql("GRANT USAGE, CREATE ON SCHEMA public TO makerverse_migrator; "
         "GRANT USAGE ON SCHEMA public TO makerverse_app;")
@@ -121,24 +159,18 @@ def provision(*, run, dx, sql, db, root, output, snapshot_dir, snapshot_sha256, 
                         f"FROM jsonb_array_elements(pg_read_file('/run/keys/snapshot.json')::jsonb->'tables'->'{table}') x),'[]'::jsonb);")
             if equal.strip() != b"t":
                 raise ValueError("Snapshot row equality failed")
-        sql("""DO $$ DECLARE r record; BEGIN
-          FOR r IN SELECT conrelid::regclass AS tbl, conname, pg_get_constraintdef(oid) AS definition
-            FROM pg_constraint WHERE contype='f' AND connamespace='public'::regnamespace LOOP
-            EXECUTE format('ALTER TABLE %s DROP CONSTRAINT %I',r.tbl,r.conname);
-            EXECUTE format('ALTER TABLE %s ADD CONSTRAINT %I %s NOT VALID',r.tbl,r.conname,r.definition);
-            EXECUTE format('ALTER TABLE %s VALIDATE CONSTRAINT %I',r.tbl,r.conname);
-          END LOOP; END $$;""")
+        verify_foreign_keys(sql)
     verify_migrations(sql, root)
     grants = (root / "ops/postgres/reconcile-roles.sql").read_text(encoding="utf-8")
     grants = grants.replace("DATABASE makerverse ", "DATABASE makerverse_production ")
     grants = grants[grants.index("REVOKE ALL ON DATABASE"):]
     password = secrets.token_hex(32)
-    sql("ALTER ROLE makerverse_app PASSWORD '" + password + "'; ALTER ROLE makerverse_migrator PASSWORD '" + password + "';")
     sql("REVOKE EXECUTE ON ALL FUNCTIONS IN SCHEMA public FROM PUBLIC;")
     sql(grants)
     sql("ALTER ROLE makerverse_app NOLOGIN; CREATE ROLE makerverse_production_app LOGIN INHERIT NOSUPERUSER "
         "NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS PASSWORD '" + password +
         "' IN ROLE makerverse_app; REVOKE TEMP ON DATABASE makerverse_production FROM PUBLIC;")
+    verify_role_separation(run, db, docker_env, password)
     dx(db, "sh", "-c", "openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=localhost "
        "-addext subjectAltName=DNS:localhost -keyout /run/keys/server.key -out /run/keys/server.crt "
        ">/dev/null 2>&1; chown postgres:postgres /run/keys/server.*; chmod 600 /run/keys/server.key; chmod 644 /run/keys/server.crt")
@@ -159,3 +191,38 @@ def verify_migrations(sql, root):
     if rows != expected:
         raise ValueError("Flyway history differs from source migrations")
     return len(expected)
+
+
+def verify_foreign_keys(sql):
+    # This DDL is restricted to the disposable database created by provision.
+    sql("""DO $$ DECLARE r record; BEGIN
+      FOR r IN SELECT conrelid::regclass AS tbl, conname, pg_get_constraintdef(oid) AS definition
+        FROM pg_constraint WHERE contype='f' AND connamespace='public'::regnamespace LOOP
+        EXECUTE format('ALTER TABLE %s DROP CONSTRAINT %I',r.tbl,r.conname);
+        EXECUTE format('ALTER TABLE %s ADD CONSTRAINT %I %s NOT VALID',r.tbl,r.conname,r.definition);
+        EXECUTE format('ALTER TABLE %s VALIDATE CONSTRAINT %I',r.tbl,r.conname);
+      END LOOP; END $$;""")
+
+
+def project_fingerprints(sql, excluded=()):
+    import json
+    import uuid
+    if any(str(uuid.UUID(value)) != value for value in excluded):
+        raise ValueError("Canonical synthetic project IDs required")
+    ids = ",".join("'" + value + "'::uuid" for value in excluded)
+    result = {}
+    for table in ("project", "project_revision", "book_configuration", "brick_configuration"):
+        where = ""
+        if ids:
+            if table == "project":
+                where = f" WHERE t.id NOT IN ({ids})"
+            elif table == "project_revision":
+                where = f" WHERE t.project_id NOT IN ({ids})"
+            else:
+                where = (" WHERE t.revision_id NOT IN "
+                         f"(SELECT id FROM project_revision WHERE project_id IN ({ids}))")
+        result[table] = json.loads(sql(
+            "SELECT jsonb_build_object('count',count(*),'sha256',"
+            "encode(sha256(convert_to(coalesce(jsonb_agg(to_jsonb(t) ORDER BY to_jsonb(t)::text)::text,"
+            f"'[]'),'UTF8')),'hex')) FROM public.{table} t{where};"))
+    return result
