@@ -1,5 +1,43 @@
 # Protected release authorization verification
 
+## Render image source provisioning
+
+The protected production workflow can reuse a pre-existing image Build Source
+identified by `MAKERVERSE_RENDER_IMAGE_BUILD_SOURCE_ID`. Alternatively, with
+`MAKERVERSE_RENDER_TRANSITION_AUTHORIZED=true` and the separate protected
+`MAKERVERSE_RENDER_PROVISION_IMAGE_SOURCE=true`, it can provision an unlinked
+image source for the verified candidate digest. The source ID variable must be
+empty in provisioning mode. These settings do not grant release authority.
+The existing signed release and migration checks, published image verification,
+service identity, free plan, disabled automatic deployment and previous live
+deployment checks remain mandatory.
+
+The adapter lists sources in the designated workspace and reuses only an exact
+matching isolated source. Otherwise it requests `POST /v1/build-sources` with
+an image URL pinned by digest and no service links, build settings or plan.
+It re-reads the source and checks its identity before linking it via the
+configuration-only `PATCH /v1/services/{serviceId}`. The adapter itself does
+not request a deployment. The subsequent protected workflow can request one
+only after its existing authorization checks. A changed live deployment stops
+the configuration update. An ambiguous creation response is not retried in the
+same execution. A later authorized run can discover the deterministic source
+name. Failed operations never delete sources or services automatically.
+
+Render documents image sources as pointing at an existing external image with
+no build performed. Build sources consume pipeline minutes while creating
+builds, and pre-deploy commands can consume minutes after linking. This path
+does not create compute, change a plan or initiate a build. Confirm workspace
+billing and registry access before enabling it. Build reuse is in limited early
+access and may change. Provider permission, image access, actual in-place
+linking and rollback must still be verified on the designated service. No live
+provisioning or deployment is established by the local tests.
+
+See [Create a build source](https://api-docs.render.com/reference/create-build-source),
+[Update service](https://api-docs.render.com/reference/update-service) and
+[Render build reuse](https://render.com/docs/build-reuse). The API key needs
+workspace Build Sources read/write access and Services read/write access,
+plus the existing deployment permission for the later deploy request.
+
 The deployment workflow requires the protected production environment. Its environment protection and main-only branch policy are checked before evidence verification. The service ID and both independent policy SHA-256 pins must come from protected environment configuration. Workflow-dispatch inputs cannot set these values.
 
 The protected environment supplies base64-encoded release policy and evidence bundle secrets, and a separate base64-encoded V1 trust policy. The release policy has `schemaVersion: 1` and `keys` using the public key shape in `ops/readiness/trust-policy.schema.json`. The release and migration keys must have distinct RSA moduli and authority identities. The V1 policy uses the existing version 2 contract and its independently obtained pin. Its referenced evidence must already be available in the checkout with matching hashes. No raw private evidence should be committed to make a release pass. If the required sanitized evidence is unavailable, the workflow remains blocked.

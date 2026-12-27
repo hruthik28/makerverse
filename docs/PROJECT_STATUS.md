@@ -807,3 +807,7 @@ Brick with dedicated database identity and privilege checks. Disposable TLS
 PostgreSQL browser verification passed persistence, exports, ownership denial
 and Paper shell rejection. Target isolation, recovery, capacity, security and
 release authorization remain outstanding. Production remains NO_GO.
+
+## Release verification at cdef0e1
+
+The [release ledger](evidence/release-ledger-cdef0e1/README.md) records the exact-main hosted checks, local recovery rehearsals and remaining target requirements. Production remains NO_GO. The designated service was inspected without changing its deployment or database.

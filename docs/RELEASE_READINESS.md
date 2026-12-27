@@ -25,3 +25,7 @@ The [production closure campaign](PRODUCTION_CLOSURE_REPORT.md) added local veri
 - [ ] Record the owner decision and remove temporary authorization.
 
 No production infrastructure, credentials, domains, certificates or studio activation were created during preparation.
+
+## Current release ledger
+
+The [cdef0e1 evaluation and dependency graph](evidence/release-ledger-cdef0e1/README.md) record the authenticated local-evidence renewal for that main commit. Production remains NO_GO. Re-evaluate the exact candidate before release.
