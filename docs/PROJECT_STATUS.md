@@ -1,5 +1,11 @@
 # MAKERVERSE Project Status
 
+## Frontend image build context
+
+The Docker allowlist includes the saved-project selection module. The
+build-context check and full disposable cross-studio regression passed locally.
+The production release remains NO_GO pending the original release gates.
+
 ## Brick layout and keyboard navigation
 
 The Brick placement editor now gives each placement its own grid row and
