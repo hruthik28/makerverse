@@ -47,6 +47,7 @@ def validate(run, jobs, manifest, scan_bytes, repository, commit, digest):
 def verify_release_authorization(reference, commit, digest):
     from release_authorization import decode, verify, ROOT, source_identity, parse
     from evaluate import evaluate, trusted_records
+    from current_release_evidence import renew
     import datetime as dt
     import tempfile
     import subprocess
@@ -61,16 +62,22 @@ def verify_release_authorization(reference, commit, digest):
         raise ValueError('Verifier checkout differs from candidate')
     service, policy, pin, evidence, v1_policy, v1_pin = (os.environ[name] for name in required)
     registry = parse((ROOT / 'ops/readiness/requirements.json').read_bytes())
-    current = parse((ROOT / 'ops/readiness/current-evidence.json').read_bytes())
     identity = source_identity(ROOT)
     # The independent pin is supplied by the protected environment, never the bundle.
-    with tempfile.TemporaryDirectory() as directory:
+    local = ROOT / '.local'
+    if local.is_symlink():
+        raise ValueError('Unsafe local evidence directory')
+    local.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory() as directory, tempfile.TemporaryDirectory(
+            prefix='release-verification-', dir=local) as evidence_directory:
         policy_path = Path(directory) / 'policy.json'
         policy_path.write_bytes(decode(v1_policy))
         trusted = trusted_records(ROOT, policy_path, v1_pin)
-    evaluated = evaluate(ROOT, registry, current, identity, dt.datetime.now(dt.timezone.utc), trusted)
-    return verify(reference, commit, digest, service, decode(policy), pin, decode(evidence),
-                  identity, registry, evaluated)
+        current_path = renew(ROOT, commit, Path(evidence_directory) / 'index')
+        current = parse(current_path.read_bytes())
+        evaluated = evaluate(ROOT, registry, current, identity, dt.datetime.now(dt.timezone.utc), trusted)
+        return verify(reference, commit, digest, service, decode(policy), pin, decode(evidence),
+                      identity, registry, evaluated)
 
 
 def main():
