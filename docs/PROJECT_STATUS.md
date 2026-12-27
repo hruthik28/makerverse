@@ -1,5 +1,12 @@
 # MAKERVERSE Project Status
 
+## Current-main release evidence renewal
+
+The protected release verifier can renew eligible local records from
+authenticated current-main hosted CI and dependency review. It preserves
+non-local records and original evaluator rules. Production remains NO_GO
+until the independent target and authorization requirements pass.
+
 ## Production recovery closure
 
 The [recovery closure](PRODUCTION_RECOVERY_CLOSURE.md) records observed HTTPS
