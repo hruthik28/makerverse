@@ -30,8 +30,6 @@ from test_forward_recovery import ForwardRecoveryTests
 
 import sys
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "recovery"))
-from test_encrypted_snapshot import SnapshotTests
 
 
 

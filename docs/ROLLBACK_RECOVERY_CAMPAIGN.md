@@ -46,7 +46,7 @@ The [rehearsal](FORWARD_RECOVERY_REHEARSAL.md) can be repeated on a local isolat
 
 ## Backup automation
 
-The [encrypted snapshot utility](ENCRYPTED_LOGICAL_BACKUP.md) provides an opt-in, read-only application export with pinned public-key encryption, TLS verification, row-security failure checks and private POSIX output. Synthetic isolated PostgreSQL encryption, decryption and failure tests passed. A recurring production schedule was not activated because the existing interfaces do not establish a protected runner credential and independent retention destination. The tool does not provide a provider-managed backup or full cluster recovery.
+PR #41 introduced the [protected streaming backup](PROTECTED_DATABASE_RECOVERY.md), which covers a full logical database dump and synthetic isolated restore. It uses a pinned container and recipient, verified TLS and restricted output custody. No recurring production schedule was activated because an authorized credential and independent retention destination have not been established. The earlier application snapshot remains a separate recovery artifact.
 
 ## Remaining blockers
 
