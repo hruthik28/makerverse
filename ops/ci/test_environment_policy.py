@@ -28,6 +28,11 @@ from test_render_deploy import RenderDeployTests
 from test_render_transition import TransitionTests
 from test_forward_recovery import ForwardRecoveryTests
 
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "recovery"))
+from test_encrypted_snapshot import SnapshotTests
+
 
 if __name__ == "__main__":
     unittest.main()

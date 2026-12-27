@@ -40,6 +40,12 @@ class SnapshotTests(unittest.TestCase):
             self.assertEqual(snapshot.public_key(key, digest), key.read_bytes())
             with self.assertRaises(ValueError):
                 snapshot.public_key(key, "0" * 64)
+
+    @unittest.skipUnless(os.name == "posix", "private directory mode requires POSIX")
+    def test_private_output(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            digest = "a" * 64
             digest_out = snapshot.save(root, b"encrypted" * 20, digest)
             files = list(root.glob("*.pgp"))
             self.assertEqual(len(files), 1)
@@ -49,6 +55,20 @@ class SnapshotTests(unittest.TestCase):
             self.assertEqual(manifest["ciphertextSha256"], digest_out)
         with self.assertRaises(ValueError):
             snapshot.save(Path(__file__).resolve().parent, b"encrypted", "0" * 64)
+
+    def test_non_posix_runner_is_rejected(self):
+        directory = Path(__file__).resolve().parent
+        with patch.object(snapshot.os, "name", "nt"):
+            with self.assertRaisesRegex(ValueError, "POSIX"):
+                snapshot.private_directory(directory)
+
+    @unittest.skipUnless(os.name == "posix", "POSIX permissions required")
+    def test_shared_output_directory_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            directory.chmod(0o755)
+            with self.assertRaisesRegex(ValueError, "private"):
+                snapshot.private_directory(directory)
 
     def test_failed_psql_does_not_disclose_errors(self):
         with tempfile.NamedTemporaryFile() as ca:

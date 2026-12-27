@@ -105,15 +105,18 @@ def export(key, env):
 
 
 def private_directory(directory):
+    # Windows mode bits do not establish a restrictive ACL. Refuse execution
+    # until an ACL-aware implementation has been independently verified.
+    if os.name != "posix":
+        raise ValueError("A POSIX runner with private directory permissions is required")
     directory = directory.resolve(strict=True)
     root = Path(__file__).resolve().parents[2]
     repository_roots = [root] + [p for p in root.parents if (p / ".git").exists()]
     if not directory.is_dir() or any(directory.is_relative_to(p) for p in repository_roots):
         raise ValueError("Use a private directory outside the repository")
-    if os.name == "posix":
-        stat = directory.stat()
-        if stat.st_uid != os.getuid() or stat.st_mode & 0o077:
-            raise ValueError("Output directory must be private to the current user")
+    stat = directory.stat()
+    if stat.st_uid != os.getuid() or stat.st_mode & 0o077:
+        raise ValueError("Output directory must be private to the current user")
     return directory
 
 

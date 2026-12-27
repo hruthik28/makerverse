@@ -19,8 +19,9 @@ Never reset a live cursor sequence from an export.
 
 ## Unattended invocation
 
-Use an existing authorized runner with Python, `psql`, a trusted CA file, and a
-private output directory outside the repository. Supply libpq settings through
+Use an existing authorized POSIX runner with Python, `psql`, a trusted CA file,
+and a private output directory outside the repository. Windows execution is
+refused because mode bits do not verify Windows ACLs. Supply libpq settings through
 the runner's existing secret mechanism. Required settings are `PGHOST`,
 `PGDATABASE`, `PGUSER`, `PGSSLMODE=verify-full`, `PGSSLROOTCERT`, and either
 `PGPASSWORD` or `PGPASSFILE`. The host must be the designated project's direct
@@ -39,8 +40,7 @@ python ops/recovery/encrypted_snapshot.py --public-key <public-key-file> --publi
 
 The output consists of a timestamped OpenPGP ciphertext and a JSON manifest
 with the ciphertext and recipient-key checksums. POSIX output directories must
-be owned by the current user with no group or other access. On Windows, apply
-and verify a restrictive directory ACL before running. The manifest is a
+be owned by the current user with no group or other access. The manifest is a
 checksum record, not an independently signed provider attestation. Keep the
 ciphertext and manifest together in authorized protected storage, and verify
 the checksum and authenticated decryption before an isolated restore.
