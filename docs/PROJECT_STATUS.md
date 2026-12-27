@@ -1,5 +1,12 @@
 # MAKERVERSE Project Status
 
+## Protected recovery tooling
+
+The [protected backup procedure](PROTECTED_DATABASE_RECOVERY.md) provides a
+fail-closed encrypted logical export and an isolated synthetic restore test.
+No production connection, backup, restore or deployment is established by
+these local checks. Production remains NO_GO.
+
 ## Provider operations and recovery
 
 The [provider operations evidence](AI_PROVIDER_OPERATIONS.md) records the isolated restore, rollback compatibility failure, guarded Render transition and remaining target gates. Production remains NO_GO. No production deployment or database changes were made.
