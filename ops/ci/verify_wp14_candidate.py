@@ -76,6 +76,12 @@ def verify_release_authorization(reference, commit, digest):
         current_path = renew(ROOT, commit, Path(evidence_directory) / 'index')
         current = parse(current_path.read_bytes())
         evaluated = evaluate(ROOT, registry, current, identity, dt.datetime.now(dt.timezone.utc), trusted)
+        if parse(decode(policy)).get('schemaVersion') == 2:
+            from governance_v2 import project
+            from evaluate import registry_identity
+            projected = project(dict(gates=evaluated, registrySha256=registry_identity(registry),
+                                     sourceIdentity=identity, release='BLOCKED'))
+            evaluated = projected['gates']
         return verify(reference, commit, digest, service, decode(policy), pin, decode(evidence),
                       identity, registry, evaluated)
 

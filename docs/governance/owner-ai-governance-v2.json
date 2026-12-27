@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "policyId": "makerverse-owner-ai-governance-v2",
+  "recordedAtUtc": "2026-12-27T18:05:53.455193+00:00",
+  "source": "Explicit owner decision supplied in the Codex conversation for this change",
+  "decisionTimeUtc": null,
+  "authority": "Project owner (sole accountable human authority)",
+  "authorityIdentity": null,
+  "cryptographicSignature": null,
+  "delegation": "AI may execute engineering, testing, verification, governance implementation and release preparation. Ordinary project decisions and implementation approvals are delegated.",
+  "scope": "Book and Brick solo release",
+  "sharedExclusion": [
+    "shared-assistance",
+    "shared-assistance-implementation",
+    "shared-workflow",
+    "shared-workflow-implementation"
+  ],
+  "registrySha256": "efe5febdf16b933a5e3a9c89a9b5329dac02433d692155e557ed889dda957d99",
+  "historicalPaper": "Original hash and custody remain unchanged. No recovery or rebaseline is asserted.",
+  "release": "Operational authorization remains separate. Provider protections, signed evidence, target checks and migration verification remain enforced.",
+  "aiEvidence": "Record actual commands, source identity, timestamps, result and artifact hashes. AI execution records are local evidence, not owner signatures or target evidence."
+}
