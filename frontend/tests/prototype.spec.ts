@@ -190,9 +190,11 @@ test('tablet and small-screen workspace retain a readable canvas and reachable i
 test('keyboard focus is visible and key text/control colors meet 4.5:1 contrast', async ({ page }) => {
   await mockHealthForFrontendOnlyTest(page);
   await page.goto('/');
-  await page.keyboard.press('Tab');
   const skipLink = page.getByRole('link', { name: 'Skip to main content' });
+  await expect(skipLink).toHaveCSS('clip-path', 'inset(50%)');
+  await page.keyboard.press('Tab');
   await expect(skipLink).toBeFocused();
+  await expect(skipLink).toHaveCSS('clip-path', 'none');
   await expect(skipLink).toBeVisible();
   await page.keyboard.press('Enter');
   const main = page.locator('#main-content');

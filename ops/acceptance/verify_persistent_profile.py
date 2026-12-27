@@ -138,6 +138,8 @@ try {
   await page.goto(origin+'/#/brick-calculation');
   await page.getByRole('button',{name:'Start empty design'}).click();
   await page.getByRole('button',{name:'Add placement'}).click();
+  const addBox=await page.getByRole('button',{name:'Add placement'}).boundingBox();
+  assert.ok(addBox && addBox.height <= 48, 'Add placement must retain a compact height');
   await page.getByRole('button',{name:'Calculate Brick design'}).click();
   await page.getByRole('button',{name:'Save as Brick project'}).click();
   await page.getByText(/Saved project .* revision 1/).waitFor();
