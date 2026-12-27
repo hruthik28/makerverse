@@ -1,4 +1,5 @@
 import importlib
+import hashlib
 import unittest
 from unittest.mock import patch
 from contextlib import redirect_stdout
@@ -106,6 +107,85 @@ class TransitionTests(unittest.TestCase):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 transition.plan(self.service(), "srv-example", "own-example", "example/app", image,
                                 "src-example", dict(self.source(image), **change))
+
+    def provisioned_source(self, image):
+        return dict(self.source(image), name="makerverse-" + hashlib.sha256(image.encode()).hexdigest()[:32],
+                    image=dict(ownerId="own-example", imageUrl=image))
+
+    def test_provisions_unlinked_image_without_service_or_plan_changes(self):
+        transition = importlib.import_module("render_transition")
+        image = self.environment()["CANDIDATE_IMAGE"]
+        source = self.provisioned_source(image)
+        with patch.object(transition, "request", side_effect=[[], source, source]) as request:
+            source_id, actual = transition.provision_image_source(
+                "test", self.service(), "srv-example", "own-example", "example/app", image)
+        self.assertEqual((source_id, actual), ("src-example", source))
+        post = request.call_args_list[1].args
+        self.assertEqual(post[:3], ("test", "build-sources", "POST"))
+        self.assertEqual(post[3], dict(ownerId="own-example", name=source["name"], image=source["image"]))
+        self.assertNotIn("serviceIds", post[3])
+
+    def test_reuses_exact_source_and_rejects_ambiguous_or_shared_source(self):
+        transition = importlib.import_module("render_transition")
+        image = self.environment()["CANDIDATE_IMAGE"]
+        source = self.provisioned_source(image)
+        page = [{"buildSource": source, "cursor": "next"}]
+        with patch.object(transition, "request", side_effect=[page, [], source]) as request:
+            self.assertEqual(transition.provision_image_source(
+                "test", self.service(), "srv-example", "own-example", "example/app", image)[0], "src-example")
+            self.assertTrue(all(len(call.args) == 2 for call in request.call_args_list))
+        for bad_page, fresh in ((page + page, None), (page, dict(source, serviceLinks=[{"id": "srv-other"}])),
+                                (page, dict(source, image={"ownerId": "own-other", "imageUrl": image}))):
+            responses = [bad_page, []] + ([fresh] if fresh else [])
+            with self.subTest(fresh=fresh), patch.object(transition, "request", side_effect=responses) as request:
+                with self.assertRaises(ValueError):
+                    transition.provision_image_source("test", self.service(), "srv-example", "own-example",
+                                                     "example/app", image)
+                self.assertTrue(all(len(call.args) == 2 for call in request.call_args_list))
+
+    def test_provision_requires_authorization_and_unchanged_live_deployment(self):
+        transition = importlib.import_module("render_transition")
+        env = self.environment()
+        env.pop("MAKERVERSE_RENDER_IMAGE_BUILD_SOURCE_ID")
+        env["MAKERVERSE_RENDER_PROVISION_IMAGE_SOURCE"] = "true"
+        live = [{"deploy": {"id": "dep-other", "status": "live", "commit": {"id": "c" * 40}}}]
+        with patch.dict("os.environ", env, clear=True), patch(
+                "verify_wp14_candidate.verify_release_authorization", side_effect=ValueError), patch.object(
+                transition, "request") as request:
+            with self.assertRaises(SystemExit):
+                transition.main()
+            request.assert_not_called()
+        with patch.dict("os.environ", env, clear=True), patch(
+                "verify_wp14_candidate.verify_release_authorization"), patch.object(
+                transition, "request", side_effect=[self.service(), live]) as request:
+            with self.assertRaises(SystemExit):
+                transition.main()
+            self.assertTrue(all(len(call.args) == 2 for call in request.call_args_list))
+
+    def test_provision_then_rechecks_live_before_configuration_patch(self):
+        transition = importlib.import_module("render_transition")
+        env = self.environment()
+        env.pop("MAKERVERSE_RENDER_IMAGE_BUILD_SOURCE_ID")
+        env["MAKERVERSE_RENDER_PROVISION_IMAGE_SOURCE"] = "true"
+        source = self.provisioned_source(env["CANDIDATE_IMAGE"])
+        live = [{"deploy": {"id": "dep-example", "status": "live", "commit": {"id": "c" * 40}}}]
+        changed = [{"deploy": {"id": "dep-new", "status": "live", "commit": {"id": "d" * 40}}}]
+        with patch.dict("os.environ", env, clear=True), patch(
+                "verify_wp14_candidate.verify_release_authorization"), patch.object(
+                transition, "request", side_effect=[self.service(), live, [], source, source, changed]) as request:
+            with self.assertRaises(SystemExit):
+                transition.main()
+            self.assertEqual([c.args[2] for c in request.call_args_list if len(c.args) > 2], ["POST"])
+
+    def test_provision_rejects_conflicting_existing_source_id(self):
+        transition = importlib.import_module("render_transition")
+        env = dict(self.environment(), MAKERVERSE_RENDER_PROVISION_IMAGE_SOURCE="true")
+        with patch.dict("os.environ", env, clear=True), patch(
+                "verify_wp14_candidate.verify_release_authorization"), patch.object(
+                transition, "request", return_value=self.service()) as request:
+            with self.assertRaises(SystemExit):
+                transition.main()
+            self.assertEqual(request.call_count, 1)
 
 
 if __name__ == "__main__":
