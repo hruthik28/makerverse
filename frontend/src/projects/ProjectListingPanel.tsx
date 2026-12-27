@@ -171,7 +171,7 @@ export default function ProjectListingPanel() {
             <time className="project-date" dateTime={project.updatedAt}>{displayDate(project.updatedAt)}</time>
             <span className="project-version">{project.currentVersion === 0 ? 'Not started' : `Revision ${project.currentVersion}`}</span>
             {__MAKERVERSE_PERSISTENT_ACCEPTANCE_UI__ && project.currentVersion > 0 && project.studio !== 'PAPER' &&
-              <a className="button button--secondary" href={`#/${project.studio.toLowerCase()}-calculation?projectId=${project.id}&revision=${project.currentVersion}`}>Open studio</a>}
+              <a className="button button--secondary project-open-studio" href={`#/${project.studio.toLowerCase()}-calculation?projectId=${project.id}&revision=${project.currentVersion}`}>Open studio</a>}
           </li>;
         })}
       </ul>

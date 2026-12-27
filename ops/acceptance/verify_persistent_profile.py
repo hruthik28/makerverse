@@ -148,6 +148,15 @@ try {
   const {id,brick}=JSON.parse(process.env.SMOKE_PROJECT);
   await page.goto(origin+'/#/projects');
   await page.locator('[data-project-id="'+id+'"]').waitFor();
+  const openStudio = page.getByRole('link',{name:'Open studio'}).first();
+  const openBox = await openStudio.boundingBox();
+  assert.ok(openBox && openBox.width >= 90 && openBox.height <= 48, 'Open studio must fit on one line');
+  const desktopViewport = page.viewportSize();
+  await page.setViewportSize({width:390,height:844});
+  const mobileBox = await openStudio.boundingBox();
+  assert.ok(mobileBox && mobileBox.width >= 90 && mobileBox.height >= 44, 'Mobile studio action must remain readable');
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, 'Project list must reflow');
+  await page.setViewportSize(desktopViewport);
   await screenshot('project-list');
   await page.locator('[data-project-id="'+id+'"]').getByRole('link',{name:'Open studio'}).click();
   await page.getByRole('button',{name:'Reopen Book'}).click();
