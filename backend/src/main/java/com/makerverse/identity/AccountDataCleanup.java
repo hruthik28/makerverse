@@ -3,10 +3,12 @@ package com.makerverse.identity;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
+import org.springframework.context.annotation.Profile;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
 
 /** Bounded cleanup for expired pending accounts and terminal mail envelopes. */
 @Component
+@Profile("!forward-recovery")
 @ConditionalOnWebApplication(type = ConditionalOnWebApplication.Type.SERVLET)
 public final class AccountDataCleanup {
     private record RetentionBatch(int sessions, int preAuthSessions, int verificationTokens, int resetTokens) { }

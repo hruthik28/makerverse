@@ -19,3 +19,24 @@ The verifier cannot establish provider registry availability, the truth of a rec
 ## Scope and constraints
 
 The Render service remains the designated Git-backed Docker service. The protected transition adapter has not been exercised on that service. Runtime database role and client-to-pooler TLS require evidence from the actual application connection. No production mutation or transition is performed by the verifier. The existing encrypted application export excludes provider-managed schemas and configuration.
+
+## Read-only forward-recovery mode
+
+A separately verified image can run with `production,production-studios,forward-recovery`
+as its active profiles, `MAKERVERSE_RECOVERY_READ_ONLY=true`, and
+`MAKERVERSE_RECOVERY_READ_ONLY_ACK=read-only-forward-recovery`. The startup
+guard rejects mismatched profiles, flags and acknowledgement. All existing
+production database, TLS, origin and security checks still apply.
+
+The HTTP filter admits only enumerated reads, authenticated Book/Brick export,
+login and logout. Other operations fail closed with HTTP 503 after the normal
+security checks. Scheduled account cleanup, mail dispatch and both project
+retention jobs are disabled. This is business-domain read-only mode. Session,
+CSRF and rate-limit operations still write security state. Database credentials
+are not converted to a read-only database role. Disabling jobs delays retention
+and email processing, which must be monitored when normal service resumes.
+
+Use the mode only for an authorized recovery deployment. Verify authenticated
+reads and exports, rejected mutations, readiness and preserved records. The
+mode cannot repair an unsafe read path or a defective image. Exit through a
+separately authorized deployment after write-path validation.

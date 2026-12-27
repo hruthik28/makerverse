@@ -5,6 +5,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
+import org.springframework.context.annotation.Profile;
 
 import java.util.UUID;
 import java.util.logging.Level;
@@ -12,6 +13,7 @@ import java.util.logging.Logger;
 
 /** Daily bounded cleanup; clock authority identifiers are deployment configuration, never generated here. */
 @Component
+@Profile("!forward-recovery")
 @ConditionalOnWebApplication(type = ConditionalOnWebApplication.Type.SERVLET)
 public final class ProjectRevisionRetentionJob {
     private static final Logger LOG = Logger.getLogger(ProjectRevisionRetentionJob.class.getName());
