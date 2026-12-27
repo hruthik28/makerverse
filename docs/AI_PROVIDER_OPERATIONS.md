@@ -29,7 +29,7 @@ FAIL_LOCAL for rollback workflow compatibility. The rebuilt previous source star
 
 ## Evidence and gate evaluation
 
-The existing main baseline was `067db107ef0fa3e28ccdeb262980bbf9e8049b9b`. PR #37 was merged after the specified historical commit. The six hosted main workflows passed. Authenticated hosted artifacts and focused checks were used to reevaluate the 43-gate, 60-edge graph. Twenty historical source-identity failures were stale bindings and were checked individually through the retained-reference audit. The baseline supplemental evaluation yielded 21 PASS_LOCAL, 10 BLOCKED_EXTERNAL_EVIDENCE, 3 BLOCKED_OWNER_DECISION, 4 NOT_AUTHORIZED, 4 NOT_SATISFIED and 1 NOT_APPLICABLE. No local result is promoted to PASS_TARGET. The evaluator retains the original graph and scoped policy rules.
+The initial main baseline was `067db107ef0fa3e28ccdeb262980bbf9e8049b9b`. PR #37 was merged after the specified historical commit. The six hosted main workflows passed. Authenticated hosted artifacts and focused checks were used to reevaluate the 43-gate, 60-edge graph. Twenty historical source-identity failures were stale bindings and were checked individually through the retained-reference audit. The baseline supplemental evaluation yielded 21 PASS_LOCAL, 10 BLOCKED_EXTERNAL_EVIDENCE, 3 BLOCKED_OWNER_DECISION, 4 NOT_AUTHORIZED, 4 NOT_SATISFIED and 1 NOT_APPLICABLE. No local result is promoted to PASS_TARGET. The evaluator retains the original graph and scoped policy rules.
 
 The GitHub environments endpoint returned no configured environments. Protected production and candidate-publish environments and independently trusted scoped signatures were unavailable. No signature, approval or provider receipt was fabricated. The protected transition remains disabled unless explicitly configured and authorized.
 
@@ -38,3 +38,5 @@ The GitHub environments endpoint returned no configured environments. Protected 
 PASS_TARGET for the existing HTTPS application and health endpoints after startup. Browser observations included keyboard focus visibility and a 390px layout without horizontal overflow. These observations apply to the existing deployment only. PASS_LOCAL for the production-studios browser suite and screenshots against a disposable TLS PostgreSQL instance. Local screenshots do not establish build-bound owner visual acceptance or physical assistive-technology testing.
 
 Actual Render connection identity and client TLS, SMTP delivery, alert delivery, target capacity measurements, trusted ingress and build-bound acceptance remain unproven. No throughput threshold was inferred from local measurements. Production remains NO_GO.
+
+PR #38 advanced main to `869a148ee833ee466abbbc09ba7d3f1417ebabdb` during this campaign. It added authenticated current-main evidence renewal. The PR branch includes that update. Final evaluation must bind to the merged main commit.

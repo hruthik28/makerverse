@@ -1,17 +1,15 @@
 # MAKERVERSE Project Status
 
-<<<<<<< HEAD
 ## Provider operations and recovery
 
 The [provider operations evidence](AI_PROVIDER_OPERATIONS.md) records the isolated restore, rollback compatibility failure, guarded Render transition and remaining target gates. Production remains NO_GO. No production deployment or database changes were made.
-=======
+
 ## Current-main release evidence renewal
 
 The protected release verifier can renew eligible local records from
 authenticated current-main hosted CI and dependency review. It preserves
 non-local records and original evaluator rules. Production remains NO_GO
 until the independent target and authorization requirements pass.
->>>>>>> origin/main
 
 ## Production recovery closure
 
