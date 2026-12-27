@@ -198,7 +198,7 @@ function App() {
 
       <div className={`prototype-note ${activePage ? 'prototype-note--wide' : ''}`} role="note">
         <span className="prototype-note-mark" aria-hidden="true">i</span>
-        {__MAKERVERSE_PERSISTENT_ACCEPTANCE_UI__ ? 'Persistent acceptance environment. Paper and shared capabilities are disabled.' : route.screen === 'brick-revision-history' || route.screen === 'brick-revision-view'
+        {__MAKERVERSE_PRODUCTION_STUDIOS_UI__ ? 'Paper and shared capabilities are disabled.' : __MAKERVERSE_PERSISTENT_ACCEPTANCE_UI__ ? 'Persistent acceptance environment. Paper and shared capabilities are disabled.' : route.screen === 'brick-revision-history' || route.screen === 'brick-revision-view'
           ? 'Disposable integration view. Brick revision data is read only.'
           : route.liveListing ? 'Disposable integration view. Manage saved project metadata.'
           : 'Prototype preview. Sample designs are illustrations; changes stay in this browser session.'}

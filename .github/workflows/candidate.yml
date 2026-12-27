@@ -30,7 +30,10 @@ jobs:
         env:
           REPOSITORY: ${{ github.repository }}
           REVISION: ${{ github.sha }}
-        run: docker build --platform linux/amd64 --label "org.opencontainers.image.revision=$REVISION" -t "ghcr.io/${REPOSITORY,,}:$REVISION" .
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$REVISION"
+          docker build --platform linux/amd64 --build-arg MAKERVERSE_PRODUCTION_STUDIOS_UI=true --label "org.opencontainers.image.revision=$REVISION" -t "ghcr.io/${REPOSITORY,,}:$REVISION" .
       - name: Scan candidate locally
         run: bash ops/ci/scan-image.sh "ghcr.io/${REPOSITORY,,}:$REVISION"
         env:

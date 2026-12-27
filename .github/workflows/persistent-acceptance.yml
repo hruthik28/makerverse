@@ -25,3 +25,5 @@ jobs:
         working-directory: frontend
       - name: Verify persistent acceptance in disposable TLS PostgreSQL
         run: python -B ops/acceptance/verify_persistent_profile.py --github
+      - name: Verify production studios in disposable TLS PostgreSQL
+        run: python -B ops/acceptance/verify_persistent_profile.py --github --production-studios

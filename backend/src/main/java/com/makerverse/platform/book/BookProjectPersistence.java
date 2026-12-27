@@ -21,7 +21,7 @@ import java.util.UUID;
 
 /** Disposable Book revisions with owner isolation and optimistic concurrency. */
 @Repository
-@Profile({"makerverse-disposable-e2e", "persistent-acceptance"})
+@Profile({"makerverse-disposable-e2e", "persistent-acceptance", "production-studios"})
 @ConditionalOnProperty(name = "makerverse.book.persistence.enabled", havingValue = "true")
 public class BookProjectPersistence {
     private static final String DERIVATION = "BOOK-DIGITAL-1";

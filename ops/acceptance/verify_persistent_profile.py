@@ -21,8 +21,13 @@ parser = argparse.ArgumentParser()
 mode = parser.add_mutually_exclusive_group(required=True)
 mode.add_argument("--local-desktop", action="store_true")
 mode.add_argument("--github", action="store_true")
+parser.add_argument("--production-studios", action="store_true", help="exercise production studio profile against disposable resources")
 parser.add_argument("--screenshots", action="store_true", help="retain local synthetic browser screenshots")
 args = parser.parse_args()
+database = "makerverse_production" if args.production_studios else "makerverse_acceptance"
+login = "makerverse_production_app" if args.production_studios else "makerverse_acceptance_app"
+profile = "production,production-studios" if args.production_studios else "persistent-acceptance"
+validator = "Production studios configuration" if args.production_studios else "Persistent acceptance configuration"
 if args.github and (os.environ.get("GITHUB_ACTIONS") != "true"
                     or os.environ.get("RUNNER_ENVIRONMENT") != "github-hosted"):
     raise SystemExit("A GitHub-hosted runner is required.")
@@ -48,7 +53,7 @@ def docker(*args, data=None, check=True):
 
 def sql(text):
     return docker("exec", "-i", db, "psql", "-X", "-v", "ON_ERROR_STOP=1",
-                  "-U", "postgres", "-d", "makerverse_acceptance", data=text)
+                  "-U", "postgres", "-d", database, data=text)
 
 
 class Proxy(http.server.BaseHTTPRequestHandler):
@@ -80,7 +85,7 @@ import { chromium } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.SMOKE_PROXY_PORT ? {args:['--host-resolver-rules=MAP studio.example.test:443 127.0.0.1:'+process.env.SMOKE_PROXY_PORT]} : {});
 const origin = process.env.SMOKE_ORIGIN;
 const password = process.env.SMOKE_PASSWORD;
 const context = await browser.newContext({ignoreHTTPSErrors:true, acceptDownloads:true});
@@ -110,6 +115,17 @@ try {
   }
  } else if (process.env.SMOKE_STAGE === 'save') {
   await login('owner@example.invalid');
+  if (process.env.SMOKE_PRODUCTION_STUDIOS) {
+   const rejected=await page.evaluate(async () => {
+    const csrf=await (await fetch('/api/v1/auth/csrf')).json();
+    const response=await fetch('/api/v1/project-shells',{method:'POST',headers:{
+     'Content-Type':'application/json','X-CSRF-TOKEN':csrf.csrfToken},
+     body:JSON.stringify({operationId:crypto.randomUUID(),name:'Paper must remain disabled',studio:'PAPER'})});
+    return {status:response.status,body:await response.json()};
+   });
+   assert.equal(rejected.status,400);
+   assert.equal(rejected.body.code,'STUDIO_UNSUPPORTED');
+  }
   await page.goto(origin+'/#/book-calculation');
   await page.getByRole('button',{name:'A5 saddle notebook'}).click();
   await page.getByRole('button',{name:'Calculate Book'}).click();
@@ -187,6 +203,8 @@ try {
 def browser(stage, origin, project=""):
     e = dict(env, SMOKE_STAGE=stage, SMOKE_ORIGIN=origin, SMOKE_PROJECT=project,
              SMOKE_PASSWORD=secrets_password)
+    if args.production_studios:
+        e["SMOKE_PRODUCTION_STUDIOS"] = "true"
     if screenshot_dir:
         e["SMOKE_SCREENSHOT_DIR"] = str(screenshot_dir)
     p = subprocess.run(["node", "--input-type=module", "-e", browser_script], cwd=ROOT / "frontend",
@@ -227,7 +245,7 @@ try:
             or (args.github and not endpoint.startswith("unix:///var/run/docker.sock"))):
         raise RuntimeError("A local Docker engine is required")
     local_engine_verified = True
-    docker("build", "--build-arg", "MAKERVERSE_PERSISTENT_ACCEPTANCE_UI=true",
+    docker("build", "--build-arg", ("MAKERVERSE_PRODUCTION_STUDIOS_UI=true" if args.production_studios else "MAKERVERSE_PERSISTENT_ACCEPTANCE_UI=true"),
            "--tag", IMAGE, str(ROOT))
     for name in ("POSTGRES_PASSWORD", "APP_PASSWORD", "MIGRATION_PASSWORD"):
         env[name] = secrets.token_hex(32)
@@ -240,9 +258,9 @@ try:
                     "-c ssl_cert_file=/tmp/server.crt -c ssl_key_file=/tmp/server.key")
     docker("run", "-d", "--name", db, "--network", network, "--network-alias", "db",
            "--tmpfs", "/var/lib/postgresql/data", "-e", "POSTGRES_PASSWORD", "-e",
-           "POSTGRES_DB=makerverse_acceptance", "--entrypoint", "sh", pg_image, "-c", cert_command)
+           "POSTGRES_DB=" + database, "--entrypoint", "sh", pg_image, "-c", cert_command)
     for _ in range(90):
-        if docker("exec", db, "pg_isready", "-U", "postgres", "-d", "makerverse_acceptance", check=False):
+        if docker("exec", db, "pg_isready", "-U", "postgres", "-d", database, check=False):
             break
         time.sleep(1)
     else:
@@ -252,14 +270,15 @@ try:
         docker("cp", db + ":/tmp/server.crt", str(cert))
         docker("cp", db + ":/tmp/server.key", str(key))
         sql("CREATE ROLE makerverse_app NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION NOBYPASSRLS;\n"
-            "CREATE ROLE makerverse_acceptance_app LOGIN INHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS PASSWORD '"
-            + env["APP_PASSWORD"] + "';\nGRANT makerverse_app TO makerverse_acceptance_app;\n"
+            "CREATE ROLE " + login + " LOGIN INHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS PASSWORD '"
+            + env["APP_PASSWORD"] + "';\nGRANT makerverse_app TO " + login + ";\n"
             "CREATE ROLE makerverse_migrator LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION NOBYPASSRLS PASSWORD '"
             + env["MIGRATION_PASSWORD"] + "';\n")
         grants = "\\set confirm_database makerverse_acceptance\n" + (ROOT / "ops/acceptance/reconcile_persistent_roles.sql").read_text()
+        if args.production_studios: grants = grants.replace("makerverse_acceptance", "makerverse_production")
         sql(grants)
         mount = "type=bind,source=" + str(cert) + ",target=/run/acceptance-ca.crt,readonly"
-        url = "jdbc:postgresql://db:5432/makerverse_acceptance?sslmode=verify-full&sslrootcert=/run/acceptance-ca.crt"
+        url = "jdbc:postgresql://db:5432/" + database + "?sslmode=verify-full&sslrootcert=/run/acceptance-ca.crt"
         env.update(MAKERVERSE_DATABASE_URL=url, MAKERVERSE_DATABASE_USER="makerverse_migrator",
                    MAKERVERSE_DATABASE_PASSWORD=env["MIGRATION_PASSWORD"], SPRING_PROFILES_ACTIVE="")
         common = ["--network", network, "--mount", mount]
@@ -275,11 +294,12 @@ try:
             "SELECT set_config('makerverse.e2e.evidence','local-disposable-profile-test',false);\n"
             + clock_sql[clock_sql.index("DO $provision$"):])
         server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Proxy)
-        origin = "https://localhost:" + str(server.server_port)
+        origin = "https://studio.example.test" if args.production_studios else "https://localhost:" + str(server.server_port)
+        if args.production_studios: env["SMOKE_PROXY_PORT"] = str(server.server_port)
         tls = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
         tls.load_cert_chain(str(cert), str(key))
         server.socket = tls.wrap_socket(server.socket, server_side=True)
-        env.update(SPRING_PROFILES_ACTIVE="persistent-acceptance", MAKERVERSE_DATABASE_USER="makerverse_acceptance_app",
+        env.update(SPRING_PROFILES_ACTIVE=profile, MAKERVERSE_DATABASE_USER=login,
                    MAKERVERSE_DATABASE_PASSWORD=env["APP_PASSWORD"], MAKERVERSE_ACCEPTANCE_DATABASE_NAME="makerverse_acceptance",
                    MAKERVERSE_ACCEPTANCE_DATABASE_HOST="db", MAKERVERSE_ACCEPTANCE_DATABASE_ROLE="makerverse_acceptance_app",
                    MAKERVERSE_ACCEPTANCE_DATABASE_PORT="5432",
@@ -290,6 +310,9 @@ try:
                    MAKERVERSE_EMAIL_OUTBOX_KEY_ID="local-outbox", MAKERVERSE_CURSOR_ACTIVE_KEY_ID="local-cursor",
                    MAKERVERSE_CURSOR_ACTIVE_KEY_CREATED_AT=(datetime.now(timezone.utc) - timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%SZ"),
                    MAKERVERSE_CURSOR_CLOCK_LINEAGE_ID=lineage, MAKERVERSE_CURSOR_CLOCK_AUTHORITY_EPOCH=epoch)
+        if args.production_studios:
+            for suffix_key, value in (("NAME", database), ("HOST", "db"), ("ROLE", login), ("PORT", "5432")):
+                env["MAKERVERSE_PRODUCTION_DATABASE_" + suffix_key] = value
         for name in ("MAKERVERSE_CSRF_KEY", "MAKERVERSE_EMAIL_OUTBOX_KEY", "MAKERVERSE_RATE_LIMIT_HMAC_KEY",
                      "MAKERVERSE_CURSOR_ACTIVE_KEY_BASE64"):
             env[name] = base64.b64encode(secrets.token_bytes(32)).decode()
@@ -305,6 +328,8 @@ try:
                  "MAKERVERSE_CURSOR_ACTIVE_KEY_ID", "MAKERVERSE_CURSOR_ACTIVE_KEY_CREATED_AT",
                  "MAKERVERSE_CURSOR_CLOCK_LINEAGE_ID", "MAKERVERSE_CURSOR_CLOCK_AUTHORITY_EPOCH",
                  "MAKERVERSE_CURSOR_ACTIVE_KEY_BASE64"]
+        if args.production_studios:
+            names = [name.replace("MAKERVERSE_ACCEPTANCE_DATABASE_", "MAKERVERSE_PRODUCTION_DATABASE_") for name in names]
         # A reachable database with the right name must still reject excessive
         # privileges. Exercise both direct and inherited grants on the real server.
         for grant, revoke in [
@@ -318,6 +343,8 @@ try:
              "REVOKE EXECUTE ON FUNCTION public.prune_project_revisions_core(timestamptz,integer,uuid,boolean) FROM makerverse_app;"),
             ("ALTER DATABASE makerverse_acceptance OWNER TO makerverse_acceptance_app;",
              "ALTER DATABASE makerverse_acceptance OWNER TO postgres;")]:
+            grant = grant.replace("makerverse_acceptance", database).replace("makerverse_production_app", login)
+            revoke = revoke.replace("makerverse_acceptance", database).replace("makerverse_production_app", login)
             sql(grant)
             try:
                 rejected = subprocess.run(DOCKER + ["run", "--rm", *common,
@@ -327,7 +354,7 @@ try:
                 if grant.startswith("ALTER DATABASE"):
                     expected.append("database identity or privileges")
                 if (rejected.returncode == 0 or not any(
-                        "Persistent acceptance configuration is invalid: " + reason in rejected.stdout + rejected.stderr
+                        validator + " is invalid: " + reason in rejected.stdout + rejected.stderr
                         for reason in expected)):
                     lines = [line[:500] for line in (rejected.stdout + rejected.stderr).splitlines()
                              if "Caused by:" in line or "Exception encountered" in line]
@@ -387,7 +414,7 @@ try:
                         "scope": "Local disposable TLS PostgreSQL and synthetic accounts; manual approval outstanding"}
             (screenshot_dir / "build.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
             print("Screenshots: " + str(screenshot_dir))
-        print("PASS_LOCAL: TLS database, registration, save/update, restart, reopen, exports and ownership denial")
+        print("PASS_LOCAL: " + profile + " TLS database, registration, save/update, restart, reopen, exports and ownership denial")
 finally:
     if server:
         if serving: server.shutdown()

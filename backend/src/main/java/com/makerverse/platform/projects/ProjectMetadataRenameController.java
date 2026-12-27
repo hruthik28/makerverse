@@ -22,7 +22,7 @@ import java.util.UUID;
 
 /** Disposable-only owner-scoped project metadata rename; creates no studio revision. */
 @RestController
-@Profile({"makerverse-disposable-e2e", "persistent-acceptance"})
+@Profile({"makerverse-disposable-e2e", "persistent-acceptance", "production-studios"})
 @ConditionalOnProperty(name = "makerverse.projects.rename-enabled", havingValue = "true")
 public final class ProjectMetadataRenameController {
     private static final Set<String> FIELDS = Set.of("expectedMetadataVersion", "name");

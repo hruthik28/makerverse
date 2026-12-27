@@ -19,7 +19,7 @@ import java.util.UUID;
 
 /** Local/disposable Brick-only immutable revision-history metadata read. */
 @RestController
-@Profile({"makerverse-disposable-e2e", "persistent-acceptance"})
+@Profile({"makerverse-disposable-e2e", "persistent-acceptance", "production-studios"})
 @ConditionalOnProperty(name = {"makerverse.brick.persistence.enabled", "makerverse.brick.history.enabled"},
         havingValue = "true")
 @RequestMapping("/api/v1/brick/saved-configurations")
