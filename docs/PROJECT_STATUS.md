@@ -1,5 +1,15 @@
 # MAKERVERSE Project Status
 
+## Target acceptance — integrated a093f26
+
+PR #58 passed its checks and was merged. Main `a093f26f9221aa27b7cc5615c6fe715012f07605`
+passed hosted CI and signed image publication. The designated Render service
+still runs `95f65f0`. Production remains **NO_GO**. The
+[target closure report](TARGET_ACCEPTANCE_CLOSURE.md) and
+[43-gate ledger](evidence/target-closure-a093f26/ledger.json) record the
+read-only target observations and local recovery and capacity results.
+No production migration, deployment or release activation was performed.
+
 ## V1 owner-approved scope and verification
 
 Governance version 3 includes Book, Brick, Paper, Shared Assistance and Shared

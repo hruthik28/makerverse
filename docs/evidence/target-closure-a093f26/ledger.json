@@ -1,0 +1,1286 @@
+{
+  "schemaVersion": 1,
+  "evaluatedAt": "2026-12-28T13:00:15.659988+00:00",
+  "decision": "PRODUCTION_NO_GO",
+  "integratedCommit": "a093f26f9221aa27b7cc5615c6fe715012f07605",
+  "sourceIdentity": "source-set-sha256:d737a51287d4e7a0e19aeb19d11698b307321a2e777d934996b6dc2a7673a42e",
+  "image": "ghcr.io/hruthik28/makerverse@sha256:7b6ae1a11bc0136cbb395407e47b5d3ed7eff0dceaabaa1b14a5423b7e8abf12",
+  "candidateRun": "https://github.com/hruthik28/makerverse/actions/runs/52297984489",
+  "mainCI": "https://github.com/hruthik28/makerverse/actions/runs/52297950002",
+  "targetService": "srv-dcnrkh0ae00c73fk19hg",
+  "targetSupabase": "bnxhamosvkvttubtghut",
+  "targetDeployedCommit": "95f65f0bbefb419099b7d079649c5c4e2198ad48",
+  "historicalPaperFingerprint": "3075b2afc8a33a025a6129580f00b79d461bfebf1d2c153e6825dc5d863f65",
+  "evidenceIndex": "docs/evidence/target-closure-a093f26/evidence.json",
+  "evaluation": "docs/evidence/target-closure-a093f26/evaluation.json",
+  "providerObservations": "docs/evidence/target-closure-a093f26/provider-observations.json",
+  "gates": [
+    {
+      "id": "book-binding-cover-and-fit",
+      "owner": "local",
+      "requirement": "Book binding, cover and fit",
+      "criterion": "Separate saddle and pamphlet rules. PASS LOCAL",
+      "dependencies": [],
+      "status": "PASS_LOCAL",
+      "evidenceRequirements": {
+        "tests": [
+          "BookBindingReferenceTest",
+          "BookSheetFitAssessorTest"
+        ],
+        "browserTests": [],
+        "closure": "Run complete regression for Book binding, cover and fit."
+      },
+      "evidence": [
+        "docs/evidence/target-closure-a093f26/ci-regression.json"
+      ],
+      "operation": "Source-bound local or pinned governance evidence verified by the evaluator.",
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "remainingDependency": null
+    },
+    {
+      "id": "book-saved-revision-and-exports",
+      "owner": "local",
+      "requirement": "Book saved revision and exports",
+      "criterion": "Save/reopen and current-head PDF/SVG ZIP. PASS LOCAL",
+      "dependencies": [],
+      "status": "PASS_LOCAL",
+      "evidenceRequirements": {
+        "tests": [
+          "BookPrintExporterTest",
+          "BookExportWorkloadTest",
+          "BookSavedWorkflowPostgresHttpIntegrationTest"
+        ],
+        "browserTests": [
+          "book-calculation.spec.ts"
+        ],
+        "closure": "Run complete regression for Book saved revision and exports."
+      },
+      "evidence": [
+        "docs/evidence/target-closure-a093f26/ci-regression.json"
+      ],
+      "operation": "Source-bound local or pinned governance evidence verified by the evaluator.",
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "remainingDependency": null
+    },
+    {
+      "id": "book-sizes-page-counts-and-signatures",
+      "owner": "local",
+      "requirement": "Book sizes, page counts and signatures",
+      "criterion": "A5/A6/custom and explicit blank slots. PASS LOCAL",
+      "dependencies": [],
+      "status": "PASS_LOCAL",
+      "evidenceRequirements": {
+        "tests": [
+          "BookConfigurationTest",
+          "BookImpositionPlannerTest"
+        ],
+        "browserTests": [],
+        "closure": "Run complete regression for Book sizes, page counts and signatures."
+      },
+      "evidence": [
+        "docs/evidence/target-closure-a093f26/ci-regression.json"
+      ],
+      "operation": "Source-bound local or pinned governance evidence verified by the evaluator.",
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "remainingDependency": null
+    },
+    {
+      "id": "brick-catalogue-placements-and-connection-rules",
+      "owner": "local",
+      "requirement": "Brick catalogue, placements and connection rules",
+      "criterion": "Synthetic catalogue and deterministic validation. PASS LOCAL",
+      "dependencies": [],
+      "status": "PASS_LOCAL",
+      "evidenceRequirements": {
+        "tests": [
+          "BrickDesignAnalyzerTest",
+          "BrickCalculationProjectionTest"
+        ],
+        "browserTests": [],
+        "closure": "Run complete regression for Brick catalogue, placements and connection rules."
+      },
+      "evidence": [
+        "docs/evidence/target-closure-a093f26/ci-regression.json"
+      ],
+      "operation": "Source-bound local or pinned governance evidence verified by the evaluator.",
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "remainingDependency": null
+    },
+    {
+      "id": "brick-inventory-instructions-and-preview",
+      "owner": "local",
+      "requirement": "Brick inventory, instructions and preview",
+      "criterion": "Consistent quantities, stages and digital preview. PASS LOCAL",
+      "dependencies": [],
+      "status": "PASS_LOCAL",
+      "evidenceRequirements": {
+        "tests": [
+          "BrickDesignAnalyzerTest",
+          "BrickCalculationProjectionTest"
+        ],
+        "browserTests": [
+          "brick-calculation.spec.ts"
+        ],
+        "closure": "Run complete regression for Brick inventory, instructions and preview."
+      },
+      "evidence": [
+        "docs/evidence/target-closure-a093f26/ci-regression.json"
+      ],
+      "operation": "Source-bound local or pinned governance evidence verified by the evaluator.",
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "remainingDependency": null
+    },
+    {
+      "id": "brick-saved-identity-history-and-exports",
+      "owner": "local",
+      "requirement": "Brick saved identity, history and exports",
+      "criterion": "Current-head PDF/CSV, historical read-only. PASS LOCAL",
+      "dependencies": [],
+      "status": "PASS_LOCAL",
+      "evidenceRequirements": {
+        "tests": [
+          "BrickRevisionExportServiceTest",
+          "BrickCalculationPostgresHttpIntegrationTest",
+          "BrickRevisionHistoryFeatureFlagTest"
+        ],
+        "browserTests": [
+          "brick-calculation.spec.ts"
+        ],
+        "closure": "Run complete regression for Brick saved identity, history and exports."
+      },
+      "evidence": [
+        "docs/evidence/target-closure-a093f26/ci-regression.json"
+      ],
+      "operation": "Source-bound local or pinned governance evidence verified by the evaluator.",
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "remainingDependency": null
+    },
+    {
+      "id": "clock-target",
+      "owner": "target",
+      "requirement": "Provide approved clock lineage, fencing and restart evidence.",
+      "criterion": "Provide approved clock lineage, fencing and restart evidence.",
+      "dependencies": [],
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "evidenceRequirements": {
+        "tests": [],
+        "browserTests": [],
+        "closure": "Provide approved clock lineage, fencing and restart evidence."
+      },
+      "evidence": [
+        "docs/evidence/target-closure-a093f26/provider-observations.json"
+      ],
+      "operation": "Read primary DB clock and inspected candidate fencing. No target skew or restart test.",
+      "checks": [],
+      "remainingDependency": "Provide approved clock lineage, fencing and restart evidence."
+    },
+    {
+      "id": "cursor-and-key-lifecycle",
+      "owner": "local",
+      "requirement": "Cursor and key lifecycle",
+      "criterion": "PASS LOCAL; OR-05 target custody and clock BLOCKED",
+      "dependencies": [],
+      "status": "PASS_LOCAL",
+      "evidenceRequirements": {
+        "tests": [
+          "CursorTokenCipherTest",
+          "CursorClaimsCodecTest",
+          "ConfiguredCursorKeyProviderTest",
+          "CursorNoncePostgresIntegrationTest",
+          "CursorProjectListingPostgresIntegrationTest"
+        ],
+        "browserTests": [],
+        "closure": "Run complete regression for Cursor and key lifecycle."
+      },
+      "evidence": [
+        "docs/evidence/target-closure-a093f26/ci-regression.json"
+      ],
+      "operation": "Source-bound local or pinned governance evidence verified by the evaluator.",
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "remainingDependency": null
+    },
+    {
+      "id": "cursor-target",
+      "owner": "target",
+      "requirement": "Provide target cursor key custody, rotation, revocation and clock evidence.",
+      "criterion": "Provide target cursor key custody, rotation, revocation and clock evidence.",
+      "dependencies": [],
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "evidenceRequirements": {
+        "tests": [],
+        "browserTests": [],
+        "closure": "Provide target cursor key custody, rotation, revocation and clock evidence."
+      },
+      "evidence": [
+        "docs/evidence/target-closure-a093f26/provider-observations.json"
+      ],
+      "operation": "Inspected direct configuration names and source checks. No target key lifecycle exercise.",
+      "checks": [],
+      "remainingDependency": "Provide target cursor key custody, rotation, revocation and clock evidence."
+    },
+    {
+      "id": "deployment-configuration",
+      "owner": "target",
+      "requirement": "Validate the intended deployment configuration",
+      "criterion": "Provide authorized target configuration, secret-reference, dependency health and proxy evidence.",
+      "dependencies": [
+        {
+          "id": "schema-and-recovery",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "evidenceRequirements": {
+        "tests": [],
+        "browserTests": [],
+        "closure": "Provide authorized target configuration, secret-reference, dependency health and proxy evidence."
+      },
+      "evidence": [
+        "docs/evidence/target-closure-a093f26/provider-observations.json"
+      ],
+      "operation": "Inspected Render service, environment names, live identity and HTTPS health. Candidate is not deployed.",
+      "checks": [],
+      "remainingDependency": "Provide authorized target configuration, secret-reference, dependency health and proxy evidence."
+    },
+    {
+      "id": "evidence-and-release",
+      "owner": "local",
+      "requirement": "Evidence and release",
+      "criterion": "Local integrity PASS; release NOT AUTHORIZED",
+      "dependencies": [],
+      "status": "PASS_LOCAL",
+      "evidenceRequirements": {
+        "tests": [],
+        "browserTests": [],
+        "closure": "Run complete regression for Evidence and release."
+      },
+      "evidence": [
+        "docs/evidence/target-closure-a093f26/run.json",
+        "docs/evidence/target-closure-a093f26/regression.log",
+        "docs/evidence/target-closure-a093f26/focused.json",
+        "docs/evidence/target-closure-a093f26/focused.log"
+      ],
+      "operation": "Source-bound local or pinned governance evidence verified by the evaluator.",
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Complete focused validation inventory verified",
+        "complete local regression corroborated by log"
+      ],
+      "remainingDependency": null
+    },
+    {
+      "id": "legacy-data",
+      "owner": "applicability",
+      "requirement": "External legacy dataset is outside current V1 scope under the recorded owner decision.",
+      "criterion": "External legacy dataset is outside current V1 scope under the recorded owner decision.",
+      "dependencies": [],
+      "status": "NOT_APPLICABLE",
+      "evidenceRequirements": {
+        "tests": [],
+        "browserTests": [],
+        "closure": "External legacy dataset is outside current V1 scope under the recorded owner decision."
+      },
+      "evidence": [
+        "docs/evidence/target-closure-a093f26/provider-observations.json"
+      ],
+      "operation": "Source-bound local or pinned governance evidence verified by the evaluator.",
+      "checks": [],
+      "remainingDependency": null
+    },
+    {
+      "id": "limits-and-load",
+      "owner": "local",
+      "requirement": "Limits and load",
+      "criterion": "Local reproducibility PASS; OD-07 target capacity and limits BLOCKED",
+      "dependencies": [],
+      "status": "PASS_LOCAL",
+      "evidenceRequirements": {
+        "tests": [
+          "BrickExportAllocationEvidenceTest",
+          "RequestPayloadCandidateTest",
+          "BookExportWorkloadTest"
+        ],
+        "browserTests": [],
+        "closure": "Run complete regression for Limits and load."
+      },
+      "evidence": [
+        "docs/evidence/target-closure-a093f26/ci-regression.json"
+      ],
+      "operation": "Source-bound local or pinned governance evidence verified by the evaluator.",
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "remainingDependency": null
+    },
+    {
+      "id": "migration-target",
+      "owner": "target",
+      "requirement": "Verify target migration compatibility",
+      "criterion": "Provide isolated target migration ordering, compatibility, backup and application verification.",
+      "dependencies": [
+        {
+          "id": "schema-and-recovery",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "evidenceRequirements": {
+        "tests": [],
+        "browserTests": [],
+        "closure": "Provide isolated target migration ordering, compatibility, backup and application verification."
+      },
+      "evidence": [
+        "docs/evidence/target-closure-a093f26/provider-observations.json"
+      ],
+      "operation": "Compared 19 Flyway checksums, catalog signature and function ownership. No production migration.",
+      "checks": [],
+      "remainingDependency": "Provide isolated target migration ordering, compatibility, backup and application verification."
+    },
+    {
+      "id": "od07-owner",
+      "owner": "owner",
+      "requirement": "Derive OD-07 numerical limits from measured target evaluation under owner governance version 2.",
+      "criterion": "Provide target measurements, derived limits and a scoped AI execution attestation.",
+      "dependencies": [
+        {
+          "id": "resource-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        }
+      ],
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "evidenceRequirements": {
+        "tests": [],
+        "browserTests": [],
+        "closure": "Provide target measurements, derived limits and a scoped AI execution attestation."
+      },
+      "evidence": [
+        "docs/evidence/target-closure-a093f26/provider-observations.json"
+      ],
+      "operation": "Disposable 25-user probe passed. No target measurements or approved production limits.",
+      "checks": [],
+      "remainingDependency": "Provide target measurements, derived limits and a scoped AI execution attestation."
+    },
+    {
+      "id": "paper-activation",
+      "owner": "authorization",
+      "requirement": "Verify Paper technical readiness and activate only after security and cursor prerequisites pass.",
+      "criterion": "Verify Paper readiness, security and cursor prerequisites and record activation evidence.",
+      "dependencies": [
+        {
+          "id": "paper-owner",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "cursor-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "security-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "paper-runtime",
+          "status": "NOT_SATISFIED"
+        }
+      ],
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "evidenceRequirements": {
+        "tests": [],
+        "browserTests": [],
+        "closure": "Verify Paper readiness, security and cursor prerequisites and record activation evidence."
+      },
+      "evidence": [
+        "docs/evidence/target-closure-a093f26/provider-observations.json"
+      ],
+      "operation": "Reviewed candidate configuration and live revision. No target activation.",
+      "checks": [],
+      "remainingDependency": "Verify Paper readiness, security and cursor prerequisites and record activation evidence."
+    },
+    {
+      "id": "paper-cuts-folds-labels-and-instructions",
+      "owner": "local",
+      "requirement": "Paper cuts, folds, labels and instructions",
+      "criterion": "Exact mapping to net. PASS LOCAL private",
+      "dependencies": [],
+      "status": "PASS_LOCAL",
+      "evidenceRequirements": {
+        "tests": [
+          "PaperNetMarkingsTest",
+          "PaperAssemblyInstructionsTest"
+        ],
+        "browserTests": [],
+        "closure": "Run complete regression for Paper cuts, folds, labels and instructions."
+      },
+      "evidence": [
+        "docs/evidence/target-closure-a093f26/ci-regression.json"
+      ],
+      "operation": "Source-bound local or pinned governance evidence verified by the evaluator.",
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "remainingDependency": null
+    },
+    {
+      "id": "paper-four-families-dimensions-and-topology",
+      "owner": "local",
+      "requirement": "Paper four families, dimensions and topology",
+      "criterion": "Deterministic valid geometry and rejected invalid nets. PASS LOCAL private",
+      "dependencies": [],
+      "status": "PASS_LOCAL",
+      "evidenceRequirements": {
+        "tests": [
+          "PaperSolidGeneratorTest",
+          "PaperNetGeneratorTest"
+        ],
+        "browserTests": [],
+        "closure": "Run complete regression for Paper four families, dimensions and topology."
+      },
+      "evidence": [
+        "docs/evidence/target-closure-a093f26/ci-regression.json"
+      ],
+      "operation": "Source-bound local or pinned governance evidence verified by the evaluator.",
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "remainingDependency": null
+    },
+    {
+      "id": "paper-history",
+      "owner": "provenance",
+      "requirement": "Preserve the pinned historical Paper hash and unestablished custody; verify the separately identified baseline.",
+      "criterion": "Verify versioned historical rebaseline without claiming original custody.",
+      "dependencies": [],
+      "status": "PASS_REBASELINED",
+      "evidenceRequirements": {
+        "tests": [],
+        "browserTests": [],
+        "closure": "Verify versioned historical rebaseline without claiming original custody."
+      },
+      "evidence": [
+        "docs/evidence/target-closure-a093f26/provider-observations.json"
+      ],
+      "operation": "Source-bound local or pinned governance evidence verified by the evaluator.",
+      "checks": [
+        "Original historical custody not established; new baseline verified under governance version 2"
+      ],
+      "remainingDependency": null
+    },
+    {
+      "id": "paper-owner",
+      "owner": "owner",
+      "requirement": "Record the OD-PAPER-05 technical readiness disposition under owner governance version 2.",
+      "criterion": "Verify all Paper prerequisites and record a scoped AI execution attestation.",
+      "dependencies": [
+        {
+          "id": "paper-four-families-dimensions-and-topology",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-cuts-folds-labels-and-instructions",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-sheet-fit-and-estimates",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-pdf-and-svg-zip",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-save-and-canonical-identity",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-persistence-and-security",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "evidenceRequirements": {
+        "tests": [],
+        "browserTests": [],
+        "closure": "Verify all Paper prerequisites and record a scoped AI execution attestation."
+      },
+      "evidence": [
+        "docs/evidence/target-closure-a093f26/provider-observations.json"
+      ],
+      "operation": "Local Paper calculation/export/browser checks passed. No candidate target review.",
+      "checks": [],
+      "remainingDependency": "Verify all Paper prerequisites and record a scoped AI execution attestation."
+    },
+    {
+      "id": "paper-pdf-and-svg-zip",
+      "owner": "local",
+      "requirement": "Paper PDF and SVG ZIP",
+      "criterion": "Deterministic single-sheet output. PASS LOCAL private; runtime export NOT AUTHORIZED",
+      "dependencies": [],
+      "status": "PASS_LOCAL",
+      "evidenceRequirements": {
+        "tests": [
+          "PaperPdfExportTest",
+          "PaperSvgZipExportTest"
+        ],
+        "browserTests": [],
+        "closure": "Run complete regression for Paper PDF and SVG ZIP."
+      },
+      "evidence": [
+        "docs/evidence/target-closure-a093f26/ci-regression.json"
+      ],
+      "operation": "Source-bound local or pinned governance evidence verified by the evaluator.",
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "remainingDependency": null
+    },
+    {
+      "id": "paper-persistence-and-security",
+      "owner": "local",
+      "requirement": "Paper persistence and security",
+      "criterion": "Atomic private writes and disposable HTTP. OD-PAPER-05 NOT SATISFIED; general activation gated",
+      "dependencies": [],
+      "status": "PASS_LOCAL",
+      "evidenceRequirements": {
+        "tests": [
+          "PaperProjectPersistencePostgresIntegrationTest",
+          "PaperProjectHttpPostgresIntegrationTest",
+          "PaperProjectControllerFeatureFlagTest"
+        ],
+        "browserTests": [],
+        "closure": "Run complete regression for Paper persistence and security."
+      },
+      "evidence": [
+        "docs/evidence/target-closure-a093f26/ci-regression.json"
+      ],
+      "operation": "Source-bound local or pinned governance evidence verified by the evaluator.",
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "remainingDependency": null
+    },
+    {
+      "id": "paper-runtime",
+      "owner": "local",
+      "requirement": "Implement and verify the included Paper runtime.",
+      "criterion": "Verify source-bound Paper UI, API, persistence and real export acceptance.",
+      "dependencies": [
+        {
+          "id": "paper-owner",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "cursor-and-key-lifecycle",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "password-csrf-and-authorization",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "status": "NOT_SATISFIED",
+      "evidenceRequirements": {
+        "tests": [
+          "PaperCalculationServiceTest",
+          "PaperMultiCopyExportTest",
+          "PaperProjectHttpPostgresIntegrationTest"
+        ],
+        "browserTests": [
+          "paper-calculation.spec.ts"
+        ],
+        "closure": "Verify source-bound Paper UI, API, persistence and real export acceptance."
+      },
+      "evidence": [
+        "docs/evidence/target-closure-a093f26/ci-regression.json"
+      ],
+      "operation": "Candidate local regression passed. Target prerequisites remain blocked.",
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified",
+        "Required dependencies remain unsatisfied"
+      ],
+      "remainingDependency": "Verify source-bound Paper UI, API, persistence and real export acceptance."
+    },
+    {
+      "id": "paper-save-and-canonical-identity",
+      "owner": "local",
+      "requirement": "Paper save and canonical identity",
+      "criterion": "Protected canonical vectors and exact input contract. PASS LOCAL",
+      "dependencies": [],
+      "status": "PASS_LOCAL",
+      "evidenceRequirements": {
+        "tests": [
+          "PaperSaveContractTest",
+          "PaperCanonicalizerTest",
+          "PaperRawInputFingerprintTest"
+        ],
+        "browserTests": [],
+        "closure": "Run complete regression for Paper save and canonical identity."
+      },
+      "evidence": [
+        "docs/evidence/target-closure-a093f26/ci-regression.json"
+      ],
+      "operation": "Source-bound local or pinned governance evidence verified by the evaluator.",
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "remainingDependency": null
+    },
+    {
+      "id": "paper-sheet-fit-and-estimates",
+      "owner": "local",
+      "requirement": "Paper sheet fit and estimates",
+      "criterion": "Distinguish invalid from valid nonfit. PASS LOCAL private",
+      "dependencies": [],
+      "status": "PASS_LOCAL",
+      "evidenceRequirements": {
+        "tests": [
+          "PaperSheetLayoutTest",
+          "PaperNetMeasurementsTest",
+          "PaperDesignDerivationTest"
+        ],
+        "browserTests": [],
+        "closure": "Run complete regression for Paper sheet fit and estimates."
+      },
+      "evidence": [
+        "docs/evidence/target-closure-a093f26/ci-regression.json"
+      ],
+      "operation": "Source-bound local or pinned governance evidence verified by the evaluator.",
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "remainingDependency": null
+    },
+    {
+      "id": "password-csrf-and-authorization",
+      "owner": "local",
+      "requirement": "Password, CSRF and authorization",
+      "criterion": "Enforced boundaries. PASS LOCAL",
+      "dependencies": [],
+      "status": "PASS_LOCAL",
+      "evidenceRequirements": {
+        "tests": [
+          "Argon2PasswordHasherTest",
+          "PasswordPolicyTest",
+          "CsrfHttpFlowTest",
+          "SecurityBoundaryTest",
+          "SameOriginPolicyTest"
+        ],
+        "browserTests": [],
+        "closure": "Run complete regression for Password, CSRF and authorization."
+      },
+      "evidence": [
+        "docs/evidence/target-closure-a093f26/ci-regression.json"
+      ],
+      "operation": "Source-bound local or pinned governance evidence verified by the evaluator.",
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "remainingDependency": null
+    },
+    {
+      "id": "project-revisions-and-recovery",
+      "owner": "local",
+      "requirement": "Project revisions and recovery",
+      "criterion": "Private mutation contract PASS LOCAL. Shared browser recovery/deletion NOT AUTHORIZED",
+      "dependencies": [],
+      "status": "PASS_LOCAL",
+      "evidenceRequirements": {
+        "tests": [
+          "PaperProjectPersistencePostgresIntegrationTest",
+          "ProjectReceiptRetentionJobTest",
+          "DatabaseClockWatermarkPostgresIntegrationTest"
+        ],
+        "browserTests": [],
+        "closure": "Run complete regression for Project revisions and recovery."
+      },
+      "evidence": [
+        "docs/evidence/target-closure-a093f26/ci-regression.json"
+      ],
+      "operation": "Source-bound local or pinned governance evidence verified by the evaluator.",
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "remainingDependency": null
+    },
+    {
+      "id": "proxy-target",
+      "owner": "target",
+      "requirement": "Provide deployed proxy peers, header overwrite, direct access and request-path evidence.",
+      "criterion": "Provide deployed proxy peers, header overwrite, direct access and request-path evidence.",
+      "dependencies": [],
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "evidenceRequirements": {
+        "tests": [],
+        "browserTests": [],
+        "closure": "Provide deployed proxy peers, header overwrite, direct access and request-path evidence."
+      },
+      "evidence": [
+        "docs/evidence/target-closure-a093f26/provider-observations.json"
+      ],
+      "operation": "Probed HTTPS and inspected source proxy controls. Trusted ingress behavior unverified.",
+      "checks": [],
+      "remainingDependency": "Provide deployed proxy peers, header overwrite, direct access and request-path evidence."
+    },
+    {
+      "id": "proxy-trust-and-secret-redaction",
+      "owner": "local",
+      "requirement": "Proxy trust and secret redaction",
+      "criterion": "PASS LOCAL; OR-08 deployed path and custody BLOCKED",
+      "dependencies": [],
+      "status": "PASS_LOCAL",
+      "evidenceRequirements": {
+        "tests": [
+          "ClientAddressResolverTest",
+          "DeliverySecretCipherTest",
+          "EncryptionKeyRotationPostgresIntegrationTest"
+        ],
+        "browserTests": [],
+        "closure": "Run complete regression for Proxy trust and secret redaction."
+      },
+      "evidence": [
+        "docs/evidence/target-closure-a093f26/ci-regression.json"
+      ],
+      "operation": "Source-bound local or pinned governance evidence verified by the evaluator.",
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "remainingDependency": null
+    },
+    {
+      "id": "recovery-target",
+      "owner": "target",
+      "requirement": "Provide authorized isolated restore, RPO/RTO, monitoring and cleanup evidence.",
+      "criterion": "Provide authorized isolated restore, RPO/RTO, monitoring and cleanup evidence.",
+      "dependencies": [],
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "evidenceRequirements": {
+        "tests": [],
+        "browserTests": [],
+        "closure": "Provide authorized isolated restore, RPO/RTO, monitoring and cleanup evidence."
+      },
+      "evidence": [
+        "docs/evidence/target-closure-a093f26/provider-observations.json"
+      ],
+      "operation": "Synthetic cross-cluster restore and V20/V21 forward migration passed. No production-derived backup.",
+      "checks": [],
+      "remainingDependency": "Provide authorized isolated restore, RPO/RTO, monitoring and cleanup evidence."
+    },
+    {
+      "id": "registration-verification-and-reset",
+      "owner": "local",
+      "requirement": "Registration, verification and reset",
+      "criterion": "Secure lifecycle and owner session. PASS LOCAL",
+      "dependencies": [],
+      "status": "PASS_LOCAL",
+      "evidenceRequirements": {
+        "tests": [
+          "AuthSessionPostgresHttpIntegrationTest",
+          "EmailOutboxMailpitPostgresIntegrationTest",
+          "IdentityRetentionPostgresIntegrationTest"
+        ],
+        "browserTests": [
+          "auth-flow.spec.ts"
+        ],
+        "closure": "Run complete regression for Registration, verification and reset."
+      },
+      "evidence": [
+        "docs/evidence/target-closure-a093f26/ci-regression.json"
+      ],
+      "operation": "Source-bound local or pinned governance evidence verified by the evaluator.",
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "remainingDependency": null
+    },
+    {
+      "id": "release",
+      "owner": "authorization",
+      "requirement": "Obtain an explicit owner production grant bound to the exact commit, image digest and service.",
+      "criterion": "Provide the protected source-bound owner grant and AI execution attestation after all applicable gates pass.",
+      "dependencies": [
+        {
+          "id": "paper-four-families-dimensions-and-topology",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-cuts-folds-labels-and-instructions",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-sheet-fit-and-estimates",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-pdf-and-svg-zip",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-save-and-canonical-identity",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-persistence-and-security",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "book-sizes-page-counts-and-signatures",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "book-binding-cover-and-fit",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "book-saved-revision-and-exports",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "brick-catalogue-placements-and-connection-rules",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "brick-inventory-instructions-and-preview",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "brick-saved-identity-history-and-exports",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "registration-verification-and-reset",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "password-csrf-and-authorization",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "cursor-and-key-lifecycle",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "proxy-trust-and-secret-redaction",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "project-revisions-and-recovery",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "schema-and-recovery",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "responsive-and-accessible-workflows",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "limits-and-load",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "evidence-and-release",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "visual-owner",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "od07-owner",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "cursor-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "proxy-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "security-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "clock-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "recovery-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "paper-activation",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "shared-assistance",
+          "status": "PASS_OWNER_APPROVED"
+        },
+        {
+          "id": "shared-workflow",
+          "status": "PASS_OWNER_APPROVED"
+        },
+        {
+          "id": "paper-history",
+          "status": "PASS_REBASELINED"
+        },
+        {
+          "id": "legacy-data",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "id": "paper-runtime",
+          "status": "NOT_SATISFIED"
+        },
+        {
+          "id": "shared-assistance-implementation",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "shared-workflow-implementation",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "deployment-configuration",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "migration-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "rollback-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "resource-policy-comparison",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        }
+      ],
+      "status": "NOT_AUTHORIZED",
+      "evidenceRequirements": {
+        "tests": [],
+        "browserTests": [],
+        "closure": "Provide the protected source-bound owner grant and AI execution attestation after all applicable gates pass."
+      },
+      "evidence": [
+        "docs/evidence/target-closure-a093f26/provider-observations.json"
+      ],
+      "operation": "Signed image provenance verified. Protected release authorization and target acceptance are missing.",
+      "checks": [],
+      "remainingDependency": "Provide the protected source-bound owner grant and AI execution attestation after all applicable gates pass."
+    },
+    {
+      "id": "resource-policy-comparison",
+      "owner": "resource-policy",
+      "requirement": "Compare authenticated target measurements against formally approved OD-07 limits",
+      "criterion": "Provide authenticated target measurements and approved limits, then verify all measurements against those limits.",
+      "dependencies": [
+        {
+          "id": "resource-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "od07-owner",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        }
+      ],
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "evidenceRequirements": {
+        "tests": [],
+        "browserTests": [],
+        "closure": "Provide authenticated target measurements and approved limits, then verify all measurements against those limits."
+      },
+      "evidence": [
+        "docs/evidence/target-closure-a093f26/provider-observations.json"
+      ],
+      "operation": "Measured disposable resource samples. Target limits and measurements unavailable.",
+      "checks": [],
+      "remainingDependency": "Provide authenticated target measurements and approved limits, then verify all measurements against those limits."
+    },
+    {
+      "id": "resource-target",
+      "owner": "target",
+      "requirement": "Measure realistic workflows at 25 concurrent active users on the authorized acceptance target.",
+      "criterion": "Provide source-bound load, latency, resource, database, recovery and isolation measurements at 25 active users.",
+      "dependencies": [
+        {
+          "id": "limits-and-load",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "evidenceRequirements": {
+        "tests": [],
+        "browserTests": [],
+        "closure": "Provide source-bound load, latency, resource, database, recovery and isolation measurements at 25 active users."
+      },
+      "evidence": [
+        "docs/evidence/target-closure-a093f26/provider-observations.json"
+      ],
+      "operation": "25-user disposable load passed with 1,241 operations. No target workload.",
+      "checks": [],
+      "remainingDependency": "Provide source-bound load, latency, resource, database, recovery and isolation measurements at 25 active users."
+    },
+    {
+      "id": "responsive-and-accessible-workflows",
+      "owner": "local",
+      "requirement": "Responsive and accessible workflows",
+      "criterion": "Automated scoped PASS LOCAL; WP11 owner disposition BLOCKED",
+      "dependencies": [],
+      "status": "PASS_LOCAL",
+      "evidenceRequirements": {
+        "tests": [],
+        "browserTests": [
+          "accessibility.spec.ts",
+          "prototype.spec.ts",
+          "book-calculation.spec.ts",
+          "brick-calculation.spec.ts",
+          "visual-matrix.spec.ts"
+        ],
+        "closure": "Run complete regression for Responsive and accessible workflows."
+      },
+      "evidence": [
+        "docs/evidence/target-closure-a093f26/ci-regression.json"
+      ],
+      "operation": "Source-bound local or pinned governance evidence verified by the evaluator.",
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "remainingDependency": null
+    },
+    {
+      "id": "rollback-target",
+      "owner": "target",
+      "requirement": "Verify target rollback readiness",
+      "criterion": "Provide authorized isolated restore or rollback exercise, irreversible-operation review and recovery objectives.",
+      "dependencies": [
+        {
+          "id": "schema-and-recovery",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "evidenceRequirements": {
+        "tests": [],
+        "browserTests": [],
+        "closure": "Provide authorized isolated restore or rollback exercise, irreversible-operation review and recovery objectives."
+      },
+      "evidence": [
+        "docs/evidence/target-closure-a093f26/provider-observations.json"
+      ],
+      "operation": "Synthetic forward migration rehearsed. No restored production-data rollback rehearsal.",
+      "checks": [],
+      "remainingDependency": "Provide authorized isolated restore or rollback exercise, irreversible-operation review and recovery objectives."
+    },
+    {
+      "id": "schema-and-recovery",
+      "owner": "local",
+      "requirement": "Schema and recovery",
+      "criterion": "Disposable PASS; target recovery objectives BLOCKED",
+      "dependencies": [],
+      "status": "PASS_LOCAL",
+      "evidenceRequirements": {
+        "tests": [
+          "CoreSchemaPostgresIntegrationTest",
+          "PostgresMigrationUpgradeIntegrationTest"
+        ],
+        "browserTests": [],
+        "closure": "Run complete regression for Schema and recovery."
+      },
+      "evidence": [
+        "docs/evidence/target-closure-a093f26/ci-regression.json"
+      ],
+      "operation": "Source-bound local or pinned governance evidence verified by the evaluator.",
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "remainingDependency": null
+    },
+    {
+      "id": "security-target",
+      "owner": "target",
+      "requirement": "Provide target key custody, security behavior and internal findings disposition.",
+      "criterion": "Provide target key custody, security behavior and internal findings disposition.",
+      "dependencies": [],
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "evidenceRequirements": {
+        "tests": [],
+        "browserTests": [],
+        "closure": "Provide target key custody, security behavior and internal findings disposition."
+      },
+      "evidence": [
+        "docs/evidence/target-closure-a093f26/provider-observations.json"
+      ],
+      "operation": "Read-only role and header checks. Runtime identity, target isolation and HSTS remain unverified.",
+      "checks": [],
+      "remainingDependency": "Provide target key custody, security behavior and internal findings disposition."
+    },
+    {
+      "id": "shared-assistance",
+      "owner": "authorization",
+      "requirement": "Apply the owner decision including Shared Assistance in V1.",
+      "criterion": "Verify the pinned version 3 owner scope decision.",
+      "dependencies": [],
+      "status": "PASS_OWNER_APPROVED",
+      "evidenceRequirements": {
+        "tests": [],
+        "browserTests": [],
+        "closure": "Verify the pinned version 3 owner scope decision."
+      },
+      "evidence": [
+        "docs/evidence/target-closure-a093f26/provider-observations.json"
+      ],
+      "operation": "Source-bound local or pinned governance evidence verified by the evaluator.",
+      "checks": [
+        "Included by pinned owner decision MAKERVERSE-AI-GOVERNANCE-3"
+      ],
+      "remainingDependency": null
+    },
+    {
+      "id": "shared-assistance-implementation",
+      "owner": "local",
+      "requirement": "Implement and verify authorized shared assistance.",
+      "criterion": "Verify source-bound implementation, authorization, persistence and browser acceptance for shared-assistance-implementation.",
+      "dependencies": [
+        {
+          "id": "shared-assistance",
+          "status": "PASS_OWNER_APPROVED"
+        }
+      ],
+      "status": "PASS_LOCAL",
+      "evidenceRequirements": {
+        "tests": [
+          "ProjectCollaborationPostgresIntegrationTest",
+          "ProjectCollaborationTransitionTest"
+        ],
+        "browserTests": [
+          "shared-project.spec.ts"
+        ],
+        "closure": "Verify source-bound implementation, authorization, persistence and browser acceptance for shared-assistance-implementation."
+      },
+      "evidence": [
+        "docs/evidence/target-closure-a093f26/ci-regression.json"
+      ],
+      "operation": "Source-bound local or pinned governance evidence verified by the evaluator.",
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "remainingDependency": null
+    },
+    {
+      "id": "shared-workflow",
+      "owner": "authorization",
+      "requirement": "Apply the owner decision including Shared Workflow in V1.",
+      "criterion": "Verify the pinned version 3 owner scope decision.",
+      "dependencies": [],
+      "status": "PASS_OWNER_APPROVED",
+      "evidenceRequirements": {
+        "tests": [],
+        "browserTests": [],
+        "closure": "Verify the pinned version 3 owner scope decision."
+      },
+      "evidence": [
+        "docs/evidence/target-closure-a093f26/provider-observations.json"
+      ],
+      "operation": "Source-bound local or pinned governance evidence verified by the evaluator.",
+      "checks": [
+        "Included by pinned owner decision MAKERVERSE-AI-GOVERNANCE-3"
+      ],
+      "remainingDependency": null
+    },
+    {
+      "id": "shared-workflow-implementation",
+      "owner": "local",
+      "requirement": "Implement and verify authorized shared recovery and deletion.",
+      "criterion": "Verify source-bound implementation, authorization, persistence and browser acceptance for shared-workflow-implementation.",
+      "dependencies": [
+        {
+          "id": "shared-workflow",
+          "status": "PASS_OWNER_APPROVED"
+        }
+      ],
+      "status": "PASS_LOCAL",
+      "evidenceRequirements": {
+        "tests": [
+          "ProjectCollaborationPostgresIntegrationTest",
+          "ProjectCollaborationTransitionTest"
+        ],
+        "browserTests": [
+          "shared-project.spec.ts"
+        ],
+        "closure": "Verify source-bound implementation, authorization, persistence and browser acceptance for shared-workflow-implementation."
+      },
+      "evidence": [
+        "docs/evidence/target-closure-a093f26/ci-regression.json"
+      ],
+      "operation": "Source-bound local or pinned governance evidence verified by the evaluator.",
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "remainingDependency": null
+    },
+    {
+      "id": "visual-owner",
+      "owner": "owner",
+      "requirement": "Record an AI visual disposition against the reviewed build under owner governance version 2.",
+      "criterion": "Provide build-bound capture review and a scoped AI execution attestation.",
+      "dependencies": [
+        {
+          "id": "responsive-and-accessible-workflows",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "evidenceRequirements": {
+        "tests": [],
+        "browserTests": [],
+        "closure": "Provide build-bound capture review and a scoped AI execution attestation."
+      },
+      "evidence": [
+        "docs/evidence/target-closure-a093f26/provider-observations.json"
+      ],
+      "operation": "Local browser and focused checks passed. No exact candidate target screenshot review.",
+      "checks": [],
+      "remainingDependency": "Provide build-bound capture review and a scoped AI execution attestation."
+    }
+  ]
+}
