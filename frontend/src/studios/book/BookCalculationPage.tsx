@@ -218,7 +218,8 @@ export default function BookCalculationPage() {
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url; link.download = `book-${saved.projectId}-r${saved.revisionVersion}.${format === 'PDF' ? 'pdf' : 'zip'}`;
-      link.click(); window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      document.body.appendChild(link); link.click(); link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
       setNotice('Export downloaded.');
     } catch { setError('Export could not be completed. Check that the saved revision is current and fits the sheet.'); }
     finally { setBusy(false); }
