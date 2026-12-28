@@ -90,6 +90,14 @@ test('authenticated Book calculation displays both bindings, validation, fit and
   await expect(page.getByRole('heading', { name: 'Your account' })).toBeVisible();
   await page.getByRole('link', { name: 'Calculate a Book' }).click();
   await expect(page.getByRole('heading', { name: 'Book calculation' })).toBeVisible();
+  await page.getByLabel('Describe your book').fill('A5 saddle notebook');
+  await page.getByRole('button', { name: 'Suggest templates' }).click();
+  await expect(page.getByText('Matched saddle, notebook, a5.')).toBeVisible();
+  await page.getByRole('button', { name: 'Preview A5 saddle notebook' }).last().click();
+  await expect(page.getByText('A5 saddle notebook · version 1')).toBeVisible();
+  await expect(page.getByLabel('Trim width (mm)')).toHaveValue('');
+  await page.getByRole('button', { name: 'Confirm and apply template' }).click();
+  await expect(page.getByLabel('Trim width (mm)')).toHaveValue('148');
   // Exercise the real authenticated form at narrow and tablet widths.
   for (const viewport of [{ width: 390, height: 844 }, { width: 900, height: 900 }]) {
     await page.setViewportSize(viewport);
@@ -224,5 +232,19 @@ test('Book demonstrations save, reopen, recalculate and export both bindings', a
     await expect(page.getByRole('heading', { name: 'Calculation results' })).toBeVisible();
     await page.getByRole('button', { name: 'Save new revision' }).click();
     await expect(page.getByRole('status').filter({ hasText: 'revision 2' })).toBeVisible();
+    await page.getByLabel('Sheet width (mm)').fill('1');
+    await expect(page.getByText('Does not fit this sheet')).toBeVisible();
+    await page.getByRole('button', { name: 'Save new revision' }).click();
+    await expect(page.getByRole('status').filter({ hasText: 'revision 3' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Download PDF' })).toBeDisabled();
+    await expect(page.getByRole('button', { name: 'Download SVG ZIP' })).toBeDisabled();
+    await page.getByLabel('Project ID').fill(id);
+    await page.getByLabel('Revision number').fill('1');
+    await page.getByRole('button', { name: 'Reopen Book' }).click();
+    await expect(page.getByRole('status').filter({ hasText: 'Opened revision 1' })).toBeVisible();
+    await page.getByRole('button', { name: 'Restore this historical revision' }).click();
+    await expect(page.getByText('The existing history will be preserved.', { exact: false })).toBeVisible();
+    await page.getByRole('button', { name: 'Confirm restore' }).click();
+    await expect(page.getByRole('status').filter({ hasText: 'revision 4' })).toBeVisible();
   }
 });

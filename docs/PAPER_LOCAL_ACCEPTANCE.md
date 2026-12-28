@@ -1,5 +1,14 @@
 # Paper local acceptance evidence
 
+## Multi-copy SVG manifest correction — 2026-12-28
+
+The private multi-copy SVG ZIP now includes the same `formatVersion` and `studio`
+identity fields as the single-copy manifest. A regression checks deterministic
+output, all three sheet entries and their manifest references. The focused Paper
+geometry, export, canonicalization and save-contract suite passed 51/51 before
+this change. The SVG export suite passed 4/4 after it. This verifies the pure
+exporter locally. Ordinary Paper runtime activation remains subject to OD-PAPER-05.
+
 ## Paper domain gaps — 2026-12-18
 
 Private PDF/SVG panel labels and single-sheet material estimates are implemented. The sanctioned regression passed 283 backend and 18 Playwright tests. The focused suite passed 37 tests. OD-PAPER-05 remains NOT SATISFIED. See the [completion report](PAPER_COMPLETION_REPORT.md) and [evidence manifest](evidence/paper-domain-gaps-20261218/manifest.json).

@@ -8,6 +8,7 @@ import { listProjects } from '../../api/projectListingClient';
 import type { ProjectSummary } from '../../api/projectListingClient';
 import { savedProjectSelection } from '../../projects/savedProjectSelection';
 import { useProjectWriteAccess } from '../../projects/useProjectWriteAccess';
+import BookTemplateAssistance from '../../assistance/BookTemplateAssistance';
 import './book-calculation.css';
 
 const pageCounts = Array.from({ length: 15 }, (_, index) => String(8 + index * 4));
@@ -50,6 +51,7 @@ export default function BookCalculationPage() {
   const [projectId, setProjectId] = useState(selection?.projectId ?? '');
   const [revision, setRevision] = useState(selection?.revision ?? '1');
   const [notice, setNotice] = useState('');
+  const [confirmRestore, setConfirmRestore] = useState(false);
   const [saveUnknown, setSaveUnknown] = useState(false);
   const pendingSave = useRef<PendingBookSave | null>(null);
   const [projects, setProjects] = useState<ProjectSummary[]>([]);
@@ -127,7 +129,7 @@ export default function BookCalculationPage() {
     requestNumber.current++;
     setInput(demos[format]); setResult(null); setError(''); setFieldErrors({});
     setFormat(format);
-    setSaved(null); setNotice(`${format} demonstration loaded. Calculate to inspect the layout.`);
+    setConfirmRestore(false); setSaved(null); setNotice(`${format} demonstration loaded. Calculate to inspect the layout.`);
     setSavedInputKey(''); setSaveUnknown(false);
     setBusy(false);
   }
@@ -141,9 +143,10 @@ export default function BookCalculationPage() {
       trimHeightMm: value === 'A5' ? '210' : '148' }));
   }
 
-  async function saveProject(retry = false) {
+  async function saveProject(retry = false, restore = false) {
     if (!canWrite) return;
     if (busy || (!retry && (!result || saveUnknown))) return;
+    if (!retry && saved && !saved.current && (!restore || savedInputKey !== JSON.stringify(input))) return;
     const operation = retry ? pendingSave.current : {
       projectId: saved?.projectId ?? null, expectedVersion: saved?.currentVersion ?? 0,
       identity: crypto.randomUUID(), deadline: mutationDeadline(), input,
@@ -157,7 +160,7 @@ export default function BookCalculationPage() {
         : await createSavedBook(operation.input, operation.identity, operation.deadline);
       setSaved(next); setProjectId(next.projectId); setRevision(String(next.revisionVersion));
       setSavedInputKey(JSON.stringify(operation.input));
-      setSaveUnknown(false); pendingSave.current = null;
+      setSaveUnknown(false); pendingSave.current = null; setConfirmRestore(false);
       setNotice(`Saved ${next.name}, revision ${next.revisionVersion}. Project ID: ${next.projectId}`);
     } catch (reason) {
       if (reason instanceof AuthApiError && (reason.code === 'MUTATION_INTENT_CLOSED' || reason.code === 'MUTATION_WINDOW_CLOSED')) {
@@ -187,6 +190,7 @@ export default function BookCalculationPage() {
     try {
       const next = await reopenBook(projectId.trim(), Number(revision));
       requestNumber.current++;
+      setConfirmRestore(false);
       setSaved(next); setInput(next.configuration); setResult(next.calculation);
       setSaveUnknown(false);
       pendingSave.current = null;
@@ -211,7 +215,8 @@ export default function BookCalculationPage() {
   }
 
   async function download(format: 'PDF' | 'SVG') {
-    if (!saved || !saved.current) return;
+    if (!saved || !saved.current || !result || result.sheetFit.status !== 'FITS'
+      || savedInputKey !== JSON.stringify(input)) return;
     setBusy(true); setError(''); setNotice('');
     try {
       const blob = await exportBook(saved, format);
@@ -239,6 +244,12 @@ export default function BookCalculationPage() {
       </section>}
       {sessionState === 'ready' && user && <>
         <p className="book-calc-account">Signed in as <strong>{user.email}</strong> · <a href="#/auth">Account settings</a></p>
+        <BookTemplateAssistance disabled={busy || saveUnknown} onApply={(next) => {
+          requestNumber.current++;
+          setInput(next); setResult(null); setError(''); setFieldErrors({}); setBusy(false);
+          setFormat(next.trimWidthMm === '148' ? 'A5' : 'A6');
+          setNotice('Template applied. Review all parameters before saving.');
+        }} />
         <section className="book-calc-card book-calc-actions" aria-label="Book demonstrations">
           <h2>Start with a demonstration</h2>
           <div className="book-calc-action-row">
@@ -291,11 +302,22 @@ export default function BookCalculationPage() {
               {saved ? 'Save new revision' : 'Save Book project'}
             </button>
             {saveUnknown && pendingSave.current && <button type="button" disabled={busy} onClick={() => void saveProject(true)}>Check save outcome</button>}
-            <button type="button" disabled={!saved?.current || busy || !result || savedInputKey !== JSON.stringify(input)}
+            <button type="button" disabled={!saved?.current || busy || result?.sheetFit.status !== 'FITS' || savedInputKey !== JSON.stringify(input)}
               onClick={() => void download('PDF')}>Download PDF</button>
-            <button type="button" disabled={!saved?.current || busy || !result || savedInputKey !== JSON.stringify(input)}
+            <button type="button" disabled={!saved?.current || busy || result?.sheetFit.status !== 'FITS' || savedInputKey !== JSON.stringify(input)}
               onClick={() => void download('SVG')}>Download SVG ZIP</button>
           </div>
+          {saved && !saved.current && canWrite && <div>
+            {!confirmRestore ? <button type="button" disabled={busy || saveUnknown || savedInputKey !== JSON.stringify(input)}
+              onClick={() => setConfirmRestore(true)}>Restore this historical revision</button> : <>
+              <p>Restore revision {saved.revisionVersion} as a new revision after the current revision {saved.currentVersion}?
+                The existing history will be preserved.</p>
+              <button type="button" disabled={busy || saveUnknown || savedInputKey !== JSON.stringify(input)}
+                onClick={() => void saveProject(false, true)}>Confirm restore</button>
+              <button type="button" disabled={busy} onClick={() => setConfirmRestore(false)}>Cancel restore</button>
+            </>}
+          </div>}
+          {result?.sheetFit.status === 'DOES_NOT_FIT' && <p>Adjust the sheet dimensions or margins to fit before exporting.</p>}
           {Boolean(saved?.projectId ?? selection?.projectId) && !canWrite && <p>Only the project owner can save new design revisions.</p>}
           {saved && <p>Project {saved.projectId} · revision {saved.revisionVersion}{!saved.current && ' · historical revision'}</p>}
           <div className="book-calc-open">

@@ -70,6 +70,25 @@ class PaperSvgZipExportTest {
     }
 
     @Test
+    void multiCopyArchivePreservesManifestIdentityAndEverySheet() throws Exception {
+        var assessment = PaperDesignDerivation.assess(new PaperSolidGenerator.Cube(mm("20.0")), A3);
+        var first = PaperSvgZipExport.generate(PROJECT_ID, 3, assessment, A3, 3);
+        var repeated = PaperSvgZipExport.generate(PROJECT_ID, 3, assessment, A3, 3);
+        assertArrayEquals(first.bytes(), repeated.bytes());
+        var entries = unzip(first.bytes());
+        String prefix = "makerverse-paper-" + PROJECT_ID + "-r3-sheet-";
+        assertEquals(List.of(prefix + "001.svg", prefix + "002.svg", prefix + "003.svg", "manifest.json"),
+                List.copyOf(entries.keySet()));
+        assertEquals(entries.get(prefix + "001.svg"), entries.get(prefix + "002.svg"));
+        String manifest = entries.get("manifest.json");
+        assertTrue(manifest.contains("\"formatVersion\":1"));
+        assertTrue(manifest.contains("\"studio\":\"PAPER\""));
+        for (int i = 1; i <= 3; i++) {
+            assertTrue(manifest.contains("\"index\":" + i + ",\"filename\":\"" + prefix + "00" + i + ".svg\""));
+        }
+    }
+
+    @Test
     void usesTheAssessedLandscapeSheetDimensionsForSvgAndManifest() throws Exception {
         var landscape = new PaperSheetLayout.Sheet(mm("210"), mm("297"), mm("5"), mm("5"), mm("5"), mm("5"),
                 List.of(PaperSheetLayout.Orientation.LANDSCAPE));
