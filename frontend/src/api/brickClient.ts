@@ -101,6 +101,9 @@ function hasKeys(value: Record<string, unknown>, expected: readonly string[]) {
 }
 
 export async function getBrickRevisionHistory(projectId: string, signal?: AbortSignal): Promise<BrickRevisionHistory> {
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(projectId)) {
+    throw new AuthApiError(400, 'The selected Brick project is invalid.');
+  }
   const value = await authClient.getAuthenticatedJson<unknown>(
     `/api/v1/brick/saved-configurations/${encodeURIComponent(projectId)}/revisions`, signal,
   );

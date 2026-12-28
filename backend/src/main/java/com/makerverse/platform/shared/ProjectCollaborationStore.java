@@ -112,12 +112,20 @@ public class ProjectCollaborationStore {
         });
     }
 
-    public void postAssistance(UUID actor, UUID project, String message) {
+    public void postAssistance(UUID actor, UUID project, UUID id, String message) {
         transactions.executeWithoutResult(status -> {
             access(actor, project, false, false);
-            UUID id = UUID.randomUUID();
-            jdbc.update("INSERT INTO project_assistance(id,project_id,author_id,message) VALUES (?,?,?,?)",
-                    id, project, actor, message);
+            int inserted = jdbc.update("""
+                    INSERT INTO project_assistance(id,project_id,author_id,message) VALUES (?,?,?,?)
+                    ON CONFLICT (id) DO NOTHING
+                    """, id, project, actor, message);
+            if (inserted == 0) {
+                var matches = jdbc.query("""
+                        SELECT id FROM project_assistance WHERE id=? AND project_id=? AND author_id=? AND message=?
+                        """, (rs, row) -> rs.getObject(1, UUID.class), id, project, actor, message);
+                if (matches.isEmpty()) throw new Failure(409);
+                return;
+            }
             audit(project, actor, "ASSISTANCE_POSTED", id);
         });
     }
@@ -133,12 +141,21 @@ public class ProjectCollaborationStore {
         });
     }
 
-    public void createWorkflow(UUID actor, UUID project, String title) {
+    public void createWorkflow(UUID actor, UUID project, UUID id, String title) {
         transactions.executeWithoutResult(status -> {
             access(actor, project, true, false);
-            UUID id = UUID.randomUUID();
-            jdbc.update("INSERT INTO project_workflow(id,project_id,created_by,title,state) VALUES (?,?,?,?,'OPEN')",
-                    id, project, actor, title);
+            int inserted = jdbc.update("""
+                    INSERT INTO project_workflow(id,project_id,created_by,title,state) VALUES (?,?,?,?,'OPEN')
+                    ON CONFLICT (id) DO NOTHING
+                    """, id, project, actor, title);
+            if (inserted == 0) {
+                // State and version may have advanced since the original creation.
+                var matches = jdbc.query("""
+                        SELECT id FROM project_workflow WHERE id=? AND project_id=? AND created_by=? AND title=?
+                        """, (rs, row) -> rs.getObject(1, UUID.class), id, project, actor, title);
+                if (matches.isEmpty()) throw new Failure(409);
+                return;
+            }
             audit(project, actor, "WORKFLOW_CREATED", id);
         });
     }

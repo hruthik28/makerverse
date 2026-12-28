@@ -127,7 +127,7 @@ try {
    assert.equal(created.status,201);
   }
   await page.goto(origin+'/#/book-calculation');
-  await page.getByRole('button',{name:'A5 saddle notebook'}).click();
+  await page.getByRole('button',{name:'A5 saddle notebook',exact:true}).click();
   await page.getByRole('button',{name:'Calculate Book'}).click();
   await page.getByRole('button',{name:'Save Book project'}).click();
   await page.getByRole('status').filter({hasText:'Project ID:'}).waitFor();

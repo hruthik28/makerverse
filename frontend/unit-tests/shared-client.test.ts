@@ -28,11 +28,11 @@ describe('shared project client', () => {
     const patch = vi.spyOn(authClient, 'patchAuthenticatedJson').mockResolvedValue({});
     const remove = vi.spyOn(authClient, 'deleteAuthenticated').mockResolvedValue();
     await grantAccess(project, ' user@example.test ', 'EDITOR');
-    await createWorkflow(project, ' Review ');
+    await createWorkflow(project, ' Review ', member);
     await transitionWorkflow(project, item, 'IN_PROGRESS');
     await revokeAccess(project, member);
     expect(post).toHaveBeenCalledWith(`/api/v1/projects/${project}/sharing`, { email: 'user@example.test', role: 'EDITOR' });
-    expect(post).toHaveBeenCalledWith(`/api/v1/projects/${project}/workflow`, { title: 'Review' });
+    expect(post).toHaveBeenCalledWith(`/api/v1/projects/${project}/workflow`, { operationId: member, title: 'Review' });
     expect(patch).toHaveBeenCalledWith(`/api/v1/projects/${project}/workflow/${member}`, { state: 'IN_PROGRESS', version: 1 });
     expect(remove).toHaveBeenCalledWith(`/api/v1/projects/${project}/sharing/${member}`);
   });

@@ -4,6 +4,7 @@ import { authClient } from '../../api/authClient';
 import { calculatePaper, createPaper, exportPaper, reopenPaper, savePaper } from '../../api/paperClient';
 import type { PaperCalculation, PaperConfiguration, PaperFamily, SavedPaper } from '../../api/paperClient';
 import { useProjectWriteAccess } from '../../projects/useProjectWriteAccess';
+import PaperTemplateAssistance from '../../assistance/PaperTemplateAssistance';
 import './paper-calculation.css';
 
 const fields: Record<PaperFamily, string[]> = {
@@ -148,6 +149,7 @@ export function PaperCalculationPage() {
   return <main className="paper-calculation">
     <h1>Paper Studio</h1>
     <p>Generate printable nets with fixed 8 mm tabs. Dimensions are in millimetres.</p>
+    <PaperTemplateAssistance input={input} disabled={busy} onApply={change} />
     <form onSubmit={calculate}>
       <fieldset disabled={busy}>
         <legend>Model</legend>

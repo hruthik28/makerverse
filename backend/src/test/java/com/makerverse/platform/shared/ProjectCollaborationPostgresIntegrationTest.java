@@ -71,11 +71,11 @@ class ProjectCollaborationPostgresIntegrationTest {
         assertTrue(listing.findOwned(editor, project).isPresent());
         assertTrue(listing.findOwned(outsider, project).isEmpty());
         status(403, () -> store.grant(editor, project, outsider + "@example.test", "EDITOR"));
-        status(403, () -> store.createWorkflow(editor, project, "task"));
-        store.postAssistance(editor, project, "Please review the layout");
+        status(403, () -> store.createWorkflow(editor, project, UUID.randomUUID(), "task"));
+        store.postAssistance(editor, project, UUID.randomUUID(), "Please review the layout");
         assertEquals(editor, store.assistance(owner, project).getFirst().authorId());
         store.grant(owner, project, editor + "@example.test", "EDITOR");
-        store.createWorkflow(editor, project, "Review");
+        store.createWorkflow(editor, project, UUID.randomUUID(), "Review");
         var task = store.workflow(owner, project).getFirst();
         store.transition(editor, project, task.id(), "IN_PROGRESS", task.version());
         status(409, () -> store.transition(editor, project, task.id(), "DONE", task.version()));
@@ -83,10 +83,31 @@ class ProjectCollaborationPostgresIntegrationTest {
         store.revoke(owner, project, editor);
         status(404, () -> store.withStudioRead(editor, project, id -> id));
         status(404, () -> store.assistance(editor, project));
-        status(404, () -> store.createWorkflow(editor, project, "forbidden"));
+        status(404, () -> store.createWorkflow(editor, project, UUID.randomUUID(), "forbidden"));
         assertTrue(listing.findOwned(editor, project).isEmpty());
         assertTrue(admin.queryForObject("SELECT count(*) FROM project_collaboration_audit WHERE project_id=?",
                 Long.class, project) >= 7);
+    }
+
+    @Test void creationReplaysOnlyForTheSameActorProjectAndPayload() {
+        store.grant(owner, project, editor + "@example.test", "EDITOR");
+        UUID messageId = UUID.randomUUID(), workflowId = UUID.randomUUID();
+        store.postAssistance(editor, project, messageId, "Review");
+        store.postAssistance(editor, project, messageId, "Review");
+        status(409, () -> store.postAssistance(editor, project, messageId, "Different"));
+        status(409, () -> store.postAssistance(owner, project, messageId, "Review"));
+        store.createWorkflow(editor, project, workflowId, "Task");
+        var item = store.workflow(owner, project).getFirst();
+        store.transition(editor, project, workflowId, "IN_PROGRESS", item.version());
+        store.createWorkflow(editor, project, workflowId, "Task");
+        status(409, () -> store.createWorkflow(editor, project, workflowId, "Different"));
+        status(409, () -> store.createWorkflow(owner, project, workflowId, "Task"));
+        assertEquals(1L, admin.queryForObject("""
+                SELECT count(*) FROM project_collaboration_audit WHERE project_id=? AND subject_id=? AND action='ASSISTANCE_POSTED'
+                """, Long.class, project, messageId));
+        assertEquals(1L, admin.queryForObject("""
+                SELECT count(*) FROM project_collaboration_audit WHERE project_id=? AND subject_id=? AND action='WORKFLOW_CREATED'
+                """, Long.class, project, workflowId));
     }
 
     @Test void revocationCommittedWhileMutationWaitsIsObserved() throws Exception {
@@ -101,7 +122,7 @@ class ProjectCollaborationPostgresIntegrationTest {
             var started = new CountDownLatch(1);
             var result = executor.submit(() -> {
                 started.countDown();
-                try { store.createWorkflow(editor, project, "must not be saved"); return 0; }
+                try { store.createWorkflow(editor, project, UUID.randomUUID(), "must not be saved"); return 0; }
                 catch (ProjectCollaborationStore.Failure e) { return e.status(); }
             });
             assertTrue(started.await(5, TimeUnit.SECONDS));

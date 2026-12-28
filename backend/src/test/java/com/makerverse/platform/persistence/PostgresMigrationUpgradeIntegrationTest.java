@@ -47,10 +47,11 @@ class PostgresMigrationUpgradeIntegrationTest {
             flyway(databaseUrl(adminUrl, validDb), migratorPassword, true).migrate();
             seedLegacyRows(databaseUrl(adminUrl, validDb), migratorPassword, true);
             var upgraded = validFlyway.migrate();
-            assertEquals(20, upgraded.migrationsExecuted,
-                    "upgrading an existing V1 database executes V2 through V21");
-            assertEquals(21, successfulVersionCount(databaseUrl(adminUrl, validDb), migratorPassword));
-            assertEquals("21", highestSuccessfulVersion(databaseUrl(adminUrl, validDb), migratorPassword));
+            assertEquals(21, upgraded.migrationsExecuted,
+                    "upgrading an existing V1 database executes V2 through V22");
+            assertEquals(22, successfulVersionCount(databaseUrl(adminUrl, validDb), migratorPassword));
+            assertEquals("22", highestSuccessfulVersion(databaseUrl(adminUrl, validDb), migratorPassword));
+            assertPinnedFunctionPathsAndForeignKeyIndexes(databaseUrl(adminUrl, validDb), migratorPassword);
             assertEquals(2, countUsers(databaseUrl(adminUrl, validDb), migratorPassword));
             assertLegacyRowsPreserved(databaseUrl(adminUrl, validDb), migratorPassword, true);
             assertRolePrivilegeBoundaries(databaseUrl(adminUrl, validDb), appPassword);
@@ -72,6 +73,39 @@ class PostgresMigrationUpgradeIntegrationTest {
             throw failure;
         } finally {
             cleanupCreatedDatabases(adminUrl, adminUser, adminPassword, createdDatabases, primaryFailure);
+        }
+    }
+
+    private static void assertPinnedFunctionPathsAndForeignKeyIndexes(String url, String password) throws Exception {
+        try (var connection = DriverManager.getConnection(url, "makerverse_migrator", password);
+             var statement = connection.createStatement()) {
+            try (var rows = statement.executeQuery("""
+                    SELECT count(*) FROM pg_proc p
+                    JOIN pg_namespace n ON n.oid = p.pronamespace
+                    WHERE n.nspname = 'public' AND NOT EXISTS (
+                        SELECT 1 FROM unnest(coalesce(p.proconfig, ARRAY[]::text[])) AS setting
+                        WHERE setting LIKE 'search_path=%'
+                    )
+                    """)) {
+                rows.next();
+                assertEquals(0, rows.getInt(1), "application functions must pin search_path");
+            }
+            try (var rows = statement.executeQuery("""
+                    SELECT count(*) FROM pg_constraint c
+                    JOIN pg_namespace n ON n.oid = c.connamespace
+                    WHERE c.contype = 'f' AND n.nspname = 'public' AND NOT EXISTS (
+                        SELECT 1 FROM pg_index i
+                        WHERE i.indrelid = c.conrelid AND i.indisvalid AND i.indpred IS NULL
+                          AND i.indnkeyatts >= cardinality(c.conkey)
+                          AND NOT EXISTS (
+                              SELECT 1 FROM generate_subscripts(c.conkey, 1) AS s
+                              WHERE i.indkey[s - 1] IS DISTINCT FROM c.conkey[s]
+                          )
+                    )
+                    """)) {
+                rows.next();
+                assertEquals(0, rows.getInt(1), "foreign keys must have covering indexes");
+            }
         }
     }
 

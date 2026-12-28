@@ -16,8 +16,12 @@ FROM eclipse-temurin:21.0.13.1_2-jre-jammy@sha256:c49679030e6d840bd2ec87f6f0fe4b
 USER root
 RUN apt-get update \
     && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-       curl=7.81.0-1ubuntu1.32 libcurl4=7.81.0-1ubuntu1.32 \
-       wget=1.21.2-2ubuntu1.6 perl-base=5.34.0-3ubuntu1.13 dpkg=1.21.1ubuntu2.7 \
+       curl libcurl4 wget perl-base dpkg \
+    && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' curl)" ge 7.81.0-1ubuntu1.32 \
+    && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' libcurl4)" ge 7.81.0-1ubuntu1.32 \
+    && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' wget)" ge 1.21.2-2ubuntu1.6 \
+    && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' perl-base)" ge 5.34.0-3ubuntu1.13 \
+    && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' dpkg)" ge 1.21.1ubuntu2.7 \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY --from=build /workspace/target/makerverse-app-0.1.0-SNAPSHOT.jar app.jar

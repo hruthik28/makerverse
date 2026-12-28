@@ -95,7 +95,7 @@ public final class PaperSvgZipExport {
                     entries.add("{\"index\":" + i + ",\"filename\":\"" + name + "\",\"width\":\""
                             + decimal(sheetWidth) + "\",\"height\":\"" + decimal(sheetHeight) + "\",\"unit\":\"mm\"}");
                 }
-                String all = "{\"projectId\":\"" + project + "\",\"revisionVersion\":" + revisionVersion
+                String all = "{\"formatVersion\":1,\"studio\":\"PAPER\",\"projectId\":\"" + project + "\",\"revisionVersion\":" + revisionVersion
                         + ",\"unit\":\"mm\",\"sheets\":[" + String.join(",", entries) + "]}";
                 put(zip, "manifest.json", all.getBytes(StandardCharsets.UTF_8));
             }
