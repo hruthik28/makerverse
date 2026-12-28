@@ -8,7 +8,8 @@ from governance_v2 import project, POLICY, POLICY_SHA256, policy_identity
 class GovernanceTests(unittest.TestCase):
     def report(self):
         from evaluate import load, ROOT, registry_identity
-        registry=load(ROOT/'ops/readiness/requirements.json')
+        # This projection is historical. Its policy pins the sealed v2 registry.
+        registry=load(ROOT/'docs/governance/registry-pre-governance-v2.json')
         return dict(registrySha256=registry_identity(registry), sourceIdentity='source-set-sha256:test',
                     release='BLOCKED', gates=[dict(id=g['id'],status=(
                         'NOT_AUTHORIZED' if g['id'] in ('shared-assistance','shared-workflow') else

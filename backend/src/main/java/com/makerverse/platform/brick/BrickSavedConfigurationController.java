@@ -6,6 +6,7 @@ import com.makerverse.brick.BrickDesign;
 import com.makerverse.brick.BrickDesignAnalyzer;
 import com.makerverse.brick.BrickInventoryRequirement;
 import com.makerverse.identity.OwnerPrincipal;
+import com.makerverse.platform.shared.ProjectCollaborationStore;
 import com.makerverse.identity.PersistentRateLimiter;
 import com.makerverse.platform.security.ClientAddressResolver;
 import jakarta.servlet.http.HttpServletRequest;
@@ -48,11 +49,14 @@ public final class BrickSavedConfigurationController {
     private final BrickDesignAnalyzer analyzer = new BrickDesignAnalyzer();
     private final PersistentRateLimiter limits;
     private final ClientAddressResolver addresses;
+    private final ProjectCollaborationStore collaboration;
 
     public BrickSavedConfigurationController(BrickProjectPersistence persistence, BrickCatalogueResolver catalogues,
-                                             PersistentRateLimiter limits, ClientAddressResolver addresses) {
+                                             PersistentRateLimiter limits, ClientAddressResolver addresses,
+                                             ProjectCollaborationStore collaboration) {
         this.persistence = persistence; this.catalogues = catalogues;
         this.limits = limits; this.addresses = addresses;
+        this.collaboration = collaboration;
     }
 
     @PostMapping
@@ -81,8 +85,9 @@ public final class BrickSavedConfigurationController {
     public ResponseEntity<SavedConfigurationResponse> reopen(@PathVariable UUID projectId,
             @PathVariable long version, HttpServletRequest servletRequest) {
         admit(servletRequest, "studio:brick:read");
-        return ResponseEntity.ok().cacheControl(CacheControl.noStore())
-                .body(response(persistence.reopen(owner().userId(), projectId, version)));
+        return collaboration.withStudioRead(owner().userId(), projectId, projectOwner ->
+                ResponseEntity.ok().cacheControl(CacheControl.noStore())
+                    .body(response(persistence.reopen(projectOwner, projectId, version))));
     }
 
     private SavedConfigurationResponse response(BrickProjectPersistence.SavedBrickRevision saved) {

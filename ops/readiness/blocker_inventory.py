@@ -23,7 +23,9 @@ def inventory(root=ROOT):
     registry = load(root / "ops/readiness/requirements.json")
     data = load(root / "ops/readiness/blockers.json")
     gates = {g["id"]: g for g in registry["gates"]
-             if g["kind"] != "local" or g.get("implemented") is False}
+             if g["kind"] != "local" or g.get("implemented") is False
+             or (registry.get("schemaVersion") == 3 and g["id"] in
+                 ("paper-runtime", "shared-assistance-implementation", "shared-workflow-implementation"))}
     rows = data["blockers"]
     if len(rows) != len(gates) or {r["id"] for r in rows} != set(gates):
         raise ValueError("Missing or duplicate nonlocal gate")

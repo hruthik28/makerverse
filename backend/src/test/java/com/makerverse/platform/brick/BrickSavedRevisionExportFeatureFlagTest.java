@@ -2,6 +2,7 @@ package com.makerverse.platform.brick;
 
 import com.makerverse.identity.PersistentRateLimiter;
 import com.makerverse.platform.security.ClientAddressResolver;
+import com.makerverse.platform.shared.ProjectCollaborationStore;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.runner.ApplicationContextRunner;
 
@@ -11,6 +12,7 @@ import static org.mockito.Mockito.mock;
 class BrickSavedRevisionExportFeatureFlagTest {
     private final ApplicationContextRunner contexts = new ApplicationContextRunner()
             .withUserConfiguration(BrickSavedRevisionExportController.class)
+            .withBean(ProjectCollaborationStore.class, () -> mock(ProjectCollaborationStore.class))
             .withPropertyValues("spring.profiles.active=makerverse-disposable-e2e")
             .withBean(BrickProjectPersistence.class, () -> mock(BrickProjectPersistence.class))
             .withBean(BrickCatalogueResolver.class, () -> (id, version) -> com.makerverse.brick.BrickCatalogueRelease.t10Candidate())

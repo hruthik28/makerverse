@@ -2,6 +2,7 @@ package com.makerverse.platform.brick;
 
 import com.makerverse.identity.OwnerPrincipal;
 import com.makerverse.platform.book.BookSavedRevisionExportController;
+import com.makerverse.platform.shared.ProjectCollaborationStore;
 import com.makerverse.identity.PersistentRateLimiter;
 import com.makerverse.platform.security.ClientAddressResolver;
 import jakarta.servlet.http.HttpServletRequest;
@@ -43,23 +44,31 @@ public final class BrickSavedRevisionExportController {
     private final Optional<BookSavedRevisionExportController> book;
     private final PersistentRateLimiter limits;
     private final ClientAddressResolver addresses;
+    private final ProjectCollaborationStore collaboration;
 
     public BrickSavedRevisionExportController(Optional<BrickProjectPersistence> persistence, Optional<BrickRevisionExportService> exports,
                                                Optional<BookSavedRevisionExportController> book,
-                                               PersistentRateLimiter limits, ClientAddressResolver addresses) {
+                                               PersistentRateLimiter limits, ClientAddressResolver addresses,
+                                               ProjectCollaborationStore collaboration) {
         this.persistence = persistence;
         this.exports = exports;
         this.book = book;
         this.limits = limits;
         this.addresses = addresses;
+        this.collaboration = collaboration;
     }
 
     @PostMapping(value = "/api/v1/projects/{projectId}/exports", consumes = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<byte[]> export(@PathVariable UUID projectId, HttpServletRequest request) {
         OwnerPrincipal owner = owner();
-        boolean bookProject = book.isPresent() && book.get().owns(owner.userId(), projectId);
+        UUID projectOwner = collaboration.studioOwner(owner.userId(), projectId);
+        return exportOwned(projectOwner, owner.userId(), projectId, request);
+    }
+
+    private ResponseEntity<byte[]> exportOwned(UUID projectOwner, UUID actor, UUID projectId, HttpServletRequest request) {
+        boolean bookProject = book.isPresent() && book.get().owns(projectOwner, projectId);
         limits.admit(bookProject ? "studio:book:export" : "studio:brick:export",
-                addresses.resolve(request), owner.userId().toString());
+                addresses.resolve(request), actor.toString());
         if (!request.getParameterMap().isEmpty()) throw new BrickExportRequestInvalidException(400);
         MediaType contentType;
         try { contentType = MediaType.parseMediaType(request.getContentType()); }
@@ -68,13 +77,13 @@ public final class BrickSavedRevisionExportController {
 
         ParsedRequest input = parseRequest(request);
         if (bookProject) {
-            return book.get().export(owner.userId(), projectId,
+            return book.get().export(projectOwner, projectId,
                     new BookSavedRevisionExportController.Request(input.revisionId(), input.format()), request);
         }
         if (persistence.isEmpty() || exports.isEmpty()) throw new BrickExportNotFoundException();
         BrickProjectPersistence.SavedBrickRevision saved;
         try {
-            saved = persistence.get().readCurrentForExport(owner.userId(), projectId, input.revisionId());
+            saved = persistence.get().readCurrentForExport(projectOwner, projectId, input.revisionId());
         } catch (BrickProjectNotFoundException absentOrForeign) {
             throw new BrickExportNotFoundException();
         }

@@ -116,15 +116,15 @@ try {
  } else if (process.env.SMOKE_STAGE === 'save') {
   await login('owner@example.invalid');
   if (process.env.SMOKE_PRODUCTION_STUDIOS) {
-   const rejected=await page.evaluate(async () => {
+   const created=await page.evaluate(async () => {
     const csrf=await (await fetch('/api/v1/auth/csrf')).json();
-    const response=await fetch('/api/v1/project-shells',{method:'POST',headers:{
-     'Content-Type':'application/json','X-CSRF-TOKEN':csrf.csrfToken},
-     body:JSON.stringify({operationId:crypto.randomUUID(),name:'Paper must remain disabled',studio:'PAPER'})});
-    return {status:response.status,body:await response.json()};
+    const deadline=new Date(Date.now()+60000).toISOString().replace(/(\.\d{3})Z$/, (_, ms)=>ms+'000Z');
+    const response=await fetch('/api/v1/projects',{method:'POST',headers:{
+     'Content-Type':'application/json','X-CSRF-TOKEN':csrf.csrfToken,'Mutation-Not-After':deadline},
+     body:JSON.stringify({operationId:crypto.randomUUID(),name:'Disposable Paper acceptance',studio:'PAPER'})});
+    return {status:response.status};
    });
-   assert.equal(rejected.status,400);
-   assert.equal(rejected.body.code,'STUDIO_UNSUPPORTED');
+   assert.equal(created.status,201);
   }
   await page.goto(origin+'/#/book-calculation');
   await page.getByRole('button',{name:'A5 saddle notebook'}).click();
@@ -322,6 +322,7 @@ try:
                    MAKERVERSE_CURSOR_ACTIVE_KEY_CREATED_AT=(datetime.now(timezone.utc) - timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%SZ"),
                    MAKERVERSE_CURSOR_CLOCK_LINEAGE_ID=lineage, MAKERVERSE_CURSOR_CLOCK_AUTHORITY_EPOCH=epoch)
         if args.production_studios:
+            env['MAKERVERSE_PAPER_INTEGRATION_ENABLED'] = 'true'
             for suffix_key, value in (("NAME", database), ("HOST", "db"), ("ROLE", login), ("PORT", "5432")):
                 env["MAKERVERSE_PRODUCTION_DATABASE_" + suffix_key] = value
         for name in ("MAKERVERSE_CSRF_KEY", "MAKERVERSE_EMAIL_OUTBOX_KEY", "MAKERVERSE_RATE_LIMIT_HMAC_KEY",
@@ -341,6 +342,7 @@ try:
                  "MAKERVERSE_CURSOR_ACTIVE_KEY_BASE64"]
         if args.production_studios:
             names = [name.replace("MAKERVERSE_ACCEPTANCE_DATABASE_", "MAKERVERSE_PRODUCTION_DATABASE_") for name in names]
+            names.append('MAKERVERSE_PAPER_INTEGRATION_ENABLED')
         # A reachable database with the right name must still reject excessive
         # privileges. Exercise both direct and inherited grants on the real server.
         for grant, revoke in [

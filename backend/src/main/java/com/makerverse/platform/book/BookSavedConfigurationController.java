@@ -5,6 +5,7 @@ import com.makerverse.book.BookSheetFitAssessor;
 import com.makerverse.identity.OwnerPrincipal;
 import com.makerverse.identity.PersistentRateLimiter;
 import com.makerverse.platform.projects.BookMutationCoordinator;
+import com.makerverse.platform.shared.ProjectCollaborationStore;
 import com.makerverse.platform.security.ClientAddressResolver;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -35,15 +36,18 @@ public final class BookSavedConfigurationController {
     private final PersistentRateLimiter limits;
     private final ClientAddressResolver addresses;
     private final BookMutationCoordinator mutations;
+    private final ProjectCollaborationStore collaboration;
     private final BookDesignDeriver deriver = new BookDesignDeriver();
     private final BookSheetFitAssessor fit = new BookSheetFitAssessor();
 
     public BookSavedConfigurationController(BookProjectPersistence persistence, PersistentRateLimiter limits,
-                                            ClientAddressResolver addresses, BookMutationCoordinator mutations) {
+                                            ClientAddressResolver addresses, BookMutationCoordinator mutations,
+                                            ProjectCollaborationStore collaboration) {
         this.persistence = persistence;
         this.limits = limits;
         this.addresses = addresses;
         this.mutations = mutations;
+        this.collaboration = collaboration;
     }
 
     @PostMapping
@@ -78,7 +82,8 @@ public final class BookSavedConfigurationController {
     public ResponseEntity<SavedResponse> reopen(@PathVariable UUID projectId, @PathVariable long version,
                                                 HttpServletRequest request) {
         UUID owner = admit(request, "studio:book:read");
-        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(response(persistence.reopen(owner, projectId, version)));
+        return collaboration.withStudioRead(owner, projectId, projectOwner ->
+                ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(response(persistence.reopen(projectOwner, projectId, version))));
     }
 
     private SavedResponse response(BookProjectPersistence.Saved saved) {

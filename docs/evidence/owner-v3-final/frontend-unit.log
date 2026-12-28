@@ -1,0 +1,11 @@
+npm notice run makerverse-ui-prototype@0.1.0 test:unit
+npm notice run vitest run
+
+ RUN  v5.1.2 H:/Coding/AI/Codex/makerverse/.local/resume-839508b/frontend
+
+
+ Test Files  7 passed (7)
+      Tests  24 passed (24)
+   Start at  11:52:50
+   Duration  296ms (tests 49%, import 27%, transform 13%, worker 10%, environment 1%)
+

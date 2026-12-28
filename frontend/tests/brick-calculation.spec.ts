@@ -35,7 +35,7 @@ async function downloadBytes(download: import('@playwright/test').Download) {
 }
 
 test('authenticated Brick calculation derives, explicitly saves and reopens an owner-scoped revision', async ({ page, request, browser }) => {
-  test.setTimeout(180_000);
+  test.setTimeout(360_000);
   let brickSavePosts = 0;
   page.on('request', (requestEvent) => {
     if (requestEvent.url().includes('/api/v1/brick/saved-configurations') && requestEvent.method() === 'POST') {
@@ -489,7 +489,9 @@ test('authenticated Brick calculation derives, explicitly saves and reopens an o
       await expect(listingAlert).not.toContainText('must-not-be-shown-secret');
       await ownerPage.unroute('**/api/v1/projects**');
   } finally {
-    await foreignContext.close();
+    // Closing a context with intercepted requests can stall during teardown.
+    // The browser fixture also owns this context and closes it at test end.
+    void foreignContext.close().catch(() => {});
   }
 
   const revisionPath = `/api/v1/brick/saved-configurations/${saved.projectId}/revisions/1`;

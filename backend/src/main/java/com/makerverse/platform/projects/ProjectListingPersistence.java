@@ -32,11 +32,12 @@ public class ProjectListingPersistence {
                   FROM public.project p
              LEFT JOIN public.project_revision r ON r.project_id=p.id AND r.owner_user_id=p.owner_user_id
                        AND r.version=p.current_version
-                 WHERE p.owner_user_id=?
+                 WHERE (p.owner_user_id=? OR EXISTS (
+                       SELECT 1 FROM project_member m WHERE m.project_id=p.id AND m.user_id=?))
                    AND (p.current_version=0 OR r.id IS NOT NULL)
                 """);
         java.util.ArrayList<Object> args = new java.util.ArrayList<>();
-        args.add(owner);
+        args.add(owner); args.add(owner);
         if (studio != null) { sql.append(" AND p.studio_type=?"); args.add(studio); }
         if (query != null && !query.isEmpty()) { sql.append(" AND strpos(p.name,?)>0"); args.add(query); }
         if (after != null) {
@@ -58,12 +59,13 @@ public class ProjectListingPersistence {
                   FROM public.project p
                   LEFT JOIN public.project_revision r ON r.project_id=p.id
                        AND r.owner_user_id=p.owner_user_id AND r.version=p.current_version
-                 WHERE p.id=? AND p.owner_user_id=?
+                 WHERE p.id=? AND (p.owner_user_id=? OR EXISTS (
+                       SELECT 1 FROM project_member m WHERE m.project_id=p.id AND m.user_id=?))
                    AND (p.current_version=0 OR r.id IS NOT NULL)
                 """, (rs, row) -> new ProjectDetail(rs.getObject("id", UUID.class), rs.getString("studio_type"),
                 rs.getString("name"), rs.getTimestamp("created_at").toInstant(),
                 rs.getTimestamp("updated_at").toInstant(), rs.getLong("current_version") == 0
-                        ? "NOT_STARTED" : "HAS_SAVED_REVISION", rs.getLong("metadata_version")), projectId, owner).stream().findFirst();
+                        ? "NOT_STARTED" : "HAS_SAVED_REVISION", rs.getLong("metadata_version")), projectId, owner, owner).stream().findFirst();
     }
 
     private static ProjectSummary map(ResultSet rs) throws SQLException {

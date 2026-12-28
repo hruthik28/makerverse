@@ -35,7 +35,9 @@ parser.add_argument('--registry', type=Path, default=ROOT / 'ops/readiness/requi
 parser.add_argument('--output', type=Path, required=True)
 args = parser.parse_args()
 evaluation = load(args.evaluation)
-registry = {g['id']: g for g in load(args.registry)['gates']}
+registry_data = load(args.registry)
+governed = registry_data['schemaVersion'] in (2, 3)
+registry = {g['id']: g for g in registry_data['gates']}
 blockers = {b['id']: b for b in inventory()['blockers']}
 results = {g['id']: g for g in evaluation['gates']}
 def supporting(gate, visited):
@@ -49,13 +51,26 @@ def supporting(gate, visited):
 
 requests = []
 for gate in evaluation['gates']:
-    if gate['kind'] not in ('owner', 'authorization', 'target', 'provenance', 'resource-policy'):
+    if gate['kind'] not in ('owner', 'authorization', 'target', 'provenance', 'resource-policy') and not (
+            registry_data['schemaVersion'] == 3 and gate['id'] in
+            ('paper-runtime', 'shared-assistance-implementation', 'shared-workflow-implementation')):
         continue
-    if gate['status'] in ('PASS_TARGET', 'PASS_OWNER_APPROVED', 'PASS_LOCAL'):
+    if gate['status'] in ('PASS_TARGET', 'PASS_OWNER_APPROVED', 'PASS_LOCAL',
+                          'PASS_DELEGATED', 'PASS_REBASELINED', 'NOT_APPLICABLE'):
         continue
     handoff = HANDOFF.get(gate['id'], 'docs/closure/BLOCKER_REGISTER.md')
     paths = supporting(gate['id'], set()) | {handoff}
     blocker = blockers[gate['id']]
+    if governed:
+        classification = ('OWNER_RELEASE_GRANT' if gate['id'] == 'release' else
+                          'AI_EXECUTION' if gate['kind'] in ('owner', 'authorization') else
+                          'TECHNICAL_EVIDENCE')
+        requests.append(dict(gate=gate['id'], classification=classification,
+                             currentStatus=gate['status'], closure=gate['closure'],
+                             dependencies=gate['dependencies'], collectionAction=blocker['localAction'],
+                             requiredEvidence=blocker['evidence'], verificationCommand=blocker['command'],
+                             supportingArtifacts=[dict(path=p, sha256=sha(safe(ROOT, p))) for p in sorted(paths)]))
+        continue
     wording = WORDING.get(gate['id']) or (('I authorize the separately scoped action for ' if gate['kind'] == 'authorization'
                else 'I approve the documented disposition for ' if gate['kind'] == 'owner'
                else 'I verify the referenced evidence for ') + gate['id'] + ', subject to its recorded prerequisites.')
@@ -72,6 +87,10 @@ result = dict(schemaVersion=1, sourceIdentity=evaluation['sourceIdentity'],
               registrySha256=evaluation['registrySha256'],
               evaluationSha256=sha(args.evaluation), requests=requests,
               intake='Controlled attestation schema and independently pinned trust policy required')
+if governed:
+    result['schemaVersion'] = 2
+    result['workItems'] = result.pop('requests')
+    result['intake'] = 'Scoped AI execution evidence and protected explicit release grant required'
 with args.output.open('x', encoding='utf-8') as output:
     json.dump(result, output, indent=2)
     output.write('\n')

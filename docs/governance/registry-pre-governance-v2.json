@@ -1,0 +1,576 @@
+{
+  "schemaVersion": 1,
+  "localAnchor": {
+    "runSha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003",
+    "logSha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c",
+    "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+    "backend": [
+      298,
+      0,
+      0,
+      0
+    ],
+    "browserPassed": 20,
+    "runMaxAgeSeconds": 86400,
+    "focusedSha256": "641e5a5685e42eff3ab396099a54d507baa7657c551b8a38e5ac139f6d136120"
+  },
+  "gates": [
+    {
+      "id": "paper-four-families-dimensions-and-topology",
+      "kind": "local",
+      "requirement": "Paper four families, dimensions and topology",
+      "source": "docs/AI_ONLY_REQUIREMENTS_TRACEABILITY.md",
+      "implementation": "paper/PaperSolidGenerator, PaperNetGenerator",
+      "tests": [
+        "PaperSolidGeneratorTest",
+        "PaperNetGeneratorTest"
+      ],
+      "browserTests": [],
+      "criterion": "Deterministic valid geometry and rejected invalid nets. PASS LOCAL private",
+      "closure": "Run complete regression for Paper four families, dimensions and topology."
+    },
+    {
+      "id": "paper-cuts-folds-labels-and-instructions",
+      "kind": "local",
+      "requirement": "Paper cuts, folds, labels and instructions",
+      "source": "docs/AI_ONLY_REQUIREMENTS_TRACEABILITY.md",
+      "implementation": "paper/PaperNetMarkings, PaperAssemblyInstructions",
+      "tests": [
+        "PaperNetMarkingsTest",
+        "PaperAssemblyInstructionsTest"
+      ],
+      "browserTests": [],
+      "criterion": "Exact mapping to net. PASS LOCAL private",
+      "closure": "Run complete regression for Paper cuts, folds, labels and instructions."
+    },
+    {
+      "id": "paper-sheet-fit-and-estimates",
+      "kind": "local",
+      "requirement": "Paper sheet fit and estimates",
+      "source": "docs/AI_ONLY_REQUIREMENTS_TRACEABILITY.md",
+      "implementation": "paper/PaperSheetLayout, PaperNetMeasurements, PaperDesignDerivation",
+      "tests": [
+        "PaperSheetLayoutTest",
+        "PaperNetMeasurementsTest",
+        "PaperDesignDerivationTest"
+      ],
+      "browserTests": [],
+      "criterion": "Distinguish invalid from valid nonfit. PASS LOCAL private",
+      "closure": "Run complete regression for Paper sheet fit and estimates."
+    },
+    {
+      "id": "paper-pdf-and-svg-zip",
+      "kind": "local",
+      "requirement": "Paper PDF and SVG ZIP",
+      "source": "docs/AI_ONLY_REQUIREMENTS_TRACEABILITY.md",
+      "implementation": "paper/PaperPdfExport, PaperSvgZipExport",
+      "tests": [
+        "PaperPdfExportTest",
+        "PaperSvgZipExportTest"
+      ],
+      "browserTests": [],
+      "criterion": "Deterministic single-sheet output. PASS LOCAL private; runtime export NOT AUTHORIZED",
+      "closure": "Run complete regression for Paper PDF and SVG ZIP."
+    },
+    {
+      "id": "paper-save-and-canonical-identity",
+      "kind": "local",
+      "requirement": "Paper save and canonical identity",
+      "source": "docs/AI_ONLY_REQUIREMENTS_TRACEABILITY.md",
+      "implementation": "paper/PaperSaveContract, platform/projects/PaperCanonicalizer",
+      "tests": [
+        "PaperSaveContractTest",
+        "PaperCanonicalizerTest",
+        "PaperRawInputFingerprintTest"
+      ],
+      "browserTests": [],
+      "criterion": "Protected canonical vectors and exact input contract. PASS LOCAL",
+      "closure": "Run complete regression for Paper save and canonical identity."
+    },
+    {
+      "id": "paper-persistence-and-security",
+      "kind": "local",
+      "requirement": "Paper persistence and security",
+      "source": "docs/AI_ONLY_REQUIREMENTS_TRACEABILITY.md",
+      "implementation": "platform/projects/PaperProjectPersistence, PaperProjectController",
+      "tests": [
+        "PaperProjectPersistencePostgresIntegrationTest",
+        "PaperProjectHttpPostgresIntegrationTest",
+        "PaperProjectControllerFeatureFlagTest"
+      ],
+      "browserTests": [],
+      "criterion": "Atomic private writes and disposable HTTP. OD-PAPER-05 NOT SATISFIED; general activation gated",
+      "closure": "Run complete regression for Paper persistence and security."
+    },
+    {
+      "id": "book-sizes-page-counts-and-signatures",
+      "kind": "local",
+      "requirement": "Book sizes, page counts and signatures",
+      "source": "docs/AI_ONLY_REQUIREMENTS_TRACEABILITY.md",
+      "implementation": "book/BookConfiguration, BookImpositionPlanner",
+      "tests": [
+        "BookConfigurationTest",
+        "BookImpositionPlannerTest"
+      ],
+      "browserTests": [],
+      "criterion": "A5/A6/custom and explicit blank slots. PASS LOCAL",
+      "closure": "Run complete regression for Book sizes, page counts and signatures."
+    },
+    {
+      "id": "book-binding-cover-and-fit",
+      "kind": "local",
+      "requirement": "Book binding, cover and fit",
+      "source": "docs/AI_ONLY_REQUIREMENTS_TRACEABILITY.md",
+      "implementation": "book/BookSheetFitAssessor and binding planners",
+      "tests": [
+        "BookBindingReferenceTest",
+        "BookSheetFitAssessorTest"
+      ],
+      "browserTests": [],
+      "criterion": "Separate saddle and pamphlet rules. PASS LOCAL",
+      "closure": "Run complete regression for Book binding, cover and fit."
+    },
+    {
+      "id": "book-saved-revision-and-exports",
+      "kind": "local",
+      "requirement": "Book saved revision and exports",
+      "source": "docs/AI_ONLY_REQUIREMENTS_TRACEABILITY.md",
+      "implementation": "platform/book/BookCalculationController, book/BookPrintExporter",
+      "tests": [
+        "BookPrintExporterTest",
+        "BookExportWorkloadTest",
+        "BookSavedWorkflowPostgresHttpIntegrationTest"
+      ],
+      "browserTests": [
+        "book-calculation.spec.ts"
+      ],
+      "criterion": "Save/reopen and current-head PDF/SVG ZIP. PASS LOCAL",
+      "closure": "Run complete regression for Book saved revision and exports."
+    },
+    {
+      "id": "brick-catalogue-placements-and-connection-rules",
+      "kind": "local",
+      "requirement": "Brick catalogue, placements and connection rules",
+      "source": "docs/AI_ONLY_REQUIREMENTS_TRACEABILITY.md",
+      "implementation": "brick/BrickDesignAnalyzer, BrickCatalogueRelease",
+      "tests": [
+        "BrickDesignAnalyzerTest",
+        "BrickCalculationProjectionTest"
+      ],
+      "browserTests": [],
+      "criterion": "Synthetic catalogue and deterministic validation. PASS LOCAL",
+      "closure": "Run complete regression for Brick catalogue, placements and connection rules."
+    },
+    {
+      "id": "brick-inventory-instructions-and-preview",
+      "kind": "local",
+      "requirement": "Brick inventory, instructions and preview",
+      "source": "docs/AI_ONLY_REQUIREMENTS_TRACEABILITY.md",
+      "implementation": "brick/BrickDesignAnalyzer, frontend/src",
+      "tests": [
+        "BrickDesignAnalyzerTest",
+        "BrickCalculationProjectionTest"
+      ],
+      "browserTests": [
+        "brick-calculation.spec.ts"
+      ],
+      "criterion": "Consistent quantities, stages and digital preview. PASS LOCAL",
+      "closure": "Run complete regression for Brick inventory, instructions and preview."
+    },
+    {
+      "id": "brick-saved-identity-history-and-exports",
+      "kind": "local",
+      "requirement": "Brick saved identity, history and exports",
+      "source": "docs/AI_ONLY_REQUIREMENTS_TRACEABILITY.md",
+      "implementation": "platform/brick/BrickRevisionExportService",
+      "tests": [
+        "BrickRevisionExportServiceTest",
+        "BrickCalculationPostgresHttpIntegrationTest",
+        "BrickRevisionHistoryFeatureFlagTest"
+      ],
+      "browserTests": [
+        "brick-calculation.spec.ts"
+      ],
+      "criterion": "Current-head PDF/CSV, historical read-only. PASS LOCAL",
+      "closure": "Run complete regression for Brick saved identity, history and exports."
+    },
+    {
+      "id": "registration-verification-and-reset",
+      "kind": "local",
+      "requirement": "Registration, verification and reset",
+      "source": "docs/AI_ONLY_REQUIREMENTS_TRACEABILITY.md",
+      "implementation": "platform/security, identity",
+      "tests": [
+        "AuthSessionPostgresHttpIntegrationTest",
+        "EmailOutboxMailpitPostgresIntegrationTest",
+        "IdentityRetentionPostgresIntegrationTest"
+      ],
+      "browserTests": [
+        "auth-flow.spec.ts"
+      ],
+      "criterion": "Secure lifecycle and owner session. PASS LOCAL",
+      "closure": "Run complete regression for Registration, verification and reset."
+    },
+    {
+      "id": "password-csrf-and-authorization",
+      "kind": "local",
+      "requirement": "Password, CSRF and authorization",
+      "source": "docs/AI_ONLY_REQUIREMENTS_TRACEABILITY.md",
+      "implementation": "identity/PasswordPolicy, platform/security",
+      "tests": [
+        "Argon2PasswordHasherTest",
+        "PasswordPolicyTest",
+        "CsrfHttpFlowTest",
+        "SecurityBoundaryTest",
+        "SameOriginPolicyTest"
+      ],
+      "browserTests": [],
+      "criterion": "Enforced boundaries. PASS LOCAL",
+      "closure": "Run complete regression for Password, CSRF and authorization."
+    },
+    {
+      "id": "cursor-and-key-lifecycle",
+      "kind": "local",
+      "requirement": "Cursor and key lifecycle",
+      "source": "docs/AI_ONLY_REQUIREMENTS_TRACEABILITY.md",
+      "implementation": "platform/security/CursorTokenCipher, ConfiguredCursorKeyProvider",
+      "tests": [
+        "CursorTokenCipherTest",
+        "CursorClaimsCodecTest",
+        "ConfiguredCursorKeyProviderTest",
+        "CursorNoncePostgresIntegrationTest",
+        "CursorProjectListingPostgresIntegrationTest"
+      ],
+      "browserTests": [],
+      "criterion": "PASS LOCAL; OR-05 target custody and clock BLOCKED",
+      "closure": "Run complete regression for Cursor and key lifecycle."
+    },
+    {
+      "id": "proxy-trust-and-secret-redaction",
+      "kind": "local",
+      "requirement": "Proxy trust and secret redaction",
+      "source": "docs/AI_ONLY_REQUIREMENTS_TRACEABILITY.md",
+      "implementation": "platform/security/ClientAddressResolver, delivery encryption",
+      "tests": [
+        "ClientAddressResolverTest",
+        "DeliverySecretCipherTest",
+        "EncryptionKeyRotationPostgresIntegrationTest"
+      ],
+      "browserTests": [],
+      "criterion": "PASS LOCAL; OR-08 deployed path and custody BLOCKED",
+      "closure": "Run complete regression for Proxy trust and secret redaction."
+    },
+    {
+      "id": "project-revisions-and-recovery",
+      "kind": "local",
+      "requirement": "Project revisions and recovery",
+      "source": "docs/AI_ONLY_REQUIREMENTS_TRACEABILITY.md",
+      "implementation": "platform/projects/PaperProjectPersistence, shared persistence",
+      "tests": [
+        "PaperProjectPersistencePostgresIntegrationTest",
+        "ProjectReceiptRetentionJobTest",
+        "DatabaseClockWatermarkPostgresIntegrationTest"
+      ],
+      "browserTests": [],
+      "criterion": "Private mutation contract PASS LOCAL. Shared browser recovery/deletion NOT AUTHORIZED",
+      "closure": "Run complete regression for Project revisions and recovery."
+    },
+    {
+      "id": "schema-and-recovery",
+      "kind": "local",
+      "requirement": "Schema and recovery",
+      "source": "docs/AI_ONLY_REQUIREMENTS_TRACEABILITY.md",
+      "implementation": "backend/src/main/resources/db/migration, ops recovery scripts",
+      "tests": [
+        "CoreSchemaPostgresIntegrationTest",
+        "PostgresMigrationUpgradeIntegrationTest"
+      ],
+      "browserTests": [],
+      "criterion": "Disposable PASS; target recovery objectives BLOCKED",
+      "closure": "Run complete regression for Schema and recovery."
+    },
+    {
+      "id": "responsive-and-accessible-workflows",
+      "kind": "local",
+      "requirement": "Responsive and accessible workflows",
+      "source": "docs/AI_ONLY_REQUIREMENTS_TRACEABILITY.md",
+      "implementation": "frontend/src, frontend/tests",
+      "tests": [],
+      "browserTests": [
+        "accessibility.spec.ts",
+        "prototype.spec.ts",
+        "book-calculation.spec.ts",
+        "brick-calculation.spec.ts",
+        "visual-matrix.spec.ts"
+      ],
+      "criterion": "Automated scoped PASS LOCAL; WP11 owner disposition BLOCKED",
+      "closure": "Run complete regression for Responsive and accessible workflows."
+    },
+    {
+      "id": "limits-and-load",
+      "kind": "local",
+      "requirement": "Limits and load",
+      "source": "docs/AI_ONLY_REQUIREMENTS_TRACEABILITY.md",
+      "implementation": "platform/brick/BrickRevisionExportService, ops/measure-brick-export-memory.sh",
+      "tests": [
+        "BrickExportAllocationEvidenceTest",
+        "RequestPayloadCandidateTest",
+        "BookExportWorkloadTest"
+      ],
+      "browserTests": [],
+      "criterion": "Local reproducibility PASS; OD-07 target capacity and limits BLOCKED",
+      "closure": "Run complete regression for Limits and load."
+    },
+    {
+      "id": "evidence-and-release",
+      "kind": "local",
+      "requirement": "Evidence and release",
+      "source": "docs/AI_ONLY_REQUIREMENTS_TRACEABILITY.md",
+      "implementation": "ops/verification, docs/evidence",
+      "tests": [],
+      "browserTests": [],
+      "criterion": "Local integrity PASS; release NOT AUTHORIZED",
+      "closure": "Run complete regression for Evidence and release.",
+      "offlineValidation": true
+    },
+    {
+      "id": "visual-owner",
+      "kind": "owner",
+      "requirement": "Record explicit owner visual disposition against reviewed build.",
+      "closure": "Record explicit owner visual disposition against reviewed build.",
+      "dependsOn": [
+        "responsive-and-accessible-workflows"
+      ]
+    },
+    {
+      "id": "resource-target",
+      "kind": "target",
+      "requirement": "Provide representative target workload, memory and concurrency measurements.",
+      "closure": "Provide representative target workload, memory and concurrency measurements.",
+      "dependsOn": [
+        "limits-and-load"
+      ]
+    },
+    {
+      "id": "od07-owner",
+      "kind": "owner",
+      "requirement": "Record owner approval of OD-07 numerical limits after target evaluation.",
+      "closure": "Record owner approval of OD-07 numerical limits after target evaluation.",
+      "dependsOn": [
+        "resource-target"
+      ]
+    },
+    {
+      "id": "cursor-target",
+      "kind": "target",
+      "requirement": "Provide target cursor key custody, rotation, revocation and clock evidence.",
+      "closure": "Provide target cursor key custody, rotation, revocation and clock evidence.",
+      "dependsOn": []
+    },
+    {
+      "id": "proxy-target",
+      "kind": "target",
+      "requirement": "Provide deployed proxy peers, header overwrite, direct access and request-path evidence.",
+      "closure": "Provide deployed proxy peers, header overwrite, direct access and request-path evidence.",
+      "dependsOn": []
+    },
+    {
+      "id": "security-target",
+      "kind": "target",
+      "requirement": "Provide target key custody, security behavior and internal findings disposition.",
+      "closure": "Provide target key custody, security behavior and internal findings disposition.",
+      "dependsOn": []
+    },
+    {
+      "id": "clock-target",
+      "kind": "target",
+      "requirement": "Provide approved clock lineage, fencing and restart evidence.",
+      "closure": "Provide approved clock lineage, fencing and restart evidence.",
+      "dependsOn": []
+    },
+    {
+      "id": "recovery-target",
+      "kind": "target",
+      "requirement": "Provide authorized isolated restore, RPO/RTO, monitoring and cleanup evidence.",
+      "closure": "Provide authorized isolated restore, RPO/RTO, monitoring and cleanup evidence.",
+      "dependsOn": []
+    },
+    {
+      "id": "paper-owner",
+      "kind": "owner",
+      "requirement": "Record explicit OD-PAPER-05 readiness disposition.",
+      "closure": "Record explicit OD-PAPER-05 readiness disposition.",
+      "dependsOn": [
+        "paper-four-families-dimensions-and-topology",
+        "paper-cuts-folds-labels-and-instructions",
+        "paper-sheet-fit-and-estimates",
+        "paper-pdf-and-svg-zip",
+        "paper-save-and-canonical-identity",
+        "paper-persistence-and-security"
+      ]
+    },
+    {
+      "id": "paper-activation",
+      "kind": "authorization",
+      "requirement": "Obtain separate explicit Paper runtime activation authorization.",
+      "closure": "Obtain separate explicit Paper runtime activation authorization.",
+      "dependsOn": [
+        "paper-owner",
+        "cursor-target",
+        "security-target"
+      ]
+    },
+    {
+      "id": "shared-assistance",
+      "kind": "authorization",
+      "requirement": "Obtain scoped owner authorization for shared assistance and verify implementation.",
+      "closure": "Obtain scoped owner authorization for shared assistance and verify implementation.",
+      "dependsOn": []
+    },
+    {
+      "id": "shared-workflow",
+      "kind": "authorization",
+      "requirement": "Obtain scoped owner authorization for shared recovery and deletion and verify implementation.",
+      "closure": "Obtain scoped owner authorization for shared recovery and deletion and verify implementation.",
+      "dependsOn": []
+    },
+    {
+      "id": "paper-history",
+      "kind": "provenance",
+      "requirement": "Supply authentic snapshot matching the seventh historical Paper hash.",
+      "closure": "Supply authentic snapshot matching the seventh historical Paper hash.",
+      "dependsOn": [],
+      "historicalSha256": "3075b2afc8a33a025a6129580f00b79d461bfebf1d2c153e6825dc5d863f65"
+    },
+    {
+      "id": "legacy-data",
+      "kind": "applicability",
+      "requirement": "External legacy dataset is outside current V1 scope under the recorded owner decision.",
+      "closure": "External legacy dataset is outside current V1 scope under the recorded owner decision.",
+      "dependsOn": [],
+      "decision": {
+        "path": "docs/OWNER_DECISIONS.md",
+        "sha256": "86a2cfa5b6e5381132faa1ac72e2a70eee540084eeb93472bcd25b6a3ef5118a",
+        "quote": "| OR-06 | Not applicable to current V1 scope |"
+      }
+    },
+    {
+      "id": "release",
+      "kind": "authorization",
+      "requirement": "Obtain separate explicit release authorization after all applicable gates pass.",
+      "closure": "Obtain separate explicit release authorization after all applicable gates pass.",
+      "dependsOn": [
+        "paper-four-families-dimensions-and-topology",
+        "paper-cuts-folds-labels-and-instructions",
+        "paper-sheet-fit-and-estimates",
+        "paper-pdf-and-svg-zip",
+        "paper-save-and-canonical-identity",
+        "paper-persistence-and-security",
+        "book-sizes-page-counts-and-signatures",
+        "book-binding-cover-and-fit",
+        "book-saved-revision-and-exports",
+        "brick-catalogue-placements-and-connection-rules",
+        "brick-inventory-instructions-and-preview",
+        "brick-saved-identity-history-and-exports",
+        "registration-verification-and-reset",
+        "password-csrf-and-authorization",
+        "cursor-and-key-lifecycle",
+        "proxy-trust-and-secret-redaction",
+        "project-revisions-and-recovery",
+        "schema-and-recovery",
+        "responsive-and-accessible-workflows",
+        "limits-and-load",
+        "evidence-and-release",
+        "visual-owner",
+        "od07-owner",
+        "cursor-target",
+        "proxy-target",
+        "security-target",
+        "clock-target",
+        "recovery-target",
+        "paper-activation",
+        "shared-assistance",
+        "shared-workflow",
+        "paper-history",
+        "legacy-data",
+        "paper-runtime",
+        "shared-assistance-implementation",
+        "shared-workflow-implementation",
+        "deployment-configuration",
+        "migration-target",
+        "rollback-target",
+        "resource-policy-comparison"
+      ]
+    },
+    {
+      "id": "paper-runtime",
+      "kind": "local",
+      "implemented": false,
+      "requirement": "Implement and verify separately authorized Paper runtime.",
+      "closure": "Implement and verify separately authorized Paper runtime.",
+      "tests": [],
+      "dependsOn": [
+        "paper-activation"
+      ]
+    },
+    {
+      "id": "shared-assistance-implementation",
+      "kind": "local",
+      "implemented": false,
+      "requirement": "Implement and verify authorized shared assistance.",
+      "closure": "Implement and verify authorized shared assistance.",
+      "tests": [],
+      "dependsOn": [
+        "shared-assistance"
+      ]
+    },
+    {
+      "id": "shared-workflow-implementation",
+      "kind": "local",
+      "implemented": false,
+      "requirement": "Implement and verify authorized shared recovery and deletion.",
+      "closure": "Implement and verify authorized shared recovery and deletion.",
+      "tests": [],
+      "dependsOn": [
+        "shared-workflow"
+      ]
+    },
+    {
+      "id": "deployment-configuration",
+      "kind": "target",
+      "requirement": "Validate the intended deployment configuration",
+      "closure": "Provide authorized target configuration, secret-reference, dependency health and proxy evidence.",
+      "dependsOn": [
+        "schema-and-recovery"
+      ]
+    },
+    {
+      "id": "migration-target",
+      "kind": "target",
+      "requirement": "Verify target migration compatibility",
+      "closure": "Provide isolated target migration ordering, compatibility, backup and application verification.",
+      "dependsOn": [
+        "schema-and-recovery"
+      ]
+    },
+    {
+      "id": "rollback-target",
+      "kind": "target",
+      "requirement": "Verify target rollback readiness",
+      "closure": "Provide authorized isolated restore or rollback exercise, irreversible-operation review and recovery objectives.",
+      "dependsOn": [
+        "schema-and-recovery"
+      ]
+    },
+    {
+      "id": "resource-policy-comparison",
+      "kind": "resource-policy",
+      "requirement": "Compare authenticated target measurements against formally approved OD-07 limits",
+      "closure": "Provide authenticated target measurements and approved limits, then verify all measurements against those limits.",
+      "dependsOn": [
+        "resource-target",
+        "od07-owner"
+      ]
+    }
+  ]
+}

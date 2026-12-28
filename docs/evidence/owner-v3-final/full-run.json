@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "sourceBefore": "v1-source-sha256:adb6fe047b8aa4029d65352b14af5a1ac314a29707eff3a67083bd264a0a09d3",
+  "sourceAfter": "v1-source-sha256:adb6fe047b8aa4029d65352b14af5a1ac314a29707eff3a67083bd264a0a09d3",
+  "head": "8a1fbc760686e2ecc5fb1da9f0ee8c50f9671a2c",
+  "checks": [
+    {
+      "name": "readiness",
+      "command": [
+        "C:\\Users\\hruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "ops/readiness",
+        "-p",
+        "test_*.py"
+      ],
+      "exitCode": 0,
+      "startUtc": "2026-12-28T06:22:25.289649+00:00",
+      "endUtc": "2026-12-28T06:22:42.619626+00:00",
+      "logSha256": "abf89142b170f8241347ef76a6ad239f89cdb36c3ef7b77ef35564b1dabf9e0f",
+      "counts": {
+        "unittest": "71"
+      }
+    },
+    {
+      "name": "ci",
+      "command": [
+        "C:\\Users\\hruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "ops/ci",
+        "-p",
+        "test_*.py"
+      ],
+      "exitCode": 0,
+      "startUtc": "2026-12-28T06:22:42.620201+00:00",
+      "endUtc": "2026-12-28T06:22:49.725339+00:00",
+      "logSha256": "de7f2a862683ecc76eb854e7417654bc82e5e1594c13a63d1ed7574604f22209",
+      "counts": {
+        "unittest": "96"
+      }
+    },
+    {
+      "name": "capacity",
+      "command": [
+        "C:\\Users\\hruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "ops/acceptance",
+        "-p",
+        "test_*.py"
+      ],
+      "exitCode": 0,
+      "startUtc": "2026-12-28T06:22:49.725421+00:00",
+      "endUtc": "2026-12-28T06:22:50.064196+00:00",
+      "logSha256": "6a5e7efec33c79c6b9cb3e3d79119bc1a4446d43b46a0e105acdc87694144977",
+      "counts": {
+        "unittest": "9"
+      }
+    },
+    {
+      "name": "frontend-unit",
+      "command": [
+        "npm.cmd",
+        "--prefix",
+        "frontend",
+        "run",
+        "test:unit"
+      ],
+      "exitCode": 0,
+      "startUtc": "2026-12-28T06:22:50.064263+00:00",
+      "endUtc": "2026-12-28T06:22:51.044226+00:00",
+      "logSha256": "8422a06297542b829b6ffbf9ebac84a8dabf502adfb859ab17060f0a192dd267",
+      "counts": {
+        "vitest": "24"
+      }
+    },
+    {
+      "name": "frontend-build",
+      "command": [
+        "npm.cmd",
+        "--prefix",
+        "frontend",
+        "run",
+        "build"
+      ],
+      "exitCode": 0,
+      "startUtc": "2026-12-28T06:22:51.044317+00:00",
+      "endUtc": "2026-12-28T06:22:52.244500+00:00",
+      "logSha256": "e73590e1ab23c1763c7970e0f6a0e2961f9634bf4d34fb7e7d76fd2ea24ef83d",
+      "counts": {}
+    },
+    {
+      "name": "frontend-dependency-audit",
+      "command": [
+        "npm.cmd",
+        "--prefix",
+        "frontend",
+        "audit",
+        "--audit-level=high"
+      ],
+      "exitCode": 0,
+      "startUtc": "2026-12-28T06:22:52.244652+00:00",
+      "endUtc": "2026-12-28T06:22:53.560972+00:00",
+      "logSha256": "6d8c5c8f3d7684adb070417bd608d01ae90aa3dc26a65af03ffda4955f38d9a3",
+      "counts": {}
+    },
+    {
+      "name": "disposable-regression",
+      "command": [
+        "pwsh",
+        "-NoProfile",
+        "-File",
+        "frontend/scripts/test-e2e.ps1",
+        "-OperationalProbes",
+        "-LoadProbeOutput",
+        "H:\\Coding\\AI\\Codex\\makerverse\\.local\\resume-839508b\\.local\\v1-final-16\\load-25.json"
+      ],
+      "exitCode": 0,
+      "startUtc": "2026-12-28T06:22:53.561065+00:00",
+      "endUtc": "2026-12-28T06:35:06.624762+00:00",
+      "logSha256": "b53993a4c6d34048afbab976eef63b02798d9f87c70a8628c37c66af30fb3410",
+      "counts": {
+        "maven": [
+          "340",
+          "0",
+          "0",
+          "0"
+        ],
+        "playwright": "34"
+      }
+    }
+  ],
+  "complete": true
+}

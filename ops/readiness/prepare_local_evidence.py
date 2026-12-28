@@ -22,6 +22,12 @@ if (run.get('exitCode') != 0 or run.get('logSha256', '').lower() != sha(log_path
 record_path = run_path.relative_to(ROOT).as_posix()
 log = log_path.relative_to(ROOT).as_posix()
 data = load(ROOT / 'ops/readiness/evidence.json')
+if load(ROOT / 'ops/readiness/requirements.json').get('schemaVersion') == 3:
+    for gid in ('paper-runtime', 'shared-assistance-implementation', 'shared-workflow-implementation'):
+        if any(record['gate'] == gid for record in data['records']):
+            parser.exit(1, 'Unexpected preexisting included-capability evidence.\n')
+        data['records'].append(dict(id='local-' + gid, gate=gid, status='PASS_LOCAL',
+                                    scope='local', provenance='current'))
 validation = extract(args.validator_log)
 validate(validation)
 with args.validation_record.open('x', encoding='utf-8') as output:

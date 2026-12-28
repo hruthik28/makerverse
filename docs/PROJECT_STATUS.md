@@ -1,5 +1,43 @@
 # MAKERVERSE Project Status
 
+## V1 owner-approved scope and verification
+
+Governance version 3 includes Book, Brick, Paper, Shared Assistance and Shared
+Workflow. The original Paper artifact custody remains unestablished. The new
+implementation and local acceptance evidence are recorded separately from that
+historical finding.
+
+Commit `8a1fbc760686e2ecc5fb1da9f0ee8c50f9671a2c` passed the full disposable
+suite, including 340 backend tests, 24 frontend unit tests, 34 browser tests
+and the 25-user local workload. All five hosted workflows passed on that
+commit. See [the final evidence bundle](evidence/owner-v3-final/evaluation.json),
+[hosted results](evidence/owner-v3-final/hosted-ci.json) and
+[gate comparison](evidence/owner-v3-final/gate-comparison.json).
+
+V1 implementation is locally verified. Production remains NO_GO. The
+43-gate evaluation contains 23 PASS_LOCAL, 2 PASS_OWNER_APPROVED,
+1 PASS_REBASELINED, 1 NOT_APPLICABLE, 14 BLOCKED_EXTERNAL_EVIDENCE,
+1 NOT_SATISFIED and 1 NOT_AUTHORIZED. The NOT_SATISFIED Paper runtime gate
+depends on target prerequisites. The acceptance deployment is an older source
+revision. See [provider observations](OWNER_PROVIDER_RECONCILIATION.md) for
+the limits of the read-only checks. No production deployment was performed.
+
+## Owner decision reconciliation
+
+The latest owner instruction includes Book, Brick, Paper, Shared Assistance and
+Shared Workflow in V1. Previous exclusions are historical. Implementation and
+acceptance evidence remain necessary for each capability. Production remains
+NO_GO until the current evaluator verifies the actual target and release.
+
+## Owner-approved AI governance version 2
+
+The [governance policy](governance/AI-GOVERNANCE-2.md) records the owner decision,
+delegates routine execution to AI, and formalizes the four shared-scope exclusions.
+Paper history uses a separately identified baseline. Original custody remains
+unestablished. Paper activation and production release remain gated. See the
+current evaluator output for source-bound evidence and outstanding blockers.
+Production remains NO_GO.
+
 ## Candidate provenance verification
 
 The protected candidate workflow records GitHub build provenance for the

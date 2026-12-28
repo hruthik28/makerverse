@@ -7,6 +7,7 @@ import type { BookCalculation, BookCalculationInput, SavedBook } from '../../api
 import { listProjects } from '../../api/projectListingClient';
 import type { ProjectSummary } from '../../api/projectListingClient';
 import { savedProjectSelection } from '../../projects/savedProjectSelection';
+import { useProjectWriteAccess } from '../../projects/useProjectWriteAccess';
 import './book-calculation.css';
 
 const pageCounts = Array.from({ length: 15 }, (_, index) => String(8 + index * 4));
@@ -44,6 +45,7 @@ export default function BookCalculationPage() {
   const [error, setError] = useState('');
   const [fieldErrors, setFieldErrors] = useState<Readonly<Record<string, string>>>({});
   const [saved, setSaved] = useState<SavedBook | null>(null);
+  const canWrite = useProjectWriteAccess(saved?.projectId ?? selection?.projectId);
   const [savedInputKey, setSavedInputKey] = useState('');
   const [projectId, setProjectId] = useState(selection?.projectId ?? '');
   const [revision, setRevision] = useState(selection?.revision ?? '1');
@@ -140,6 +142,7 @@ export default function BookCalculationPage() {
   }
 
   async function saveProject(retry = false) {
+    if (!canWrite) return;
     if (busy || (!retry && (!result || saveUnknown))) return;
     const operation = retry ? pendingSave.current : {
       projectId: saved?.projectId ?? null, expectedVersion: saved?.currentVersion ?? 0,
@@ -283,7 +286,7 @@ export default function BookCalculationPage() {
         <section className="book-calc-card book-calc-actions" aria-label="Book project">
           <h2>Project and exports</h2>
           <div className="book-calc-action-row">
-            <button type="button" disabled={!result || busy || saveUnknown || Boolean(saved && !saved.current)} onClick={() => void saveProject()}>
+            <button type="button" disabled={!canWrite || !result || busy || saveUnknown || Boolean(saved && !saved.current)} onClick={() => void saveProject()}>
               {saved ? 'Save new revision' : 'Save Book project'}
             </button>
             {saveUnknown && pendingSave.current && <button type="button" disabled={busy} onClick={() => void saveProject(true)}>Check save outcome</button>}
@@ -292,6 +295,7 @@ export default function BookCalculationPage() {
             <button type="button" disabled={!saved?.current || busy || !result || savedInputKey !== JSON.stringify(input)}
               onClick={() => void download('SVG')}>Download SVG ZIP</button>
           </div>
+          {Boolean(saved?.projectId ?? selection?.projectId) && !canWrite && <p>Only the project owner can save new design revisions.</p>}
           {saved && <p>Project {saved.projectId} · revision {saved.revisionVersion}{!saved.current && ' · historical revision'}</p>}
           <div className="book-calc-open">
             <label>Project ID<input value={projectId} onChange={(event) => setProjectId(event.target.value)} /></label>

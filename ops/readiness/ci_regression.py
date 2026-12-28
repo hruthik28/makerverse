@@ -21,6 +21,12 @@ SPECS = (
     'book-calculation.spec.ts', 'brick-calculation.spec.ts', 'prototype.spec.ts',
     'qa-accessibility-closure.spec.ts', 'visual-matrix.spec.ts',
 )
+V3_SPECS = ('shared-project.spec.ts', 'paper-calculation.spec.ts')
+
+
+def required_specs(root=ROOT):
+    registry = load(root / 'ops/readiness/requirements.json')
+    return SPECS + V3_SPECS if registry.get('schemaVersion') == 3 else SPECS
 TOOLS = ('.github/workflows/ci.yml', 'ops/ci/verify-database.py',
          'ops/readiness/ci_regression.py', 'ops/readiness/evaluate.py',
          'ops/readiness/requirements.json')
@@ -82,7 +88,7 @@ def browser_cases(report, discovery=False):
     def walk(suite):
         for spec in suite.get('specs', []):
             file = spec['file'].replace('\\', '/').split('/')[-1]
-            if file not in SPECS:
+            if file not in SPECS + V3_SPECS:
                 raise ValueError('Unexpected browser spec')
             for test in spec['tests']:
                 key = file + ':' + spec['id'] + ':' + (test.get('projectName') or 'default')
@@ -101,7 +107,7 @@ def browser_cases(report, discovery=False):
         raise ValueError('Browser reporter errors')
     for suite in report['suites']:
         walk(suite)
-    if set(cases.values()) != set(SPECS) or len(cases) < 20:
+    if set(cases.values()) != set(required_specs()) or len(cases) < 20:
         raise ValueError('Incomplete browser inventory')
     return sorted(cases)
 
@@ -136,13 +142,18 @@ def validate(root, receipt, identity, gate=None):
             counts[name] = count
     if sum(counts.values()) < 298:
         raise ValueError('Incomplete backend regression')
+    if required_specs(root) != SPECS:
+        classes = {name.split('.')[-1] for name in counts}
+        if not {'ProjectCollaborationPostgresIntegrationTest', 'ProjectCollaborationTransitionTest',
+                'PaperCalculationServiceTest', 'PaperMultiCopyExportTest'} <= classes:
+            raise ValueError('Included capability backend acceptance missing')
     for name in ('PaperProjectHttpPostgresIntegrationTest', 'CursorProjectListingPostgresIntegrationTest'):
         if not any(key.split('.')[-1] == name for key in groups[name]):
             raise ValueError('Missing isolated backend suite')
     expected, actual = receipt['browser']['discovered'], receipt['browser']['passed']
     if (not isinstance(expected, list) or expected != sorted(set(expected)) or actual != expected or
             len(expected) < 20 or any(not re.fullmatch(r'[a-z0-9.-]+\.spec\.ts:[a-f0-9]{20}-[a-f0-9]{20}:(?:chromium|default)', x) for x in expected) or
-            {x.split(':')[0] for x in expected} != set(SPECS)):
+            {x.split(':')[0] for x in expected} != set(required_specs(root))):
         raise ValueError('Incomplete or inconsistent browser inventory')
     if gate:
         if gate['kind'] != 'local' or gate.get('implemented') is False or gate.get('offlineValidation'):
@@ -150,7 +161,7 @@ def validate(root, receipt, identity, gate=None):
         classes = {name.split('.')[-1] for name in counts}
         if not set(gate.get('tests', [])) <= classes:
             raise ValueError('Required backend tests missing')
-        if not set(gate.get('browserTests', [])) <= set(SPECS):
+        if not set(gate.get('browserTests', [])) <= set(required_specs(root)):
             raise ValueError('Required browser tests missing')
     return True
 

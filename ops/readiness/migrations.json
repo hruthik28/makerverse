@@ -78,5 +78,9 @@
   {
     "file": "V20__pin_trigger_search_paths.sql",
     "sha256": "8144600b80f6e6cbc04f38b5255c8ff9544c0b3c9f455e364cc2490da445a962"
+  },
+  {
+    "file": "V21__project_collaboration.sql",
+    "sha256": "463ff360886603f6c95cdd8ed38e20f126633c212f922b4d06288afda20045ee"
   }
 ]

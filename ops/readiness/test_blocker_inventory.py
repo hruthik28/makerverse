@@ -26,7 +26,8 @@ class InventoryTests(unittest.TestCase):
         rows = {r["id"]: r for r in module.inventory()["blockers"]}
         for name in ("paper-runtime", "shared-assistance-implementation", "shared-workflow-implementation"):
             self.assertEqual(rows[name]["kind"], "local")
-            self.assertFalse(rows[name]["autonomousClosure"])
+            self.assertTrue(rows[name]["autonomousClosure"])
+            self.assertEqual(rows[name]["applicability"], "APPLICABLE")
             self.assertTrue(rows[name]["dependsOn"])
         self.assertEqual(rows["legacy-data"]["applicability"], "NOT_APPLICABLE")
 

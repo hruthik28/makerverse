@@ -37,4 +37,4 @@ makerverse:
       listing-enabled: true
   paper:
     integration:
-      enabled: false
+      enabled: ${MAKERVERSE_PAPER_INTEGRATION_ENABLED:false}

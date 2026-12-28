@@ -4,38 +4,38 @@
     {
       "id": "visual-owner",
       "kind": "owner",
-      "closure": "Record explicit owner visual disposition against reviewed build.",
-      "reason": "Subjective implemented-state owner disposition is explicitly reserved.",
+      "closure": "Provide build-bound capture review and a scoped AI execution attestation.",
+      "reason": "Version 2 delegates technical execution while retaining evidence and release safeguards.",
       "localAction": "Run automated visual checks and review indexed states.",
-      "authority": "Owner",
+      "authority": "Owner delegation under MAKERVERSE-AI-GOVERNANCE-2",
       "evidence": "Build-bound visual review with explicit disposition and unresolved findings.",
       "command": "python -B docs/closure/visual-verify.py",
       "references": [
         "docs/closure/visual-review.md"
       ],
-      "requirement": "Record explicit owner visual disposition against reviewed build.",
+      "requirement": "Record an AI visual disposition against the reviewed build under owner governance version 2.",
       "dependsOn": [
         "responsive-and-accessible-workflows"
       ],
-      "autonomousClosure": false,
+      "autonomousClosure": true,
       "applicability": "APPLICABLE",
       "requirementId": "WP11 / MVR-VIS-02",
       "authoritativeSource": "ops/readiness/requirements.json#visual-owner",
-      "closureClassification": "EXTERNAL_OR_OWNER"
+      "closureClassification": "DELEGATED_EXECUTION_PENDING"
     },
     {
       "id": "resource-target",
       "kind": "target",
-      "closure": "Provide representative target workload, memory and concurrency measurements.",
+      "closure": "Provide source-bound load, latency, resource, database, recovery and isolation measurements at 25 active users.",
       "reason": "Local 1 GiB measurements cannot establish target capacity.",
       "localAction": "Run isolated benchmark and validate submitted measurements.",
       "authority": "Authorized environment operator",
-      "evidence": "Representative target identity, workload, resource accounting and correctness evidence.",
+      "evidence": "Measured 25-active-user realistic workflow profile and target resource evidence.",
       "command": "python -B ops/closure-resource/validate.py <directory>/manifest.json",
       "references": [
         "docs/closure/resource.md"
       ],
-      "requirement": "Provide representative target workload, memory and concurrency measurements.",
+      "requirement": "Measure realistic workflows at 25 concurrent active users on the authorized acceptance target.",
       "dependsOn": [
         "limits-and-load"
       ],
@@ -48,24 +48,24 @@
     {
       "id": "od07-owner",
       "kind": "owner",
-      "closure": "Record owner approval of OD-07 numerical limits after target evaluation.",
-      "reason": "Owner approved evaluation only, numerical limits remain candidates.",
+      "closure": "Provide target measurements, derived limits and a scoped AI execution attestation.",
+      "reason": "Version 2 delegates technical execution while retaining evidence and release safeguards.",
       "localAction": "Compare target evidence with candidate limits.",
-      "authority": "Owner",
+      "authority": "Owner delegation under MAKERVERSE-AI-GOVERNANCE-2",
       "evidence": "Explicit OD-07 decision referencing target measurements and approved limits.",
       "command": "python -B ops/readiness/decision_package.py --evaluation <evaluation.json> --output <new-file>",
       "references": [
         "docs/OD_07_LOCAL_RESOURCE_EVIDENCE.md"
       ],
-      "requirement": "Record owner approval of OD-07 numerical limits after target evaluation.",
+      "requirement": "Derive OD-07 numerical limits from measured target evaluation under owner governance version 2.",
       "dependsOn": [
         "resource-target"
       ],
-      "autonomousClosure": false,
+      "autonomousClosure": true,
       "applicability": "APPLICABLE",
       "requirementId": "WP12 / OD-07",
       "authoritativeSource": "ops/readiness/requirements.json#od07-owner",
-      "closureClassification": "EXTERNAL_OR_OWNER"
+      "closureClassification": "DELEGATED_EXECUTION_PENDING"
     },
     {
       "id": "cursor-target",
@@ -170,16 +170,16 @@
     {
       "id": "paper-owner",
       "kind": "owner",
-      "closure": "Record explicit OD-PAPER-05 readiness disposition.",
-      "reason": "OD-PAPER-05 requires owner readiness disposition.",
+      "closure": "Verify all Paper prerequisites and record a scoped AI execution attestation.",
+      "reason": "Version 2 delegates technical execution while retaining evidence and release safeguards.",
       "localAction": "Verify private geometry, persistence and disposable security.",
-      "authority": "Owner",
+      "authority": "Owner delegation under MAKERVERSE-AI-GOVERNANCE-2",
       "evidence": "Criterion-by-criterion readiness decision with evidence references.",
       "command": "python -B ops/readiness/decision_package.py --evaluation <evaluation.json> --output <new-file>",
       "references": [
         "docs/closure/PAPER_OWNER_REVIEW.md"
       ],
-      "requirement": "Record explicit OD-PAPER-05 readiness disposition.",
+      "requirement": "Record the OD-PAPER-05 technical readiness disposition under owner governance version 2.",
       "dependsOn": [
         "paper-four-families-dimensions-and-topology",
         "paper-cuts-folds-labels-and-instructions",
@@ -188,51 +188,52 @@
         "paper-save-and-canonical-identity",
         "paper-persistence-and-security"
       ],
-      "autonomousClosure": false,
+      "autonomousClosure": true,
       "applicability": "APPLICABLE",
       "requirementId": "OD-PAPER-05",
       "authoritativeSource": "ops/readiness/requirements.json#paper-owner",
-      "closureClassification": "EXTERNAL_OR_OWNER"
+      "closureClassification": "DELEGATED_EXECUTION_PENDING"
     },
     {
       "id": "paper-activation",
       "kind": "authorization",
-      "closure": "Obtain separate explicit Paper runtime activation authorization.",
-      "reason": "Readiness does not authorize runtime activation.",
+      "closure": "Verify Paper readiness, security and cursor prerequisites and record activation evidence.",
+      "reason": "Version 2 delegates technical execution while retaining evidence and release safeguards.",
       "localAction": "Prepare evidence and maintain disabled runtime.",
-      "authority": "Owner",
+      "authority": "Owner delegation under MAKERVERSE-AI-GOVERNANCE-2",
       "evidence": "Separate explicit scoped activation authorization after prerequisite gates.",
       "command": "python -B ops/readiness/decision_package.py --evaluation <evaluation.json> --output <new-file>",
       "references": [
         "docs/closure/PAPER_OWNER_REVIEW.md"
       ],
-      "requirement": "Obtain separate explicit Paper runtime activation authorization.",
+      "requirement": "Verify Paper technical readiness and activate only after security and cursor prerequisites pass.",
       "dependsOn": [
         "paper-owner",
         "cursor-target",
-        "security-target"
+        "security-target",
+        "paper-runtime"
       ],
-      "autonomousClosure": false,
+      "autonomousClosure": true,
       "applicability": "APPLICABLE",
       "requirementId": "OD-PAPER-05 / runtime activation",
       "authoritativeSource": "ops/readiness/requirements.json#paper-activation",
-      "closureClassification": "EXTERNAL_OR_OWNER"
+      "closureClassification": "DELEGATED_EXECUTION_PENDING"
     },
     {
       "id": "shared-assistance",
       "kind": "authorization",
-      "closure": "Obtain scoped owner authorization for shared assistance and verify implementation.",
-      "reason": "Shared suggestions and templates lack scoped authorization.",
-      "localAction": "Prepare contract questions only.",
-      "authority": "Owner",
-      "evidence": "Explicit scope and resource contracts, then implement and verify.",
-      "command": "python -B ops/readiness/decision_package.py --evaluation <evaluation.json> --output <new-file>",
+      "closure": "Verify the pinned version 3 owner scope decision.",
+      "reason": "Included by the latest owner decision.",
+      "localAction": "Verify version 3 governance.",
+      "authority": "Recorded owner decision version 3",
+      "evidence": "Pinned owner decision.",
+      "command": "python -B -m unittest discover -s ops/readiness",
       "references": [
         "docs/OWNER_DECISIONS.md"
       ],
-      "requirement": "Obtain scoped owner authorization for shared assistance and verify implementation.",
+      "requirement": "Apply the owner decision including Shared Assistance in V1.",
       "dependsOn": [],
-      "autonomousClosure": false,
+      "autonomousClosure": true,
       "applicability": "APPLICABLE",
       "requirementId": "WP14 / shared assistance",
       "authoritativeSource": "ops/readiness/requirements.json#shared-assistance",
@@ -241,18 +242,18 @@
     {
       "id": "shared-workflow",
       "kind": "authorization",
-      "closure": "Obtain scoped owner authorization for shared recovery and deletion and verify implementation.",
-      "reason": "Shared recovery and deletion remain separately gated.",
-      "localAction": "Verify private mutation protocol.",
-      "authority": "Owner",
-      "evidence": "Scoped authorization followed by implementation and workflow tests.",
-      "command": "python -B ops/readiness/decision_package.py --evaluation <evaluation.json> --output <new-file>",
+      "closure": "Verify the pinned version 3 owner scope decision.",
+      "reason": "Included by the latest owner decision.",
+      "localAction": "Verify version 3 governance.",
+      "authority": "Recorded owner decision version 3",
+      "evidence": "Pinned owner decision.",
+      "command": "python -B -m unittest discover -s ops/readiness",
       "references": [
         "docs/PHASE_7_IMPLEMENTATION_BACKLOG.md"
       ],
-      "requirement": "Obtain scoped owner authorization for shared recovery and deletion and verify implementation.",
+      "requirement": "Apply the owner decision including Shared Workflow in V1.",
       "dependsOn": [],
-      "autonomousClosure": false,
+      "autonomousClosure": true,
       "applicability": "APPLICABLE",
       "requirementId": "WP14 / shared recovery and deletion",
       "authoritativeSource": "ops/readiness/requirements.json#shared-workflow",
@@ -261,7 +262,7 @@
     {
       "id": "paper-history",
       "kind": "provenance",
-      "closure": "Supply authentic snapshot matching the seventh historical Paper hash.",
+      "closure": "Verify versioned historical rebaseline without claiming original custody.",
       "reason": "Seventh historical hash has no matching available snapshot.",
       "localAction": "Search legitimate workspace snapshots and archives.",
       "authority": "Evidence custodian",
@@ -270,7 +271,7 @@
       "references": [
         "docs/evidence/blocker-resolution-20261219/paper-history.json"
       ],
-      "requirement": "Supply authentic snapshot matching the seventh historical Paper hash.",
+      "requirement": "Preserve the pinned historical Paper hash and unestablished custody; verify the separately identified baseline.",
       "dependsOn": [],
       "autonomousClosure": false,
       "applicability": "APPLICABLE",
@@ -301,16 +302,16 @@
     {
       "id": "release",
       "kind": "authorization",
-      "closure": "Obtain separate explicit release authorization after all applicable gates pass.",
-      "reason": "Release requires separate authorization after prerequisites.",
+      "closure": "Provide the protected source-bound owner grant and AI execution attestation after all applicable gates pass.",
+      "reason": "Version 2 delegates technical execution while retaining evidence and release safeguards.",
       "localAction": "Run preflight and prepare decision request.",
-      "authority": "Owner",
+      "authority": "Owner explicit production grant",
       "evidence": "All applicable gates passed and explicit release decision.",
       "command": "python -B ops/readiness/evaluate.py --output <new-directory>",
       "references": [
         "docs/RELEASE_CRITERIA.md"
       ],
-      "requirement": "Obtain separate explicit release authorization after all applicable gates pass.",
+      "requirement": "Obtain an explicit owner production grant bound to the exact commit, image digest and service.",
       "dependsOn": [
         "paper-four-families-dimensions-and-topology",
         "paper-cuts-folds-labels-and-instructions",
@@ -357,7 +358,7 @@
       "applicability": "APPLICABLE",
       "requirementId": "WP14 / release criteria",
       "authoritativeSource": "ops/readiness/requirements.json#release",
-      "closureClassification": "EXTERNAL_OR_OWNER"
+      "closureClassification": "EXPLICIT_OWNER_GRANT_REQUIRED"
     },
     {
       "id": "deployment-configuration",
@@ -451,34 +452,36 @@
     {
       "id": "paper-runtime",
       "kind": "local",
-      "closure": "Implement and verify separately authorized Paper runtime.",
+      "closure": "Verify source-bound Paper UI, API, persistence and real export acceptance.",
       "reason": "General Paper runtime remains unimplemented and gated.",
-      "localAction": "Complete private verification; implement only after separate activation authorization.",
-      "authority": "Owner then authorized implementation",
-      "evidence": "Authorized runtime, editor and exports with contract, security and browser tests.",
-      "command": "python -B ops/readiness/evaluate.py --output <new-directory>",
+      "localAction": "Run source-bound integration and browser acceptance.",
+      "authority": "AI implementation and verification",
+      "evidence": "Source-bound backend, persistence, security and browser acceptance tests.",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File frontend/scripts/test-e2e.ps1 -OperationalProbes",
       "references": [
         "docs/closure/PAPER_OWNER_REVIEW.md"
       ],
-      "requirement": "Implement and verify separately authorized Paper runtime.",
+      "requirement": "Implement and verify the included Paper runtime.",
       "dependsOn": [
-        "paper-activation"
+        "paper-owner",
+        "cursor-and-key-lifecycle",
+        "password-csrf-and-authorization"
       ],
-      "autonomousClosure": false,
+      "autonomousClosure": true,
       "applicability": "APPLICABLE",
       "requirementId": "OD-PAPER-05 / runtime activation",
       "authoritativeSource": "ops/readiness/requirements.json#paper-runtime",
-      "closureClassification": "AUTHORIZED_IMPLEMENTATION_PENDING"
+      "closureClassification": "IMPLEMENTATION_EVIDENCE_REQUIRED"
     },
     {
       "id": "shared-assistance-implementation",
       "kind": "local",
-      "closure": "Implement and verify authorized shared assistance.",
+      "closure": "Verify source-bound implementation, authorization, persistence and browser acceptance for shared-assistance-implementation.",
       "reason": "Shared assistance lacks scoped authorization and implementation.",
-      "localAction": "Prepare bounded contracts only until owner authorizes.",
-      "authority": "Owner then authorized implementation",
-      "evidence": "Approved scope and verified deterministic suggestions and template workflows.",
-      "command": "python -B ops/readiness/evaluate.py --output <new-directory>",
+      "localAction": "Run source-bound integration and browser acceptance.",
+      "authority": "AI implementation and verification",
+      "evidence": "Source-bound backend, persistence, security and browser acceptance tests.",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File frontend/scripts/test-e2e.ps1 -OperationalProbes",
       "references": [
         "docs/OWNER_DECISIONS.md"
       ],
@@ -486,21 +489,21 @@
       "dependsOn": [
         "shared-assistance"
       ],
-      "autonomousClosure": false,
+      "autonomousClosure": true,
       "applicability": "APPLICABLE",
       "requirementId": "WP14 / shared assistance",
       "authoritativeSource": "ops/readiness/requirements.json#shared-assistance-implementation",
-      "closureClassification": "AUTHORIZED_IMPLEMENTATION_PENDING"
+      "closureClassification": "IMPLEMENTATION_EVIDENCE_REQUIRED"
     },
     {
       "id": "shared-workflow-implementation",
       "kind": "local",
-      "closure": "Implement and verify authorized shared recovery and deletion.",
+      "closure": "Verify source-bound implementation, authorization, persistence and browser acceptance for shared-workflow-implementation.",
       "reason": "Shared recovery and deletion lack scoped authorization and implementation.",
-      "localAction": "Verify private mutation protocol.",
-      "authority": "Owner then authorized implementation",
-      "evidence": "Approved shared scope and verified browser, recovery, deletion and isolation workflows.",
-      "command": "python -B ops/readiness/evaluate.py --output <new-directory>",
+      "localAction": "Run source-bound integration and browser acceptance.",
+      "authority": "AI implementation and verification",
+      "evidence": "Source-bound backend, persistence, security and browser acceptance tests.",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File frontend/scripts/test-e2e.ps1 -OperationalProbes",
       "references": [
         "docs/PHASE_7_IMPLEMENTATION_BACKLOG.md"
       ],
@@ -508,11 +511,11 @@
       "dependsOn": [
         "shared-workflow"
       ],
-      "autonomousClosure": false,
+      "autonomousClosure": true,
       "applicability": "APPLICABLE",
       "requirementId": "WP14 / shared recovery and deletion",
       "authoritativeSource": "ops/readiness/requirements.json#shared-workflow-implementation",
-      "closureClassification": "AUTHORIZED_IMPLEMENTATION_PENDING"
+      "closureClassification": "IMPLEMENTATION_EVIDENCE_REQUIRED"
     }
   ]
 }

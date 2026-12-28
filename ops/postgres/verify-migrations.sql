@@ -3,7 +3,7 @@
 BEGIN TRANSACTION READ ONLY;
 DO $$
 BEGIN
-    IF (SELECT count(*) FROM public.flyway_schema_history) <> 20 THEN
+    IF (SELECT count(*) FROM public.flyway_schema_history) <> 21 THEN
         RAISE EXCEPTION 'Unexpected Flyway history row count';
     END IF;
 

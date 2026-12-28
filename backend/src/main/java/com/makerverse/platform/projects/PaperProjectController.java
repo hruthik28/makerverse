@@ -6,7 +6,6 @@ import com.makerverse.platform.projects.PaperProjectIntegrationConfiguration.Pap
 import com.makerverse.platform.security.ClientAddressResolver;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
-import org.springframework.context.annotation.Profile;
 import org.springframework.http.CacheControl;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -24,9 +23,8 @@ import java.text.Normalizer;
 import java.util.Set;
 import java.util.UUID;
 
-/** Disposable-only HTTP adapter for the already implemented private Paper persistence operations. */
+/** Authenticated HTTP adapter for private Paper persistence operations. */
 @RestController
-@Profile("makerverse-disposable-e2e")
 @ConditionalOnProperty(name = "makerverse.paper.integration.enabled", havingValue = "true")
 public final class PaperProjectController {
     private static final Set<String> CREATE_FIELDS = Set.of("operationId", "name", "studio");
@@ -104,6 +102,12 @@ public final class PaperProjectController {
                 new Compatibility("NOT_EVALUATED"), null);
         return ResponseEntity.ok().cacheControl(CacheControl.noStore())
                 .body(new SaveResponse(project, revision, false, result.receiptExpiresAt()));
+    }
+
+    @PostMapping("/api/v1/paper/projects/{projectId}/configuration")
+    public ResponseEntity<?> saveFromPaper(@PathVariable UUID projectId, @RequestBody JsonNode body,
+            @RequestHeader(value = DEADLINE_HEADER, required = false) String deadline, HttpServletRequest request) {
+        return save(projectId, body, deadline, request);
     }
 
     private static CreateInput validateCreate(JsonNode body, String deadline) {

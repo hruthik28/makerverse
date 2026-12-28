@@ -9,14 +9,14 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[2]
-STATES = {'PASS_LOCAL', 'PASS_TARGET', 'PASS_OWNER_APPROVED', 'IMPLEMENTED_UNVERIFIED',
+STATES = {'PASS_LOCAL', 'PASS_TARGET', 'PASS_OWNER_APPROVED', 'PASS_DELEGATED', 'PASS_REBASELINED', 'IMPLEMENTED_UNVERIFIED',
           'BLOCKED_EXTERNAL_EVIDENCE', 'BLOCKED_OWNER_DECISION', 'NOT_AUTHORIZED',
           'NOT_SATISFIED', 'NOT_APPLICABLE', 'FAILED'}
 SUCCESS = {'PASS_LOCAL', 'PASS_TARGET', 'PASS_OWNER_APPROVED', 'NOT_APPLICABLE'}
 EXPECTED = {'local': 'PASS_LOCAL', 'target': 'PASS_TARGET', 'owner': 'PASS_OWNER_APPROVED',
             'authorization': 'PASS_OWNER_APPROVED', 'applicability': 'NOT_APPLICABLE',
             'provenance': 'PASS_LOCAL', 'resource-policy': 'PASS_TARGET'}
-SUCCESS = SUCCESS | {'NOT_APPLICABLE'}
+SUCCESS = SUCCESS | {'NOT_APPLICABLE', 'PASS_DELEGATED', 'PASS_REBASELINED'}
 BROWSER_RESULT = re.compile(r'\b(\d+) passed \(([\d.]+(?:ms|s|m)(?: [\d.]+s)?)\)')
 
 
@@ -123,7 +123,7 @@ def trusted_records(root, policy_path, pin):
     if sha(path) != pin:
         raise ValueError('Trust policy pin mismatch')
     policy = load(path)
-    if (set(policy) != {'schemaVersion', 'records', 'keys'} or policy.get('schemaVersion') != 2 or
+    if (set(policy) != {'schemaVersion', 'records', 'keys'} or policy.get('schemaVersion') not in (2, 3) or
             not isinstance(policy['records'], list) or not policy['records'] or
             not isinstance(policy['keys'], list) or not policy['keys']):
         raise ValueError('Invalid trust policy')
@@ -141,6 +141,10 @@ def trusted_records(root, policy_path, pin):
         required = {'id', 'gate', 'kind', 'status', 'sourceIdentity', 'registrySha256', 'verifiedAt',
                     'authorityReference', 'authorityIdentity', 'keyId', 'signature', 'decision', 'evidence'}
         allowed = required | {'expiresAt', 'environmentId', 'environmentKind', 'authorizedAction', 'authorityIdentity', 'authorizationReference'}
+        governed = policy['schemaVersion'] == 3
+        if governed:
+            required |= {'schemaVersion', 'execution', 'ownerDecision'}
+            allowed |= {'schemaVersion', 'execution', 'ownerDecision', 'releaseGrant'}
         if record.get('kind') == 'target':
             required |= {'expiresAt', 'authorizationReference'}
         if record.get('kind') in ('owner', 'authorization'):
@@ -149,9 +153,9 @@ def trusted_records(root, policy_path, pin):
             required |= {'authorizedAction'}
         if (not required <= set(record) or not set(record) <= allowed or
                 any(not isinstance(record[k], str) or not record[k].strip()
-                    for k in required - {'evidence'}) or
+                    for k in required - {'evidence', 'schemaVersion', 'execution', 'ownerDecision'}) or
                 record['kind'] not in ('target', 'owner', 'authorization') or
-                record['status'] != EXPECTED[record['kind']] or
+                record['status'] != ('PASS_DELEGATED' if governed and record['kind'] != 'target' else EXPECTED[record['kind']]) or
                 record['decision'] != ('VERIFIED' if record['kind'] == 'target' else 'APPROVED') or
                 not re.fullmatch(r'source-set-sha256:[0-9a-f]{64}', record['sourceIdentity']) or
                 not re.fullmatch(r'[0-9a-f]{64}', record['registrySha256']) or
@@ -166,6 +170,11 @@ def trusted_records(root, policy_path, pin):
         if record['keyId'] not in keys:
             raise ValueError('Unknown authority key')
         verify_signature(record, keys[record['keyId']])
+        if governed:
+            from governance import validate_execution, validate_governance
+            if record['schemaVersion'] != 3:
+                raise ValueError('Unsupported AI execution attestation')
+            validate_execution(record, validate_governance(root, load(root / 'ops/readiness/requirements.json')))
         for reference in record['evidence']:
             if set(reference) != {'path', 'sha256'}:
                 raise ValueError('Malformed attestation evidence')
@@ -178,8 +187,12 @@ def trusted_records(root, policy_path, pin):
 
 def evaluate(root, registry, evidence, identity, now, trusted=None, local_run=None):
     trusted = trusted or {}
-    if registry.get('schemaVersion') != 1 or evidence.get('schemaVersion') != 1:
+    if registry.get('schemaVersion') not in (1, 2, 3) or evidence.get('schemaVersion') != 1:
         raise ValueError('Unsupported schema')
+    governance = None
+    if registry['schemaVersion'] in (2, 3):
+        from governance import validate_governance
+        governance = validate_governance(root, registry)
     gates = {}
     for gate in registry['gates']:
         if gate['id'] in gates or gate['kind'] not in EXPECTED:
@@ -207,10 +220,35 @@ def evaluate(root, registry, evidence, identity, now, trusted=None, local_run=No
         gate = gates[gid]
         dependencies = [visit(dep) for dep in gate.get('dependsOn', [])]
         kind = gate['kind']
+        if governance and (gid in governance['exclusions'] or gid == 'paper-history'):
+            if any(r['gate'] == gid for r in records.values()):
+                raise ValueError('Governed disposition cannot be overridden by evidence: ' + gid)
+            if gid in governance['exclusions']:
+                status, checks = 'NOT_APPLICABLE', ['Owner-approved solo scope, governance version 2']
+            else:
+                status, checks = 'PASS_REBASELINED', [
+                    'Original historical custody not established; new baseline verified under governance version 2']
+            result = dict(id=gid, status=status, kind=kind, artifacts=[], checks=checks,
+                          dependencies=[dict(id=d['id'], status=d['status']) for d in dependencies], closure=None)
+            results[gid] = result
+            visiting.remove(gid)
+            return result
+        if registry['schemaVersion'] == 3 and gid in ('shared-assistance', 'shared-workflow'):
+            from governance import SCOPE_APPROVALS
+            if gid not in SCOPE_APPROVALS or any(r['gate'] == gid for r in records.values()):
+                raise ValueError('Owner scope decision cannot be overridden: ' + gid)
+            result = dict(id=gid, status='PASS_OWNER_APPROVED', kind=kind, artifacts=[],
+                checks=['Included by pinned owner decision MAKERVERSE-AI-GOVERNANCE-3'],
+                dependencies=[dict(id=d['id'], status=d['status']) for d in dependencies], closure=None)
+            results[gid] = result
+            visiting.remove(gid)
+            return result
         status = {'local': 'NOT_SATISFIED' if gate.get('implemented') is False else 'IMPLEMENTED_UNVERIFIED', 'target': 'BLOCKED_EXTERNAL_EVIDENCE',
                   'owner': 'BLOCKED_OWNER_DECISION', 'authorization': 'NOT_AUTHORIZED',
                   'applicability': 'IMPLEMENTED_UNVERIFIED', 'provenance': 'NOT_SATISFIED',
                   'resource-policy': 'BLOCKED_EXTERNAL_EVIDENCE'}[kind]
+        if governance and gid in governance['delegatedGates']:
+            status = 'BLOCKED_EXTERNAL_EVIDENCE'
         if kind == 'applicability':
             decision = gate['decision']
             path = verify_artifact(root, decision)
@@ -345,9 +383,15 @@ def evaluate(root, registry, evidence, identity, now, trusted=None, local_run=No
                     if r['id'] not in trusted:
                         raise ValueError('Independently pinned attestation required')
                     attestation, entry = trusted[r['id']]
+                    if governance:
+                        from governance import validate_execution
+                        if attestation.get('schemaVersion') != 3:
+                            raise ValueError('AI execution attestation required')
+                        validate_execution(attestation, governance)
+                    expected = 'PASS_DELEGATED' if governance and kind in ('owner', 'authorization') else EXPECTED[kind]
                     if (attestation.get('gate') != gid or attestation.get('sourceIdentity') != identity or
                         attestation.get('registrySha256') != registry_identity(registry) or
-                        attestation.get('kind') != kind or attestation.get('status') != EXPECTED[kind] or
+                        attestation.get('kind') != kind or attestation.get('status') != expected or
                         attestation.get('evidence') != r['artifacts'] or not attestation.get('authorityReference') or
                         r.get('scope') != kind):
                         raise ValueError('Attestation scope or decision mismatch')
@@ -364,7 +408,8 @@ def evaluate(root, registry, evidence, identity, now, trusted=None, local_run=No
                             raise ValueError('Bounded target authorization required')
                         from target_submission import validate
                         validate(root, r['artifacts'], gid, identity, attestation['environmentId'], when, now,
-                                 gate.get('maxAgeSeconds'), attestation['authorizationReference'])
+                                 gate.get('maxAgeSeconds'), attestation['authorizationReference'],
+                                 (governance or {}).get('acceptanceTargets', {}).get('concurrentActiveUsers'))
                     if kind == 'target' and attestation.get('decision') != 'VERIFIED':
                         raise ValueError('Explicit target verification required')
                     if kind in ('owner', 'authorization') and attestation.get('decision') != 'APPROVED':
@@ -373,10 +418,13 @@ def evaluate(root, registry, evidence, identity, now, trusted=None, local_run=No
                         raise ValueError('Attributable owner identity required')
                     if kind == 'authorization' and attestation.get('authorizedAction') != gid:
                         raise ValueError('Explicit scoped authorization required')
-                    if r['status'] != EXPECTED[kind]:
+                    if governance and gid == 'visual-owner':
+                        from visual_review import validate_review
+                        validate_review(root, r['artifacts'], identity)
+                    if r['status'] != expected:
                         raise ValueError('Evidence status mismatch')
                     checks.append('pinned authority attestation verified')
-                status = EXPECTED[kind]
+                status = 'PASS_DELEGATED' if governance and kind in ('owner', 'authorization') else EXPECTED[kind]
             except (ValueError, KeyError, OSError, TypeError) as error:
                 status = 'FAILED'
                 checks.append(str(error))
@@ -411,14 +459,14 @@ def main():
                            trusted_records(ROOT, args.trust_policy, args.trust_sha256), args.local_run)
         release = next(r for r in results if r['id'] == 'release')
         state = 'FAILED' if any(r['status'] == 'FAILED' for r in results) else (
-            'READY_FOR_AUTHORIZED_RELEASE' if release['status'] == 'PASS_OWNER_APPROVED' else 'BLOCKED')
+            'READY_FOR_AUTHORIZED_RELEASE' if release['status'] in ('PASS_OWNER_APPROVED', 'PASS_DELEGATED') else 'BLOCKED')
         report = dict(schemaVersion=1, evaluatedAt=now.isoformat(), sourceIdentity=identity,
                       registrySha256=registry_identity(load(registry_path)), registryFileSha256=sha(registry_path),
                       release=state, gates=results)
         out = Path(args.output); out.mkdir(parents=True, exist_ok=False)
         (out / 'evaluation.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
         (out / 'evaluation.md').write_text('# V1 acceptance\n\n' + state + '\n\n' + '\n'.join(
-            f"- {r['id']} — {r['status']}" + (f". {r['closure']}" if r['closure'] else '') for r in results) + '\n', encoding='utf-8')
+            f"- {r['id']} â€” {r['status']}" + (f". {r['closure']}" if r['closure'] else '') for r in results) + '\n', encoding='utf-8')
         print(state)
         return 1 if state == 'FAILED' else 0 if state == 'READY_FOR_AUTHORIZED_RELEASE' else 2
     except (ValueError, KeyError, TypeError, OSError, StopIteration) as error:

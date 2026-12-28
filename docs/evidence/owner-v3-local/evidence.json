@@ -1,0 +1,525 @@
+{
+  "schemaVersion": 1,
+  "records": [
+    {
+      "id": "local-paper-four-families-dimensions-and-topology",
+      "gate": "paper-four-families-dimensions-and-topology",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-28T05:11:25.1303563Z",
+      "sourceIdentity": "source-set-sha256:00947568006bc1dcd0b5b31b5c3627a7fc93f2dc72cd7236a5769d300d66bc3a",
+      "artifacts": [
+        {
+          "path": "docs/evidence/owner-v3-local/run.json",
+          "sha256": "cac3bd4a61ab4da5207e189ca971b6f28d8aae00f10475e0c6e1fa5621c3a795"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/regression.log",
+          "sha256": "5e9ce5d95d53df18368c637e019364b07784f889ff8fd023521bdb0bdb2eb377"
+        }
+      ],
+      "runRecord": "docs/evidence/owner-v3-local/run.json",
+      "log": "docs/evidence/owner-v3-local/regression.log"
+    },
+    {
+      "id": "local-paper-cuts-folds-labels-and-instructions",
+      "gate": "paper-cuts-folds-labels-and-instructions",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-28T05:11:25.1303563Z",
+      "sourceIdentity": "source-set-sha256:00947568006bc1dcd0b5b31b5c3627a7fc93f2dc72cd7236a5769d300d66bc3a",
+      "artifacts": [
+        {
+          "path": "docs/evidence/owner-v3-local/run.json",
+          "sha256": "cac3bd4a61ab4da5207e189ca971b6f28d8aae00f10475e0c6e1fa5621c3a795"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/regression.log",
+          "sha256": "5e9ce5d95d53df18368c637e019364b07784f889ff8fd023521bdb0bdb2eb377"
+        }
+      ],
+      "runRecord": "docs/evidence/owner-v3-local/run.json",
+      "log": "docs/evidence/owner-v3-local/regression.log"
+    },
+    {
+      "id": "local-paper-sheet-fit-and-estimates",
+      "gate": "paper-sheet-fit-and-estimates",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-28T05:11:25.1303563Z",
+      "sourceIdentity": "source-set-sha256:00947568006bc1dcd0b5b31b5c3627a7fc93f2dc72cd7236a5769d300d66bc3a",
+      "artifacts": [
+        {
+          "path": "docs/evidence/owner-v3-local/run.json",
+          "sha256": "cac3bd4a61ab4da5207e189ca971b6f28d8aae00f10475e0c6e1fa5621c3a795"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/regression.log",
+          "sha256": "5e9ce5d95d53df18368c637e019364b07784f889ff8fd023521bdb0bdb2eb377"
+        }
+      ],
+      "runRecord": "docs/evidence/owner-v3-local/run.json",
+      "log": "docs/evidence/owner-v3-local/regression.log"
+    },
+    {
+      "id": "local-paper-pdf-and-svg-zip",
+      "gate": "paper-pdf-and-svg-zip",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-28T05:11:25.1303563Z",
+      "sourceIdentity": "source-set-sha256:00947568006bc1dcd0b5b31b5c3627a7fc93f2dc72cd7236a5769d300d66bc3a",
+      "artifacts": [
+        {
+          "path": "docs/evidence/owner-v3-local/run.json",
+          "sha256": "cac3bd4a61ab4da5207e189ca971b6f28d8aae00f10475e0c6e1fa5621c3a795"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/regression.log",
+          "sha256": "5e9ce5d95d53df18368c637e019364b07784f889ff8fd023521bdb0bdb2eb377"
+        }
+      ],
+      "runRecord": "docs/evidence/owner-v3-local/run.json",
+      "log": "docs/evidence/owner-v3-local/regression.log"
+    },
+    {
+      "id": "local-paper-save-and-canonical-identity",
+      "gate": "paper-save-and-canonical-identity",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-28T05:11:25.1303563Z",
+      "sourceIdentity": "source-set-sha256:00947568006bc1dcd0b5b31b5c3627a7fc93f2dc72cd7236a5769d300d66bc3a",
+      "artifacts": [
+        {
+          "path": "docs/evidence/owner-v3-local/run.json",
+          "sha256": "cac3bd4a61ab4da5207e189ca971b6f28d8aae00f10475e0c6e1fa5621c3a795"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/regression.log",
+          "sha256": "5e9ce5d95d53df18368c637e019364b07784f889ff8fd023521bdb0bdb2eb377"
+        }
+      ],
+      "runRecord": "docs/evidence/owner-v3-local/run.json",
+      "log": "docs/evidence/owner-v3-local/regression.log"
+    },
+    {
+      "id": "local-paper-persistence-and-security",
+      "gate": "paper-persistence-and-security",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-28T05:11:25.1303563Z",
+      "sourceIdentity": "source-set-sha256:00947568006bc1dcd0b5b31b5c3627a7fc93f2dc72cd7236a5769d300d66bc3a",
+      "artifacts": [
+        {
+          "path": "docs/evidence/owner-v3-local/run.json",
+          "sha256": "cac3bd4a61ab4da5207e189ca971b6f28d8aae00f10475e0c6e1fa5621c3a795"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/regression.log",
+          "sha256": "5e9ce5d95d53df18368c637e019364b07784f889ff8fd023521bdb0bdb2eb377"
+        }
+      ],
+      "runRecord": "docs/evidence/owner-v3-local/run.json",
+      "log": "docs/evidence/owner-v3-local/regression.log"
+    },
+    {
+      "id": "local-book-sizes-page-counts-and-signatures",
+      "gate": "book-sizes-page-counts-and-signatures",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-28T05:11:25.1303563Z",
+      "sourceIdentity": "source-set-sha256:00947568006bc1dcd0b5b31b5c3627a7fc93f2dc72cd7236a5769d300d66bc3a",
+      "artifacts": [
+        {
+          "path": "docs/evidence/owner-v3-local/run.json",
+          "sha256": "cac3bd4a61ab4da5207e189ca971b6f28d8aae00f10475e0c6e1fa5621c3a795"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/regression.log",
+          "sha256": "5e9ce5d95d53df18368c637e019364b07784f889ff8fd023521bdb0bdb2eb377"
+        }
+      ],
+      "runRecord": "docs/evidence/owner-v3-local/run.json",
+      "log": "docs/evidence/owner-v3-local/regression.log"
+    },
+    {
+      "id": "local-book-binding-cover-and-fit",
+      "gate": "book-binding-cover-and-fit",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-28T05:11:25.1303563Z",
+      "sourceIdentity": "source-set-sha256:00947568006bc1dcd0b5b31b5c3627a7fc93f2dc72cd7236a5769d300d66bc3a",
+      "artifacts": [
+        {
+          "path": "docs/evidence/owner-v3-local/run.json",
+          "sha256": "cac3bd4a61ab4da5207e189ca971b6f28d8aae00f10475e0c6e1fa5621c3a795"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/regression.log",
+          "sha256": "5e9ce5d95d53df18368c637e019364b07784f889ff8fd023521bdb0bdb2eb377"
+        }
+      ],
+      "runRecord": "docs/evidence/owner-v3-local/run.json",
+      "log": "docs/evidence/owner-v3-local/regression.log"
+    },
+    {
+      "id": "local-book-saved-revision-and-exports",
+      "gate": "book-saved-revision-and-exports",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-28T05:11:25.1303563Z",
+      "sourceIdentity": "source-set-sha256:00947568006bc1dcd0b5b31b5c3627a7fc93f2dc72cd7236a5769d300d66bc3a",
+      "artifacts": [
+        {
+          "path": "docs/evidence/owner-v3-local/run.json",
+          "sha256": "cac3bd4a61ab4da5207e189ca971b6f28d8aae00f10475e0c6e1fa5621c3a795"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/regression.log",
+          "sha256": "5e9ce5d95d53df18368c637e019364b07784f889ff8fd023521bdb0bdb2eb377"
+        }
+      ],
+      "runRecord": "docs/evidence/owner-v3-local/run.json",
+      "log": "docs/evidence/owner-v3-local/regression.log"
+    },
+    {
+      "id": "local-brick-catalogue-placements-and-connection-rules",
+      "gate": "brick-catalogue-placements-and-connection-rules",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-28T05:11:25.1303563Z",
+      "sourceIdentity": "source-set-sha256:00947568006bc1dcd0b5b31b5c3627a7fc93f2dc72cd7236a5769d300d66bc3a",
+      "artifacts": [
+        {
+          "path": "docs/evidence/owner-v3-local/run.json",
+          "sha256": "cac3bd4a61ab4da5207e189ca971b6f28d8aae00f10475e0c6e1fa5621c3a795"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/regression.log",
+          "sha256": "5e9ce5d95d53df18368c637e019364b07784f889ff8fd023521bdb0bdb2eb377"
+        }
+      ],
+      "runRecord": "docs/evidence/owner-v3-local/run.json",
+      "log": "docs/evidence/owner-v3-local/regression.log"
+    },
+    {
+      "id": "local-brick-inventory-instructions-and-preview",
+      "gate": "brick-inventory-instructions-and-preview",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-28T05:11:25.1303563Z",
+      "sourceIdentity": "source-set-sha256:00947568006bc1dcd0b5b31b5c3627a7fc93f2dc72cd7236a5769d300d66bc3a",
+      "artifacts": [
+        {
+          "path": "docs/evidence/owner-v3-local/run.json",
+          "sha256": "cac3bd4a61ab4da5207e189ca971b6f28d8aae00f10475e0c6e1fa5621c3a795"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/regression.log",
+          "sha256": "5e9ce5d95d53df18368c637e019364b07784f889ff8fd023521bdb0bdb2eb377"
+        }
+      ],
+      "runRecord": "docs/evidence/owner-v3-local/run.json",
+      "log": "docs/evidence/owner-v3-local/regression.log"
+    },
+    {
+      "id": "local-brick-saved-identity-history-and-exports",
+      "gate": "brick-saved-identity-history-and-exports",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-28T05:11:25.1303563Z",
+      "sourceIdentity": "source-set-sha256:00947568006bc1dcd0b5b31b5c3627a7fc93f2dc72cd7236a5769d300d66bc3a",
+      "artifacts": [
+        {
+          "path": "docs/evidence/owner-v3-local/run.json",
+          "sha256": "cac3bd4a61ab4da5207e189ca971b6f28d8aae00f10475e0c6e1fa5621c3a795"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/regression.log",
+          "sha256": "5e9ce5d95d53df18368c637e019364b07784f889ff8fd023521bdb0bdb2eb377"
+        }
+      ],
+      "runRecord": "docs/evidence/owner-v3-local/run.json",
+      "log": "docs/evidence/owner-v3-local/regression.log"
+    },
+    {
+      "id": "local-registration-verification-and-reset",
+      "gate": "registration-verification-and-reset",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-28T05:11:25.1303563Z",
+      "sourceIdentity": "source-set-sha256:00947568006bc1dcd0b5b31b5c3627a7fc93f2dc72cd7236a5769d300d66bc3a",
+      "artifacts": [
+        {
+          "path": "docs/evidence/owner-v3-local/run.json",
+          "sha256": "cac3bd4a61ab4da5207e189ca971b6f28d8aae00f10475e0c6e1fa5621c3a795"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/regression.log",
+          "sha256": "5e9ce5d95d53df18368c637e019364b07784f889ff8fd023521bdb0bdb2eb377"
+        }
+      ],
+      "runRecord": "docs/evidence/owner-v3-local/run.json",
+      "log": "docs/evidence/owner-v3-local/regression.log"
+    },
+    {
+      "id": "local-password-csrf-and-authorization",
+      "gate": "password-csrf-and-authorization",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-28T05:11:25.1303563Z",
+      "sourceIdentity": "source-set-sha256:00947568006bc1dcd0b5b31b5c3627a7fc93f2dc72cd7236a5769d300d66bc3a",
+      "artifacts": [
+        {
+          "path": "docs/evidence/owner-v3-local/run.json",
+          "sha256": "cac3bd4a61ab4da5207e189ca971b6f28d8aae00f10475e0c6e1fa5621c3a795"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/regression.log",
+          "sha256": "5e9ce5d95d53df18368c637e019364b07784f889ff8fd023521bdb0bdb2eb377"
+        }
+      ],
+      "runRecord": "docs/evidence/owner-v3-local/run.json",
+      "log": "docs/evidence/owner-v3-local/regression.log"
+    },
+    {
+      "id": "local-cursor-and-key-lifecycle",
+      "gate": "cursor-and-key-lifecycle",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-28T05:11:25.1303563Z",
+      "sourceIdentity": "source-set-sha256:00947568006bc1dcd0b5b31b5c3627a7fc93f2dc72cd7236a5769d300d66bc3a",
+      "artifacts": [
+        {
+          "path": "docs/evidence/owner-v3-local/run.json",
+          "sha256": "cac3bd4a61ab4da5207e189ca971b6f28d8aae00f10475e0c6e1fa5621c3a795"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/regression.log",
+          "sha256": "5e9ce5d95d53df18368c637e019364b07784f889ff8fd023521bdb0bdb2eb377"
+        }
+      ],
+      "runRecord": "docs/evidence/owner-v3-local/run.json",
+      "log": "docs/evidence/owner-v3-local/regression.log"
+    },
+    {
+      "id": "local-proxy-trust-and-secret-redaction",
+      "gate": "proxy-trust-and-secret-redaction",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-28T05:11:25.1303563Z",
+      "sourceIdentity": "source-set-sha256:00947568006bc1dcd0b5b31b5c3627a7fc93f2dc72cd7236a5769d300d66bc3a",
+      "artifacts": [
+        {
+          "path": "docs/evidence/owner-v3-local/run.json",
+          "sha256": "cac3bd4a61ab4da5207e189ca971b6f28d8aae00f10475e0c6e1fa5621c3a795"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/regression.log",
+          "sha256": "5e9ce5d95d53df18368c637e019364b07784f889ff8fd023521bdb0bdb2eb377"
+        }
+      ],
+      "runRecord": "docs/evidence/owner-v3-local/run.json",
+      "log": "docs/evidence/owner-v3-local/regression.log"
+    },
+    {
+      "id": "local-project-revisions-and-recovery",
+      "gate": "project-revisions-and-recovery",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-28T05:11:25.1303563Z",
+      "sourceIdentity": "source-set-sha256:00947568006bc1dcd0b5b31b5c3627a7fc93f2dc72cd7236a5769d300d66bc3a",
+      "artifacts": [
+        {
+          "path": "docs/evidence/owner-v3-local/run.json",
+          "sha256": "cac3bd4a61ab4da5207e189ca971b6f28d8aae00f10475e0c6e1fa5621c3a795"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/regression.log",
+          "sha256": "5e9ce5d95d53df18368c637e019364b07784f889ff8fd023521bdb0bdb2eb377"
+        }
+      ],
+      "runRecord": "docs/evidence/owner-v3-local/run.json",
+      "log": "docs/evidence/owner-v3-local/regression.log"
+    },
+    {
+      "id": "local-schema-and-recovery",
+      "gate": "schema-and-recovery",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-28T05:11:25.1303563Z",
+      "sourceIdentity": "source-set-sha256:00947568006bc1dcd0b5b31b5c3627a7fc93f2dc72cd7236a5769d300d66bc3a",
+      "artifacts": [
+        {
+          "path": "docs/evidence/owner-v3-local/run.json",
+          "sha256": "cac3bd4a61ab4da5207e189ca971b6f28d8aae00f10475e0c6e1fa5621c3a795"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/regression.log",
+          "sha256": "5e9ce5d95d53df18368c637e019364b07784f889ff8fd023521bdb0bdb2eb377"
+        }
+      ],
+      "runRecord": "docs/evidence/owner-v3-local/run.json",
+      "log": "docs/evidence/owner-v3-local/regression.log"
+    },
+    {
+      "id": "local-responsive-and-accessible-workflows",
+      "gate": "responsive-and-accessible-workflows",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-28T05:11:25.1303563Z",
+      "sourceIdentity": "source-set-sha256:00947568006bc1dcd0b5b31b5c3627a7fc93f2dc72cd7236a5769d300d66bc3a",
+      "artifacts": [
+        {
+          "path": "docs/evidence/owner-v3-local/run.json",
+          "sha256": "cac3bd4a61ab4da5207e189ca971b6f28d8aae00f10475e0c6e1fa5621c3a795"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/regression.log",
+          "sha256": "5e9ce5d95d53df18368c637e019364b07784f889ff8fd023521bdb0bdb2eb377"
+        }
+      ],
+      "runRecord": "docs/evidence/owner-v3-local/run.json",
+      "log": "docs/evidence/owner-v3-local/regression.log"
+    },
+    {
+      "id": "local-limits-and-load",
+      "gate": "limits-and-load",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-28T05:11:25.1303563Z",
+      "sourceIdentity": "source-set-sha256:00947568006bc1dcd0b5b31b5c3627a7fc93f2dc72cd7236a5769d300d66bc3a",
+      "artifacts": [
+        {
+          "path": "docs/evidence/owner-v3-local/run.json",
+          "sha256": "cac3bd4a61ab4da5207e189ca971b6f28d8aae00f10475e0c6e1fa5621c3a795"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/regression.log",
+          "sha256": "5e9ce5d95d53df18368c637e019364b07784f889ff8fd023521bdb0bdb2eb377"
+        }
+      ],
+      "runRecord": "docs/evidence/owner-v3-local/run.json",
+      "log": "docs/evidence/owner-v3-local/regression.log"
+    },
+    {
+      "id": "local-evidence-and-release",
+      "gate": "evidence-and-release",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-28T05:11:25.1303563Z",
+      "sourceIdentity": "source-set-sha256:00947568006bc1dcd0b5b31b5c3627a7fc93f2dc72cd7236a5769d300d66bc3a",
+      "artifacts": [
+        {
+          "path": "docs/evidence/owner-v3-local/run.json",
+          "sha256": "cac3bd4a61ab4da5207e189ca971b6f28d8aae00f10475e0c6e1fa5621c3a795"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/regression.log",
+          "sha256": "5e9ce5d95d53df18368c637e019364b07784f889ff8fd023521bdb0bdb2eb377"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/focused.json",
+          "sha256": "79d4071b3f6cf923d2fcd7fa8e17803c1440fe6ee615b148e382e6243e133ad1"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/focused.log",
+          "sha256": "05f8fa7f62f6097e23fd84eb4c01e0e45fed107f6542ac2dfc8a720222ac3a24"
+        }
+      ],
+      "runRecord": "docs/evidence/owner-v3-local/run.json",
+      "log": "docs/evidence/owner-v3-local/regression.log",
+      "validationRecord": "docs/evidence/owner-v3-local/focused.json",
+      "validatorLog": "docs/evidence/owner-v3-local/focused.log"
+    },
+    {
+      "id": "local-paper-runtime",
+      "gate": "paper-runtime",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-28T05:11:25.1303563Z",
+      "sourceIdentity": "source-set-sha256:00947568006bc1dcd0b5b31b5c3627a7fc93f2dc72cd7236a5769d300d66bc3a",
+      "runRecord": "docs/evidence/owner-v3-local/run.json",
+      "log": "docs/evidence/owner-v3-local/regression.log",
+      "artifacts": [
+        {
+          "path": "docs/evidence/owner-v3-local/run.json",
+          "sha256": "cac3bd4a61ab4da5207e189ca971b6f28d8aae00f10475e0c6e1fa5621c3a795"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/regression.log",
+          "sha256": "5e9ce5d95d53df18368c637e019364b07784f889ff8fd023521bdb0bdb2eb377"
+        }
+      ]
+    },
+    {
+      "id": "local-shared-assistance-implementation",
+      "gate": "shared-assistance-implementation",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-28T05:11:25.1303563Z",
+      "sourceIdentity": "source-set-sha256:00947568006bc1dcd0b5b31b5c3627a7fc93f2dc72cd7236a5769d300d66bc3a",
+      "runRecord": "docs/evidence/owner-v3-local/run.json",
+      "log": "docs/evidence/owner-v3-local/regression.log",
+      "artifacts": [
+        {
+          "path": "docs/evidence/owner-v3-local/run.json",
+          "sha256": "cac3bd4a61ab4da5207e189ca971b6f28d8aae00f10475e0c6e1fa5621c3a795"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/regression.log",
+          "sha256": "5e9ce5d95d53df18368c637e019364b07784f889ff8fd023521bdb0bdb2eb377"
+        }
+      ]
+    },
+    {
+      "id": "local-shared-workflow-implementation",
+      "gate": "shared-workflow-implementation",
+      "status": "PASS_LOCAL",
+      "scope": "local",
+      "provenance": "current",
+      "verifiedAt": "2026-12-28T05:11:25.1303563Z",
+      "sourceIdentity": "source-set-sha256:00947568006bc1dcd0b5b31b5c3627a7fc93f2dc72cd7236a5769d300d66bc3a",
+      "runRecord": "docs/evidence/owner-v3-local/run.json",
+      "log": "docs/evidence/owner-v3-local/regression.log",
+      "artifacts": [
+        {
+          "path": "docs/evidence/owner-v3-local/run.json",
+          "sha256": "cac3bd4a61ab4da5207e189ca971b6f28d8aae00f10475e0c6e1fa5621c3a795"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/regression.log",
+          "sha256": "5e9ce5d95d53df18368c637e019364b07784f889ff8fd023521bdb0bdb2eb377"
+        }
+      ]
+    }
+  ],
+  "supplementaryEvidence": {
+    "path": "docs/closure/POST_QA_EVIDENCE_GRAPH.json",
+    "sha256": "27506a410ba90c2ca0e0ba56662b3debb3a73c7c87b587587d8f408e9e75347f",
+    "scope": "supplementary-only",
+    "acceptanceEffect": "none"
+  }
+}

@@ -3,6 +3,7 @@ import { getHealth } from './api/client';
 import AuthExperience from './auth/AuthExperience';
 import BookCalculationPage from './studios/book/BookCalculationPage';
 import BrickCalculationPage from './studios/brick/BrickCalculationPage';
+import { PaperCalculationPage } from './studios/paper/PaperCalculationPage';
 import ProjectListingPanel from './projects/ProjectListingPanel';
 import ProjectDetailPanel from './projects/ProjectDetailPanel';
 import BrickRevisionHistoryPanel from './studios/brick/BrickRevisionHistoryPanel';
@@ -10,7 +11,7 @@ import BrickRevisionViewPanel from './studios/brick/BrickRevisionViewPanel';
 import { isLiveProjectListingRoute, liveBrickRevisionHistoryProjectId, liveBrickRevisionSelection, liveProjectDetailId } from './projects/listingFeature';
 
 type Studio = 'paper' | 'book' | 'brick';
-type Screen = 'dashboard' | 'new' | 'workspace' | 'materials' | 'validation' | 'instructions' | 'export' | 'auth' | 'book-calculation' | 'brick-calculation' | 'project-detail' | 'brick-revision-history' | 'brick-revision-view';
+type Screen = 'dashboard' | 'new' | 'workspace' | 'materials' | 'validation' | 'instructions' | 'export' | 'auth' | 'paper-calculation' | 'book-calculation' | 'brick-calculation' | 'project-detail' | 'brick-revision-history' | 'brick-revision-view';
 type Project = { id: string; name: string; studio: Studio; edited: string; created: string; sample: boolean };
 
 const studioNames: Record<Studio, string> = { paper: 'Paper Studio', book: 'Book Studio', brick: 'Brick Studio' };
@@ -39,6 +40,7 @@ function readLocation() {
   const screen = ((route[0] || 'projects').split('?')[0]) as string;
   if (screen === 'auth' || screen === 'verify-email' || screen === 'reset-password') return { screen: 'auth' as Screen, studio: 'paper' as Studio, id: '' };
   if (screen === 'book-calculation') return { screen: 'book-calculation' as Screen, studio: 'book' as Studio, id: '' };
+  if (screen === 'paper-calculation') return { screen: 'paper-calculation' as Screen, studio: 'paper' as Studio, id: '' };
   if (screen === 'brick-calculation') return { screen: 'brick-calculation' as Screen, studio: 'brick' as Studio, id: '' };
   if (__MAKERVERSE_PERSISTENT_ACCEPTANCE_UI__) {
     return { screen: 'dashboard' as Screen, studio: 'book' as Studio, id: '', liveListing: true };
@@ -156,6 +158,7 @@ function App() {
 
   useEffect(() => {
     const pageTitle = route.screen === 'auth' ? 'Account'
+      : route.screen === 'paper-calculation' ? 'Paper calculation'
       : route.screen === 'book-calculation' ? 'Book calculation'
         : route.screen === 'brick-calculation' ? 'Brick calculation'
           : route.screen === 'workspace' ? (current?.name ?? 'Workspace')
@@ -164,6 +167,7 @@ function App() {
   }, [route.screen, current?.name, title]);
 
   if (route.screen === 'auth') return <AuthExperience key={window.location.hash.split('?')[0]} />;
+  if (route.screen === 'paper-calculation') return <PaperCalculationPage />;
   if (route.screen === 'book-calculation') return <BookCalculationPage />;
   if (route.screen === 'brick-calculation') return <BrickCalculationPage />;
 
@@ -198,7 +202,7 @@ function App() {
 
       <div className={`prototype-note ${activePage ? 'prototype-note--wide' : ''}`} role="note">
         <span className="prototype-note-mark" aria-hidden="true">i</span>
-        {__MAKERVERSE_PRODUCTION_STUDIOS_UI__ ? 'Paper and shared capabilities are disabled.' : __MAKERVERSE_PERSISTENT_ACCEPTANCE_UI__ ? 'Persistent acceptance environment. Paper and shared capabilities are disabled.' : route.screen === 'brick-revision-history' || route.screen === 'brick-revision-view'
+        {__MAKERVERSE_PERSISTENT_ACCEPTANCE_UI__ ? 'Saved projects and collaboration require an authenticated account.' : route.screen === 'brick-revision-history' || route.screen === 'brick-revision-view'
           ? 'Disposable integration view. Brick revision data is read only.'
           : route.liveListing ? 'Disposable integration view. Manage saved project metadata.'
           : 'Prototype preview. Sample designs are illustrations; changes stay in this browser session.'}
@@ -216,7 +220,7 @@ function App() {
           <aside className="project-rail" aria-label="Project navigation">
             <div className="rail-top"><span className="rail-label">Workspace</span><a className="rail-link is-current" href="#/projects" aria-current="page"><span className="rail-icon" aria-hidden="true">▦</span>Projects</a></div>
             <div className="rail-bottom"><span className="rail-label">Studios</span>
-              {(__MAKERVERSE_PERSISTENT_ACCEPTANCE_UI__ ? ['book', 'brick'] : ['paper', 'book', 'brick']).map((value) => {
+              {['paper', 'book', 'brick'].map((value) => {
                 const key = value as Studio;
                 return <button className="rail-link" type="button" key={key} onClick={() => {
                   if (__MAKERVERSE_PERSISTENT_ACCEPTANCE_UI__) window.location.hash = `#/${key}-calculation`;

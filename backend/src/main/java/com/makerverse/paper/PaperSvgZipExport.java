@@ -47,10 +47,17 @@ public final class PaperSvgZipExport {
     public static Export generate(UUID projectId, int revisionVersion,
                                   PaperDesignDerivation.Assessment assessment,
                                   PaperSheetLayout.Sheet sheet) {
+        return generate(projectId, revisionVersion, assessment, sheet, 1);
+    }
+
+    public static Export generate(UUID projectId, int revisionVersion,
+                                  PaperDesignDerivation.Assessment assessment,
+                                  PaperSheetLayout.Sheet sheet, int copies) {
         Objects.requireNonNull(projectId, "projectId");
         Objects.requireNonNull(assessment, "assessment");
         Objects.requireNonNull(sheet, "sheet");
         if (revisionVersion < 1) throw new IllegalArgumentException("revisionVersion must be positive");
+        if (copies < 1 || copies > 100) throw new IllegalArgumentException("copies must be 1–100");
 
         PaperDesignDerivation.Result expected = PaperDesignDerivation.derive(assessment.design().model());
         if (!expected.equals(assessment.design())) {
@@ -75,7 +82,27 @@ public final class PaperSvgZipExport {
         String svg = renderSvg(expected.markings(), PaperDesignDerivation.panelLabels(expected.net()),
                 layout.placement(), sheetWidth, sheetHeight);
         String manifest = manifest(project, revisionVersion, svgFilename, sheetWidth, sheetHeight);
-        return new Export(filename, archive(svgFilename, svg, manifest));
+        if (copies == 1) return new Export(filename, archive(svgFilename, svg, manifest));
+        try {
+            ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+            var entries = new java.util.ArrayList<String>();
+            try (ZipOutputStream zip = new ZipOutputStream(bytes, StandardCharsets.UTF_8)) {
+                zip.setLevel(Deflater.BEST_COMPRESSION);
+                for (int i = 1; i <= copies; i++) {
+                    String name = "makerverse-paper-" + project + "-r" + revisionVersion
+                            + "-sheet-" + String.format(Locale.ROOT, "%03d", i) + ".svg";
+                    put(zip, name, svg.getBytes(StandardCharsets.UTF_8));
+                    entries.add("{\"index\":" + i + ",\"filename\":\"" + name + "\",\"width\":\""
+                            + decimal(sheetWidth) + "\",\"height\":\"" + decimal(sheetHeight) + "\",\"unit\":\"mm\"}");
+                }
+                String all = "{\"projectId\":\"" + project + "\",\"revisionVersion\":" + revisionVersion
+                        + ",\"unit\":\"mm\",\"sheets\":[" + String.join(",", entries) + "]}";
+                put(zip, "manifest.json", all.getBytes(StandardCharsets.UTF_8));
+            }
+            return new Export(filename, bytes.toByteArray());
+        } catch (IOException failure) {
+            throw new IllegalStateException("In-memory Paper SVG archive generation failed", failure);
+        }
     }
 
     private static String renderSvg(PaperNetMarkings.Markings markings, List<PaperDesignDerivation.PanelLabel> labels,

@@ -149,12 +149,16 @@ def verify(path, root=ROOT, require_current=True):
             or summary['targetApproval'] is not False or 'Local resource workspace removed' not in raw):
         raise ValueError('Resource summary mismatch')
     requests = load(directory / 'decision-requests.json')
+    items = requests['workItems'] if requests.get('schemaVersion') == 2 else requests['requests']
     if (requests['evaluationSha256'] != sha(directory / 'evaluation/evaluation.json') or
-            any(r['decision'] is not None for r in requests['requests'])):
+            any(r.get('decision') is not None for r in items) or
+            (requests.get('schemaVersion') == 2 and any(
+                'proposedDecisionWording' in r or r.get('classification') not in
+                ('AI_EXECUTION', 'TECHNICAL_EVIDENCE', 'OWNER_RELEASE_GRANT') for r in items))):
         raise ValueError('Decision request integrity mismatch')
     gates = {g['id']: g for g in recorded['gates']}
     requested = set()
-    for request in requests['requests']:
+    for request in items:
         gid = request['gate']
         if gid in requested or gid not in gates or request['currentStatus'] != gates[gid]['status']:
             raise ValueError('Decision request gate mismatch')

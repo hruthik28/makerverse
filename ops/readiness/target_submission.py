@@ -42,7 +42,8 @@ def validate_migration_report(report, catalog, backup_hash, identity, environmen
         raise ValueError('Migration compatibility, backup or catalog mismatch')
 
 
-def validate(root, artifacts, gate, identity, environment, verified_at, now, max_age=None, authorization=None):
+def validate(root, artifacts, gate, identity, environment, verified_at, now, max_age=None, authorization=None,
+             required_active_users=None):
     if gate not in REQUIRED or not artifacts:
         raise ValueError('Unknown target gate or missing submission')
     submission_path = verify_artifact(root, artifacts[0])
@@ -117,6 +118,12 @@ def validate(root, artifacts, gate, identity, environment, verified_at, now, max
             if timestamp(load(attachments['security-review'])['observedAt']) > observed:
                 raise ValueError('Security review observation is future')
     if gate == 'resource-target':
+        if required_active_users is not None:
+            if 'concurrency-profile' not in attachments:
+                raise ValueError('Measured active-user workflow profile required')
+            from capacity_profile import validate as validate_capacity
+            validate_capacity(root, attachments['concurrency-profile'], identity, environment, authorization,
+                              observed, required_active_users)
         if 'resource-manifest' not in attachments:
             raise ValueError('Resource manifest required')
         spec = importlib.util.spec_from_file_location('resource_validator', ROOT / 'ops/closure-resource/validate.py')

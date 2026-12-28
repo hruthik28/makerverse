@@ -1,0 +1,26 @@
+.shared-project-panel {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border, #c7d1ce);
+  overflow-wrap: anywhere;
+}
+.shared-project-panel h3 { margin-top: 1.5rem; }
+.shared-project-panel form {
+  display: grid;
+  gap: .75rem;
+  max-width: 34rem;
+  margin-block: 1rem;
+}
+.shared-project-panel label { display: grid; gap: .35rem; }
+.shared-project-panel input, .shared-project-panel select, .shared-project-panel textarea {
+  font: inherit;
+  padding: .6rem;
+  min-width: 0;
+  border: 1px solid #879692;
+  border-radius: .4rem;
+}
+.shared-project-panel button { cursor: pointer; }
+.shared-project-panel button:disabled { cursor: default; }
+.shared-project-panel li { margin-block: .6rem; }
+.shared-project-panel li button { margin: .2rem .35rem; }
+.shared-project-panel :focus-visible { outline: 3px solid #247967; outline-offset: 2px; }

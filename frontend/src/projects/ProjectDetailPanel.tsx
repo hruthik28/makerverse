@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { AuthApiError } from '../api/authClient';
 import { getProjectDetail, renameProject, type ProjectDetail, type ProjectStudio } from '../api/projectListingClient';
+import SharedProjectPanel from './SharedProjectPanel';
+import type { SharedRole } from '../api/sharedClient';
 
 const studioLabels: Record<ProjectStudio, string> = {
   PAPER: 'Paper Studio', BOOK: 'Book Studio', BRICK: 'Brick Studio',
@@ -20,6 +22,7 @@ export default function ProjectDetailPanel({ projectId }: { projectId: string })
   const [savingName, setSavingName] = useState(false);
   const [renameError, setRenameError] = useState<AuthApiError | null>(null);
   const [renameMessage, setRenameMessage] = useState('');
+  const [sharedRole, setSharedRole] = useState<SharedRole | null>(null);
   const nameInput = useRef<HTMLInputElement>(null);
   const renameButton = useRef<HTMLButtonElement>(null);
   const restoreRenameFocus = useRef(false);
@@ -91,7 +94,7 @@ export default function ProjectDetailPanel({ projectId }: { projectId: string })
         <div><dt>Last edited</dt><dd><time dateTime={detail.updatedAt}>{formatDate(detail.updatedAt)}</time></dd></div>
         <div><dt>Project state</dt><dd>{detail.lifecycleState === 'NOT_STARTED' ? 'Project shell · not started' : 'Has a saved revision'}</dd></div>
       </dl>
-      {!editingName ? <button ref={renameButton} className="button button--secondary" type="button" onClick={() => {
+      {sharedRole === 'OWNER' && (!editingName ? <button ref={renameButton} className="button button--secondary" type="button" onClick={() => {
         setNameDraft(detail.name); setRenameError(null); setRenameMessage(''); setEditingName(true);
       }}>Rename project</button> : <form className="project-rename-form" onSubmit={submitRename}>
         <label className="filter-control" htmlFor="project-rename-name">Project name
@@ -118,11 +121,14 @@ export default function ProjectDetailPanel({ projectId }: { projectId: string })
           <button className="button button--secondary" type="button" disabled={savingName}
             onClick={() => { restoreRenameFocus.current = true; setEditingName(false); setRenameError(null); }}>Cancel</button>
         </div>
-      </form>}
+      </form>)}
       {!editingName && renameMessage && <p role="status" aria-live="polite">{renameMessage}</p>}
       {!editingName && renameError?.status === 401 && <div role="alert"><p>Your session expired. Sign in again.</p><a href="#/auth">Sign in</a></div>}
       {detail.studio === 'BRICK' && <a className="button button--secondary brick-history-link"
         href={`#/brick/projects/${projectId}/revisions?mode=live`}>View Brick revision history</a>}
+      {detail.studio === 'PAPER' && <a className="button button--secondary"
+        href={`#/paper-calculation?projectId=${projectId}`}>Open Paper Studio</a>}
+      <SharedProjectPanel key={projectId} projectId={projectId} onRole={setSharedRole} />
     </>}
   </section>;
 }

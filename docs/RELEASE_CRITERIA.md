@@ -1,5 +1,14 @@
 # MAKERVERSE Release Criteria
 
+## Current V1 scope
+
+The latest owner decision includes Book, Brick, Paper, Shared Assistance and
+Shared Workflow. Historical Book/Brick-only scope and exclusions are superseded.
+Use the version 3 registry and its source-bound evidence for current decisions.
+Paper history retains the original unestablished custody finding. Scope approval
+does not establish implementation, security, capacity or deployment readiness.
+Production remains NO_GO until all applicable technical and target gates pass.
+
 ## Current AI-only assessment
 
 The [AI-only reassessment](AI_ONLY_ACCEPTANCE_REASSESSMENT.md) identifies local software evidence and the remaining environment and product decisions. The [final matrix](V1_AI_ONLY_FINAL_COMPLETION_MATRIX.md) records the revised dispositions. Release remains blocked until applicable evidence and explicit production authorization are available. Paper activation requires its own bounded authorization after OD-PAPER-05.
