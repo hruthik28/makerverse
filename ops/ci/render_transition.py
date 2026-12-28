@@ -133,13 +133,14 @@ def main():
         image, repository = env["CANDIDATE_IMAGE"], env["REPOSITORY"]
         if image != "ghcr.io/" + repository.lower() + "@" + digest:
             raise ValueError("Candidate binding mismatch")
-        # The hook must be valid before changing the backing source.
+        # Require the API credential before changing the backing source.
+        if not env.get("RENDER_API_KEY"):
+            raise ValueError("Render API credential missing")
         import importlib.util
         from pathlib import Path
         spec = importlib.util.spec_from_file_location("render_deploy", Path(__file__).with_name("render-deploy.py"))
         deploy = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(deploy)
-        deploy.validate_hook(env["RENDER_DEPLOY_HOOK"], service_id)
         token = env["RENDER_API_KEY"]
         path = "services/" + service_id
         service = request(token, path)

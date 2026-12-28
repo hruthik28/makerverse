@@ -71,7 +71,6 @@ jobs:
       - name: Request approved deployment
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
           RENDER_SERVICE_ID: ${{ vars.MAKERVERSE_RENDER_SERVICE_ID }}
           RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
           MAKERVERSE_RELEASE_SERVICE_ID: ${{ vars.MAKERVERSE_RELEASE_SERVICE_ID }}
