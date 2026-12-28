@@ -465,6 +465,8 @@ td:not(:first-child) { font-variant-numeric: tabular-nums; }
 }
 @media (max-width: 767px) {
   :root { --header-height: 56px; }
+  .topbar--studio-links { display: grid; grid-template-columns: auto minmax(0, 1fr); height: auto; min-height: var(--header-height); padding-block: 6px; gap: 4px 12px; }
+  .topbar--studio-links .topbar-actions { grid-column: 1 / -1; flex-wrap: wrap; margin-left: 0; justify-content: flex-end; }
   .topbar { gap: 12px; height: var(--header-height); padding-inline: 14px; }
   .button { min-height: 44px; }
   .brand-word { font-size: 15px; }

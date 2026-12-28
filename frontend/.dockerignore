@@ -8,6 +8,7 @@
 !src/vite-env.d.ts
 !src/styles.css
 !src/App.tsx
+!src/assistance/StudioTemplates.tsx
 !src/api/client.ts
 !src/api/authClient.ts
 !src/api/bookClient.ts
@@ -19,8 +20,11 @@
 !src/projects/savedProjectSelection.ts
 !src/projects/ProjectDetailPanel.tsx
 !src/projects/ProjectListingPanel.tsx
+!src/projects/RestoreRevisionButton.tsx
+!src/projects/ArchiveProjectButton.tsx
 !src/studios/book/book-calculation.css
 !src/studios/book/BookCalculationPage.tsx
+!src/studios/paper/PaperStudio.tsx
 !src/studios/brick/brick-calculation.css
 !src/studios/brick/BrickCalculationPage.tsx
 !src/studios/brick/BrickPreview.tsx

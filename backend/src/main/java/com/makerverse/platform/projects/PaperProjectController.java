@@ -26,7 +26,7 @@ import java.util.UUID;
 
 /** Disposable-only HTTP adapter for the already implemented private Paper persistence operations. */
 @RestController
-@Profile("makerverse-disposable-e2e")
+@Profile({"makerverse-disposable-e2e", "persistent-acceptance", "production-studios"})
 @ConditionalOnProperty(name = "makerverse.paper.integration.enabled", havingValue = "true")
 public final class PaperProjectController {
     private static final Set<String> CREATE_FIELDS = Set.of("operationId", "name", "studio");

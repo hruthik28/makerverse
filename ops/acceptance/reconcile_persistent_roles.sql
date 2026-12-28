@@ -69,6 +69,15 @@ WHERE to_regclass('public.project_operation_receipt') IS NOT NULL
 SELECT 'GRANT SELECT, INSERT ON TABLE public.project_operation_receipt TO makerverse_app'
 WHERE to_regclass('public.project_operation_receipt') IS NOT NULL
 \gexec
+SELECT 'GRANT SELECT, INSERT ON TABLE public.template_application_receipt TO makerverse_app'
+WHERE to_regclass('public.template_application_receipt') IS NOT NULL
+\gexec
+SELECT 'GRANT SELECT, INSERT ON TABLE public.studio_restore_receipt TO makerverse_app'
+WHERE to_regclass('public.studio_restore_receipt') IS NOT NULL
+\gexec
+SELECT 'GRANT SELECT, INSERT ON TABLE public.project_archive_receipt TO makerverse_app'
+WHERE to_regclass('public.project_archive_receipt') IS NOT NULL
+\gexec
 SELECT 'GRANT SELECT, INSERT, DELETE ON TABLE public.idempotency_record TO makerverse_app'
 WHERE to_regclass('public.idempotency_record') IS NOT NULL
 \gexec

@@ -7,6 +7,7 @@ import type { BookCalculation, BookCalculationInput, SavedBook } from '../../api
 import { listProjects } from '../../api/projectListingClient';
 import type { ProjectSummary } from '../../api/projectListingClient';
 import { savedProjectSelection } from '../../projects/savedProjectSelection';
+import RestoreRevisionButton from '../../projects/RestoreRevisionButton';
 import './book-calculation.css';
 
 const pageCounts = Array.from({ length: 15 }, (_, index) => String(8 + index * 4));
@@ -35,7 +36,7 @@ function mutationDeadline() {
 }
 
 export default function BookCalculationPage() {
-  const selection = __MAKERVERSE_PERSISTENT_ACCEPTANCE_UI__ ? savedProjectSelection(window.location.hash) : null;
+  const selection = (__MAKERVERSE_PERSISTENT_ACCEPTANCE_UI__ || __MAKERVERSE_V1_STUDIOS_UI_ENABLED__) ? savedProjectSelection(window.location.hash) : null;
   const [user, setUser] = useState<AuthUser | null>(null);
   const [sessionState, setSessionState] = useState<'checking' | 'signed-out' | 'ready' | 'unavailable'>('checking');
   const [input, setInput] = useState(emptyInput);
@@ -293,6 +294,9 @@ export default function BookCalculationPage() {
               onClick={() => void download('SVG')}>Download SVG ZIP</button>
           </div>
           {saved && <p>Project {saved.projectId} · revision {saved.revisionVersion}{!saved.current && ' · historical revision'}</p>}
+          {saved && !saved.current && __MAKERVERSE_V1_STUDIOS_UI_ENABLED__ && <RestoreRevisionButton studio="BOOK"
+            projectId={saved.projectId} sourceVersion={saved.revisionVersion} currentVersion={saved.currentVersion}
+            onRestored={next => { window.location.hash = `#/book-calculation?projectId=${saved.projectId}&revision=${next}`; window.location.reload(); }} />}
           <div className="book-calc-open">
             <label>Project ID<input value={projectId} onChange={(event) => setProjectId(event.target.value)} /></label>
             <label>Revision number<input type="number" min="1" value={revision} onChange={(event) => setRevision(event.target.value)} /></label>

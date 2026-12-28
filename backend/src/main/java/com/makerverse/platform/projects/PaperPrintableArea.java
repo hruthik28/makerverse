@@ -56,7 +56,7 @@ final class PaperPrintableArea {
         return new PaperProjectPersistence.PaperFinding(code, "ERROR", message, field);
     }
 
-    private static Sheet sheet(JsonNode node, JsonNode snapshots) {
+    static Sheet sheet(JsonNode node, JsonNode snapshots) {
         if (!node.isObject()) return null;
         double width, height;
         List<String> orientations = new ArrayList<>();
@@ -86,7 +86,7 @@ final class PaperPrintableArea {
                 decimal(margins.path("right")), decimal(margins.path("bottom")), decimal(margins.path("left")));
     }
 
-    static Net net(JsonNode cfg) {
+    static PaperSolidGenerator.Model model(JsonNode cfg) {
         String family = cfg.path("modelFamily").asText();
         JsonNode p = cfg.path("dimensions").path("parameters");
         if (!p.isObject()) return null;
@@ -100,6 +100,11 @@ final class PaperPrintableArea {
                     decimalValue(p, "baseEdge"), decimalValue(p, "height")) : null;
             default -> null;
         };
+        return model;
+    }
+
+    static Net net(JsonNode cfg) {
+        var model = model(cfg);
         if (model == null) return null;
         // Adapt the authoritative projection for the existing project validation contract.
         var generated = PaperNetGenerator.generate(model);
@@ -231,7 +236,7 @@ final class PaperPrintableArea {
     static record TabRef(int face,int edge){}
     static record Net(List<Face> faces,List<Fold> folds,List<TabRef> tabs){}
     private static record Printable(double width,double height){}
-    private static record Sheet(double width,double height,List<String> orientations,double top,double right,double bottom,double left){}
+    record Sheet(double width,double height,List<String> orientations,double top,double right,double bottom,double left){}
     record NetBounds(double minX,double minY,double maxX,double maxY,double width,double height){}
     record NetMetrics(int faceCount,int foldCount,int tabCount,double tabWidthMm,double faceAreaMm2,double tabAreaMm2){}
     record Assessment(boolean printableAreaCalculated,boolean positivePrintableArea,boolean layoutFitCalculated,Boolean layoutFits,List<PaperProjectPersistence.PaperFinding> findings){Assessment{findings=List.copyOf(findings);}static Assessment unassessed(){return new Assessment(false,false,false,null,List.of());}}

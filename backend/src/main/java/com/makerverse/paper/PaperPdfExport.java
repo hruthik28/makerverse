@@ -38,6 +38,14 @@ public final class PaperPdfExport {
     public static Export generate(UUID projectId, int revisionVersion,
                                   PaperDesignDerivation.Assessment assessment,
                                   PaperSheetLayout.Sheet sheet) {
+        return generate(projectId, revisionVersion, assessment, sheet, 1);
+    }
+
+    /** One validated net per sheet, matching the material estimate. */
+    public static Export generate(UUID projectId, int revisionVersion,
+                                  PaperDesignDerivation.Assessment assessment,
+                                  PaperSheetLayout.Sheet sheet, int copies) {
+        if (copies < 1 || copies > 100) throw new IllegalArgumentException("Copies must be 1–100");
         Objects.requireNonNull(projectId, "projectId");
         Objects.requireNonNull(assessment, "assessment");
         Objects.requireNonNull(sheet, "sheet");
@@ -59,7 +67,7 @@ public final class PaperPdfExport {
         String project = projectId.toString().toLowerCase(Locale.ROOT);
         String filename = "makerverse-paper-" + project + "-r" + revisionVersion + ".pdf";
         String content = content(design.markings(), PaperDesignDerivation.panelLabels(design.net()), layout.placement());
-        return new Export(filename, pdf(widthMm, heightMm, content));
+        return new Export(filename, pdf(widthMm, heightMm, content, copies));
     }
 
     private static String content(PaperNetMarkings.Markings markings, List<PaperDesignDerivation.PanelLabel> labels,
@@ -110,16 +118,21 @@ public final class PaperPdfExport {
         return new PaperNetGenerator.Point(x + placement.offsetXmm(), y + placement.offsetYmm());
     }
 
-    private static byte[] pdf(BigDecimal widthMm, BigDecimal heightMm, String stream) {
+    private static byte[] pdf(BigDecimal widthMm, BigDecimal heightMm, String stream, int copies) {
         String width = decimal(mmToPoints(widthMm));
         String height = decimal(mmToPoints(heightMm));
         byte[] streamBytes = stream.getBytes(StandardCharsets.US_ASCII);
-        String[] objects = {
-                "<< /Type /Catalog /Pages 2 0 R >>",
-                "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
-                "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + width + " " + height + "] /Contents 4 0 R >>",
-                "<< /Length " + streamBytes.length + " >>\nstream\n" + stream + "endstream"
-        };
+        String[] objects = new String[2 + 2 * copies];
+        StringBuilder kids = new StringBuilder();
+        for (int i = 0; i < copies; i++) {
+            int page = 3 + 2 * i;
+            kids.append(page).append(" 0 R ");
+            objects[2 + 2 * i] = "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + width + " " + height
+                    + "] /Contents " + (page + 1) + " 0 R >>";
+            objects[3 + 2 * i] = "<< /Length " + streamBytes.length + " >>\nstream\n" + stream + "endstream";
+        }
+        objects[0] = "<< /Type /Catalog /Pages 2 0 R >>";
+        objects[1] = "<< /Type /Pages /Kids [" + kids.toString().trim() + "] /Count " + copies + " >>";
         StringBuilder output = new StringBuilder(8192).append("%PDF-1.4\n%MAKERVERSE\n");
         int[] offsets = new int[objects.length + 1];
         for (int i = 0; i < objects.length; i++) {
@@ -127,11 +140,11 @@ public final class PaperPdfExport {
             output.append(i + 1).append(" 0 obj\n").append(objects[i]).append("\nendobj\n");
         }
         int xrefOffset = output.toString().getBytes(StandardCharsets.US_ASCII).length;
-        output.append("xref\n0 5\n0000000000 65535 f \n");
+        output.append("xref\n0 ").append(objects.length + 1).append("\n0000000000 65535 f \n");
         for (int i = 1; i < offsets.length; i++) {
             output.append(String.format(Locale.ROOT, "%010d 00000 n \n", offsets[i]));
         }
-        output.append("trailer\n<< /Size 5 /Root 1 0 R >>\nstartxref\n")
+        output.append("trailer\n<< /Size ").append(objects.length + 1).append(" /Root 1 0 R >>\nstartxref\n")
                 .append(xrefOffset).append("\n%%EOF\n");
         return output.toString().getBytes(StandardCharsets.US_ASCII);
     }

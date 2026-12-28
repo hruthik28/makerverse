@@ -53,6 +53,15 @@ WHERE to_regclass('public.brick_configuration') IS NOT NULL
 SELECT 'GRANT SELECT, INSERT ON TABLE public.book_configuration TO makerverse_app'
 WHERE to_regclass('public.book_configuration') IS NOT NULL
 \gexec
+SELECT 'GRANT SELECT, INSERT ON TABLE public.template_application_receipt TO makerverse_app'
+WHERE to_regclass('public.template_application_receipt') IS NOT NULL
+\gexec
+SELECT 'GRANT SELECT, INSERT ON TABLE public.studio_restore_receipt TO makerverse_app'
+WHERE to_regclass('public.studio_restore_receipt') IS NOT NULL
+\gexec
+SELECT 'GRANT SELECT, INSERT ON TABLE public.project_archive_receipt TO makerverse_app'
+WHERE to_regclass('public.project_archive_receipt') IS NOT NULL
+\gexec
 SELECT 'GRANT SELECT ON TABLE public.paper_stock_profile, public.paper_sheet_profile TO makerverse_app'
 WHERE to_regclass('public.paper_stock_profile') IS NOT NULL
   AND to_regclass('public.paper_sheet_profile') IS NOT NULL

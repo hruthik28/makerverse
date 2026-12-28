@@ -7,6 +7,7 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.support.TransactionTemplate;
 import tools.jackson.databind.ObjectMapper;
 import com.makerverse.platform.projects.BookMutationCoordinator;
+import com.makerverse.platform.projects.ProjectArchiveGuard;
 import org.springframework.jdbc.datasource.SingleConnectionDataSource;
 import java.sql.Connection;
 
@@ -56,6 +57,7 @@ public class BookProjectPersistence {
         Long current = local.current(owner, project);
         if (current == null) throw new NotFound();
         if (current != expected) throw new Conflict(current);
+        ProjectArchiveGuard.requireActive(local.jdbc, project);
         long next = Math.addExact(current, 1);
         UUID revision = UUID.randomUUID();
         local.insert(owner, project, revision, next, config);

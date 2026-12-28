@@ -463,6 +463,16 @@ public class ApiExceptionHandler {
         return problem;
     }
 
+    @ExceptionHandler(com.makerverse.platform.projects.ProjectArchiveGuard.Archived.class)
+    public ProblemDetail handleArchivedProject(HttpServletRequest request) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT,
+                "Archived projects retain their history and cannot be modified.");
+        problem.setTitle("Project archived");
+        problem.setProperty("code", "PROJECT_ARCHIVED");
+        problem.setProperty("traceId", traceId(request));
+        return problem;
+    }
+
     @ExceptionHandler(DataAccessException.class)
     public ProblemDetail handleDatabaseUnavailable(DataAccessException exception, HttpServletRequest request) {
         String traceId = traceId(request);
