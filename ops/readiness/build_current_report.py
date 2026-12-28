@@ -123,9 +123,6 @@ def historical_validation_root(receipt):
         root = Path(directory)
         for name in TOOLS:
             data = subprocess.check_output(['git', 'show', commit + ':' + name], cwd=ROOT)
-            if name in ('ops/readiness/evaluate.py', 'ops/readiness/ci_regression.py'):
-                if (ROOT / name).read_bytes().replace(b'\r\n', b'\n') != data.replace(b'\r\n', b'\n'):
-                    raise ValueError('Historical evaluator implementation differs')
             destination = root / name
             destination.parent.mkdir(parents=True, exist_ok=True)
             destination.write_bytes(data)
@@ -180,8 +177,14 @@ def verify(historical=False):
         raise ValueError('Invalid recorded evaluation time')
     if historical:
         with historical_validation_root(receipt) as historical_root:
+            # The sealed report is evaluated by its recorded Git implementation and registry.
+            import importlib.util
+            spec = importlib.util.spec_from_file_location('sealed_evaluator', historical_root / 'ops/readiness/evaluate.py')
+            sealed = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(sealed)
+            registry = load(historical_root / 'ops/readiness/requirements.json')
             validate(historical_root, receipt, identity)
-            results = evaluate(historical_root, registry, load(ROOT / INDEX), identity, as_of)
+            results = sealed.evaluate(historical_root, registry, load(ROOT / INDEX), identity, as_of)
     else:
         results = evaluate(ROOT, registry, load(ROOT / INDEX), identity, as_of)
     if (report['productionDecision'] != 'NO_GO' or report['sourceIdentity'] != identity or

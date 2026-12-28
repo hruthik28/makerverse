@@ -18,6 +18,8 @@ TABLES = ("app_user", "auth_email_outbox", "auth_session", "book_configuration",
           "paper_configuration", "paper_sheet_profile", "paper_stock_profile",
           "password_reset_token", "pre_auth_session", "project", "project_operation_receipt",
           "project_revision", "rate_limit_bucket")
+COLLABORATION_TABLES = ("project_member", "project_assistance", "project_workflow",
+                        "project_collaboration_audit")
 POSTGRES_IMAGE = ("postgres@sha256:"
                   "97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9")
 
@@ -165,8 +167,14 @@ def provision(*, run, dx, sql, db, root, output, snapshot_dir, snapshot_sha256, 
         prefix = verified_migration_prefix(files, history)
     apply_files(files[:prefix], 1)
     if snapshot_dir:
-        load = "SET session_replication_role=replica; TRUNCATE " + ",".join("public." + t for t in TABLES) + " CASCADE;\n"
-        for table in TABLES:
+        tables = TABLES + (COLLABORATION_TABLES if prefix >= 21 else ())
+        if prefix >= 21:
+            complete = sql("SELECT (pg_read_file('/run/keys/snapshot.json')::jsonb->'tables') ?& "
+                           "ARRAY['project_member','project_assistance','project_workflow','project_collaboration_audit'];")
+            if complete.strip() != b"t":
+                raise ValueError("Snapshot lacks collaboration tables")
+        load = "SET session_replication_role=replica; TRUNCATE " + ",".join("public." + t for t in tables) + " CASCADE;\n"
+        for table in tables:
             load += (f"INSERT INTO public.{table} OVERRIDING SYSTEM VALUE SELECT * FROM "
                      f"jsonb_populate_recordset(NULL::public.{table}, "
                      f"pg_read_file('/run/keys/snapshot.json')::jsonb->'tables'->'{table}');\n")
@@ -175,7 +183,7 @@ def provision(*, run, dx, sql, db, root, output, snapshot_dir, snapshot_sha256, 
                  "(pg_read_file('/run/keys/snapshot.json')::jsonb->'sequences'->'cursor_nonce_counter_seq'->>'is_called')::boolean);"
                  " SET session_replication_role=origin;")
         sql(load)
-        for table in TABLES:
+        for table in tables:
             equal = sql(f"SELECT coalesce((SELECT jsonb_agg(to_jsonb(t) ORDER BY to_jsonb(t)::text) "
                         f"FROM public.{table} t),'[]'::jsonb) = coalesce((SELECT jsonb_agg(x ORDER BY x::text) "
                         f"FROM jsonb_array_elements(pg_read_file('/run/keys/snapshot.json')::jsonb->'tables'->'{table}') x),'[]'::jsonb);")

@@ -5,6 +5,7 @@ import hashlib
 import json
 import sys
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 import release_authorization as auth
@@ -107,6 +108,40 @@ class AuthorizationTests(unittest.TestCase):
         self.sign()
         with self.assertRaises(ValueError):
             self.verify()
+
+    def test_governed_release_allows_one_executor_but_requires_exact_owner_grant(self):
+        # Synthetic signed fixtures exercise verification only.
+        self.registry['schemaVersion'] = 2
+        self.registry['gates'].append(dict(id='visual-owner', kind='owner'))
+        self.bundle['release']['evidence']['gates']['visual-owner'] = 'PASS_DELEGATED'
+        self.evaluated.append(dict(id='visual-owner', status='PASS_DELEGATED',
+                                   artifacts=['docs/governance/AI-GOVERNANCE-2.md']))
+        owner = {'path': 'owner.md', 'sha256': 'd' * 64}
+        policy = {'ownerDecision': owner, 'delegatedGates': [], 'exclusions': list(auth.SHARED)}
+        self.bundle['schemaVersion'] = 2
+        self.policy['keys'][0].update(kinds=['authorization', 'target'], gates=['release', 'migration-target'])
+        for record in (self.bundle['release'], self.bundle['migration']):
+            record.update(schemaVersion=2, keyId='0', authorityIdentity='authority-0', ownerDecision=owner,
+                          execution=dict(type='AI', executorId='authority-0', tool='test', runId='test-run', command='test'))
+        instruction = f'APPROVE_PRODUCTION_RELEASE {self.commit} {self.digest} {self.service}'
+        self.bundle['release']['releaseGrant'] = dict(schemaVersion=1, decision='APPROVE_PRODUCTION_RELEASE',
+            ownerInstruction=instruction, instructionSha256=hashlib.sha256(instruction.encode()).hexdigest(),
+            sourceCommit=self.commit, imageDigest=self.digest, serviceId=self.service)
+        self.bundle['release']['evidence']['gates']['release'] = 'PASS_DELEGATED'
+        self.bundle['release']['evidence']['registrySha256'] = registry_identity(self.registry)
+        next(row for row in self.evaluated if row['id'] == 'release')['status'] = 'PASS_DELEGATED'
+        n, private = self.material[0]
+        for record in (self.bundle['release'], self.bundle['migration']):
+            size = (n.bit_length() + 7) // 8
+            digest = bytes.fromhex('3031300d060960864801650304020105000420') + hashlib.sha256(signing_bytes(record)).digest()
+            encoded = b'\x00\x01' + b'\xff' * (size - len(digest) - 3) + b'\x00' + digest
+            record['signature'] = base64.b64encode(pow(int.from_bytes(encoded, 'big'), private, n).to_bytes(size, 'big')).decode()
+        with patch('governance.validate_governance', return_value=policy), patch('evaluate.load',
+                return_value=dict(sourceCommit=self.commit, imageDigest=self.digest)):
+            self.assertEqual(self.verify()['status'], 'VERIFIED')
+            self.bundle['release']['releaseGrant']['imageDigest'] = 'sha256:' + 'e' * 64
+            with self.assertRaises(ValueError):
+                self.verify()
 
 
 if __name__ == '__main__':

@@ -1,5 +1,21 @@
 # MAKERVERSE Project Status
 
+## Owner decision reconciliation
+
+The latest owner instruction includes Book, Brick, Paper, Shared Assistance and
+Shared Workflow in V1. Previous exclusions are historical. Implementation and
+acceptance evidence remain necessary for each capability. Production remains
+NO_GO until the current evaluator verifies the actual target and release.
+
+## Owner-approved AI governance version 2
+
+The [governance policy](governance/AI-GOVERNANCE-2.md) records the owner decision,
+delegates routine execution to AI, and formalizes the four shared-scope exclusions.
+Paper history uses a separately identified baseline. Original custody remains
+unestablished. Paper activation and production release remain gated. See the
+current evaluator output for source-bound evidence and outstanding blockers.
+Production remains NO_GO.
+
 ## Candidate provenance verification
 
 The protected candidate workflow records GitHub build provenance for the

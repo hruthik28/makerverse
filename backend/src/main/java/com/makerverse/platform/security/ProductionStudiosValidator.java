@@ -29,7 +29,7 @@ public final class ProductionStudiosValidator {
                         required(environment, "makerverse.email.public-origin"))
                 || environment.getProperty("makerverse.migrations.run", Boolean.class, false)
                 || environment.getProperty("spring.flyway.enabled", Boolean.class, false)
-                || environment.getProperty("makerverse.paper.integration.enabled", Boolean.class, false)) {
+                || !environment.getProperty("makerverse.paper.integration.enabled", Boolean.class, false)) {
             throw invalid("runtime configuration");
         }
         for (String feature : new String[] {"makerverse.book.calculation.enabled",

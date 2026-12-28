@@ -8,6 +8,9 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.Objects;
 import java.util.UUID;
+import java.util.WeakHashMap;
+import java.util.concurrent.Semaphore;
+import java.util.concurrent.TimeUnit;
 
 /**
  * Holds one PostgreSQL session advisory fence from durable boundary issuance
@@ -20,11 +23,18 @@ public final class DatabaseClockWatermark {
     private static final Duration MAX_CLOCK_SKEW = Duration.ofMillis(100);
     private final DataSource dataSource;
     private final Duration lockWait;
+    // The database fence is global. Avoid occupying every pool connection while
+    // local callers wait for the same fence. Other processes still use the DB lock.
+    private static final WeakHashMap<DataSource, Semaphore> ADMISSION = new WeakHashMap<>();
+    private final Semaphore admission;
 
     public DatabaseClockWatermark(DataSource dataSource, Duration lockWait) {
         this.dataSource = Objects.requireNonNull(dataSource);
         this.lockWait = Objects.requireNonNull(lockWait);
         if (lockWait.isNegative() || lockWait.isZero()) throw new IllegalArgumentException("lockWait must be positive");
+        synchronized (ADMISSION) {
+            this.admission = ADMISSION.computeIfAbsent(dataSource, ignored -> new Semaphore(1, true));
+        }
     }
 
     /** Issues durable E, then executes work under the same session fence until commit/rollback is known. */
@@ -41,6 +51,13 @@ public final class DatabaseClockWatermark {
         Objects.requireNonNull(lineageId);
         Objects.requireNonNull(authorityEpoch);
         Objects.requireNonNull(work);
+        try {
+            if (!admission.tryAcquire(lockWait.toNanos(), TimeUnit.NANOSECONDS))
+                throw new ClockUnavailableException("local clock admission timed out");
+        } catch (InterruptedException interrupted) {
+            Thread.currentThread().interrupt();
+            throw new ClockUnavailableException("local clock admission was interrupted", interrupted);
+        }
         try (Connection connection = dataSource.getConnection()) {
             connection.setAutoCommit(true);
             acquireSessionFence(connection);
@@ -71,6 +88,8 @@ public final class DatabaseClockWatermark {
             }
         } catch (SQLException failure) {
             throw unavailable("database clock authority is unavailable", failure);
+        } finally {
+            admission.release();
         }
     }
 

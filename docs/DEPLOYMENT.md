@@ -65,3 +65,19 @@ A Git-backed Docker service cannot use this image override. A commit-based
 Render build does not establish the scanned image digest. Review the
 [production gate campaign](PRODUCTION_GATE_CAMPAIGN.md) and verify recovery
 before changing the service backing. Changing backing may trigger deployment.
+## V1 scope and release preflight
+
+The current owner decision includes Paper, Book, Brick, Shared Assistance and
+Shared Workflow. Build candidate images with
+`MAKERVERSE_PRODUCTION_STUDIOS_UI=true` as the candidate workflow specifies.
+The target runtime must enable Paper integration and the existing project,
+Book, Brick, cursor and export features through protected environment
+configuration. Validate database role, migrations, TLS, backups and rollback
+against the exact candidate before changing the target. Do not enable these
+settings on the live service during preparation. Shared project access is
+enforced server-side using current membership.
+
+The existing Render service remains Git-backed with automatic deployment off.
+An image candidate alone does not establish that this service can deploy it.
+Use the protected provider path only after its identity, publication and
+authorization checks pass. No deployment is authorized by this document.

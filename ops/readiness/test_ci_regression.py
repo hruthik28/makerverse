@@ -15,7 +15,7 @@ import datetime as dt
 class ReceiptTests(unittest.TestCase):
     def setUp(self):
         self.identity = 'source-set-sha256:' + 'a' * 64
-        cases = sorted(f'{ci.SPECS[i % len(ci.SPECS)]}:{0:020x}-{i:020x}:default' for i in range(24))
+        cases = sorted(f'{ci.required_specs()[i % len(ci.required_specs())]}:{0:020x}-{i:020x}:default' for i in range(24))
         self.record = dict(schemaVersion=1, repository='hruthik28/makerverse', runId='123',
                            sourceCommit='b' * 40, sourceIdentity=self.identity,
                            sourceIdentityAfterRun=self.identity, toolIdentity='c' * 64,
@@ -27,6 +27,9 @@ class ReceiptTests(unittest.TestCase):
                            browser=dict(discovered=cases, passed=cases))
         self.gate = dict(id='local', kind='local', tests=['RequiredTest'],
                          browserTests=['auth-flow.spec.ts'])
+        for name in ('ProjectCollaborationPostgresIntegrationTest', 'ProjectCollaborationTransitionTest',
+                     'PaperCalculationServiceTest', 'PaperMultiCopyExportTest'):
+            self.record['backend']['ordinary']['pkg.' + name] = 1
         self.patches = [patch.object(ci, 'committed_identities', return_value=(self.identity, 'c' * 64)),
                         patch.object(ci, 'working_tool_identity', return_value='c' * 64)]
         for p in self.patches:
@@ -62,7 +65,7 @@ class ReceiptTests(unittest.TestCase):
             return dict(errors=[], suites=[dict(specs=[
                 dict(file=f, id=f'{i:040x}', tests=[dict(projectName='', expectedStatus='passed',
                                                        status=status, results=results)])
-                for i, f in enumerate(ci.SPECS)], suites=[])])
+                for i, f in enumerate(ci.required_specs())], suites=[])])
         for status, results in [('skipped', []), ('expected', [dict(status='passed', retry=1)])]:
             with self.assertRaises(ValueError):
                 ci.browser_cases(report(status, results))

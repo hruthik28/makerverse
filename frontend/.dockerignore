@@ -12,6 +12,8 @@
 !src/api/authClient.ts
 !src/api/bookClient.ts
 !src/api/brickClient.ts
+!src/api/paperClient.ts
+!src/api/sharedClient.ts
 !src/api/projectListingClient.ts
 !src/auth/auth.css
 !src/auth/AuthExperience.tsx
@@ -19,6 +21,11 @@
 !src/projects/savedProjectSelection.ts
 !src/projects/ProjectDetailPanel.tsx
 !src/projects/ProjectListingPanel.tsx
+!src/projects/SharedProjectPanel.tsx
+!src/projects/shared-project.css
+!src/projects/useProjectWriteAccess.ts
+!src/studios/paper/paper-calculation.css
+!src/studios/paper/PaperCalculationPage.tsx
 !src/studios/book/book-calculation.css
 !src/studios/book/BookCalculationPage.tsx
 !src/studios/brick/brick-calculation.css

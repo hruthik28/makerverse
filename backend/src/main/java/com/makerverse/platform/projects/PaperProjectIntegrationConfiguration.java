@@ -5,15 +5,13 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Profile;
 
 import javax.sql.DataSource;
 import java.time.Duration;
 import java.util.UUID;
 
-/** Paper persistence wiring exists only for the explicit disposable HTTP integration. */
+/** Paper persistence wiring is enabled explicitly with the Paper integration feature. */
 @Configuration(proxyBeanMethods = false)
-@Profile("makerverse-disposable-e2e")
 @ConditionalOnProperty(name = "makerverse.paper.integration.enabled", havingValue = "true")
 public class PaperProjectIntegrationConfiguration {
     @Bean

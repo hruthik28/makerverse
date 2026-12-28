@@ -44,7 +44,7 @@ def browser_environment(env):
                 MAKERVERSE_BOOK_EXPORT_ENABLED="true", MAKERVERSE_BRICK_CALCULATION_ENABLED="true",
                 MAKERVERSE_BRICK_PERSISTENCE_ENABLED="true", MAKERVERSE_BRICK_REVISION_HISTORY_ENABLED="true",
                 MAKERVERSE_BRICK_SAVED_EXPORT_ENABLED="true", MAKERVERSE_BRICK_SAVED_EXPORT_UI_ENABLED="true",
-                MAKERVERSE_PAPER_INTEGRATION_ENABLED="false", MAKERVERSE_API_TARGET="http://127.0.0.1:8080")
+                MAKERVERSE_PAPER_INTEGRATION_ENABLED="true", MAKERVERSE_API_TARGET="http://127.0.0.1:8080")
 
 
 BROWSER_SPECS = (
@@ -52,6 +52,7 @@ BROWSER_SPECS = (
     "tests/book-calculation.spec.ts", "tests/brick-calculation.spec.ts", "tests/prototype.spec.ts",
     "tests/qa-accessibility-closure.spec.ts", "tests/visual-matrix.spec.ts",
 )
+BROWSER_SPECS = tuple('tests/' + name for name in receipt.required_specs())
 
 
 def surefire_inventory(directory, total):

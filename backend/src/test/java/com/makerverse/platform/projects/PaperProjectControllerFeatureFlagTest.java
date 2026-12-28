@@ -22,9 +22,9 @@ class PaperProjectControllerFeatureFlagTest {
                     "makerverse.database-clock.authority-epoch=10000000-0000-4000-8000-000000000002");
 
     @Test
-    void routeRequiresDisposableProfileAndExplicitPaperFlag() {
+    void routeRequiresExplicitPaperFlagInEveryProfile() {
         assertRegistration(false, false, false);
-        assertRegistration(false, true, false);
+        assertRegistration(false, true, true);
         assertRegistration(true, false, false);
         assertRegistration(true, true, true);
     }

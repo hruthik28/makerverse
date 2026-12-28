@@ -127,3 +127,18 @@ WHERE to_regclass('public.email_verification_token') IS NOT NULL
 SELECT 'GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.auth_email_outbox TO makerverse_app'
 WHERE to_regclass('public.auth_email_outbox') IS NOT NULL
 \gexec
+
+-- Reconciliation runs before migrations and on retained databases. Restore only
+-- the collaboration privileges needed by the runtime when V21 is present.
+SELECT 'GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.project_member TO makerverse_app'
+WHERE to_regclass('public.project_member') IS NOT NULL
+\gexec
+SELECT 'GRANT SELECT, INSERT ON TABLE public.project_assistance TO makerverse_app'
+WHERE to_regclass('public.project_assistance') IS NOT NULL
+\gexec
+SELECT 'GRANT SELECT, INSERT ON TABLE public.project_collaboration_audit TO makerverse_app'
+WHERE to_regclass('public.project_collaboration_audit') IS NOT NULL
+\gexec
+SELECT 'GRANT SELECT, INSERT, UPDATE ON TABLE public.project_workflow TO makerverse_app'
+WHERE to_regclass('public.project_workflow') IS NOT NULL
+\gexec

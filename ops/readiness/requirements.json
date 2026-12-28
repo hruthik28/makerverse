@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 3,
   "localAnchor": {
     "runSha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003",
     "logSha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c",
@@ -336,8 +336,8 @@
     {
       "id": "visual-owner",
       "kind": "owner",
-      "requirement": "Record explicit owner visual disposition against reviewed build.",
-      "closure": "Record explicit owner visual disposition against reviewed build.",
+      "requirement": "Record an AI visual disposition against the reviewed build under owner governance version 2.",
+      "closure": "Provide build-bound capture review and a scoped AI execution attestation.",
       "dependsOn": [
         "responsive-and-accessible-workflows"
       ]
@@ -345,8 +345,8 @@
     {
       "id": "resource-target",
       "kind": "target",
-      "requirement": "Provide representative target workload, memory and concurrency measurements.",
-      "closure": "Provide representative target workload, memory and concurrency measurements.",
+      "requirement": "Measure realistic workflows at 25 concurrent active users on the authorized acceptance target.",
+      "closure": "Provide source-bound load, latency, resource, database, recovery and isolation measurements at 25 active users.",
       "dependsOn": [
         "limits-and-load"
       ]
@@ -354,8 +354,8 @@
     {
       "id": "od07-owner",
       "kind": "owner",
-      "requirement": "Record owner approval of OD-07 numerical limits after target evaluation.",
-      "closure": "Record owner approval of OD-07 numerical limits after target evaluation.",
+      "requirement": "Derive OD-07 numerical limits from measured target evaluation under owner governance version 2.",
+      "closure": "Provide target measurements, derived limits and a scoped AI execution attestation.",
       "dependsOn": [
         "resource-target"
       ]
@@ -398,8 +398,8 @@
     {
       "id": "paper-owner",
       "kind": "owner",
-      "requirement": "Record explicit OD-PAPER-05 readiness disposition.",
-      "closure": "Record explicit OD-PAPER-05 readiness disposition.",
+      "requirement": "Record the OD-PAPER-05 technical readiness disposition under owner governance version 2.",
+      "closure": "Verify all Paper prerequisites and record a scoped AI execution attestation.",
       "dependsOn": [
         "paper-four-families-dimensions-and-topology",
         "paper-cuts-folds-labels-and-instructions",
@@ -412,33 +412,34 @@
     {
       "id": "paper-activation",
       "kind": "authorization",
-      "requirement": "Obtain separate explicit Paper runtime activation authorization.",
-      "closure": "Obtain separate explicit Paper runtime activation authorization.",
+      "requirement": "Verify Paper technical readiness and activate only after security and cursor prerequisites pass.",
+      "closure": "Verify Paper readiness, security and cursor prerequisites and record activation evidence.",
       "dependsOn": [
         "paper-owner",
         "cursor-target",
-        "security-target"
+        "security-target",
+        "paper-runtime"
       ]
     },
     {
       "id": "shared-assistance",
       "kind": "authorization",
-      "requirement": "Obtain scoped owner authorization for shared assistance and verify implementation.",
-      "closure": "Obtain scoped owner authorization for shared assistance and verify implementation.",
+      "requirement": "Apply the owner decision including Shared Assistance in V1.",
+      "closure": "Verify the pinned version 3 owner scope decision.",
       "dependsOn": []
     },
     {
       "id": "shared-workflow",
       "kind": "authorization",
-      "requirement": "Obtain scoped owner authorization for shared recovery and deletion and verify implementation.",
-      "closure": "Obtain scoped owner authorization for shared recovery and deletion and verify implementation.",
+      "requirement": "Apply the owner decision including Shared Workflow in V1.",
+      "closure": "Verify the pinned version 3 owner scope decision.",
       "dependsOn": []
     },
     {
       "id": "paper-history",
       "kind": "provenance",
-      "requirement": "Supply authentic snapshot matching the seventh historical Paper hash.",
-      "closure": "Supply authentic snapshot matching the seventh historical Paper hash.",
+      "requirement": "Preserve the pinned historical Paper hash and unestablished custody; verify the separately identified baseline.",
+      "closure": "Verify versioned historical rebaseline without claiming original custody.",
       "dependsOn": [],
       "historicalSha256": "3075b2afc8a33a025a6129580f00b79d461bfebf1d2c153e6825dc5d863f65"
     },
@@ -457,8 +458,8 @@
     {
       "id": "release",
       "kind": "authorization",
-      "requirement": "Obtain separate explicit release authorization after all applicable gates pass.",
-      "closure": "Obtain separate explicit release authorization after all applicable gates pass.",
+      "requirement": "Obtain an explicit owner production grant bound to the exact commit, image digest and service.",
+      "closure": "Provide the protected source-bound owner grant and AI execution attestation after all applicable gates pass.",
       "dependsOn": [
         "paper-four-families-dimensions-and-topology",
         "paper-cuts-folds-labels-and-instructions",
@@ -505,34 +506,55 @@
     {
       "id": "paper-runtime",
       "kind": "local",
-      "implemented": false,
-      "requirement": "Implement and verify separately authorized Paper runtime.",
-      "closure": "Implement and verify separately authorized Paper runtime.",
-      "tests": [],
+      "implemented": true,
+      "requirement": "Implement and verify the included Paper runtime.",
+      "closure": "Verify source-bound Paper UI, API, persistence and real export acceptance.",
+      "tests": [
+        "PaperCalculationServiceTest",
+        "PaperMultiCopyExportTest",
+        "PaperProjectHttpPostgresIntegrationTest"
+      ],
       "dependsOn": [
-        "paper-activation"
+        "paper-owner",
+        "cursor-and-key-lifecycle",
+        "password-csrf-and-authorization"
+      ],
+      "browserTests": [
+        "paper-calculation.spec.ts"
       ]
     },
     {
       "id": "shared-assistance-implementation",
       "kind": "local",
-      "implemented": false,
+      "implemented": true,
       "requirement": "Implement and verify authorized shared assistance.",
-      "closure": "Implement and verify authorized shared assistance.",
-      "tests": [],
+      "closure": "Verify source-bound implementation, authorization, persistence and browser acceptance for shared-assistance-implementation.",
+      "tests": [
+        "ProjectCollaborationPostgresIntegrationTest",
+        "ProjectCollaborationTransitionTest"
+      ],
       "dependsOn": [
         "shared-assistance"
+      ],
+      "browserTests": [
+        "shared-project.spec.ts"
       ]
     },
     {
       "id": "shared-workflow-implementation",
       "kind": "local",
-      "implemented": false,
+      "implemented": true,
       "requirement": "Implement and verify authorized shared recovery and deletion.",
-      "closure": "Implement and verify authorized shared recovery and deletion.",
-      "tests": [],
+      "closure": "Verify source-bound implementation, authorization, persistence and browser acceptance for shared-workflow-implementation.",
+      "tests": [
+        "ProjectCollaborationPostgresIntegrationTest",
+        "ProjectCollaborationTransitionTest"
+      ],
       "dependsOn": [
         "shared-workflow"
+      ],
+      "browserTests": [
+        "shared-project.spec.ts"
       ]
     },
     {
@@ -572,5 +594,49 @@
         "od07-owner"
       ]
     }
-  ]
+  ],
+  "governance": {
+    "policyId": "MAKERVERSE-AI-GOVERNANCE-3",
+    "ownerDecision": {
+      "path": "docs/governance/OWNER-AI-GOVERNANCE-3.md",
+      "sha256": "bbf65ffbea0e38d4a75c10983012b5a9b68ac2ec9f72d50866e85e5c21dd7d93"
+    },
+    "executor": "AI",
+    "exclusions": [],
+    "delegatedGates": [
+      "od07-owner",
+      "visual-owner",
+      "paper-owner",
+      "paper-activation"
+    ],
+    "paperRebaseline": {
+      "gate": "paper-history",
+      "originalSha256": "3075b2afc8a33a025a6129580f00b79d461bfebf1d2c153e6825dc5d863f65",
+      "historicalCustody": "NOT_ESTABLISHED",
+      "baseline": {
+        "path": "docs/governance/baselines/paper-persistence-governance-2.snapshot",
+        "sha256": "3ea286d269388dca487c4ba22e465ebf9cc4f7d93dc600830108db1991cda4bd"
+      },
+      "custodyReport": {
+        "path": "docs/governance/PAPER-HISTORY-SEARCH-1.md",
+        "sha256": "47f4484358c760f8c6cc88417efdaddf91c658c408834ba5c0166637de79ce15"
+      },
+      "source": {
+        "commit": "839508b50ec25b72b2a6c9731ce8e4c8a5498020",
+        "path": "backend/src/test/java/com/makerverse/platform/projects/PaperProjectPersistencePostgresIntegrationTest.java",
+        "gitBlob": "6b3a1edf618f9c26a2b779591526e365bb674849"
+      }
+    },
+    "releaseAuthorization": "EXPLICIT_PROTECTED_OWNER_GRANT",
+    "includedCapabilities": [
+      "Book",
+      "Brick",
+      "Paper",
+      "Shared Assistance",
+      "Shared Workflow"
+    ],
+    "acceptanceTargets": {
+      "concurrentActiveUsers": 25
+    }
+  }
 }

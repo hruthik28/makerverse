@@ -2,6 +2,7 @@ package com.makerverse.platform.brick;
 
 import com.makerverse.identity.OwnerPrincipal;
 import com.makerverse.identity.PersistentRateLimiter;
+import com.makerverse.platform.shared.ProjectCollaborationStore;
 import com.makerverse.platform.security.ClientAddressResolver;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -32,12 +33,14 @@ public final class BrickRevisionHistoryController {
     private final BrickProjectPersistence persistence;
     private final PersistentRateLimiter limits;
     private final ClientAddressResolver addresses;
+    private final ProjectCollaborationStore collaboration;
 
     public BrickRevisionHistoryController(BrickProjectPersistence persistence, PersistentRateLimiter limits,
-                                          ClientAddressResolver addresses) {
+                                          ClientAddressResolver addresses, ProjectCollaborationStore collaboration) {
         this.persistence = persistence;
         this.limits = limits;
         this.addresses = addresses;
+        this.collaboration = collaboration;
     }
 
     @GetMapping("/{projectId}/revisions")
@@ -46,7 +49,7 @@ public final class BrickRevisionHistoryController {
         OwnerPrincipal owner = owner();
         limits.admit("studio:brick:read", addresses.resolve(request), owner.userId().toString());
         if (request.getParameterMap().size() != 0) throw new BrickRevisionHistoryRequestInvalidException();
-        var history = persistence.history(owner.userId(), projectId);
+        var history = collaboration.withStudioRead(owner.userId(), projectId, projectOwner -> persistence.history(projectOwner, projectId));
         List<RevisionSummary> revisions = history.revisions().stream().map(revision -> new RevisionSummary(
                 revision.revisionId(), revision.version(), revision.createdAt(), revision.catalogueReleaseId(),
                 revision.catalogueVersion(), revision.catalogueDigest(), revision.current())).toList();

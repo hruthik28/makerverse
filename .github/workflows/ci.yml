@@ -160,6 +160,10 @@ jobs:
         run: python -B -m unittest discover -s ops/non-production -p test_scoped_verification.py
       - name: Test current-source evidence validation
         run: python -B -m unittest discover -s ops/readiness -p 'test_*.py'
+      - name: Test release authorization and CI safeguards
+        run: python -B -m unittest discover -s ops/ci -p 'test_*.py'
+      - name: Test acceptance workload tooling
+        run: python -B -m unittest discover -s ops/acceptance -p 'test_*.py'
       - name: Verify published campaign records
         run: |
           python -B ops/campaign/readiness_report.py

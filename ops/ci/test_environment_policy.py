@@ -7,7 +7,7 @@ protected = runpy.run_path(str(Path(__file__).with_name("verify-environment.py")
 
 
 class EnvironmentPolicyTest(unittest.TestCase):
-    def test_requires_reviewers_and_main_only(self):
+    def test_requires_main_only_under_solo_governance(self):
         environment = {
             "protection_rules": [{"type": "required_reviewers", "reviewers": [{}], "prevent_self_review": True}],
             "deployment_branch_policy": {"custom_branch_policies": True},
@@ -16,9 +16,12 @@ class EnvironmentPolicyTest(unittest.TestCase):
         self.assertTrue(protected(environment, policies))
         self.assertFalse(protected({}, policies))
         environment["protection_rules"][0]["prevent_self_review"] = False
-        self.assertFalse(protected(environment, policies))
+        self.assertTrue(protected(environment, policies))
         environment["protection_rules"][0]["prevent_self_review"] = True
         policies["branch_policies"][0]["name"] = "*"
+        self.assertFalse(protected(environment, policies))
+        policies["branch_policies"][0]["name"] = "main"
+        environment["deployment_branch_policy"]["custom_branch_policies"] = False
         self.assertFalse(protected(environment, policies))
 
 

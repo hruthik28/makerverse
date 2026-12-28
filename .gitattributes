@@ -49,3 +49,6 @@ frontend/evidence-runs/** -text
 docs/go-current-evidence/** -text
 docs/external-acceptance-register.json text eol=lf
 ops/external-acceptance/*.json text eol=lf
+docs/governance/** -text
+# Preserve the verified source bytes for this existing CRLF source file.
+backend/src/main/java/com/makerverse/platform/shared/ProjectCollaborationController.java -text

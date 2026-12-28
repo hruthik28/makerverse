@@ -95,6 +95,7 @@ export default function ProjectListingPanel() {
 
   return <>
     {__MAKERVERSE_PERSISTENT_ACCEPTANCE_UI__ && <div className="dashboard-actions">
+      <a className="button button--primary" href="#/paper-calculation">New Paper</a>
       <a className="button button--primary" href="#/book-calculation">New Book</a>
       <a className="button button--primary" href="#/brick-calculation">New Brick</a>
     </div>}
@@ -137,7 +138,7 @@ export default function ProjectListingPanel() {
       </form>
       <div className="filter-control"><label htmlFor="saved-studio-filter">Studio</label>
         <select id="saved-studio-filter" value={studio ?? ''} onChange={(event) => { setStudio((event.target.value || null) as ProjectStudio | null); resetPage(); }}>
-          <option value="">All studios</option>{!__MAKERVERSE_PERSISTENT_ACCEPTANCE_UI__ && <option value="PAPER">Paper</option>}<option value="BOOK">Book</option><option value="BRICK">Brick</option>
+          <option value="">All studios</option><option value="PAPER">Paper</option><option value="BOOK">Book</option><option value="BRICK">Brick</option>
         </select>
       </div>
       <div className="filter-control"><label htmlFor="saved-sort-projects">Sort by</label>
@@ -170,7 +171,7 @@ export default function ProjectListingPanel() {
             <span className={`project-studio project-studio--${meta.className}`}>{meta.label}</span>
             <time className="project-date" dateTime={project.updatedAt}>{displayDate(project.updatedAt)}</time>
             <span className="project-version">{project.currentVersion === 0 ? 'Not started' : `Revision ${project.currentVersion}`}</span>
-            {__MAKERVERSE_PERSISTENT_ACCEPTANCE_UI__ && project.currentVersion > 0 && project.studio !== 'PAPER' &&
+            {__MAKERVERSE_PERSISTENT_ACCEPTANCE_UI__ && project.currentVersion > 0 &&
               <a className="button button--secondary project-open-studio" href={`#/${project.studio.toLowerCase()}-calculation?projectId=${project.id}&revision=${project.currentVersion}`}>Open studio</a>}
           </li>;
         })}

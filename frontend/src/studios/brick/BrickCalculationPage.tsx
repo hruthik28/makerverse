@@ -6,6 +6,7 @@ import { calculateBrick, createSavedBrickConfiguration, exportSavedBrickRevision
 import type { BrickCalculation, BrickCalculationInput, BrickCatalogue, BrickPlacementInput, BrickSavedConfiguration } from '../../api/brickClient';
 import { BrickPreview } from './BrickPreview';
 import { savedProjectSelection } from '../../projects/savedProjectSelection';
+import { useProjectWriteAccess } from '../../projects/useProjectWriteAccess';
 import './brick-calculation.css';
 
 type PlacementDraft = Omit<BrickPlacementInput, 'placementId' | 'x' | 'y' | 'z'> & {
@@ -41,6 +42,7 @@ export default function BrickCalculationPage() {
   const [error, setError] = useState('');
   const [fieldErrors, setFieldErrors] = useState<Readonly<Record<string, string>>>({});
   const [savedProjectId, setSavedProjectId] = useState('');
+  const canWrite = useProjectWriteAccess(savedProjectId || selection?.projectId);
   const [savedVersion, setSavedVersion] = useState<number | null>(null);
   const [reopenProjectId, setReopenProjectId] = useState(selection?.projectId ?? '');
   const [reopenVersion, setReopenVersion] = useState(selection?.revision ?? '1');
@@ -169,6 +171,7 @@ export default function BrickCalculationPage() {
   }
 
   async function saveDesign() {
+    if (!canWrite) return;
     if (!user || !result || busy || historical) return;
     setBusy(true); setError(''); setSaveNotice('');
     try {
@@ -278,9 +281,10 @@ export default function BrickCalculationPage() {
           <h2 id="brick-save-title">Save or reopen a Brick revision</h2>
           <p>Saving is explicit. Revisions retain their exact immutable synthetic catalogue release.</p>
           {historical && <p>Historical revision is read only for saving. Load a demo to start a new project.</p>}
-          <button className="brick-calc-button" type="button" disabled={busy || !result || historical} onClick={() => void saveDesign()}>
+          <button className="brick-calc-button" type="button" disabled={!canWrite || busy || !result || historical} onClick={() => void saveDesign()}>
             {busy ? 'Saving…' : savedVersion === null ? 'Save as Brick project' : `Save new revision (current ${savedVersion})`}
           </button>
+          {Boolean(savedProjectId || selection?.projectId) && !canWrite && <p>Only the project owner can save new design revisions.</p>}
           {savedProjectId && <p role="status">Saved project {savedProjectId}, revision {savedVersion}.</p>}
           <form onSubmit={(event) => void reopenRevision(event)}>
             <label>Brick project ID<input aria-label="Brick project ID" required value={reopenProjectId}

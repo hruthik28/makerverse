@@ -3,8 +3,29 @@ param(
     [string] $BackendTestFilter,
     [switch] $RunBrowserTests,
     [switch] $BrowserOnly,
-    [switch] $OperationalProbes
+    [ValidateSet('shared-project.spec.ts', 'paper-calculation.spec.ts')]
+    [string] $BrowserTestFilter,
+    [switch] $OperationalProbes,
+    [string] $LoadProbeOutput
 )
+
+function Invoke-DisposableLoadProbe {
+        if ($LoadProbeOutput) {
+            $root = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
+            $output = [IO.Path]::GetFullPath($LoadProbeOutput)
+            if (-not $output.StartsWith((Join-Path $root '.local') + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase) -or
+                (Test-Path -LiteralPath $output)) { throw 'Load output must be a new file under .local.' }
+            foreach ($service in @('app', 'mailpit')) {
+                $ids = @(& docker @dockerContextArgs compose --profile tests --project-name $projectName --file $composeFile ps --quiet $service)
+                if ($LASTEXITCODE -ne 0 -or $ids.Count -ne 1) { throw 'Disposable load service unavailable.' }
+                $label = & docker @dockerContextArgs inspect --format '{{index .Config.Labels "com.docker.compose.project"}}' $ids[0]
+                if ($LASTEXITCODE -ne 0 -or $label -cne $projectName) { throw 'Disposable load service ownership mismatch.' }
+            }
+            & python -B (Join-Path $root 'ops/acceptance/load_workflows.py') --confirm-disposable --duration 30 --output $output
+            if ($LASTEXITCODE -ne 0) { throw 'Disposable 25-user workflow probe failed.' }
+        }
+
+}
 
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
@@ -358,13 +379,18 @@ try {
                 Start-Sleep -Seconds 2
             }
             if (-not $focusedEmailAppHealthy) { throw 'Disposable backend did not become healthy after its test-only email dispatcher was enabled.' }
+            Invoke-DisposableLoadProbe
             [Environment]::SetEnvironmentVariable('MAKERVERSE_API_TARGET', 'http://127.0.0.1:8080', 'Process')
             [Environment]::SetEnvironmentVariable('MAKERVERSE_PROJECT_LISTING_UI_ENABLED', 'true', 'Process')
             [Environment]::SetEnvironmentVariable('MAKERVERSE_PROJECT_LISTING_TEST_PAGE_SIZE', '2', 'Process')
             Push-Location (Join-Path $PSScriptRoot '..')
             try {
                 if ($BrowserOnly) {
-                    & npx.cmd playwright test --reporter=line,json
+                    if ($BrowserTestFilter) {
+                        & npx.cmd playwright test $BrowserTestFilter --reporter=line
+                    } else {
+                        & npx.cmd playwright test --reporter=line,json
+                    }
                 } else {
                     & npm run test:e2e:browser
                 }
@@ -405,6 +431,8 @@ try {
             Start-Sleep -Seconds 2
         }
         if (-not $emailAppHealthy) { throw 'Disposable backend did not become healthy after its test-only email dispatcher was enabled.' }
+
+        Invoke-DisposableLoadProbe
 
         if ($OperationalProbes) {
             & (Join-Path $PSScriptRoot '../../ops/readiness/Test-DisposableOperations.ps1') -Project $projectName -DockerContextArgs $dockerContextArgs

@@ -1,0 +1,926 @@
+{
+  "policy": "MAKERVERSE-AI-GOVERNANCE-3",
+  "ownerDecisionSha256": "bbf65ffbea0e38d4a75c10983012b5a9b68ac2ec9f72d50866e85e5c21dd7d93",
+  "historicalEvaluationSha256": "8350b80db9ea9431d0024bec3cb7604e2d3539fa628b5b7cc46729a48971dc66",
+  "historicalSourceIdentity": "source-set-sha256:0a33902bdd6813224f82c2bb63494c0aa98a90eba244d20f1b8bb6a513739170",
+  "historicalRegistrySha256": "efe5febdf16b933a5e3a9c89a9b5329dac02433d692155e557ed889dda957d99",
+  "sourceIdentity": "source-set-sha256:00947568006bc1dcd0b5b31b5c3627a7fc93f2dc72cd7236a5769d300d66bc3a",
+  "registrySha256": "b774e99e84cd6f03b33d62f6635eefd6c682fa865e35d4f62ce0d4a154d32b5e",
+  "release": "BLOCKED",
+  "gates": [
+    {
+      "id": "book-binding-cover-and-fit",
+      "previous": "PASS_LOCAL",
+      "current": "PASS_LOCAL",
+      "dependencies": [],
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "artifacts": [
+        {
+          "path": "docs/evidence/owner-v3-local/run.json",
+          "sha256": "45c6065de40f2539c216f773fdb0527ef3fcb069f3d15db09aa351dcd4fa03de"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/regression.log",
+          "sha256": "5e9ce5d95d53df18368c637e019364b07784f889ff8fd023521bdb0bdb2eb377"
+        }
+      ]
+    },
+    {
+      "id": "book-saved-revision-and-exports",
+      "previous": "PASS_LOCAL",
+      "current": "PASS_LOCAL",
+      "dependencies": [],
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "artifacts": [
+        {
+          "path": "docs/evidence/owner-v3-local/run.json",
+          "sha256": "45c6065de40f2539c216f773fdb0527ef3fcb069f3d15db09aa351dcd4fa03de"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/regression.log",
+          "sha256": "5e9ce5d95d53df18368c637e019364b07784f889ff8fd023521bdb0bdb2eb377"
+        }
+      ]
+    },
+    {
+      "id": "book-sizes-page-counts-and-signatures",
+      "previous": "PASS_LOCAL",
+      "current": "PASS_LOCAL",
+      "dependencies": [],
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "artifacts": [
+        {
+          "path": "docs/evidence/owner-v3-local/run.json",
+          "sha256": "45c6065de40f2539c216f773fdb0527ef3fcb069f3d15db09aa351dcd4fa03de"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/regression.log",
+          "sha256": "5e9ce5d95d53df18368c637e019364b07784f889ff8fd023521bdb0bdb2eb377"
+        }
+      ]
+    },
+    {
+      "id": "brick-catalogue-placements-and-connection-rules",
+      "previous": "PASS_LOCAL",
+      "current": "PASS_LOCAL",
+      "dependencies": [],
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "artifacts": [
+        {
+          "path": "docs/evidence/owner-v3-local/run.json",
+          "sha256": "45c6065de40f2539c216f773fdb0527ef3fcb069f3d15db09aa351dcd4fa03de"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/regression.log",
+          "sha256": "5e9ce5d95d53df18368c637e019364b07784f889ff8fd023521bdb0bdb2eb377"
+        }
+      ]
+    },
+    {
+      "id": "brick-inventory-instructions-and-preview",
+      "previous": "PASS_LOCAL",
+      "current": "PASS_LOCAL",
+      "dependencies": [],
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "artifacts": [
+        {
+          "path": "docs/evidence/owner-v3-local/run.json",
+          "sha256": "45c6065de40f2539c216f773fdb0527ef3fcb069f3d15db09aa351dcd4fa03de"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/regression.log",
+          "sha256": "5e9ce5d95d53df18368c637e019364b07784f889ff8fd023521bdb0bdb2eb377"
+        }
+      ]
+    },
+    {
+      "id": "brick-saved-identity-history-and-exports",
+      "previous": "PASS_LOCAL",
+      "current": "PASS_LOCAL",
+      "dependencies": [],
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "artifacts": [
+        {
+          "path": "docs/evidence/owner-v3-local/run.json",
+          "sha256": "45c6065de40f2539c216f773fdb0527ef3fcb069f3d15db09aa351dcd4fa03de"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/regression.log",
+          "sha256": "5e9ce5d95d53df18368c637e019364b07784f889ff8fd023521bdb0bdb2eb377"
+        }
+      ]
+    },
+    {
+      "id": "clock-target",
+      "previous": "BLOCKED_EXTERNAL_EVIDENCE",
+      "current": "BLOCKED_EXTERNAL_EVIDENCE",
+      "dependencies": [],
+      "checks": [],
+      "artifacts": []
+    },
+    {
+      "id": "cursor-and-key-lifecycle",
+      "previous": "PASS_LOCAL",
+      "current": "PASS_LOCAL",
+      "dependencies": [],
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "artifacts": [
+        {
+          "path": "docs/evidence/owner-v3-local/run.json",
+          "sha256": "45c6065de40f2539c216f773fdb0527ef3fcb069f3d15db09aa351dcd4fa03de"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/regression.log",
+          "sha256": "5e9ce5d95d53df18368c637e019364b07784f889ff8fd023521bdb0bdb2eb377"
+        }
+      ]
+    },
+    {
+      "id": "cursor-target",
+      "previous": "BLOCKED_EXTERNAL_EVIDENCE",
+      "current": "BLOCKED_EXTERNAL_EVIDENCE",
+      "dependencies": [],
+      "checks": [],
+      "artifacts": []
+    },
+    {
+      "id": "deployment-configuration",
+      "previous": "BLOCKED_EXTERNAL_EVIDENCE",
+      "current": "BLOCKED_EXTERNAL_EVIDENCE",
+      "dependencies": [
+        {
+          "id": "schema-and-recovery",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "checks": [],
+      "artifacts": []
+    },
+    {
+      "id": "evidence-and-release",
+      "previous": "PASS_LOCAL",
+      "current": "PASS_LOCAL",
+      "dependencies": [],
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Complete focused validation inventory verified",
+        "complete local regression corroborated by log"
+      ],
+      "artifacts": [
+        {
+          "path": "docs/evidence/owner-v3-local/run.json",
+          "sha256": "45c6065de40f2539c216f773fdb0527ef3fcb069f3d15db09aa351dcd4fa03de"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/regression.log",
+          "sha256": "5e9ce5d95d53df18368c637e019364b07784f889ff8fd023521bdb0bdb2eb377"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/focused.json",
+          "sha256": "79d4071b3f6cf923d2fcd7fa8e17803c1440fe6ee615b148e382e6243e133ad1"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/focused.log",
+          "sha256": "05f8fa7f62f6097e23fd84eb4c01e0e45fed107f6542ac2dfc8a720222ac3a24"
+        }
+      ]
+    },
+    {
+      "id": "legacy-data",
+      "previous": "NOT_APPLICABLE",
+      "current": "NOT_APPLICABLE",
+      "dependencies": [],
+      "checks": [],
+      "artifacts": []
+    },
+    {
+      "id": "limits-and-load",
+      "previous": "PASS_LOCAL",
+      "current": "PASS_LOCAL",
+      "dependencies": [],
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "artifacts": [
+        {
+          "path": "docs/evidence/owner-v3-local/run.json",
+          "sha256": "45c6065de40f2539c216f773fdb0527ef3fcb069f3d15db09aa351dcd4fa03de"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/regression.log",
+          "sha256": "5e9ce5d95d53df18368c637e019364b07784f889ff8fd023521bdb0bdb2eb377"
+        }
+      ]
+    },
+    {
+      "id": "migration-target",
+      "previous": "BLOCKED_EXTERNAL_EVIDENCE",
+      "current": "BLOCKED_EXTERNAL_EVIDENCE",
+      "dependencies": [
+        {
+          "id": "schema-and-recovery",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "checks": [],
+      "artifacts": []
+    },
+    {
+      "id": "od07-owner",
+      "previous": "BLOCKED_OWNER_DECISION",
+      "current": "BLOCKED_EXTERNAL_EVIDENCE",
+      "dependencies": [
+        {
+          "id": "resource-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        }
+      ],
+      "checks": [],
+      "artifacts": []
+    },
+    {
+      "id": "paper-activation",
+      "previous": "NOT_AUTHORIZED",
+      "current": "BLOCKED_EXTERNAL_EVIDENCE",
+      "dependencies": [
+        {
+          "id": "paper-owner",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "cursor-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "security-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "paper-runtime",
+          "status": "NOT_SATISFIED"
+        }
+      ],
+      "checks": [],
+      "artifacts": []
+    },
+    {
+      "id": "paper-cuts-folds-labels-and-instructions",
+      "previous": "PASS_LOCAL",
+      "current": "PASS_LOCAL",
+      "dependencies": [],
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "artifacts": [
+        {
+          "path": "docs/evidence/owner-v3-local/run.json",
+          "sha256": "45c6065de40f2539c216f773fdb0527ef3fcb069f3d15db09aa351dcd4fa03de"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/regression.log",
+          "sha256": "5e9ce5d95d53df18368c637e019364b07784f889ff8fd023521bdb0bdb2eb377"
+        }
+      ]
+    },
+    {
+      "id": "paper-four-families-dimensions-and-topology",
+      "previous": "PASS_LOCAL",
+      "current": "PASS_LOCAL",
+      "dependencies": [],
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "artifacts": [
+        {
+          "path": "docs/evidence/owner-v3-local/run.json",
+          "sha256": "45c6065de40f2539c216f773fdb0527ef3fcb069f3d15db09aa351dcd4fa03de"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/regression.log",
+          "sha256": "5e9ce5d95d53df18368c637e019364b07784f889ff8fd023521bdb0bdb2eb377"
+        }
+      ]
+    },
+    {
+      "id": "paper-history",
+      "previous": "NOT_SATISFIED",
+      "current": "PASS_REBASELINED",
+      "dependencies": [],
+      "checks": [
+        "Original historical custody not established; new baseline verified under governance version 2"
+      ],
+      "artifacts": []
+    },
+    {
+      "id": "paper-owner",
+      "previous": "BLOCKED_OWNER_DECISION",
+      "current": "BLOCKED_EXTERNAL_EVIDENCE",
+      "dependencies": [
+        {
+          "id": "paper-four-families-dimensions-and-topology",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-cuts-folds-labels-and-instructions",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-sheet-fit-and-estimates",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-pdf-and-svg-zip",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-save-and-canonical-identity",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-persistence-and-security",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "checks": [],
+      "artifacts": []
+    },
+    {
+      "id": "paper-pdf-and-svg-zip",
+      "previous": "PASS_LOCAL",
+      "current": "PASS_LOCAL",
+      "dependencies": [],
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "artifacts": [
+        {
+          "path": "docs/evidence/owner-v3-local/run.json",
+          "sha256": "45c6065de40f2539c216f773fdb0527ef3fcb069f3d15db09aa351dcd4fa03de"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/regression.log",
+          "sha256": "5e9ce5d95d53df18368c637e019364b07784f889ff8fd023521bdb0bdb2eb377"
+        }
+      ]
+    },
+    {
+      "id": "paper-persistence-and-security",
+      "previous": "PASS_LOCAL",
+      "current": "PASS_LOCAL",
+      "dependencies": [],
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "artifacts": [
+        {
+          "path": "docs/evidence/owner-v3-local/run.json",
+          "sha256": "45c6065de40f2539c216f773fdb0527ef3fcb069f3d15db09aa351dcd4fa03de"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/regression.log",
+          "sha256": "5e9ce5d95d53df18368c637e019364b07784f889ff8fd023521bdb0bdb2eb377"
+        }
+      ]
+    },
+    {
+      "id": "paper-runtime",
+      "previous": "NOT_SATISFIED",
+      "current": "NOT_SATISFIED",
+      "dependencies": [
+        {
+          "id": "paper-owner",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "cursor-and-key-lifecycle",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "password-csrf-and-authorization",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log",
+        "Required dependencies remain unsatisfied"
+      ],
+      "artifacts": [
+        {
+          "path": "docs/evidence/owner-v3-local/run.json",
+          "sha256": "45c6065de40f2539c216f773fdb0527ef3fcb069f3d15db09aa351dcd4fa03de"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/regression.log",
+          "sha256": "5e9ce5d95d53df18368c637e019364b07784f889ff8fd023521bdb0bdb2eb377"
+        }
+      ]
+    },
+    {
+      "id": "paper-save-and-canonical-identity",
+      "previous": "PASS_LOCAL",
+      "current": "PASS_LOCAL",
+      "dependencies": [],
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "artifacts": [
+        {
+          "path": "docs/evidence/owner-v3-local/run.json",
+          "sha256": "45c6065de40f2539c216f773fdb0527ef3fcb069f3d15db09aa351dcd4fa03de"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/regression.log",
+          "sha256": "5e9ce5d95d53df18368c637e019364b07784f889ff8fd023521bdb0bdb2eb377"
+        }
+      ]
+    },
+    {
+      "id": "paper-sheet-fit-and-estimates",
+      "previous": "PASS_LOCAL",
+      "current": "PASS_LOCAL",
+      "dependencies": [],
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "artifacts": [
+        {
+          "path": "docs/evidence/owner-v3-local/run.json",
+          "sha256": "45c6065de40f2539c216f773fdb0527ef3fcb069f3d15db09aa351dcd4fa03de"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/regression.log",
+          "sha256": "5e9ce5d95d53df18368c637e019364b07784f889ff8fd023521bdb0bdb2eb377"
+        }
+      ]
+    },
+    {
+      "id": "password-csrf-and-authorization",
+      "previous": "PASS_LOCAL",
+      "current": "PASS_LOCAL",
+      "dependencies": [],
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "artifacts": [
+        {
+          "path": "docs/evidence/owner-v3-local/run.json",
+          "sha256": "45c6065de40f2539c216f773fdb0527ef3fcb069f3d15db09aa351dcd4fa03de"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/regression.log",
+          "sha256": "5e9ce5d95d53df18368c637e019364b07784f889ff8fd023521bdb0bdb2eb377"
+        }
+      ]
+    },
+    {
+      "id": "project-revisions-and-recovery",
+      "previous": "PASS_LOCAL",
+      "current": "PASS_LOCAL",
+      "dependencies": [],
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "artifacts": [
+        {
+          "path": "docs/evidence/owner-v3-local/run.json",
+          "sha256": "45c6065de40f2539c216f773fdb0527ef3fcb069f3d15db09aa351dcd4fa03de"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/regression.log",
+          "sha256": "5e9ce5d95d53df18368c637e019364b07784f889ff8fd023521bdb0bdb2eb377"
+        }
+      ]
+    },
+    {
+      "id": "proxy-target",
+      "previous": "BLOCKED_EXTERNAL_EVIDENCE",
+      "current": "BLOCKED_EXTERNAL_EVIDENCE",
+      "dependencies": [],
+      "checks": [],
+      "artifacts": []
+    },
+    {
+      "id": "proxy-trust-and-secret-redaction",
+      "previous": "PASS_LOCAL",
+      "current": "PASS_LOCAL",
+      "dependencies": [],
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "artifacts": [
+        {
+          "path": "docs/evidence/owner-v3-local/run.json",
+          "sha256": "45c6065de40f2539c216f773fdb0527ef3fcb069f3d15db09aa351dcd4fa03de"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/regression.log",
+          "sha256": "5e9ce5d95d53df18368c637e019364b07784f889ff8fd023521bdb0bdb2eb377"
+        }
+      ]
+    },
+    {
+      "id": "recovery-target",
+      "previous": "BLOCKED_EXTERNAL_EVIDENCE",
+      "current": "BLOCKED_EXTERNAL_EVIDENCE",
+      "dependencies": [],
+      "checks": [],
+      "artifacts": []
+    },
+    {
+      "id": "registration-verification-and-reset",
+      "previous": "PASS_LOCAL",
+      "current": "PASS_LOCAL",
+      "dependencies": [],
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "artifacts": [
+        {
+          "path": "docs/evidence/owner-v3-local/run.json",
+          "sha256": "45c6065de40f2539c216f773fdb0527ef3fcb069f3d15db09aa351dcd4fa03de"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/regression.log",
+          "sha256": "5e9ce5d95d53df18368c637e019364b07784f889ff8fd023521bdb0bdb2eb377"
+        }
+      ]
+    },
+    {
+      "id": "release",
+      "previous": "NOT_AUTHORIZED",
+      "current": "NOT_AUTHORIZED",
+      "dependencies": [
+        {
+          "id": "paper-four-families-dimensions-and-topology",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-cuts-folds-labels-and-instructions",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-sheet-fit-and-estimates",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-pdf-and-svg-zip",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-save-and-canonical-identity",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-persistence-and-security",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "book-sizes-page-counts-and-signatures",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "book-binding-cover-and-fit",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "book-saved-revision-and-exports",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "brick-catalogue-placements-and-connection-rules",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "brick-inventory-instructions-and-preview",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "brick-saved-identity-history-and-exports",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "registration-verification-and-reset",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "password-csrf-and-authorization",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "cursor-and-key-lifecycle",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "proxy-trust-and-secret-redaction",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "project-revisions-and-recovery",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "schema-and-recovery",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "responsive-and-accessible-workflows",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "limits-and-load",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "evidence-and-release",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "visual-owner",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "od07-owner",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "cursor-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "proxy-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "security-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "clock-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "recovery-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "paper-activation",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "shared-assistance",
+          "status": "PASS_OWNER_APPROVED"
+        },
+        {
+          "id": "shared-workflow",
+          "status": "PASS_OWNER_APPROVED"
+        },
+        {
+          "id": "paper-history",
+          "status": "PASS_REBASELINED"
+        },
+        {
+          "id": "legacy-data",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "id": "paper-runtime",
+          "status": "NOT_SATISFIED"
+        },
+        {
+          "id": "shared-assistance-implementation",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "shared-workflow-implementation",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "deployment-configuration",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "migration-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "rollback-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "resource-policy-comparison",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        }
+      ],
+      "checks": [],
+      "artifacts": []
+    },
+    {
+      "id": "resource-policy-comparison",
+      "previous": "BLOCKED_EXTERNAL_EVIDENCE",
+      "current": "BLOCKED_EXTERNAL_EVIDENCE",
+      "dependencies": [
+        {
+          "id": "resource-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "od07-owner",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        }
+      ],
+      "checks": [],
+      "artifacts": []
+    },
+    {
+      "id": "resource-target",
+      "previous": "BLOCKED_EXTERNAL_EVIDENCE",
+      "current": "BLOCKED_EXTERNAL_EVIDENCE",
+      "dependencies": [
+        {
+          "id": "limits-and-load",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "checks": [],
+      "artifacts": []
+    },
+    {
+      "id": "responsive-and-accessible-workflows",
+      "previous": "PASS_LOCAL",
+      "current": "PASS_LOCAL",
+      "dependencies": [],
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "artifacts": [
+        {
+          "path": "docs/evidence/owner-v3-local/run.json",
+          "sha256": "45c6065de40f2539c216f773fdb0527ef3fcb069f3d15db09aa351dcd4fa03de"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/regression.log",
+          "sha256": "5e9ce5d95d53df18368c637e019364b07784f889ff8fd023521bdb0bdb2eb377"
+        }
+      ]
+    },
+    {
+      "id": "rollback-target",
+      "previous": "BLOCKED_EXTERNAL_EVIDENCE",
+      "current": "BLOCKED_EXTERNAL_EVIDENCE",
+      "dependencies": [
+        {
+          "id": "schema-and-recovery",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "checks": [],
+      "artifacts": []
+    },
+    {
+      "id": "schema-and-recovery",
+      "previous": "PASS_LOCAL",
+      "current": "PASS_LOCAL",
+      "dependencies": [],
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "artifacts": [
+        {
+          "path": "docs/evidence/owner-v3-local/run.json",
+          "sha256": "45c6065de40f2539c216f773fdb0527ef3fcb069f3d15db09aa351dcd4fa03de"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/regression.log",
+          "sha256": "5e9ce5d95d53df18368c637e019364b07784f889ff8fd023521bdb0bdb2eb377"
+        }
+      ]
+    },
+    {
+      "id": "security-target",
+      "previous": "BLOCKED_EXTERNAL_EVIDENCE",
+      "current": "BLOCKED_EXTERNAL_EVIDENCE",
+      "dependencies": [],
+      "checks": [],
+      "artifacts": []
+    },
+    {
+      "id": "shared-assistance",
+      "previous": "NOT_APPLICABLE",
+      "current": "PASS_OWNER_APPROVED",
+      "dependencies": [],
+      "checks": [
+        "Included by pinned owner decision MAKERVERSE-AI-GOVERNANCE-3"
+      ],
+      "artifacts": []
+    },
+    {
+      "id": "shared-assistance-implementation",
+      "previous": "NOT_APPLICABLE",
+      "current": "PASS_LOCAL",
+      "dependencies": [
+        {
+          "id": "shared-assistance",
+          "status": "PASS_OWNER_APPROVED"
+        }
+      ],
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "artifacts": [
+        {
+          "path": "docs/evidence/owner-v3-local/run.json",
+          "sha256": "45c6065de40f2539c216f773fdb0527ef3fcb069f3d15db09aa351dcd4fa03de"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/regression.log",
+          "sha256": "5e9ce5d95d53df18368c637e019364b07784f889ff8fd023521bdb0bdb2eb377"
+        }
+      ]
+    },
+    {
+      "id": "shared-workflow",
+      "previous": "NOT_APPLICABLE",
+      "current": "PASS_OWNER_APPROVED",
+      "dependencies": [],
+      "checks": [
+        "Included by pinned owner decision MAKERVERSE-AI-GOVERNANCE-3"
+      ],
+      "artifacts": []
+    },
+    {
+      "id": "shared-workflow-implementation",
+      "previous": "NOT_APPLICABLE",
+      "current": "PASS_LOCAL",
+      "dependencies": [
+        {
+          "id": "shared-workflow",
+          "status": "PASS_OWNER_APPROVED"
+        }
+      ],
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "artifacts": [
+        {
+          "path": "docs/evidence/owner-v3-local/run.json",
+          "sha256": "45c6065de40f2539c216f773fdb0527ef3fcb069f3d15db09aa351dcd4fa03de"
+        },
+        {
+          "path": "docs/evidence/owner-v3-local/regression.log",
+          "sha256": "5e9ce5d95d53df18368c637e019364b07784f889ff8fd023521bdb0bdb2eb377"
+        }
+      ]
+    },
+    {
+      "id": "visual-owner",
+      "previous": "BLOCKED_OWNER_DECISION",
+      "current": "BLOCKED_EXTERNAL_EVIDENCE",
+      "dependencies": [
+        {
+          "id": "responsive-and-accessible-workflows",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "checks": [],
+      "artifacts": []
+    }
+  ],
+  "evaluationSha256": "31ae34c58ed1000b5e14bc3b8a5eaf8676c3fb9e91a062401868e5918bfa6e3f"
+}

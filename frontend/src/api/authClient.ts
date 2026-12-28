@@ -155,6 +155,19 @@ async function patchAuthenticatedJson<T>(path: string, body: unknown): Promise<T
   catch { throw new AuthApiError(response.status, 'The application returned an unexpected response.'); }
 }
 
+async function deleteAuthenticated(path: string): Promise<void> {
+  if (!path.startsWith('/api/v1/') || path.startsWith('//')) {
+    throw new AuthApiError(0, 'The request could not be completed. Try again shortly.');
+  }
+  const token = await getCsrfToken();
+  const response = await fetch(path, {
+    method: 'DELETE', credentials: 'same-origin', cache: 'no-store',
+    headers: { Accept: 'application/json', 'X-CSRF-TOKEN': token },
+  });
+  if (response.status === 401) setCsrfToken(null);
+  if (!response.ok) throw new AuthApiError(response.status, safeMessage(response.status));
+}
+
 async function getAuthenticatedJson<T>(path: string, signal?: AbortSignal): Promise<T> {
   if (!path.startsWith('/api/v1/') || path.startsWith('//')) {
     throw new AuthApiError(0, 'The request could not be completed. Try again shortly.');
@@ -262,6 +275,7 @@ export const authClient = {
   },
   postAuthenticatedJson,
   patchAuthenticatedJson,
+  deleteAuthenticated,
   getAuthenticatedJson,
   postAuthenticatedFile,
   logout: () => post<void>('logout'),

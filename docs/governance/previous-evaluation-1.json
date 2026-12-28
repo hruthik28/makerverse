@@ -1,0 +1,810 @@
+{
+  "schemaVersion": 1,
+  "evaluatedAt": "2026-12-27T18:12:49.936582+00:00",
+  "sourceIdentity": "source-set-sha256:0a33902bdd6813224f82c2bb63494c0aa98a90eba244d20f1b8bb6a513739170",
+  "registrySha256": "efe5febdf16b933a5e3a9c89a9b5329dac02433d692155e557ed889dda957d99",
+  "registryFileSha256": "56de61af721cef7dff28c2e9cf0a263e5fcd9f2863df169f8fe9cd00771e2760",
+  "release": "BLOCKED",
+  "gates": [
+    {
+      "id": "book-binding-cover-and-fit",
+      "status": "PASS_LOCAL",
+      "kind": "local",
+      "artifacts": [
+        ".local/mission-hosted/ci-regression.json"
+      ],
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "dependencies": [],
+      "closure": null,
+      "originalStatus": "PASS_LOCAL"
+    },
+    {
+      "id": "book-saved-revision-and-exports",
+      "status": "PASS_LOCAL",
+      "kind": "local",
+      "artifacts": [
+        ".local/mission-hosted/ci-regression.json"
+      ],
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "dependencies": [],
+      "closure": null,
+      "originalStatus": "PASS_LOCAL"
+    },
+    {
+      "id": "book-sizes-page-counts-and-signatures",
+      "status": "PASS_LOCAL",
+      "kind": "local",
+      "artifacts": [
+        ".local/mission-hosted/ci-regression.json"
+      ],
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "dependencies": [],
+      "closure": null,
+      "originalStatus": "PASS_LOCAL"
+    },
+    {
+      "id": "brick-catalogue-placements-and-connection-rules",
+      "status": "PASS_LOCAL",
+      "kind": "local",
+      "artifacts": [
+        ".local/mission-hosted/ci-regression.json"
+      ],
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "dependencies": [],
+      "closure": null,
+      "originalStatus": "PASS_LOCAL"
+    },
+    {
+      "id": "brick-inventory-instructions-and-preview",
+      "status": "PASS_LOCAL",
+      "kind": "local",
+      "artifacts": [
+        ".local/mission-hosted/ci-regression.json"
+      ],
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "dependencies": [],
+      "closure": null,
+      "originalStatus": "PASS_LOCAL"
+    },
+    {
+      "id": "brick-saved-identity-history-and-exports",
+      "status": "PASS_LOCAL",
+      "kind": "local",
+      "artifacts": [
+        ".local/mission-hosted/ci-regression.json"
+      ],
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "dependencies": [],
+      "closure": null,
+      "originalStatus": "PASS_LOCAL"
+    },
+    {
+      "id": "clock-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "kind": "target",
+      "artifacts": [],
+      "checks": [],
+      "dependencies": [],
+      "closure": "Provide approved clock lineage, fencing and restart evidence.",
+      "originalStatus": "BLOCKED_EXTERNAL_EVIDENCE"
+    },
+    {
+      "id": "cursor-and-key-lifecycle",
+      "status": "PASS_LOCAL",
+      "kind": "local",
+      "artifacts": [
+        ".local/mission-hosted/ci-regression.json"
+      ],
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "dependencies": [],
+      "closure": null,
+      "originalStatus": "PASS_LOCAL"
+    },
+    {
+      "id": "cursor-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "kind": "target",
+      "artifacts": [],
+      "checks": [],
+      "dependencies": [],
+      "closure": "Provide target cursor key custody, rotation, revocation and clock evidence.",
+      "originalStatus": "BLOCKED_EXTERNAL_EVIDENCE"
+    },
+    {
+      "id": "deployment-configuration",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "kind": "target",
+      "artifacts": [],
+      "checks": [],
+      "dependencies": [
+        {
+          "id": "schema-and-recovery",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "closure": "Provide authorized target configuration, secret-reference, dependency health and proxy evidence.",
+      "originalStatus": "BLOCKED_EXTERNAL_EVIDENCE"
+    },
+    {
+      "id": "evidence-and-release",
+      "status": "PASS_LOCAL",
+      "kind": "local",
+      "artifacts": [
+        ".local/launch-record/full-local-regression.json",
+        ".local/launch-record/full-local-regression.log",
+        ".local/launch-record/focused-validator.json",
+        ".local/launch-record/focused-validator.log"
+      ],
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Complete focused validation inventory verified",
+        "complete local regression corroborated by log"
+      ],
+      "dependencies": [],
+      "closure": null,
+      "originalStatus": "PASS_LOCAL"
+    },
+    {
+      "id": "legacy-data",
+      "status": "NOT_APPLICABLE",
+      "kind": "applicability",
+      "artifacts": [],
+      "checks": [],
+      "dependencies": [],
+      "closure": null,
+      "originalStatus": "NOT_APPLICABLE"
+    },
+    {
+      "id": "limits-and-load",
+      "status": "PASS_LOCAL",
+      "kind": "local",
+      "artifacts": [
+        ".local/mission-hosted/ci-regression.json"
+      ],
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "dependencies": [],
+      "closure": null,
+      "originalStatus": "PASS_LOCAL"
+    },
+    {
+      "id": "migration-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "kind": "target",
+      "artifacts": [],
+      "checks": [],
+      "dependencies": [
+        {
+          "id": "schema-and-recovery",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "closure": "Provide isolated target migration ordering, compatibility, backup and application verification.",
+      "originalStatus": "BLOCKED_EXTERNAL_EVIDENCE"
+    },
+    {
+      "id": "od07-owner",
+      "status": "BLOCKED_OWNER_DECISION",
+      "kind": "owner",
+      "artifacts": [],
+      "checks": [],
+      "dependencies": [
+        {
+          "id": "resource-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        }
+      ],
+      "closure": "Record owner approval of OD-07 numerical limits after target evaluation.",
+      "originalStatus": "BLOCKED_OWNER_DECISION"
+    },
+    {
+      "id": "paper-activation",
+      "status": "NOT_AUTHORIZED",
+      "kind": "authorization",
+      "artifacts": [],
+      "checks": [],
+      "dependencies": [
+        {
+          "id": "paper-owner",
+          "status": "BLOCKED_OWNER_DECISION"
+        },
+        {
+          "id": "cursor-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "security-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        }
+      ],
+      "closure": "Obtain separate explicit Paper runtime activation authorization.",
+      "originalStatus": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "paper-cuts-folds-labels-and-instructions",
+      "status": "PASS_LOCAL",
+      "kind": "local",
+      "artifacts": [
+        ".local/mission-hosted/ci-regression.json"
+      ],
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "dependencies": [],
+      "closure": null,
+      "originalStatus": "PASS_LOCAL"
+    },
+    {
+      "id": "paper-four-families-dimensions-and-topology",
+      "status": "PASS_LOCAL",
+      "kind": "local",
+      "artifacts": [
+        ".local/mission-hosted/ci-regression.json"
+      ],
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "dependencies": [],
+      "closure": null,
+      "originalStatus": "PASS_LOCAL"
+    },
+    {
+      "id": "paper-history",
+      "status": "NOT_SATISFIED",
+      "kind": "provenance",
+      "artifacts": [],
+      "checks": [],
+      "dependencies": [],
+      "closure": "Supply authentic snapshot matching the seventh historical Paper hash.",
+      "originalStatus": "NOT_SATISFIED"
+    },
+    {
+      "id": "paper-owner",
+      "status": "BLOCKED_OWNER_DECISION",
+      "kind": "owner",
+      "artifacts": [],
+      "checks": [],
+      "dependencies": [
+        {
+          "id": "paper-four-families-dimensions-and-topology",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-cuts-folds-labels-and-instructions",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-sheet-fit-and-estimates",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-pdf-and-svg-zip",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-save-and-canonical-identity",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-persistence-and-security",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "closure": "Record explicit OD-PAPER-05 readiness disposition.",
+      "originalStatus": "BLOCKED_OWNER_DECISION"
+    },
+    {
+      "id": "paper-pdf-and-svg-zip",
+      "status": "PASS_LOCAL",
+      "kind": "local",
+      "artifacts": [
+        ".local/mission-hosted/ci-regression.json"
+      ],
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "dependencies": [],
+      "closure": null,
+      "originalStatus": "PASS_LOCAL"
+    },
+    {
+      "id": "paper-persistence-and-security",
+      "status": "PASS_LOCAL",
+      "kind": "local",
+      "artifacts": [
+        ".local/mission-hosted/ci-regression.json"
+      ],
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "dependencies": [],
+      "closure": null,
+      "originalStatus": "PASS_LOCAL"
+    },
+    {
+      "id": "paper-runtime",
+      "status": "NOT_SATISFIED",
+      "kind": "local",
+      "artifacts": [],
+      "checks": [],
+      "dependencies": [
+        {
+          "id": "paper-activation",
+          "status": "NOT_AUTHORIZED"
+        }
+      ],
+      "closure": "Implement and verify separately authorized Paper runtime.",
+      "originalStatus": "NOT_SATISFIED"
+    },
+    {
+      "id": "paper-save-and-canonical-identity",
+      "status": "PASS_LOCAL",
+      "kind": "local",
+      "artifacts": [
+        ".local/mission-hosted/ci-regression.json"
+      ],
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "dependencies": [],
+      "closure": null,
+      "originalStatus": "PASS_LOCAL"
+    },
+    {
+      "id": "paper-sheet-fit-and-estimates",
+      "status": "PASS_LOCAL",
+      "kind": "local",
+      "artifacts": [
+        ".local/mission-hosted/ci-regression.json"
+      ],
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "dependencies": [],
+      "closure": null,
+      "originalStatus": "PASS_LOCAL"
+    },
+    {
+      "id": "password-csrf-and-authorization",
+      "status": "PASS_LOCAL",
+      "kind": "local",
+      "artifacts": [
+        ".local/mission-hosted/ci-regression.json"
+      ],
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "dependencies": [],
+      "closure": null,
+      "originalStatus": "PASS_LOCAL"
+    },
+    {
+      "id": "project-revisions-and-recovery",
+      "status": "PASS_LOCAL",
+      "kind": "local",
+      "artifacts": [
+        ".local/mission-hosted/ci-regression.json"
+      ],
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "dependencies": [],
+      "closure": null,
+      "originalStatus": "PASS_LOCAL"
+    },
+    {
+      "id": "proxy-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "kind": "target",
+      "artifacts": [],
+      "checks": [],
+      "dependencies": [],
+      "closure": "Provide deployed proxy peers, header overwrite, direct access and request-path evidence.",
+      "originalStatus": "BLOCKED_EXTERNAL_EVIDENCE"
+    },
+    {
+      "id": "proxy-trust-and-secret-redaction",
+      "status": "PASS_LOCAL",
+      "kind": "local",
+      "artifacts": [
+        ".local/mission-hosted/ci-regression.json"
+      ],
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "dependencies": [],
+      "closure": null,
+      "originalStatus": "PASS_LOCAL"
+    },
+    {
+      "id": "recovery-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "kind": "target",
+      "artifacts": [],
+      "checks": [],
+      "dependencies": [],
+      "closure": "Provide authorized isolated restore, RPO/RTO, monitoring and cleanup evidence.",
+      "originalStatus": "BLOCKED_EXTERNAL_EVIDENCE"
+    },
+    {
+      "id": "registration-verification-and-reset",
+      "status": "PASS_LOCAL",
+      "kind": "local",
+      "artifacts": [
+        ".local/mission-hosted/ci-regression.json"
+      ],
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "dependencies": [],
+      "closure": null,
+      "originalStatus": "PASS_LOCAL"
+    },
+    {
+      "id": "release",
+      "status": "NOT_AUTHORIZED",
+      "kind": "authorization",
+      "artifacts": [],
+      "checks": [],
+      "dependencies": [
+        {
+          "id": "paper-four-families-dimensions-and-topology",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-cuts-folds-labels-and-instructions",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-sheet-fit-and-estimates",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-pdf-and-svg-zip",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-save-and-canonical-identity",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-persistence-and-security",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "book-sizes-page-counts-and-signatures",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "book-binding-cover-and-fit",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "book-saved-revision-and-exports",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "brick-catalogue-placements-and-connection-rules",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "brick-inventory-instructions-and-preview",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "brick-saved-identity-history-and-exports",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "registration-verification-and-reset",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "password-csrf-and-authorization",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "cursor-and-key-lifecycle",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "proxy-trust-and-secret-redaction",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "project-revisions-and-recovery",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "schema-and-recovery",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "responsive-and-accessible-workflows",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "limits-and-load",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "evidence-and-release",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "visual-owner",
+          "status": "BLOCKED_OWNER_DECISION"
+        },
+        {
+          "id": "od07-owner",
+          "status": "BLOCKED_OWNER_DECISION"
+        },
+        {
+          "id": "cursor-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "proxy-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "security-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "clock-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "recovery-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "paper-activation",
+          "status": "NOT_AUTHORIZED"
+        },
+        {
+          "id": "shared-assistance",
+          "status": "NOT_AUTHORIZED"
+        },
+        {
+          "id": "shared-workflow",
+          "status": "NOT_AUTHORIZED"
+        },
+        {
+          "id": "paper-history",
+          "status": "NOT_SATISFIED"
+        },
+        {
+          "id": "legacy-data",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "id": "paper-runtime",
+          "status": "NOT_SATISFIED"
+        },
+        {
+          "id": "shared-assistance-implementation",
+          "status": "NOT_SATISFIED"
+        },
+        {
+          "id": "shared-workflow-implementation",
+          "status": "NOT_SATISFIED"
+        },
+        {
+          "id": "deployment-configuration",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "migration-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "rollback-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "resource-policy-comparison",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        }
+      ],
+      "closure": "Obtain separate explicit release authorization after all applicable gates pass.",
+      "originalStatus": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "resource-policy-comparison",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "kind": "resource-policy",
+      "artifacts": [],
+      "checks": [],
+      "dependencies": [
+        {
+          "id": "resource-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "od07-owner",
+          "status": "BLOCKED_OWNER_DECISION"
+        }
+      ],
+      "closure": "Provide authenticated target measurements and approved limits, then verify all measurements against those limits.",
+      "originalStatus": "BLOCKED_EXTERNAL_EVIDENCE"
+    },
+    {
+      "id": "resource-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "kind": "target",
+      "artifacts": [],
+      "checks": [],
+      "dependencies": [
+        {
+          "id": "limits-and-load",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "closure": "Provide representative target workload, memory and concurrency measurements.",
+      "originalStatus": "BLOCKED_EXTERNAL_EVIDENCE"
+    },
+    {
+      "id": "responsive-and-accessible-workflows",
+      "status": "PASS_LOCAL",
+      "kind": "local",
+      "artifacts": [
+        ".local/mission-hosted/ci-regression.json"
+      ],
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "dependencies": [],
+      "closure": null,
+      "originalStatus": "PASS_LOCAL"
+    },
+    {
+      "id": "rollback-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "kind": "target",
+      "artifacts": [],
+      "checks": [],
+      "dependencies": [
+        {
+          "id": "schema-and-recovery",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "closure": "Provide authorized isolated restore or rollback exercise, irreversible-operation review and recovery objectives.",
+      "originalStatus": "BLOCKED_EXTERNAL_EVIDENCE"
+    },
+    {
+      "id": "schema-and-recovery",
+      "status": "PASS_LOCAL",
+      "kind": "local",
+      "artifacts": [
+        ".local/mission-hosted/ci-regression.json"
+      ],
+      "checks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Source-bound disposable CI regression verified"
+      ],
+      "dependencies": [],
+      "closure": null,
+      "originalStatus": "PASS_LOCAL"
+    },
+    {
+      "id": "security-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "kind": "target",
+      "artifacts": [],
+      "checks": [],
+      "dependencies": [],
+      "closure": "Provide target key custody, security behavior and internal findings disposition.",
+      "originalStatus": "BLOCKED_EXTERNAL_EVIDENCE"
+    },
+    {
+      "id": "shared-assistance",
+      "status": "NOT_APPLICABLE",
+      "kind": "authorization",
+      "artifacts": [],
+      "checks": [],
+      "dependencies": [],
+      "closure": null,
+      "originalStatus": "NOT_AUTHORIZED",
+      "applicabilityDecision": "makerverse-owner-ai-governance-v2"
+    },
+    {
+      "id": "shared-assistance-implementation",
+      "status": "NOT_APPLICABLE",
+      "kind": "local",
+      "artifacts": [],
+      "checks": [],
+      "dependencies": [
+        {
+          "id": "shared-assistance",
+          "status": "NOT_AUTHORIZED"
+        }
+      ],
+      "closure": null,
+      "originalStatus": "NOT_SATISFIED",
+      "applicabilityDecision": "makerverse-owner-ai-governance-v2"
+    },
+    {
+      "id": "shared-workflow",
+      "status": "NOT_APPLICABLE",
+      "kind": "authorization",
+      "artifacts": [],
+      "checks": [],
+      "dependencies": [],
+      "closure": null,
+      "originalStatus": "NOT_AUTHORIZED",
+      "applicabilityDecision": "makerverse-owner-ai-governance-v2"
+    },
+    {
+      "id": "shared-workflow-implementation",
+      "status": "NOT_APPLICABLE",
+      "kind": "local",
+      "artifacts": [],
+      "checks": [],
+      "dependencies": [
+        {
+          "id": "shared-workflow",
+          "status": "NOT_AUTHORIZED"
+        }
+      ],
+      "closure": null,
+      "originalStatus": "NOT_SATISFIED",
+      "applicabilityDecision": "makerverse-owner-ai-governance-v2"
+    },
+    {
+      "id": "visual-owner",
+      "status": "BLOCKED_OWNER_DECISION",
+      "kind": "owner",
+      "artifacts": [],
+      "checks": [],
+      "dependencies": [
+        {
+          "id": "responsive-and-accessible-workflows",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "closure": "Record explicit owner visual disposition against reviewed build.",
+      "originalStatus": "BLOCKED_OWNER_DECISION"
+    }
+  ],
+  "governanceVersion": 2,
+  "governancePolicySha256": "e0fc23e1980cea48a63c4307b087e21b96a1351790ebc34df99320b3580c59b9",
+  "originalRelease": "BLOCKED",
+  "originalEvaluationSha256": "225067c37d3d9868c6c3a81d608beb70461a9fa5c41fdd4106f750006feb5390"
+}

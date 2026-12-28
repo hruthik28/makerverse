@@ -50,6 +50,20 @@ import java.util.Comparator;
 
 @RestControllerAdvice
 public class ApiExceptionHandler {
+    @ExceptionHandler(com.makerverse.platform.shared.ProjectCollaborationStore.Failure.class)
+    public ProblemDetail collaborationFailure(com.makerverse.platform.shared.ProjectCollaborationStore.Failure failure,
+                                              HttpServletRequest request) {
+        boolean brickRevision = request.getRequestURI().startsWith("/api/v1/brick/saved-configurations/");
+        String detail = failure.status() == 404
+                ? (brickRevision ? "The requested Brick project revision was not found." : "The requested project was not found.")
+                : "The requested project operation could not be completed.";
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+                org.springframework.http.HttpStatusCode.valueOf(failure.status()), detail);
+        problem.setProperty("code", failure.status() == 404
+                ? (brickRevision ? "NOT_FOUND" : "PROJECT_NOT_FOUND") : "COLLABORATION_DENIED");
+        problem.setProperty("traceId", traceId(request));
+        return problem;
+    }
     @ExceptionHandler(HttpMediaTypeNotAcceptableException.class)
     public ResponseEntity<Void> handleNotAcceptable(HttpMediaTypeNotAcceptableException exception) {
         // No response body can be negotiated for this request.

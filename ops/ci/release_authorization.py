@@ -15,7 +15,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'readiness'))
 from evaluate import ROOT, registry_identity, source_identity, timestamp, unique, verify_signature
 
-# The explicit Book/Brick scope decision in docs/BOOK_BRICK_RELEASE_SCOPE.md.
+# Historical capability IDs remain stable across governance versions.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'go-campaign'))
 from book_brick_scope import PAPER, SHARED
 
@@ -51,18 +51,26 @@ def verify(reference, commit, digest, service, policy_bytes, pin, bundle_bytes,
             raise ValueError('Duplicate or invalid authority key')
         keys[key['keyId']] = key
     bundle = parse(bundle_bytes)
-    if set(bundle) != {'schemaVersion', 'release', 'migration'} or bundle['schemaVersion'] != 1:
+    governed = registry.get('schemaVersion') in (2, 3)
+    full_scope = registry.get('schemaVersion') == 3
+    if set(bundle) != {'schemaVersion', 'release', 'migration'} or bundle['schemaVersion'] != (2 if governed else 1):
         raise ValueError('Incomplete authorization bundle')
+    if governed:
+        from governance import validate_governance, validate_execution, validate_release_grant
+        policy_v2 = validate_governance(ROOT, registry)
     required = {'schemaVersion', 'id', 'keyId', 'authorityIdentity', 'kind', 'gate', 'signature',
                 'sourceCommit', 'imageDigest', 'environmentId', 'scope', 'decision',
                 'verifiedAt', 'expiresAt', 'evidence'}
     for name, kind, gate, decision in [('release', 'authorization', 'release', 'APPROVED'),
                                        ('migration', 'target', 'migration-target', 'VERIFIED')]:
         record = bundle[name]
-        if (not isinstance(record, dict) or set(record) != required or record['schemaVersion'] != 1 or
+        fields = required | ({'execution', 'ownerDecision'} if governed else set())
+        if governed and name == 'release':
+            fields |= {'releaseGrant'}
+        if (not isinstance(record, dict) or set(record) != fields or record['schemaVersion'] != (2 if governed else 1) or
                 not isinstance(record['id'], str) or not record['id'].strip() or
                 record['kind'] != kind or record['gate'] != gate or record['decision'] != decision or
-                record['scope'] != 'book-and-brick' or record['sourceCommit'] != commit or
+                record['scope'] != ('v1-included-capabilities' if full_scope else 'book-and-brick') or record['sourceCommit'] != commit or
                 record['imageDigest'] != digest or record['environmentId'] != service):
             raise ValueError('Attestation scope mismatch')
         start, end = timestamp(record['verifiedAt']), timestamp(record['expiresAt'])
@@ -72,9 +80,13 @@ def verify(reference, commit, digest, service, policy_bytes, pin, bundle_bytes,
         if key is None:
             raise ValueError('Unknown authority key')
         verify_signature(record, key)
+        if governed:
+            validate_execution(record, policy_v2)
+            if name == 'release':
+                validate_release_grant(record['releaseGrant'], commit, digest, service)
     if bundle['release']['id'] != reference or bundle['release']['id'] == bundle['migration']['id']:
         raise ValueError('Authorization reference mismatch')
-    if (bundle['release']['keyId'] == bundle['migration']['keyId'] or
+    if not governed and (bundle['release']['keyId'] == bundle['migration']['keyId'] or
             bundle['release']['authorityIdentity'] == bundle['migration']['authorityIdentity'] or
             keys[bundle['release']['keyId']]['modulusHex'] == keys[bundle['migration']['keyId']]['modulusHex']):
         raise ValueError('Independent release and migration authorities required')
@@ -105,15 +117,27 @@ def verify(reference, commit, digest, service, policy_bytes, pin, bundle_bytes,
     actual = {row['id']: row['status'] for row in evaluated}
     if len(actual) != len(evaluated) or actual != gates:
         raise ValueError('Signed gate map differs from independently evaluated results')
-    success = {'local': 'PASS_LOCAL', 'provenance': 'PASS_LOCAL', 'target': 'PASS_TARGET',
+    if governed:
+        from evaluate import safe, load
+        visual = next((row for row in evaluated if row['id'] == 'visual-owner'), None)
+        if not visual or not visual.get('artifacts'):
+            raise ValueError('Candidate visual review required')
+        review = load(safe(ROOT, visual['artifacts'][0]))
+        if review.get('sourceCommit') != commit or review.get('imageDigest') != digest:
+            raise ValueError('Visual review differs from release candidate')
+    success = {'local': 'PASS_LOCAL', 'provenance': 'PASS_REBASELINED' if governed else 'PASS_LOCAL', 'target': 'PASS_TARGET',
                'resource-policy': 'PASS_TARGET', 'owner': 'PASS_OWNER_APPROVED',
                'authorization': 'PASS_OWNER_APPROVED', 'applicability': 'NOT_APPLICABLE'}
     if not (PAPER | SHARED) <= set(definitions):
         raise ValueError('Scope inventory differs from governing registry')
-    if any(g not in definitions or gates.get(g) != success.get(definitions[g].get('kind'))
-           for g in definitions['release'].get('dependsOn', []) if g not in PAPER | SHARED):
+    if any(g not in definitions or gates.get(g) != (
+               'PASS_OWNER_APPROVED' if full_scope and g in ('shared-assistance', 'shared-workflow') else
+               'NOT_APPLICABLE' if governed and g in policy_v2['exclusions'] else
+               'PASS_DELEGATED' if governed and definitions[g].get('kind') in ('owner', 'authorization') else
+               success.get(definitions[g].get('kind')))
+           for g in definitions['release'].get('dependsOn', []) if governed or g not in PAPER | SHARED):
         raise ValueError('Release prerequisites remain unsatisfied')
-    if gates['release'] not in {'NOT_AUTHORIZED', 'PASS_OWNER_APPROVED'}:
+    if gates['release'] not in ({'PASS_DELEGATED'} if governed else {'NOT_AUTHORIZED', 'PASS_OWNER_APPROVED'}):
         raise ValueError('Invalid release gate disposition')
     if gates.get('migration-target') != 'PASS_TARGET' or gates.get('rollback-target') != 'PASS_TARGET':
         raise ValueError('Migration and rollback target gates must pass')

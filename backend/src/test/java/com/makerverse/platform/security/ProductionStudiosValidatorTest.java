@@ -27,7 +27,7 @@ class ProductionStudiosValidatorTest {
         env.setProperty("makerverse.email.public-origin", "https://acceptance.example.org");
         env.setProperty("makerverse.email.dispatch.enabled", "true");
         env.setProperty("MAKERVERSE_SMTP_STARTTLS", "true");
-        for (String key : new String[] {"makerverse.book.calculation.enabled",
+        for (String key : new String[] {"makerverse.paper.integration.enabled", "makerverse.book.calculation.enabled",
                 "makerverse.book.persistence.enabled", "makerverse.book.export.enabled",
                 "makerverse.brick.calculation.enabled", "makerverse.brick.persistence.enabled",
                 "makerverse.brick.history.enabled", "makerverse.brick.export.enabled",
@@ -94,9 +94,9 @@ class ProductionStudiosValidatorTest {
         env.setActiveProfiles("production-studios", "makerverse-disposable-e2e");
         assertThrows(IllegalStateException.class, () -> new ProductionStudiosValidator(env, source));
         env.setActiveProfiles("production", "production-studios");
-        env.setProperty("makerverse.paper.integration.enabled", "true");
-        assertThrows(IllegalStateException.class, () -> new ProductionStudiosValidator(env, source));
         env.setProperty("makerverse.paper.integration.enabled", "false");
+        assertThrows(IllegalStateException.class, () -> new ProductionStudiosValidator(env, source));
+        env.setProperty("makerverse.paper.integration.enabled", "true");
         env.setProperty("makerverse.migrations.run", "true");
         assertThrows(IllegalStateException.class, () -> new ProductionStudiosValidator(env, source));
         env.setProperty("makerverse.migrations.run", "false");
