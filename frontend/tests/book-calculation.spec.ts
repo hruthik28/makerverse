@@ -187,7 +187,7 @@ test('Book demonstrations save, reopen, recalculate and export both bindings', a
     { button: 'A5 saddle notebook', marks: 'Staple marks', binding: 'Saddle stitch' },
     { button: 'A6 sewn booklet', marks: 'Sewing-hole marks', binding: 'Pamphlet stitch' },
   ]) {
-    await page.getByRole('button', { name: demo.button }).click();
+    await page.getByRole('button', { name: demo.button, exact: true }).click();
     await page.getByRole('button', { name: 'Calculate Book' }).click();
     await expect(page.getByRole('heading', { name: demo.marks })).toBeVisible();
     await expect(page.getByRole('img', { name: 'Cover and spine layout' })).toBeVisible();
