@@ -38,6 +38,13 @@ test('Paper calculates, validates, persists and exports real multi-copy files', 
   await expect(page.getByRole('heading', { name: 'Your account' })).toBeVisible();
   await page.goto('/#/paper-calculation');
   await expect(page.getByRole('heading', { name: 'Paper Studio' })).toBeVisible();
+  await page.getByLabel('Describe your Paper model').fill('triangular prism');
+  await page.getByRole('button', { name: 'Suggest Paper templates' }).click();
+  await expect(page.getByRole('status')).toContainText('Triangular prism');
+  await page.getByRole('button', { name: 'Preview Triangular prism' }).click();
+  await expect(page.getByLabel('Shape')).toHaveValue('CUBE');
+  await page.getByRole('button', { name: 'Confirm and apply Paper template' }).click();
+  await expect(page.getByLabel('Shape')).toHaveValue('TRIANGULAR_PRISM');
   await page.getByLabel('Shape').selectOption('TRIANGULAR_PRISM');
   await page.getByLabel('a (mm)', { exact: true }).fill('10');
   await page.getByLabel('b (mm)', { exact: true }).fill('20');
