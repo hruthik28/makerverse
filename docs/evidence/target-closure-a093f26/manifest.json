@@ -1,0 +1,7 @@
+{
+  "localImageId": "sha256:7b6ae1a11bc0136cbb395407e47b5d3ed7eff0dceaabaa1b14a5423b7e8abf12",
+  "publishedImage": "ghcr.io/hruthik28/makerverse@sha256:7b6ae1a11bc0136cbb395407e47b5d3ed7eff0dceaabaa1b14a5423b7e8abf12",
+  "sbomSha256": "515891f95425d1a543361ee31831385409246f86f0b2ca7185f0abff7371636b",
+  "scanEvidenceSha256": "ba4d49b14b62d15c1a74fe1313f9694c0d68f56505bfa7c1e97b770d9918932e",
+  "sourceCommit": "a093f26f9221aa27b7cc5615c6fe715012f07605"
+}

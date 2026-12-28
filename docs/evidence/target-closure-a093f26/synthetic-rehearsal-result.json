@@ -1,0 +1,19 @@
+{
+  "scope": "PASS_LOCAL",
+  "command": "python -B docs/evidence/target-closure-a093f26/synthetic-rehearsal.py",
+  "startUtc": "2026-12-28T13:01:12.777161+00:00",
+  "endUtc": "2026-12-28T13:01:23.695976+00:00",
+  "exitCode": 0,
+  "scriptSha256": "df30185e054e54618be3143e3ef464b51bf15661d22886aeff993b434a3b3286",
+  "output": [
+    "V19 schema column/constraint signature 372|0c36926777622cd205be2b557164c298",
+    "synthetic archive sha256 01688949a109e533d230848d37241c9dad609bf9fd7cfa8d8cdd109ffd409a7a bytes 125353",
+    "1|t|f|10",
+    "Synthetic V19 archive restore and V20/V21 forward migration PASS",
+    "cleanup b60578030198 0",
+    "cleanup c117a81bacaa 0"
+  ],
+  "sourceCommit": "a093f26f9221aa27b7cc5615c6fe715012f07605",
+  "migrationSourceCommit": "d589c98b63f56682177a096f366fc5aaa653f19d",
+  "productionData": false
+}

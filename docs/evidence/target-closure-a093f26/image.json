@@ -1,0 +1,38 @@
+{
+  "componentCount": 212,
+  "databases": {
+    "java": {
+      "DownloadedAt": "2026-12-28T12:55:03.516533Z",
+      "NextUpdate": "2026-12-31T01:05:27.164105363Z",
+      "UpdatedAt": "2026-12-28T01:05:27.164105994Z",
+      "Version": "1"
+    },
+    "vulnerability": {
+      "DownloadedAt": "2026-12-28T12:54:44.167939903Z",
+      "NextUpdate": "2026-12-29T07:15:49.971807469Z",
+      "UpdatedAt": "2026-12-28T07:15:49.971807739Z",
+      "Version": "2"
+    }
+  },
+  "findings": [],
+  "imageId": "sha256:7b6ae1a11bc0136cbb395407e47b5d3ed7eff0dceaabaa1b14a5423b7e8abf12",
+  "runtimeJarConsistency": "PASSED",
+  "sbomSha256": "515891f95425d1a543361ee31831385409246f86f0b2ca7185f0abff7371636b",
+  "scanner": "Trivy",
+  "scannerVersion": "0.69.3",
+  "status": "PASSED",
+  "tomcatComponents": [
+    {
+      "name": "tomcat-embed-core",
+      "version": "11.0.30"
+    },
+    {
+      "name": "tomcat-embed-el",
+      "version": "11.0.30"
+    },
+    {
+      "name": "tomcat-embed-websocket",
+      "version": "11.0.30"
+    }
+  ]
+}

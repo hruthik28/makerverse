@@ -1,0 +1,54 @@
+{
+  "scope": "Read-only provider observations, 2026-12-28 UTC. Target is the older deployed revision.",
+  "render": {
+    "serviceId": "srv-dcnrkh0ae00c73fk19hg",
+    "url": "https://makerverse-acceptance-tls.onrender.com",
+    "liveDeploy": "dep-dcnsbv8ae00c73fm28d0",
+    "liveCommit": "95f65f0bbefb419099b7d079649c5c4e2198ad48",
+    "plan": "free",
+    "instances": 1,
+    "region": "singapore",
+    "backing": "git-docker",
+    "autoDeploy": false,
+    "observations": [
+      "Playwright readiness returned 503 at 12:39 UTC and 502 at 13:01 UTC. Subsequent read-only HTTPS root, readiness and liveness returned 200 around 12:40 UTC.",
+      "Dashboard logs showed a 54-second startup at 12:39\u201312:40 UTC. This is consistent with cold-start delay. It does not establish the cause of every 502.",
+      "Successful responses included nosniff; HSTS was absent in the sample. Dashboard source change to Existing Image initiates deployment. The connector has no source-update or image-override operation.",
+      "Direct environment names included SMTP and CSRF settings. Linked environment group values and runtime secret identity were not verified. No secrets were read."
+    ]
+  },
+  "supabase": {
+    "projectId": "bnxhamosvkvttubtghut",
+    "status": "ACTIVE_HEALTHY",
+    "plan": "free",
+    "postgres": "17.12",
+    "observations": [
+      "19 of 19 Flyway checksums matched the candidate SQL. Zero failed migrations; V20/V21 remain unapplied.",
+      "Live public column/constraint signature 372 entries, MD5 0c36926777622cd205be2b557164c298, matched fresh V19 synthetic PostgreSQL. This does not establish full schema or data equivalence.",
+      "Ten mutable search-path warnings match V20 trigger functions, owned by makerverse_migrator. App role lacks public CREATE and elevated role attributes. No app sessions were visible during the sampled inspection.",
+      "Server-side session TLS counts cannot be attributed to Render. No production logical export or restore occurred. Free plan has no managed daily backup or PITR."
+    ]
+  },
+  "runtime": {
+    "observations": [
+      "Public CSRF and readiness returned 200 during the warm sample; unauthenticated database-identity endpoint returned 401.",
+      "No verified app role/TLS, clock skew, cursor lifecycle, trusted ingress, SMTP delivery, alert delivery, or candidate tenant isolation evidence. Outbox aggregate was empty.",
+      "Render connector metric/log queries returned empty results for queried intervals; dashboard logs contained startup and bounded samples. No target load was run."
+    ]
+  },
+  "authorization": {
+    "observations": [
+      "GitHub environment inventory contained candidate-publish only; no production environment or repository secrets were listed. Candidate publication authorization was reset to false.",
+      "No Render API key or deploy hook was available locally. The guarded transition requires signed release/migration authorization, a Render API credential and a verified prior deployment. The dashboard Connect action initiates a deployment. No source transition was requested."
+    ]
+  },
+  "localRecovery": {
+    "evidence": "docs/evidence/target-closure-a093f26/synthetic-rehearsal-result.json",
+    "scope": "PASS_LOCAL, synthetic data only"
+  },
+  "localCapacity": {
+    "evidence": "docs/evidence/target-closure-a093f26/load-25.json",
+    "scope": "PASS_LOCAL, disposable stack only",
+    "enclosingRegression": "The enclosing run with the load probe exited 1 in its later browser suite. The separate full regression run passed."
+  }
+}
