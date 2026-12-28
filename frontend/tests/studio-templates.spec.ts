@@ -114,3 +114,49 @@ test('Paper saves, reopens and exports a real connected net', async ({ page, req
   await expect(page).toHaveURL(/#\/projects\?mode=live$/);
   expect((await page.request.get(`/api/v1/projects/${id}`)).status()).toBe(404);
 });
+
+test('Book and Brick restore historical revisions without replacing history', async ({ page, request }) => {
+  test.setTimeout(180_000);
+  await page.goto('/#/auth');
+  await page.getByRole('button', { name: 'Create an account' }).click();
+  const email = `restore-${crypto.randomUUID()}@example.invalid`;
+  await page.getByLabel('Email address').fill(email);
+  await page.getByLabel('Password').fill('Makerverse-Restore-E2E-20261228!');
+  await page.getByRole('button', { name: 'Create account' }).click();
+  await expect(page.getByRole('status')).toContainText('If this address can be registered');
+  await page.goto('/#/verify-email?token=' + encodeURIComponent(await tokenFor(request, email)));
+  await page.getByRole('button', { name: 'Verify email' }).click();
+  await expect(page.getByRole('heading', { name: 'Your account' })).toBeVisible();
+
+  await page.goto('/#/book-calculation');
+  await page.getByRole('button', { name: 'A5 saddle notebook' }).click();
+  await page.getByRole('button', { name: 'Calculate Book' }).click();
+  await page.getByRole('button', { name: 'Save Book project' }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'Project ID:' })).toBeVisible();
+  await page.getByLabel('Paper thickness (mm)').fill('0.15');
+  await page.getByRole('button', { name: 'Save new revision' }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'revision 2' })).toBeVisible();
+  await page.getByLabel('Revision number').fill('1');
+  await page.getByRole('button', { name: 'Reopen Book' }).click();
+  page.once('dialog', dialog => void dialog.accept());
+  await page.getByRole('button', { name: 'Restore as new revision' }).click();
+  await expect(page.getByLabel('Revision number')).toHaveValue('3');
+  await page.getByRole('button', { name: 'Reopen Book' }).click();
+  await expect(page.getByText(/Project [0-9a-f-]+ · revision 3/)).toBeVisible();
+
+  await page.goto('/#/brick-calculation');
+  await page.getByRole('button', { name: 'Start empty design' }).click();
+  await page.getByRole('button', { name: 'Add placement' }).click();
+  await page.getByRole('button', { name: 'Calculate Brick design' }).click();
+  await page.getByRole('button', { name: 'Save as Brick project' }).click();
+  await expect(page.getByText(/Saved project .* revision 1/)).toBeVisible();
+  await page.getByRole('button', { name: 'Save new revision (current 1)' }).click();
+  await expect(page.getByText(/Saved project .* revision 2/)).toBeVisible();
+  await page.getByLabel('Brick revision number').fill('1');
+  await page.getByRole('button', { name: 'Reopen saved revision' }).click();
+  page.once('dialog', dialog => void dialog.accept());
+  await page.getByRole('button', { name: 'Restore as new revision' }).click();
+  await expect(page.getByLabel('Brick revision number')).toHaveValue('3');
+  await page.getByRole('button', { name: 'Reopen saved revision' }).click();
+  await expect(page.getByText('Opened revision 3 using T10-GENERIC-CANDIDATE-1.', { exact: true })).toBeVisible();
+});

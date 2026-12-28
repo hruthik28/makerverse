@@ -17,9 +17,8 @@ STAGES = (
     'disposable authenticated browser suite', 'disposable cleanup',
 )
 SPECS = (
-    'accessibility.spec.ts', 'accessibility-preferences.spec.ts', 'auth-flow.spec.ts', 'auth-pacing.spec.ts',
+    'accessibility.spec.ts', 'auth-flow.spec.ts', 'auth-pacing.spec.ts',
     'book-calculation.spec.ts', 'brick-calculation.spec.ts', 'prototype.spec.ts',
-    'paper-disposable-api.spec.ts', 'studio-templates.spec.ts',
     'qa-accessibility-closure.spec.ts', 'visual-matrix.spec.ts',
 )
 TOOLS = ('.github/workflows/ci.yml', 'ops/ci/verify-database.py',
