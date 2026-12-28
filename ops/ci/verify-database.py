@@ -26,7 +26,7 @@ def disposable_environment(environ):
 
 
 def browser_environment(env):
-    """Enable private Book/Brick journeys only in the generated disposable project."""
+    """Enable V1 journeys only in the generated disposable project."""
     project = env.get("MAKERVERSE_E2E_PROJECT", "")
     if not re.fullmatch(r"makerverse-e2e-[0-9a-f]{32}", project):
         raise ValueError("A generated disposable project is required.")
@@ -44,12 +44,14 @@ def browser_environment(env):
                 MAKERVERSE_BOOK_EXPORT_ENABLED="true", MAKERVERSE_BRICK_CALCULATION_ENABLED="true",
                 MAKERVERSE_BRICK_PERSISTENCE_ENABLED="true", MAKERVERSE_BRICK_REVISION_HISTORY_ENABLED="true",
                 MAKERVERSE_BRICK_SAVED_EXPORT_ENABLED="true", MAKERVERSE_BRICK_SAVED_EXPORT_UI_ENABLED="true",
-                MAKERVERSE_PAPER_INTEGRATION_ENABLED="false", MAKERVERSE_API_TARGET="http://127.0.0.1:8080")
+                MAKERVERSE_PAPER_INTEGRATION_ENABLED="true", MAKERVERSE_V1_STUDIOS_ENABLED="true",
+                MAKERVERSE_API_TARGET="http://127.0.0.1:8080")
 
 
 BROWSER_SPECS = (
-    "tests/accessibility.spec.ts", "tests/auth-flow.spec.ts", "tests/auth-pacing.spec.ts",
+    "tests/accessibility.spec.ts", "tests/accessibility-preferences.spec.ts", "tests/auth-flow.spec.ts", "tests/auth-pacing.spec.ts",
     "tests/book-calculation.spec.ts", "tests/brick-calculation.spec.ts", "tests/prototype.spec.ts",
+    "tests/studio-templates.spec.ts", "tests/paper-disposable-api.spec.ts",
     "tests/qa-accessibility-closure.spec.ts", "tests/visual-matrix.spec.ts",
 )
 
@@ -230,9 +232,7 @@ def main():
         env["MAKERVERSE_SMOKE_URL"] = "http://127.0.0.1:8080"
         npm = "npm.cmd" if os.name == "nt" else "npm"
         run("packaged browser smoke", [npm, "--prefix", "frontend", "run", "test:smoke"])
-        # The public Paper runtime stays disabled. Its private domain and
-        # persistence suites run above. Exercise the remaining browser journeys
-        # against this isolated app and its loopback-only Mailpit.
+        # V1 browser journeys run only against this isolated app and loopback Mailpit.
         browser_env = browser_environment(env)
         env.update(browser_env)
         run("disposable browser application", compose + ["up", "--detach", "--wait", "--wait-timeout", "180",
