@@ -168,7 +168,11 @@ test('authenticated Book calculation displays both bindings, validation, fit and
   expect(axe.violations.map(({ id, impact }) => ({ id, impact }))).toEqual([]);
 });
 
-test('Book demonstrations save, reopen, recalculate and export both bindings', async ({ page, request }, testInfo) => {
+for (const demo of [
+  { button: 'A5 saddle notebook', marks: 'Staple marks', binding: 'Saddle stitch' },
+  { button: 'A6 sewn booklet', marks: 'Sewing-hole marks', binding: 'Pamphlet stitch' },
+]) {
+test(`Book demonstration ${demo.button} saves, reopens, recalculates and exports`, async ({ page, request }, testInfo) => {
   test.setTimeout(180_000);
   await page.goto('/#/auth');
   await page.getByRole('button', { name: 'Create an account' }).click();
@@ -183,10 +187,6 @@ test('Book demonstrations save, reopen, recalculate and export both bindings', a
   await expect(page.getByRole('heading', { name: 'Your account' })).toBeVisible();
   await page.getByRole('link', { name: 'Calculate a Book' }).click();
 
-  for (const demo of [
-    { button: 'A5 saddle notebook', marks: 'Staple marks', binding: 'Saddle stitch' },
-    { button: 'A6 sewn booklet', marks: 'Sewing-hole marks', binding: 'Pamphlet stitch' },
-  ]) {
     await page.getByRole('button', { name: demo.button, exact: true }).click();
     await page.getByRole('button', { name: 'Calculate Book' }).click();
     await expect(page.getByRole('heading', { name: demo.marks })).toBeVisible();
@@ -247,5 +247,5 @@ test('Book demonstrations save, reopen, recalculate and export both bindings', a
     await expect(page.getByText('The existing history will be preserved.', { exact: false })).toBeVisible();
     await page.getByRole('button', { name: 'Confirm restore' }).click();
     await expect(page.getByRole('status').filter({ hasText: 'revision 4' })).toBeVisible();
-  }
 });
+}
