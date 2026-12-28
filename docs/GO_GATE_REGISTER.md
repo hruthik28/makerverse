@@ -323,46 +323,46 @@ assessment. It grants no approval. The supplemental evaluator has separate requi
 
 ## visual-owner
 
-- Requirement: Record explicit owner visual disposition against reviewed build.
+- Requirement: Record an AI visual disposition against the reviewed build under owner governance version 2.
 - Source: ops/readiness/requirements.json#visual-owner
 - Historical disposition: BLOCKED_OWNER_DECISION
 - Kind: owner
 - Implementation: Run automated visual checks and review indexed states.
-- Criterion: Record explicit owner visual disposition against reviewed build.
+- Criterion: Provide build-bound capture review and a scoped AI execution attestation.
 - Evidence: Build-bound visual review with explicit disposition and unresolved findings.
-- Authority: Owner
+- Authority: Owner delegation under MAKERVERSE-AI-GOVERNANCE-2
 - Dependencies: responsive-and-accessible-workflows
-- Closure test: Record explicit owner visual disposition against reviewed build.
+- Closure test: Provide build-bound capture review and a scoped AI execution attestation.
 - Verification: python -B docs/closure/visual-verify.py
 - Tests: See closure test
 
 ## resource-target
 
-- Requirement: Provide representative target workload, memory and concurrency measurements.
+- Requirement: Measure realistic workflows at 25 concurrent active users on the authorized acceptance target.
 - Source: ops/readiness/requirements.json#resource-target
 - Historical disposition: BLOCKED_EXTERNAL_EVIDENCE
 - Kind: target
 - Implementation: Run isolated benchmark and validate submitted measurements.
-- Criterion: Provide representative target workload, memory and concurrency measurements.
-- Evidence: Representative target identity, workload, resource accounting and correctness evidence.
+- Criterion: Provide source-bound load, latency, resource, database, recovery and isolation measurements at 25 active users.
+- Evidence: Measured 25-active-user realistic workflow profile and target resource evidence.
 - Authority: Authorized environment operator
 - Dependencies: limits-and-load
-- Closure test: Provide representative target workload, memory and concurrency measurements.
+- Closure test: Provide source-bound load, latency, resource, database, recovery and isolation measurements at 25 active users.
 - Verification: python -B ops/closure-resource/validate.py <directory>/manifest.json
 - Tests: See closure test
 
 ## od07-owner
 
-- Requirement: Record owner approval of OD-07 numerical limits after target evaluation.
+- Requirement: Derive OD-07 numerical limits from measured target evaluation under owner governance version 2.
 - Source: ops/readiness/requirements.json#od07-owner
 - Historical disposition: BLOCKED_OWNER_DECISION
 - Kind: owner
 - Implementation: Compare target evidence with candidate limits.
-- Criterion: Record owner approval of OD-07 numerical limits after target evaluation.
+- Criterion: Provide target measurements, derived limits and a scoped AI execution attestation.
 - Evidence: Explicit OD-07 decision referencing target measurements and approved limits.
-- Authority: Owner
+- Authority: Owner delegation under MAKERVERSE-AI-GOVERNANCE-2
 - Dependencies: resource-target
-- Closure test: Record owner approval of OD-07 numerical limits after target evaluation.
+- Closure test: Provide target measurements, derived limits and a scoped AI execution attestation.
 - Verification: python -B ops/readiness/decision_package.py --evaluation <evaluation.json> --output <new-file>
 - Tests: See closure test
 
@@ -443,76 +443,76 @@ assessment. It grants no approval. The supplemental evaluator has separate requi
 
 ## paper-owner
 
-- Requirement: Record explicit OD-PAPER-05 readiness disposition.
+- Requirement: Record the OD-PAPER-05 technical readiness disposition under owner governance version 2.
 - Source: ops/readiness/requirements.json#paper-owner
 - Historical disposition: BLOCKED_OWNER_DECISION
 - Kind: owner
 - Implementation: Verify private geometry, persistence and disposable security.
-- Criterion: Record explicit OD-PAPER-05 readiness disposition.
+- Criterion: Verify all Paper prerequisites and record a scoped AI execution attestation.
 - Evidence: Criterion-by-criterion readiness decision with evidence references.
-- Authority: Owner
+- Authority: Owner delegation under MAKERVERSE-AI-GOVERNANCE-2
 - Dependencies: paper-four-families-dimensions-and-topology, paper-cuts-folds-labels-and-instructions, paper-sheet-fit-and-estimates, paper-pdf-and-svg-zip, paper-save-and-canonical-identity, paper-persistence-and-security
-- Closure test: Record explicit OD-PAPER-05 readiness disposition.
+- Closure test: Verify all Paper prerequisites and record a scoped AI execution attestation.
 - Verification: python -B ops/readiness/decision_package.py --evaluation <evaluation.json> --output <new-file>
 - Tests: See closure test
 
 ## paper-activation
 
-- Requirement: Obtain separate explicit Paper runtime activation authorization.
+- Requirement: Verify Paper technical readiness and activate only after security and cursor prerequisites pass.
 - Source: ops/readiness/requirements.json#paper-activation
 - Historical disposition: NOT_AUTHORIZED
 - Kind: authorization
 - Implementation: Prepare evidence and maintain disabled runtime.
-- Criterion: Obtain separate explicit Paper runtime activation authorization.
+- Criterion: Verify Paper readiness, security and cursor prerequisites and record activation evidence.
 - Evidence: Separate explicit scoped activation authorization after prerequisite gates.
-- Authority: Owner
-- Dependencies: paper-owner, cursor-target, security-target
-- Closure test: Obtain separate explicit Paper runtime activation authorization.
+- Authority: Owner delegation under MAKERVERSE-AI-GOVERNANCE-2
+- Dependencies: paper-owner, cursor-target, security-target, paper-runtime
+- Closure test: Verify Paper readiness, security and cursor prerequisites and record activation evidence.
 - Verification: python -B ops/readiness/decision_package.py --evaluation <evaluation.json> --output <new-file>
 - Tests: See closure test
 
 ## shared-assistance
 
-- Requirement: Obtain scoped owner authorization for shared assistance and verify implementation.
+- Requirement: Apply the owner decision including Shared Assistance in V1.
 - Source: ops/readiness/requirements.json#shared-assistance
 - Historical disposition: NOT_AUTHORIZED
 - Kind: authorization
-- Implementation: Prepare contract questions only.
-- Criterion: Obtain scoped owner authorization for shared assistance and verify implementation.
-- Evidence: Explicit scope and resource contracts, then implement and verify.
-- Authority: Owner
+- Implementation: Verify version 3 governance.
+- Criterion: Verify the pinned version 3 owner scope decision.
+- Evidence: Pinned owner decision.
+- Authority: Recorded owner decision version 3
 - Dependencies: None recorded
-- Closure test: Obtain scoped owner authorization for shared assistance and verify implementation.
-- Verification: python -B ops/readiness/decision_package.py --evaluation <evaluation.json> --output <new-file>
+- Closure test: Verify the pinned version 3 owner scope decision.
+- Verification: python -B -m unittest discover -s ops/readiness
 - Tests: See closure test
 
 ## shared-workflow
 
-- Requirement: Obtain scoped owner authorization for shared recovery and deletion and verify implementation.
+- Requirement: Apply the owner decision including Shared Workflow in V1.
 - Source: ops/readiness/requirements.json#shared-workflow
 - Historical disposition: NOT_AUTHORIZED
 - Kind: authorization
-- Implementation: Verify private mutation protocol.
-- Criterion: Obtain scoped owner authorization for shared recovery and deletion and verify implementation.
-- Evidence: Scoped authorization followed by implementation and workflow tests.
-- Authority: Owner
+- Implementation: Verify version 3 governance.
+- Criterion: Verify the pinned version 3 owner scope decision.
+- Evidence: Pinned owner decision.
+- Authority: Recorded owner decision version 3
 - Dependencies: None recorded
-- Closure test: Obtain scoped owner authorization for shared recovery and deletion and verify implementation.
-- Verification: python -B ops/readiness/decision_package.py --evaluation <evaluation.json> --output <new-file>
+- Closure test: Verify the pinned version 3 owner scope decision.
+- Verification: python -B -m unittest discover -s ops/readiness
 - Tests: See closure test
 
 ## paper-history
 
-- Requirement: Supply authentic snapshot matching the seventh historical Paper hash.
+- Requirement: Preserve the pinned historical Paper hash and unestablished custody; verify the separately identified baseline.
 - Source: ops/readiness/requirements.json#paper-history
 - Historical disposition: NOT_SATISFIED
 - Kind: provenance
 - Implementation: Search legitimate workspace snapshots and archives.
-- Criterion: Supply authentic snapshot matching the seventh historical Paper hash.
+- Criterion: Verify versioned historical rebaseline without claiming original custody.
 - Evidence: Authentic original bytes matching recorded SHA-256, or formally disposition limitation.
 - Authority: Evidence custodian
 - Dependencies: None recorded
-- Closure test: Supply authentic snapshot matching the seventh historical Paper hash.
+- Closure test: Verify versioned historical rebaseline without claiming original custody.
 - Verification: python -B ops/verification/search-paper-provenance.py
 - Tests: See closure test
 
@@ -533,33 +533,33 @@ assessment. It grants no approval. The supplemental evaluator has separate requi
 
 ## release
 
-- Requirement: Obtain separate explicit release authorization after all applicable gates pass.
+- Requirement: Obtain an explicit owner production grant bound to the exact commit, image digest and service.
 - Source: ops/readiness/requirements.json#release
 - Historical disposition: NOT_AUTHORIZED
 - Kind: authorization
 - Implementation: Run preflight and prepare decision request.
-- Criterion: Obtain separate explicit release authorization after all applicable gates pass.
+- Criterion: Provide the protected source-bound owner grant and AI execution attestation after all applicable gates pass.
 - Evidence: All applicable gates passed and explicit release decision.
-- Authority: Owner
+- Authority: Owner explicit production grant
 - Dependencies: paper-four-families-dimensions-and-topology, paper-cuts-folds-labels-and-instructions, paper-sheet-fit-and-estimates, paper-pdf-and-svg-zip, paper-save-and-canonical-identity, paper-persistence-and-security, book-sizes-page-counts-and-signatures, book-binding-cover-and-fit, book-saved-revision-and-exports, brick-catalogue-placements-and-connection-rules, brick-inventory-instructions-and-preview, brick-saved-identity-history-and-exports, registration-verification-and-reset, password-csrf-and-authorization, cursor-and-key-lifecycle, proxy-trust-and-secret-redaction, project-revisions-and-recovery, schema-and-recovery, responsive-and-accessible-workflows, limits-and-load, evidence-and-release, visual-owner, od07-owner, cursor-target, proxy-target, security-target, clock-target, recovery-target, paper-activation, shared-assistance, shared-workflow, paper-history, legacy-data, paper-runtime, shared-assistance-implementation, shared-workflow-implementation, deployment-configuration, migration-target, rollback-target, resource-policy-comparison
-- Closure test: Obtain separate explicit release authorization after all applicable gates pass.
+- Closure test: Provide the protected source-bound owner grant and AI execution attestation after all applicable gates pass.
 - Verification: python -B ops/readiness/evaluate.py --output <new-directory>
 - Tests: See closure test
 
 ## paper-runtime
 
-- Requirement: Implement and verify separately authorized Paper runtime.
+- Requirement: Implement and verify the included Paper runtime.
 - Source: ops/readiness/requirements.json#paper-runtime
 - Historical disposition: NOT_SATISFIED
 - Kind: local
-- Implementation: Complete private verification; implement only after separate activation authorization.
-- Criterion: Implement and verify separately authorized Paper runtime.
-- Evidence: Authorized runtime, editor and exports with contract, security and browser tests.
-- Authority: Owner then authorized implementation
-- Dependencies: paper-activation
-- Closure test: Implement and verify separately authorized Paper runtime.
-- Verification: python -B ops/readiness/evaluate.py --output <new-directory>
-- Tests: See closure test
+- Implementation: Run source-bound integration and browser acceptance.
+- Criterion: Verify source-bound Paper UI, API, persistence and real export acceptance.
+- Evidence: Source-bound backend, persistence, security and browser acceptance tests.
+- Authority: AI implementation and verification
+- Dependencies: paper-owner, cursor-and-key-lifecycle, password-csrf-and-authorization
+- Closure test: Verify source-bound Paper UI, API, persistence and real export acceptance.
+- Verification: powershell -NoProfile -ExecutionPolicy Bypass -File frontend/scripts/test-e2e.ps1 -OperationalProbes
+- Tests: PaperCalculationServiceTest, PaperMultiCopyExportTest, PaperProjectHttpPostgresIntegrationTest, paper-calculation.spec.ts
 
 ## shared-assistance-implementation
 
@@ -567,14 +567,14 @@ assessment. It grants no approval. The supplemental evaluator has separate requi
 - Source: ops/readiness/requirements.json#shared-assistance-implementation
 - Historical disposition: NOT_SATISFIED
 - Kind: local
-- Implementation: Prepare bounded contracts only until owner authorizes.
-- Criterion: Implement and verify authorized shared assistance.
-- Evidence: Approved scope and verified deterministic suggestions and template workflows.
-- Authority: Owner then authorized implementation
+- Implementation: Run source-bound integration and browser acceptance.
+- Criterion: Verify source-bound implementation, authorization, persistence and browser acceptance for shared-assistance-implementation.
+- Evidence: Source-bound backend, persistence, security and browser acceptance tests.
+- Authority: AI implementation and verification
 - Dependencies: shared-assistance
-- Closure test: Implement and verify authorized shared assistance.
-- Verification: python -B ops/readiness/evaluate.py --output <new-directory>
-- Tests: See closure test
+- Closure test: Verify source-bound implementation, authorization, persistence and browser acceptance for shared-assistance-implementation.
+- Verification: powershell -NoProfile -ExecutionPolicy Bypass -File frontend/scripts/test-e2e.ps1 -OperationalProbes
+- Tests: ProjectCollaborationPostgresIntegrationTest, ProjectCollaborationTransitionTest, shared-project.spec.ts
 
 ## shared-workflow-implementation
 
@@ -582,14 +582,14 @@ assessment. It grants no approval. The supplemental evaluator has separate requi
 - Source: ops/readiness/requirements.json#shared-workflow-implementation
 - Historical disposition: NOT_SATISFIED
 - Kind: local
-- Implementation: Verify private mutation protocol.
-- Criterion: Implement and verify authorized shared recovery and deletion.
-- Evidence: Approved shared scope and verified browser, recovery, deletion and isolation workflows.
-- Authority: Owner then authorized implementation
+- Implementation: Run source-bound integration and browser acceptance.
+- Criterion: Verify source-bound implementation, authorization, persistence and browser acceptance for shared-workflow-implementation.
+- Evidence: Source-bound backend, persistence, security and browser acceptance tests.
+- Authority: AI implementation and verification
 - Dependencies: shared-workflow
-- Closure test: Implement and verify authorized shared recovery and deletion.
-- Verification: python -B ops/readiness/evaluate.py --output <new-directory>
-- Tests: See closure test
+- Closure test: Verify source-bound implementation, authorization, persistence and browser acceptance for shared-workflow-implementation.
+- Verification: powershell -NoProfile -ExecutionPolicy Bypass -File frontend/scripts/test-e2e.ps1 -OperationalProbes
+- Tests: ProjectCollaborationPostgresIntegrationTest, ProjectCollaborationTransitionTest, shared-project.spec.ts
 
 ## deployment-configuration
 

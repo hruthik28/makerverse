@@ -26,7 +26,10 @@ class ReadinessTests(unittest.TestCase):
         report = MODULE.inventory()
         for gate in report['gates']:
             if gate['kind'] in ('target', 'owner', 'authorization', 'resource-policy'):
-                self.assertNotIn(gate['status'], ('PASS_LOCAL', 'PASS_TARGET', 'PASS_OWNER_APPROVED'))
+                if gate['id'] in ('shared-assistance', 'shared-workflow'):
+                    self.assertEqual(gate['status'], 'PASS_OWNER_APPROVED')
+                else:
+                    self.assertNotIn(gate['status'], ('PASS_LOCAL', 'PASS_TARGET', 'PASS_OWNER_APPROVED'))
 
 
 if __name__ == '__main__':

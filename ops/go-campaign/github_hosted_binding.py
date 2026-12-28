@@ -25,6 +25,8 @@ API = 'https://api.github.com/repos/' + REPO
 REVIEW_PATH = '.github/workflows/main-dependency-review.yml'
 REVIEW_DIGEST = 'b673a5c7af3b8859503ba3ba754252d59e1aae40df3a6e37638eb7f6a5e4d9ea'
 CI_DIGEST = '0f9fdc03a6c7b9d3891414acb24dadfb3039468efa03180f72ed707d35bf4888'
+# Reviewed V1 change adds only the CI authorization and workload test steps.
+CI_DIGEST_V1 = '883b715b2529bf754f0ba5f10404cb455bbf4c51afca38db5d078ad23b62b6c6'
 SCOPE = 'github-authenticated-main-ci-and-review'
 MAX_ARCHIVE = 32 * 1024 * 1024
 CI_JOBS = {'frontend', 'backend', 'packaged', 'dependencies', 'scoped-verification'}
@@ -169,9 +171,11 @@ def collect(root, receipt_path, ci_attempt, review_id, review_attempt, api=None,
         raise ValueError('Current main source commit mismatch')
     if (receipt['sourceIdentity'] != identity or receipt['toolIdentity'] != working_tool_identity(root)):
         raise ValueError('Source or tooling identity mismatch')
-    for path, expected in ((REVIEW_PATH, REVIEW_DIGEST), ('.github/workflows/ci.yml', CI_DIGEST)):
+    registry_version = load(root / 'ops/readiness/requirements.json').get('schemaVersion')
+    for path, expected in ((REVIEW_PATH, {REVIEW_DIGEST}),
+                           ('.github/workflows/ci.yml', {CI_DIGEST_V1 if registry_version == 3 else CI_DIGEST})):
         workflow_bytes = subprocess.check_output(['git', 'show', sha + ':' + path], cwd=root)
-        if digest(workflow_bytes.replace(b'\r\n', b'\n')) != expected:
+        if digest(workflow_bytes.replace(b'\r\n', b'\n')) not in expected:
             raise ValueError('Untrusted hosted workflow definition')
         if (root / path).read_bytes().replace(b'\r\n', b'\n') != workflow_bytes.replace(b'\r\n', b'\n'):
             raise ValueError('Working hosted workflow differs from commit')

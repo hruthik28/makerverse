@@ -35,7 +35,11 @@ public final class PersistentAcceptanceValidator {
               ('rate_limit_bucket', 'SELECT,INSERT,UPDATE,DELETE'),
               ('password_reset_token', 'SELECT,INSERT,UPDATE'),
               ('email_verification_token', 'SELECT,INSERT,UPDATE'),
-              ('auth_email_outbox', 'SELECT,INSERT,UPDATE,DELETE')
+              ('auth_email_outbox', 'SELECT,INSERT,UPDATE,DELETE'),
+              ('project_member', 'SELECT,INSERT,UPDATE,DELETE'),
+              ('project_assistance', 'SELECT,INSERT'),
+              ('project_workflow', 'SELECT,INSERT,UPDATE'),
+              ('project_collaboration_audit', 'SELECT,INSERT')
             )
             SELECT
               EXISTS (SELECT 1 FROM pg_roles WHERE rolname='makerverse_app'

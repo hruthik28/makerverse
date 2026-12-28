@@ -354,6 +354,9 @@ def run(duration):
                 # projects or exhausting write limits for the same account.
                 start = time.monotonic()
                 if i % 2:
+                    # The default identity budget is six calculations per minute.
+                    # Leave room for the initial calculation and retry attempts.
+                    time.sleep(12)
                     pacer.wait('brick-calculation')
                 for attempt in range(4):
                     try:

@@ -37,7 +37,9 @@ class RegisterTests(unittest.TestCase):
             # Exercise the historical snapshot as its own source identity.
             # Production validation still checks the actual checkout identity.
             with patch.object(supplemental, 'dt', clock), patch.object(
-                    supplemental, 'source_identity', return_value=receipt['sourceIdentity']):
+                    supplemental, 'source_identity', return_value=receipt['sourceIdentity']), patch(
+                    'ci_regression.working_tool_identity', return_value=receipt['toolIdentity']), patch(
+                    'ci_regression.required_specs', return_value=supplemental.validate_ci.__globals__['SPECS']):
                 with self.assertRaisesRegex(ValueError, 'CI receipt expired'):
                     supplemental.evaluate_current(directory)
                 focused = directory / 'focused.json'

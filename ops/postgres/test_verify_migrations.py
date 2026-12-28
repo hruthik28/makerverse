@@ -24,7 +24,7 @@ class MigrationHistoryTest(unittest.TestCase):
                         'type TEXT, script TEXT, checksum INTEGER, success BOOLEAN)')
         files = sorted((ROOT / 'backend/src/main/resources/db/migration').glob('V*__*.sql'),
                        key=lambda p: int(p.name.split('__')[0][1:]))
-        self.assertEqual(len(files), 20, 'Update reviewed history count when adding migrations')
+        self.assertEqual(len(files), 21, 'Update reviewed history count when adding migrations')
         self.db.executemany('INSERT INTO flyway_schema_history VALUES (?, ?, ?, ?, ?, ?)',
                             [(i, str(i), 'SQL', p.name, 123, True) for i, p in enumerate(files, 1)])
         self.query = re.search(r'IF EXISTS \(\s*(SELECT.*?\n    )\) THEN', SQL, re.S).group(1)
@@ -44,9 +44,9 @@ class MigrationHistoryTest(unittest.TestCase):
                    "UPDATE flyway_schema_history SET checksum = NULL WHERE version = '2'",
                    "UPDATE flyway_schema_history SET type = 'BASELINE' WHERE version = '2'",
                    "UPDATE flyway_schema_history SET script = 'V1__wrong.sql' WHERE version = '2'",
-                   "UPDATE flyway_schema_history SET version = '21' WHERE version = '2'",
+                   "UPDATE flyway_schema_history SET version = '22' WHERE version = '2'",
                    "UPDATE flyway_schema_history SET installed_rank = 100 WHERE version = '2'",
-                   "INSERT INTO flyway_schema_history VALUES (21, '21', 'SQL', 'V21__extra.sql', 123, 1)"]
+                   "INSERT INTO flyway_schema_history VALUES (22, '22', 'SQL', 'V22__extra.sql', 123, 1)"]
         for change in changes:
             with self.subTest(change=change):
                 self.db.execute('SAVEPOINT scenario')
