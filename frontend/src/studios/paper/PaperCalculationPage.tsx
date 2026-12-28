@@ -159,7 +159,7 @@ export function PaperCalculationPage() {
       </fieldset>
       <fieldset disabled={busy}>
         <legend>Sheet and stock</legend>
-        {(['width', 'height'] as const).map(field => <label>Sheet {field} (mm)
+        {(['width', 'height'] as const).map(field => <label key={field}>Sheet {field} (mm)
           <input required inputMode="decimal" value={input.sheet[field]}
             onChange={e => change({ ...input, sheet: { ...input.sheet, [field]: e.target.value } })} /></label>)}
         <label>Orientation <select value={input.sheet.orientation} onChange={e => change({ ...input,

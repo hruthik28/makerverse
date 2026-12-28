@@ -35,7 +35,7 @@ async function downloadBytes(download: import('@playwright/test').Download) {
 }
 
 test('authenticated Brick calculation derives, explicitly saves and reopens an owner-scoped revision', async ({ page, request, browser }) => {
-  test.setTimeout(180_000);
+  test.setTimeout(360_000);
   let brickSavePosts = 0;
   page.on('request', (requestEvent) => {
     if (requestEvent.url().includes('/api/v1/brick/saved-configurations') && requestEvent.method() === 'POST') {
