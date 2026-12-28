@@ -2,7 +2,7 @@
 
 ## Repeated local measurement — 2026-12-19
 
-The [gate report](ACCEPTANCE_GATES_EXHAUSTION_20261219.md) records two independent CSV and PDF invocations with the bounded Linux harness. The [resource log](evidence/acceptance-gates-20261219/linux-resource.log) contains the sampled metrics. Target capacity and owner limit approval remain outstanding.
+The [gate report](ACCEPTANCE_GATES_EXHAUSTION_20261219.md) records two independent CSV and PDF invocations with the bounded Linux harness. The resource log `evidence/acceptance-gates-20261219/linux-resource.log` (retained outside this checkout; [hash manifest](evidence/acceptance-gates-20261219/manifest.json)) contains the sampled metrics. Target capacity and owner limit approval remain outstanding.
 
 ## Isolated Linux observations — 2026-12-18
 
