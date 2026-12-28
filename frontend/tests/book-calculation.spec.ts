@@ -232,7 +232,8 @@ test('Book demonstrations save, reopen, recalculate and export both bindings', a
     await expect(page.getByRole('heading', { name: 'Calculation results' })).toBeVisible();
     await page.getByRole('button', { name: 'Save new revision' }).click();
     await expect(page.getByRole('status').filter({ hasText: 'revision 2' })).toBeVisible();
-    await page.getByLabel('Sheet width (mm)').fill('1');
+    const trimWidth = Number(await page.getByLabel('Trim width (mm)').inputValue());
+    await page.getByLabel('Sheet width (mm)').fill(String(trimWidth * 2));
     await expect(page.getByText('Does not fit this sheet')).toBeVisible();
     await page.getByRole('button', { name: 'Save new revision' }).click();
     await expect(page.getByRole('status').filter({ hasText: 'revision 3' })).toBeVisible();

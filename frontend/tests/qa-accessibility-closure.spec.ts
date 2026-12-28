@@ -140,7 +140,7 @@ test('live studios expose accessible controls and support tablet touch and respo
     tablet.setDefaultTimeout(30_000);
     tablet.setDefaultNavigationTimeout(15_000);
     await tablet.goto('/#/book-calculation', { waitUntil: 'domcontentloaded' });
-    await tablet.getByRole('button', { name: 'A6 sewn booklet' }).tap({ timeout: 12_000 });
+    await tablet.getByRole('button', { name: 'A6 sewn booklet', exact: true }).tap({ timeout: 12_000 });
     await expect(tablet.getByLabel('Binding')).toHaveValue('PAMPHLET_STITCH');
     await tablet.getByRole('button', { name: 'Calculate Book' }).tap();
     await expect(tablet.getByRole('heading', { name: 'Calculation results' })).toBeVisible();
