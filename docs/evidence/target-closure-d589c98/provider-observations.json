@@ -1,0 +1,44 @@
+{
+  "scope": "PASS_TARGET observations only; no candidate deployment or production mutation",
+  "render": {
+    "serviceId": "srv-dcnrkh0ae00c73fk19hg",
+    "url": "https://makerverse-acceptance-tls.onrender.com",
+    "deploymentId": "dep-dcnsbv8ae00c73fm28d0",
+    "sourceCommit": "95f65f0bbefb419099b7d079649c5c4e2198ad48",
+    "plan": "free",
+    "backing": "git-docker",
+    "autoDeploy": false,
+    "observations": [
+      "Render API reports live deployment and Git branch codex/acceptance-render-tls.",
+      "Playwright observed root HTTP 502 at 08:47 UTC and readiness HTTP 502 at 09:36 UTC on 2026-12-28. Earlier probes also observed intermittent 200 and 503.",
+      "No candidate deployment, source transition or authenticated runtime diagnostic was performed."
+    ]
+  },
+  "supabase": {
+    "projectId": "bnxhamosvkvttubtghut",
+    "plan": "free",
+    "providerStatus": "ACTIVE_HEALTHY",
+    "observations": [
+      "Read-only SQL inspection at approximately 07:37 UTC found database postgres, 19 successful Flyway entries and no failed entries. Candidate migrations V20 and V21 are not applied.",
+      "Inspection role postgres is not proof of application runtime identity. Role makerverse_app has no superuser, create database, create role, replication or bypass RLS flags and no public schema create privilege. Three sessions were visible.",
+      "Server-side pg_stat_ssl showed zero TLS sessions among three visible sessions. Pooler behavior prevents attribution to the application or client-side TLS.",
+      "Free plan does not provide managed daily backups or PITR. No authorized native database export or isolated restore was executed."
+    ]
+  },
+  "authorization": {
+    "observations": [
+      "No protected production environment, release trust policy or candidate-specific signed authorization was available in the inspected GitHub configuration. Build provenance does not authorize deployment.",
+      "Render connector lacks service backing update and exact image override. The repository guarded transition requires a Render API token and signed release and migration authorization."
+    ]
+  },
+  "linear": {
+    "observations": [
+      "Linear issue search for MAKERVERSE returned no results."
+    ]
+  },
+  "limits": {
+    "observations": [
+      "No 25-user target load, SMTP delivery, alert delivery, candidate visual review, migration, recovery or rollback rehearsal was performed. Disposable CI tests are PASS_LOCAL only."
+    ]
+  }
+}
