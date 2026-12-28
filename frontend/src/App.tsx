@@ -176,7 +176,7 @@ function App() {
   return (
     <div className="app-frame">
       <a className="skip-link" href="#main-content">Skip to main content</a>
-      <header className="topbar">
+      <header className={`topbar${route.liveListing ? ' topbar--studio-links' : ''}`}>
         <a className="brand" href="#/projects" aria-label="MAKERVERSE projects home">
           <span className="brand-mark" aria-hidden="true"><span /><span /><span /></span>
           <span className="brand-word">makerverse</span>

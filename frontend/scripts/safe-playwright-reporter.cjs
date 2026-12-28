@@ -8,5 +8,11 @@ module.exports = class SafePlaywrightReporter {
     if (/^tests\/[a-z0-9.-]+\.ts$/.test(file)) {
       console.log(`1) [chromium] › ${file}:${test.location.line}:${test.location.column}`);
     }
+    for (const error of result.errors ?? []) {
+      const locations = [...(error.stack ?? '').matchAll(/tests[\\/]([a-z0-9.-]+\.ts):(\d+):(\d+)/gi)];
+      for (const [, name, line, column] of locations.slice(0, 1)) {
+        console.log(`   Assertion location: tests/${name}:${line}:${column}`);
+      }
+    }
   }
 };
