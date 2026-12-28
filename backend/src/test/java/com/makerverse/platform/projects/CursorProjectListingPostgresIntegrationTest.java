@@ -418,6 +418,13 @@ class CursorProjectListingPostgresIntegrationTest {
         String csrf = authenticatedCsrf(owner);
         long metadataVersion = jdbc.queryForObject("SELECT metadata_version FROM project WHERE id=?", Long.class, projectId);
 
+        // The limiter uses database-minute windows. Start away from a boundary so
+        // this sequence measures one window even when CI starts near the minute.
+        double secondsRemaining = jdbc.queryForObject(
+                "SELECT 60 - EXTRACT(SECOND FROM clock_timestamp())", Double.class);
+        if (secondsRemaining < 15) Thread.sleep((long) Math.ceil(secondsRemaining * 1000) + 100);
+        Timestamp window = jdbc.queryForObject("SELECT date_trunc('minute', clock_timestamp())", Timestamp.class);
+
         for (int attempt = 1; attempt <= 6; attempt++) {
             int expectedStatus = attempt == 1 ? 200 : 409;
             mvc.perform(patch("/api/v1/projects/" + projectId).cookie(owner.cookie())
@@ -431,6 +438,8 @@ class CursorProjectListingPostgresIntegrationTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"expectedMetadataVersion\":" + metadataVersion + ",\"name\":\"over limit\"}"))
                 .andExpect(status().isTooManyRequests()).andExpect(jsonPath("$.code").value("RATE_LIMITED"));
+        assertEquals(window, jdbc.queryForObject("SELECT date_trunc('minute', clock_timestamp())", Timestamp.class),
+                "Rate-limit assertions must run within one database minute");
         assertEquals(2, jdbc.queryForObject("SELECT metadata_version FROM project WHERE id=?", Long.class, projectId));
         assertEquals(1, jdbc.queryForObject("SELECT current_version FROM project WHERE id=?", Long.class, projectId));
     }
