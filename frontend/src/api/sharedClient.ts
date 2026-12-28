@@ -41,8 +41,8 @@ export async function getAssistance(id: string, signal?: AbortSignal): Promise<A
     return { id: a.id, authorId: a.authorId, message: a.message, createdAt: a.createdAt };
   });
 }
-export async function postAssistance(id: string, message: string) {
-  await authClient.postAuthenticatedJson(base(id) + '/assistance', { message: message.trim() });
+export async function postAssistance(id: string, message: string, operationId: string) {
+  await authClient.postAuthenticatedJson(base(id) + '/assistance', { operationId: itemId(operationId), message: message.trim() });
 }
 function parseWorkflow(v: unknown): Workflow {
   if (!record(v) || typeof v.id !== 'string' || !uuid.test(v.id) || typeof v.title !== 'string'
@@ -55,8 +55,8 @@ export async function getWorkflows(id: string, signal?: AbortSignal): Promise<Wo
   if (!record(v) || !Array.isArray(v.items)) return invalid();
   return v.items.map(parseWorkflow);
 }
-export async function createWorkflow(id: string, title: string) {
-  await authClient.postAuthenticatedJson(base(id) + '/workflow', { title: title.trim() });
+export async function createWorkflow(id: string, title: string, operationId: string) {
+  await authClient.postAuthenticatedJson(base(id) + '/workflow', { operationId: itemId(operationId), title: title.trim() });
 }
 export async function transitionWorkflow(id: string, workflow: Workflow, state: Workflow['state']) {
   await authClient.patchAuthenticatedJson(base(id) + '/workflow/' + itemId(workflow.id), { state, version: workflow.version });

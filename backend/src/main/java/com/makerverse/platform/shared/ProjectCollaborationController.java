@@ -59,6 +59,17 @@ public final class ProjectCollaborationController {
         return text;
     }
 
+    private static UUID operationId(JsonNode body) {
+        String value = text(body, "operationId", 36);
+        try {
+            UUID id = UUID.fromString(value);
+            if (!id.toString().equals(value)) throw new IllegalArgumentException();
+            return id;
+        } catch (IllegalArgumentException invalid) {
+            throw new ProjectCollaborationStore.Failure(400);
+        }
+    }
+
     @GetMapping("/sharing")
     public ResponseEntity<ProjectCollaborationStore.Sharing> sharing(@PathVariable UUID projectId, HttpServletRequest request) {
         return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(store.sharing(actor(request, "sharing-read"), projectId));
@@ -88,8 +99,8 @@ public final class ProjectCollaborationController {
     @PostMapping("/assistance")
     public ResponseEntity<Map<String, Object>> post(@PathVariable UUID projectId, @RequestBody JsonNode body, HttpServletRequest request) {
         UUID actor = actor(request, "assistance-write");
-        fields(body, "message");
-        store.postAssistance(actor, projectId, text(body, "message", 2000));
+        fields(body, "operationId", "message");
+        store.postAssistance(actor, projectId, operationId(body), text(body, "message", 2000));
         return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(Map.of());
     }
 
@@ -101,8 +112,8 @@ public final class ProjectCollaborationController {
     @PostMapping("/workflow")
     public ResponseEntity<Map<String, Object>> create(@PathVariable UUID projectId, @RequestBody JsonNode body, HttpServletRequest request) {
         UUID actor = actor(request, "workflow-write");
-        fields(body, "title");
-        store.createWorkflow(actor, projectId, text(body, "title", 120));
+        fields(body, "operationId", "title");
+        store.createWorkflow(actor, projectId, operationId(body), text(body, "title", 120));
         return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(Map.of());
     }
 

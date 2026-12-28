@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { AuthApiError } from '../api/authClient';
 import { createWorkflow, getAssistance, getSharing, getWorkflows, grantAccess, postAssistance,
   revokeAccess, transitionWorkflow, type Assistance, type Sharing, type SharedMember, type Workflow } from '../api/sharedClient';
+import { discardSharedCreation, hasPendingSharedCreation, runSharedCreation, type Kind } from './sharedCreation';
 import './shared-project.css';
 
 export default function SharedProjectPanel({ projectId, onRole }: {
@@ -41,15 +42,27 @@ export default function SharedProjectPanel({ projectId, onRole }: {
       setError(reason instanceof AuthApiError && reason.status === 409
         ? 'The project changed. Reload before trying again.'
         : reason instanceof AuthApiError && reason.status === 401
-          ? 'Your session expired. Sign in again.' : 'The change could not be saved. Reload to check the current state.');
+          ? 'Your session expired. Sign in again.' : 'The outcome may be unknown. Retry the same message or title to check the original creation.');
     } finally { setBusy(false); }
   }
   const reload = () => { setNotice(''); setRevision(v => v + 1); };
+  function discardPending(kind: Kind) {
+    if (!window.confirm('This creation may already have succeeded. Check the current list before discarding its retry identity. Discard it?')) return;
+    discardSharedCreation(projectId, kind);
+    setError(''); setNotice('Retry identity discarded. Refresh the list to check for an existing item.');
+    setRevision(v => v + 1);
+  }
+
   return <section className="shared-project-panel" aria-labelledby="shared-project-heading">
     <h2 id="shared-project-heading">Project collaboration</h2>
     {loading && <p role="status">Loading collaboration…</p>}
     {error && <div role="alert"><p>{error}</p><button type="button" className="button button--secondary" onClick={reload}>Reload collaboration</button></div>}
     {notice && <p role="status">{notice}</p>}
+    {(['assistance', 'workflow'] as const).map(kind => hasPendingSharedCreation(projectId, kind) && <div key={kind}>
+      <p>A {kind} creation is pending. Retry the original text to resolve it, or check the list before discarding its retry identity.</p>
+      <button type="button" disabled={busy} onClick={() => discardPending(kind)}>Discard {kind} retry identity</button>
+    </div>)}
+
     {!loading && sharing && <>
       <p>Your access: {sharing.role}</p>
       <h3>Shared access</h3>
@@ -69,7 +82,7 @@ export default function SharedProjectPanel({ projectId, onRole }: {
       {messages.length === 0 ? <p>No assistance messages yet.</p> : <ul>{messages.map(m =>
         <li key={m.id}><p>{m.message}</p><small>{m.authorId} · <time dateTime={m.createdAt}>{new Date(m.createdAt).toLocaleString()}</time></small></li>)}</ul>}
       <form onSubmit={e => { e.preventDefault(); void mutate(async () => {
-        await postAssistance(projectId, message); setMessage('');
+        await runSharedCreation(projectId, 'assistance', message, operationId => postAssistance(projectId, message, operationId)); setMessage('');
       }, 'Assistance message posted.'); }}>
         <label>Assistance message <textarea required maxLength={2000} value={message} onChange={e => setMessage(e.target.value)} /></label>
         <button className="button button--secondary" disabled={busy || !message.trim()}>Post message</button>
@@ -89,7 +102,7 @@ export default function SharedProjectPanel({ projectId, onRole }: {
           </>}
         </li>)}</ul>}
       {sharing.role !== 'VIEWER' && <form onSubmit={e => { e.preventDefault(); void mutate(async () => {
-        await createWorkflow(projectId, title); setTitle('');
+        await runSharedCreation(projectId, 'workflow', title, operationId => createWorkflow(projectId, title, operationId)); setTitle('');
       }, 'Workflow item created.'); }}>
         <label>Workflow item title <input required maxLength={120} value={title} onChange={e => setTitle(e.target.value)} /></label>
         <button className="button button--secondary" disabled={busy || !title.trim()}>Create workflow item</button>

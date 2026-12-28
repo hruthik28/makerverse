@@ -97,7 +97,7 @@ test('live studios expose accessible controls and support tablet touch and respo
   await expect(page.getByLabel('Binding')).toBeVisible();
   await capture(page, 'book-desktop', { browser: browser.version() });
   await axe(page);
-  await page.getByRole('button', { name: 'A5 saddle notebook' }).click();
+  await page.getByRole('button', { name: 'A5 saddle notebook', exact: true }).click();
   await page.getByLabel('Trim width (mm)').fill('1.001');
   await page.getByRole('button', { name: 'Calculate Book' }).click();
   await expect(page.getByLabel('Trim width (mm)')).toHaveAttribute('aria-invalid', 'true');
@@ -194,7 +194,7 @@ test('revoked session blocks a real export and allows recovery after sign-in', a
   test.setTimeout(120_000);
   const account = await signInDisposable(page, request);
   await page.goto('/#/book-calculation');
-  await page.getByRole('button', { name: 'A5 saddle notebook' }).click();
+  await page.getByRole('button', { name: 'A5 saddle notebook', exact: true }).click();
   await page.getByRole('button', { name: 'Calculate Book' }).click();
   await expect(page.getByRole('heading', { name: 'Calculation results' })).toBeVisible();
   await page.getByRole('button', { name: 'Save Book project' }).click();
@@ -325,7 +325,7 @@ test('native Chromium tab zoom preserves studio access at 200 and 400 percent', 
             Buffer.from(dataUrl.split(',')[1], 'base64'));
         }
         await reflow(tab);
-        await tab.getByRole('button', { name: name === 'book' ? 'A5 saddle notebook' : 'Load House demo' }).click();
+        await tab.getByRole('button', { name: name === 'book' ? 'A5 saddle notebook' : 'Load House demo', exact: true }).click();
         await tab.getByRole('button', { name: name === 'book' ? 'Calculate Book' : 'Calculate Brick design' }).click();
         await expect(tab.getByRole('region', { name: 'Calculation results' })).toHaveAttribute('aria-live', 'polite');
       }

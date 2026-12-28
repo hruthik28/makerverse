@@ -246,10 +246,11 @@ def workflow(client, other, index, phase, record, pacer=None):
     operation('share_grant', lambda: post(sharing, dict(email=other.email, role='EDITOR')))
     try:
         operation('shared_assistance', lambda: other.json(f'/api/v1/projects/{project}/assistance',
-            dict(message='Disposable acceptance probe'), other.csrf()))
+            dict(operationId=str(uuid.uuid4()), message='Disposable acceptance probe'), other.csrf()))
         title = 'Load probe ' + uuid.uuid4().hex
         workflow_path = f'/api/v1/projects/{project}/workflow'
-        operation('shared_workflow_create', lambda: other.json(workflow_path, dict(title=title), other.csrf()))
+        operation('shared_workflow_create', lambda: other.json(workflow_path,
+            dict(operationId=str(uuid.uuid4()), title=title), other.csrf()))
         def read_workflow():
             matches = [item for item in other.json(workflow_path)['items'] if item['title'] == title]
             require(len(matches) == 1, 'workflow_identity_mismatch')
