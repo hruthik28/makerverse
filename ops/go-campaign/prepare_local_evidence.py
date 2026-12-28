@@ -16,6 +16,15 @@ from evaluate import load, source_identity  # noqa: E402
 from ci_regression import validate  # noqa: E402
 
 
+def eligible_local_gates(registry, previous):
+    previously_local = {r['gate'] for r in previous['records'] if r['status'] == 'PASS_LOCAL'}
+    return [gate for gate in registry['gates']
+            if gate['kind'] == 'local' and gate.get('implemented') is not False
+            and not gate.get('offlineValidation')
+            and (gate['id'] in previously_local or
+                 (registry.get('schemaVersion') == 3 and gate.get('implemented') is True))]
+
+
 def prepare(receipt_path, expected_sha, run_url, output):
     if not re.fullmatch(r'[0-9a-f]{64}', expected_sha):
         raise ValueError('Independent SHA-256 required')
@@ -33,12 +42,8 @@ def prepare(receipt_path, expected_sha, run_url, output):
     relative = (output / 'ci-regression.json').relative_to(ROOT).as_posix()
     registry = load(ROOT / 'ops/readiness/requirements.json')
     previous = load(ROOT / 'ops/readiness/current-evidence.json')
-    previously_local = {r['gate'] for r in previous['records'] if r['status'] == 'PASS_LOCAL'}
     records = []
-    for gate in registry['gates']:
-        if (gate['id'] not in previously_local or gate['kind'] != 'local' or
-                gate.get('implemented') is False or gate.get('offlineValidation')):
-            continue
+    for gate in eligible_local_gates(registry, previous):
         validate(ROOT, receipt, identity, gate)
         records.append(dict(id='local-' + gate['id'], gate=gate['id'], status='PASS_LOCAL',
                             scope='local', provenance='current', verifiedAt=receipt['endUtc'],

@@ -10,6 +10,18 @@ SPEC.loader.exec_module(MODULE)
 
 
 class ReceiptTests(unittest.TestCase):
+    def test_v3_includes_implemented_local_gates_only(self):
+        gates = [dict(id='old', kind='local'),
+                 dict(id='new', kind='local', implemented=True),
+                 dict(id='pending', kind='local', implemented=False),
+                 dict(id='focused', kind='local', implemented=True, offlineValidation=True),
+                 dict(id='target', kind='target', implemented=True)]
+        previous = dict(records=[dict(gate='old', status='PASS_LOCAL')])
+        self.assertEqual([g['id'] for g in MODULE.eligible_local_gates(
+            dict(schemaVersion=3, gates=gates), previous)], ['old', 'new'])
+        self.assertEqual([g['id'] for g in MODULE.eligible_local_gates(
+            dict(schemaVersion=2, gates=gates), previous)], ['old'])
+
     def test_wrong_digest_and_run_are_rejected(self):
         with tempfile.TemporaryDirectory() as d:
             receipt = Path(d) / 'receipt.json'

@@ -17,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "go-campaign"))
 from github_hosted_binding import GitHub, digest, timestamp  # noqa: E402
 from release_authorization import parse  # noqa: E402
 from verify_wp14_candidate import validate  # noqa: E402
+from candidate_artifact import select as select_candidate_artifact  # noqa: E402
 
 REPOSITORY = "hruthik28/makerverse"
 # Reviewed Git blob identities. Changes require an explicit review of the
@@ -94,10 +95,7 @@ def published_artifact(api, run_id, commit, image_digest, now=None):
     listing = api.get("/actions/runs/" + str(run_id) + "/artifacts?per_page=100")
     if listing["total_count"] != len(listing["artifacts"]):
         raise ValueError("Incomplete candidate artifacts")
-    matches = [a for a in listing["artifacts"] if a["name"] == "candidate-security-evidence"]
-    if len(matches) != 1:
-        raise ValueError("Ambiguous candidate evidence")
-    item = matches[0]
+    item = select_candidate_artifact(run, jobs, listing)
     if (item["expired"] or not start <= timestamp(item["created_at"]) <= end
             or str(item["workflow_run"]["id"]) != str(run_id)
             or item["workflow_run"]["head_sha"] != commit
