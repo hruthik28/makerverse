@@ -44,7 +44,7 @@ export default function BookTemplateAssistance({ onApply, disabled }: {
       </p>
       <button type="button" disabled={disabled} onClick={() => {
         const input = copyBookTemplate(template.id);
-        if (input) { onApply(input); setSelected(''); }
+        if (input) { onApply(input); setSelected(''); setSearched(false); }
       }}>Confirm and apply template</button>
       <button type="button" onClick={() => setSelected('')}>Cancel preview</button>
     </div>}

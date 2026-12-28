@@ -34,7 +34,7 @@ export default function PaperTemplateAssistance({ input, disabled, onApply }: {
       <button type="button" disabled={disabled} onClick={() => {
         onApply({ ...input, modelFamily: template.family,
           dimensions: { unit: 'mm', parameters: { ...template.dimensions } } });
-        setSelected('');
+        setSelected(''); setSearched(false);
       }}>Confirm and apply Paper template</button>
       <button type="button" onClick={() => setSelected('')}>Cancel Paper preview</button>
     </div>}
