@@ -43,7 +43,27 @@ def verify(reference, commit, digest, service, policy_bytes, pin, bundle_bytes,
             hashlib.sha256(policy_bytes).hexdigest() != pin):
         raise ValueError('Invalid candidate or independent trust pin')
     policy = parse(policy_bytes)
-    if set(policy) != {'schemaVersion', 'keys'} or policy['schemaVersion'] != 1 or not policy['keys']:
+    version = policy.get('schemaVersion')
+    if version == 1:
+        if set(policy) != {'schemaVersion', 'keys'} or not policy['keys']:
+            raise ValueError('Invalid release trust policy')
+    elif version == 2:
+        from governance_v2 import POLICY_SHA256, policy_identity, POLICY
+        governance = parse(POLICY.read_bytes())
+        if (set(policy) != {'schemaVersion', 'keys', 'governancePolicySha256', 'ownerKeyId'} or
+                policy['governancePolicySha256'] != POLICY_SHA256 or
+                policy_identity(governance) != POLICY_SHA256 or
+                not isinstance(policy['keys'], list) or len(policy['keys']) != 1 or
+                policy['keys'][0].get('keyId') != policy['ownerKeyId']):
+            raise ValueError('Invalid owner governance trust policy')
+    elif version == 3:
+        if (registry.get('schemaVersion') != 3 or
+                set(policy) != {'schemaVersion', 'keys', 'governancePolicySha256', 'executorKeyId'} or
+                policy['governancePolicySha256'] != registry_identity(registry['governance']) or
+                not isinstance(policy['keys'], list) or len(policy['keys']) != 1 or
+                policy['keys'][0].get('keyId') != policy['executorKeyId']):
+            raise ValueError('Invalid version 3 executor trust policy')
+    else:
         raise ValueError('Invalid release trust policy')
     keys = {}
     for key in policy['keys']:
@@ -53,6 +73,8 @@ def verify(reference, commit, digest, service, policy_bytes, pin, bundle_bytes,
     bundle = parse(bundle_bytes)
     governed = registry.get('schemaVersion') in (2, 3)
     full_scope = registry.get('schemaVersion') == 3
+    if full_scope and version != 3:
+        raise ValueError('Version 3 executor trust policy required')
     if set(bundle) != {'schemaVersion', 'release', 'migration'} or bundle['schemaVersion'] != (2 if governed else 1):
         raise ValueError('Incomplete authorization bundle')
     if governed:
@@ -86,10 +108,22 @@ def verify(reference, commit, digest, service, policy_bytes, pin, bundle_bytes,
                 validate_release_grant(record['releaseGrant'], commit, digest, service)
     if bundle['release']['id'] != reference or bundle['release']['id'] == bundle['migration']['id']:
         raise ValueError('Authorization reference mismatch')
-    if not governed and (bundle['release']['keyId'] == bundle['migration']['keyId'] or
+    if version == 2:
+        owner = keys[policy['ownerKeyId']]
+        if any(record['keyId'] != policy['ownerKeyId'] or
+               record['authorityIdentity'] != owner['authorityIdentity'] for record in bundle.values()
+               if isinstance(record, dict)):
+            raise ValueError('Both decisions must be signed by the pinned owner')
+    elif version == 1 and not governed and (bundle['release']['keyId'] == bundle['migration']['keyId'] or
             bundle['release']['authorityIdentity'] == bundle['migration']['authorityIdentity'] or
             keys[bundle['release']['keyId']]['modulusHex'] == keys[bundle['migration']['keyId']]['modulusHex']):
         raise ValueError('Independent release and migration authorities required')
+    elif version == 3:
+        executor = keys[policy['executorKeyId']]
+        if any(record['keyId'] != policy['executorKeyId'] or
+               record['authorityIdentity'] != executor['authorityIdentity'] for record in bundle.values()
+               if isinstance(record, dict)):
+            raise ValueError('Both decisions must be signed by the pinned executor')
     migration = bundle['migration']['evidence']
     checks = {'isolatedRestore', 'backupVerified', 'migrationOrdering', 'backwardCompatibility',
               'rollbackVerified', 'dataIntegrity', 'leastPrivilege'}

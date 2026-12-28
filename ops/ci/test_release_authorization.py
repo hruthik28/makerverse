@@ -68,6 +68,29 @@ class AuthorizationTests(unittest.TestCase):
             pin or hashlib.sha256(policy).hexdigest(), json.dumps(self.bundle).encode(),
             self.identity, self.registry, self.evaluated, self.now)
 
+    def test_owner_governance_v2_uses_one_pinned_owner_key(self):
+        from governance_v2 import POLICY_SHA256
+        self.policy = dict(schemaVersion=2, governancePolicySha256=POLICY_SHA256,
+                           ownerKeyId='0', keys=[dict(self.policy['keys'][0],
+                           kinds=['authorization', 'target'], gates=['release', 'migration-target'])])
+        self.bundle['migration']['keyId'] = '0'
+        self.bundle['migration']['authorityIdentity'] = 'authority-0'
+        original_sign = self.sign
+        def sign_owner():
+            for name in ('release', 'migration'):
+                record = self.bundle[name]
+                n, private = self.material[0]
+                size = (n.bit_length() + 7) // 8
+                digest = bytes.fromhex('3031300d060960864801650304020105000420') + hashlib.sha256(signing_bytes(record)).digest()
+                encoded = b'\x00\x01' + b'\xff' * (size - len(digest) - 3) + b'\x00' + digest
+                record['signature'] = base64.b64encode(pow(int.from_bytes(encoded, 'big'), private, n).to_bytes(size, 'big')).decode()
+        sign_owner()
+        self.assertEqual(self.verify()['status'], 'VERIFIED')
+        self.policy['governancePolicySha256'] = '0' * 64
+        with self.assertRaises(ValueError):
+            self.verify()
+
+
     def test_valid_signed_records(self):
         self.assertEqual(self.verify()['status'], 'VERIFIED')
 
@@ -110,8 +133,14 @@ class AuthorizationTests(unittest.TestCase):
             self.verify()
 
     def test_governed_release_allows_one_executor_but_requires_exact_owner_grant(self):
+        self.check_governed_release(2)
+
+    def test_v3_requires_pinned_executor_policy_and_exact_owner_grant(self):
+        self.check_governed_release(3)
+
+    def check_governed_release(self, version):
         # Synthetic signed fixtures exercise verification only.
-        self.registry['schemaVersion'] = 2
+        self.registry['schemaVersion'] = version
         self.registry['gates'].append(dict(id='visual-owner', kind='owner'))
         self.bundle['release']['evidence']['gates']['visual-owner'] = 'PASS_DELEGATED'
         self.evaluated.append(dict(id='visual-owner', status='PASS_DELEGATED',
@@ -120,9 +149,17 @@ class AuthorizationTests(unittest.TestCase):
         policy = {'ownerDecision': owner, 'delegatedGates': [], 'exclusions': list(auth.SHARED)}
         self.bundle['schemaVersion'] = 2
         self.policy['keys'][0].update(kinds=['authorization', 'target'], gates=['release', 'migration-target'])
+        if version == 3:
+            self.registry['governance'] = {'policyId': 'test-v3'}
+            with self.assertRaisesRegex(ValueError, 'Version 3 executor trust policy'):
+                self.verify()
+            self.policy = dict(schemaVersion=3, keys=self.policy['keys'][:1], executorKeyId='0',
+                               governancePolicySha256=registry_identity(self.registry['governance']))
         for record in (self.bundle['release'], self.bundle['migration']):
             record.update(schemaVersion=2, keyId='0', authorityIdentity='authority-0', ownerDecision=owner,
                           execution=dict(type='AI', executorId='authority-0', tool='test', runId='test-run', command='test'))
+            if version == 3:
+                record['scope'] = 'v1-included-capabilities'
         instruction = f'APPROVE_PRODUCTION_RELEASE {self.commit} {self.digest} {self.service}'
         self.bundle['release']['releaseGrant'] = dict(schemaVersion=1, decision='APPROVE_PRODUCTION_RELEASE',
             ownerInstruction=instruction, instructionSha256=hashlib.sha256(instruction.encode()).hexdigest(),

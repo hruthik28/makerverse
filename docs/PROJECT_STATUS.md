@@ -871,3 +871,6 @@ release authorization remain outstanding. Production remains NO_GO.
 ## Release verification at cdef0e1
 
 The [release ledger](evidence/release-ledger-cdef0e1/README.md) records the exact-main hosted checks, local recovery rehearsals and remaining target requirements. Production remains NO_GO. The designated service was inspected without changing its deployment or database.
+## Owner AI governance v2
+
+The [owner governance decision](governance/OWNER_AI_GOVERNANCE_V2.md) introduces versioned shared-scope applicability and a single-owner release trust mode. Original historical evidence remains intact. Paper provenance and activation, target evidence and operational release authorization remain unresolved. Production remains NO_GO.
