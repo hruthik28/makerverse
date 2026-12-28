@@ -1,5 +1,6 @@
 """Run migration, persistence and packaged browser checks on disposable CI Docker."""
 import base64
+import json
 from datetime import datetime, timedelta, timezone
 import os
 import re
@@ -53,6 +54,27 @@ BROWSER_SPECS = (
     "tests/qa-accessibility-closure.spec.ts", "tests/visual-matrix.spec.ts",
 )
 BROWSER_SPECS = tuple('tests/' + name for name in receipt.required_specs())
+
+
+def failed_browser_locations(report):
+    """Return only allowlisted spec locations and result states from a JSON report."""
+    locations = set()
+
+    def visit(suite):
+        for spec in suite.get("specs", []):
+            name = str(spec.get("file", "")).replace("\\", "/").split("/")[-1]
+            line = spec.get("line")
+            if "tests/" + name not in BROWSER_SPECS or type(line) is not int or not 0 < line < 100000:
+                continue
+            for test in spec.get("tests", []):
+                if test.get("status") != "expected":
+                    locations.add((name, line))
+        for child in suite.get("suites", []):
+            visit(child)
+
+    for suite in report.get("suites", []):
+        visit(suite)
+    return sorted(locations)[:100]
 
 
 def surefire_inventory(directory, total):
@@ -159,6 +181,14 @@ def main():
         for count, outcome in re.findall(r"(?m)^\s*(\d+) (passed|failed|skipped) \([^)]+\)", result.stdout):
             print(f"Browser tests {outcome}={count}", flush=True)
         if result.returncode:
+            report_path = env.get("PLAYWRIGHT_JSON_OUTPUT_FILE")
+            if label == "disposable authenticated browser suite" and report_path:
+                try:
+                    report = json.loads(Path(report_path).read_text(encoding="utf-8"))
+                    for name, line in failed_browser_locations(report):
+                        print(f"Failed browser location: tests/{name}:{line}", flush=True)
+                except (OSError, ValueError, TypeError, AttributeError):
+                    print("Browser diagnostic report unavailable.", flush=True)
             for location in sorted(set(re.findall(r"\[chromium\] › (tests/[a-z0-9.-]+\.ts:\d+:\d+)", result.stdout))):
                 if re.search(r"\d+\) \[chromium\] › " + re.escape(location), result.stdout):
                     print("Failed browser test:", location, flush=True)

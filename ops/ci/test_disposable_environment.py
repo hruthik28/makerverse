@@ -9,6 +9,16 @@ spec.loader.exec_module(module)
 
 
 class DisposableEnvironmentTests(unittest.TestCase):
+    def test_browser_diagnostics_only_include_allowlisted_locations(self):
+        report = {"suites": [{"specs": [
+            {"file": "/private/book-calculation.spec.ts", "line": 12,
+             "tests": [{"status": "unexpected", "title": "private"}]},
+            {"file": "/private/secret.ts", "line": 5, "tests": [{"status": "unexpected"}]},
+            {"file": "tests/brick-calculation.spec.ts", "line": 8,
+             "tests": [{"status": "expected"}]},
+        ]}]}
+        self.assertEqual(module.failed_browser_locations(report), [("book-calculation.spec.ts", 12)])
+
     def test_host_flags_and_compose_overrides_are_not_inherited(self):
         host = {"MAKERVERSE_PAPER_INTEGRATION_ENABLED": "true", "spring_profiles_active": "production",
                 "COMPOSE_PROFILES": "other", "COMPOSE_DISABLE_ENV_FILE": "0", "PATH": "example"}
