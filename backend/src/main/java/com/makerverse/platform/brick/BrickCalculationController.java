@@ -127,7 +127,7 @@ public final class BrickCalculationController {
         return owner;
     }
 
-    static BrickDesign parse(CalculationRequest request) {
+    public static BrickDesign parse(CalculationRequest request) {
         if (request == null || request.configuration() == null) throw invalid("CONFIGURATION_REQUIRED", "/configuration");
         Configuration c = request.configuration();
         if (!"BRICK".equals(c.studio())) throw invalid("STUDIO_INVALID", "/configuration/studio");

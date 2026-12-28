@@ -8,6 +8,10 @@ import org.springframework.context.annotation.Profile;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.support.TransactionTemplate;
+import org.springframework.jdbc.datasource.SingleConnectionDataSource;
+import com.makerverse.platform.projects.BookMutationCoordinator;
+import com.makerverse.platform.projects.ProjectArchiveGuard;
+import java.sql.Connection;
 import tools.jackson.databind.ObjectMapper;
 
 import java.security.MessageDigest;
@@ -29,6 +33,7 @@ public class BrickProjectPersistence {
     private final TransactionTemplate transactions;
     private final BrickCatalogueResolver catalogues;
     private final BrickSnapshotCodec codec;
+    private final ObjectMapper mapper;
     private final BrickDesignAnalyzer analyzer = new BrickDesignAnalyzer();
 
     public BrickProjectPersistence(JdbcTemplate jdbc, TransactionTemplate transactions,
@@ -36,7 +41,8 @@ public class BrickProjectPersistence {
         this.jdbc = Objects.requireNonNull(jdbc);
         this.transactions = Objects.requireNonNull(transactions);
         this.catalogues = Objects.requireNonNull(catalogues);
-        this.codec = new BrickSnapshotCodec(Objects.requireNonNull(mapper));
+        this.mapper = Objects.requireNonNull(mapper);
+        this.codec = new BrickSnapshotCodec(mapper);
     }
 
     public SavedBrickRevision create(UUID ownerId, BrickDesign design, int catalogueVersion) {
@@ -68,6 +74,7 @@ public class BrickProjectPersistence {
                     """, rs -> rs.next() ? rs.getLong(1) : null, projectId, ownerId);
             if (currentVersion == null) throw new BrickProjectNotFoundException();
             if (currentVersion != expectedVersion) throw new BrickRevisionConflictException(expectedVersion, currentVersion);
+            ProjectArchiveGuard.requireActive(jdbc, projectId);
             long nextVersion = Math.addExact(currentVersion, 1);
             insertRevision(projectId, ownerId, revisionId, nextVersion, design, release);
             int advanced = jdbc.update("""
@@ -78,6 +85,33 @@ public class BrickProjectPersistence {
             enforceRetentionCap(projectId);
             return readOwned(ownerId, projectId, nextVersion);
         });
+    }
+
+    /** Same canonical write, on the mutation coordinator's fenced transaction. */
+    public BookMutationCoordinator.Result writeSave(Connection connection, UUID ownerId, UUID projectId,
+            long expectedVersion, BrickDesign design, int catalogueVersion) {
+        var local = new BrickProjectPersistence(new JdbcTemplate(new SingleConnectionDataSource(connection, true)),
+                transactions, catalogues, mapper);
+        BrickCatalogueRelease release = catalogues.resolve(BrickCatalogueRelease.T10_CANDIDATE_1, catalogueVersion);
+        analyzer.assess(design, release);
+        Long current = local.jdbc.query("""
+                SELECT current_version FROM project
+                 WHERE id=? AND owner_user_id=? AND studio_type='BRICK' FOR UPDATE
+                """, rs -> rs.next() ? rs.getLong(1) : null, projectId, ownerId);
+        if (current == null) throw new BrickProjectNotFoundException();
+        if (current != expectedVersion) throw new BrickRevisionConflictException(expectedVersion, current);
+        ProjectArchiveGuard.requireActive(local.jdbc, projectId);
+        long next = Math.addExact(current, 1);
+        UUID revision = UUID.randomUUID();
+        local.insertRevision(projectId, ownerId, revision, next, design, release);
+        int changed = local.jdbc.update("""
+                UPDATE project SET current_version=?,updated_at=CURRENT_TIMESTAMP
+                 WHERE id=? AND owner_user_id=? AND studio_type='BRICK' AND current_version=?
+                """, next, projectId, ownerId, expectedVersion);
+        if (changed != 1) throw new BrickRevisionConflictException(expectedVersion, current);
+        local.enforceRetentionCap(projectId);
+        var saved = local.readOwned(ownerId, projectId, next);
+        return new BookMutationCoordinator.Result(projectId, saved.revisionId(), next);
     }
 
     public SavedBrickRevision reopen(UUID ownerId, UUID projectId, long version) {

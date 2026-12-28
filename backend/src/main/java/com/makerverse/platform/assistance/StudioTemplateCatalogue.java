@@ -31,6 +31,11 @@ public final class StudioTemplateCatalogue {
         return TEMPLATES.stream().filter(t -> t.studio() == studio).toList();
     }
 
+    public static Template require(Studio studio, String id, int version) {
+        return browse(studio).stream().filter(t -> t.id().equals(id) && t.version() == version)
+                .findFirst().orElseThrow(() -> new IllegalArgumentException("Unknown template version"));
+    }
+
     /** Matches named choices only. No project data is read or changed. */
     public static Suggestion suggest(Studio studio, String query) {
         if (query == null || query.length() > 120) throw new IllegalArgumentException("Invalid query");

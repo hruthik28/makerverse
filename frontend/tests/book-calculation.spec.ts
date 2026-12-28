@@ -224,5 +224,13 @@ test('Book demonstrations save, reopen, recalculate and export both bindings', a
     await expect(page.getByRole('heading', { name: 'Calculation results' })).toBeVisible();
     await page.getByRole('button', { name: 'Save new revision' }).click();
     await expect(page.getByRole('status').filter({ hasText: 'revision 2' })).toBeVisible();
+    await page.getByLabel('Revision number').fill('1');
+    await page.getByRole('button', { name: 'Reopen Book' }).click();
+    await expect(page.getByRole('button', { name: 'Restore as new revision' })).toBeVisible();
+    page.once('dialog', dialog => void dialog.accept());
+    await page.getByRole('button', { name: 'Restore as new revision' }).click();
+    await expect(page.getByLabel('Revision number')).toHaveValue('3');
+    await page.getByRole('button', { name: 'Reopen Book' }).click();
+    await expect(page.getByText(`Project ${id} · revision 3`)).toBeVisible();
   }
 });

@@ -531,6 +531,14 @@ test('authenticated Brick calculation derives, explicitly saves and reopens an o
 
   try {
     const ownerPage = listingOwnerPage!;
+    await page.getByLabel('Brick revision number').fill('1');
+    await page.getByRole('button', { name: 'Reopen saved revision' }).click();
+    await expect(page.getByRole('button', { name: 'Restore as new revision' })).toBeVisible();
+    page.once('dialog', dialog => void dialog.accept());
+    await page.getByRole('button', { name: 'Restore as new revision' }).click();
+    await expect(page.getByLabel('Brick revision number')).toHaveValue('3');
+    await page.getByRole('button', { name: 'Reopen saved revision' }).click();
+    await expect(page.getByText('Opened revision 3 using T10-GENERIC-CANDIDATE-1.', { exact: true })).toBeVisible();
     const csrf = await ownerPage.evaluate(async () => (await (await fetch('/api/v1/auth/csrf', { credentials: 'same-origin' })).json() as { csrfToken: string }).csrfToken);
     const logoutResponse = await ownerPage.evaluate(async (token) => fetch('/api/v1/auth/logout', {
       method: 'POST', credentials: 'same-origin', headers: { 'X-CSRF-TOKEN': token },

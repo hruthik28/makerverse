@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AuthApiError } from '../api/authClient';
+import ArchiveProjectButton from './ArchiveProjectButton';
 import { getProjectDetail, renameProject, type ProjectDetail, type ProjectStudio } from '../api/projectListingClient';
 
 const studioLabels: Record<ProjectStudio, string> = {
@@ -123,6 +124,7 @@ export default function ProjectDetailPanel({ projectId }: { projectId: string })
       {!editingName && renameError?.status === 401 && <div role="alert"><p>Your session expired. Sign in again.</p><a href="#/auth">Sign in</a></div>}
       {detail.studio === 'BRICK' && <a className="button button--secondary brick-history-link"
         href={`#/brick/projects/${projectId}/revisions?mode=live`}>View Brick revision history</a>}
+      {__MAKERVERSE_V1_STUDIOS_UI_ENABLED__ && <ArchiveProjectButton projectId={projectId} metadataVersion={detail.metadataVersion} />}
     </>}
   </section>;
 }

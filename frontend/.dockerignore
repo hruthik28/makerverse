@@ -20,8 +20,11 @@
 !src/projects/savedProjectSelection.ts
 !src/projects/ProjectDetailPanel.tsx
 !src/projects/ProjectListingPanel.tsx
+!src/projects/RestoreRevisionButton.tsx
+!src/projects/ArchiveProjectButton.tsx
 !src/studios/book/book-calculation.css
 !src/studios/book/BookCalculationPage.tsx
+!src/studios/paper/PaperStudio.tsx
 !src/studios/brick/brick-calculation.css
 !src/studios/brick/BrickCalculationPage.tsx
 !src/studios/brick/BrickPreview.tsx

@@ -24,6 +24,9 @@ public final class PersistentAcceptanceValidator {
               ('brick_catalogue_release', 'SELECT'),
               ('brick_configuration', 'SELECT,INSERT'),
               ('book_configuration', 'SELECT,INSERT'),
+              ('template_application_receipt', 'SELECT,INSERT'),
+              ('studio_restore_receipt', 'SELECT,INSERT'),
+              ('project_archive_receipt', 'SELECT,INSERT'),
               ('paper_stock_profile', 'SELECT'), ('paper_sheet_profile', 'SELECT'),
               ('project_operation_receipt', 'SELECT,INSERT'),
               ('idempotency_record', 'SELECT,INSERT,DELETE'),
@@ -105,7 +108,8 @@ public final class PersistentAcceptanceValidator {
                         required(environment, "makerverse.email.public-origin"))
                 || environment.getProperty("makerverse.migrations.run", Boolean.class, false)
                 || environment.getProperty("spring.flyway.enabled", Boolean.class, false)
-                || environment.getProperty("makerverse.paper.integration.enabled", Boolean.class, false)) {
+                || environment.getProperty("makerverse.paper.integration.enabled", Boolean.class, false)
+                    != environment.getProperty("makerverse.v1.studios.enabled", Boolean.class, false)) {
             throw invalid("runtime configuration");
         }
         for (String feature : new String[] {"makerverse.book.calculation.enabled",

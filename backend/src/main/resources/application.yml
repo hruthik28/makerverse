@@ -76,6 +76,9 @@ makerverse:
   paper:
     integration:
       enabled: ${MAKERVERSE_PAPER_INTEGRATION_ENABLED:false}
+  v1:
+    studios:
+      enabled: ${MAKERVERSE_V1_STUDIOS_ENABLED:false}
     database-clock:
       fence-wait: 10s
 logging:

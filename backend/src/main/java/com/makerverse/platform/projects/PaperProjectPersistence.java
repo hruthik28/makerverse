@@ -423,7 +423,30 @@ public final class PaperProjectPersistence {
         }
     }
 
-    /** Internal owner-scoped lookup of one retained immutable revision; not an HTTP capability. */
+    /** Resolve a retained version within the authenticated owner's Paper project. */
+    Optional<SavedRevision> getRevisionVersion(UUID ownerId, UUID projectId, long version) {
+        if (version < 1) return Optional.empty();
+        UUID revisionId;
+        try (var connection = dataSource.getConnection();
+             var query = connection.prepareStatement("""
+                     SELECT r.id FROM project p JOIN project_revision r
+                       ON r.project_id=p.id AND r.owner_user_id=p.owner_user_id
+                      WHERE p.owner_user_id=? AND p.id=? AND p.studio_type='PAPER' AND r.version=?
+                     """)) {
+            query.setObject(1, ownerId);
+            query.setObject(2, projectId);
+            query.setLong(3, version);
+            try (var row = query.executeQuery()) {
+                if (!row.next()) return Optional.empty();
+                revisionId = row.getObject(1, UUID.class);
+            }
+        } catch (SQLException error) {
+            throw new PersistenceUnavailableException(error);
+        }
+        return getRevision(ownerId, projectId, revisionId);
+    }
+
+    /** Owner-scoped lookup of one retained immutable revision. */
     Optional<SavedRevision> getRevision(UUID ownerId, UUID projectId, UUID revisionId) {
         Objects.requireNonNull(ownerId);
         Objects.requireNonNull(projectId);
@@ -472,23 +495,57 @@ public final class PaperProjectPersistence {
     /** Internal owner-scoped SAVE. No HTTP controller is registered for this method. */
     public SavedRevision save(UUID ownerId, UUID projectId, JsonNode request, String mutationNotAfter,
                               UUID lineageId, UUID authorityEpoch) {
+        return saveWithSelection(ownerId, projectId, request, mutationNotAfter, lineageId, authorityEpoch, null);
+    }
+
+    public SavedRevision saveWithSelection(UUID ownerId, UUID projectId, JsonNode request, String mutationNotAfter,
+            UUID lineageId, UUID authorityEpoch,
+            com.makerverse.platform.assistance.TemplateApplicationAudit.Selection selection) {
+        return saveWithContext(ownerId, projectId, request, mutationNotAfter, lineageId, authorityEpoch, selection, null);
+    }
+
+    public SavedRevision restore(UUID ownerId, UUID projectId, JsonNode request, String mutationNotAfter,
+            UUID lineageId, UUID authorityEpoch, long sourceVersion) {
+        return saveWithContext(ownerId, projectId, request, mutationNotAfter, lineageId, authorityEpoch, null, sourceVersion);
+    }
+
+    private SavedRevision saveWithContext(UUID ownerId, UUID projectId, JsonNode request, String mutationNotAfter,
+            UUID lineageId, UUID authorityEpoch,
+            com.makerverse.platform.assistance.TemplateApplicationAudit.Selection selection, Long restoreSource) {
         Objects.requireNonNull(ownerId); Objects.requireNonNull(projectId); Objects.requireNonNull(request);
         Instant deadline = parseDeadline(mutationNotAfter);
         SaveInput input = validateSave(request);
         String route = "PUT /projects/" + projectId + "/configuration";
         byte[] digest = saveRequestHash(request, mutationNotAfter, route);
+        if (selection != null || restoreSource != null) {
+            try {
+                var hash = MessageDigest.getInstance("SHA-256");
+                hash.update(digest);
+                if (selection != null) {
+                    hash.update(selection.studio().getBytes(StandardCharsets.UTF_8));
+                    hash.update((byte) 0);
+                    hash.update(selection.templateId().getBytes(StandardCharsets.UTF_8));
+                    hash.update(java.nio.ByteBuffer.allocate(4).putInt(selection.templateVersion()).array());
+                } else {
+                    hash.update("RESTORE".getBytes(StandardCharsets.UTF_8));
+                    hash.update(java.nio.ByteBuffer.allocate(8).putLong(restoreSource).array());
+                }
+                digest = hash.digest();
+            } catch (NoSuchAlgorithmException impossible) { throw new IllegalStateException(impossible); }
+        }
+        final byte[] requestDigest = digest;
         return clock.withFencedSession(lineageId, authorityEpoch, session -> {
             SavePreflight preflight = session.transaction((c, boundary) -> {
                 SaveHead head = lockSaveHead(c, ownerId, projectId);
                 if (head == null) return null;
                 SavedReceipt receipt=findSaveReceipt(c,ownerId,projectId,route,input.requestId);
                 if(receipt!=null&&receipt.expiresAt.isAfter(boundary)){
-                    if(!MessageDigest.isEqual(receipt.hash,digest))throw new IdempotencyKeyReusedException();
+                    if(!MessageDigest.isEqual(receipt.hash,requestDigest))throw new IdempotencyKeyReusedException();
                     SavedRevision saved=readSavedRevision(c,ownerId,projectId,receipt.revisionId,receipt.version,true,receipt.expiresAt);
                     return new SavePreflight(null,saved);
                 }
                 if(head.version!=input.expectedVersion)throw new ExpectedVersionConflictException(input.expectedVersion, head);
-                MutationRecoveryStore.Intent intent=recovery.reserveSave(c,ownerId,input.requestId,projectId,digest,deadline,route,boundary);
+                MutationRecoveryStore.Intent intent=recovery.reserveSave(c,ownerId,input.requestId,projectId,requestDigest,deadline,route,boundary);
                 return new SavePreflight(intent,null);
             });
             if (preflight == null) throw new ProjectNotFoundException();
@@ -509,7 +566,7 @@ public final class PaperProjectPersistence {
                 session.transaction((c, boundary) -> { recovery.closePrepared(c, intent, boundary); return null; });
                 throw new MutationWindowClosedException();
             }
-            session.transaction((c, boundary) -> { recovery.beginFirstAttempt(c, intent, digest, boundary); return null; });
+            session.transaction((c, boundary) -> { recovery.beginFirstAttempt(c, intent, requestDigest, boundary); return null; });
             UUID revisionId = UUID.randomUUID();
             UUID receiptId = UUID.randomUUID();
             try {
@@ -517,6 +574,7 @@ public final class PaperProjectPersistence {
                     SaveHead locked = lockSaveHead(c, ownerId, projectId);
                     if (locked == null) throw new ProjectNotFoundException();
                     if (locked.version != input.expectedVersion) throw new ExpectedVersionConflictException(input.expectedVersion, locked);
+                    ProjectArchiveGuard.requireActive(c, projectId);
                     JsonNode snapshots = resolveProfiles(c, input);
                     PaperCanonicalizer.Result canonical = PaperCanonicalizer.canonicalizeWireDraft(
                             input.configuration, DERIVATION_VERSION, snapshots, null);
@@ -530,11 +588,15 @@ public final class PaperProjectPersistence {
                     }
                     try (var receipt = c.prepareStatement("INSERT INTO idempotency_record(id,user_id,route_key,request_id,request_hash,request_encoding_version,resource_id,result_version,result_revision_id,created_at,expires_at) VALUES (?,?,?,?,?,1,?,?,?,?,?)")) {
                         receipt.setObject(1, receiptId); receipt.setObject(2, ownerId); receipt.setString(3, route);
-                        receipt.setObject(4, input.requestId); receipt.setBytes(5, digest); receipt.setObject(6, projectId);
+                        receipt.setObject(4, input.requestId); receipt.setBytes(5, requestDigest); receipt.setObject(6, projectId);
                         receipt.setLong(7, nextVersion); receipt.setObject(8, revisionId);
                         receipt.setTimestamp(9, java.sql.Timestamp.from(boundary)); receipt.setTimestamp(10, java.sql.Timestamp.from(boundary.plusSeconds(86400)));
                         receipt.executeUpdate();
                     }
+                    if (selection != null) com.makerverse.platform.assistance.TemplateApplicationAudit.append(
+                            c, ownerId, input.requestId, projectId, revisionId, nextVersion, selection, boundary);
+                    if (restoreSource != null) com.makerverse.platform.assistance.TemplateApplicationAudit.appendRestore(
+                            c, ownerId, input.requestId, projectId, restoreSource, revisionId, nextVersion, "PAPER", boundary);
                     recovery.markCommitted(c, intent, 1, projectId, revisionId, nextVersion, boundary);
                     // The approved count cap is part of the same atomic SAVE commit. The
                     // database function skips revisions with still-live replay receipts.

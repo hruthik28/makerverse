@@ -38,6 +38,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
         "spring.flyway.enabled=false",
         "spring.profiles.active=makerverse-disposable-e2e",
         "makerverse.paper.integration.enabled=true",
+        "makerverse.book.persistence.enabled=true",
+        "makerverse.brick.persistence.enabled=true",
         "makerverse.security.allowed-origin=https://auth-test.makerverse.invalid",
         "makerverse.security.csrf.active-key-id=integration-v1",
         "makerverse.security.csrf.active-key=${MAKERVERSE_TEST_CSRF_KEY}",
@@ -71,6 +73,91 @@ class PaperProjectHttpPostgresIntegrationTest {
         foreignEmail = "paper-http-foreign-" + UUID.randomUUID() + "@example.invalid";
         insertUser(ownerId, ownerEmail);
         insertUser(foreignOwnerId, foreignEmail);
+    }
+
+    @Test
+    void archiveRetainsRevisionsAndRejectsFurtherWrites() throws Exception {
+        Session owner = login(ownerEmail), foreign = login(foreignEmail);
+        String csrf = authenticatedCsrf(owner), deadline = deadline();
+        var created = mvc.perform(create(owner, UUID.randomUUID(), "Archived project", deadline))
+                .andExpect(status().isCreated()).andReturn();
+        UUID project = UUID.fromString(JsonPath.read(created.getResponse().getContentAsString(), "$.project.projectId"));
+        mvc.perform(save(owner, project, deadline, saveBody(UUID.randomUUID(), 1, "20"), csrf)).andExpect(status().isOk());
+        UUID operation = UUID.randomUUID();
+        String body = "{\"operationId\":\"" + operation + "\",\"expectedMetadataVersion\":2,\"confirmed\":true}";
+        String path = "/api/v1/studio-workflow/projects/" + project + "/archive";
+        for (int i = 0; i < 2; i++) mvc.perform(post(path).cookie(owner.cookie()).header("Origin", ORIGIN)
+                .header("X-CSRF-TOKEN", csrf).header("Mutation-Not-After", deadline)
+                .contentType(MediaType.APPLICATION_JSON).content(body)).andExpect(status().isOk());
+        mvc.perform(post(path).cookie(foreign.cookie()).header("Origin", ORIGIN)
+                .header("X-CSRF-TOKEN", authenticatedCsrf(foreign)).header("Mutation-Not-After", deadline)
+                .contentType(MediaType.APPLICATION_JSON).content(body)).andExpect(status().isNotFound());
+        mvc.perform(save(owner, project, deadline, saveBody(UUID.randomUUID(), 2, "21"), csrf))
+                .andExpect(status().isConflict()).andExpect(jsonPath("$.code").value("PROJECT_ARCHIVED"));
+        mvc.perform(get("/api/v1/paper/projects/" + project + "/revisions/2").cookie(owner.cookie()))
+                .andExpect(status().isOk());
+        assertEquals(2, jdbc.queryForObject("SELECT count(*) FROM project_revision WHERE project_id=?", Integer.class, project));
+        assertEquals(1, jdbc.queryForObject("SELECT count(*) FROM project_archive_receipt WHERE project_id=?", Integer.class, project));
+    }
+
+    @Test
+    void confirmedTemplateAndRestoreAreAtomicIdempotentAndOwnerScoped() throws Exception {
+        Session owner = login(ownerEmail), foreign = login(foreignEmail);
+        String csrf = authenticatedCsrf(owner), deadline = deadline();
+        var created = mvc.perform(create(owner, UUID.randomUUID(), "Workflow project", deadline))
+                .andExpect(status().isCreated()).andReturn();
+        UUID project = UUID.fromString(JsonPath.read(created.getResponse().getContentAsString(), "$.project.projectId"));
+        String config = "{\"studio\":\"PAPER\",\"modelFamily\":\"CUBE\",\"dimensions\":{\"unit\":\"mm\",\"parameters\":{\"edge\":\"20\"}}}";
+        UUID operation = UUID.randomUUID();
+        String apply = "{\"operationId\":\"" + operation + "\",\"projectId\":\"" + project +
+                "\",\"expectedVersion\":1,\"templateVersion\":1,\"confirmed\":true,\"configuration\":" + config + "}";
+        String endpoint = "/api/v1/studio-templates/PAPER/paper-cube/applications";
+        mvc.perform(post(endpoint).cookie(owner.cookie()).header("Origin", ORIGIN).header("X-CSRF-TOKEN", csrf)
+                .header("Mutation-Not-After", deadline).contentType(MediaType.APPLICATION_JSON).content(apply))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.revisionVersion").value(2));
+        mvc.perform(post(endpoint).cookie(owner.cookie()).header("Origin", ORIGIN).header("X-CSRF-TOKEN", csrf)
+                .header("Mutation-Not-After", deadline).contentType(MediaType.APPLICATION_JSON).content(apply))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.revisionVersion").value(2));
+        mvc.perform(get("/api/v1/studio-template-applications/" + operation).cookie(foreign.cookie()))
+                .andExpect(status().isNotFound());
+        assertEquals(1, jdbc.queryForObject("SELECT count(*) FROM template_application_receipt WHERE owner_user_id=? AND operation_id=?",
+                Integer.class, ownerId, operation));
+        UUID restore = UUID.randomUUID();
+        String restoreBody = "{\"operationId\":\"" + restore + "\",\"expectedVersion\":2,\"sourceVersion\":2,\"confirmed\":true}";
+        String restorePath = "/api/v1/studio-workflow/PAPER/projects/" + project + "/restore";
+        for (int i = 0; i < 2; i++) {
+            mvc.perform(post(restorePath).cookie(owner.cookie()).header("Origin", ORIGIN).header("X-CSRF-TOKEN", csrf)
+                    .header("Mutation-Not-After", deadline).contentType(MediaType.APPLICATION_JSON).content(restoreBody))
+                    .andExpect(status().isOk()).andExpect(jsonPath("$.version").value(3));
+        }
+        mvc.perform(post(restorePath).cookie(foreign.cookie()).header("Origin", ORIGIN)
+                .header("X-CSRF-TOKEN", authenticatedCsrf(foreign)).header("Mutation-Not-After", deadline)
+                .contentType(MediaType.APPLICATION_JSON).content(restoreBody)).andExpect(status().isNotFound());
+        assertEquals(1, jdbc.queryForObject("SELECT count(*) FROM studio_restore_receipt WHERE owner_user_id=? AND operation_id=?",
+                Integer.class, ownerId, restore));
+        assertEquals(3, jdbc.queryForObject("SELECT count(*) FROM project_revision WHERE project_id=?", Integer.class, project));
+    }
+
+    @Test
+    void savedPaperRevisionExportsOnlyForItsOwner() throws Exception {
+        Session owner = login(ownerEmail);
+        Session foreign = login(foreignEmail);
+        String csrf = authenticatedCsrf(owner);
+        var created = mvc.perform(create(owner, UUID.randomUUID(), "Export project", deadline()))
+                .andExpect(status().isCreated()).andReturn();
+        UUID project = UUID.fromString(JsonPath.read(created.getResponse().getContentAsString(), "$.project.projectId"));
+        String body = saveBody(UUID.randomUUID(), 1, "20.0").replace("\"edge\":\"20.0\"}}}",
+                "\"edge\":\"20.0\"}},\"sheet\":{\"source\":\"CUSTOM\",\"unit\":\"mm\",\"width\":\"297\",\"height\":\"420\",\"orientation\":\"PORTRAIT\",\"margins\":{\"unit\":\"mm\",\"top\":\"10\",\"right\":\"10\",\"bottom\":\"10\",\"left\":\"10\"}},\"copies\":1}");
+        mvc.perform(save(owner, project, deadline(), body, csrf))
+                .andExpect(status().isOk());
+        String path = "/api/v1/paper/projects/" + project + "/revisions/2";
+        mvc.perform(get(path).cookie(owner.cookie())).andExpect(status().isOk())
+                .andExpect(jsonPath("$.version").value(2));
+        mvc.perform(get(path).cookie(foreign.cookie())).andExpect(status().isNotFound());
+        mvc.perform(get(path + "/export").param("format", "PDF").cookie(owner.cookie()))
+                .andExpect(status().isOk()).andExpect(header().string("Content-Type", "application/pdf"));
+        mvc.perform(get(path + "/export").param("format", "SVG").cookie(foreign.cookie()))
+                .andExpect(status().isNotFound());
     }
 
     @Test

@@ -6,6 +6,7 @@ import { calculateBrick, createSavedBrickConfiguration, exportSavedBrickRevision
 import type { BrickCalculation, BrickCalculationInput, BrickCatalogue, BrickPlacementInput, BrickSavedConfiguration } from '../../api/brickClient';
 import { BrickPreview } from './BrickPreview';
 import { savedProjectSelection } from '../../projects/savedProjectSelection';
+import RestoreRevisionButton from '../../projects/RestoreRevisionButton';
 import './brick-calculation.css';
 
 type PlacementDraft = Omit<BrickPlacementInput, 'placementId' | 'x' | 'y' | 'z'> & {
@@ -31,7 +32,7 @@ const demoCoordinates: Record<string, Array<[number, number, number, string]>> =
 };
 
 export default function BrickCalculationPage() {
-  const selection = __MAKERVERSE_PERSISTENT_ACCEPTANCE_UI__ ? savedProjectSelection(window.location.hash) : null;
+  const selection = (__MAKERVERSE_PERSISTENT_ACCEPTANCE_UI__ || __MAKERVERSE_V1_STUDIOS_UI_ENABLED__) ? savedProjectSelection(window.location.hash) : null;
   const [user, setUser] = useState<AuthUser | null>(null);
   const [sessionState, setSessionState] = useState<'checking' | 'signed-out' | 'ready' | 'unavailable'>('checking');
   const [placements, setPlacements] = useState<PlacementDraft[]>([newPlacement()]);
@@ -50,6 +51,7 @@ export default function BrickCalculationPage() {
   const [catalogueQuery, setCatalogueQuery] = useState('');
   const [savedRevisionId, setSavedRevisionId] = useState('');
   const [historical, setHistorical] = useState(false);
+  const [historicalVersion, setHistoricalVersion] = useState<number | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -159,6 +161,7 @@ export default function BrickCalculationPage() {
   }
 
   function applySaved(saved: BrickSavedConfiguration) {
+    setHistoricalVersion(saved.current ? null : saved.revisionVersion);
     setSavedProjectId(saved.projectId); setSavedVersion(saved.currentVersion);
     setSavedRevisionId(saved.revisionId); setHistorical(!saved.current);
     setReopenProjectId(saved.projectId); setReopenVersion(String(saved.revisionVersion));
@@ -278,6 +281,11 @@ export default function BrickCalculationPage() {
           <h2 id="brick-save-title">Save or reopen a Brick revision</h2>
           <p>Saving is explicit. Revisions retain their exact immutable synthetic catalogue release.</p>
           {historical && <p>Historical revision is read only for saving. Load a demo to start a new project.</p>}
+          {historical && historicalVersion !== null && savedProjectId && savedVersion !== null && __MAKERVERSE_V1_STUDIOS_UI_ENABLED__ &&
+            <RestoreRevisionButton studio="BRICK" projectId={savedProjectId} sourceVersion={historicalVersion}
+              currentVersion={savedVersion} onRestored={next => {
+                window.location.hash = `#/brick-calculation?projectId=${savedProjectId}&revision=${next}`; window.location.reload();
+              }} />}
           <button className="brick-calc-button" type="button" disabled={busy || !result || historical} onClick={() => void saveDesign()}>
             {busy ? 'Saving…' : savedVersion === null ? 'Save as Brick project' : `Save new revision (current ${savedVersion})`}
           </button>

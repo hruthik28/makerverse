@@ -11,9 +11,9 @@ import javax.sql.DataSource;
 import java.time.Duration;
 import java.util.UUID;
 
-/** Paper persistence wiring exists only for the explicit disposable HTTP integration. */
+/** Paper wiring requires the separately enabled V1 studio configuration. */
 @Configuration(proxyBeanMethods = false)
-@Profile("makerverse-disposable-e2e")
+@Profile({"makerverse-disposable-e2e", "persistent-acceptance", "production-studios"})
 @ConditionalOnProperty(name = "makerverse.paper.integration.enabled", havingValue = "true")
 public class PaperProjectIntegrationConfiguration {
     @Bean

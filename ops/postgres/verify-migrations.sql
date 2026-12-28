@@ -3,7 +3,7 @@
 BEGIN TRANSACTION READ ONLY;
 DO $$
 BEGIN
-    IF (SELECT count(*) FROM public.flyway_schema_history) <> 20 THEN
+    IF (SELECT count(*) FROM public.flyway_schema_history) <> 21 THEN
         RAISE EXCEPTION 'Unexpected Flyway history row count';
     END IF;
 
@@ -43,6 +43,7 @@ BEGIN
         ('guard_mutation_recovery_attempt'),
         ('guard_paper_save_idempotency_record'),
         ('guard_paper_profile_immutable'),
+        ('guard_archived_project_write'),
         ('reject_brick_catalogue_release_mutation'),
         ('enforce_brick_revision_snapshot'),
         ('enforce_book_revision_snapshot')

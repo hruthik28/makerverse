@@ -858,3 +858,17 @@ The [release ledger](evidence/release-ledger-cdef0e1/README.md) records the exac
 ## Owner AI governance v2
 
 The [owner governance decision](governance/OWNER_AI_GOVERNANCE_V2.md) introduces versioned shared-scope applicability and a single-owner release trust mode. Original historical evidence remains intact. Paper provenance and activation, target evidence and operational release authorization remain unresolved. Production remains NO_GO.
+
+## V1 product implementation (PR #54)
+
+The product branch adds authenticated Paper preview, save, reopen and export,
+confirmed versioned template application, and owner-scoped revision restoration
+and project archiving with durable receipts. Archiving retains revisions and
+audit records. Book and Brick continue to use their canonical save protocols.
+The V1 studio configuration remains opt-in for production. No production
+activation or historical Paper custody is implied.
+
+The disposable PostgreSQL regression passed 339 backend tests with no skips,
+34 Playwright tests, migration and backup/restore verification. Frontend unit
+tests and the production build also passed. Hosted checks must verify the final
+product commit. Production remains NO_GO.

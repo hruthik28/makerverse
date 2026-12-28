@@ -32,6 +32,7 @@ public final class ProjectShellCreationController {
     private final PersistentRateLimiter limits;
     private final ClientAddressResolver addresses;
     private final boolean productionStudios;
+    private final boolean v1Studios;
 
     public ProjectShellCreationController(ProjectShellPersistence persistence, PersistentRateLimiter limits,
                                          ClientAddressResolver addresses, Environment environment) {
@@ -39,6 +40,7 @@ public final class ProjectShellCreationController {
         this.limits = limits;
         this.addresses = addresses;
         this.productionStudios = environment.matchesProfiles("production-studios");
+        this.v1Studios = environment.getProperty("makerverse.v1.studios.enabled", Boolean.class, false);
     }
 
     @PostMapping("/api/v1/project-shells")
@@ -69,7 +71,7 @@ public final class ProjectShellCreationController {
 
         JsonNode studio = body.get("studio");
         if (studio == null || !studio.isTextual() || !STUDIOS.contains(studio.textValue())
-                || (productionStudios && "PAPER".equals(studio.textValue())))
+                || (productionStudios && !v1Studios && "PAPER".equals(studio.textValue())))
             throw invalid("/studio", "STUDIO_UNSUPPORTED");
 
         JsonNode rawName = body.get("name");

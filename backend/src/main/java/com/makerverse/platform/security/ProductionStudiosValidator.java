@@ -21,6 +21,7 @@ public final class ProductionStudiosValidator {
         String user = required(environment, "spring.datasource.username");
         required(environment, "spring.datasource.password");
         var profiles = Set.copyOf(Arrays.asList(environment.getActiveProfiles()));
+        boolean v1Studios = environment.getProperty("makerverse.v1.studios.enabled", Boolean.class, false);
         if (!(profiles.equals(Set.of("production", "production-studios"))
                 || profiles.equals(Set.of("production", "production-studios", "forward-recovery")))
                 || !validEndpoint(url, host, port, database) || !validRole(role) || !role.equals(user)
@@ -29,7 +30,7 @@ public final class ProductionStudiosValidator {
                         required(environment, "makerverse.email.public-origin"))
                 || environment.getProperty("makerverse.migrations.run", Boolean.class, false)
                 || environment.getProperty("spring.flyway.enabled", Boolean.class, false)
-                || environment.getProperty("makerverse.paper.integration.enabled", Boolean.class, false)) {
+                || environment.getProperty("makerverse.paper.integration.enabled", Boolean.class, false) != v1Studios) {
             throw invalid("runtime configuration");
         }
         for (String feature : new String[] {"makerverse.book.calculation.enabled",

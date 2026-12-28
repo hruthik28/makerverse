@@ -91,6 +91,7 @@ public class ProjectMetadataPersistence {
             if (current.metadataVersion() != expectedMetadataVersion) {
                 throw new MetadataConflictException(expectedMetadataVersion, current.metadataVersion());
             }
+            ProjectArchiveGuard.requireActive(jdbc, projectId);
             int changed = jdbc.update("""
                     UPDATE project SET name=?,metadata_version=metadata_version+1,updated_at=CURRENT_TIMESTAMP
                      WHERE id=? AND owner_user_id=? AND metadata_version=?

@@ -1,6 +1,7 @@
 import { expect } from '@playwright/test';
 import { test } from './auth-pacing';
 import type { APIRequestContext } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
 
 async function tokenFor(request: APIRequestContext, email: string) {
   const deadline = Date.now() + 30_000;
@@ -43,4 +44,73 @@ test('authenticated template suggestions require confirmation and do not mutate 
   await page.getByLabel('Studio').selectOption('BOOK');
   await page.getByRole('button', { name: 'Suggest' }).click();
   await expect(page.getByRole('status')).toContainText('No supported match');
+});
+
+test('Paper saves, reopens and exports a real connected net', async ({ page, request }) => {
+  test.setTimeout(180_000);
+  await page.goto('/#/auth');
+  await page.getByRole('button', { name: 'Create an account' }).click();
+  const email = `paper-studio-${crypto.randomUUID()}@example.invalid`;
+  await page.getByLabel('Email address').fill(email);
+  await page.getByLabel('Password').fill('Makerverse-Paper-Studio-E2E-20261228!');
+  await page.getByRole('button', { name: 'Create account' }).click();
+  await expect(page.getByRole('status')).toContainText('If this address can be registered');
+  await page.goto('/#/verify-email?token=' + encodeURIComponent(await tokenFor(request, email)));
+  await page.getByRole('button', { name: 'Verify email' }).click();
+  await expect(page.getByRole('heading', { name: 'Your account' })).toBeVisible();
+  await page.goto('/#/paper-studio');
+  await page.getByLabel('Shape').selectOption('TRIANGULAR_PRISM');
+  await expect(page.getByRole('img', { name: 'Calculated Paper net' })).toBeVisible();
+  await expect(page.getByText('Layout fits.')).toBeVisible();
+  await page.getByRole('button', { name: 'Save revision' }).click();
+  await expect(page.getByRole('status')).toContainText('Revision saved.');
+  const projectId = await page.getByText(/^Project [0-9a-f-]+, revision 2$/).textContent();
+  const id = projectId?.match(/Project ([0-9a-f-]+)/)?.[1];
+  expect(id).toBeTruthy();
+  await page.reload();
+  await page.getByLabel('Project ID').fill(id!);
+  await page.getByLabel('Revision', { exact: true }).fill('2');
+  await page.getByRole('button', { name: 'Reopen revision' }).click();
+  await expect(page.getByRole('status')).toContainText('Revision reopened');
+  await expect(page.getByLabel('Shape')).toHaveValue('TRIANGULAR_PRISM');
+  for (const [label, signature] of [['Download PDF', '%PDF'], ['Download SVG ZIP', 'PK']] as const) {
+    const downloadPromise = page.waitForEvent('download');
+    await page.getByRole('button', { name: label }).click();
+    const download = await downloadPromise;
+    const path = await download.path();
+    expect(path).toBeTruthy();
+    expect((await readFile(path!)).subarray(0, signature.length).toString()).toBe(signature);
+  }
+  await page.goto('/#/studio-templates');
+  await page.getByLabel('Template name').fill('cube');
+  await page.getByRole('button', { name: 'Suggest' }).click();
+  await page.getByRole('button', { name: 'Cube (version 1)' }).click();
+  await page.getByLabel('Project ID').fill(id!);
+  await page.getByLabel('Current revision').fill('2');
+  await page.getByRole('button', { name: 'Load project configuration' }).click();
+  await expect(page.getByLabel('Proposed configuration')).toBeVisible();
+  await page.getByLabel('Confirm this change creates a new revision').check();
+  await page.getByRole('button', { name: 'Apply confirmed template' }).click();
+  await expect(page.getByRole('status')).toContainText('Template applied as revision 3');
+  await page.reload();
+  await page.goto('/#/paper-studio');
+  await page.getByLabel('Project ID').fill(id!);
+  await page.getByLabel('Revision', { exact: true }).fill('3');
+  await page.getByRole('button', { name: 'Reopen revision' }).click();
+  await expect(page.getByRole('status')).toContainText('Revision reopened');
+  await expect(page.getByLabel('Shape')).toHaveValue('CUBE');
+  await page.getByLabel('Revision', { exact: true }).fill('2');
+  await page.getByRole('button', { name: 'Reopen revision' }).click();
+  await expect(page.getByLabel('Shape')).toHaveValue('TRIANGULAR_PRISM');
+  page.once('dialog', dialog => void dialog.accept());
+  await page.getByRole('button', { name: 'Restore as new revision' }).click();
+  await expect(page.getByText('Revision restored. Reopen the new revision.')).toBeVisible();
+  await page.getByRole('button', { name: 'Reopen revision' }).click();
+  await expect(page.getByText(`Project ${id}, revision 4`)).toBeVisible();
+  await page.goto(`/#/projects/${id}?mode=live`);
+  await expect(page.getByRole('heading', { name: 'Paper project' })).toBeVisible();
+  page.once('dialog', dialog => void dialog.accept());
+  await page.getByRole('button', { name: 'Archive project' }).click();
+  await expect(page).toHaveURL(/#\/projects\?mode=live$/);
+  expect((await page.request.get(`/api/v1/projects/${id}`)).status()).toBe(404);
 });

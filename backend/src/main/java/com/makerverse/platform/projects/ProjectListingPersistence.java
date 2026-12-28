@@ -33,6 +33,7 @@ public class ProjectListingPersistence {
              LEFT JOIN public.project_revision r ON r.project_id=p.id AND r.owner_user_id=p.owner_user_id
                        AND r.version=p.current_version
                  WHERE p.owner_user_id=?
+                   AND NOT EXISTS (SELECT 1 FROM public.project_archive_receipt a WHERE a.project_id=p.id)
                    AND (p.current_version=0 OR r.id IS NOT NULL)
                 """);
         java.util.ArrayList<Object> args = new java.util.ArrayList<>();
@@ -59,6 +60,7 @@ public class ProjectListingPersistence {
                   LEFT JOIN public.project_revision r ON r.project_id=p.id
                        AND r.owner_user_id=p.owner_user_id AND r.version=p.current_version
                  WHERE p.id=? AND p.owner_user_id=?
+                   AND NOT EXISTS (SELECT 1 FROM public.project_archive_receipt a WHERE a.project_id=p.id)
                    AND (p.current_version=0 OR r.id IS NOT NULL)
                 """, (rs, row) -> new ProjectDetail(rs.getObject("id", UUID.class), rs.getString("studio_type"),
                 rs.getString("name"), rs.getTimestamp("created_at").toInstant(),
