@@ -47,6 +47,14 @@ public final class PaperSvgZipExport {
     public static Export generate(UUID projectId, int revisionVersion,
                                   PaperDesignDerivation.Assessment assessment,
                                   PaperSheetLayout.Sheet sheet) {
+        return generate(projectId, revisionVersion, assessment, sheet, 1);
+    }
+
+    /** Export one validated net per sheet, matching the material estimate. */
+    public static Export generate(UUID projectId, int revisionVersion,
+                                  PaperDesignDerivation.Assessment assessment,
+                                  PaperSheetLayout.Sheet sheet, int copies) {
+        if (copies < 1 || copies > 100) throw new IllegalArgumentException("Copies must be 1–100");
         Objects.requireNonNull(projectId, "projectId");
         Objects.requireNonNull(assessment, "assessment");
         Objects.requireNonNull(sheet, "sheet");
@@ -71,11 +79,13 @@ public final class PaperSvgZipExport {
                 ? sheet.widthMm() : sheet.heightMm();
         String project = projectId.toString().toLowerCase(Locale.ROOT);
         String filename = "makerverse-paper-" + project + "-r" + revisionVersion + ".zip";
-        String svgFilename = "makerverse-paper-" + project + "-r" + revisionVersion + "-sheet-001.svg";
         String svg = renderSvg(expected.markings(), PaperDesignDerivation.panelLabels(expected.net()),
                 layout.placement(), sheetWidth, sheetHeight);
-        String manifest = manifest(project, revisionVersion, svgFilename, sheetWidth, sheetHeight);
-        return new Export(filename, archive(svgFilename, svg, manifest));
+        List<String> filenames = java.util.stream.IntStream.rangeClosed(1, copies)
+                .mapToObj(i -> "makerverse-paper-" + project + "-r" + revisionVersion + "-sheet-"
+                        + String.format(Locale.ROOT, "%03d", i) + ".svg").toList();
+        String manifest = manifest(project, revisionVersion, filenames, sheetWidth, sheetHeight);
+        return new Export(filename, archive(filenames, svg, manifest));
     }
 
     private static String renderSvg(PaperNetMarkings.Markings markings, List<PaperDesignDerivation.PanelLabel> labels,
@@ -127,20 +137,23 @@ public final class PaperSvgZipExport {
         return new PaperNetGenerator.Point(x + placement.offsetXmm(), y + placement.offsetYmm());
     }
 
-    private static String manifest(String projectId, int revisionVersion, String svgFilename,
+    private static String manifest(String projectId, int revisionVersion, List<String> filenames,
                                    BigDecimal width, BigDecimal height) {
+        String sheets = java.util.stream.IntStream.range(0, filenames.size()).mapToObj(i ->
+                "{\"index\":" + (i + 1) + ",\"filename\":\"" + filenames.get(i)
+                        + "\",\"width\":\"" + decimal(width) + "\",\"height\":\"" + decimal(height)
+                        + "\",\"unit\":\"mm\"}").collect(java.util.stream.Collectors.joining(","));
         return "{\"formatVersion\":1,\"studio\":\"PAPER\",\"projectId\":\"" + projectId
-                + "\",\"revisionVersion\":" + revisionVersion + ",\"unit\":\"mm\",\"sheets\":[{\"index\":1,\"filename\":\""
-                + svgFilename + "\",\"width\":\"" + decimal(width) + "\",\"height\":\"" + decimal(height)
-                + "\",\"unit\":\"mm\"}]}";
+                + "\",\"revisionVersion\":" + revisionVersion + ",\"unit\":\"mm\",\"sheets\":[" + sheets + "]}";
     }
 
-    private static byte[] archive(String svgFilename, String svg, String manifest) {
+    private static byte[] archive(List<String> filenames, String svg, String manifest) {
         try {
             ByteArrayOutputStream bytes = new ByteArrayOutputStream();
             try (ZipOutputStream zip = new ZipOutputStream(bytes, StandardCharsets.UTF_8)) {
                 zip.setLevel(Deflater.BEST_COMPRESSION);
-                put(zip, svgFilename, svg.getBytes(StandardCharsets.UTF_8));
+                byte[] sheet = svg.getBytes(StandardCharsets.UTF_8);
+                for (String filename : filenames) put(zip, filename, sheet);
                 put(zip, "manifest.json", manifest.getBytes(StandardCharsets.UTF_8));
             }
             return bytes.toByteArray();

@@ -293,6 +293,13 @@ export default function BookCalculationPage() {
               onClick={() => void download('SVG')}>Download SVG ZIP</button>
           </div>
           {saved && <p>Project {saved.projectId} · revision {saved.revisionVersion}{!saved.current && ' · historical revision'}</p>}
+          {saved && !saved.current && <section aria-label="Restore historical Book revision">
+            <p>Restore the selected saved values as a new revision. The current and historical revisions are retained.</p>
+            <button type="button" disabled={busy || saveUnknown || !result || JSON.stringify(input) !== savedInputKey}
+              onClick={() => {
+                if (window.confirm(`Restore revision ${saved.revisionVersion} as a new revision?`)) void saveProject();
+              }}>Confirm restore as new revision</button>
+          </section>}
           <div className="book-calc-open">
             <label>Project ID<input value={projectId} onChange={(event) => setProjectId(event.target.value)} /></label>
             <label>Revision number<input type="number" min="1" value={revision} onChange={(event) => setRevision(event.target.value)} /></label>

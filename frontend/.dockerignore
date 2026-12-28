@@ -8,6 +8,7 @@
 !src/vite-env.d.ts
 !src/styles.css
 !src/App.tsx
+!src/assistance/StudioTemplates.tsx
 !src/api/client.ts
 !src/api/authClient.ts
 !src/api/bookClient.ts

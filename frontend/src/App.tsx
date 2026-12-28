@@ -3,6 +3,7 @@ import { getHealth } from './api/client';
 import AuthExperience from './auth/AuthExperience';
 import BookCalculationPage from './studios/book/BookCalculationPage';
 import BrickCalculationPage from './studios/brick/BrickCalculationPage';
+import StudioTemplates from './assistance/StudioTemplates';
 import ProjectListingPanel from './projects/ProjectListingPanel';
 import ProjectDetailPanel from './projects/ProjectDetailPanel';
 import BrickRevisionHistoryPanel from './studios/brick/BrickRevisionHistoryPanel';
@@ -10,7 +11,7 @@ import BrickRevisionViewPanel from './studios/brick/BrickRevisionViewPanel';
 import { isLiveProjectListingRoute, liveBrickRevisionHistoryProjectId, liveBrickRevisionSelection, liveProjectDetailId } from './projects/listingFeature';
 
 type Studio = 'paper' | 'book' | 'brick';
-type Screen = 'dashboard' | 'new' | 'workspace' | 'materials' | 'validation' | 'instructions' | 'export' | 'auth' | 'book-calculation' | 'brick-calculation' | 'project-detail' | 'brick-revision-history' | 'brick-revision-view';
+type Screen = 'dashboard' | 'new' | 'workspace' | 'materials' | 'validation' | 'instructions' | 'export' | 'auth' | 'book-calculation' | 'brick-calculation' | 'studio-templates' | 'project-detail' | 'brick-revision-history' | 'brick-revision-view';
 type Project = { id: string; name: string; studio: Studio; edited: string; created: string; sample: boolean };
 
 const studioNames: Record<Studio, string> = { paper: 'Paper Studio', book: 'Book Studio', brick: 'Brick Studio' };
@@ -40,6 +41,7 @@ function readLocation() {
   if (screen === 'auth' || screen === 'verify-email' || screen === 'reset-password') return { screen: 'auth' as Screen, studio: 'paper' as Studio, id: '' };
   if (screen === 'book-calculation') return { screen: 'book-calculation' as Screen, studio: 'book' as Studio, id: '' };
   if (screen === 'brick-calculation') return { screen: 'brick-calculation' as Screen, studio: 'brick' as Studio, id: '' };
+  if (screen === 'studio-templates') return { screen: 'studio-templates' as Screen, studio: 'paper' as Studio, id: '' };
   if (__MAKERVERSE_PERSISTENT_ACCEPTANCE_UI__) {
     return { screen: 'dashboard' as Screen, studio: 'book' as Studio, id: '', liveListing: true };
   }
@@ -166,6 +168,7 @@ function App() {
   if (route.screen === 'auth') return <AuthExperience key={window.location.hash.split('?')[0]} />;
   if (route.screen === 'book-calculation') return <BookCalculationPage />;
   if (route.screen === 'brick-calculation') return <BrickCalculationPage />;
+  if (route.screen === 'studio-templates') return <StudioTemplates />;
 
   return (
     <div className="app-frame">
@@ -191,6 +194,7 @@ function App() {
           </>}
         </div>
         <div className="topbar-actions">
+          {route.liveListing && <a className="crumb-link" href="#/studio-templates">Studio templates</a>}
           {!__MAKERVERSE_PERSISTENT_ACCEPTANCE_UI__ && <span className="prototype-pill"><span aria-hidden="true" />Prototype</span>}
           <button className="avatar-button" type="button" aria-label={route.liveListing ? 'Account' : 'Sign in or manage your account'} onClick={() => { window.location.hash = '#/auth'; }}>{route.liveListing ? 'Account' : 'Sign in'}</button>
         </div>
