@@ -19,6 +19,16 @@ import evaluate_current_supplemental as supplemental
 
 
 class RegisterTests(unittest.TestCase):
+    def test_current_report_uses_v3_without_excluding_shared_gates(self):
+        with patch.object(center, 'verify_import', return_value=True):
+            report = center.report()
+        self.assertEqual(report['governanceVersion'], 3)
+        gates = {row['gateId']: row['governanceV3Disposition'] for row in report['gates']}
+        for gate in ('shared-assistance', 'shared-workflow', 'shared-assistance-implementation',
+                     'shared-workflow-implementation', 'paper-runtime'):
+            self.assertNotEqual(gates[gate], 'NOT_APPLICABLE')
+        self.assertEqual(report['productionDecision'], 'NO_GO')
+
     def test_expired_snapshot_still_validates_focused_inventory(self):
         source = center.ROOT / 'docs/go-current-evidence/run-51052350250'
         receipt = center.load(source / 'ci-regression.json')

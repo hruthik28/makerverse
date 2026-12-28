@@ -123,11 +123,10 @@ def report(evidence=DEFAULT, supplement=SUPPLEMENT, policy=None, pin=None, verif
                         'gates': {g['id']: g['status'] for g in supplemental['gates']}}
     except (ValueError, KeyError, TypeError, OSError) as error:
         supplemental = {'status': 'INVALID_OR_STALE', 'reason': str(error), 'gates': {}}
-    from governance_v2 import project
-    from evaluate import registry_identity
-    governed = project(dict(gates=results, registrySha256=registry_identity(registry),
-                            sourceIdentity=identity, release='BLOCKED'))
-    governed_by_id = {r['id']: r for r in governed['gates']}
+    # evaluate() validates the current pinned governance policy. The historical
+    # v2 projection excludes shared gates and cannot govern the v3 registry.
+    from governance import OWNER3_SHA256
+    governed_by_id = {r['id']: r for r in results}
     definitions = {g['id']: g for g in registry['gates']}
     rows = []
     for result in results:
@@ -139,7 +138,7 @@ def report(evidence=DEFAULT, supplement=SUPPLEMENT, policy=None, pin=None, verif
         rows.append({
             'gateId': gid, 'requirement': gate['requirement'], 'kind': gate['kind'],
             'originalDisposition': status,
-            'governanceV2Disposition': governed_by_id[gid]['status'],
+            'governanceV3Disposition': governed_by_id[gid]['status'],
             'supplementalDisposition': supplemental['gates'].get(gid, 'UNAVAILABLE'),
             'closureStatus': category(gid, status),
             'dependencies': result['dependencies'],
@@ -158,15 +157,15 @@ def report(evidence=DEFAULT, supplement=SUPPLEMENT, policy=None, pin=None, verif
         })
     counts = dict(Counter(r['closureStatus'] for r in rows))
     release = governed_by_id['release']
-    authorized = release['status'] == 'PASS_OWNER_APPROVED' and all(r['status'] in SUCCESS for r in governed['gates'])
+    authorized = release['status'] == 'PASS_OWNER_APPROVED' and all(r['status'] in SUCCESS for r in results)
     return dict(schemaVersion=1, evaluatedAt=now.isoformat(),
                 sourceCommit=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
                 sourceIdentity=identity, registrySha256=registry_identity(registry),
                 workingTreeClean=not subprocess.check_output(
                     ['git', 'status', '--porcelain', '--untracked-files=normal'], cwd=ROOT),
                 originalCounts=dict(Counter(r['status'] for r in results)),
-                governanceVersion=2, governancePolicySha256=governed['governancePolicySha256'],
-                governanceCounts=dict(Counter(r['status'] for r in governed['gates'])),
+                governanceVersion=3, governancePolicySha256=OWNER3_SHA256,
+                governanceCounts=dict(Counter(r['status'] for r in results)),
                 supplemental=supplemental, closureCounts=counts,
                 productionDecision='GO' if authorized else 'NO_GO',
                 releaseAuthorizationVerified=authorized, gates=rows,
