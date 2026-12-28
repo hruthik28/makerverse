@@ -61,7 +61,9 @@ jobs:
           [[ "$run_id" =~ ^[0-9]+$ ]]
           gh api "repos/$REPOSITORY/actions/runs/$run_id" > "$evidence_dir/run.json"
           gh api "repos/$REPOSITORY/actions/runs/$run_id/jobs?per_page=100" > "$evidence_dir/jobs.json"
-          gh run download "$run_id" --repo "$REPOSITORY" --name candidate-security-evidence --dir "$evidence_dir/artifact"
+          gh api "repos/$REPOSITORY/actions/runs/$run_id/artifacts?per_page=100" > "$evidence_dir/artifacts.json"
+          python3 ops/ci/candidate_artifact.py --run "$evidence_dir/run.json" --jobs "$evidence_dir/jobs.json" \
+            --listing "$evidence_dir/artifacts.json" --repository "$REPOSITORY" --output "$evidence_dir/artifact"
           python3 ops/ci/verify_wp14_candidate.py --run "$evidence_dir/run.json" \
             --jobs "$evidence_dir/jobs.json" --manifest "$evidence_dir/artifact/manifest.json" \
             --scan "$evidence_dir/artifact/image.json" \

@@ -32,7 +32,7 @@ class ForwardRecoveryTests(unittest.TestCase):
             archive.writestr("image.json", "{}")
         data = buffer.getvalue()
         commit = "a" * 40
-        run = dict(id=12, run_attempt=1, repository={"full_name": "hruthik28/makerverse"},
+        run = dict(id=12, run_attempt=1, head_sha=commit, repository={"full_name": "hruthik28/makerverse"},
                    head_repository={"full_name": "hruthik28/makerverse"}, workflow_id=5,
                    status="completed", conclusion="success", run_started_at="2026-01-01T00:00:00Z",
                    updated_at="2026-01-01T00:01:00Z")
@@ -53,7 +53,8 @@ class ForwardRecoveryTests(unittest.TestCase):
                 if path.startswith("/compare/"):
                     return dict(merge_base_commit={"sha": commit}, status="ahead")
                 if "/jobs?" in path:
-                    return dict(total_count=1, jobs=[dict(name="publish", status="completed", conclusion="success",
+                    return dict(total_count=1, jobs=[dict(name="publish", status="completed", conclusion="success", run_attempt=1,
+                                started_at="2026-01-01T00:00:20Z", completed_at="2026-01-01T00:00:50Z",
                                 steps=[dict(name="Verify protected environment", conclusion="success")])])
                 if "/artifacts?" in path:
                     return dict(total_count=1, artifacts=[item])
