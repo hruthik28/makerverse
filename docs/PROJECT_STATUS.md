@@ -1,5 +1,14 @@
 # MAKERVERSE Project Status
 
+## Target acceptance closure
+
+Main `d589c98b63f56682177a096f366fc5aaa653f19d` passed hosted CI and signed
+candidate publication. The designated Render service still runs `95f65f0`.
+Target acceptance remains unverified and production is **NO_GO**. The current
+[43-gate ledger](evidence/target-closure-d589c98/ledger.json) and
+[closure report](TARGET_ACCEPTANCE_CLOSURE.md) record the evidence and blockers.
+No production deployment or database mutation was performed.
+
 ## V1 owner-approved scope and verification
 
 Governance version 3 includes Book, Brick, Paper, Shared Assistance and Shared
