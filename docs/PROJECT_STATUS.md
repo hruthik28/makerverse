@@ -1,5 +1,39 @@
 # MAKERVERSE Project Status
 
+## V1 engineering closure — integrated verification
+
+**V1_ENGINEERING_CLOSED · PRODUCTION_NO_GO.** Governance v3 includes Book, Brick,
+Paper, Shared Assistance and Shared Workflow. PR #53 integrated the implementation
+and governance into main. PRs #52 and #54 are divergent earlier implementations.
+The focused follow-up verifies export download handling and clean-checkout evidence references.
+
+Verified source commit `005dc7b10be432ddf8442012affb13ddb2dbd31d`.
+Source identity `source-set-sha256:d737a51287d4e7a0e19aeb19d11698b307321a2e777d934996b6dc2a7673a42e`.
+Disposable regression log SHA-256 `292d7749338114e5d13cf48a41d4568cef2a58f7f0d97b430caa8c0eed23c6ba`.
+Local disposable regression passed 340 backend tests with zero skips and 34 browser tests.
+The focused verification inventory, including evidence provenance, passed.
+The source-bound evaluator exited 2 with release BLOCKED. No gate changed from the
+recorded owner-v3-final evaluation. Historical Paper custody remains unestablished.
+
+Hosted checks on the verified source passed [CI](https://github.com/hruthik28/makerverse/actions/runs/52296578141),
+[persistent acceptance](https://github.com/hruthik28/makerverse/actions/runs/52296578107),
+[residual verification](https://github.com/hruthik28/makerverse/actions/runs/52296578206),
+[external preflight](https://github.com/hruthik28/makerverse/actions/runs/52296578108) and
+[readiness](https://github.com/hruthik28/makerverse/actions/runs/52296578256).
+
+The 43 authoritative dispositions follow. Local passes do not establish target acceptance.
+
+- **BLOCKED_EXTERNAL_EVIDENCE** (14) — clock-target, cursor-target, deployment-configuration, migration-target, od07-owner, paper-activation, paper-owner, proxy-target, recovery-target, resource-policy-comparison, resource-target, rollback-target, security-target, visual-owner.
+- **NOT_APPLICABLE** (1) — legacy-data.
+- **NOT_AUTHORIZED** (1) — release.
+- **NOT_SATISFIED** (1) — paper-runtime.
+- **PASS_LOCAL** (23) — book-binding-cover-and-fit, book-saved-revision-and-exports, book-sizes-page-counts-and-signatures, brick-catalogue-placements-and-connection-rules, brick-inventory-instructions-and-preview, brick-saved-identity-history-and-exports, cursor-and-key-lifecycle, evidence-and-release, limits-and-load, paper-cuts-folds-labels-and-instructions, paper-four-families-dimensions-and-topology, paper-pdf-and-svg-zip, paper-persistence-and-security, paper-save-and-canonical-identity, paper-sheet-fit-and-estimates, password-csrf-and-authorization, project-revisions-and-recovery, proxy-trust-and-secret-redaction, registration-verification-and-reset, responsive-and-accessible-workflows, schema-and-recovery, shared-assistance-implementation, shared-workflow-implementation.
+- **PASS_OWNER_APPROVED** (2) — shared-assistance, shared-workflow.
+- **PASS_REBASELINED** (1) — paper-history.
+
+Production still requires genuine target security, recovery, capacity, artifact
+publication and release authorization evidence. No production deployment or migration was authorized.
+
 ## V1 owner-approved scope and verification
 
 Governance version 3 includes Book, Brick, Paper, Shared Assistance and Shared
