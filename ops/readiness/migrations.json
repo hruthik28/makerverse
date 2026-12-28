@@ -82,5 +82,9 @@
   {
     "file": "V21__project_collaboration.sql",
     "sha256": "463ff360886603f6c95cdd8ed38e20f126633c212f922b4d06288afda20045ee"
+  },
+  {
+    "file": "V22__cover_foreign_key_checks.sql",
+    "sha256": "763e23cc83dd7e8bb7408e9f6c60dafbeeae8f7b54294f739692456f767111fb"
   }
 ]
