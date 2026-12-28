@@ -127,11 +127,26 @@ def check_run(api, run_id, attempt, path, sha, now, max_age):
     return run, jobs, start, end
 
 
+def job_interval(run, jobs, name):
+    """Successful jobs can retain their original times on a failed-jobs rerun."""
+    matches = [j for j in jobs if j['name'] == name]
+    if len(matches) != 1:
+        raise ValueError('Missing or ambiguous artifact producer job')
+    job = matches[0]
+    start, end = timestamp(job['started_at']), timestamp(job['completed_at'])
+    if (job.get('status') != 'completed' or job.get('conclusion') != 'success'
+            or str(job.get('run_id')) != str(run['id']) or job.get('head_sha') != run['head_sha']
+            or start > end or end > timestamp(run['updated_at'])):
+        raise ValueError('Invalid artifact producer job')
+    return start, end
+
+
 def artifact(api, run, name, member, start, end):
     listing = api.get('/actions/runs/' + str(run['id']) + '/artifacts?per_page=100')
     if listing['total_count'] != len(listing['artifacts']):
         raise ValueError('Incomplete artifact listing')
-    matches = [a for a in listing['artifacts'] if a['name'] == name]
+    matches = [a for a in listing['artifacts'] if a['name'] == name
+               and start <= timestamp(a['created_at']) <= end]
     if len(matches) != 1:
         raise ValueError('Missing or ambiguous hosted artifact')
     item = matches[0]
@@ -191,7 +206,8 @@ def collect(root, receipt_path, ci_attempt, review_id, review_attempt, api=None,
     if {j['name'] for j in jobs} != CI_JOBS:
         raise ValueError('Hosted CI job inventory mismatch')
     receipt_start, receipt_end = timestamp(receipt['startUtc']), timestamp(receipt['endUtc'])
-    if not start <= receipt_start <= receipt_end <= end:
+    packaged_start, packaged_end = job_interval(ci, jobs, 'packaged')
+    if not packaged_start <= receipt_start <= receipt_end <= packaged_end:
         raise ValueError('CI receipt outside hosted run interval')
     review, review_jobs, rs, re_ = check_run(api, review_id, review_attempt, REVIEW_PATH, sha, now, age)
     if len(review_jobs) != 1 or review_jobs[0]['name'] != 'dependency-review':
@@ -205,7 +221,9 @@ def collect(root, receipt_path, ci_attempt, review_id, review_attempt, api=None,
     for name, member in (('current-source-regression', 'receipt.json'),
                          ('image-security-evidence', 'image.json'),
                          ('dependency-security-evidence', 'dependencies.json')):
-        content, files[name] = artifact(api, ci, name, member, start, end)
+        producer = 'dependencies' if name == 'dependency-security-evidence' else 'packaged'
+        job_start, job_end = job_interval(ci, jobs, producer)
+        content, files[name] = artifact(api, ci, name, member, job_start, job_end)
         if name == 'current-source-regression':
             if content != raw:
                 raise ValueError('CI receipt differs from hosted artifact')
@@ -213,8 +231,9 @@ def collect(root, receipt_path, ci_attempt, review_id, review_attempt, api=None,
             security = json.loads(content)
             if security.get('status') != 'PASSED' or security.get('findings') != []:
                 raise ValueError('Hosted security findings incomplete')
+    review_start, review_end = job_interval(review, review_jobs, 'dependency-review')
     content, files['main-dependency-review'] = artifact(api, review, 'main-dependency-review',
-                                                       'main-review.json', rs, re_)
+                                                       'main-review.json', review_start, review_end)
     expected = dict(schemaVersion=1, baseSha=base, headSha=sha, runId=str(review_id), attempt=review_attempt)
     if json.loads(content) != expected:
         raise ValueError('Dependency review ancestry binding mismatch')

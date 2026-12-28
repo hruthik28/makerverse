@@ -41,7 +41,9 @@ class FakeGitHub:
                 'Bind review to push ancestry', 'Review main dependencies', 'Record review binding',
                 'Upload review binding')]
             self.data[prefix + '/attempts/1/jobs?per_page=100'] = dict(total_count=len(names), jobs=[
-                dict(name=n, conclusion='success', status='completed', steps=steps if rid == '20' else [])
+                dict(name=n, conclusion='success', status='completed', run_id=wid, head_sha='a' * 40,
+                     started_at='2026-01-01T00:00:00Z', completed_at='2026-01-01T00:10:00Z',
+                     steps=steps if rid == '20' else [])
                 for n in names])
             items = []
             specs = ([('current-source-regression', 'receipt.json', receipt),
@@ -97,6 +99,22 @@ class BindingTests(unittest.TestCase):
         self.assertEqual(record['baseSha'], 'b' * 40)
         self.assertEqual(record['reviewRunId'], '20')
         self.assertEqual(len(record['artifacts']), 4)
+
+    def test_retained_successful_job_artifact_uses_its_own_window(self):
+        run = self.api.data['/actions/runs/10/attempts/1']
+        run['run_started_at'] = '2026-01-01T00:04:00Z'
+        jobs = self.api.data['/actions/runs/10/attempts/1/jobs?per_page=100']['jobs']
+        next(j for j in jobs if j['name'] == 'dependencies')['completed_at'] = '2026-01-01T00:06:00Z'
+        self.assertIn('dependency-security-evidence', self.collect()['artifacts'])
+        next(j for j in jobs if j['name'] == 'dependencies')['head_sha'] = 'c' * 40
+        with self.assertRaisesRegex(ValueError, 'producer job'):
+            self.collect()
+
+    def test_rejects_artifact_outside_producer_window(self):
+        item = self.api.data['/actions/runs/10/artifacts?per_page=100']['artifacts'][2]
+        item['created_at'] = '2026-01-01T00:11:00Z'
+        with self.assertRaisesRegex(ValueError, 'artifact'):
+            self.collect()
 
     def test_rejects_wrong_workflow_event_source_jobs_and_review(self):
         original = copy.deepcopy(self.api.data)
