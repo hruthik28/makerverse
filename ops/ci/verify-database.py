@@ -77,6 +77,33 @@ def failed_browser_locations(report):
     return sorted(locations)[:100]
 
 
+def failed_browser_assertions(report):
+    """Extract repository-relative assertion locations without printing error text."""
+    locations = set()
+
+    def visit(suite):
+        for spec in suite.get("specs", []):
+            for test in spec.get("tests", []):
+                if test.get("status") == "expected":
+                    continue
+                for result in test.get("results", []):
+                    for error in result.get("errors", []):
+                        location = error.get("location") or {}
+                        name = str(location.get("file", "")).replace("\\", "/").split("/")[-1]
+                        line = location.get("line")
+                        if "tests/" + name in BROWSER_SPECS and type(line) is int and 0 < line < 100000:
+                            locations.add((name, line))
+                        for name, line in re.findall(r"tests[\\/]([a-z0-9.-]+\.ts):(\d+):\d+", str(error.get("stack", ""))):
+                            if "tests/" + name in BROWSER_SPECS and 0 < int(line) < 100000:
+                                locations.add((name, int(line)))
+        for child in suite.get("suites", []):
+            visit(child)
+
+    for suite in report.get("suites", []):
+        visit(suite)
+    return sorted(locations)[:100]
+
+
 def surefire_inventory(directory, total):
     """Read per-suite Surefire XML instead of relying on console formatting."""
     files = sorted(directory.glob("TEST-*.xml"))
@@ -187,6 +214,8 @@ def main():
                     report = json.loads(Path(report_path).read_text(encoding="utf-8"))
                     for name, line in failed_browser_locations(report):
                         print(f"Failed browser location: tests/{name}:{line}", flush=True)
+                    for name, line in failed_browser_assertions(report):
+                        print(f"Browser assertion location: tests/{name}:{line}", flush=True)
                 except (OSError, ValueError, TypeError, AttributeError):
                     print("Browser diagnostic report unavailable.", flush=True)
             for location in sorted(set(re.findall(r"\[chromium\] › (tests/[a-z0-9.-]+\.ts:\d+:\d+)", result.stdout))):

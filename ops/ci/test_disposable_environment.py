@@ -19,6 +19,13 @@ class DisposableEnvironmentTests(unittest.TestCase):
         ]}]}
         self.assertEqual(module.failed_browser_locations(report), [("book-calculation.spec.ts", 12)])
 
+    def test_browser_assertions_do_not_expose_error_messages_or_paths(self):
+        report = {"suites": [{"specs": [{"tests": [{"status": "unexpected", "results": [
+            {"errors": [{"location": {"file": "/private/tests/brick-calculation.spec.ts", "line": 37},
+                         "stack": "private token /private/tests/book-calculation.spec.ts:42:1"}]}]}]}]}]}
+        self.assertEqual(module.failed_browser_assertions(report),
+                         [("book-calculation.spec.ts", 42), ("brick-calculation.spec.ts", 37)])
+
     def test_host_flags_and_compose_overrides_are_not_inherited(self):
         host = {"MAKERVERSE_PAPER_INTEGRATION_ENABLED": "true", "spring_profiles_active": "production",
                 "COMPOSE_PROFILES": "other", "COMPOSE_DISABLE_ENV_FILE": "0", "PATH": "example"}
