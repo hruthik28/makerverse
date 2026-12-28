@@ -123,7 +123,7 @@ def report(evidence=DEFAULT, supplement=SUPPLEMENT, policy=None, pin=None, verif
                         'gates': {g['id']: g['status'] for g in supplemental['gates']}}
     except (ValueError, KeyError, TypeError, OSError) as error:
         supplemental = {'status': 'INVALID_OR_STALE', 'reason': str(error), 'gates': {}}
-    from governance_v2 import project
+    from governance_v3 import project
     from evaluate import registry_identity
     governed = project(dict(gates=results, registrySha256=registry_identity(registry),
                             sourceIdentity=identity, release='BLOCKED'))
@@ -139,7 +139,7 @@ def report(evidence=DEFAULT, supplement=SUPPLEMENT, policy=None, pin=None, verif
         rows.append({
             'gateId': gid, 'requirement': gate['requirement'], 'kind': gate['kind'],
             'originalDisposition': status,
-            'governanceV2Disposition': governed_by_id[gid]['status'],
+            'governanceV3Disposition': governed_by_id[gid]['status'],
             'supplementalDisposition': supplemental['gates'].get(gid, 'UNAVAILABLE'),
             'closureStatus': category(gid, status),
             'dependencies': result['dependencies'],
@@ -165,7 +165,7 @@ def report(evidence=DEFAULT, supplement=SUPPLEMENT, policy=None, pin=None, verif
                 workingTreeClean=not subprocess.check_output(
                     ['git', 'status', '--porcelain', '--untracked-files=normal'], cwd=ROOT),
                 originalCounts=dict(Counter(r['status'] for r in results)),
-                governanceVersion=2, governancePolicySha256=governed['governancePolicySha256'],
+                governanceVersion=3, governancePolicySha256=governed['governancePolicySha256'],
                 governanceCounts=dict(Counter(r['status'] for r in governed['gates'])),
                 supplemental=supplemental, closureCounts=counts,
                 productionDecision='GO' if authorized else 'NO_GO',
