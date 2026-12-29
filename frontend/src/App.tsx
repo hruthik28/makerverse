@@ -39,7 +39,7 @@ function readLocation() {
   if (detailId) return { screen: 'project-detail' as Screen, studio: 'paper' as Studio, id: detailId, liveListing: true };
   const route = hash.replace(/^#\/?/, '').split('/').filter(Boolean);
   const screen = ((route[0] || 'projects').split('?')[0]) as string;
-  if (screen === 'auth' || screen === 'verify-email' || screen === 'reset-password') return { screen: 'auth' as Screen, studio: 'paper' as Studio, id: '' };
+  if (screen === 'auth' || screen === 'verify-email' || screen === 'reset-password') return { screen: 'auth' as Screen, studio: 'paper' as Studio, id: screen };
   if (screen === 'book-calculation') return { screen: 'book-calculation' as Screen, studio: 'book' as Studio, id: '' };
   if (screen === 'paper-calculation') return { screen: 'paper-calculation' as Screen, studio: 'paper' as Studio, id: '' };
   if (screen === 'brick-calculation') return { screen: 'brick-calculation' as Screen, studio: 'brick' as Studio, id: '' };
@@ -167,7 +167,7 @@ function AppContent() {
     document.title = `${pageTitle} | MAKERVERSE`;
   }, [route.screen, current?.name, title]);
 
-  if (route.screen === 'auth') return <AuthExperience key={window.location.hash.split('?')[0]} />;
+  if (route.screen === 'auth') return <AuthExperience key={route.id} />;
   if (route.screen === 'paper-calculation') return <PaperCalculationPage />;
   if (route.screen === 'book-calculation') return <BookCalculationPage />;
   if (route.screen === 'brick-calculation') return <BrickCalculationPage />;

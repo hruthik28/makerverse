@@ -12,7 +12,6 @@ function readEmailToken() {
   const queryAt = route.indexOf('?');
   const params = queryAt < 0 ? new URLSearchParams() : new URLSearchParams(route.slice(queryAt + 1));
   const token = params.get('token') ?? '';
-  if (queryAt >= 0) window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#/auth`);
   return { token, view: route.startsWith('/verify-email') ? 'verify' as View : route.startsWith('/reset-password') ? 'reset' as View : 'login' as View };
 }
 
@@ -27,6 +26,10 @@ export default function AuthExperience() {
   const [recoveryToken] = useState(initial.token);
 
   useEffect(() => {
+    // Capture the token before removing it from the address bar.
+    if (initial.token && window.location.hash.includes('?')) {
+      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#/auth`);
+    }
     let active = true;
     authClient.session().then((session) => {
       if (active && session) { setUser(session); if (initial.view === 'login') setView('account'); }
