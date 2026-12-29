@@ -41,3 +41,7 @@
 !public/paper-workspace.png
 !public/robots.txt
 !public/sitemap.xml
+!src/assistance/BookTemplateAssistance.tsx
+!src/assistance/PaperTemplateAssistance.tsx
+!src/assistance/templates.ts
+!src/projects/sharedCreation.ts
