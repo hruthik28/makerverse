@@ -185,6 +185,7 @@ $secretNames = @(
 $previousSecrets = @{}
 $previousApiTarget = [Environment]::GetEnvironmentVariable('MAKERVERSE_API_TARGET', 'Process')
 $previousEmailDispatchEnabled = [Environment]::GetEnvironmentVariable('MAKERVERSE_EMAIL_DISPATCH_ENABLED', 'Process')
+$previousRateLimitSource = [Environment]::GetEnvironmentVariable('MAKERVERSE_RATE_LIMIT_SOURCE_PER_MINUTE', 'Process')
 $previousBookPersistenceEnabled = [Environment]::GetEnvironmentVariable('MAKERVERSE_BOOK_PERSISTENCE_ENABLED', 'Process')
 $previousBookExportEnabled = [Environment]::GetEnvironmentVariable('MAKERVERSE_BOOK_EXPORT_ENABLED', 'Process')
 $previousBookCalculationEnabled = [Environment]::GetEnvironmentVariable('MAKERVERSE_BOOK_CALCULATION_ENABLED', 'Process')
@@ -214,6 +215,8 @@ $previousPublicOrigin = [Environment]::GetEnvironmentVariable('MAKERVERSE_PUBLIC
 $previousEmailFrom = [Environment]::GetEnvironmentVariable('MAKERVERSE_EMAIL_FROM', 'Process')
 # This setting applies only to this unique disposable E2E Compose project.
 [Environment]::SetEnvironmentVariable('MAKERVERSE_EMAIL_DISPATCH_ENABLED', 'false', 'Process')
+# The isolated browser suite shares one source address across many accounts.
+[Environment]::SetEnvironmentVariable('MAKERVERSE_RATE_LIMIT_SOURCE_PER_MINUTE', '1000', 'Process')
 [Environment]::SetEnvironmentVariable('MAKERVERSE_BOOK_CALCULATION_ENABLED', 'true', 'Process')
 [Environment]::SetEnvironmentVariable('MAKERVERSE_BOOK_PERSISTENCE_ENABLED', 'true', 'Process')
 [Environment]::SetEnvironmentVariable('MAKERVERSE_BOOK_EXPORT_ENABLED', 'true', 'Process')
@@ -501,6 +504,7 @@ try {
         }
         [Environment]::SetEnvironmentVariable('MAKERVERSE_API_TARGET', $previousApiTarget, 'Process')
         [Environment]::SetEnvironmentVariable('MAKERVERSE_EMAIL_DISPATCH_ENABLED', $previousEmailDispatchEnabled, 'Process')
+        [Environment]::SetEnvironmentVariable('MAKERVERSE_RATE_LIMIT_SOURCE_PER_MINUTE', $previousRateLimitSource, 'Process')
         [Environment]::SetEnvironmentVariable('MAKERVERSE_BOOK_PERSISTENCE_ENABLED', $previousBookPersistenceEnabled, 'Process')
         [Environment]::SetEnvironmentVariable('MAKERVERSE_BOOK_EXPORT_ENABLED', $previousBookExportEnabled, 'Process')
         [Environment]::SetEnvironmentVariable('MAKERVERSE_BOOK_CALCULATION_ENABLED', $previousBookCalculationEnabled, 'Process')
