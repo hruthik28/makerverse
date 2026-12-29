@@ -86,5 +86,9 @@
   {
     "file": "V22__cover_foreign_key_checks.sql",
     "sha256": "763e23cc83dd7e8bb7408e9f6c60dafbeeae8f7b54294f739692456f767111fb"
+  },
+  {
+    "file": "V23__local_guest_sessions.sql",
+    "sha256": "fe561bd46b61d86a8293dcd6e874bbc89e535c08eeaf0c51063b283457431828"
   }
 ]
