@@ -77,6 +77,7 @@ export default function AuthExperience() {
             <label htmlFor="auth-email">Email address</label><input id="auth-email" name="email" type="email" autoComplete="username" spellCheck={false} required maxLength={254} value={email} onChange={(event) => setEmail(event.target.value)} />
             <label htmlFor="auth-password">Password</label><input id="auth-password" name="password" type="password" autoComplete="current-password" required maxLength={1024} />
             <button className="auth-submit" type="submit" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
+            {__MAKERVERSE_GUEST_UI_ENABLED__ && <div className="auth-guest"><button className="auth-submit auth-guest-button" type="button" disabled={busy} onClick={() => void runAction(async () => { await authClient.guest(); window.location.hash = '#/book-calculation'; })}>Continue as Guest</button><p>Explore MAKERVERSE without creating an account.</p><p>Guest projects are temporary and may expire.</p></div>}
             <div className="auth-links"><button type="button" onClick={() => switchView('register')}>Create an account</button><button type="button" onClick={() => switchView('reset-request')}>Forgot password?</button><button type="button" onClick={() => switchView('verify')}>Resend verification</button></div>
           </form>}
 

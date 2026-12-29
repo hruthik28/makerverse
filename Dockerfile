@@ -3,6 +3,7 @@ WORKDIR /web
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci
 COPY frontend/ ./
+ARG MAKERVERSE_GUEST_UI_ENABLED=false
 ARG MAKERVERSE_PERSISTENT_ACCEPTANCE_UI=false
 ARG MAKERVERSE_PRODUCTION_STUDIOS_UI=false
 RUN npm run build

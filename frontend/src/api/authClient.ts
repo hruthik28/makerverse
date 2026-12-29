@@ -1,4 +1,4 @@
-export type AuthUser = { id: string; email: string };
+export type AuthUser = { id: string; email: string; guest?: boolean };
 export type AuthAcknowledgement = { status: 'ACCEPTED'; message: string };
 export type AuthSession = { user: AuthUser; csrfToken: string };
 
@@ -245,7 +245,7 @@ async function post<T>(path: string, body?: unknown): Promise<T> {
       : 'If this address can be registered, verification instructions will be sent.';
     return { status: 'ACCEPTED', message } as T;
   }
-  if (path === 'login' || path === 'registrations/verify' || path === 'password/change') {
+  if (path === 'login' || path === 'guest' || path === 'registrations/verify' || path === 'password/change') {
     if (typeof result !== 'object' || result === null || !('user' in result) || !('csrfToken' in result)
       || typeof result.csrfToken !== 'string' || !/^[A-Za-z0-9_-]{43}$/.test(result.csrfToken)
       || typeof result.user !== 'object' || result.user === null || !('id' in result.user) || !('email' in result.user)
@@ -261,6 +261,7 @@ export const authClient = {
   register: (email: string, password: string) => post<AuthAcknowledgement>('registrations', { email, password }),
   resendVerification: (email: string) => post<AuthAcknowledgement>('registrations/resend', { email }),
   verifyRegistration: (token: string) => post<AuthSession>('registrations/verify', { token }),
+  guest: () => post<AuthSession>('guest'),
   login: (email: string, password: string) => post<AuthSession>('login', { email, password }),
   session: async (): Promise<AuthUser | null> => {
     try {
@@ -269,7 +270,7 @@ export const authClient = {
         || typeof user.id !== 'string' || typeof user.email !== 'string') {
         throw new AuthApiError(200, 'The application returned an unexpected response.');
       }
-      return { id: user.id, email: user.email };
+      return { id: user.id, email: user.email, ...('guest' in user && user.guest === true ? { guest: true } : {}) };
     }
     catch (error) { if (error instanceof AuthApiError && error.status === 401) return null; throw error; }
   },

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { getHealth } from './api/client';
+import { authClient } from './api/authClient';
 import AuthExperience from './auth/AuthExperience';
 import BookCalculationPage from './studios/book/BookCalculationPage';
 import BrickCalculationPage from './studios/brick/BrickCalculationPage';
@@ -59,7 +60,7 @@ function routeFor(screen: Screen, id = 'p1', studio: Studio = 'paper') {
   return `#/${screen}/${id}/${studio}`;
 }
 
-function App() {
+function AppContent() {
   const [serviceState, setServiceState] = useState<'checking' | 'available' | 'unavailable'>('checking');
   const [route, setRoute] = useState(readLocation);
   const [projects, setProjects] = useState(seedProjects);
@@ -432,5 +433,42 @@ function MaterialsPage({ studio }: { studio: Studio }) { const rows = studio ===
 function ValidationPage({ studio }: { studio: Studio }) { return <div className="content-sheet"><p className="prototype-label">Example findings · not calculated</p><p className="content-intro">No backend validation is connected. These rows demonstrate how findings and export eligibility will be presented.</p><div className="validation-list"><Finding severity="warning" title={reviewFindingLabels[studio].detail}/><Finding severity="info" title="Sample dimensions are not confirmed user inputs"/></div><div className="eligibility eligibility--wide"><span className="eligibility-icon" aria-hidden="true">—</span><span><strong>Export eligibility is unknown</strong><small>Validation is not implemented. No export can be generated from this prototype.</small></span></div></div>; }
 function InstructionsPage({ studio }: { studio: Studio }) { const items = studio === 'paper' ? ['Review the printed net before cutting.', 'Cut on the solid outline.', 'Score and fold along dashed lines.', 'Join each numbered panel using its neighboring tab.'] : studio === 'book' ? ['Place printed sheets in page order.', 'Fold and nest the sheets.', 'Use the selected binding example to secure the center.', 'Check cover alignment before finishing.'] : ['Start with the base row shown in the example.', 'Add wall pieces one course at a time.', 'Leave the opening clear.', 'Place roof pieces after the walls.']; return <div className="content-sheet"><p className="prototype-label">Sample steps · not generated</p><p className="content-intro">These sample sentences are not tied to calculated geometry, pages, or component placements.</p><ol className="large-steps">{items.map((item, index) => <li key={item}><span className="step-index">{String(index + 1).padStart(2, '0')}</span><div><h3>{index === 0 ? 'Prepare' : index === items.length - 1 ? 'Finish' : 'Assemble'}</h3><p>{item}</p></div></li>)}</ol></div>; }
 function ExportPage({ studio, onNotice }: { studio: Studio; onNotice: (value: string) => void }) { const formats = studio === 'brick' ? ['Staged instruction PDF', 'Parts list CSV'] : ['Printable template PDF', 'Sheet templates SVG', 'Construction guide PDF']; return <div className="export-layout"><div className="content-sheet export-sheet"><p className="prototype-label">Preview only</p><h3>Nothing will be downloaded</h3><p className="content-intro">This prototype does not validate designs or generate complete files. The real export must use the latest saved configuration.</p><ul className="format-list">{formats.map((format) => <li key={format}><span aria-hidden="true">▤</span><span>{format}</span><small>Unavailable</small></li>)}</ul><button type="button" className="button button--secondary" disabled title="Export generation is not implemented">Generate export unavailable</button><button type="button" className="text-button" onClick={() => onNotice('No file was generated.')}>Why can’t I export?</button></div><div className="export-preview-page" aria-label="Static document preview placeholder"><div className="preview-page-head"><span>MAKERVERSE</span><span>Sample preview</span></div><div className="preview-graphic" aria-hidden="true">{studio === 'paper' ? <div className="preview-net-mini"><i/><i/><i/><i/><i/></div> : studio === 'book' ? <div className="preview-book-mini"><i/><i/><i/><i/></div> : <div className="preview-brick-mini"><i/><i/><i/><i/><i/></div>}</div><div className="preview-page-line"/><div className="preview-page-line preview-page-line--short"/><span className="preview-watermark">NOT GENERATED</span></div></div>; }
+
+function App() {
+  const [guest, setGuest] = useState(false);
+  const [ending, setEnding] = useState(false);
+  const [endError, setEndError] = useState('');
+  useEffect(() => {
+    let active = true;
+    let sequence = 0;
+    const check = () => {
+      const current = ++sequence;
+      void authClient.session().then((user) => {
+        if (active && current === sequence) setGuest(user?.guest === true);
+      }).catch(() => { if (active && current === sequence) setGuest(false); });
+    };
+    check();
+    window.addEventListener('hashchange', check);
+    return () => { active = false; window.removeEventListener('hashchange', check); };
+  }, []);
+  async function endGuest() {
+    setEnding(true); setEndError('');
+    try {
+      await authClient.logout();
+      setGuest(false);
+      window.location.hash = '#/auth';
+    } catch { setEndError('Could not end the guest session. Please try again.'); }
+    finally { setEnding(false); }
+  }
+  return <>
+    {guest && <aside className="guest-banner" aria-label="Guest session">
+      <strong>Guest Mode</strong><span>Projects are temporary.</span>
+      <nav aria-label="Guest studios"><a href="#/book-calculation">Book Studio</a><a href="#/brick-calculation">Brick Studio</a></nav>
+      <button type="button" disabled={ending} onClick={() => void endGuest()}>{ending ? 'Ending session…' : 'Return to sign in'}</button>
+      {endError && <span role="alert">{endError}</span>}
+    </aside>}
+    <AppContent />
+  </>;
+}
 
 export default App;

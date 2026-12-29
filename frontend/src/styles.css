@@ -558,3 +558,10 @@ td:not(:first-child) { font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+.guest-banner { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; padding: 8px 24px; background: #e4f0ed; color: var(--color-ink); border-bottom: 1px solid var(--color-line); font-size: 14px; }
+.guest-banner button { margin-left: auto; border: 1px solid var(--color-line); border-radius: var(--radius-control); padding: 6px 12px; color: var(--color-ink); background: white; cursor: pointer; }
+.guest-banner button:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+
+.guest-banner nav { display: flex; gap: 12px; }
+.guest-banner nav a { color: var(--color-draft); text-decoration: underline; text-underline-offset: 3px; }

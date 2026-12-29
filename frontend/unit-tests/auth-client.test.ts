@@ -67,4 +67,23 @@ describe('authClient', () => {
     vi.stubGlobal('fetch', fetchMock);
     await expect(authClient.session()).resolves.toBeNull();
   });
+  it('creates a guest session with CSRF and uses the rotated token to sign out', async () => {
+    const guest = { id: 'guest-id', email: 'guest@example.invalid', guest: true };
+    const fetchMock = vi.fn<typeof fetch>()
+      .mockResolvedValueOnce(new Response(JSON.stringify({ csrfToken: 'A'.repeat(43) }), { status: 200 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ user: guest, csrfToken: 'B'.repeat(43), guest: true }), { status: 200 }))
+      .mockResolvedValueOnce(new Response(null, { status: 204 }));
+    vi.stubGlobal('fetch', fetchMock);
+    await expect(authClient.guest()).resolves.toMatchObject({ user: guest });
+    expect(fetchMock.mock.calls[1][0]).toBe('/api/v1/auth/guest');
+    expect(fetchMock.mock.calls[1][1]).toMatchObject({ method: 'POST', credentials: 'same-origin', headers: { 'X-CSRF-TOKEN': 'A'.repeat(43) } });
+    await authClient.logout();
+    expect(fetchMock.mock.calls[2][1]?.headers).toMatchObject({ 'X-CSRF-TOKEN': 'B'.repeat(43) });
+  });
+
+  it('preserves the server guest marker when restoring the session', async () => {
+    const guest = { id: 'guest-id', email: 'guest@example.invalid', guest: true };
+    vi.stubGlobal('fetch', vi.fn<typeof fetch>().mockResolvedValueOnce(new Response(JSON.stringify(guest), { status: 200 })));
+    await expect(authClient.session()).resolves.toEqual(guest);
+  });
 });

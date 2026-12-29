@@ -29,6 +29,7 @@ public final class CsrfOriginFilter extends OncePerRequestFilter {
                    AND s.idle_expires_at > CURRENT_TIMESTAMP AND s.absolute_expires_at > CURRENT_TIMESTAMP
                    AND s.credential_version = u.credential_version AND u.registration_status = 'ACTIVE'
                    AND u.email_verified_at IS NOT NULL AND u.disabled_at IS NULL
+                   AND (u.guest_expires_at IS NULL OR u.guest_expires_at > CURRENT_TIMESTAMP)
             )
             """;
     private final JdbcTemplate jdbc;
