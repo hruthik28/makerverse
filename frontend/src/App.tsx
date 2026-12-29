@@ -439,6 +439,7 @@ function App() {
   const [ending, setEnding] = useState(false);
   const [endError, setEndError] = useState('');
   useEffect(() => {
+    if (!__MAKERVERSE_GUEST_UI_ENABLED__) return;
     let active = true;
     let sequence = 0;
     const check = () => {
