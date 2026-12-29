@@ -28,3 +28,7 @@
 .auth-back { display: inline-block; margin-top: 22px; color: var(--color-muted); font-size: 14px; }
 .auth-footnote { padding: 0 20px 24px; color: var(--color-muted); font-size: 13px; text-align: center; }
 @media (max-width: 520px) { .auth-header { padding-inline: 18px; } .auth-main { align-items: start; padding: 22px 14px; } .auth-card { border-radius: 11px; } .auth-links { flex-direction: column; align-items: start; } }
+
+.auth-guest { margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--color-line); }
+.auth-guest-button { width: 100%; background: var(--color-draft); }
+.auth-guest p { margin: 6px 0 0; color: var(--color-muted); font-size: 13px; }

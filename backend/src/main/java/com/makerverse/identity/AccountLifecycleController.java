@@ -279,7 +279,7 @@ public final class AccountLifecycleController {
     }
 
     private User findByEmail(String email, boolean lock) {
-        String sql="SELECT id,email_normalized,password_hash,registration_status,email_verified_at,disabled_at,credential_version FROM app_user WHERE email_normalized=?"+(lock?" FOR UPDATE":"");
+        String sql="SELECT id,email_normalized,password_hash,registration_status,email_verified_at,disabled_at,credential_version FROM app_user WHERE guest_expires_at IS NULL AND email_normalized=?"+(lock?" FOR UPDATE":"");
         var rows=jdbc.query(sql,(rs,n)->mapUser(rs.getObject(1,UUID.class),rs.getString(2),rs.getString(3),rs.getString(4),rs.getTimestamp(5)!=null,rs.getTimestamp(6)!=null,rs.getLong(7)),email);
         return rows.isEmpty()?null:rows.getFirst();
     }

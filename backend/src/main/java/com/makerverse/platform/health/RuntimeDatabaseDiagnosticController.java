@@ -1,5 +1,7 @@
 package com.makerverse.platform.health;
 
+import com.makerverse.identity.OwnerPrincipal;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.CacheControl;
 import org.springframework.http.ResponseEntity;
@@ -26,6 +28,10 @@ public class RuntimeDatabaseDiagnosticController {
     @GetMapping("/api/v1/ops/database-identity")
     public ResponseEntity<RuntimeDatabaseIdentity.Identity> inspect(
             @RequestHeader(value = "X-Makerverse-Diagnostic-Token", required = false) String token) {
+        var authentication = SecurityContextHolder.getContext().getAuthentication();
+        if (authentication != null && authentication.getPrincipal() instanceof OwnerPrincipal owner && owner.guest()) {
+            return ResponseEntity.notFound().cacheControl(CacheControl.noStore()).build();
+        }
         if (tokenHash == null || token == null || token.length() > 256
                 || !MessageDigest.isEqual(tokenHash, hash(token))) {
             return ResponseEntity.notFound().cacheControl(CacheControl.noStore()).build();

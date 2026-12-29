@@ -8,6 +8,8 @@ export default defineConfig(({ mode }) => {
   if (productionStudiosUi && process.env.MAKERVERSE_PERSISTENT_ACCEPTANCE_UI === 'true') {
     throw new Error('Select only one studio UI environment.');
   }
+  const guestUiEnabled = process.env.MAKERVERSE_GUEST_UI_ENABLED === 'true';
+  if (productionStudiosUi && guestUiEnabled) throw new Error('Guest UI is limited to local demonstration.');
   const persistentAcceptanceUi = productionStudiosUi || process.env.MAKERVERSE_PERSISTENT_ACCEPTANCE_UI === 'true';
   const listingUiEnabled = persistentAcceptanceUi || disposableListingUiEnabled(
     process.env.MAKERVERSE_E2E_PROJECT,
@@ -23,6 +25,7 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [react()],
     define: {
+      __MAKERVERSE_GUEST_UI_ENABLED__: JSON.stringify(guestUiEnabled),
       __MAKERVERSE_PERSISTENT_ACCEPTANCE_UI__: JSON.stringify(persistentAcceptanceUi),
       __MAKERVERSE_PRODUCTION_STUDIOS_UI__: JSON.stringify(productionStudiosUi),
       __MAKERVERSE_DISPOSABLE_LISTING_UI_ENABLED__: JSON.stringify(listingUiEnabled),

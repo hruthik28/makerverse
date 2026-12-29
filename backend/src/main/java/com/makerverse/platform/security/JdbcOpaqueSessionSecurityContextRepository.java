@@ -23,7 +23,7 @@ public final class JdbcOpaqueSessionSecurityContextRepository implements Securit
     public static final String SESSION_COOKIE = "__Host-MAKERSESSION";
 
     private static final String LOAD_SESSION = """
-            SELECT u.id, u.email_normalized
+            SELECT u.id, u.email_normalized, u.guest_expires_at
               FROM auth_session s
               JOIN app_user u ON u.id = s.user_id
              WHERE s.token_hash = ?
@@ -34,6 +34,7 @@ public final class JdbcOpaqueSessionSecurityContextRepository implements Securit
                AND u.registration_status = 'ACTIVE'
                AND u.email_verified_at IS NOT NULL
                AND u.disabled_at IS NULL
+               AND (u.guest_expires_at IS NULL OR u.guest_expires_at > CURRENT_TIMESTAMP)
             """;
     private static final String TOUCH_SESSION = """
             UPDATE auth_session s
@@ -49,14 +50,24 @@ public final class JdbcOpaqueSessionSecurityContextRepository implements Securit
                AND u.registration_status = 'ACTIVE'
                AND u.email_verified_at IS NOT NULL
                AND u.disabled_at IS NULL
+               AND (u.guest_expires_at IS NULL OR u.guest_expires_at > CURRENT_TIMESTAMP)
             """;
     private static final RowMapper<OwnerPrincipal> PRINCIPAL_MAPPER = (row, ignored) ->
-            new OwnerPrincipal(row.getObject("id", java.util.UUID.class), row.getString("email_normalized"));
+            new OwnerPrincipal(row.getObject("id", java.util.UUID.class), row.getString("email_normalized"), row.getTimestamp("guest_expires_at") != null);
 
     private final JdbcTemplate jdbc;
+    private final boolean guestEnabled;
+
+    @org.springframework.beans.factory.annotation.Autowired
+    public JdbcOpaqueSessionSecurityContextRepository(JdbcTemplate jdbc, org.springframework.core.env.Environment environment) {
+        this.jdbc = jdbc;
+        this.guestEnabled = environment.acceptsProfiles(org.springframework.core.env.Profiles.of("local-guest & !production"))
+                && environment.getProperty("MAKERVERSE_GUEST_ENABLED", Boolean.class, false);
+    }
 
     public JdbcOpaqueSessionSecurityContextRepository(JdbcTemplate jdbc) {
         this.jdbc = jdbc;
+        this.guestEnabled = false;
     }
 
     @Override
@@ -97,7 +108,7 @@ public final class JdbcOpaqueSessionSecurityContextRepository implements Securit
         }
         try {
             OwnerPrincipal principal = jdbc.queryForObject(LOAD_SESSION, PRINCIPAL_MAPPER, (Object) tokenHash);
-            if (principal == null || jdbc.update(TOUCH_SESSION, (Object) tokenHash) != 1) {
+            if (principal == null || (principal.guest() && !guestEnabled) || jdbc.update(TOUCH_SESSION, (Object) tokenHash) != 1) {
                 return SecurityContextHolder.createEmptyContext();
             }
             SecurityContext context = SecurityContextHolder.createEmptyContext();

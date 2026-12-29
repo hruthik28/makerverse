@@ -73,6 +73,7 @@ services:
   app:
     build: ./backend
     environment:
+      MAKERVERSE_GUEST_ENABLED: ${MAKERVERSE_GUEST_ENABLED:-false}
       SPRING_PROFILES_ACTIVE: ${MAKERVERSE_SPRING_PROFILES_ACTIVE:-}
       MAKERVERSE_DATABASE_URL: jdbc:postgresql://database:5432/makerverse
       MAKERVERSE_DATABASE_USER: makerverse_app
@@ -125,6 +126,8 @@ services:
   frontend:
     build: ./frontend
     environment:
+      MAKERVERSE_PERSISTENT_ACCEPTANCE_UI: ${MAKERVERSE_PERSISTENT_ACCEPTANCE_UI:-false}
+      MAKERVERSE_GUEST_UI_ENABLED: ${MAKERVERSE_GUEST_UI_ENABLED:-false}
       MAKERVERSE_API_TARGET: http://app:8080
     depends_on:
       app:

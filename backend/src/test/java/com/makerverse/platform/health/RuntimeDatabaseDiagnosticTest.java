@@ -61,6 +61,16 @@ class RuntimeDatabaseDiagnosticTest {
     }
 
     @Test
+    void guestCannotInspectDatabaseEvenWithOperatorToken() throws Exception {
+        var guest = new com.makerverse.identity.OwnerPrincipal(java.util.UUID.randomUUID(), "guest@guest.invalid", true);
+        mvc.perform(get("/api/v1/ops/database-identity").with(user(guest))
+                .header("X-Makerverse-Diagnostic-Token", "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="))
+                .andExpect(status().isNotFound())
+                .andExpect(header().string("Cache-Control", "no-store"));
+        verifyNoInteractions(identity);
+    }
+
+    @Test
     void authenticatedOperatorCanInspectDatabaseWithoutCaching() throws Exception {
         when(identity.inspect()).thenReturn(new RuntimeDatabaseIdentity.Identity("db.example.test", "postgres", "app", true, false, false, false, false, false, false, false, 20, 16, 10, 5, 0));
         mvc.perform(get("/api/v1/ops/database-identity").with(user("test"))

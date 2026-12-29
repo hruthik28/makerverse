@@ -63,8 +63,10 @@ public class SecurityConfiguration {
                                 "/paper-workspace.png", "/robots.txt", "/sitemap.xml").permitAll()
                         .requestMatchers(HttpMethod.POST,
                                 "/api/v1/auth/registrations", "/api/v1/auth/registrations/resend",
-                                "/api/v1/auth/registrations/verify", "/api/v1/auth/login",
+                                "/api/v1/auth/registrations/verify", "/api/v1/auth/login", "/api/v1/auth/guest",
                                 "/api/v1/auth/password/reset-requests", "/api/v1/auth/password/resets").permitAll()
+                        .requestMatchers("/api/v1/projects/*/sharing", "/api/v1/projects/*/sharing/**",
+                                "/api/v1/auth/password/change").hasAuthority("APP_USER")
                         .anyRequest().authenticated())
                 .httpBasic(AbstractHttpConfigurer::disable)
                 .formLogin(AbstractHttpConfigurer::disable)

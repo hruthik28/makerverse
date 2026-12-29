@@ -38,7 +38,9 @@ import java.util.UUID;
 public final class AuthLifecycleController {
     public record LoginRequest(@NotNull @Email @Size(max = 254) String email,
                                @NotNull @Size(max = 1024) String password) { }
-    public record UserView(UUID id, String email) { }
+    public record UserView(UUID id, String email, boolean guest) {
+        public UserView(UUID id, String email) { this(id, email, false); }
+    }
     public record LoginView(UserView user, String csrfToken) { }
     private record Account(UUID id, String email, String hash, String status, boolean verified,
                            boolean disabled, long credentialVersion) { }
@@ -87,7 +89,7 @@ public final class AuthLifecycleController {
             try {
                 account = jdbc.queryForObject("""
                         SELECT id,email_normalized,password_hash,registration_status,email_verified_at,disabled_at,credential_version
-                          FROM app_user WHERE email_normalized=? FOR UPDATE
+                          FROM app_user WHERE email_normalized=? AND guest_expires_at IS NULL FOR UPDATE
                         """, ACCOUNT, email);
             } catch (org.springframework.dao.EmptyResultDataAccessException absent) {
                 // Continue through the same Argon2 verification path for unknown identities.
@@ -135,7 +137,7 @@ public final class AuthLifecycleController {
         if (auth == null || !(auth.getPrincipal() instanceof OwnerPrincipal principal))
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
         return ResponseEntity.ok().cacheControl(CacheControl.noStore())
-                .body(new UserView(principal.userId(), principal.email()));
+                .body(new UserView(principal.userId(), principal.email(), principal.guest()));
     }
 
     @PostMapping("/api/v1/auth/logout")
@@ -144,6 +146,7 @@ public final class AuthLifecycleController {
         if (auth == null || !(auth.getPrincipal() instanceof OwnerPrincipal principal))
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
         byte[] tokenHash = cookieHash(request, JdbcOpaqueSessionSecurityContextRepository.SESSION_COOKIE);
+        if (principal.guest()) jdbc.update("UPDATE app_user SET guest_expires_at=CURRENT_TIMESTAMP WHERE id=? AND guest_expires_at IS NOT NULL", principal.userId());
         if (tokenHash != null) jdbc.update("""
                 UPDATE auth_session SET revoked_at=CURRENT_TIMESTAMP
                  WHERE token_hash=? AND user_id=? AND revoked_at IS NULL

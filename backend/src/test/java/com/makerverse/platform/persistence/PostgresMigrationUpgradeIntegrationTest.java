@@ -47,10 +47,10 @@ class PostgresMigrationUpgradeIntegrationTest {
             flyway(databaseUrl(adminUrl, validDb), migratorPassword, true).migrate();
             seedLegacyRows(databaseUrl(adminUrl, validDb), migratorPassword, true);
             var upgraded = validFlyway.migrate();
-            assertEquals(21, upgraded.migrationsExecuted,
-                    "upgrading an existing V1 database executes V2 through V22");
-            assertEquals(22, successfulVersionCount(databaseUrl(adminUrl, validDb), migratorPassword));
-            assertEquals("22", highestSuccessfulVersion(databaseUrl(adminUrl, validDb), migratorPassword));
+            assertEquals(22, upgraded.migrationsExecuted,
+                    "upgrading an existing V1 database executes V2 through V23");
+            assertEquals(23, successfulVersionCount(databaseUrl(adminUrl, validDb), migratorPassword));
+            assertEquals("23", highestSuccessfulVersion(databaseUrl(adminUrl, validDb), migratorPassword));
             assertPinnedFunctionPathsAndForeignKeyIndexes(databaseUrl(adminUrl, validDb), migratorPassword);
             assertEquals(2, countUsers(databaseUrl(adminUrl, validDb), migratorPassword));
             assertLegacyRowsPreserved(databaseUrl(adminUrl, validDb), migratorPassword, true);

@@ -80,7 +80,7 @@ public class ProjectCollaborationStore {
         if (!List.of("VIEWER", "EDITOR").contains(role)) throw new Failure(400);
         transactions.executeWithoutResult(status -> {
             var access = access(actor, project, false, true);
-            var users = jdbc.query("SELECT id FROM app_user WHERE email_normalized=? AND registration_status='ACTIVE' AND disabled_at IS NULL",
+            var users = jdbc.query("SELECT id FROM app_user WHERE email_normalized=? AND guest_expires_at IS NULL AND registration_status='ACTIVE' AND disabled_at IS NULL",
                     (rs, row) -> rs.getObject(1, UUID.class), email);
             if (users.isEmpty() || users.getFirst().equals(access.ownerId())) throw new Failure(404);
             UUID user = users.getFirst();
