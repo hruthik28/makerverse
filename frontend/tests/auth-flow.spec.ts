@@ -168,3 +168,18 @@ test('authentication screens support visible keyboard focus and pass axe checks 
   await check('reset-request screen');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBeTruthy();
 });
+
+test('verification link retains its token through StrictMode and removes it from the address bar', async ({ page }) => {
+  const token = 'A'.repeat(43);
+  let submitted = false;
+  await page.route('**/api/v1/auth/registrations/verify', async (route) => {
+    submitted = route.request().postDataJSON().token === token;
+    await route.fulfill({ status: 400, contentType: 'application/problem+json', body: '{}' });
+  });
+  await page.goto(`/#/verify-email?token=${token}`);
+  await expect(page.getByRole('heading', { name: 'Verify your email' })).toBeVisible();
+  await expect.poll(() => new URL(page.url()).hash).toBe('#/auth');
+  await page.getByRole('button', { name: 'Verify email' }).click();
+  await expect.poll(() => submitted).toBe(true);
+  await expect(page.getByRole('alert')).toBeVisible();
+});

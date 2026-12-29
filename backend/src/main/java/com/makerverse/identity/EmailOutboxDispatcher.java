@@ -37,12 +37,14 @@ public final class EmailOutboxDispatcher {
     public EmailOutboxDispatcher(JdbcTemplate jdbc, TransactionTemplate transactions, JavaMailSender mailSender,
                                  DeliverySecretCipher cipher,
                                  @Value("${makerverse.email.public-origin:}") String origin,
-                                 @Value("${makerverse.email.from:}") String from) {
+                                 @Value("${makerverse.email.from:}") String from,
+                                 org.springframework.core.env.Environment environment) {
         this.jdbc = jdbc;
         this.transactions = transactions;
         this.mailSender = mailSender;
         this.cipher = cipher;
-        this.origin = validateOrigin(origin);
+        this.origin = validateOrigin(origin, environment.acceptsProfiles(
+                org.springframework.core.env.Profiles.of("local-guest & !production")));
         if (from == null || from.isBlank() || from.length() > 254) throw new IllegalStateException("Email sender address is not configured");
         this.from = from;
     }
@@ -70,6 +72,12 @@ public final class EmailOutboxDispatcher {
                     WHERE id=? AND status='SENDING' AND attempt_count=?
                     """, message.id(), message.attempt());
         } catch (RuntimeException failure) {
+            // Never log exception messages, addresses, tokens, or SMTP credentials.
+            String category = failure instanceof org.springframework.mail.MailAuthenticationException ? "SMTP_AUTH"
+                    : failure instanceof org.springframework.mail.MailSendException ? "SMTP_SEND"
+                    : "DISPATCH_PROCESSING";
+            log.warn("Email dispatch failed outboxId={} kind={} category={} attempt={}",
+                    message.id(), message.kind(), category, message.attempt());
             retryOrFail(message);
         }
     }
@@ -115,10 +123,12 @@ public final class EmailOutboxDispatcher {
                 delaySeconds,message.id(),message.attempt());
     }
 
-    private static String validateOrigin(String value) {
+    static String validateOrigin(String value, boolean localDemo) {
         try {
             URI uri=URI.create(value);
-            if (!"https".equals(uri.getScheme()) || uri.getHost()==null || uri.getRawUserInfo()!=null
+            boolean loopback = localDemo && "http".equals(uri.getScheme()) && uri.getPort() > 0
+                    && ("127.0.0.1".equals(uri.getHost()) || "localhost".equals(uri.getHost()));
+            if ((!("https".equals(uri.getScheme()) || loopback)) || uri.getHost()==null || uri.getRawUserInfo()!=null
                     || uri.getRawQuery()!=null || uri.getRawFragment()!=null || !uri.getRawPath().isEmpty())
                 throw new IllegalArgumentException();
             return uri.toASCIIString();
