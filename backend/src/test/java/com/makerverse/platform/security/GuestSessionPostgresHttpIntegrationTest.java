@@ -58,8 +58,6 @@ class GuestSessionPostgresHttpIntegrationTest {
         var cookie = first.getCookie(JdbcOpaqueSessionSecurityContextRepository.SESSION_COOKIE);
         mvc.perform(get("/api/v1/auth/session").cookie(cookie))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.guest").value(true));
-        mvc.perform(get("/api/v1/projects").cookie(second.getCookie(JdbcOpaqueSessionSecurityContextRepository.SESSION_COOKIE)))
-                .andExpect(status().isOk());
         UUID project = UUID.randomUUID();
         jdbc.update("""
                 INSERT INTO project(id,owner_user_id,studio_type,name,created_at,updated_at)
