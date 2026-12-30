@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
-import { AuthApiError, authClient } from '../../api/authClient';
+import { AuthApiError } from '../../api/authClient';
 import type { AuthUser } from '../../api/authClient';
 import { calculateBook, createSavedBook, exportBook, reopenBook, saveBookRevision } from '../../api/bookClient';
 import type { BookCalculation, BookCalculationInput, BookExportFormat, SavedBook } from '../../api/bookClient';
@@ -8,6 +8,7 @@ import { listProjects } from '../../api/projectListingClient';
 import type { ProjectSummary } from '../../api/projectListingClient';
 import { BookPageWorkspace } from './BookPageWorkspace';
 import { StudioHeader } from '../StudioHeader';
+import { useAppSession } from '../../auth/AppSession';
 import './book-calculation.css';
 
 const pageCounts = Array.from({ length: 15 }, (_, index) => String(8 + index * 4));
@@ -37,6 +38,7 @@ function mutationDeadline() {
 }
 
 export default function BookCalculationPage() {
+  const { user: appUser, status: appStatus } = useAppSession();
   const [user, setUser] = useState<AuthUser | null>(null);
   const [sessionState, setSessionState] = useState<'checking' | 'signed-out' | 'ready' | 'unavailable'>('checking');
   const [input, setInput] = useState(emptyInput);
@@ -61,12 +63,9 @@ export default function BookCalculationPage() {
   const lastRequested = useRef('');
 
   useEffect(() => {
-    let active = true;
-    authClient.session().then((session) => {
-      if (active) { setUser(session); setSessionState(session ? 'ready' : 'signed-out'); }
-    }).catch(() => { if (active) setSessionState('unavailable'); });
-    return () => { active = false; };
-  }, []);
+    setUser(appUser);
+    setSessionState(appStatus === 'checking' ? 'checking' : appStatus === 'unavailable' ? 'unavailable' : appUser ? 'ready' : 'signed-out');
+  }, [appUser, appStatus]);
 
   useEffect(() => {
     const count = input.printedPageCount;
@@ -246,7 +245,8 @@ export default function BookCalculationPage() {
         <p>Arrange pages into folded sheets for printing. Choose a preset, reorder pages, then calculate the front and back sheet layout.</p></div>
       {sessionState === 'checking' && <p role="status">Checking your account…</p>}
       {sessionState === 'unavailable' && <p className="book-calc-message" role="alert">Account status is unavailable. Refresh after the local service is running.</p>}
-      {sessionState === 'signed-out' && <section className="book-calc-card book-calc-gate" aria-labelledby="book-auth-title">
+      {sessionState === 'signed-out' && appStatus === 'guest' && <section className="book-calc-card"><h2>Guest session</h2><p>Book calculations currently require an account. Your guest browsing session remains active across the workshop.</p><a href="#/projects">Back to studios</a></section>}
+      {sessionState === 'signed-out' && appStatus !== 'guest' && <section className="book-calc-card book-calc-gate" aria-labelledby="book-auth-title">
         <h2 id="book-auth-title">Sign in to calculate a Book</h2><p>This calculation is available only to an authenticated account.</p>
         {error && <p role="alert">{error}</p>}<a className="book-calc-button" href="#/auth">Sign in</a>
       </section>}

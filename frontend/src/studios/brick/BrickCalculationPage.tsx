@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
-import { AuthApiError, authClient } from '../../api/authClient';
+import { AuthApiError } from '../../api/authClient';
 import type { AuthUser } from '../../api/authClient';
 import { calculateBrick, createSavedBrickConfiguration, exportSavedBrickRevision, getBrickCatalogue, reopenBrickRevision, saveBrickRevision } from '../../api/brickClient';
 import type { BrickCalculation, BrickCalculationInput, BrickCatalogue, BrickPlacementInput, BrickSavedConfiguration } from '../../api/brickClient';
 import { BrickWorkbench } from './BrickWorkbench';
 import { BrickPreview } from './BrickPreview';
 import { StudioHeader } from '../StudioHeader';
+import { useAppSession } from '../../auth/AppSession';
 import './brick-calculation.css';
 
 type PlacementDraft = Omit<BrickPlacementInput, 'placementId' | 'x' | 'y' | 'z'> & {
@@ -32,6 +33,7 @@ const demoCoordinates: Record<string, Array<[number, number, number, string]>> =
 };
 
 export default function BrickCalculationPage() {
+  const { user: appUser, status: appStatus } = useAppSession();
   const [user, setUser] = useState<AuthUser | null>(null);
   const [sessionState, setSessionState] = useState<'checking' | 'signed-out' | 'ready' | 'unavailable'>('checking');
   const [placements, setPlacements] = useState<PlacementDraft[]>([newPlacement()]);
@@ -58,12 +60,9 @@ export default function BrickCalculationPage() {
     && catalogue.version === historicalRevision.configuration.catalogueVersion;
 
   useEffect(() => {
-    let active = true;
-    authClient.session().then((session) => {
-      if (active) { setUser(session); setSessionState(session ? 'ready' : 'signed-out'); }
-    }).catch(() => { if (active) setSessionState('unavailable'); });
-    return () => { active = false; };
-  }, []);
+    setUser(appUser);
+    setSessionState(appStatus === 'checking' ? 'checking' : appStatus === 'unavailable' ? 'unavailable' : appUser ? 'ready' : 'signed-out');
+  }, [appUser, appStatus]);
 
   useEffect(() => {
     if (sessionState !== 'ready') return;
@@ -246,7 +245,8 @@ export default function BrickCalculationPage() {
         <p className="brick-calc-caveat">Synthetic digital model only. It does not validate real-part compatibility, supply, physical assembly, or structural strength.</p></div>
       {sessionState === 'checking' && <p role="status">Checking your account…</p>}
       {sessionState === 'unavailable' && <p role="alert">Account status is unavailable. Refresh after the local service is running.</p>}
-      {sessionState === 'signed-out' && <section className="brick-calc-card" aria-labelledby="brick-signin-title">
+      {sessionState === 'signed-out' && appStatus === 'guest' && <section className="brick-calc-card"><h2>Guest session</h2><p>Brick calculations currently require an account. Your guest browsing session remains active across the workshop.</p><a href="#/projects">Back to studios</a></section>}
+      {sessionState === 'signed-out' && appStatus !== 'guest' && <section className="brick-calc-card" aria-labelledby="brick-signin-title">
         <h2 id="brick-signin-title">Sign in to calculate a Brick design</h2><p>This local calculation requires an authenticated account.</p>
         <a className="brick-calc-button" href="#/auth">Sign in</a></section>}
       {sessionState === 'ready' && user && <>

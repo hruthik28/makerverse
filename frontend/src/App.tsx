@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { getHealth } from './api/client';
 import AuthExperience from './auth/AuthExperience';
+import { useAppSession } from './auth/AppSession';
 import PaperWorkspace from './studios/paper/PaperWorkspace';
 import BookCalculationPage from './studios/book/BookCalculationPage';
 import BrickCalculationPage from './studios/brick/BrickCalculationPage';
@@ -62,6 +63,7 @@ function routeFor(screen: Screen, id = 'p1', studio: Studio = 'paper') {
 }
 
 function App() {
+  const { status: sessionStatus } = useAppSession();
   const [serviceState, setServiceState] = useState<'checking' | 'available' | 'unavailable'>('checking');
   const [route, setRoute] = useState(readLocation);
   const [projects, setProjects] = useState(seedProjects);
@@ -197,7 +199,7 @@ function App() {
         </div>
         <div className="topbar-actions">
           <span className="prototype-pill"><span aria-hidden="true" />Prototype</span>
-          <button className="avatar-button" type="button" aria-label={route.liveListing ? 'Account' : 'Sign in or manage your account'} onClick={() => { window.location.hash = '#/auth'; }}>{route.liveListing ? 'Account' : 'Sign in'}</button>
+          <button className="avatar-button" type="button" aria-label={sessionStatus === 'guest' ? 'Guest account options' : sessionStatus === 'account' ? 'Account' : 'Sign in or manage your account'} onClick={() => { window.location.hash = '#/auth'; }}>{sessionStatus === 'guest' ? 'Guest' : sessionStatus === 'account' || route.liveListing ? 'Account' : 'Sign in'}</button>
         </div>
       </header>
 

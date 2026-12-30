@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { PointerEvent } from 'react';
-import { authClient } from '../../api/authClient';
+import { useAppSession } from '../../auth/AppSession';
 import { assessPaper, createPaper, derivePaper, openPaper, paperAvailable, paperCanvasHistory, openPaperCanvasRevision, savePaperCanvasV2, exportPaperCanvasRevision } from '../../api/paperClient';
 import type { PaperAssessment, PaperCanvasRevision, PaperCanvasV2, PaperConfig, PaperDesign, PaperFamily, PaperProject } from '../../api/paperClient';
 import { svgPoint, useEditHistory } from '../editHistory';import { useTouchDrag } from '../useTouchDrag';
@@ -23,6 +23,7 @@ const labels: Record<PaperFamily, string> = { CUBE: 'Cube', CUBOID: 'Cuboid',
   TRIANGULAR_PRISM: 'Triangular prism', SQUARE_PYRAMID: 'Square pyramid' };
 
 export default function PaperWorkspace() {
+  const { user: appUser, status: appStatus } = useAppSession();
   const history = useEditHistory(initial());
   const { value: draft, commit } = history;
   const [state, setState] = useState<'checking' | 'signed-out' | 'available' | 'unavailable'>('checking');
@@ -63,13 +64,15 @@ export default function PaperWorkspace() {
   const displayDesign = validDesign ?? (drag.current?.mode === 'resize' ? design : null);
   useEffect(() => {
     let active = true;
-    authClient.session().then(async user => {
-      if (!user) { if (active) setState('signed-out'); return; }
+    if (appStatus === 'checking') return;
+    if (appStatus === 'unavailable') { setState('unavailable'); return; }
+    if (!appUser) { setState('signed-out'); return; }
+    void (async () => {
       try { await paperAvailable(); if (active) setState('available'); }
       catch { if (active) setState('unavailable'); }
-    }).catch(() => { if (active) setState('unavailable'); });
+    })();
     return () => { active = false; };
-  }, []);
+  }, [appUser, appStatus]);
   useEffect(() => {
     if (state !== 'available') return;
     let active = true;
@@ -242,7 +245,7 @@ export default function PaperWorkspace() {
     <StudioHeader studio="Paper" />
     <main className="maker-studio-main"><div className="studio-intro"><h1>Paper workspace</h1><p>Design a validated net on a 210 × 297 mm sheet.</p></div>
     {state === 'checking' && <p role="status">Checking account…</p>}
-    {state === 'signed-out' && <section className="studio-empty"><h2>Your Paper workbench</h2><p>Sign in to edit nets and open your saved Paper projects.</p><a className="button button--primary" href="#/auth">Sign in to open Paper Studio</a></section>}
+    {state === 'signed-out' && <section className="studio-empty"><h2>Paper editing is not enabled here</h2><p>The Paper workbench requires separate target verification and activation approval.</p><a className="button button--secondary" href="#/projects">Back to studios</a></section>}
     {state === 'unavailable' && <section className="studio-empty" role="status"><h2>Paper editing is not enabled here</h2><p>The Paper workbench needs separate target verification and activation approval. Your account remains available.</p><a className="button button--secondary" href="#/book-calculation">Explore Book Studio</a></section>}
     {state === 'available' && <div className="studio-layout">
       <div className="studio-stage paper-stage">

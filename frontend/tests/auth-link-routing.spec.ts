@@ -15,8 +15,32 @@ test('reset link remains available after initialization and is removed from the 
 });
 
 test('guest browsing is available from sign in without creating an account', async ({ page }) => {
+  await page.route('**/api/v1/auth/session', route => route.fulfill({ status: 401, body: '{}' }));
   await page.goto('/#/auth');
-  await page.getByRole('link', { name: 'Explore as guest' }).click();
+  await page.getByRole('button', { name: 'Explore as guest' }).click();
   await expect(page).toHaveURL(/#\/projects$/);
   await expect(page.getByRole('heading', { name: 'Your projects' })).toBeVisible();
+  await page.goto('/#/book-calculation');
+  await expect(page.getByRole('heading', { name: 'Guest session' })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Guest session' })).toBeVisible();
+  await page.getByRole('link', { name: 'Back to studios' }).click();
+  await page.getByRole('link', { name: /Brick Studio/ }).click();
+  await expect(page.getByRole('heading', { name: 'Guest session' })).toBeVisible();
+});
+
+test('an application account is reused across studio navigation', async ({ page }) => {
+  let sessionChecks = 0;
+  await page.route('**/api/v1/auth/session', route => {
+    sessionChecks++;
+    return route.fulfill({ json: { id: '00000000-0000-4000-8000-000000000001', email: 'test@example.invalid' } });
+  });
+  await page.route('**/api/v1/brick/catalogue', route => route.fulfill({ json: { releaseId: 'TEST', version: 1, parts: [] } }));
+  await page.goto('/#/book-calculation');
+  await expect(page.getByText('test@example.invalid')).toBeVisible();
+  const initialChecks = sessionChecks;
+  await page.getByRole('link', { name: 'Projects', exact: true }).click();
+  await page.getByRole('link', { name: /Brick Studio/ }).click();
+  await expect(page.getByText('test@example.invalid')).toBeVisible();
+  expect(sessionChecks).toBe(initialChecks);
 });
