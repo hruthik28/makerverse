@@ -58,33 +58,30 @@ public final class PaperPdfExport {
         BigDecimal heightMm = landscape ? sheet.widthMm() : sheet.heightMm();
         String project = projectId.toString().toLowerCase(Locale.ROOT);
         String filename = "makerverse-paper-" + project + "-r" + revisionVersion + ".pdf";
-        String content = content(design.markings(), PaperDesignDerivation.panelLabels(design.net()), layout.placement());
+        String content = content(design.markings(), PaperDesignDerivation.panelLabels(design.net()), layout.placement(), heightMm);
         return new Export(filename, pdf(widthMm, heightMm, content));
     }
 
     private static String content(PaperNetMarkings.Markings markings, List<PaperDesignDerivation.PanelLabel> labels,
-                                  PaperSheetLayout.Placement placement) {
+                                  PaperSheetLayout.Placement placement,
+                                  BigDecimal sheetHeightMm) {
         StringBuilder result = new StringBuilder(4096)
                 .append("q\n0 G\n").append(decimal(mmToPoints(new BigDecimal("0.25")))).append(" w\n");
-        for (PaperNetMarkings.Line line : markings.cutLines()) appendLine(result, line, placement);
+        for (PaperNetMarkings.Line line : markings.cutLines()) appendLine(result, line, placement, sheetHeightMm);
         result.append("0.09 0.42 0.36 RG\n[")
                 .append(decimal(mmToPoints(new BigDecimal("2")))).append(' ')
                 .append(decimal(mmToPoints(BigDecimal.ONE))).append("] 0 d\n");
-        for (PaperNetMarkings.Line line : markings.foldLines()) appendLine(result, line, placement);
+        for (PaperNetMarkings.Line line : markings.foldLines()) appendLine(result, line, placement, sheetHeightMm);
         result.append("0 g\n");
         for (var label : labels) {
             result.append("% panel ").append(label.faceId()).append('\n');
-            double minY = label.pixels().stream().mapToDouble(PaperDesignDerivation.Pixel::y).min().orElseThrow();
-            double maxY = label.pixels().stream().mapToDouble(p -> p.y() + p.size()).max().orElseThrow();
             for (var pixel : label.pixels()) {
-                // Glyph rows run top to bottom in the shared vector label representation.
-                double y = minY + maxY - pixel.y() - pixel.size();
-                var a = transform(new PaperNetGenerator.Point(pixel.x(), y), placement);
-                var b = transform(new PaperNetGenerator.Point(pixel.x() + pixel.size(), y + pixel.size()), placement);
+                var a = transform(new PaperNetGenerator.Point(pixel.x(), pixel.y()), placement);
+                var b = transform(new PaperNetGenerator.Point(pixel.x() + pixel.size(), pixel.y() + pixel.size()), placement);
                 BigDecimal x = mmToPoints(BigDecimal.valueOf(Math.min(a.x(), b.x())));
-                BigDecimal pdfY = mmToPoints(BigDecimal.valueOf(Math.min(a.y(), b.y())));
+                BigDecimal y = mmToPoints(sheetHeightMm.subtract(BigDecimal.valueOf(Math.max(a.y(), b.y())), PDF_MATH));
                 BigDecimal size = mmToPoints(BigDecimal.valueOf(pixel.size()));
-                result.append(decimal(x)).append(' ').append(decimal(pdfY)).append(' ')
+                result.append(decimal(x)).append(' ').append(decimal(y)).append(' ')
                         .append(decimal(size)).append(' ').append(decimal(size)).append(" re f\n");
             }
         }
@@ -92,13 +89,13 @@ public final class PaperPdfExport {
     }
 
     private static void appendLine(StringBuilder output, PaperNetMarkings.Line line,
-                                   PaperSheetLayout.Placement placement) {
+                                   PaperSheetLayout.Placement placement, BigDecimal sheetHeightMm) {
         PaperNetGenerator.Point start = transform(line.start(), placement);
         PaperNetGenerator.Point end = transform(line.end(), placement);
         BigDecimal startX = mmToPoints(BigDecimal.valueOf(start.x()));
-        BigDecimal startY = mmToPoints(BigDecimal.valueOf(start.y()));
+        BigDecimal startY = mmToPoints(sheetHeightMm.subtract(BigDecimal.valueOf(start.y()), PDF_MATH));
         BigDecimal endX = mmToPoints(BigDecimal.valueOf(end.x()));
-        BigDecimal endY = mmToPoints(BigDecimal.valueOf(end.y()));
+        BigDecimal endY = mmToPoints(sheetHeightMm.subtract(BigDecimal.valueOf(end.y()), PDF_MATH));
         output.append(decimal(startX)).append(' ').append(decimal(startY)).append(" m ")
                 .append(decimal(endX)).append(' ').append(decimal(endY)).append(" l S\n");
     }
@@ -110,7 +107,7 @@ public final class PaperPdfExport {
         return new PaperNetGenerator.Point(x + placement.offsetXmm(), y + placement.offsetYmm());
     }
 
-    private static byte[] pdf(BigDecimal widthMm, BigDecimal heightMm, String stream) {
+    static byte[] pdf(BigDecimal widthMm, BigDecimal heightMm, String stream) {
         String width = decimal(mmToPoints(widthMm));
         String height = decimal(mmToPoints(heightMm));
         byte[] streamBytes = stream.getBytes(StandardCharsets.US_ASCII);

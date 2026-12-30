@@ -89,10 +89,8 @@ export function editedBrickScene(previous: DraftPlacement[], next: DraftPlacemen
     const a = previous[i], b = next[i];
     if (a.placementId !== b.placementId || a.partCode !== b.partCode ||
         a.color !== b.color || a.rotationCode !== b.rotationCode) return null;
-    const coordinateChanges = Number(a.x !== b.x) + Number(a.y !== b.y) + Number(a.z !== b.z);
-    if (coordinateChanges) {
-      if (coordinateChanges !== 1 || changed !== -1 ||
-          ![b.x, b.y, b.z].every(v => Number.isSafeInteger(Number(v)))) return null;
+    if (a.x !== b.x || a.y !== b.y || a.z !== b.z) {
+      if (changed !== -1 || ![b.x, b.y, b.z].every(v => Number.isSafeInteger(Number(v)))) return null;
       changed = i;
     }
   }
@@ -102,8 +100,7 @@ export function editedBrickScene(previous: DraftPlacement[], next: DraftPlacemen
   if (index < 0) return null;
   const x = Number(placement.x), y = Number(placement.y), z = Number(placement.z);
   const box = { ...scene.boxes[index], placement, origin: project(x, y, z), depth: x + y + z };
-  const byId = new Map(next.map(p => [p.placementId, p]));
-  const boxes = scene.boxes.map(box => ({ ...box, placement: byId.get(box.id)! }));
+  const boxes = scene.boxes.slice();
   boxes.splice(index, 1);
   const compare = (a: Box, b: Box) => a.depth - b.depth || a.id.localeCompare(b.id);
   let low = 0, high = boxes.length;

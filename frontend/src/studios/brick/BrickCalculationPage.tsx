@@ -1,10 +1,12 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { AuthApiError, authClient } from '../../api/authClient';
 import type { AuthUser } from '../../api/authClient';
 import { calculateBrick, createSavedBrickConfiguration, exportSavedBrickRevision, getBrickCatalogue, reopenBrickRevision, saveBrickRevision } from '../../api/brickClient';
 import type { BrickCalculation, BrickCalculationInput, BrickCatalogue, BrickPlacementInput, BrickSavedConfiguration } from '../../api/brickClient';
+import { BrickWorkbench } from './BrickWorkbench';
 import { BrickPreview } from './BrickPreview';
+import { StudioHeader } from '../StudioHeader';
 import './brick-calculation.css';
 
 type PlacementDraft = Omit<BrickPlacementInput, 'placementId' | 'x' | 'y' | 'z'> & {
@@ -29,7 +31,7 @@ const demoCoordinates: Record<string, Array<[number, number, number, string]>> =
     [0, 0, 3, 'unit'], [1, 0, 3, 'unit'], [0, 0, 4, 'plate2'], [0, 0, 5, 'unit']],
 };
 
-export default function BrickCalculationPage({ calculationOnly = false }: { calculationOnly?: boolean }) {
+export default function BrickCalculationPage() {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [sessionState, setSessionState] = useState<'checking' | 'signed-out' | 'ready' | 'unavailable'>('checking');
   const [placements, setPlacements] = useState<PlacementDraft[]>([newPlacement()]);
@@ -47,7 +49,13 @@ export default function BrickCalculationPage({ calculationOnly = false }: { calc
   const [catalogueError, setCatalogueError] = useState('');
   const [catalogueQuery, setCatalogueQuery] = useState('');
   const [savedRevisionId, setSavedRevisionId] = useState('');
-  const [historical, setHistorical] = useState(false);
+  const [historicalRevision, setHistoricalRevision] = useState<BrickSavedConfiguration | null>(null);
+  const [autoCalculate, setAutoCalculate] = useState(false);
+  const calculationSequence = useRef(0);
+  const lastCalculation = useRef('');
+  const historical = historicalRevision !== null;
+  const canRestore = historicalRevision !== null && catalogue?.releaseId === historicalRevision.configuration.catalogueRelease
+    && catalogue.version === historicalRevision.configuration.catalogueVersion;
 
   useEffect(() => {
     let active = true;
@@ -66,6 +74,8 @@ export default function BrickCalculationPage({ calculationOnly = false }: { calc
   }, [sessionState]);
 
   function invalidate() {
+    calculationSequence.current++;
+    lastCalculation.current = '';
     setResult(null); setError(''); setFieldErrors({}); setSavedRevisionId(''); setSaveNotice('');
   }
 
@@ -73,12 +83,12 @@ export default function BrickCalculationPage({ calculationOnly = false }: { calc
     setPlacements(demoCoordinates[name].map(([x, y, z, partCode]) => ({
       placementId: crypto.randomUUID(), partCode, color: 'red', x: String(x), y: String(y), z: String(z), rotationCode: '0',
     })));
-    setInventory({}); setSavedProjectId(''); setSavedVersion(null); setHistorical(false);
+    setInventory({}); setSavedProjectId(''); setSavedVersion(null); setHistoricalRevision(null);
     invalidate(); setSaveNotice(`Loaded ${name} demo as a new unsaved design.`);
   }
 
   function startEmpty() {
-    setPlacements([]); setInventory({}); setSavedProjectId(''); setSavedVersion(null); setHistorical(false);
+    setPlacements([]); setInventory({}); setSavedProjectId(''); setSavedVersion(null); setHistoricalRevision(null);
     invalidate(); setSaveNotice('Started an empty, unsaved design.');
   }
 
@@ -128,15 +138,37 @@ export default function BrickCalculationPage({ calculationOnly = false }: { calc
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (busy || !user) return;
+    const sequence = ++calculationSequence.current;
+    lastCalculation.current = JSON.stringify(buildInput());
+    setAutoCalculate(true);
     setBusy(true); setError(''); setFieldErrors({}); setResult(null);
-    try { setResult(await calculateBrick(buildInput())); }
+    try { const next = await calculateBrick(buildInput()); if (sequence === calculationSequence.current) setResult(next); }
     catch (reason) {
       if (reason instanceof AuthApiError && reason.status === 401) {
         setUser(null); setSessionState('signed-out'); setError('Your session expired. Sign in again to calculate a Brick design.');
       } else if (reason instanceof AuthApiError) { setError(reason.message); setFieldErrors(reason.fieldErrors); }
       else setError('The calculation could not be completed. Try again shortly.');
-    } finally { setBusy(false); }
+    } finally { if (sequence === calculationSequence.current) setBusy(false); }
   }
+
+  useEffect(() => {
+    if (!autoCalculate || !user || historical || placements.length === 0) return;
+    const input = buildInput();
+    const key = JSON.stringify(input);
+    if (key === lastCalculation.current) return;
+    const timer = window.setTimeout(() => {
+      const sequence = ++calculationSequence.current;
+      lastCalculation.current = key;
+      calculateBrick(input).then(next => {
+        if (sequence === calculationSequence.current) setResult(next);
+      }).catch(() => {
+        if (sequence === calculationSequence.current) setError('The updated construction could not be calculated.');
+      });
+    }, 600);
+    return () => window.clearTimeout(timer);
+  // The input is rebuilt when placements or inventory change.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [placements, inventory, autoCalculate, user, historical]);
 
   async function download(format: 'csv' | 'pdf') {
     if (!user || !result || result.status !== 'READY' || !savedRevisionId || !savedProjectId || historical || busy) return;
@@ -158,7 +190,7 @@ export default function BrickCalculationPage({ calculationOnly = false }: { calc
 
   function applySaved(saved: BrickSavedConfiguration) {
     setSavedProjectId(saved.projectId); setSavedVersion(saved.currentVersion);
-    setSavedRevisionId(saved.revisionId); setHistorical(!saved.current);
+    setSavedRevisionId(saved.revisionId); setHistoricalRevision(saved.current ? null : saved);
     setReopenProjectId(saved.projectId); setReopenVersion(String(saved.revisionVersion));
     setPlacements(saved.configuration.placements.map((p) => ({ ...p, x: String(p.x), y: String(p.y), z: String(p.z) })));
     setInventory(Object.fromEntries(saved.configuration.inventory.map((item) =>
@@ -167,15 +199,23 @@ export default function BrickCalculationPage({ calculationOnly = false }: { calc
   }
 
   async function saveDesign() {
-    if (!user || !result || busy || historical) return;
+    if (!user || !result || busy || (historical && !canRestore)) return;
     setBusy(true); setError(''); setSaveNotice('');
     try {
-      const input = buildInput();
+      const previous = historicalRevision?.configuration;
+      const input: BrickCalculationInput = previous ? { configuration: {
+        studio: 'BRICK', catalogueVersion: previous.catalogueVersion,
+        placements: previous.placements,
+        inventory: previous.inventory.flatMap(({ partCode, color, availableQuantity }) =>
+          availableQuantity === null ? [] : [{ partCode, color, availableQuantity }]),
+      } } : buildInput();
       const saved = savedProjectId && savedVersion !== null
         ? await saveBrickRevision(savedProjectId, savedVersion, input)
         : await createSavedBrickConfiguration(input);
       applySaved(saved);
-      setSaveNotice(`Saved Brick revision ${saved.revisionVersion} in ${saved.projectId}.`);
+      setSaveNotice(historicalRevision
+        ? `Restored Brick revision ${historicalRevision.revisionVersion} as revision ${saved.revisionVersion}.`
+        : `Saved Brick revision ${saved.revisionVersion} in ${saved.projectId}.`);
     } catch (reason) {
       if (reason instanceof AuthApiError && reason.status === 401) {
         setUser(null); setSessionState('signed-out'); setError('Your session expired. Sign in again to save this design.');
@@ -197,13 +237,12 @@ export default function BrickCalculationPage({ calculationOnly = false }: { calc
     } finally { setBusy(false); }
   }
 
-  return <div className="brick-calc-page">
+  return <div className="brick-calc-page maker-studio maker-studio--brick">
     <a className="skip-link" href="#brick-main">Skip to main content</a>
-    <header className="brick-calc-header"><a href="#/projects" aria-label="MAKERVERSE project preview">◇ makerverse</a>
-      <span>Brick Studio · local calculation</span><a href="#/auth">Account</a></header>
-    <main id="brick-main" className="brick-calc-main" tabIndex={-1}>
-      <div className="brick-calc-heading"><p className="brick-calc-kicker">Local Brick workspace</p>
-        <h1>Brick calculation</h1><p>{calculationOnly ? 'Arrange synthetic grid parts and review digital stages. Designs are temporary.' : 'Arrange synthetic grid parts, review digital stages, and save a revision to export its instructions and parts list.'}</p>
+    <StudioHeader studio="Brick" />
+    <main id="brick-main" className="brick-calc-main maker-studio-main" tabIndex={-1}>
+      <div className="studio-intro">
+        <h1>Brick calculation</h1><p>Arrange synthetic grid parts, review digital stages, and save a revision to export its instructions and parts list.</p>
         <p className="brick-calc-caveat">Synthetic digital model only. It does not validate real-part compatibility, supply, physical assembly, or structural strength.</p></div>
       {sessionState === 'checking' && <p role="status">Checking your account…</p>}
       {sessionState === 'unavailable' && <p role="alert">Account status is unavailable. Refresh after the local service is running.</p>}
@@ -212,6 +251,20 @@ export default function BrickCalculationPage({ calculationOnly = false }: { calc
         <a className="brick-calc-button" href="#/auth">Sign in</a></section>}
       {sessionState === 'ready' && user && <>
         <p className="brick-calc-account">Signed in as <strong>{user.email}</strong> · <a href="#/auth">Account settings</a></p>
+        <div className="studio-layout">
+        <div className="studio-stage brick-stage">
+          <div className="brick-calc-downloads brick-starters" aria-label="Demonstration designs">
+            <button type="button" className="brick-calc-secondary" onClick={startEmpty} disabled={busy}>Start empty design</button>
+            {Object.keys(demoCoordinates).map((name) => <button type="button" className="brick-calc-secondary"
+              key={name} onClick={() => loadDemo(name)} disabled={busy || !catalogue}>Load {name} demo</button>)}
+          </div>
+          <BrickWorkbench placements={placements} parts={catalogue?.parts ?? []} disabled={busy || historical} result={result}
+            onChange={next => { setPlacements(next); invalidate(); }} />
+          <BrickPreview placements={placements} parts={catalogue?.parts ?? []} bounds={result?.bounds} />
+          {result && <BrickResults result={result} onDownload={download} busy={busy}
+            canExport={Boolean(savedRevisionId && savedProjectId && !historical)} />}
+        </div>
+        <aside className="studio-inspector" aria-label="Brick controls">
         <section className="brick-calc-card" aria-labelledby="brick-catalogue-title">
           <h2 id="brick-catalogue-title">Component catalogue</h2>
           {catalogueError && <p role="alert">{catalogueError}</p>}
@@ -226,13 +279,7 @@ export default function BrickCalculationPage({ calculationOnly = false }: { calc
               Colors {part.colors.join(', ')} · Rotations {part.rotations.map((rotation) => `${rotation}°`).join(', ')}
             </li>)}</ul>
           </>}
-          <div className="brick-calc-downloads" aria-label="Demonstration designs">
-            <button type="button" className="brick-calc-secondary" onClick={startEmpty} disabled={busy}>Start empty design</button>
-            {Object.keys(demoCoordinates).map((name) => <button type="button" className="brick-calc-secondary"
-              key={name} onClick={() => loadDemo(name)} disabled={busy || !catalogue}>Load {name} demo</button>)}
-          </div>
         </section>
-        <BrickPreview placements={placements} parts={catalogue?.parts ?? []} bounds={result?.bounds} />
         <form className="brick-calc-card" onSubmit={(event) => void submit(event)}>
           <fieldset disabled={busy}><legend>Placements · {catalogue?.releaseId ?? 'Catalogue'}</legend>
             {placements.map((placement, index) => {
@@ -268,16 +315,17 @@ export default function BrickCalculationPage({ calculationOnly = false }: { calc
           {error && <p className="brick-calc-error" role="alert">{error}</p>}
           {fieldErrors['/configuration/placements'] && <p role="alert">{fieldErrors['/configuration/placements']}</p>}
           <button className="brick-calc-button" type="submit" disabled={busy || placements.length === 0 || !catalogue}>{busy ? 'Calculating…' : 'Calculate Brick design'}</button>
-          <p className="brick-calc-hint">Calculations are temporary. { !calculationOnly && 'A project is created only when you select Save.' }</p>
+          <p className="brick-calc-hint">Calculations are temporary. A project is created only when you select Save.</p>
         </form>
-        {result && <BrickResults result={result} onDownload={download} busy={busy}
-          canExport={Boolean(savedRevisionId && savedProjectId && !historical)} />}
-        {!calculationOnly && <section className="brick-calc-card brick-save-card" aria-labelledby="brick-save-title">
+        <section className="brick-calc-card brick-save-card" aria-labelledby="brick-save-title">
           <h2 id="brick-save-title">Save or reopen a Brick revision</h2>
           <p>Saving is explicit. Revisions retain their exact immutable synthetic catalogue release.</p>
-          {historical && <p>Historical revision is read only for saving. Load a demo to start a new project.</p>}
-          <button className="brick-calc-button" type="button" disabled={busy || !result || historical} onClick={() => void saveDesign()}>
-            {busy ? 'Saving…' : savedVersion === null ? 'Save as Brick project' : `Save new revision (current ${savedVersion})`}
+          {historical && <p>{canRestore ? 'Restore this configuration as a new revision.'
+            : 'This revision can be viewed. Restoration requires its catalogue release to be active.'}</p>}
+          <button className="brick-calc-button" type="button" disabled={busy || !result || (historical && !canRestore)}
+            onClick={() => void saveDesign()}>
+            {busy ? 'Saving…' : historical ? 'Restore as new revision' : savedVersion === null ? 'Save as Brick project'
+              : `Save new revision (current ${savedVersion})`}
           </button>
           {savedProjectId && <p role="status">Saved project {savedProjectId}, revision {savedVersion}.</p>}
           <form onSubmit={(event) => void reopenRevision(event)}>
@@ -289,7 +337,9 @@ export default function BrickCalculationPage({ calculationOnly = false }: { calc
           </form>
           {saveNotice && <p role="status">{saveNotice}</p>}
           {error && <p className="brick-calc-error" role="alert">{error}</p>}
-        </section>}
+        </section>
+        </aside>
+        </div>
       </>}
     </main>
   </div>;
@@ -301,9 +351,10 @@ function BrickResults({ result, onDownload, busy, canExport }: { result: BrickCa
     <p role="status">{result.status === 'READY' ? 'Digital design ready' : 'Digital design blocked'} · {result.connected ? 'connected' : 'disconnected'} · {result.catalogueRelease}</p>
     {result.findings.length > 0 && <ul aria-label="Validation findings">{result.findings.map((finding, index) =>
       <li key={`${finding.code}-${index}`}>{finding.code}: {finding.targetIds.join(', ')}</li>)}</ul>}
-    <h3>Derived inventory</h3><table><thead><tr><th>Part</th><th>Color</th><th>Required</th><th>Available</th><th>Missing</th><th>Status</th></tr></thead><tbody>
-      {result.inventory.map((line) => <tr key={`${line.partCode}-${line.color}`}><td>{line.partCode}</td><td>{line.color}</td><td>{line.requiredQuantity}</td>
-        <td>{line.availableQuantity ?? 'Unknown'}</td><td>{line.missingQuantity ?? 'Unknown'}</td><td>{line.state}</td></tr>)}</tbody></table>
+    <h3>Derived inventory</h3><div className="brick-inventory-table"><table><thead><tr><th>Part</th><th>Color</th><th>Required</th><th>Available</th><th>Missing</th><th>Status</th></tr></thead><tbody>
+      {result.inventory.map((line) => <tr key={`${line.partCode}-${line.color}`}><td>{line.partCode}</td>
+        <td><span className="brick-inventory-color"><i aria-hidden="true" data-color={line.color} />{line.color}</span></td><td>{line.requiredQuantity}</td>
+        <td>{line.availableQuantity ?? 'Unknown'}</td><td>{line.missingQuantity ?? 'Unknown'}</td><td><span className="brick-stock-state" data-state={line.state}>{line.state}</span></td></tr>)}</tbody></table></div>
     <h3>Placement bounds</h3><ul>{result.bounds.map((item) => <li key={item.placementId}>{item.placementId}: {item.bounds.minX},{item.bounds.minY},{item.bounds.minZ} to {item.bounds.maxX},{item.bounds.maxY},{item.bounds.maxZ}</li>)}</ul>
     {result.status === 'READY' && <><h3>Digital placement stages</h3>{result.stages.map((stage) => <section className="brick-calc-stage" key={stage.number} aria-label={`Stage ${stage.number}`}>
       <h4>Stage {stage.number}</h4><ol>{result.instructions.steps.filter((step) => step.stage === stage.number).map((step) =>

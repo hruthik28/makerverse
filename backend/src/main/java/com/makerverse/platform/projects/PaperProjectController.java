@@ -14,7 +14,6 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RestController;
 import tools.jackson.databind.JsonNode;
@@ -53,12 +52,13 @@ public final class PaperProjectController {
     }
 
     @PostMapping("/api/v1/projects")
-    public ResponseEntity<?> create(@RequestBody JsonNode body,
-                                    @RequestHeader(value = DEADLINE_HEADER, required = false) String deadline,
+    public ResponseEntity<?> create(@RequestHeader(value = DEADLINE_HEADER, required = false) String deadline,
                                     HttpServletRequest request) {
         OwnerPrincipal owner = owner();
         limits.admit("paper:create", addresses.resolve(request), owner.userId().toString());
         rejectQuery(request);
+        JsonNode body = readBoundedBody(request);
+        if (body == null) return ResponseEntity.status(HttpStatus.PAYLOAD_TOO_LARGE).cacheControl(CacheControl.noStore()).build();
         CreateInput input = validateCreate(body, deadline);
         PaperProjectPersistence.CreatedProject result = persistence.create(owner.userId(), input.operationId(),
                 input.name(), "PAPER", deadline, authority.lineageId(), authority.authorityEpoch());
@@ -77,12 +77,16 @@ public final class PaperProjectController {
     }
 
     @PutMapping("/api/v1/projects/{projectId}/configuration")
-    public ResponseEntity<?> save(@PathVariable UUID projectId, @RequestBody JsonNode body,
+    public ResponseEntity<?> save(@PathVariable UUID projectId,
                                   @RequestHeader(value = DEADLINE_HEADER, required = false) String deadline,
                                   HttpServletRequest request) {
         OwnerPrincipal owner = owner();
         limits.admit("paper:save", addresses.resolve(request), owner.userId().toString());
         rejectQuery(request);
+        JsonNode body = readBoundedBody(request);
+        if (body == null) return ResponseEntity.status(HttpStatus.PAYLOAD_TOO_LARGE).cacheControl(CacheControl.noStore()).build();
+        if (body.path("configuration").toString().getBytes(java.nio.charset.StandardCharsets.UTF_8).length > PaperRequestBounds.MAX_CONFIGURATION_BYTES)
+            return ResponseEntity.status(HttpStatus.PAYLOAD_TOO_LARGE).cacheControl(CacheControl.noStore()).build();
         validateSaveShape(body, deadline);
         PaperProjectPersistence.SavedRevision result;
         try {
@@ -174,6 +178,19 @@ public final class PaperProjectController {
         if (request.getParameterMap().size() != 0) throw invalid("", "QUERY_NOT_ALLOWED");
     }
 
+    private static JsonNode readBoundedBody(HttpServletRequest request) {
+        String contentType = request.getContentType();
+        if (contentType == null || !contentType.split(";", 2)[0].trim().equalsIgnoreCase("application/json"))
+            throw invalid("", "JSON_REQUIRED");
+        try {
+            byte[] bytes = PaperRequestBounds.read(request.getInputStream());
+            if (bytes == null) return null;
+            return PaperCanonicalizer.decodeRawJson(bytes);
+        } catch (java.io.IOException | IllegalArgumentException malformed) {
+            throw invalid("", "INVALID_JSON");
+        }
+    }
+
     private static OwnerPrincipal owner() {
         var authentication = SecurityContextHolder.getContext().getAuthentication();
         if (authentication == null || !(authentication.getPrincipal() instanceof OwnerPrincipal principal))
@@ -181,7 +198,7 @@ public final class PaperProjectController {
         return principal;
     }
 
-    private static PaperRequestFailure invalid(String field, String code) {
+    static PaperRequestFailure invalid(String field, String code) {
         return new PaperRequestFailure(field, code);
     }
 

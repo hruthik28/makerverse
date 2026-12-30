@@ -1,5 +1,6 @@
 package com.makerverse.platform.projects;
 
+import com.makerverse.paper.PaperCanvasDraft;
 import com.makerverse.platform.persistence.DatabaseClockWatermark;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
@@ -469,6 +470,182 @@ public final class PaperProjectPersistence {
         }
     }
 
+    /**
+     * Persists one canonical Paper Canvas V2 revision through the existing
+     * owner-scoped transaction and database-clock fence. V1 SAVE remains on its
+     * original path; the schema version is deliberately part of the stored row.
+     */
+    public CanvasRevision saveCanvasV2(UUID ownerId, UUID projectId, JsonNode request,
+                                       String mutationNotAfter, UUID lineageId, UUID authorityEpoch) {
+        Objects.requireNonNull(ownerId); Objects.requireNonNull(projectId); Objects.requireNonNull(request);
+        Instant deadline = parseDeadline(mutationNotAfter);
+        CanvasInput input = validateCanvasV2(request);
+        String route = "PUT /projects/" + projectId + "/canvas-v2";
+        byte[] digest = canvasRequestHash(request, mutationNotAfter, route);
+        PaperCanonicalizer.Result canonical = PaperCanvasV2RevisionAdapter.fromEditorConfiguration(input.configuration());
+        byte[] snapshot = canonical.canonicalJson().getBytes(StandardCharsets.UTF_8);
+
+        return clock.withFencedSession(lineageId, authorityEpoch, session -> session.transaction((c, boundary) -> {
+            SaveHead head = lockSaveHead(c, ownerId, projectId);
+            if (head == null) throw new ProjectNotFoundException();
+            SavedReceipt existing = findSaveReceipt(c, ownerId, projectId, route, input.requestId());
+            if (existing != null) {
+                if (!MessageDigest.isEqual(existing.hash(), digest)) throw new IdempotencyKeyReusedException();
+                if (!existing.expiresAt().isAfter(boundary)) throw new IdempotencyReceiptExpiredException();
+                return readCanvasRevision(c, ownerId, projectId, existing.revisionId(), existing.version(), true,
+                        existing.expiresAt());
+            }
+            if (head.version() != input.expectedVersion())
+                throw new ExpectedVersionConflictException(input.expectedVersion(), head);
+            if (!deadline.isAfter(boundary)) throw new MutationWindowClosedException();
+
+            UUID revisionId = UUID.randomUUID();
+            try {
+                long nextVersion = head.version() + 1;
+                appendCanvasRevision(c, projectId, ownerId, revisionId, nextVersion, canonical, boundary);
+                insertEmptyPaperSubtype(c, revisionId);
+                try (var update = c.prepareStatement(
+                        "UPDATE project SET current_version=?, metadata_version=metadata_version+1, updated_at=? "
+                                + "WHERE id=? AND owner_user_id=? AND current_version=?")) {
+                    update.setLong(1, nextVersion); update.setTimestamp(2, java.sql.Timestamp.from(boundary));
+                    update.setObject(3, projectId); update.setObject(4, ownerId); update.setLong(5, head.version());
+                    if (update.executeUpdate() != 1) throw new ExpectedVersionConflictException(input.expectedVersion(), head);
+                }
+                UUID receiptId = UUID.randomUUID();
+                try (var receipt = c.prepareStatement(
+                                "INSERT INTO idempotency_record(id,user_id,route_key,request_id,request_hash,request_encoding_version,"
+                                + "resource_id,result_version,result_revision_id,created_at,expires_at) VALUES (?,?,?,?,?,1,?,?,?,?,?)")) {
+                    receipt.setObject(1, receiptId); receipt.setObject(2, ownerId); receipt.setString(3, route);
+                    receipt.setObject(4, input.requestId()); receipt.setBytes(5, digest); receipt.setObject(6, projectId);
+                    receipt.setLong(7, nextVersion); receipt.setObject(8, revisionId);
+                    receipt.setTimestamp(9, java.sql.Timestamp.from(boundary));
+                    receipt.setTimestamp(10, java.sql.Timestamp.from(boundary.plusSeconds(86400)));
+                    receipt.executeUpdate();
+                }
+                return readCanvasRevision(c, ownerId, projectId, revisionId, nextVersion, false,
+                        boundary.plusSeconds(86400));
+            } catch (SQLException | RuntimeException failure) {
+                // The enclosing fenced transaction rolls back all revision, head,
+                // subtype and receipt writes together.
+                throw failure;
+            }
+        }));
+    }
+
+    /** Owner-scoped exact read of a retained V2 revision by version. */
+    public Optional<CanvasRevision> getCanvasRevision(UUID ownerId, UUID projectId, long version) {
+        if (version < 1) throw new IllegalArgumentException("version must be positive");
+        try (Connection c = dataSource.getConnection()) {
+            c.setReadOnly(true); c.setTransactionIsolation(Connection.TRANSACTION_REPEATABLE_READ); c.setAutoCommit(false);
+            try (var s = c.prepareStatement("SELECT id FROM project_revision WHERE project_id=? AND owner_user_id=? "
+                    + "AND version=? AND studio_type='PAPER' AND studio_schema_version=2")) {
+                s.setObject(1, projectId); s.setObject(2, ownerId); s.setLong(3, version);
+                try (var r = s.executeQuery()) {
+                    if (!r.next()) { c.commit(); return Optional.empty(); }
+                    CanvasRevision result = readCanvasRevision(c, ownerId, projectId, r.getObject(1, UUID.class), version, false, null);
+                    c.commit(); return Optional.of(result);
+                }
+            } catch (SQLException | RuntimeException failure) {
+                try { c.rollback(); } catch (SQLException rollback) { failure.addSuppressed(rollback); }
+                throw failure;
+            }
+        } catch (SQLException e) { throw new PersistenceUnavailableException(e); }
+    }
+
+    /** Returns the current V2 head only; callers can fall back to the V1 reader for V1 projects. */
+    public Optional<CanvasRevision> getCanvasCurrentRevision(UUID ownerId, UUID projectId) {
+        try (Connection c = dataSource.getConnection(); var s = c.prepareStatement(
+                "SELECT r.id,r.version FROM project p JOIN project_revision r ON r.project_id=p.id "
+                        + "AND r.owner_user_id=p.owner_user_id AND r.version=p.current_version "
+                        + "WHERE p.id=? AND p.owner_user_id=? AND p.studio_type='PAPER' AND r.studio_schema_version=2")) {
+            s.setObject(1, projectId); s.setObject(2, ownerId);
+            try (var r = s.executeQuery()) {
+                if (!r.next()) return Optional.empty();
+                return Optional.of(readCanvasRevision(c, ownerId, projectId, r.getObject(1, UUID.class), r.getLong(2), false, null));
+            }
+        } catch (SQLException e) { throw new PersistenceUnavailableException(e); }
+    }
+
+    /** Owner-scoped immutable history projection; no head mutation or content rewrite occurs. */
+    public List<CanvasRevision> listCanvasRevisions(UUID ownerId, UUID projectId) {
+        try (Connection c = dataSource.getConnection(); var s = c.prepareStatement(
+                "SELECT id,version FROM project_revision WHERE project_id=? AND owner_user_id=? AND studio_type='PAPER' "
+                        + "AND studio_schema_version=2 ORDER BY version")) {
+            s.setObject(1, projectId); s.setObject(2, ownerId);
+            List<CanvasRevision> result = new java.util.ArrayList<>();
+            try (var r = s.executeQuery()) {
+                while (r.next()) result.add(readCanvasRevision(c, ownerId, projectId, r.getObject(1, UUID.class),
+                        r.getLong(2), false, null));
+            }
+            return List.copyOf(result);
+        } catch (SQLException e) { throw new PersistenceUnavailableException(e); }
+    }
+
+    private CanvasInput validateCanvasV2(JsonNode request) {
+        if (!request.isObject() || !request.path("requestId").isTextual()
+                || !request.path("expectedVersion").isIntegralNumber()
+                || request.path("studioSchemaVersion").asInt() != 2
+                || !PaperCanvasV2Codec.DERIVATION.equals(request.path("derivationVersion").asText()))
+            throw new IllegalArgumentException("invalid Paper Canvas V2 envelope");
+        requireKeys(request, Set.of("requestId", "expectedVersion", "studioSchemaVersion", "derivationVersion", "configuration"));
+        UUID requestId;
+        try { requestId = UUID.fromString(request.path("requestId").asText()); }
+        catch (RuntimeException invalid) { throw new IllegalArgumentException("invalid requestId", invalid); }
+        if (!requestId.toString().equals(request.path("requestId").asText()) || request.path("expectedVersion").longValue() < 1)
+            throw new IllegalArgumentException("invalid request identity");
+        JsonNode configuration = request.path("configuration");
+        if (!configuration.isObject() || !"PAPER".equals(configuration.path("studio").asText()))
+            throw new IllegalArgumentException("configuration.studio must be PAPER");
+        return new CanvasInput(requestId, request.path("expectedVersion").longValue(), configuration);
+    }
+
+    private byte[] canvasRequestHash(JsonNode request, String deadline, String route) {
+        ObjectNode envelope = mapper.createObjectNode(); envelope.set("body", request.deepCopy());
+        envelope.put("notAfter", deadline); envelope.put("operation", "SAVE_CANVAS_V2"); envelope.put("route", route);
+        envelope.put("version", 1);
+        try { return MessageDigest.getInstance("SHA-256").digest(
+                PaperCanonicalizer.canonicalizeRequestBody(envelope).getBytes(StandardCharsets.UTF_8)); }
+        catch (NoSuchAlgorithmException e) { throw new IllegalStateException(e); }
+    }
+
+    private void appendCanvasRevision(Connection c, UUID project, UUID owner, UUID revision, long version,
+                                      PaperCanonicalizer.Result canonical, Instant at) throws SQLException {
+        try (var s = c.prepareStatement("INSERT INTO project_revision(id,project_id,owner_user_id,version,studio_type,"
+                + "studio_schema_version,derivation_version,template_code,template_version,created_at,configuration_hash,"
+                + "canonical_profile,canonical_snapshot,profile_snapshots) VALUES (?,?,?,?,'PAPER',2,?,NULL,NULL,?,?,?,?,?::jsonb)")) {
+            s.setObject(1, revision); s.setObject(2, project); s.setObject(3, owner); s.setLong(4, version);
+            s.setString(5, PaperCanvasV2Codec.DERIVATION); s.setTimestamp(6, java.sql.Timestamp.from(at));
+            s.setBytes(7, canonical.sha256()); s.setString(8, CANONICAL_PROFILE);
+            s.setBytes(9, canonical.canonicalJson().getBytes(StandardCharsets.UTF_8)); s.setString(10, "[]"); s.executeUpdate();
+        }
+    }
+
+    private CanvasRevision readCanvasRevision(Connection c, UUID owner, UUID project, UUID revision, long version,
+                                              boolean replay, Instant expiry) throws SQLException {
+        String sql = "SELECT r.canonical_snapshot,r.configuration_hash,r.created_at,r.studio_schema_version,r.derivation_version,"
+                + "p.name,p.created_at,p.updated_at,p.metadata_version,p.current_version,head.id "
+                + "FROM project_revision r JOIN project p ON p.id=r.project_id AND p.owner_user_id=r.owner_user_id "
+                + "JOIN project_revision head ON head.project_id=p.id AND head.owner_user_id=p.owner_user_id AND head.version=p.current_version "
+                + "WHERE r.id=? AND r.project_id=? AND r.owner_user_id=? AND r.version=? AND r.studio_type='PAPER'";
+        try (var s = c.prepareStatement(sql)) {
+            s.setObject(1, revision); s.setObject(2, project); s.setObject(3, owner); s.setLong(4, version);
+            try (var r = s.executeQuery()) {
+                if (!r.next()) throw new PersistenceIntegrityException();
+                byte[] snapshot = r.getBytes(1), fingerprint = r.getBytes(2);
+                PaperCanvasDraft.Draft draft = PaperCanvasV2Codec.readRevision(snapshot, fingerprint);
+                PaperCanonicalizer.Result canonical = PaperCanvasV2Codec.encode(draft);
+                if (!MessageDigest.isEqual(snapshot, canonical.canonicalJson().getBytes(StandardCharsets.UTF_8))
+                        || !MessageDigest.isEqual(fingerprint, canonical.sha256()) || r.getInt(4) != 2
+                        || !PaperCanvasV2Codec.DERIVATION.equals(r.getString(5))) throw new PersistenceIntegrityException();
+                JsonNode configuration = PaperCanvasV2RevisionAdapter.toEditorConfiguration(snapshot, fingerprint);
+                ProjectProjection p = new ProjectProjection(project, "PAPER", r.getString(6), r.getTimestamp(7).toInstant(),
+                        r.getTimestamp(8).toInstant(), r.getLong(9), r.getLong(10), r.getObject(11, UUID.class));
+                return new CanvasRevision(project, revision, version, r.getTimestamp(3).toInstant(), configuration,
+                        canonical.canonicalJson(), canonical.fingerprint(), replay, expiry, p);
+            }
+        } catch (IllegalArgumentException integrity) { throw new PersistenceIntegrityException(integrity); }
+    }
+
     /** Internal owner-scoped SAVE. No HTTP controller is registered for this method. */
     public SavedRevision save(UUID ownerId, UUID projectId, JsonNode request, String mutationNotAfter,
                               UUID lineageId, UUID authorityEpoch) {
@@ -847,11 +1024,15 @@ public final class PaperProjectPersistence {
     private String canonicalDbDecimal(String raw){return raw==null?null:new BigDecimal(raw).stripTrailingZeros().toPlainString();}
     private record SaveHead(long version, UUID revisionId, String fingerprint){}
     private record SavePreflight(MutationRecoveryStore.Intent intent,SavedRevision replay){}
+    private record CanvasInput(UUID requestId, long expectedVersion, JsonNode configuration) { }
     private record CopyInput(UUID operationId, String name, SaveInput saveInput){}
     private record CopyPreflight(MutationRecoveryStore.Intent intent, ExistingReceipt receipt){}
     private record SavedReceipt(byte[] hash,UUID revisionId,long version,Instant expiresAt){}
     record SaveInput(UUID requestId,long expectedVersion,JsonNode configuration,String family,JsonNode stock,JsonNode sheet,Integer copies,boolean stockExplicitNull){}
       public record SavedRevision(UUID projectId,UUID revisionId,long version,Instant createdAt,int studioSchemaVersion,String derivationVersion,JsonNode configuration,JsonNode profileSnapshots,String canonicalSnapshot,String fingerprint,boolean replayed,Instant receiptExpiresAt,PaperPrintableArea.Assessment layoutAssessment,ProjectProjection project){}
+    public record CanvasRevision(UUID projectId, UUID revisionId, long version, Instant createdAt,
+                                 JsonNode configuration, String canonicalSnapshot, String fingerprint,
+                                 boolean replayed, Instant receiptExpiresAt, ProjectProjection project) { }
     public record ProjectProjection(UUID projectId, String studio, String name, Instant createdAt,
                                     Instant updatedAt, long metadataVersion, long currentVersion,
                                     UUID currentRevisionId) { }

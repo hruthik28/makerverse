@@ -38,6 +38,10 @@ backend/src/main/resources/**
 !backend/src/main/resources/db/
 !backend/src/main/resources/db/migration/
 !backend/src/main/resources/db/migration/*.sql
+!ops/
+ops/**
+!ops/postgres/
+!ops/postgres/supabase-session-pooler-ca.crt
 **/*.test.*
 **/node_modules/**
 **/target/**
@@ -46,10 +50,3 @@ backend/src/main/resources/**
 **/*.log
 **/.*
 **/.*/**
-
-# Public Supabase CA for isolated acceptance TLS verification.
-!ops/
-ops/**
-!ops/acceptance/
-ops/acceptance/**
-!ops/acceptance/supabase-root-2021.crt

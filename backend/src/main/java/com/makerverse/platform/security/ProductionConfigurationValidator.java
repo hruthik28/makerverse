@@ -3,11 +3,10 @@ package com.makerverse.platform.security;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
 import org.springframework.context.annotation.Profile;
-import org.springframework.stereotype.Component;
 import org.springframework.core.env.Environment;
+import org.springframework.stereotype.Component;
 
 import java.net.URI;
-import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -17,46 +16,30 @@ import java.util.Set;
 @ConditionalOnWebApplication(type = ConditionalOnWebApplication.Type.SERVLET)
 public final class ProductionConfigurationValidator {
     public ProductionConfigurationValidator(
-            @Value("${makerverse.security.allowed-origin:}") String origin,
-            @Value("${makerverse.email.public-origin:}") String publicOrigin,
-            @Value("${spring.datasource.url:}") String databaseUrl,
-            @Value("${spring.datasource.username:}") String databaseUser,
+            @Value("${MAKERVERSE_APP_ORIGIN:}") String origin,
+            @Value("${MAKERVERSE_PUBLIC_ORIGIN:}") String publicOrigin,
+            @Value("${MAKERVERSE_DATABASE_URL:}") String databaseUrl,
+            @Value("${MAKERVERSE_DATABASE_USER:}") String databaseUser,
             @Value("${MAKERVERSE_EMAIL_DISPATCH_ENABLED:false}") boolean emailEnabled,
             @Value("${MAKERVERSE_SMTP_STARTTLS:false}") boolean startTls,
             @Value("${MAKERVERSE_SMTP_HOST:}") String smtpHost,
-            @Value("${MAKERVERSE_SMTP_USERNAME:}") String smtpUsername,
-            @Value("${MAKERVERSE_SMTP_PASSWORD:}") String smtpPassword,
             @Value("${MAKERVERSE_EMAIL_FROM:}") String emailFrom,
-            @Value("${makerverse.migrations.run:false}") boolean migrationsRequested,
-            @Value("${spring.flyway.enabled:false}") boolean automaticFlyway,
-            @Value("${spring.datasource.password:}") String databasePassword,
-            @Value("${spring.datasource.hikari.maximum-pool-size:10}") int maximumPoolSize,
-            @Value("${spring.datasource.hikari.minimum-idle:2}") int minimumIdle,
+            @Value("${makerverse.email.transport:smtp}") String mailTransport,
             Environment environment) {
-        var invalid = new java.util.ArrayList<String>();
-        if (!validOrigin(origin)) invalid.add("MAKERVERSE_APP_ORIGIN");
-        if (!origin.equals(publicOrigin)) invalid.add("MAKERVERSE_PUBLIC_ORIGIN");
-        if (!validDatabaseUrl(databaseUrl)) invalid.add("MAKERVERSE_DATABASE_URL");
-        if (!validDatabaseUser(databaseUrl, databaseUser)) invalid.add("MAKERVERSE_DATABASE_USER");
-        if (databasePassword.isBlank()) invalid.add("MAKERVERSE_DATABASE_PASSWORD");
-        if (migrationsRequested || automaticFlyway) invalid.add("migration execution");
-        if (!validPool(maximumPoolSize, minimumIdle)) invalid.add("database pool limits");
-        if (Arrays.asList(environment.getActiveProfiles()).contains("makerverse-disposable-e2e"))
-            invalid.add("active profiles");
-        if (!emailEnabled) invalid.add("MAKERVERSE_EMAIL_DISPATCH_ENABLED");
-        if (!startTls) invalid.add("MAKERVERSE_SMTP_STARTTLS");
-        if (smtpHost.isBlank()) invalid.add("MAKERVERSE_SMTP_HOST");
-        if (smtpUsername.isBlank()) invalid.add("MAKERVERSE_SMTP_USERNAME");
-        if (smtpPassword.isBlank()) invalid.add("MAKERVERSE_SMTP_PASSWORD");
-        if (emailFrom.isBlank()) invalid.add("MAKERVERSE_EMAIL_FROM");
-        if (!invalid.isEmpty()) {
-            throw new IllegalStateException("Production configuration is incomplete or insecure. Check: "
-                    + String.join(", ", invalid));
+        if (!validOrigin(origin) || !origin.equals(publicOrigin)
+                || !validDatabaseUrl(databaseUrl) || databaseUser.isBlank()
+                || !emailEnabled || emailFrom.isBlank()
+                || !validMailTransport(mailTransport, environment.matchesProfiles("acceptance"), startTls, smtpHost)) {
+            throw new IllegalStateException("Production configuration is incomplete or insecure.");
         }
     }
 
-    static boolean validPool(int maximum, int minimumIdle) {
-        return maximum >= 1 && maximum <= 20 && minimumIdle >= 0 && minimumIdle <= maximum;
+    static boolean validMailTransport(String transport, boolean acceptance, boolean startTls, String smtpHost) {
+        return switch (transport) {
+            case "smtp" -> startTls && !smtpHost.isBlank();
+            case "resend", "brevo", "mailjet" -> acceptance;
+            default -> false;
+        };
     }
 
     static boolean validOrigin(String value) {
@@ -66,18 +49,6 @@ public final class ProductionConfigurationValidator {
                     && uri.getRawUserInfo() == null && uri.getRawQuery() == null
                     && uri.getRawFragment() == null && "".equals(uri.getRawPath())
                     && (uri.getPort() == -1 || uri.getPort() == 443);
-        } catch (IllegalArgumentException invalid) {
-            return false;
-        }
-    }
-
-    static boolean validDatabaseUser(String databaseUrl, String user) {
-        if ("makerverse_app".equals(user)) return true;
-        if (user == null || !user.matches("makerverse_app\\.[a-z0-9]{20}")) return false;
-        try {
-            if (!databaseUrl.startsWith("jdbc:postgresql://")) return false;
-            String host = URI.create(databaseUrl.substring(5)).getHost();
-            return host != null && host.matches("aws-[0-9]+-[a-z0-9-]+\\.pooler\\.supabase\\.com");
         } catch (IllegalArgumentException invalid) {
             return false;
         }

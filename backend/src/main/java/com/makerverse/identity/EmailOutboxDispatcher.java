@@ -4,8 +4,9 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.mail.MailAuthenticationException;
+import org.springframework.mail.MailException;
 import org.springframework.mail.SimpleMailMessage;
-import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.support.TransactionTemplate;
@@ -16,7 +17,7 @@ import java.net.URI;
 import java.util.List;
 import java.util.UUID;
 
-/** At-least-once SMTP dispatcher. It is disabled unless explicitly configured for a trusted SMTP service. */
+/** At-least-once dispatcher for the encrypted authentication outbox. */
 @Component
 @ConditionalOnProperty(name = "makerverse.email.dispatch.enabled", havingValue = "true")
 @ConditionalOnWebApplication(type = ConditionalOnWebApplication.Type.SERVLET)
@@ -27,18 +28,18 @@ public final class EmailOutboxDispatcher {
     private static final int MAX_ATTEMPTS = 8;
     private final JdbcTemplate jdbc;
     private final TransactionTemplate transactions;
-    private final JavaMailSender mailSender;
+    private final EmailDelivery delivery;
     private final DeliverySecretCipher cipher;
     private final String origin;
     private final String from;
 
-    public EmailOutboxDispatcher(JdbcTemplate jdbc, TransactionTemplate transactions, JavaMailSender mailSender,
+    public EmailOutboxDispatcher(JdbcTemplate jdbc, TransactionTemplate transactions, EmailDelivery delivery,
                                  DeliverySecretCipher cipher,
                                  @Value("${makerverse.email.public-origin:}") String origin,
                                  @Value("${makerverse.email.from:}") String from) {
         this.jdbc = jdbc;
         this.transactions = transactions;
-        this.mailSender = mailSender;
+        this.delivery = delivery;
         this.cipher = cipher;
         this.origin = validateOrigin(origin);
         if (from == null || from.isBlank() || from.length() > 254) throw new IllegalStateException("Email sender address is not configured");
@@ -50,6 +51,7 @@ public final class EmailOutboxDispatcher {
         expireRows();
         Message message = transactions.execute(status -> claimOne());
         if (message == null) return;
+        String phase = "DELIVERY_SECRET";
         try {
             String token = cipher.decrypt(message.keyId(), message.ciphertext());
             String route = "VERIFY_EMAIL".equals(message.kind()) ? "/#/verify-email?token=" : "/#/reset-password?token=";
@@ -61,13 +63,21 @@ public final class EmailOutboxDispatcher {
             mail.setText("VERIFY_EMAIL".equals(message.kind())
                     ? "Use this one-time link to verify your account. It expires in 24 hours:\n\n" + url
                     : "Use this one-time link to reset your password. It expires in 30 minutes:\n\n" + url);
-            mailSender.send(mail);
+            phase = "EMAIL_TRANSPORT";
+            delivery.send(message.id(), mail);
+            phase = "OUTBOX_FINALIZE";
             jdbc.update("""
                     UPDATE auth_email_outbox SET status='DELIVERED',delivered_at=CURRENT_TIMESTAMP,
                         encrypted_delivery_secret=NULL,lease_until=NULL,last_failure_code=NULL
                     WHERE id=? AND status='SENDING' AND attempt_count=?
                     """, message.id(), message.attempt());
         } catch (RuntimeException failure) {
+            String category = failure instanceof EmailDelivery.Failure transportFailure ? transportFailure.getMessage()
+                    : failure instanceof MailAuthenticationException ? "SMTP_AUTH"
+                    : failure instanceof MailException ? "SMTP_TRANSPORT" : phase;
+            // Exception text can contain recipients, credentials or message content.
+            log.warn("Email dispatch failed outboxId={} kind={} category={} attempt={}",
+                    message.id(), message.kind(), category, message.attempt());
             retryOrFail(message);
         }
     }

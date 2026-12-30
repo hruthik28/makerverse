@@ -65,6 +65,14 @@ makerverse:
     outbox-key-id: ${MAKERVERSE_EMAIL_OUTBOX_KEY_ID:}
     outbox-key: ${MAKERVERSE_EMAIL_OUTBOX_KEY:}
     outbox-decryption-keys: ${MAKERVERSE_EMAIL_OUTBOX_DECRYPTION_KEYS:}
+    transport: ${MAKERVERSE_EMAIL_TRANSPORT:smtp}
+    resend:
+      api-key: ${MAKERVERSE_RESEND_API_KEY:}
+    brevo:
+      api-key: ${MAKERVERSE_BREVO_API_KEY:}
+    mailjet:
+      api-key: ${MAKERVERSE_MAILJET_API_KEY:}
+      api-secret: ${MAKERVERSE_MAILJET_API_SECRET:}
     dispatch:
       enabled: ${MAKERVERSE_EMAIL_DISPATCH_ENABLED:false}
     public-origin: ${MAKERVERSE_PUBLIC_ORIGIN:}

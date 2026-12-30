@@ -4,6 +4,7 @@ import com.makerverse.brick.*;
 import com.makerverse.identity.OwnerPrincipal;
 import com.makerverse.identity.PersistentRateLimiter;
 import com.makerverse.platform.security.ClientAddressResolver;
+import com.makerverse.platform.exports.DisposableExports;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Profile;
@@ -24,7 +25,7 @@ import java.util.UUID;
 
 /** Opt-in authenticated disposable calculation/export boundary with no persistence dependency. */
 @RestController
-@Profile({"makerverse-disposable-e2e", "hosted-acceptance"})
+@Profile("makerverse-disposable-e2e")
 @ConditionalOnProperty(name = "makerverse.brick.calculation.enabled", havingValue = "true")
 public final class BrickCalculationController {
     private static final int LOCAL_CANDIDATE_MAX_PLACEMENTS = 2_000;
@@ -88,7 +89,11 @@ public final class BrickCalculationController {
         return ResponseEntity.ok().cacheControl(CacheControl.noStore())
                 .contentType(new MediaType("text", "csv", java.nio.charset.StandardCharsets.UTF_8))
                 .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=brick-parts.csv")
-                .body(csvExporter.export(design, catalogue));
+                .body(DisposableExports.run(() -> {
+                    String csv = csvExporter.export(design, catalogue);
+                    DisposableExports.bounded(csv.getBytes(java.nio.charset.StandardCharsets.UTF_8), 10 * 1024 * 1024);
+                    return csv;
+                }));
     }
 
     @PostMapping(value = "/api/v1/brick/calculations/pdf", produces = "application/pdf")
@@ -98,7 +103,7 @@ public final class BrickCalculationController {
         return ResponseEntity.ok().cacheControl(CacheControl.noStore())
                 .contentType(MediaType.APPLICATION_PDF)
                 .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=brick-stages.pdf")
-                .body(pdfExporter.export(design, catalogue));
+                .body(DisposableExports.run(() -> DisposableExports.bounded(pdfExporter.export(design, catalogue), 10 * 1024 * 1024)));
     }
 
     private void admit(HttpServletRequest request, String scope) {

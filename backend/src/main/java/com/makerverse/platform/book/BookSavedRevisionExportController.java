@@ -11,13 +11,12 @@ import org.springframework.http.CacheControl;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.stereotype.Service;
 
+import java.nio.charset.StandardCharsets;
 import java.util.UUID;
 import java.util.concurrent.Semaphore;
+import com.makerverse.platform.exports.DisposableExports;
 
 /** Exports the exact owner-verified current Book revision in the disposable environment. */
 @Service
@@ -30,6 +29,26 @@ public final class BookSavedRevisionExportController {
 
     public record Request(UUID revisionId, String format) { }
 
+    private enum Format {
+        PDF(".pdf", MediaType.APPLICATION_PDF),
+        SVG(".zip", MediaType.parseMediaType("application/zip")),
+        CSV(".csv", new MediaType("text", "csv", StandardCharsets.UTF_8));
+
+        private final String extension;
+        private final MediaType mediaType;
+
+        Format(String extension, MediaType mediaType) {
+            this.extension = extension;
+            this.mediaType = mediaType;
+        }
+
+        static Format parse(String value) {
+            if (value == null) throw new InvalidExport();
+            try { return valueOf(value); }
+            catch (IllegalArgumentException ignored) { throw new InvalidExport(); }
+        }
+    }
+
     public BookSavedRevisionExportController(BookProjectPersistence persistence) {
         this.persistence = persistence;
     }
@@ -39,20 +58,22 @@ public final class BookSavedRevisionExportController {
     public ResponseEntity<byte[]> export(UUID owner, UUID projectId, Request input, HttpServletRequest request) {
         if (!request.getParameterMap().isEmpty() || input == null || input.revisionId() == null) throw new InvalidExport();
         var saved = persistence.currentForExport(owner, projectId, input.revisionId());
-        if (!("PDF".equals(input.format()) || "SVG".equals(input.format()))) throw new InvalidExport();
+        var format = Format.parse(input.format());
         var config = BookCalculationController.configuration(saved.configuration());
-        var design = new BookDesignDeriver().derive(config);
+        var design = BookCalculationController.design(saved.configuration());
         var fit = new BookSheetFitAssessor().assess(design.imposition(), BookCalculationController.margins(saved.configuration().margins()));
         if (fit.status() != BookSheetFit.Status.FITS) throw new NonFit();
         if (!slots.tryAcquire()) throw new Busy();
         try {
-            boolean pdf = "PDF".equals(input.format());
-            byte[] bytes = pdf ? BookPrintExporter.pdf(config, design)
-                    : BookPrintExporter.svgZip(config, design, projectId, saved.revisionVersion());
+            byte[] bytes = DisposableExports.run(() -> switch (format) {
+                case PDF -> BookPrintExporter.pdf(config, design);
+                case SVG -> BookPrintExporter.svgZip(config, design, projectId, saved.revisionVersion());
+                case CSV -> BookPrintExporter.pageOrderCsv(design.imposition());
+            });
             if (bytes.length == 0 || bytes.length > MAX_BYTES) throw new Busy();
-            String name = "makerverse-book-" + projectId + "-r" + saved.revisionVersion() + (pdf ? ".pdf" : ".zip");
+            String name = "makerverse-book-" + projectId + "-r" + saved.revisionVersion() + format.extension;
             return ResponseEntity.ok().cacheControl(CacheControl.noStore())
-                    .contentType(pdf ? MediaType.APPLICATION_PDF : MediaType.parseMediaType("application/zip"))
+                    .contentType(format.mediaType)
                     .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + name + "\"")
                     .header("X-Content-Type-Options", "nosniff").body(bytes);
         } finally { slots.release(); }

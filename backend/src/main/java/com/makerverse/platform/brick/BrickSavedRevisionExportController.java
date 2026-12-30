@@ -83,7 +83,7 @@ public final class BrickSavedRevisionExportController {
             case "PDF" -> BrickRevisionExportService.Format.PDF;
             default -> throw new BrickExportFormatUnsupportedException();
         };
-        BrickRevisionExportService.Artifact artifact = exports.get().generate(saved, format);
+        BrickRevisionExportService.Artifact artifact = exports.get().generateShared(saved, format);
         String filename = "makerverse-brick-" + projectId + "-r" + saved.version() + "." + artifact.extension();
         return ResponseEntity.ok().cacheControl(CacheControl.noStore())
                 .contentType(MediaType.parseMediaType(artifact.mediaType()))

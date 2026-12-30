@@ -86,13 +86,13 @@ async function fetchCsrfToken() {
   return body.csrfToken;
 }
 
-async function postAuthenticatedJson<T>(path: string, body: unknown, mutationNotAfter?: string): Promise<T> {
+async function postAuthenticatedJson<T>(path: string, body: unknown, mutationNotAfter?: string, method: 'POST' | 'PUT' = 'POST'): Promise<T> {
   if (!path.startsWith('/api/v1/') || path.startsWith('//')) {
     throw new AuthApiError(0, 'The request could not be completed. Try again shortly.');
   }
   const token = await getCsrfToken();
   const response = await fetch(path, {
-    method: 'POST', credentials: 'same-origin', cache: 'no-store',
+    method, credentials: 'same-origin', cache: 'no-store',
     headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': token,
       ...(mutationNotAfter ? { 'Mutation-Not-After': mutationNotAfter } : {}) },
     body: JSON.stringify(body),
@@ -261,6 +261,7 @@ export const authClient = {
     catch (error) { if (error instanceof AuthApiError && error.status === 401) return null; throw error; }
   },
   postAuthenticatedJson,
+  putAuthenticatedJson: <T>(path: string, body: unknown, deadline: string) => postAuthenticatedJson<T>(path, body, deadline, 'PUT'),
   patchAuthenticatedJson,
   getAuthenticatedJson,
   postAuthenticatedFile,

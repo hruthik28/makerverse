@@ -57,3 +57,9 @@
 .book-calc-cover { max-width: 400px; }
 .book-calc-sides figcaption, .book-calc-cover figcaption { margin-top: 8px; color: var(--color-muted); font-size: 13px; }
 @media (max-width: 540px) { .book-calc-sides { grid-template-columns: 1fr; } }
+.book-page-tiles { display:grid; grid-template-columns:repeat(auto-fill,minmax(78px,1fr)); gap:.5rem; margin:1rem 0 }
+.book-page-tiles button { min-height:90px; border:1px solid #81988a; background:white; cursor:grab; border-radius:.35rem; font:inherit }
+.book-page-tiles button[aria-pressed=true] { background:#cde4d3; outline:2px solid #477b59 }
+.book-page-tiles small { display:block; margin-top:.3rem }
+.book-interactive-sheet { width:min(100%,420px); background:#e5e9e2; border:1px solid #9cac9e }
+.workbench-tools { display:flex; gap:.5rem; flex-wrap:wrap; margin:.75rem 0; align-items:center }

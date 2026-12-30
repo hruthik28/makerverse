@@ -3,12 +3,15 @@ import type { FormEvent } from 'react';
 import { AuthApiError, authClient } from '../../api/authClient';
 import type { AuthUser } from '../../api/authClient';
 import { calculateBook, createSavedBook, exportBook, reopenBook, saveBookRevision } from '../../api/bookClient';
-import type { BookCalculation, BookCalculationInput, SavedBook } from '../../api/bookClient';
+import type { BookCalculation, BookCalculationInput, BookExportFormat, SavedBook } from '../../api/bookClient';
 import { listProjects } from '../../api/projectListingClient';
 import type { ProjectSummary } from '../../api/projectListingClient';
+import { BookPageWorkspace } from './BookPageWorkspace';
+import { StudioHeader } from '../StudioHeader';
 import './book-calculation.css';
 
 const pageCounts = Array.from({ length: 15 }, (_, index) => String(8 + index * 4));
+const exportExtension: Record<BookExportFormat, string> = { PDF: 'pdf', SVG: 'zip', CSV: 'csv' };
 type DimensionField = 'trimWidthMm' | 'trimHeightMm' | 'sheetWidthMm' | 'sheetHeightMm';
 type MarginField = 'topMm' | 'rightMm' | 'bottomMm' | 'leftMm';
 
@@ -33,7 +36,7 @@ function mutationDeadline() {
   return new Date(Date.now() + 120_000).toISOString().replace(/\.(\d{3})Z$/, (_, milliseconds: string) => `.${milliseconds}000Z`);
 }
 
-export default function BookCalculationPage({ calculationOnly = false }: { calculationOnly?: boolean }) {
+export default function BookCalculationPage() {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [sessionState, setSessionState] = useState<'checking' | 'signed-out' | 'ready' | 'unavailable'>('checking');
   const [input, setInput] = useState(emptyInput);
@@ -51,6 +54,7 @@ export default function BookCalculationPage({ calculationOnly = false }: { calcu
   const [projects, setProjects] = useState<ProjectSummary[]>([]);
   const [projectCursor, setProjectCursor] = useState<string | null>(null);
   const [listLoaded, setListLoaded] = useState(false);
+  const [pageOrder, setPageOrder] = useState<number[]>([]);
   const [format, setFormat] = useState<'A5' | 'A6' | 'CUSTOM'>('CUSTOM');
   const [autoCalculate, setAutoCalculate] = useState(false);
   const requestNumber = useRef(0);
@@ -63,6 +67,15 @@ export default function BookCalculationPage({ calculationOnly = false }: { calcu
     }).catch(() => { if (active) setSessionState('unavailable'); });
     return () => { active = false; };
   }, []);
+
+  useEffect(() => {
+    const count = input.printedPageCount;
+    const valid = input.pageOrder?.length === count && new Set(input.pageOrder).size === count
+      && input.pageOrder.every(n => n >= 1 && n <= count);
+    const order = valid ? input.pageOrder! : Array.from({ length: count }, (_, i) => i + 1);
+    setPageOrder(order);
+    if (input.pageOrder && !valid) setInput(previous => ({ ...previous, pageOrder: undefined }));
+  }, [input.printedPageCount, input.pageOrder]);
 
   function update<K extends keyof BookCalculationInput>(key: K, value: BookCalculationInput[K]) {
     requestNumber.current++;
@@ -138,7 +151,7 @@ export default function BookCalculationPage({ calculationOnly = false }: { calcu
   }
 
   async function saveProject(retry = false) {
-    if (busy || (!retry && (!result || saveUnknown))) return;
+    if (busy || (!retry && (!result || saveUnknown || (saved && !saved.current && !canRestore)))) return;
     const operation = retry ? pendingSave.current : {
       projectId: saved?.projectId ?? null, expectedVersion: saved?.currentVersion ?? 0,
       identity: crypto.randomUUID(), deadline: mutationDeadline(), input,
@@ -205,26 +218,32 @@ export default function BookCalculationPage({ calculationOnly = false }: { calcu
     } catch { setError('The Book project list could not be loaded.'); }
   }
 
-  async function download(format: 'PDF' | 'SVG') {
+  async function download(format: BookExportFormat) {
     if (!saved || !saved.current) return;
     setBusy(true); setError(''); setNotice('');
     try {
       const blob = await exportBook(saved, format);
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
-      link.href = url; link.download = `book-${saved.projectId}-r${saved.revisionVersion}.${format === 'PDF' ? 'pdf' : 'zip'}`;
+      link.href = url;
+      link.download = `book-${saved.projectId}-r${saved.revisionVersion}.${exportExtension[format]}`;
       link.click(); window.setTimeout(() => URL.revokeObjectURL(url), 1000);
       setNotice('Export downloaded.');
     } catch { setError('Export could not be completed. Check that the saved revision is current and fits the sheet.'); }
     finally { setBusy(false); }
   }
 
-  return <div className="book-calc-page">
+  const matchesSavedRevision = savedInputKey === JSON.stringify(input);
+  const isHistoricalRevision = Boolean(saved && !saved.current);
+  const canRestore = isHistoricalRevision && matchesSavedRevision;
+  const canExport = Boolean(saved?.current && result && matchesSavedRevision && !busy);
+
+  return <div className="book-calc-page maker-studio maker-studio--book">
     <a className="skip-link" href="#book-calc-main">Skip to main content</a>
-    <header className="book-calc-header"><a href="#/projects" aria-label="MAKERVERSE projects">◇ makerverse</a><span>Book Studio</span><a href="#/auth">Account</a></header>
-    <main id="book-calc-main" className="book-calc-main" tabIndex={-1}>
-      <div className="book-calc-heading"><p className="book-calc-kicker">Book Studio</p><h1>Book calculation</h1>
-        <p>{calculationOnly ? 'Plan folded sheets, binding marks and covers. Calculations are temporary.' : 'Plan folded sheets, binding marks and covers. Save a revision to export its construction sheets.'}</p></div>
+    <StudioHeader studio="Book" />
+    <main id="book-calc-main" className="book-calc-main maker-studio-main" tabIndex={-1}>
+      <div className="studio-intro"><h1>Book calculation</h1>
+        <p>Plan folded sheets, binding marks and covers. Save a revision to export its construction sheets.</p></div>
       {sessionState === 'checking' && <p role="status">Checking your account…</p>}
       {sessionState === 'unavailable' && <p className="book-calc-message" role="alert">Account status is unavailable. Refresh after the local service is running.</p>}
       {sessionState === 'signed-out' && <section className="book-calc-card book-calc-gate" aria-labelledby="book-auth-title">
@@ -240,6 +259,14 @@ export default function BookCalculationPage({ calculationOnly = false }: { calcu
             <button type="button" onClick={() => loadDemo('A6')} disabled={busy || saveUnknown}>A6 sewn booklet</button>
           </div>
         </section>
+        <div className="studio-layout">
+        <div className="studio-stage book-stage">
+          {input.printedPageCount > 0 ? <BookPageWorkspace key={input.printedPageCount} count={input.printedPageCount}
+            order={pageOrder} onOrder={order => { setPageOrder(order); update('pageOrder', order); }} result={result} />
+            : <section className="studio-empty"><h2>Document workspace</h2><p>Choose a page count in Book setup to arrange the pages and preview the imposed sheets.</p></section>}
+          {result && <BookResults result={result} />}
+        </div>
+        <aside className="studio-inspector" aria-label="Book controls">
         <form className="book-calc-card book-calc-form" onSubmit={(event) => void submit(event)}>
           <fieldset><legend>Book setup</legend>
             <label>Binding<select aria-label="Binding" value={input.bindingType} onChange={(event) => update('bindingType', event.target.value)} required>
@@ -277,18 +304,17 @@ export default function BookCalculationPage({ calculationOnly = false }: { calcu
           <button className="book-calc-button" type="submit" disabled={busy}>{busy ? 'Calculating…' : 'Calculate Book'}</button>
           <p className="book-calc-hint">After the first calculation, edits update the preview automatically.</p>
         </form>
-        {result && <BookResults result={result} />}
-        {!calculationOnly && <section className="book-calc-card book-calc-actions" aria-label="Book project">
+        <section className="book-calc-card book-calc-actions" aria-label="Book project">
           <h2>Project and exports</h2>
           <div className="book-calc-action-row">
-            <button type="button" disabled={!result || busy || saveUnknown || Boolean(saved && !saved.current)} onClick={() => void saveProject()}>
-              {saved ? 'Save new revision' : 'Save Book project'}
+            <button type="button" disabled={!result || busy || saveUnknown || (isHistoricalRevision && !canRestore)}
+              onClick={() => void saveProject()}>
+              {isHistoricalRevision ? 'Restore as new revision' : saved ? 'Save new revision' : 'Save Book project'}
             </button>
             {saveUnknown && pendingSave.current && <button type="button" disabled={busy} onClick={() => void saveProject(true)}>Check save outcome</button>}
-            <button type="button" disabled={!saved?.current || busy || !result || savedInputKey !== JSON.stringify(input)}
-              onClick={() => void download('PDF')}>Download PDF</button>
-            <button type="button" disabled={!saved?.current || busy || !result || savedInputKey !== JSON.stringify(input)}
-              onClick={() => void download('SVG')}>Download SVG ZIP</button>
+            <button type="button" disabled={!canExport} onClick={() => void download('PDF')}>Download PDF</button>
+            <button type="button" disabled={!canExport} onClick={() => void download('SVG')}>Download SVG ZIP</button>
+            <button type="button" disabled={!canExport} onClick={() => void download('CSV')}>Download page-order CSV</button>
           </div>
           {saved && <p>Project {saved.projectId} · revision {saved.revisionVersion}{!saved.current && ' · historical revision'}</p>}
           <div className="book-calc-open">
@@ -306,7 +332,9 @@ export default function BookCalculationPage({ calculationOnly = false }: { calcu
             </button>
           </li>)}</ul> : <p>No saved Books found.</p>)}
           {notice && <p role="status">{notice}</p>}
-        </section>}
+        </section>
+        </aside>
+        </div>
       </>}
     </main>
   </div>;

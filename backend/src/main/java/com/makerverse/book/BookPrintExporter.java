@@ -20,6 +20,24 @@ public final class BookPrintExporter {
 
     private BookPrintExporter() { }
 
+    public static byte[] pageOrderCsv(BookImposition imposition) {
+        var csv = new StringBuilder("signature,sheet,side,slot,page_number\r\n");
+        for (var signature : imposition.signatures()) {
+            for (var sheet : signature.sheets()) {
+                for (var side : sheet.sides()) {
+                    int slotNumber = 0;
+                    for (var slot : side.slots()) {
+                        csv.append(signature.index()).append(',').append(sheet.index()).append(',')
+                                .append(side.name()).append(',').append(++slotNumber).append(',');
+                        if (slot.pageNumber() != null) csv.append(slot.pageNumber());
+                        csv.append("\r\n");
+                    }
+                }
+            }
+        }
+        return csv.toString().getBytes(StandardCharsets.UTF_8);
+    }
+
     public static byte[] pdf(BookConfiguration config, BookDerivedDesign design) {
         List<PdfPage> pages = new ArrayList<>();
         for (var signature : design.imposition().signatures()) {

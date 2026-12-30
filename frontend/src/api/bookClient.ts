@@ -10,6 +10,7 @@ export type BookCalculationInput = {
   sheetHeightMm: string;
   margins: { topMm: string; rightMm: string; bottomMm: string; leftMm: string };
   stockThicknessMm?: string;
+  pageOrder?: number[];
 };
 
 export type BookCalculation = {
@@ -53,6 +54,8 @@ export function reopenBook(projectId: string, version: number) {
   return authClient.getAuthenticatedJson<SavedBook>(`/api/v1/book/saved-configurations/${encodeURIComponent(projectId)}/revisions/${version}`);
 }
 
-export function exportBook(saved: SavedBook, format: 'PDF' | 'SVG') {
+export type BookExportFormat = 'PDF' | 'SVG' | 'CSV';
+
+export function exportBook(saved: SavedBook, format: BookExportFormat) {
   return authClient.postAuthenticatedFile(`/api/v1/projects/${encodeURIComponent(saved.projectId)}/exports`, { revisionId: saved.revisionId, format });
 }

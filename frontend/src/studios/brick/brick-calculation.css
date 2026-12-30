@@ -34,3 +34,11 @@
 .brick-preview figcaption { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: .5rem; }
 .brick-preview figcaption span, .brick-preview p { color: #52635a; font-size: .88rem; }
 .brick-preview svg { display: block; width: 100%; height: clamp(220px, 36vw, 400px); }
+.brick-workbench-board { width:100%; max-height:480px; display:block; background:#e1e9e3; border:1px solid #a8b9af; border-radius:.5rem; touch-action:none }
+.brick-workbench-part { cursor:grab }
+.workbench-tools { display:flex; flex-wrap:wrap; gap:.5rem; margin:.75rem 0; align-items:center }
+.workbench-tools button { font:inherit; padding:.4rem .65rem; cursor:pointer; border:1px solid #85978b; background:white; border-radius:.4rem }
+@media (pointer:coarse) { .workbench-tools button,.workbench-tools input,.workbench-tools select { min-height:44px; } }
+.workbench-tools button:disabled { opacity:.5; cursor:default }
+.workbench-tools button[aria-pressed=true] { background:#d5e8d8 }
+.workbench-tools input { width:4rem }

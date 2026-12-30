@@ -1,0 +1,16 @@
+.paper-workspace { min-height:100vh; background:#f3f5f0; color:#23382b; font-family:system-ui,sans-serif }
+.paper-workspace header { display:flex; gap:1.5rem; align-items:center; padding:1rem 5%; background:#18372a; color:white }
+.paper-workspace header a { color:inherit }
+.paper-workspace main { max-width:960px; margin:auto; padding:1.5rem }
+.paper-workspace button,.paper-workspace input { font:inherit; padding:.5rem .75rem; border:1px solid #879b8b; border-radius:.4rem }
+.paper-workspace button { cursor:pointer; color:#193d2a; background:white }
+.paper-workspace button:disabled { opacity:.5; cursor:default }
+.paper-workspace button[aria-pressed=true] { background:#d5e8d8 }
+.paper-catalogue,.paper-tools { display:flex; gap:.5rem; flex-wrap:wrap; margin:.75rem 0 }
+.paper-board { display:block; width:100%; height:min(65vh,650px); background:#e0e6df; border:1px solid #a1afa3; border-radius:.5rem; touch-action:none }
+@media (pointer:coarse) { .paper-workspace button,.paper-workspace input { min-height:44px; } }
+.paper-net-object { cursor:grab }
+.paper-workspace fieldset,.paper-workspace section:not(.paper-catalogue) { margin:1rem 0; padding:1rem; border:1px solid #b9c9bb; border-radius:.5rem }
+.paper-workspace label { display:inline-flex; flex-direction:column; gap:.3rem; margin:.35rem }
+.paper-workspace section button { margin:.2rem }
+.paper-workspace :focus-visible { outline:3px solid #217951; outline-offset:2px }

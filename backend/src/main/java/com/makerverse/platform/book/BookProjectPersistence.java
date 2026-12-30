@@ -181,7 +181,7 @@ public class BookProjectPersistence {
     private static void validate(BookCalculationController.CalculationRequest config) {
         BookCalculationController.configuration(config);
         BookCalculationController.margins(config.margins());
-        new com.makerverse.book.BookDesignDeriver().derive(BookCalculationController.configuration(config));
+        BookCalculationController.design(config);
     }
 
     /** Sorted compact envelope with exact normalized decimal strings and no derived values. */
@@ -195,6 +195,7 @@ public class BookProjectPersistence {
         margins.put("topMm", decimal(input.margins().topMm()));
         configuration.put("margins", margins);
         configuration.put("printedPageCount", input.printedPageCount());
+        if (input.pageOrder() != null) configuration.put("pageOrder", input.pageOrder());
         configuration.put("sheetHeightMm", decimal(input.sheetHeightMm()));
         configuration.put("sheetWidthMm", decimal(input.sheetWidthMm()));
         configuration.put("signatureCapacity", input.signatureCapacity());

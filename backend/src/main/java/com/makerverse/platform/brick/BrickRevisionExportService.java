@@ -6,6 +6,7 @@ import com.makerverse.brick.BrickPartsCsvExporter;
 import com.makerverse.brick.BrickSavedExportMetadata;
 import com.makerverse.brick.BrickStagedPdfExporter;
 import com.makerverse.brick.BrickInputException;
+import com.makerverse.platform.exports.DisposableExports;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Profile;
@@ -22,9 +23,7 @@ import java.util.Set;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.FutureTask;
-import java.util.concurrent.ArrayBlockingQueue;
-import java.util.concurrent.Semaphore;
-import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.SynchronousQueue;
 import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
@@ -54,8 +53,7 @@ public final class BrickRevisionExportService {
     private final ThreadPoolExecutor executor;
     private final int maximumArtifactBytes;
     private final long generationTimeoutSeconds;
-    private final Set<ExportTask> inFlight = new HashSet<>();
-    private final Semaphore admissions;
+    private final Set<FutureTask<Artifact>> inFlight = new HashSet<>();
     private final AtomicLong sequence = new AtomicLong();
 
     @Autowired
@@ -65,84 +63,34 @@ public final class BrickRevisionExportService {
 
     BrickRevisionExportService(BrickCatalogueResolver catalogues, int maximumArtifactBytes,
                                long generationTimeoutSeconds, int maximumConcurrentGenerations) {
-        this(catalogues, maximumArtifactBytes, generationTimeoutSeconds, maximumConcurrentGenerations,
-                newExecutor(maximumConcurrentGenerations));
-    }
-
-    BrickRevisionExportService(BrickCatalogueResolver catalogues, int maximumArtifactBytes,
-                               long generationTimeoutSeconds, int maximumConcurrentGenerations,
-                               ThreadPoolExecutor executor) {
         this.catalogues = Objects.requireNonNull(catalogues);
         if (maximumArtifactBytes < 1 || generationTimeoutSeconds < 1 || maximumConcurrentGenerations < 1)
             throw new IllegalArgumentException("export limits must be positive");
         this.maximumArtifactBytes = maximumArtifactBytes;
         this.generationTimeoutSeconds = generationTimeoutSeconds;
-        this.admissions = new Semaphore(maximumConcurrentGenerations);
-        this.executor = Objects.requireNonNull(executor);
-    }
-
-    static ThreadPoolExecutor newExecutor(int maximumConcurrentGenerations) {
-        if (maximumConcurrentGenerations < 1) throw new IllegalArgumentException("capacity must be positive");
         ThreadFactory factory = runnable -> {
             Thread thread = new Thread(runnable, "makerverse-brick-export");
             thread.setDaemon(true);
             return thread;
         };
-        return new ThreadPoolExecutor(maximumConcurrentGenerations, maximumConcurrentGenerations,
-                0, TimeUnit.MILLISECONDS, new ArrayBlockingQueue<>(maximumConcurrentGenerations), factory,
+        this.executor = new ThreadPoolExecutor(maximumConcurrentGenerations, maximumConcurrentGenerations,
+                0, TimeUnit.MILLISECONDS, new SynchronousQueue<>(), factory,
                 new ThreadPoolExecutor.AbortPolicy());
-    }
-
-    // Admission is held until generation actually exits, including after cancellation.
-    // The bounded queue absorbs the interval between result publication and worker reuse.
-    private final class Admission {
-        private final AtomicBoolean released = new AtomicBoolean();
-        void release() {
-            if (released.compareAndSet(false, true)) admissions.release();
-        }
-    }
-
-    private final class ExportTask extends FutureTask<Artifact> {
-        private final Admission admission;
-        ExportTask(BrickProjectPersistence.SavedBrickRevision saved, Format format, long id, Admission admission) {
-            super(() -> {
-                log.info("Brick export {} worker started", id);
-                try { return generateComplete(saved, format); }
-                finally {
-                    admission.release();
-                    log.info("Brick export {} worker exited", id);
-                }
-            });
-            this.admission = admission;
-        }
-        @Override public void run() {
-            try { super.run(); }
-            finally { admission.release(); }
-        }
-        @Override public boolean cancel(boolean interrupt) {
-            boolean cancelled = super.cancel(interrupt);
-            if (cancelled && executor.remove(this)) admission.release();
-            return cancelled;
-        }
-        void discard() {
-            cancel(false);
-            admission.release();
-        }
     }
 
     public Artifact generate(BrickProjectPersistence.SavedBrickRevision saved, Format format) {
         Objects.requireNonNull(saved); Objects.requireNonNull(format);
         long id = sequence.incrementAndGet();
-        ExportTask work;
+        FutureTask<Artifact> work = new FutureTask<>(() -> {
+            log.info("Brick export {} worker started", id);
+            try { return generateComplete(saved, format); }
+            finally { log.info("Brick export {} worker exited", id); }
+        });
         synchronized (inFlight) {
-            if (executor.isShutdown() || !admissions.tryAcquire()) throw new BrickExportCapacityException();
-            Admission admission = new Admission();
-            work = new ExportTask(saved, format, id, admission);
             try {
                 executor.execute(work);
                 inFlight.add(work);
             } catch (java.util.concurrent.RejectedExecutionException saturated) {
-                admission.release();
                 throw new BrickExportCapacityException();
             }
         }
@@ -169,6 +117,18 @@ public final class BrickRevisionExportService {
         }
     }
 
+    /** HTTP exports share the instance-wide worker budget with Paper and Book. */
+    public Artifact generateShared(BrickProjectPersistence.SavedBrickRevision saved, Format format) {
+        Objects.requireNonNull(saved); Objects.requireNonNull(format);
+        return DisposableExports.run(() -> {
+            try { return generateComplete(saved, format); }
+            catch (BrickInputException input) {
+                if ("BLOCKED_DESIGN".equals(input.code())) throw new BrickExportBlockedException();
+                throw input;
+            } catch (BrickExportLimitException oversized) { throw new BrickExportTooLargeException(); }
+        });
+    }
+
     private Artifact generateComplete(BrickProjectPersistence.SavedBrickRevision saved, Format format) {
         BrickCatalogueRelease release = catalogues.resolve(saved.catalogueReleaseId(), saved.catalogueVersion());
         byte[] digest;
@@ -190,9 +150,7 @@ public final class BrickRevisionExportService {
     void stop() {
         synchronized (inFlight) {
             for (var work : inFlight) work.cancel(true);
-            for (Runnable queued : executor.shutdownNow()) {
-                if (queued instanceof ExportTask work) work.discard();
-            }
+            executor.shutdownNow();
         }
     }
 

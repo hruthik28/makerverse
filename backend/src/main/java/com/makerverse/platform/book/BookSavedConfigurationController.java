@@ -83,7 +83,7 @@ public final class BookSavedConfigurationController {
 
     private SavedResponse response(BookProjectPersistence.Saved saved) {
         var config = saved.configuration();
-        var design = deriver.derive(BookCalculationController.configuration(config));
+        var design = BookCalculationController.design(config);
         var assessment = fit.assess(design.imposition(), BookCalculationController.margins(config.margins()));
         return new SavedResponse(saved.projectId(), saved.name(), saved.currentVersion(), saved.revisionVersion(),
                 saved.revisionId(), saved.createdAt(), saved.currentVersion() == saved.revisionVersion(), config,

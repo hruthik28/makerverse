@@ -39,8 +39,9 @@ public class CursorTokenConfiguration {
     }
 
     @Bean
-    CursorTokenCipher cursorTokenCipher(ConfiguredCursorKeyProvider keys, CursorTokenCipher.NonceProvider nonces) {
-        return new CursorTokenCipher(keys, nonces);
+    CursorTokenCipher cursorTokenCipher(ConfiguredCursorKeyProvider keys, CursorTokenCipher.NonceProvider nonces,
+                                        CursorKeyStatusAuthority authority) {
+        return new CursorTokenCipher(new RevocationCheckedCursorKeys(keys, authority), nonces);
     }
 
     @Bean CursorClaimsCodec cursorClaimsCodec() { return new CursorClaimsCodec(); }

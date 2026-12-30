@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { getHealth } from './api/client';
-import HostedWorkspace from './HostedWorkspace';
 import AuthExperience from './auth/AuthExperience';
+import PaperWorkspace from './studios/paper/PaperWorkspace';
 import BookCalculationPage from './studios/book/BookCalculationPage';
 import BrickCalculationPage from './studios/brick/BrickCalculationPage';
 import ProjectListingPanel from './projects/ProjectListingPanel';
@@ -11,10 +11,15 @@ import BrickRevisionViewPanel from './studios/brick/BrickRevisionViewPanel';
 import { isLiveProjectListingRoute, liveBrickRevisionHistoryProjectId, liveBrickRevisionSelection, liveProjectDetailId } from './projects/listingFeature';
 
 type Studio = 'paper' | 'book' | 'brick';
-type Screen = 'dashboard' | 'new' | 'workspace' | 'materials' | 'validation' | 'instructions' | 'export' | 'auth' | 'book-calculation' | 'brick-calculation' | 'project-detail' | 'brick-revision-history' | 'brick-revision-view';
+type Screen = 'dashboard' | 'new' | 'workspace' | 'materials' | 'validation' | 'instructions' | 'export' | 'auth' | 'paper-workspace' | 'book-calculation' | 'brick-calculation' | 'project-detail' | 'brick-revision-history' | 'brick-revision-view';
 type Project = { id: string; name: string; studio: Studio; edited: string; created: string; sample: boolean };
 
 const studioNames: Record<Studio, string> = { paper: 'Paper Studio', book: 'Book Studio', brick: 'Brick Studio' };
+const studioEntries = [
+  { studio: 'paper', href: '#/paper-workspace', description: 'Fold models and lay out printable nets.' },
+  { studio: 'book', href: '#/book-calculation', description: 'Arrange pages and prepare binding sheets.' },
+  { studio: 'brick', href: '#/brick-calculation', description: 'Build in 3D and review stages and parts.' },
+] as const;
 const reviewFindingLabels: Record<Studio, { snapshot: string; detail: string }> = {
   paper: { snapshot: 'Paper fit not checked', detail: 'Sheet fit has not been checked' },
   book: { snapshot: 'Binding fit not checked', detail: 'Binding fit has not been checked' },
@@ -28,14 +33,6 @@ const seedProjects: Project[] = [
 
 function readLocation() {
   const hash = window.location.hash;
-  if (__MAKERVERSE_HOSTED_CALCULATIONS_UI_ENABLED__) {
-    const page = hash.replace(/^#\/?/, '').split(/[/?]/)[0];
-    if (page === 'auth' || page === 'verify-email' || page === 'reset-password')
-      return { screen: 'auth' as Screen, studio: 'paper' as Studio, id: '' };
-    if (page === 'book-calculation') return { screen: 'book-calculation' as Screen, studio: 'book' as Studio, id: '' };
-    if (page === 'brick-calculation') return { screen: 'brick-calculation' as Screen, studio: 'brick' as Studio, id: '' };
-    return { screen: 'dashboard' as Screen, studio: 'paper' as Studio, id: '' };
-  }
   const brickRevision = liveBrickRevisionSelection(hash, __MAKERVERSE_DISPOSABLE_LISTING_UI_ENABLED__);
   if (brickRevision) return { screen: 'brick-revision-view' as const, studio: 'brick' as const,
     id: brickRevision.projectId, revisionVersion: brickRevision.version, revisionId: brickRevision.revisionId, liveListing: true };
@@ -47,6 +44,7 @@ function readLocation() {
   const route = hash.replace(/^#\/?/, '').split('/').filter(Boolean);
   const screen = ((route[0] || 'projects').split('?')[0]) as string;
   if (screen === 'auth' || screen === 'verify-email' || screen === 'reset-password') return { screen: 'auth' as Screen, studio: 'paper' as Studio, id: '' };
+  if (screen === 'paper-workspace') return { screen: 'paper-workspace' as Screen, studio: 'paper' as Studio, id: '' };
   if (screen === 'book-calculation') return { screen: 'book-calculation' as Screen, studio: 'book' as Studio, id: '' };
   if (screen === 'brick-calculation') return { screen: 'brick-calculation' as Screen, studio: 'brick' as Studio, id: '' };
   if (screen === 'new') return { screen: 'new' as Screen, studio: 'paper' as Studio, id: '' };
@@ -170,9 +168,9 @@ function App() {
   }, [route.screen, current?.name, title]);
 
   if (route.screen === 'auth') return <AuthExperience key={window.location.hash.split('?')[0]} />;
-  if (route.screen === 'book-calculation') return <BookCalculationPage calculationOnly={__MAKERVERSE_HOSTED_CALCULATIONS_UI_ENABLED__} />;
-  if (route.screen === 'brick-calculation') return <BrickCalculationPage calculationOnly={__MAKERVERSE_HOSTED_CALCULATIONS_UI_ENABLED__} />;
-  if (__MAKERVERSE_HOSTED_CALCULATIONS_UI_ENABLED__) return <HostedWorkspace />;
+  if (route.screen === 'paper-workspace') return <PaperWorkspace />;
+  if (route.screen === 'book-calculation') return <BookCalculationPage />;
+  if (route.screen === 'brick-calculation') return <BrickCalculationPage />;
 
   return (
     <div className="app-frame">
@@ -222,13 +220,13 @@ function App() {
         <div className="page-layout">
           <aside className="project-rail" aria-label="Project navigation">
             <div className="rail-top"><span className="rail-label">Workspace</span><a className="rail-link is-current" href="#/projects" aria-current="page"><span className="rail-icon" aria-hidden="true">▦</span>Projects</a></div>
-            <div className="rail-bottom"><span className="rail-label">Studios</span>
+            <div className="rail-bottom"><span className="rail-label">Studios</span><a className="rail-link" href="#/paper-workspace">Open Paper workspace</a>
               {(['paper', 'book', 'brick'] as Studio[]).map((key) => <button className="rail-link" type="button" key={key} onClick={() => { setNewStudio(key); window.location.hash = '#/new'; }}><span className={`studio-dot studio-dot--${key}`} aria-hidden="true" />{studioNames[key]}</button>)}
             </div>
             <p className="rail-footnote"><a href="/landing.html">About MAKERVERSE</a></p>
           </aside>
 
-          <main id="main-content" className="dashboard-main" tabIndex={-1}>
+          <main id="main-content" className={`dashboard-main${route.screen === 'dashboard' ? ' dashboard-studios' : ''}`} tabIndex={-1}>
             {route.screen === 'new' ? <>
               <div className="page-heading page-heading--narrow">
                 <div><p className="eyebrow">New work</p><h1>{title}</h1><p className="lede">Choose a studio and give this project a name. You can start from a supported example in the next step.</p></div>
@@ -253,6 +251,16 @@ function App() {
                   {!route.liveListing && <a className="button button--primary" href="#/new"><span aria-hidden="true">＋</span> New project</a>}
                 </div>
               </div>
+              <nav className="studio-entry-grid" aria-label="Open a studio">
+                {studioEntries.map(({ studio: key, href, description }) =>
+                  <a className={`studio-entry studio-entry--${key}`} key={key} href={href}>
+                    <div className="studio-entry-art" aria-hidden="true">
+                      {key === 'paper' ? <PaperCanvas view="net" /> : key === 'book' ? <BookCanvas /> : <BrickCanvas />}
+                    </div>
+                    <div className="studio-entry-copy"><strong>{studioNames[key]}</strong><span>{description}</span></div>
+                    <span className="studio-entry-arrow" aria-hidden="true">↗</span>
+                  </a>)}
+              </nav>
               {route.liveListing ? <ProjectListingPanel /> : <>
               <section className="project-tools" aria-label="Project list controls">
                 <label className="search-control"><span className="search-icon" aria-hidden="true">⌕</span><span className="visually-hidden">Search projects by name</span><input type="search" name="projectSearch" autoComplete="off" placeholder="Search projects…" value={query} onChange={(event) => setQuery(event.target.value)} /></label>
