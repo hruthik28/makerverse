@@ -24,7 +24,7 @@ FROM eclipse-temurin:21.0.13.1_2-jre-jammy@sha256:c49679030e6d840bd2ec87f6f0fe4b
 USER root
 RUN apt-get update \
     && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-       curl=7.81.0-1ubuntu1.32 libcurl4=7.81.0-1ubuntu1.32 \
+       curl=7.81.0-1ubuntu1.33 libcurl4=7.81.0-1ubuntu1.33 \
        wget=1.21.2-2ubuntu1.6 perl-base=5.34.0-3ubuntu1.13 dpkg=1.21.1ubuntu2.7 \
        libc6=2.35-0ubuntu3.20 libc-bin=2.35-0ubuntu3.20 locales=2.35-0ubuntu3.20 \
        libexpat1=2.4.7-1ubuntu0.14 \
