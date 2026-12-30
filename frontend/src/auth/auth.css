@@ -13,6 +13,10 @@
 .auth-card input:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
 .auth-submit { min-height: 48px; margin-top: 12px; padding: 10px 16px; border: 0; border-radius: var(--radius-control); color: #fff; background: var(--color-ink); font-weight: 700; cursor: pointer; }
 .auth-action-link { display: grid; place-items: center; text-decoration: none; }
+.auth-guest { display: grid; gap: 6px; }
+.auth-guest-button { margin-top: 2px; border: 1px solid var(--color-line); color: var(--color-ink); background: transparent; }
+.auth-guest-button:hover:not(:disabled) { color: var(--color-ink); background: #edf4f1; }
+.auth-guest p { margin: 0; color: var(--color-muted); font-size: 13px; }
 .auth-submit:hover:not(:disabled) { background: #394a50; }
 .auth-submit:focus-visible, .auth-links button:focus-visible, .auth-footer button:focus-visible, .auth-back:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
 .auth-help { margin: -4px 0 4px; color: var(--color-muted); font-size: 13px; }

@@ -12,7 +12,6 @@ function readEmailToken() {
   const queryAt = route.indexOf('?');
   const params = queryAt < 0 ? new URLSearchParams() : new URLSearchParams(route.slice(queryAt + 1));
   const token = params.get('token') ?? '';
-  if (queryAt >= 0) window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#/auth`);
   return { token, view: route.startsWith('/verify-email') ? 'verify' as View : route.startsWith('/reset-password') ? 'reset' as View : 'login' as View };
 }
 
@@ -25,6 +24,15 @@ export default function AuthExperience() {
   const [notice, setNotice] = useState('');
   const [error, setError] = useState('');
   const [recoveryToken] = useState(initial.token);
+
+  useEffect(() => {
+    // Keep initialization pure so development and strict rendering can safely repeat it.
+    // Remove one-time tokens from the address bar after the initial render.
+    const route = window.location.hash.split('?')[0];
+    if (window.location.hash.includes('?') && (route === '#/verify-email' || route === '#/reset-password')) {
+      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}${route}`);
+    }
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -77,6 +85,7 @@ export default function AuthExperience() {
             <label htmlFor="auth-email">Email address</label><input id="auth-email" name="email" type="email" autoComplete="username" spellCheck={false} required maxLength={254} value={email} onChange={(event) => setEmail(event.target.value)} />
             <label htmlFor="auth-password">Password</label><input id="auth-password" name="password" type="password" autoComplete="current-password" required maxLength={1024} />
             <button className="auth-submit" type="submit" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
+            <div className="auth-guest"><a className="auth-submit auth-action-link auth-guest-button" href="#/projects">Explore as guest</a><p>Browse the workshop without an account. Guest changes stay in this browser session.</p></div>
             <div className="auth-links"><button type="button" onClick={() => switchView('register')}>Create an account</button><button type="button" onClick={() => switchView('reset-request')}>Forgot password?</button><button type="button" onClick={() => switchView('verify')}>Resend verification</button></div>
           </form>}
 
