@@ -20,7 +20,7 @@ import java.nio.charset.StandardCharsets;
 
 /** Bounds existing disposable Book and Brick JSON routes before MVC deserialization. */
 @Component
-@Profile("makerverse-disposable-e2e")
+@Profile("makerverse-disposable-e2e | acceptance")
 public final class DisposableStudioRequestBoundsFilter extends OncePerRequestFilter {
     static final int BODY_BYTES = 2 * 1024 * 1024;
     static final int CONFIG_BYTES = 1024 * 1024;
