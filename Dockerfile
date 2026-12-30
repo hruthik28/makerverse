@@ -33,8 +33,10 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY --from=build /workspace/target/makerverse-app-0.1.0-SNAPSHOT.jar app.jar
+RUN install -d -m 0755 /etc/makerverse
 COPY --chmod=0444 ops/postgres/supabase-session-pooler-ca.crt /etc/makerverse/supabase-session-pooler-ca.crt
 USER 10001:10001
+RUN test -r /etc/makerverse/supabase-session-pooler-ca.crt
 ENV SPRING_PROFILES_ACTIVE=production
 EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 \
