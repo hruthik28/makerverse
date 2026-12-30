@@ -243,7 +243,7 @@ export default function BookCalculationPage() {
     <StudioHeader studio="Book" />
     <main id="book-calc-main" className="book-calc-main maker-studio-main" tabIndex={-1}>
       <div className="studio-intro"><h1>Book calculation</h1>
-        <p>Plan folded sheets, binding marks and covers. Save a revision to export its construction sheets.</p></div>
+        <p>Arrange pages into folded sheets for printing. Choose a preset, reorder pages, then calculate the front and back sheet layout.</p></div>
       {sessionState === 'checking' && <p role="status">Checking your account…</p>}
       {sessionState === 'unavailable' && <p className="book-calc-message" role="alert">Account status is unavailable. Refresh after the local service is running.</p>}
       {sessionState === 'signed-out' && <section className="book-calc-card book-calc-gate" aria-labelledby="book-auth-title">

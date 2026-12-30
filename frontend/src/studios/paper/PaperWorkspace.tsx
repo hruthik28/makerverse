@@ -243,7 +243,7 @@ export default function PaperWorkspace() {
     <main className="maker-studio-main"><div className="studio-intro"><h1>Paper workspace</h1><p>Design a validated net on a 210 × 297 mm sheet.</p></div>
     {state === 'checking' && <p role="status">Checking account…</p>}
     {state === 'signed-out' && <section className="studio-empty"><h2>Your Paper workbench</h2><p>Sign in to edit nets and open your saved Paper projects.</p><a className="button button--primary" href="#/auth">Sign in to open Paper Studio</a></section>}
-    {state === 'unavailable' && <p role="alert">Paper workspace service is unavailable in this environment.</p>}
+    {state === 'unavailable' && <section className="studio-empty" role="status"><h2>Paper editing is not enabled here</h2><p>The Paper workbench needs separate target verification and activation approval. Your account remains available.</p><a className="button button--secondary" href="#/book-calculation">Explore Book Studio</a></section>}
     {state === 'available' && <div className="studio-layout">
       <div className="studio-stage paper-stage">
       {view === 'origami' ? <>
