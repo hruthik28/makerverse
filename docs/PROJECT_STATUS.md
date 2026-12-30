@@ -733,3 +733,11 @@ source-bound regression and separate supplemental local verification.
 The original evaluation remains BLOCKED with 20 local passes. Supplemental
 local integrity records 21 local passes. Both retain production NO_GO.
 Target, owner, manual accessibility and activation decisions remain open.
+
+### Brick visual picker acceptance candidate
+
+The Brick workspace uses a visual component picker, a part preview and an Add selected part action. Select a placed part on the grid to change its size, color, rotation and coordinates. The duplicate placement form has been removed.
+
+The expanded digital catalogue contains 13 entries, including rectangular blocks of different dimensions. The original catalogue and digest remain unchanged. Expanded designs support backend calculation and PDF/CSV export. Saving expanded catalogue revisions requires a separately approved database manifest and persistence enablement. Classic revisions retain the existing format where persistence is enabled. No database migration or Paper activation was performed.
+
+Verification for this candidate includes the focused Brick Java tests and the Playwright visual-picker interaction test. Hosted authenticated persistence remains subject to the acceptance environment configuration. Production remains NO_GO.

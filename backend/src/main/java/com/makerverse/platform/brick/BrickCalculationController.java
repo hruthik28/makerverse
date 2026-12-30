@@ -53,6 +53,7 @@ public final class BrickCalculationController {
                                       BrickInstructionSequence instructions) { }
 
     private final BrickCatalogueRelease catalogue = BrickCatalogueRelease.t10Candidate();
+    private final BrickCatalogueRelease workbenchCatalogue = BrickCatalogueRelease.workbenchV2();
     private final BrickDesignAnalyzer analyzer = new BrickDesignAnalyzer();
     private final BrickPartsCsvExporter csvExporter = new BrickPartsCsvExporter();
     private final BrickStagedPdfExporter pdfExporter = new BrickStagedPdfExporter();
@@ -73,11 +74,25 @@ public final class BrickCalculationController {
                         List.copyOf(catalogue.parts().values())));
     }
 
+    @GetMapping("/api/v1/brick/catalogue/workbench")
+    public ResponseEntity<CatalogueResponse> workbenchCatalogue(HttpServletRequest request) {
+        admit(request, "studio:brick:calculation");
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore())
+                .body(new CatalogueResponse(workbenchCatalogue.releaseId(), workbenchCatalogue.version(),
+                        List.copyOf(workbenchCatalogue.parts().values())));
+    }
+
+    private BrickCatalogueRelease release(CalculationRequest request) {
+        return request != null && request.configuration() != null
+                && Integer.valueOf(2).equals(request.configuration().catalogueVersion()) ? workbenchCatalogue : catalogue;
+    }
+
     @PostMapping("/api/v1/brick/calculations")
     public ResponseEntity<CalculationResponse> calculate(@RequestBody CalculationRequest request,
                                                           HttpServletRequest servletRequest) {
         admit(servletRequest, "studio:brick:calculation");
         BrickDesign design = parse(request);
+        BrickCatalogueRelease catalogue = release(request);
         return ResponseEntity.ok().cacheControl(CacheControl.noStore())
                 .body(response(design, catalogue, analyzer.assess(design, catalogue)));
     }
@@ -86,6 +101,7 @@ public final class BrickCalculationController {
     public ResponseEntity<String> csv(@RequestBody CalculationRequest request, HttpServletRequest servletRequest) {
         admit(servletRequest, "studio:brick:export");
         BrickDesign design = parse(request);
+        BrickCatalogueRelease catalogue = release(request);
         return ResponseEntity.ok().cacheControl(CacheControl.noStore())
                 .contentType(new MediaType("text", "csv", java.nio.charset.StandardCharsets.UTF_8))
                 .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=brick-parts.csv")
@@ -100,6 +116,7 @@ public final class BrickCalculationController {
     public ResponseEntity<byte[]> pdf(@RequestBody CalculationRequest request, HttpServletRequest servletRequest) {
         admit(servletRequest, "studio:brick:export");
         BrickDesign design = parse(request);
+        BrickCatalogueRelease catalogue = release(request);
         return ResponseEntity.ok().cacheControl(CacheControl.noStore())
                 .contentType(MediaType.APPLICATION_PDF)
                 .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=brick-stages.pdf")
@@ -136,7 +153,7 @@ public final class BrickCalculationController {
         if (request == null || request.configuration() == null) throw invalid("CONFIGURATION_REQUIRED", "/configuration");
         Configuration c = request.configuration();
         if (!"BRICK".equals(c.studio())) throw invalid("STUDIO_INVALID", "/configuration/studio");
-        if (c.catalogueVersion() == null || c.catalogueVersion() != 1)
+        if (c.catalogueVersion() == null || (c.catalogueVersion() != 1 && c.catalogueVersion() != 2))
             throw invalid("CATALOGUE_VERSION_UNAVAILABLE", "/configuration/catalogueVersion");
         if (c.gridUnit() != null) throw invalid("GRID_UNIT_UNSUPPORTED", "/configuration/gridUnit");
         if (c.placements() == null) throw invalid("PLACEMENTS_REQUIRED", "/configuration/placements");

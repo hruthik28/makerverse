@@ -11,6 +11,7 @@ import java.security.NoSuchAlgorithmException;
 /** Immutable, synthetic digital catalogue; it is not a commercial compatibility catalogue. */
 public record BrickCatalogueRelease(int version, String releaseId, Map<String, BrickPart> parts) {
     public static final String T10_CANDIDATE_1 = "T10-GENERIC-CANDIDATE-1";
+    public static final String WORKBENCH_2 = "GENERIC-WORKBENCH-2";
 
     public BrickCatalogueRelease(String releaseId, Map<String, BrickPart> parts) {
         this(1, releaseId, parts);
@@ -62,5 +63,21 @@ public record BrickCatalogueRelease(int version, String releaseId, Map<String, B
         BrickPart unit = new BrickPart("unit", 1, 1, 1, Set.of("red", "blue"), Set.of(0, 90, 180, 270), "stud");
         BrickPart plate2 = new BrickPart("plate2", 2, 1, 1, Set.of("red"), Set.of(0, 90), "stud");
         return new BrickCatalogueRelease(1, T10_CANDIDATE_1, Map.of(unit.partCode(), unit, plate2.partCode(), plate2));
+    }
+
+    /** Separate digital workbench release. The immutable T10 manifest is unchanged. */
+    public static BrickCatalogueRelease workbenchV2() {
+        var parts = new TreeMap<String, BrickPart>();
+        parts.putAll(t10Candidate().parts());
+        var colors = Set.of("red", "blue");
+        var rotations = Set.of(0, 90, 180, 270);
+        int[][] sizes = {{1,1,1}, {2,1,1}, {3,1,1}, {4,1,1}, {6,1,1},
+                {2,2,1}, {3,2,1}, {4,2,1}, {6,2,1}, {1,1,2}, {2,2,2}};
+        for (int[] size : sizes) {
+            String code = "block" + size[0] + "x" + size[1] + "x" + size[2];
+            parts.put(code, new BrickPart(code, size[0], size[1], size[2], colors, rotations,
+                    "stud", "Rectangular grid block"));
+        }
+        return new BrickCatalogueRelease(2, WORKBENCH_2, parts);
     }
 }

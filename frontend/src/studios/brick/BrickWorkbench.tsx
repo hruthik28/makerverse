@@ -5,6 +5,7 @@ import type { DraftPlacement } from './brickScene';
 import { svgPoint, useEditHistory } from '../editHistory';
 import { useTouchDrag } from '../useTouchDrag';
 import { usePinchZoom } from '../usePinchZoom';
+import { BrickPartThumbnail } from './BrickPartThumbnail';
 
 type Point = { x: number; y: number };
 type Axis = { x: number; y: number; z: number };
@@ -22,6 +23,8 @@ export function BrickWorkbench({ placements, parts, onChange, disabled, result }
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [partCode, setPartCode] = useState('unit');
+  const [color, setColor] = useState('red');
+  const [rotation, setRotation] = useState(0);
   const [layer, setLayer] = useState(0);
   const [stage, setStage] = useState(0);
   const [ghost, setGhost] = useState<DraftPlacement[] | null>(null);
@@ -64,10 +67,36 @@ export function BrickWorkbench({ placements, parts, onChange, disabled, result }
   function add(code: string, x: number, y: number, z = layer) {
     const part=parts.find(p=>p.partCode===code);
     if (!part) return;
-    const item: DraftPlacement={ placementId:crypto.randomUUID(), partCode:code, color:part.colors[0],
-      x:String(x), y:String(y), z:String(z), rotationCode:String(part.rotations[0]) };
+    const item: DraftPlacement={ placementId:crypto.randomUUID(), partCode:code,
+      color:code===partCode && part.colors.includes(color) ? color : part.colors[0],
+      x:String(x), y:String(y), z:String(z), rotationCode:String(code===partCode && part.rotations.includes(rotation) ? rotation : part.rotations[0]) };
     if (!valid([...placements,item])) { setMessage('Cannot place this part here. Choose a free grid location.'); return; }
     apply([...placements,item]); setSelected([item.placementId]);
+  }
+  const chosenPart = parts.find(p => p.partCode === partCode) ?? parts[0];
+  const singleSelection = selected.length === 1 ? placements.find(p => p.placementId === selected[0]) : undefined;
+  function choosePart(part: BrickPart) {
+    setPartCode(part.partCode);
+    setColor(part.colors.includes(color) ? color : part.colors[0]);
+    setRotation(part.rotations.includes(rotation) ? rotation : part.rotations[0]);
+  }
+  function addSelected() {
+    if (!chosenPart) return;
+    const locations = Array.from({ length: 100 }, (_, i) => ({ x: i % 10, y: Math.floor(i / 10) }))
+      .sort((a,b) => (Math.abs(a.x-4)+Math.abs(a.y-4))-(Math.abs(b.x-4)+Math.abs(b.y-4)));
+    for (const p of locations) {
+      const item: DraftPlacement = { placementId: crypto.randomUUID(), partCode: chosenPart.partCode,
+        color: chosenPart.colors.includes(color) ? color : chosenPart.colors[0], x:String(p.x), y:String(p.y),
+        z:String(layer), rotationCode:String(chosenPart.rotations.includes(rotation) ? rotation : chosenPart.rotations[0]) };
+      if (valid([...placements,item])) { apply([...placements,item]); setSelected([item.placementId]); return; }
+    }
+    setMessage('No free space on this layer for the selected part.');
+  }
+  function editSelected(patch: Partial<DraftPlacement>) {
+    if (!singleSelection) return false;
+    const next = placements.map(p => p.placementId === singleSelection.placementId ? { ...p, ...patch } : p);
+    if (!valid(next)) { setMessage('Placement overlaps another part or exceeds the grid.'); return false; }
+    apply(next); return true;
   }
   function selectedEdit(action: 'rotate'|'duplicate'|'delete') {
     if (!selected.length) return;
@@ -131,16 +160,30 @@ export function BrickWorkbench({ placements, parts, onChange, disabled, result }
     const depth=corners.reduce((s,c)=>{const [u,v]=turn(c.x-4.5,c.y-4.5,camera); return s+u+v+c.z*.5;},0)/8;
     const sides = camera%4===0?[[1,2,6,5],[3,2,6,7]]:camera%4===1?[[0,1,5,4],[1,2,6,5]]:
       camera%4===2?[[0,1,5,4],[0,3,7,4]]:[[0,3,7,4],[3,2,6,7]];
-    return [{p,points,depth,faces:[...sides,[4,5,6,7]]}];
+    const studs = Array.from({ length: w * d }, (_, i) => project(x + i % w + .5, y + Math.floor(i / w) + .5, z + h));
+    return [{p,points,depth,faces:[...sides,[4,5,6,7]],studs}];
   }).sort((a,b)=>a.depth-b.depth);
   return <section className="brick-workbench" aria-label="Interactive brick construction">
     <h2>Construction workspace</h2>
-    <div className="workbench-tools">
-      {parts.map(p=><button type="button" key={p.partCode} draggable style={{ touchAction: 'none' }} {...touch.handlers(p.partCode)} onDragStart={e=>e.dataTransfer.setData('text/plain',p.partCode)}
-        aria-pressed={partCode===p.partCode} onClick={()=>setPartCode(p.partCode)}>{p.partCode}</button>)}
-      <label>Layer <input type="number" min="0" max="11" value={layer} onChange={e=>setLayer(Math.max(0,Math.min(11,Math.floor(+e.target.value))))}/></label>
-      <button type="button" onClick={()=>add(partCode,4,4)} disabled={disabled || !parts.length}>Place selected part</button>
+    <div className="brick-part-picker" aria-label="Choose a component">
+      {parts.map(part => <button type="button" key={part.partCode} disabled={disabled}
+        aria-pressed={chosenPart?.partCode === part.partCode} onClick={() => choosePart(part)}
+        draggable={!disabled} {...touch.handlers(part.partCode)} onDragStart={e => e.dataTransfer.setData('text/plain', part.partCode)}>
+        <BrickPartThumbnail part={part} color={color} /><strong>{part.partCode}</strong>
+        <span>{part.sizeX} × {part.sizeY} × {part.sizeZ}</span>
+      </button>)}
     </div>
+    {chosenPart && <div className="brick-chosen-part">
+      <BrickPartThumbnail part={chosenPart} color={color} />
+      <div><strong>{chosenPart.partCode}</strong><p>{chosenPart.sizeX} × {chosenPart.sizeY} × {chosenPart.sizeZ} grid units</p></div>
+      <label>Color <select value={chosenPart.colors.includes(color) ? color : chosenPart.colors[0]} disabled={disabled}
+        onChange={e => setColor(e.target.value)}>{chosenPart.colors.map(c => <option key={c}>{c}</option>)}</select></label>
+      <label>Rotation <select value={chosenPart.rotations.includes(rotation) ? rotation : chosenPart.rotations[0]} disabled={disabled}
+        onChange={e => setRotation(Number(e.target.value))}>{chosenPart.rotations.map(r => <option key={r} value={r}>{r}°</option>)}</select></label>
+      <label>Layer <input type="number" min="0" max="11" value={layer} disabled={disabled}
+        onChange={e => setLayer(Math.max(0,Math.min(11,Math.floor(+e.target.value))))}/></label>
+      <button type="button" onClick={addSelected} disabled={disabled}>Add selected part</button>
+    </div>}
     {touch.ghost}
     <svg ref={svg} viewBox="0 0 800 480" className="brick-workbench-board" tabIndex={0} role="application"
       {...pinch}
@@ -159,15 +202,44 @@ export function BrickWorkbench({ placements, parts, onChange, disabled, result }
       <g transform={`translate(${pan.x} ${pan.y}) translate(400 240) scale(${zoom}) translate(-400 -240)`}>
         {Array.from({length:11},(_,i)=>[[project(i-.5,-.5,0),project(i-.5,9.5,0)],[project(-.5,i-.5,0),project(9.5,i-.5,0)]])
           .flatMap((lines,i)=>lines.map(([a,b],j)=><line key={`${i}-${j}`} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#9baea5" strokeWidth="1"/>))}
-        {boxes.map(({p,points,faces})=><g key={p.placementId} onPointerDown={e=>start(e,p.placementId)} className="brick-workbench-part">
+        {boxes.map(({p,points,faces,studs})=><g key={p.placementId} onPointerDown={e=>start(e,p.placementId)} className="brick-workbench-part"
+          role="button" tabIndex={disabled || visibleStage ? -1 : 0}
+          aria-label={`Select ${p.partCode} at X ${p.x}, Y ${p.y}, Z ${p.z}`}
+          aria-pressed={selected.includes(p.placementId)}
+          onKeyDown={e => { if (!disabled && !visibleStage && (e.key === 'Enter' || e.key === ' ')) {
+            e.preventDefault(); e.stopPropagation(); setSelected([p.placementId]);
+          } }}>
           <title>{p.partCode} at {p.x}, {p.y}, {p.z}</title>
           {faces.map((face,i)=><polygon key={i} points={face.map(n=>`${points[n].x},${points[n].y}`).join(' ')}
             fill={(p.color==='blue'?['#477cb9','#37659d','#91b7e4']:['#bd6250','#984b3e','#e99580'])[i]}
             stroke={selected.includes(p.placementId)?'#ffe045':newIds?.has(p.placementId)?'#2176e0':'#36473d'}
             strokeWidth={selected.includes(p.placementId)||newIds?.has(p.placementId)?3:1}/>)}
+          {studs.map((s,i)=><ellipse key={i} cx={s.x} cy={s.y} rx={6.5} ry={3.5}
+            fill={p.color==='blue'?'#91b7e4':'#e99580'} stroke="#536359" strokeWidth=".8" pointerEvents="none"/>)}
         </g>)}
       </g>
     </svg>
+    {singleSelection && <fieldset className="brick-selection-controls" disabled={disabled}>
+      <legend>Selected part</legend>
+      <label>Part size <select value={singleSelection.partCode} onChange={e => {
+        const part = parts.find(p => p.partCode === e.target.value);
+        if (part) editSelected({ partCode: part.partCode, color: part.colors.includes(singleSelection.color) ? singleSelection.color : part.colors[0],
+          rotationCode: part.rotations.includes(Number(singleSelection.rotationCode)) ? singleSelection.rotationCode : String(part.rotations[0]) });
+      }}>{parts.map(p => <option key={p.partCode} value={p.partCode}>{p.partCode} · {p.sizeX} × {p.sizeY} × {p.sizeZ}</option>)}</select></label>
+      <label>Color <select value={singleSelection.color} onChange={e => editSelected({ color: e.target.value })}>
+        {(parts.find(p => p.partCode === singleSelection.partCode)?.colors ?? []).map(c => <option key={c}>{c}</option>)}
+      </select></label>
+      <label>Rotation <select value={singleSelection.rotationCode} onChange={e => editSelected({ rotationCode: e.target.value })}>
+        {(parts.find(p => p.partCode === singleSelection.partCode)?.rotations ?? []).map(r => <option key={r} value={r}>{r}°</option>)}
+      </select></label>
+      {(['x','y','z'] as const).map(axis => <label key={axis}>{axis.toUpperCase()} position
+        <input type="number" min="0" step="1" key={`${singleSelection.placementId}-${axis}-${singleSelection[axis]}`}
+          defaultValue={singleSelection[axis]} onBlur={e => {
+            const value = e.currentTarget.value;
+            if (value === '' || !editSelected({ [axis]: value })) e.currentTarget.value = singleSelection[axis];
+          }} onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); e.currentTarget.blur(); } }} />
+      </label>)}
+    </fieldset>}
     <div className="workbench-tools">
       <button type="button" onClick={()=>selectedEdit('rotate')} disabled={!selected.length || disabled}>Rotate part</button>
       <button type="button" onClick={()=>selectedEdit('duplicate')} disabled={!selected.length || disabled}>Duplicate part</button>

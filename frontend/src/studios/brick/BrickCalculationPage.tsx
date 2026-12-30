@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { AuthApiError } from '../../api/authClient';
 import type { AuthUser } from '../../api/authClient';
-import { calculateBrick, createSavedBrickConfiguration, exportSavedBrickRevision, getBrickCatalogue, reopenBrickRevision, saveBrickRevision } from '../../api/brickClient';
+import { calculateBrick, createSavedBrickConfiguration, exportBrick, exportSavedBrickRevision, getBrickCatalogue, getClassicBrickCatalogue, reopenBrickRevision, saveBrickRevision } from '../../api/brickClient';
 import type { BrickCalculation, BrickCalculationInput, BrickCatalogue, BrickPlacementInput, BrickSavedConfiguration } from '../../api/brickClient';
 import { BrickWorkbench } from './BrickWorkbench';
 import { BrickPreview } from './BrickPreview';
@@ -47,9 +47,8 @@ export default function BrickCalculationPage() {
   const [reopenProjectId, setReopenProjectId] = useState('');
   const [reopenVersion, setReopenVersion] = useState('1');
   const [saveNotice, setSaveNotice] = useState('');
-  const [catalogue, setCatalogue] = useState<BrickCatalogue | null>(null);
+  const [catalogues, setCatalogues] = useState<BrickCatalogue[]>([]);  const [catalogueVersion, setCatalogueVersion] = useState(2);  const catalogue = catalogues.find(item => item.version === catalogueVersion) ?? null;
   const [catalogueError, setCatalogueError] = useState('');
-  const [catalogueQuery, setCatalogueQuery] = useState('');
   const [savedRevisionId, setSavedRevisionId] = useState('');
   const [historicalRevision, setHistoricalRevision] = useState<BrickSavedConfiguration | null>(null);
   const [autoCalculate, setAutoCalculate] = useState(false);
@@ -67,7 +66,7 @@ export default function BrickCalculationPage() {
   useEffect(() => {
     if (sessionState !== 'ready') return;
     let active = true;
-    getBrickCatalogue().then((value) => { if (active) setCatalogue(value); })
+    Promise.all([getClassicBrickCatalogue(), getBrickCatalogue()]).then((value) => { if (active) setCatalogues(value); })
       .catch(() => { if (active) setCatalogueError('The component catalogue could not be loaded. Refresh to retry.'); });
     return () => { active = false; };
   }, [sessionState]);
@@ -92,35 +91,6 @@ export default function BrickCalculationPage() {
   }
 
   const inventoryKeys = useMemo(() => [...new Set(placements.map((p) => `${p.partCode}|${p.color}`))].sort(), [placements]);
-  const catalogueMatches = catalogue?.parts.filter((part) =>
-    part.partCode.toLowerCase().includes(catalogueQuery.trim().toLowerCase())) ?? [];
-
-  function changePlacement(index: number, key: keyof PlacementDraft, value: string) {
-    setPlacements((current) => current.map((placement, position) => {
-      if (position !== index) return placement;
-      if (key === 'partCode') {
-        const part = catalogue?.parts.find((item) => item.partCode === value);
-        if (!part) return placement;
-        return { ...placement, partCode: value,
-          color: part.colors.includes(placement.color) ? placement.color : part.colors[0],
-          rotationCode: part.rotations.includes(Number(placement.rotationCode)) ? placement.rotationCode : String(part.rotations[0]) };
-      }
-      return { ...placement, [key]: value };
-    }));
-    invalidate();
-  }
-
-  function addPlacement() {
-    const nextX = String(placements.length);
-    setPlacements((current) => [...current, newPlacement(nextX)]);
-    invalidate();
-  }
-
-  function removePlacement(index: number) {
-    setPlacements((current) => current.filter((_, position) => position !== index));
-    invalidate();
-  }
-
   function buildInput(): BrickCalculationInput {
     const entries = inventoryKeys.flatMap((key) => {
       const value = inventory[key];
@@ -128,7 +98,7 @@ export default function BrickCalculationPage() {
       const [partCode, color] = key.split('|');
       return [{ partCode, color, availableQuantity: Number(value) }];
     });
-    return { configuration: { studio: 'BRICK', catalogueVersion: 1, placements: placements.map((p) => ({
+    return { configuration: { studio: 'BRICK', catalogueVersion: historicalRevision?.configuration.catalogueVersion ?? catalogueVersion, placements: placements.map((p) => ({
       placementId: p.placementId, partCode: p.partCode, color: p.color,
       x: Number(p.x), y: Number(p.y), z: Number(p.z), rotationCode: p.rotationCode,
     })), inventory: entries } };
@@ -170,10 +140,10 @@ export default function BrickCalculationPage() {
   }, [placements, inventory, autoCalculate, user, historical]);
 
   async function download(format: 'csv' | 'pdf') {
-    if (!user || !result || result.status !== 'READY' || !savedRevisionId || !savedProjectId || historical || busy) return;
+    if (!user || !result || result.status !== 'READY' || historical || busy      || (catalogueVersion !== 2 && (!savedRevisionId || !savedProjectId))) return;
     setBusy(true); setError('');
     try {
-      const blob = await exportSavedBrickRevision(savedProjectId, savedRevisionId, format);
+      const blob = catalogueVersion === 2 ? await exportBrick(buildInput(), format)        : await exportSavedBrickRevision(savedProjectId, savedRevisionId, format);
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url; link.download = `makerverse-brick-${savedProjectId}-r${savedVersion}.${format}`;
@@ -188,7 +158,7 @@ export default function BrickCalculationPage() {
   }
 
   function applySaved(saved: BrickSavedConfiguration) {
-    setSavedProjectId(saved.projectId); setSavedVersion(saved.currentVersion);
+    setCatalogueVersion(saved.configuration.catalogueVersion);    setSavedProjectId(saved.projectId); setSavedVersion(saved.currentVersion);
     setSavedRevisionId(saved.revisionId); setHistoricalRevision(saved.current ? null : saved);
     setReopenProjectId(saved.projectId); setReopenVersion(String(saved.revisionVersion));
     setPlacements(saved.configuration.placements.map((p) => ({ ...p, x: String(p.x), y: String(p.y), z: String(p.z) })));
@@ -253,7 +223,7 @@ export default function BrickCalculationPage() {
         <p className="brick-calc-account">Signed in as <strong>{user.email}</strong> · <a href="#/auth">Account settings</a></p>
         <div className="studio-layout">
         <div className="studio-stage brick-stage">
-          <div className="brick-calc-downloads brick-starters" aria-label="Demonstration designs">
+          <div className="brick-calc-downloads brick-starters" aria-label="Demonstration designs">            <button type="button" className="brick-calc-secondary" disabled={busy || catalogueVersion === 2}              onClick={() => { setCatalogueVersion(2); startEmpty(); }}>New expanded design</button>            <button type="button" className="brick-calc-secondary" disabled={busy || catalogueVersion === 1}              onClick={() => { setCatalogueVersion(1); startEmpty(); }}>New classic design</button>
             <button type="button" className="brick-calc-secondary" onClick={startEmpty} disabled={busy}>Start empty design</button>
             {Object.keys(demoCoordinates).map((name) => <button type="button" className="brick-calc-secondary"
               key={name} onClick={() => loadDemo(name)} disabled={busy || !catalogue}>Load {name} demo</button>)}
@@ -262,48 +232,12 @@ export default function BrickCalculationPage() {
             onChange={next => { setPlacements(next); invalidate(); }} />
           <BrickPreview placements={placements} parts={catalogue?.parts ?? []} bounds={result?.bounds} />
           {result && <BrickResults result={result} onDownload={download} busy={busy}
-            canExport={Boolean(savedRevisionId && savedProjectId && !historical)} />}
+            canExport={Boolean(!historical && (catalogueVersion === 2 || (savedRevisionId && savedProjectId)))} />}
         </div>
         <aside className="studio-inspector" aria-label="Brick controls">
-        <section className="brick-calc-card" aria-labelledby="brick-catalogue-title">
-          <h2 id="brick-catalogue-title">Component catalogue</h2>
-          {catalogueError && <p role="alert">{catalogueError}</p>}
-          {!catalogue && !catalogueError && <p role="status">Loading component catalogue…</p>}
-          {catalogue && <>
-            <p>{catalogue.releaseId} · Generic digital components</p>
-            <label>Search component IDs<input value={catalogueQuery} onChange={(event) => setCatalogueQuery(event.target.value)} /></label>
-            {catalogueMatches.length === 0 && <p>No matching components.</p>}
-            <ul className="brick-catalogue-list">{catalogueMatches.map((part) => <li key={part.partCode}>
-              <strong>{part.partCode}</strong> · {part.description ?? 'Generic grid component'}<br />
-              {part.sizeX} × {part.sizeY} × {part.sizeZ} grid units · Connection class {part.connectionClass}<br />
-              Colors {part.colors.join(', ')} · Rotations {part.rotations.map((rotation) => `${rotation}°`).join(', ')}
-            </li>)}</ul>
-          </>}
-        </section>
+        {catalogueError && <p role="alert">{catalogueError}</p>}
+        {!catalogue && !catalogueError && <p role="status">Loading component catalogue…</p>}
         <form className="brick-calc-card" onSubmit={(event) => void submit(event)}>
-          <fieldset disabled={busy}><legend>Placements · {catalogue?.releaseId ?? 'Catalogue'}</legend>
-            {placements.map((placement, index) => {
-              const part = catalogue?.parts.find((item) => item.partCode === placement.partCode);
-              return <div className="brick-calc-placement" key={placement.placementId}>
-              <h3>Placement {index + 1}</h3>
-              <label>Part<select aria-label={`Part ${index + 1}`} value={placement.partCode} onChange={(event) => changePlacement(index, 'partCode', event.target.value)}>
-                {(catalogue?.parts ?? []).map((part) =>
-                  <option key={part.partCode} value={part.partCode}>{part.partCode} · {part.sizeX} × {part.sizeY} × {part.sizeZ} synthetic grid unit</option>)}</select></label>
-              <label>Color<select aria-label={`Color ${index + 1}`} value={placement.color} onChange={(event) => changePlacement(index, 'color', event.target.value)}>
-                {(part?.colors ?? []).map((color) => <option key={color}>{color}</option>)}</select></label>
-              <label>Rotation<select aria-label={`Rotation ${index + 1}`} value={placement.rotationCode} onChange={(event) => changePlacement(index, 'rotationCode', event.target.value)}>
-                {(part?.rotations ?? []).map((rotation) => <option key={rotation} value={rotation}>{rotation}°</option>)}</select></label>
-              {(['x', 'y', 'z'] as const).map((axis) => <label key={axis}>{axis.toUpperCase()} grid coordinate
-                <input aria-label={`${axis.toUpperCase()} coordinate ${index + 1}`} type="number" step="1" required value={placement[axis]}
-                  onChange={(event) => changePlacement(index, axis, event.target.value)} />
-                {fieldErrors[`/configuration/placements/${index}/${axis}`] && <span role="alert">{fieldErrors[`/configuration/placements/${index}/${axis}`]}</span>}
-              </label>)}
-              <button type="button" className="brick-calc-secondary"
-                onClick={() => removePlacement(index)}>Remove placement {index + 1}</button>
-            </div>; })}
-            <button type="button" className="brick-calc-secondary" onClick={addPlacement}>Add placement</button>
-            <p className="brick-calc-hint">Stages are grouped by ascending Z-coordinate and ordered by placement ID. This is a digital display sequence only.</p>
-          </fieldset>
           <fieldset disabled={busy}><legend>Optional inventory</legend>
             {inventoryKeys.length === 0 && <p>No placed part/color combinations yet.</p>}
             {inventoryKeys.map((key) => <label key={key}>Available quantity for {key.replace('|', ' / ')} (leave blank if unknown)
@@ -315,14 +249,14 @@ export default function BrickCalculationPage() {
           {error && <p className="brick-calc-error" role="alert">{error}</p>}
           {fieldErrors['/configuration/placements'] && <p role="alert">{fieldErrors['/configuration/placements']}</p>}
           <button className="brick-calc-button" type="submit" disabled={busy || placements.length === 0 || !catalogue}>{busy ? 'Calculating…' : 'Calculate Brick design'}</button>
-          <p className="brick-calc-hint">Calculations are temporary. A project is created only when you select Save.</p>
+          <p className="brick-calc-hint">Calculations use the parts and positions shown in the workspace.</p>
         </form>
         <section className="brick-calc-card brick-save-card" aria-labelledby="brick-save-title">
           <h2 id="brick-save-title">Save or reopen a Brick revision</h2>
-          <p>Saving is explicit. Revisions retain their exact immutable synthetic catalogue release.</p>
+          <p>{catalogue?.version === 2 && !savedProjectId ? "The expanded workbench catalogue is available for calculations. Saving this release is not yet enabled." : "Saving is explicit. Revisions retain their exact immutable synthetic catalogue release."}</p>
           {historical && <p>{canRestore ? 'Restore this configuration as a new revision.'
             : 'This revision can be viewed. Restoration requires its catalogue release to be active.'}</p>}
-          <button className="brick-calc-button" type="button" disabled={busy || !result || (historical && !canRestore)}
+          <button className="brick-calc-button" type="button" disabled={busy || !result || (catalogue?.version === 2 && !savedProjectId) || (historical && !canRestore)}
             onClick={() => void saveDesign()}>
             {busy ? 'Saving…' : historical ? 'Restore as new revision' : savedVersion === null ? 'Save as Brick project'
               : `Save new revision (current ${savedVersion})`}

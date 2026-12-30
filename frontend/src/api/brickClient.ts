@@ -9,11 +9,14 @@ export type BrickPart = {
 };
 export type BrickCatalogue = { releaseId: string; version: number; parts: BrickPart[] };
 export function getBrickCatalogue() {
+  return authClient.getAuthenticatedJson<BrickCatalogue>('/api/v1/brick/catalogue/workbench');
+}
+export function getClassicBrickCatalogue() {
   return authClient.getAuthenticatedJson<BrickCatalogue>('/api/v1/brick/catalogue');
 }
 export type BrickInventoryInput = { partCode: string; color: string; availableQuantity: number };
 export type BrickConfigurationInput = {
-  studio: 'BRICK'; catalogueVersion: 1; placements: BrickPlacementInput[]; inventory: BrickInventoryInput[];
+  studio: 'BRICK'; catalogueVersion: number; placements: BrickPlacementInput[]; inventory: BrickInventoryInput[];
 };
 export type BrickCalculationInput = { configuration: BrickConfigurationInput };
 export type BrickSavedConfiguration = {

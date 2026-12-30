@@ -34,6 +34,53 @@ async function downloadBytes(download: import('@playwright/test').Download) {
   return Buffer.concat(chunks);
 }
 
+test('Brick restores a saved configuration as a new revision', async ({ page, request }) => {
+  const email = `brick-restore-${crypto.randomUUID()}@example.invalid`;
+  await page.goto('/#/auth');
+  await page.getByRole('button', { name: 'Create an account' }).click();
+  await page.getByLabel('Email address').fill(email);
+  await page.getByLabel('Password').fill(`Brick-${crypto.randomUUID()}!`);
+  await page.getByRole('button', { name: 'Create account' }).click();
+  const token = await verificationToken(request, email);
+  await page.goto(`/#/verify-email?token=${encodeURIComponent(token)}`);
+  await page.getByRole('button', { name: 'Verify email' }).click();
+  await expect(page.getByRole('heading', { name: 'Your account' })).toBeVisible();
+  await page.goto('/#/brick-calculation');
+  await page.getByRole('button', { name: 'New classic design' }).click();
+  await page.getByRole('button', { name: 'Calculate Brick design' }).click();
+  await page.getByRole('button', { name: 'Save as Brick project' }).click();
+  const idInput = page.getByLabel('Brick project ID');
+  await expect(idInput).toHaveValue(/^[0-9a-f-]{36}$/);
+  const id = await idInput.inputValue();
+  const quantity = page.getByLabel(/Available quantity for unit/);
+  await quantity.fill('2');
+  await page.getByRole('button', { name: 'Calculate Brick design' }).click();
+  const secondRevision = page.waitForResponse(response => response.request().method() === 'POST'
+    && response.url().endsWith(`/api/v1/brick/saved-configurations/${id}/revisions`));
+  await page.getByRole('button', { name: 'Save new revision (current 1)' }).click();
+  const second = await secondRevision;
+  expect(second.status()).toBe(200);
+  expect((await second.json()).configuration.inventory).toEqual([
+    { partCode: 'unit', color: 'red', availableQuantity: 2 },
+  ]);
+  await expect(page.getByText(`Saved project ${id}, revision 2.`)).toBeVisible();
+  await page.getByLabel('Brick revision number').fill('1');
+  await page.getByRole('button', { name: 'Reopen saved revision' }).click();
+  await expect(quantity).toHaveValue('');
+  await page.getByRole('button', { name: 'Restore as new revision' }).click();
+  await expect(page.getByText('Restored Brick revision 1 as revision 3.')).toBeVisible();
+  await page.reload();
+  await idInput.fill(id);
+  await page.getByLabel('Brick revision number').fill('3');
+  await page.getByRole('button', { name: 'Reopen saved revision' }).click();
+  await expect(page.getByText(/Opened revision 3 using/)).toBeVisible();
+  await expect(quantity).toHaveValue('');
+  await page.getByLabel('Brick revision number').fill('2');
+  await page.getByRole('button', { name: 'Reopen saved revision' }).click();
+  await expect(page.getByText(/Opened revision 2 using/)).toBeVisible();
+  await expect(quantity).toHaveValue('2');
+});
+
 test('authenticated Brick calculation derives, explicitly saves and reopens an owner-scoped revision', async ({ page, request, browser }) => {
   test.setTimeout(180_000);
   let brickSavePosts = 0;
@@ -65,10 +112,8 @@ test('authenticated Brick calculation derives, explicitly saves and reopens an o
   await page.getByRole('link', { name: 'Calculate a Brick design' }).click();
   await expect(page.getByRole('heading', { name: 'Brick calculation' })).toBeVisible();
 
-  await page.getByLabel('Search component IDs').fill('plate2');
-  await expect(page.getByRole('region', { name: 'Component catalogue' }).getByText('plate2', { exact: true })).toBeVisible();
-  await expect(page.getByRole('region', { name: 'Component catalogue' }).getByText('unit', { exact: true })).toHaveCount(0);
-  await page.getByLabel('Search component IDs').fill('');
+  await page.getByRole('button', { name: 'New classic design' }).click();
+  await expect(page.locator('.brick-part-picker').getByRole('button', { name: /plate2/ })).toBeVisible();
   for (const demo of ['House', 'Bridge', 'Tower']) {
     await page.getByRole('button', { name: `Load ${demo} demo` }).click();
     await expect(page.getByRole('img', { name: /Isometric preview of [1-9]/ })).toBeVisible();
@@ -78,24 +123,26 @@ test('authenticated Brick calculation derives, explicitly saves and reopens an o
   }
   await page.getByRole('button', { name: 'Start empty design' }).click();
   await expect(page.getByRole('button', { name: 'Calculate Brick design' })).toBeDisabled();
-  await page.getByRole('button', { name: 'Add placement' }).click();
-  await page.getByLabel('Part 1').selectOption('plate2');
-  await page.getByLabel('Rotation 1').selectOption('90');
+  await page.locator('.brick-part-picker').getByRole('button', { name: /plate2/ }).click();
+  await page.getByRole('button', { name: 'Add selected part' }).click();
+  await page.locator('.brick-selection-controls').getByLabel('Rotation').selectOption('90');
   await expect(page.getByRole('img', { name: 'Isometric preview of 1 placements' })).toBeVisible();
-  await page.getByLabel('X coordinate 1').fill('7');
-  await expect(page.locator('.brick-preview svg title')).toHaveText('plate2 red at 7, 0, 0');
-  await page.getByLabel('X coordinate 1').fill('0');
+  const position = async (axis: string, value: string) => {
+    const input = page.locator('.brick-selection-controls').getByLabel(axis + ' position');
+    await input.fill(value); await input.press('Enter');
+  };
+  await position('X', '7');
+  await expect(page.locator('.brick-preview svg title')).toContainText('plate2 red at 7,');
   await page.getByRole('button', { name: 'Start empty design' }).click();
-  await page.getByRole('button', { name: 'Add placement' }).click();
+  await page.locator('.brick-part-picker').getByRole('button', { name: /unit/ }).click();
+  await page.getByRole('button', { name: 'Add selected part' }).click();
+  await position('X', '0'); await position('Y', '0');
 
   await page.getByLabel('Available quantity for unit / red (leave blank if unknown)').fill('0');
-  await page.getByRole('button', { name: 'Add placement' }).click();
-  await page.getByLabel('X coordinate 2').fill('7');
-  await expect(page.locator('.brick-preview svg title')).toHaveText(['unit red at 0, 0, 0', 'unit red at 7, 0, 0']);
-  await page.getByLabel('X coordinate 2').fill('1');
-  await page.getByRole('button', { name: 'Add placement' }).click();
-  await page.getByLabel('X coordinate 3').fill('0');
-  await page.getByLabel('Z coordinate 3').fill('1');
+  await page.getByRole('button', { name: 'Add selected part' }).click();
+  await position('X', '1'); await position('Y', '0');
+  await page.getByRole('button', { name: 'Add selected part' }).click();
+  await position('Z', '1'); await position('X', '0'); await position('Y', '0');
   await page.getByRole('button', { name: 'Calculate Brick design' }).click();
 
   const results = page.getByRole('region', { name: 'Calculation results' });
@@ -390,7 +437,7 @@ test('authenticated Brick calculation derives, explicitly saves and reopens an o
       const currentRevisionLink = ownerPage.getByRole('link', { name: 'View revision 2' });
       await expect(currentRevisionLink).toHaveAttribute('href', `#/brick/projects/${saved.projectId}/revisions/2/${currentRevisionId}?mode=live`);
       await currentRevisionLink.click();
-      await expect(ownerPage).toHaveURL(`http://127.0.0.1:5173/#/brick/projects/${saved.projectId}/revisions/2/${currentRevisionId}?mode=live`);
+      await expect(ownerPage).toHaveURL(`${process.env.MAKERVERSE_TEST_WEB_ORIGIN ?? 'http://127.0.0.1:5173'}/#/brick/projects/${saved.projectId}/revisions/2/${currentRevisionId}?mode=live`);
       const liveCurrentResponse = await currentResponse;
       expect(liveCurrentResponse.status()).toBe(200);
       const verifiedCurrentRevision = await liveCurrentResponse.json();
@@ -508,21 +555,20 @@ test('authenticated Brick calculation derives, explicitly saves and reopens an o
   await expect(saveSection.getByRole('alert')).toHaveText('This saved Brick revision failed integrity verification and cannot be reopened.');
   await page.unroute(`**${revisionPath}`);
 
-  // Reopening a revision may restore placements in canonical ID order, so force
-  // every placement to the same origin instead of assuming a particular row order.
-  for (let index = 1; index <= 3; index += 1) {
-    await page.getByLabel(`X coordinate ${index}`).fill('0');
-    await page.getByLabel(`Y coordinate ${index}`).fill('0');
-    await page.getByLabel(`Z coordinate ${index}`).fill('0');
-  }
-  const blockedCalculation = page.waitForResponse((response) => response.url().endsWith('/api/v1/brick/calculations')
-    && response.request().method() === 'POST');
-  await page.getByRole('button', { name: 'Calculate Brick design' }).click();
-  const blockedResponse = await blockedCalculation;
-  const blockedBody = await blockedResponse.text();
-  expect(blockedResponse.status(), blockedBody).toBe(200);
-  await expect(results.getByRole('status')).toContainText('Digital design blocked');
-  await expect(results.getByLabel('Validation findings')).toContainText('COLLISION');
+  // The workspace prevents overlaps. Send an invalid design directly to verify
+  // the server independently detects collisions.
+  const blocked = await page.evaluate(async () => {
+    const csrf = await (await fetch('/api/v1/auth/csrf')).json() as { csrfToken: string };
+    const placements = [0, 1].map(() => ({ placementId: crypto.randomUUID(), partCode: 'unit',
+      color: 'red', x: 0, y: 0, z: 0, rotationCode: '0' }));
+    const response = await fetch('/api/v1/brick/calculations', { method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': csrf.csrfToken },
+      body: JSON.stringify({ configuration: { studio: 'BRICK', catalogueVersion: 1, placements, inventory: [] } }) });
+    return { status: response.status, body: await response.json() };
+  });
+  expect(blocked.status).toBe(200);
+  expect(blocked.body.status).toBe('BLOCKED');
+  expect(blocked.body.findings.some((finding: { code: string }) => finding.code === 'COLLISION')).toBe(true);
 
   const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
   expect(axe.violations.map(({ id, impact }) => ({ id, impact }))).toEqual([]);
