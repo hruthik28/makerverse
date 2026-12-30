@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import type { BookCalculation } from '../../api/bookClient';
 import { useEditHistory } from '../editHistory';
 import { useTouchDrag } from '../useTouchDrag';
+import { BookBindingGuide } from './BookBindingGuide';
 
-export function BookPageWorkspace({ count, result, order, onOrder }: {
-  count: number; result: BookCalculation | null; order: number[]; onOrder: (order: number[]) => void;
+export function BookPageWorkspace({ count, result, order, onOrder, onCount }: {
+  count: number; result: BookCalculation | null; order: number[]; onOrder: (order: number[]) => void; onCount: (count: number) => void;
 }) {
   const history = useEditHistory(order, onOrder);
   const [selected, setSelected] = useState(1);
@@ -40,14 +41,53 @@ export function BookPageWorkspace({ count, result, order, onOrder }: {
   const sd=sh?.sides.find(s=>s.name===side);
   const marks = result?.design.marks.filter(mark => mark.signatureIndex === sig?.index && mark.sheetIndex === sh?.index && mark.side === side) ?? [];
   return <section className="book-calc-card book-page-workspace" aria-label="Interactive document workspace">
+    <p className="book-eyebrow">Book studio · Page layout</p>
     <h2>Document workspace</h2>
-    <p>Drag pages to reorder the document. Sheet positions follow the calculated imposition.</p>
+    <p>Drag page thumbnails to arrange the reading order. Select a page to locate it on its printed sheet.</p>
     <div className="workbench-tools">
+      <button type="button" disabled={count >= 64} onClick={()=>onCount(count+4)}>Add 4 pages</button>
+      <button type="button" disabled={count <= 8} onClick={()=>onCount(count-4)}>Remove last 4 page IDs</button>
       <button type="button" disabled={!history.canUndo} onClick={()=>{history.undo();}}>Undo page move</button>
       <button type="button" disabled={!history.canRedo} onClick={()=>{history.redo();}}>Redo page move</button>
       <button type="button" disabled={order.indexOf(selected)<=0} onClick={()=>reorder(selected,order[order.indexOf(selected)-1])}>Move page earlier</button>
       <button type="button" disabled={order.indexOf(selected)>=order.length-1} onClick={()=>reorder(selected,order[order.indexOf(selected)+1])}>Move page later</button>
     </div>
+    {result && <><div className="book-sheet-heading"><div><p className="book-eyebrow">Print layout</p><h3>Sheet and signature inspector</h3></div>
+      <span>{result.design.summary.physicalSheetCount} sheets</span></div>
+      <p>Each side is viewed from its printed face. The dashed line marks the centre fold.</p>
+      <div className="workbench-tools">
+        <label>Signature <select aria-label="Signature" value={sig?.index ?? ''} onChange={e=>{setSignature(+e.target.value);setSheet(1);}}>
+          {signatures.map(s=><option key={s.index} value={s.index}>{s.index}</option>)}</select></label>
+        <label>Sheet <select aria-label="Sheet" value={sh?.index ?? ''} onChange={e=>setSheet(+e.target.value)}>
+          {sig?.sheets.map(s=><option key={s.index} value={s.index}>{s.index}</option>)}</select></label>
+        <button type="button" onClick={()=>setSide(side==='FRONT'?'BACK':'FRONT')}>Show {side==='FRONT'?'back':'front'}</button>
+      </div>
+      {sh && sd && <figure className="book-selected-sheet"><svg className="book-interactive-sheet" viewBox={`0 0 ${sh.widthMm} ${sh.heightMm}`} role="img" aria-label="Selected imposed sheet">
+        {sd.slots.map(s=><g key={s.slotId} role={s.pageNumber === null ? undefined : 'button'} tabIndex={s.pageNumber === null ? undefined : 0}
+          aria-label={s.pageNumber === null ? 'Blank slot' : `Select printed page ${s.pageNumber}`}
+          onClick={() => { if (s.pageNumber !== null) setSelected(s.pageNumber); }}
+          onKeyDown={e => { if (s.pageNumber !== null && (e.key === 'Enter' || e.key === ' ')) {
+            e.preventDefault(); setSelected(s.pageNumber);
+          } }}>
+          <rect x={s.xMm} y={s.yMm} width={s.widthMm} height={s.heightMm}
+            fill={s.pageNumber===null?'#e1e5e1':s.pageNumber===selected?'#f5e2ba':'#fffefa'} stroke="#786c59" strokeWidth=".7"/>
+          {s.pageNumber !== null && Array.from({ length: 5 }, (_, i) =>
+            <line key={i} x1={s.xMm+s.widthMm*.16} x2={s.xMm+s.widthMm*(i === 4 ? .57 : .84)}
+              y1={s.yMm+s.heightMm*(.38+i*.065)} y2={s.yMm+s.heightMm*(.38+i*.065)} stroke="#c8c0ad" strokeWidth={sh.widthMm/260}/>)}
+          <text x={s.xMm+s.widthMm/2} y={s.yMm+s.heightMm*.23} textAnchor="middle" dominantBaseline="middle"
+            fill="#435447" fontSize={sh.widthMm/20}>{s.pageNumber===null?'Blank':`Page ${s.pageNumber}`}</text></g>)}
+        <line x1={sh.widthMm / 2} x2={sh.widthMm / 2} y1="0" y2={sh.heightMm}
+          stroke="#865b31" strokeDasharray="3 2" strokeWidth=".7" />
+        {marks.map(mark => {
+          const y = Number(mark.yBaseMm) + Number(mark.trimHeightMm) * mark.yOffsetNumerator / mark.yOffsetDenominator;
+          return mark.kind === 'STAPLE'
+            ? <line key={mark.id} x1={mark.xMm} x2={mark.xMm} y1={y-sh.widthMm/80} y2={y+sh.widthMm/80}
+                stroke="#4f6976" strokeWidth={sh.widthMm/180} />
+            : <circle key={mark.id} cx={mark.xMm} r={sh.widthMm / 190} cy={y} fill="#9f4b30" />;
+        })}
+      </svg><figcaption>Signature {sig?.index}, sheet {sh.index} · {side === 'FRONT' ? 'Front' : 'Back'} · {marks.length} binding marks</figcaption></figure>}
+      {sig && <BookBindingGuide result={result} signature={sig.index} />}
+    </>}
     <div ref={workspace} className="book-page-tiles" aria-label="Document pages">
       {order.slice(0,count).map((id,index)=><button type="button" key={id} draggable data-page-id={id} style={{ touchAction: 'none' }} {...touch.handlers(String(id))} aria-pressed={selected===id}
         onDragStart={e=>{setDragged(id);e.dataTransfer.setData('text/plain',String(id));}}
@@ -57,28 +97,12 @@ export function BookPageWorkspace({ count, result, order, onOrder }: {
           if(e.altKey && (e.key==='ArrowLeft'||e.key==='ArrowRight')) {
             e.preventDefault(); const target=order[index+(e.key==='ArrowLeft'?-1:1)]; if(target!==undefined)reorder(id,target);
           }
-        }}>Page {id}<small>Position {index+1}</small></button>)}
+        }}><span className="book-page-art" aria-hidden="true">
+          <span className="book-page-art-number">{String(id).padStart(2, '0')}</span>
+          <span className="book-page-art-lines"><i/><i/><i/><i/></span>
+        </span><strong>Page {id}</strong><small>Position {index+1}</small></button>)}
     </div>
     {touch.ghost}
-    {result && <><h3>Sheet and signature inspector</h3>
-      <div className="workbench-tools">
-        <label>Signature <select aria-label="Signature" value={sig?.index ?? ''} onChange={e=>{setSignature(+e.target.value);setSheet(1);}}>
-          {signatures.map(s=><option key={s.index} value={s.index}>{s.index}</option>)}</select></label>
-        <label>Sheet <select aria-label="Sheet" value={sh?.index ?? ''} onChange={e=>setSheet(+e.target.value)}>
-          {sig?.sheets.map(s=><option key={s.index} value={s.index}>{s.index}</option>)}</select></label>
-        <button type="button" onClick={()=>setSide(side==='FRONT'?'BACK':'FRONT')}>Show {side==='FRONT'?'back':'front'}</button>
-      </div>
-      {sh && sd && <figure className="book-selected-sheet"><svg className="book-interactive-sheet" viewBox={`0 0 ${sh.widthMm} ${sh.heightMm}`} role="img" aria-label="Selected imposed sheet">
-        {sd.slots.map(s=><g key={s.slotId}><rect x={s.xMm} y={s.yMm} width={s.widthMm} height={s.heightMm}
-          fill={s.pageNumber===null?'#e1e5e1':s.pageNumber===selected?'#e9d9b9':'#fffefa'} stroke="#786c59" strokeWidth="1"/>
-          <text x={s.xMm+s.widthMm/2} y={s.yMm+s.heightMm/2} textAnchor="middle" dominantBaseline="middle" fontSize={sh.widthMm/22}>
-            {s.pageNumber===null?'Blank':`Page ${s.pageNumber}`}</text></g>)}
-        <line x1={sh.widthMm / 2} x2={sh.widthMm / 2} y1="0" y2={sh.heightMm}
-          stroke="#865b31" strokeDasharray="3 2" strokeWidth=".7" />
-        {marks.map(mark => <circle key={mark.id} cx={mark.xMm} r={sh.widthMm / 190}
-          cy={Number(mark.yBaseMm) + Number(mark.trimHeightMm) * mark.yOffsetNumerator / mark.yOffsetDenominator} fill="#9f4b30" />)}
-      </svg><figcaption>Signature {sig?.index}, sheet {sh.index} · {side === 'FRONT' ? 'Front' : 'Back'} · {marks.length} binding marks</figcaption></figure>}
-    </>}
     <p role="status">{message}</p>
   </section>;
 }

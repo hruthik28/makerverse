@@ -12,6 +12,7 @@ frontend/src/**
 !frontend/src/**/*.ts
 !frontend/src/**/*.tsx
 !frontend/src/**/*.css
+!frontend/src/studios/paper/paper-preview-presets.json
 !frontend/public/
 frontend/public/**
 !frontend/public/favicon.svg

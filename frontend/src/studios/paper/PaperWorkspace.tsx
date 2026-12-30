@@ -6,6 +6,8 @@ import type { PaperAssessment, PaperCanvasRevision, PaperCanvasV2, PaperConfig, 
 import { svgPoint, useEditHistory } from '../editHistory';import { useTouchDrag } from '../useTouchDrag';
 import { usePinchZoom } from '../usePinchZoom';
 import { FoldPreview } from './FoldPreview';
+import { SolidView } from './SolidView';
+import { PaperPreview } from './PaperPreview';
 import { OrigamiWorkbench } from './OrigamiWorkbench';
 import { StudioHeader } from '../StudioHeader';
 import './paper-workspace.css';
@@ -68,7 +70,7 @@ export default function PaperWorkspace() {
     if (appStatus === 'unavailable') { setState('unavailable'); return; }
     if (!appUser) { setState('signed-out'); return; }
     void (async () => {
-      try { await paperAvailable(); if (active) setState('available'); }
+      try { const availability = await paperAvailable(); if (active) setState(availability.available ? 'available' : 'unavailable'); }
       catch { if (active) setState('unavailable'); }
     })();
     return () => { active = false; };
@@ -245,8 +247,7 @@ export default function PaperWorkspace() {
     <StudioHeader studio="Paper" />
     <main className="maker-studio-main"><div className="studio-intro"><h1>Paper workspace</h1><p>Design a validated net on a 210 × 297 mm sheet.</p></div>
     {state === 'checking' && <p role="status">Checking account…</p>}
-    {state === 'signed-out' && <section className="studio-empty"><h2>Paper editing is not enabled here</h2><p>The Paper workbench requires separate target verification and activation approval.</p><a className="button button--secondary" href="#/projects">Back to studios</a></section>}
-    {state === 'unavailable' && <section className="studio-empty" role="status"><h2>Paper editing is not enabled here</h2><p>The Paper workbench needs separate target verification and activation approval. Your account remains available.</p><a className="button button--secondary" href="#/book-calculation">Explore Book Studio</a></section>}
+    {(state === 'signed-out' || state === 'unavailable') && <PaperPreview />}
     {state === 'available' && <div className="studio-layout">
       <div className="studio-stage paper-stage">
       {view === 'origami' ? <>
@@ -351,31 +352,4 @@ export default function PaperWorkspace() {
       </aside>
     </div>}
     </main></div>;
-}
-
-function SolidView({ design, angle, tilt }: { design: PaperDesign; angle: number; tilt: number }) {
-  const a = angle*Math.PI/180, t = tilt*Math.PI/180;
-  const vertices = design.solid.vertices;
-  const center = ['x','y','z'].map(k => vertices.reduce((s,v)=>s+v[k as 'x'|'y'|'z'],0)/vertices.length);
-  const points = new Map(vertices.map(v => {
-    const x=v.x-center[0], y=v.y-center[1], z=v.z-center[2];
-    const u=x*Math.cos(a)-y*Math.sin(a), w=x*Math.sin(a)+y*Math.cos(a);
-    return [v.id, [u, w*Math.sin(t)-z*Math.cos(t), w*Math.cos(t)+z*Math.sin(t)]];
-  }));
-  const extent = Math.max(1, ...[...points.values()].flatMap(p=>[Math.abs(p[0]),Math.abs(p[1])]))*1.2;
-  const faces = design.solid.faces.map(f=>({ id:f.id, points:f.vertexIds.map(id=>points.get(id)!).filter(Boolean) }))
-    .sort((l,r)=>l.points.reduce((s,p)=>s+p[2],0)/l.points.length-r.points.reduce((s,p)=>s+p[2],0)/r.points.length);
-  return <svg className="paper-board paper-board--solid" role="img" aria-label="Rotatable folded solid" viewBox={`${-extent} ${-extent} ${extent*2} ${extent*2}`}>
-    <g>{faces.map(face => {
-      const [p, q, r] = face.points;
-      const [ux, uy, uz] = q.map((value, index) => value - p[index]);
-      const [vx, vy, vz] = r.map((value, index) => value - p[index]);
-      const normal = [uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx];
-      const outward = normal.reduce((dot, value, index) => dot + value * p[index], 0) < 0 ? -1 : 1;
-      const light = outward * (-.35 * normal[0] - .48 * normal[1] + .7 * normal[2]) / Math.hypot(...normal);
-      const tone = Math.max(66, Math.min(96, 81 + light * 16));
-      return <polygon key={face.id} points={face.points.map(point => point.slice(0, 2).join(',')).join(' ')}
-        fill={`hsl(41 30% ${tone}%)`} stroke="#766950" strokeWidth={extent / 180} strokeLinejoin="round" />;
-    })}</g>
-  </svg>;
 }

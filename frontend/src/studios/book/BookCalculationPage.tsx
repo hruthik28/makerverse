@@ -16,12 +16,6 @@ const exportExtension: Record<BookExportFormat, string> = { PDF: 'pdf', SVG: 'zi
 type DimensionField = 'trimWidthMm' | 'trimHeightMm' | 'sheetWidthMm' | 'sheetHeightMm';
 type MarginField = 'topMm' | 'rightMm' | 'bottomMm' | 'leftMm';
 
-const emptyInput: BookCalculationInput = {
-  bindingType: '', printedPageCount: 0, signatureCapacity: 0,
-  trimWidthMm: '', trimHeightMm: '', sheetWidthMm: '', sheetHeightMm: '',
-  margins: { topMm: '', rightMm: '', bottomMm: '', leftMm: '' }, stockThicknessMm: '0.10',
-};
-
 const demos: Record<'A5' | 'A6', BookCalculationInput> = {
   A5: { bindingType: 'SADDLE_STITCH', printedPageCount: 24, signatureCapacity: 24,
     trimWidthMm: '148', trimHeightMm: '210', sheetWidthMm: '320', sheetHeightMm: '230',
@@ -41,7 +35,7 @@ export default function BookCalculationPage() {
   const { user: appUser, status: appStatus } = useAppSession();
   const [user, setUser] = useState<AuthUser | null>(null);
   const [sessionState, setSessionState] = useState<'checking' | 'signed-out' | 'ready' | 'unavailable'>('checking');
-  const [input, setInput] = useState(emptyInput);
+  const [input, setInput] = useState(demos.A5);
   const [result, setResult] = useState<BookCalculation | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -57,8 +51,8 @@ export default function BookCalculationPage() {
   const [projectCursor, setProjectCursor] = useState<string | null>(null);
   const [listLoaded, setListLoaded] = useState(false);
   const [pageOrder, setPageOrder] = useState<number[]>([]);
-  const [format, setFormat] = useState<'A5' | 'A6' | 'CUSTOM'>('CUSTOM');
-  const [autoCalculate, setAutoCalculate] = useState(false);
+  const [format, setFormat] = useState<'A5' | 'A6' | 'CUSTOM'>('A5');
+  const [autoCalculate, setAutoCalculate] = useState(true);
   const requestNumber = useRef(0);
   const lastRequested = useRef('');
 
@@ -134,6 +128,7 @@ export default function BookCalculationPage() {
   function loadDemo(format: 'A5' | 'A6') {
     requestNumber.current++;
     setInput(demos[format]); setResult(null); setError(''); setFieldErrors({});
+    setAutoCalculate(true);
     setFormat(format);
     setSaved(null); setNotice(`${format} demonstration loaded. Calculate to inspect the layout.`);
     setSavedInputKey(''); setSaveUnknown(false);
@@ -262,7 +257,13 @@ export default function BookCalculationPage() {
         <div className="studio-layout">
         <div className="studio-stage book-stage">
           {input.printedPageCount > 0 ? <BookPageWorkspace key={input.printedPageCount} count={input.printedPageCount}
-            order={pageOrder} onOrder={order => { setPageOrder(order); update('pageOrder', order); }} result={result} />
+            order={pageOrder} onOrder={order => { setPageOrder(order); update('pageOrder', order); }}
+            onCount={count => {
+              const order = [...pageOrder.filter(id => id <= count),
+                ...Array.from({ length: Math.max(0, count - input.printedPageCount) }, (_, i) => input.printedPageCount + i + 1)];
+              requestNumber.current++; setBusy(false); setResult(null); setError(''); setFieldErrors({});
+              setPageOrder(order); setInput(current => ({ ...current, printedPageCount: count, pageOrder: order }));
+            }} result={result} />
             : <section className="studio-empty"><h2>Document workspace</h2><p>Choose a page count in Book setup to arrange the pages and preview the imposed sheets.</p></section>}
           {result && <BookResults result={result} />}
         </div>

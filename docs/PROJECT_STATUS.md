@@ -741,3 +741,8 @@ The Brick workspace uses a visual component picker, a part preview and an Add se
 The expanded digital catalogue contains 13 entries, including rectangular blocks of different dimensions. The original catalogue and digest remain unchanged. Expanded designs support backend calculation and PDF/CSV export. Saving expanded catalogue revisions requires a separately approved database manifest and persistence enablement. Classic revisions retain the existing format where persistence is enabled. No database migration or Paper activation was performed.
 
 Verification for this candidate includes the focused Brick Java tests and the Playwright visual-picker interaction test. Hosted authenticated persistence remains subject to the acceptance environment configuration. Production remains NO_GO.
+### Book binding visuals and Paper preview
+
+Book now shows calculated sheet layouts, page thumbnails, page-count controls and binding-specific assembly diagrams. Paper exposes four read-only domain-generated presets with net, solid, fold and origami views and local preview downloads. Protected Paper runtime and cloud persistence remain gated.
+
+Frontend build and two focused Playwright visual interaction tests passed. See [Paper preview](PAPER_PREVIEW.md) for provenance and limits. Production remains NO_GO.

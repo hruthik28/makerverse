@@ -14,3 +14,16 @@
 .paper-workspace label { display:inline-flex; flex-direction:column; gap:.3rem; margin:.35rem }
 .paper-workspace section button { margin:.2rem }
 .paper-workspace :focus-visible { outline:3px solid #217951; outline-offset:2px }
+.paper-preview { padding:clamp(1rem,3vw,2rem); border:1px solid #c6d1bf; border-radius:1rem; background:linear-gradient(145deg,#fffdf6,#edf3e9); }
+.paper-preview-intro h2 { margin:.25rem 0; font-family:Georgia,serif; font-size:clamp(1.6rem,3vw,2.4rem); }
+.paper-preview-intro p:last-child,.paper-preview figcaption { color:#526658; }
+.paper-preview-models,.paper-preview-views { display:flex; gap:.55rem; flex-wrap:wrap; margin:1rem 0; }
+.paper-preview-models button,.paper-preview-views button,.paper-preview .paper-tools button { padding:.6rem .85rem; border:1px solid #a9bba9; border-radius:.55rem; color:#294333; background:#fffdf7; font:inherit; cursor:pointer; }
+.paper-preview-models button { display:flex; align-items:center; gap:.5rem; }
+.paper-preview-models button span { font-size:1.5rem; color:#7e6342; }
+.paper-preview button[aria-pressed=true] { background:#315e43; color:white; border-color:#315e43; }
+.paper-preview-net { margin:1rem 0; padding:clamp(1rem,3vw,2rem); background:#e2e9df; border:1px solid #bbcbb9; border-radius:.8rem; }
+.paper-preview-net svg { display:block; width:100%; height:clamp(250px,46vw,520px); background:#fffdf5; border:1px solid #c5b89b; box-shadow:0 5px 12px #52634f30; }
+.paper-preview figcaption { margin-top:.75rem; font-size:.9rem; }
+.paper-preview .paper-board { background:#e2e9df; }
+.paper-preview :focus-visible { outline:3px solid #217951; outline-offset:2px; }

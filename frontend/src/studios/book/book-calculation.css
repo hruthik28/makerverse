@@ -63,3 +63,26 @@
 .book-page-tiles small { display:block; margin-top:.3rem }
 .book-interactive-sheet { width:min(100%,420px); background:#e5e9e2; border:1px solid #9cac9e }
 .workbench-tools { display:flex; gap:.5rem; flex-wrap:wrap; margin:.75rem 0; align-items:center }
+.book-page-workspace { background:linear-gradient(145deg,#fffefa,#f4f8f2); }
+.book-eyebrow { margin:0 0 .3rem; color:#476753; font-size:.72rem; font-weight:750; letter-spacing:.14em; text-transform:uppercase; }
+.book-page-tiles { grid-template-columns:repeat(auto-fill,minmax(94px,1fr)); gap:.7rem; }
+.book-page-tiles button { display:grid; justify-items:center; align-content:start; gap:.25rem; min-height:0; padding:.6rem; border:1px solid #b4c5b7; border-radius:.65rem; color:#30483a; background:#f8faf5; }
+.book-page-tiles button[aria-pressed=true] { background:#e0eddf; outline:2px solid #407453; }
+.book-page-tiles small { margin:0; font-size:.72rem; color:#4e6657; }
+.book-page-art { display:flex; position:relative; flex-direction:column; justify-content:space-between; width:min(100%,58px); aspect-ratio: .705; padding:8% 11%; background:#fffaf0; border:1px solid #a79b80; border-left:3px solid #ba9f72; box-shadow:2px 3px 0 #d6ccba, 3px 4px 0 #aa9d86; }
+.book-page-art-number { font-family:Georgia,serif; font-size:clamp(12px,2vw,18px); color:#795b34; }
+.book-page-art-lines { display:grid; gap:4px; }
+.book-page-art-lines i { height:1px; background:#bcb29d; }
+.book-page-art-lines i:last-child { width:65%; }
+.book-sheet-heading,.book-guide-heading { display:flex; align-items:center; justify-content:space-between; gap:.5rem; flex-wrap:wrap; }
+.book-sheet-heading h3,.book-guide-heading h3 { margin:.15rem 0; }
+.book-sheet-heading span,.book-guide-heading span { border-radius:2rem; background:#e2ece1; color:#38583f; padding:.35rem .7rem; font-size:.8rem; }
+.book-selected-sheet { margin:.8rem 0; padding:1rem; background:#e5ece3; border:1px solid #bccabc; border-radius:.8rem; }
+.book-interactive-sheet { display:block; margin:auto; width:min(100%,650px); border:1px solid #a99d86; background:#f2e9d8; box-shadow:0 5px 12px #52634f30; }
+.book-binding-guide { margin:1.2rem 0; padding:1rem; border:1px solid #bfcdbf; border-radius:.9rem; background:#f3f6ee; }
+.book-guide-steps { display:flex; gap:.4rem; flex-wrap:wrap; margin:.8rem 0; }
+.book-guide-steps button { padding:.5rem .75rem; border:1px solid #a0b3a2; border-radius:2rem; color:#34523e; background:#fff; font:inherit; cursor:pointer; }
+.book-guide-steps button[aria-pressed=true] { background:#315e43; color:white; }
+.book-binding-diagram { display:block; width:min(100%,440px); margin:auto; border:1px solid #c3d0c0; border-radius:.6rem; background:#edf3ea; }
+.book-guide-caption { font-weight:650; }
+.book-guide-note { font-size:.82rem; color:#526658; }
