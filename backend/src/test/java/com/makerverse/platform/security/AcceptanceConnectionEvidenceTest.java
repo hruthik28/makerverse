@@ -5,9 +5,10 @@ import java.sql.DatabaseMetaData;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.net.ServerSocket;
-import java.io.DataInputStream;
-import java.util.concurrent.CompletableFuture;
+import java.net.Socket;
+import javax.net.ssl.SSLSocket;
+import javax.net.ssl.SSLSession;
+import java.security.cert.Certificate;
 import javax.sql.DataSource;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
@@ -15,25 +16,16 @@ import static org.mockito.Mockito.*;
 
 class AcceptanceConnectionEvidenceTest {
     @Test
-    void endpointProbeRequiresVerifiedConfigurationAndTlsSupport() throws Exception {
-        assertEquals(AcceptanceConnectionEvidence.EndpointTls.INVALID_CONFIG,
-                AcceptanceConnectionEvidence.probeEndpointTls("jdbc:postgresql://localhost/db?sslmode=require"));
-        try (var server = new ServerSocket(0)) {
-            var request = CompletableFuture.supplyAsync(() -> {
-                try (var socket = server.accept()) {
-                    var input = new DataInputStream(socket.getInputStream());
-                    int length = input.readInt();
-                    int code = input.readInt();
-                    socket.getOutputStream().write('N');
-                    return length == 8 && code == 80877103;
-                } catch (Exception failure) {
-                    throw new RuntimeException(failure);
-                }
-            });
-            assertEquals(AcceptanceConnectionEvidence.EndpointTls.TLS_DECLINED, AcceptanceConnectionEvidence.probeEndpointTls(
-                    "jdbc:postgresql://localhost:" + server.getLocalPort() + "/db?sslmode=verify-full"));
-            assertTrue(request.get(5, java.util.concurrent.TimeUnit.SECONDS));
-        }
+    void distinguishesPlaintextMissingAndVerifiedPeerSessions() throws Exception {
+        assertEquals(AcceptanceConnectionEvidence.ClientTls.UNAVAILABLE, AcceptanceConnectionEvidence.inspectSocket(null));
+        assertEquals(AcceptanceConnectionEvidence.ClientTls.PLAINTEXT, AcceptanceConnectionEvidence.inspectSocket(new Socket()));
+        SSLSocket socket = mock(SSLSocket.class);
+        SSLSession session = mock(SSLSession.class);
+        when(socket.getSession()).thenReturn(session);
+        when(session.isValid()).thenReturn(true);
+        when(session.getProtocol()).thenReturn("TLSv1.3");
+        when(session.getPeerCertificates()).thenReturn(new Certificate[]{mock(Certificate.class)});
+        assertEquals(AcceptanceConnectionEvidence.ClientTls.PEER_CERT_PRESENT, AcceptanceConnectionEvidence.inspectSocket(socket));
     }
 
     @Test
