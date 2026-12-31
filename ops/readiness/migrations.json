@@ -74,5 +74,13 @@
   {
     "file": "V19__book_saved_revisions.sql",
     "sha256": "cb668e89b215a47b7a819c758ce485a09d938201f3d1a715903e77e45baaa060"
+  },
+  {
+    "file": "V20__paper_canvas_v2_revision_index.sql",
+    "sha256": "660da705daa3b9798ce50707904a74866b3c8cb4afdfbc8da47778eda12870e8"
+  },
+  {
+    "file": "V21__allow_paper_canvas_v2_idempotency_route.sql",
+    "sha256": "3496db71f37fbc9ce5d58089c9fd2033ca5e7df99f1f7a08e424ae7564cd5111"
   }
 ]

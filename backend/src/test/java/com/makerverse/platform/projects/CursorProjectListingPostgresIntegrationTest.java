@@ -1,6 +1,7 @@
 package com.makerverse.platform.projects;
 
 import com.jayway.jsonpath.JsonPath;
+import com.makerverse.DisposableBrowserApplication.CursorAuthorityFixture;
 import com.makerverse.platform.security.JdbcOpaqueSessionSecurityContextRepository;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.AfterAll;
@@ -11,6 +12,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
+import org.springframework.context.annotation.Import;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.web.servlet.MockMvc;
@@ -61,6 +63,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
         "makerverse.database-clock.authority-epoch=${MAKERVERSE_CURSOR_CLOCK_AUTHORITY_EPOCH}"
 })
 @AutoConfigureMockMvc
+@Import(CursorAuthorityFixture.class)
 class CursorProjectListingPostgresIntegrationTest {
     private static final String PASSWORD = "cursor-listing-integration-password";
     private final UUID ownerId = UUID.randomUUID();

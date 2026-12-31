@@ -55,7 +55,7 @@ test('Book shows calculated sheets and binding-specific guides, and adds pages',
   });
   await page.goto('/#/book-calculation');
   await page.getByRole('button', { name:'A5 saddle notebook' }).click();
-  await expect(page.getByRole('img', { name:'Selected imposed sheet' })).toBeVisible();
+  await expect(page.getByRole('group', { name:'Selected imposed sheet' })).toBeVisible();
   await page.getByRole('button', { name:'3. Staple' }).click();
   await expect(page.getByRole('img', { name:'Staple binding diagram' })).toBeVisible();
   await page.screenshot({ path: info.outputPath('book-binding.png'), fullPage: true });

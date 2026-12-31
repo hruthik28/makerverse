@@ -47,6 +47,8 @@ test('Brick restores a saved configuration as a new revision', async ({ page, re
   await expect(page.getByRole('heading', { name: 'Your account' })).toBeVisible();
   await page.goto('/#/brick-calculation');
   await page.getByRole('button', { name: 'New classic design' }).click();
+  await page.locator('.brick-part-picker').getByRole('button', { name: /unit/ }).click();
+  await page.getByRole('button', { name: 'Add selected part' }).click();
   await page.getByRole('button', { name: 'Calculate Brick design' }).click();
   await page.getByRole('button', { name: 'Save as Brick project' }).click();
   const idInput = page.getByLabel('Brick project ID');

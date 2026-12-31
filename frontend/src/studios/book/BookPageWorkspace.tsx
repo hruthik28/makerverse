@@ -62,7 +62,7 @@ export function BookPageWorkspace({ count, result, order, onOrder, onCount }: {
           {sig?.sheets.map(s=><option key={s.index} value={s.index}>{s.index}</option>)}</select></label>
         <button type="button" onClick={()=>setSide(side==='FRONT'?'BACK':'FRONT')}>Show {side==='FRONT'?'back':'front'}</button>
       </div>
-      {sh && sd && <figure className="book-selected-sheet"><svg className="book-interactive-sheet" viewBox={`0 0 ${sh.widthMm} ${sh.heightMm}`} role="img" aria-label="Selected imposed sheet">
+      {sh && sd && <figure className="book-selected-sheet"><svg className="book-interactive-sheet" viewBox={`0 0 ${sh.widthMm} ${sh.heightMm}`} role="group" aria-label="Selected imposed sheet">
         {sd.slots.map(s=><g key={s.slotId} role={s.pageNumber === null ? undefined : 'button'} tabIndex={s.pageNumber === null ? undefined : 0}
           aria-label={s.pageNumber === null ? 'Blank slot' : `Select printed page ${s.pageNumber}`}
           onClick={() => { if (s.pageNumber !== null) setSelected(s.pageNumber); }}

@@ -142,6 +142,7 @@ function Write-StartupDiagnostics {
 }
 
 $composeFile = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\compose.yaml'))
+$e2eComposeFile = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\compose.e2e.yaml'))
 $projectName = 'makerverse-e2e-' + [guid]::NewGuid().ToString('N')
 $volumeName = "${projectName}_makerverse-db"
 $dockerContextArgs = @()
@@ -245,7 +246,7 @@ try {
     # Mark the unique project as owned before `up`: Compose may create its network
     # or volume and then fail partway through startup.
     $composeStarted = $true
-    & docker @dockerContextArgs compose --profile tests --project-name $projectName --file $composeFile up --detach --build app mailpit
+    & docker @dockerContextArgs compose --profile tests --project-name $projectName --file $composeFile --file $e2eComposeFile up --detach --build app mailpit
     if ($LASTEXITCODE -ne 0) { throw "Disposable Compose app startup failed (exit $LASTEXITCODE)." }
 
     $deadline = [DateTimeOffset]::UtcNow.AddMinutes(3)
@@ -283,20 +284,20 @@ try {
 
     if (-not $BrowserOnly) {
     # Failure-path tests substitute commands and never connect to PostgreSQL.
-    & docker @dockerContextArgs compose --profile tests --project-name $projectName --file $composeFile exec -T database /bin/sh /ops/postgres/test-disposable-backup.sh
+    & docker @dockerContextArgs compose --profile tests --project-name $projectName --file $composeFile --file $e2eComposeFile exec -T database /bin/sh /ops/postgres/test-disposable-backup.sh
     if ($LASTEXITCODE -ne 0) { throw "Disposable backup harness tests failed (exit $LASTEXITCODE)." }
-    & docker @dockerContextArgs compose --profile tests --project-name $projectName --file $composeFile exec -T database /bin/sh /ops/postgres/test-cross-cluster-disposable.sh
+    & docker @dockerContextArgs compose --profile tests --project-name $projectName --file $composeFile --file $e2eComposeFile exec -T database /bin/sh /ops/postgres/test-cross-cluster-disposable.sh
     if ($LASTEXITCODE -ne 0) { throw "Disposable cross-cluster harness tests failed (exit $LASTEXITCODE)." }
 
     # Execute only in this runner's uniquely named disposable database service.
-    & docker @dockerContextArgs compose --profile tests --project-name $projectName --file $composeFile exec -T -e MAKERVERSE_TEST_DISPOSABLE_DATABASES=true database /bin/sh /ops/postgres/verify-disposable-backup.sh $projectName
+    & docker @dockerContextArgs compose --profile tests --project-name $projectName --file $composeFile --file $e2eComposeFile exec -T -e MAKERVERSE_TEST_DISPOSABLE_DATABASES=true database /bin/sh /ops/postgres/verify-disposable-backup.sh $projectName
     if ($LASTEXITCODE -ne 0) { throw "Disposable backup/restore verification failed (exit $LASTEXITCODE)." }
 
     # A second cluster exists only in this disposable project and uses tmpfs.
-    & docker @dockerContextArgs compose --profile tests --project-name $projectName --file $composeFile up --detach --no-deps --wait recovery-db
+    & docker @dockerContextArgs compose --profile tests --project-name $projectName --file $composeFile --file $e2eComposeFile up --detach --no-deps --wait recovery-db
     if ($LASTEXITCODE -ne 0) { throw "Disposable recovery cluster startup failed (exit $LASTEXITCODE)." }
     foreach ($service in @('database', 'recovery-db')) {
-        $ids = @(& docker @dockerContextArgs compose --profile tests --project-name $projectName --file $composeFile ps --quiet $service)
+        $ids = @(& docker @dockerContextArgs compose --profile tests --project-name $projectName --file $composeFile --file $e2eComposeFile ps --quiet $service)
         if ($LASTEXITCODE -ne 0 -or $ids.Count -ne 1 -or $ids[0] -notmatch '^[0-9a-f]{12,64}$') { throw 'Recovery container identity unavailable.' }
         $labelJson = @(& docker @dockerContextArgs inspect --format '{{json .Config.Labels}}' $ids[0])
         if ($LASTEXITCODE -ne 0 -or $labelJson.Count -ne 1) { throw 'Recovery container ownership could not be verified.' }
@@ -305,24 +306,24 @@ try {
         if ($labels.'com.docker.compose.project' -cne $projectName -or
             $labels.'com.docker.compose.service' -cne $service) { throw 'Recovery container ownership mismatch.' }
     }
-    & docker @dockerContextArgs compose --profile tests --project-name $projectName --file $composeFile exec -T -e MAKERVERSE_TEST_DISPOSABLE_DATABASES=true recovery-db /bin/sh /ops/postgres/verify-cross-cluster-disposable.sh $projectName
+    & docker @dockerContextArgs compose --profile tests --project-name $projectName --file $composeFile --file $e2eComposeFile exec -T -e MAKERVERSE_TEST_DISPOSABLE_DATABASES=true recovery-db /bin/sh /ops/postgres/verify-cross-cluster-disposable.sh $projectName
     if ($LASTEXITCODE -ne 0) { throw "Disposable cross-cluster recovery verification failed (exit $LASTEXITCODE)." }
 
     }
-    & docker @dockerContextArgs compose --profile tests --project-name $projectName --file $composeFile run --build --rm cursor-clock-provisioner
+    & docker @dockerContextArgs compose --profile tests --project-name $projectName --file $composeFile --file $e2eComposeFile run --build --rm cursor-clock-provisioner
     if ($LASTEXITCODE -ne 0) { throw "Disposable cursor-clock provisioning failed (exit $LASTEXITCODE)." }
 
     if (-not $BrowserOnly) {
     # Run the complete backend suite in the isolated Compose database, including the
     # PostgreSQL integration test that is intentionally skipped by host-only Maven.
     if ($BackendTestFilter) {
-        & docker @dockerContextArgs compose --project-name $projectName --file $composeFile --profile tests run --build --rm -e MAKERVERSE_TEST_DISPOSABLE_DATABASES=true backend-tests mvn -B "-Dtest=$BackendTestFilter" test
+        & docker @dockerContextArgs compose --project-name $projectName --file $composeFile --file $e2eComposeFile --profile tests run --build --rm -e MAKERVERSE_TEST_DISPOSABLE_DATABASES=true backend-tests mvn -B "-Dtest=$BackendTestFilter" test
     } else {
-        & docker @dockerContextArgs compose --project-name $projectName --file $composeFile --profile tests run --build --rm -e MAKERVERSE_TEST_DISPOSABLE_DATABASES=true backend-tests
+        & docker @dockerContextArgs compose --project-name $projectName --file $composeFile --file $e2eComposeFile --profile tests run --build --rm -e MAKERVERSE_TEST_DISPOSABLE_DATABASES=true backend-tests
     }
     if ($LASTEXITCODE -ne 0) { throw "Disposable backend test profile failed (exit $LASTEXITCODE)." }
 
-    & docker @dockerContextArgs compose --profile tests --project-name $projectName --file $composeFile run --build --rm cursor-clock-provisioner
+    & docker @dockerContextArgs compose --profile tests --project-name $projectName --file $composeFile --file $e2eComposeFile run --build --rm cursor-clock-provisioner
     if ($LASTEXITCODE -ne 0) { throw "Disposable cursor-clock reprovisioning failed (exit $LASTEXITCODE)." }
     }
 
@@ -340,7 +341,7 @@ try {
             [Environment]::SetEnvironmentVariable('MAKERVERSE_BRICK_REVISION_HISTORY_ENABLED', 'true', 'Process')
             [Environment]::SetEnvironmentVariable('MAKERVERSE_BRICK_SAVED_EXPORT_ENABLED', 'true', 'Process')
             [Environment]::SetEnvironmentVariable('MAKERVERSE_BRICK_SAVED_EXPORT_UI_ENABLED', 'true', 'Process')
-            & docker @dockerContextArgs compose --profile tests --project-name $projectName --file $composeFile up --detach --build --force-recreate app
+            & docker @dockerContextArgs compose --profile tests --project-name $projectName --file $composeFile --file $e2eComposeFile up --detach --build --force-recreate app
             if ($LASTEXITCODE -ne 0) { throw "Disposable backend email-enabled restart failed (exit $LASTEXITCODE)." }
             $focusedEmailAppDeadline = [DateTimeOffset]::UtcNow.AddMinutes(2)
             $focusedEmailAppHealthy = $false
@@ -387,7 +388,7 @@ try {
         [Environment]::SetEnvironmentVariable('MAKERVERSE_BRICK_REVISION_HISTORY_ENABLED', 'true', 'Process')
         [Environment]::SetEnvironmentVariable('MAKERVERSE_BRICK_SAVED_EXPORT_ENABLED', 'true', 'Process')
         [Environment]::SetEnvironmentVariable('MAKERVERSE_BRICK_SAVED_EXPORT_UI_ENABLED', 'true', 'Process')
-        & docker @dockerContextArgs compose --profile tests --project-name $projectName --file $composeFile up --detach --build --force-recreate app
+        & docker @dockerContextArgs compose --profile tests --project-name $projectName --file $composeFile --file $e2eComposeFile up --detach --build --force-recreate app
         if ($LASTEXITCODE -ne 0) { throw "Disposable backend email-enabled restart failed (exit $LASTEXITCODE)." }
         $emailAppDeadline = [DateTimeOffset]::UtcNow.AddMinutes(2)
         $emailAppHealthy = $false
@@ -412,9 +413,9 @@ try {
         }
 
         # A second one-shot migration run verifies the already-initialized disposable DB.
-        & docker @dockerContextArgs compose --project-name $projectName --file $composeFile run --rm migrate
+        & docker @dockerContextArgs compose --project-name $projectName --file $composeFile --file $e2eComposeFile run --rm migrate
         if ($LASTEXITCODE -ne 0) { throw "Repeat migration verification failed (exit $LASTEXITCODE)." }
-        & docker @dockerContextArgs compose --project-name $projectName --file $composeFile --profile tests run --rm migration-check
+        & docker @dockerContextArgs compose --project-name $projectName --file $composeFile --file $e2eComposeFile --profile tests run --rm migration-check
         if ($LASTEXITCODE -ne 0) { throw "Flyway history verification failed after repeat migration (exit $LASTEXITCODE)." }
 
         # Pin the host Playwright Vite server to this local disposable stack. A
@@ -453,14 +454,14 @@ try {
             $ownsVolume = Test-DisposableVolumeOwnership $inspectExit $reportedProject $projectName
             $exitCode = Get-VolumeCleanupExitCode $inspectExit $reportedProject $projectName $exitCode
             if ($ownsVolume) {
-                & docker @dockerContextArgs compose --project-name $projectName --file $composeFile --profile tests down --volumes --remove-orphans
+                & docker @dockerContextArgs compose --project-name $projectName --file $composeFile --file $e2eComposeFile --profile tests down --volumes --remove-orphans
             } else {
                 if ($inspectExit -eq 0) {
                     [Console]::Error.WriteLine("Refusing to remove volume '$volumeName': ownership label did not match this run; removing only this project's containers and network.")
                 } else {
                     [Console]::Error.WriteLine("Could not verify ownership of volume '$volumeName'; retaining it and removing only this project's containers and network.")
                 }
-                & docker @dockerContextArgs compose --project-name $projectName --file $composeFile --profile tests down --remove-orphans
+                & docker @dockerContextArgs compose --project-name $projectName --file $composeFile --file $e2eComposeFile --profile tests down --remove-orphans
             }
             if ($LASTEXITCODE -ne 0) { $exitCode = 1 }
         }

@@ -39,11 +39,11 @@ export default function AuthExperience() {
   useEffect(() => {
     if (appSession.user) {
       setUser(appSession.user);
-      if (initial.view === 'login') setView('account');
+      if (initial.view === 'login' || (initial.view === 'verify' && !initial.token)) setView('account');
     } else if (appSession.status === 'unavailable') {
       setNotice('Session status could not be checked. You can still try signing in.');
     }
-  }, [appSession.user, appSession.status, initial.view]);
+  }, [appSession.user, appSession.status, initial.view, initial.token]);
 
   async function runAction(action: () => Promise<void>) {
     if (busy) return;

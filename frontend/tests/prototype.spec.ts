@@ -319,7 +319,9 @@ test('primary prototype routes produce no browser console or page errors', async
   await mockHealthForFrontendOnlyTest(page);
   const errors: string[] = [];
   page.on('console', (message) => {
-    if (message.type() === 'error') errors.push(`console: ${message.text()}`);
+    // A signed-out session check legitimately returns 401 in a clean browser.
+    if (message.type() === 'error' && !(new URL(message.location().url || 'http://localhost').pathname === '/api/v1/auth/session'
+      && message.text().includes('401'))) errors.push(`console: ${message.text()}`);
   });
   page.on('pageerror', (error) => errors.push(`page: ${error.message}`));
 

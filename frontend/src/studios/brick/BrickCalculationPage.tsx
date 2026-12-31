@@ -7,6 +7,8 @@ import type { BrickCalculation, BrickCalculationInput, BrickCatalogue, BrickPlac
 import { BrickWorkbench } from './BrickWorkbench';
 import { BrickPreview } from './BrickPreview';
 import { StudioHeader } from '../StudioHeader';
+import { StudioTemplates } from '../StudioTemplates';
+import { readCurrentRevision, RevisionRecovery } from '../RevisionRecovery';
 import { useAppSession } from '../../auth/AppSession';
 import './brick-calculation.css';
 
@@ -32,6 +34,12 @@ const demoCoordinates: Record<string, Array<[number, number, number, string]>> =
     [0, 0, 3, 'unit'], [1, 0, 3, 'unit'], [0, 0, 4, 'plate2'], [0, 0, 5, 'unit']],
 };
 
+const brickTemplates = [
+  { id: 'House', label: 'House', aliases: ['house'], inputs: 'House layout · red unit and plate2 parts · fixed grid positions · 0° rotation' },
+  { id: 'Bridge', label: 'Bridge', aliases: ['bridge'], inputs: 'Bridge layout · red unit and plate2 parts · fixed grid positions · 0° rotation' },
+  { id: 'Tower', label: 'Tower', aliases: ['tower'], inputs: 'Tower layout · red unit and plate2 parts · fixed grid positions · 0° rotation' },
+] as const;
+
 export default function BrickCalculationPage() {
   const { user: appUser, status: appStatus } = useAppSession();
   const [user, setUser] = useState<AuthUser | null>(null);
@@ -47,6 +55,7 @@ export default function BrickCalculationPage() {
   const [reopenProjectId, setReopenProjectId] = useState('');
   const [reopenVersion, setReopenVersion] = useState('1');
   const [saveNotice, setSaveNotice] = useState('');
+  const [conflict, setConflict] = useState(false);
   const [catalogues, setCatalogues] = useState<BrickCatalogue[]>([]);  const [catalogueVersion, setCatalogueVersion] = useState(2);  const catalogue = catalogues.find(item => item.version === catalogueVersion) ?? null;
   const [catalogueError, setCatalogueError] = useState('');
   const [savedRevisionId, setSavedRevisionId] = useState('');
@@ -78,6 +87,7 @@ export default function BrickCalculationPage() {
   }
 
   function loadDemo(name: string) {
+    setConflict(false);
     setPlacements(demoCoordinates[name].map(([x, y, z, partCode]) => ({
       placementId: crypto.randomUUID(), partCode, color: 'red', x: String(x), y: String(y), z: String(z), rotationCode: '0',
     })));
@@ -86,6 +96,7 @@ export default function BrickCalculationPage() {
   }
 
   function startEmpty() {
+    setConflict(false);
     setPlacements([]); setInventory({}); setSavedProjectId(''); setSavedVersion(null); setHistoricalRevision(null);
     invalidate(); setSaveNotice('Started an empty, unsaved design.');
   }
@@ -158,6 +169,7 @@ export default function BrickCalculationPage() {
   }
 
   function applySaved(saved: BrickSavedConfiguration) {
+    setConflict(false); setError('');
     setCatalogueVersion(saved.configuration.catalogueVersion);    setSavedProjectId(saved.projectId); setSavedVersion(saved.currentVersion);
     setSavedRevisionId(saved.revisionId); setHistoricalRevision(saved.current ? null : saved);
     setReopenProjectId(saved.projectId); setReopenVersion(String(saved.revisionVersion));
@@ -188,6 +200,8 @@ export default function BrickCalculationPage() {
     } catch (reason) {
       if (reason instanceof AuthApiError && reason.status === 401) {
         setUser(null); setSessionState('signed-out'); setError('Your session expired. Sign in again to save this design.');
+      } else if (reason instanceof AuthApiError && reason.status === 409 && savedProjectId && savedVersion !== null) {
+        setConflict(true); setError('The project changed. Review the latest saved revision before replacing your draft.');
       } else if (reason instanceof AuthApiError) setError(reason.message);
       else setError('The Brick revision could not be saved. Try again shortly.');
     } finally { setBusy(false); }
@@ -221,6 +235,10 @@ export default function BrickCalculationPage() {
         <a className="brick-calc-button" href="#/auth">Sign in</a></section>}
       {sessionState === 'ready' && user && <>
         <p className="brick-calc-account">Signed in as <strong>{user.email}</strong> · <a href="#/auth">Account settings</a></p>
+        <StudioTemplates templates={brickTemplates} onApply={loadDemo} disabled={busy || conflict || !catalogue || catalogueVersion !== 2} />
+        {conflict && savedProjectId && savedVersion !== null && <RevisionRecovery disabled={busy}
+          inspect={() => readCurrentRevision(version => reopenBrickRevision(savedProjectId, version), savedVersion + 1)}
+          replace={applySaved} />}
         <div className="studio-layout">
         <div className="studio-stage brick-stage">
           <div className="brick-calc-downloads brick-starters" aria-label="Demonstration designs">            <button type="button" className="brick-calc-secondary" disabled={busy || catalogueVersion === 2}              onClick={() => { setCatalogueVersion(2); startEmpty(); }}>New expanded design</button>            <button type="button" className="brick-calc-secondary" disabled={busy || catalogueVersion === 1}              onClick={() => { setCatalogueVersion(1); startEmpty(); }}>New classic design</button>
@@ -256,7 +274,7 @@ export default function BrickCalculationPage() {
           <p>{catalogue?.version === 2 && !savedProjectId ? "The expanded workbench catalogue is available for calculations. Saving this release is not yet enabled." : "Saving is explicit. Revisions retain their exact immutable synthetic catalogue release."}</p>
           {historical && <p>{canRestore ? 'Restore this configuration as a new revision.'
             : 'This revision can be viewed. Restoration requires its catalogue release to be active.'}</p>}
-          <button className="brick-calc-button" type="button" disabled={busy || !result || (catalogue?.version === 2 && !savedProjectId) || (historical && !canRestore)}
+          <button className="brick-calc-button" type="button" disabled={busy || conflict || !result || (catalogue?.version === 2 && !savedProjectId) || (historical && !canRestore)}
             onClick={() => void saveDesign()}>
             {busy ? 'Saving…' : historical ? 'Restore as new revision' : savedVersion === null ? 'Save as Brick project'
               : `Save new revision (current ${savedVersion})`}

@@ -1,5 +1,9 @@
 # MAKERVERSE Project Status
 
+## Acceptance workflow reconciliation — 2026-12-31
+
+See the [current evidence index](ACCEPTANCE_EVIDENCE_INDEX_20261231.md) for local changes, hosted observations and remaining gates. Production remains NO_GO. Paper runtime remains inactive.
+
 ## Final readiness closure campaign
 
 The [final report](FINAL_READINESS_REPORT.md) and
@@ -746,3 +750,7 @@ Verification for this candidate includes the focused Brick Java tests and the Pl
 Book now shows calculated sheet layouts, page thumbnails, page-count controls and binding-specific assembly diagrams. Paper exposes four read-only domain-generated presets with net, solid, fold and origami views and local preview downloads. Protected Paper runtime and cloud persistence remain gated.
 
 Frontend build and two focused Playwright visual interaction tests passed. See [Paper preview](PAPER_PREVIEW.md) for provenance and limits. Production remains NO_GO.
+
+### Acceptance candidate regression — 2026-12-31
+
+The [acceptance evidence index](ACCEPTANCE_EVIDENCE_INDEX_20261231.md) records 312/312 disposable PostgreSQL backend tests, 24/24 frontend unit tests, 41/41 Playwright tests, successful application and frontend builds, and CI tooling results. Shared template review and bounded revision-conflict review are implemented locally. Hosted acceptance and target gate evidence remain open. Paper runtime remains inactive and production remains NO_GO.

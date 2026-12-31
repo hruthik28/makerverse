@@ -1,0 +1,19 @@
+# Local disposable browser harness only. The launcher and key-status fixture
+# live under src/test and are excluded from the packaged application.
+services:
+  app:
+    build:
+      context: ./backend
+      target: build
+    entrypoint:
+      - mvn
+      - -B
+      - spring-boot:run
+      - -Dspring-boot.run.testClasspath=all
+      - -Dspring-boot.run.main-class=com.makerverse.DisposableBrowserApplication
+    environment:
+      MAKERVERSE_TEST_DISPOSABLE_DATABASES: ${MAKERVERSE_TEST_DISPOSABLE_DATABASES:?Disposable tests only}
+      # Browser suites share one proxy and repeatedly exercise the same account.
+      # Production and backend integration tests retain their normal limits.
+      MAKERVERSE_RATE_LIMIT_SOURCE_PER_MINUTE: 10000
+      MAKERVERSE_RATE_LIMIT_IDENTITY_PER_MINUTE: 1000

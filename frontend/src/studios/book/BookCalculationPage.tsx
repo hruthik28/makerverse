@@ -8,6 +8,8 @@ import { listProjects } from '../../api/projectListingClient';
 import type { ProjectSummary } from '../../api/projectListingClient';
 import { BookPageWorkspace } from './BookPageWorkspace';
 import { StudioHeader } from '../StudioHeader';
+import { StudioTemplates } from '../StudioTemplates';
+import { readCurrentRevision, RevisionRecovery } from '../RevisionRecovery';
 import { useAppSession } from '../../auth/AppSession';
 import './book-calculation.css';
 
@@ -24,6 +26,11 @@ const demos: Record<'A5' | 'A6', BookCalculationInput> = {
     trimWidthMm: '105', trimHeightMm: '148', sheetWidthMm: '230', sheetHeightMm: '170',
     stockThicknessMm: '0.12', margins: { topMm: '5', rightMm: '5', bottomMm: '5', leftMm: '5' } },
 };
+
+const bookTemplates = [
+  { id: 'A5', label: 'A5 saddle notebook', aliases: ['a5', 'saddle notebook'], inputs: '24 pages · saddle stitch · 148 × 210 mm trim · 320 × 230 mm sheet · 0.10 mm stock · 5 mm margins' },
+  { id: 'A6', label: 'A6 sewn booklet', aliases: ['a6', 'sewn booklet'], inputs: '32 pages · pamphlet stitch · 105 × 148 mm trim · 230 × 170 mm sheet · 0.12 mm stock · 5 mm margins' },
+] as const;
 
 type PendingBookSave = { projectId: string | null; expectedVersion: number; identity: string; deadline: string; input: BookCalculationInput };
 
@@ -46,6 +53,7 @@ export default function BookCalculationPage() {
   const [revision, setRevision] = useState('1');
   const [notice, setNotice] = useState('');
   const [saveUnknown, setSaveUnknown] = useState(false);
+  const [conflict, setConflict] = useState(false);
   const pendingSave = useRef<PendingBookSave | null>(null);
   const [projects, setProjects] = useState<ProjectSummary[]>([]);
   const [projectCursor, setProjectCursor] = useState<string | null>(null);
@@ -126,6 +134,7 @@ export default function BookCalculationPage() {
   }
 
   function loadDemo(format: 'A5' | 'A6') {
+    setConflict(false);
     requestNumber.current++;
     setInput(demos[format]); setResult(null); setError(''); setFieldErrors({});
     setAutoCalculate(true);
@@ -171,6 +180,7 @@ export default function BookCalculationPage() {
         setError('The save outcome remains unknown. Check the same save again or reopen the project.');
       } else if (reason instanceof AuthApiError && reason.status === 409) {
         pendingSave.current = null;
+        setConflict(Boolean(saved));
         setError('The project changed. Reopen the current revision before saving.');
         setSaveUnknown(true);
       } else if (reason instanceof AuthApiError && reason.status >= 400 && reason.status < 500) {
@@ -188,9 +198,17 @@ export default function BookCalculationPage() {
     setBusy(true); setError(''); setNotice('');
     try {
       const next = await reopenBook(projectId.trim(), Number(revision));
+      applyOpenedBook(next);
+    } catch (reason) { setError(reason instanceof Error ? reason.message : 'Could not reopen the project.'); }
+    finally { setBusy(false); }
+  }
+
+  function applyOpenedBook(next: SavedBook) {
       requestNumber.current++;
       setSaved(next); setInput(next.configuration); setResult(next.calculation);
       setSaveUnknown(false);
+      setConflict(false); setError('');
+      setProjectId(next.projectId); setRevision(String(next.revisionVersion));
       pendingSave.current = null;
       setFormat(next.configuration.trimWidthMm === '148' && next.configuration.trimHeightMm === '210' ? 'A5'
         : next.configuration.trimWidthMm === '105' && next.configuration.trimHeightMm === '148' ? 'A6' : 'CUSTOM');
@@ -198,8 +216,6 @@ export default function BookCalculationPage() {
       lastRequested.current = JSON.stringify(next.configuration);
       setAutoCalculate(true);
       setNotice(`Opened revision ${next.revisionVersion}.`);
-    } catch (reason) { setError(reason instanceof Error ? reason.message : 'Could not reopen the project.'); }
-    finally { setBusy(false); }
   }
 
   async function loadProjects(more = false) {
@@ -247,6 +263,10 @@ export default function BookCalculationPage() {
       </section>}
       {sessionState === 'ready' && user && <>
         <p className="book-calc-account">Signed in as <strong>{user.email}</strong> · <a href="#/auth">Account settings</a></p>
+        <StudioTemplates templates={bookTemplates} onApply={loadDemo} disabled={busy || saveUnknown} />
+        {conflict && saved && <RevisionRecovery disabled={busy}
+          inspect={() => readCurrentRevision(version => reopenBook(saved.projectId, version), saved.currentVersion + 1)}
+          replace={applyOpenedBook} />}
         <section className="book-calc-card book-calc-actions" aria-label="Book demonstrations">
           <h2>Start with a demonstration</h2>
           <div className="book-calc-action-row">

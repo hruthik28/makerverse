@@ -3,6 +3,7 @@ import type { PaperDesign, PaperFamily } from '../../api/paperClient';
 import { FoldPreview } from './FoldPreview';
 import { OrigamiWorkbench } from './OrigamiWorkbench';
 import { SolidView } from './SolidView';
+import { StudioTemplates } from '../StudioTemplates';
 import { canvasPdf, canvasSvg } from './canvasOutput';
 import type { CanvasDraft } from './canvasDraft';
 import presets from './paper-preview-presets.json';
@@ -14,6 +15,8 @@ const models: Array<{ family: PaperFamily; label: string; dimensions: Record<str
   { family: 'TRIANGULAR_PRISM', label: 'Triangular prism', dimensions: { a: '25', b: '25', c: '25', length: '35' } },
   { family: 'SQUARE_PYRAMID', label: 'Square pyramid', dimensions: { baseEdge: '30', height: '35' } },
 ];
+const paperTemplates = models.map(model => ({ id: model.family, label: model.label, aliases: [],
+  inputs: Object.entries(model.dimensions).map(([name, value]) => `${name}: ${value} mm`).join(' · ') }));
 
 /** Read-only, offline preview of fixed, domain-generated designs. No project mutations. */
 export function PaperPreview() {
@@ -42,6 +45,7 @@ export function PaperPreview() {
   return <section className="paper-preview" aria-label="Paper design preview">
     <div className="paper-preview-intro"><p className="book-eyebrow">Interactive preview</p>
       <h2>Explore paper models</h2><p>Inspect validated preset nets and folding sequences. These previews work locally. Cloud saving and the protected Paper workspace remain unavailable here.</p></div>
+    <StudioTemplates templates={paperTemplates} preview onApply={next => { setFamily(next); setStep(0); setMessage(''); }} />
     <div className="paper-preview-models" aria-label="Paper models">{models.map(item =>
       <button type="button" key={item.family} aria-pressed={family === item.family} onClick={() => { setFamily(item.family); setStep(0); setMessage(''); }}>
         <span aria-hidden="true">{item.label === 'Cube' ? '◇' : item.label === 'Cuboid' ? '▱' : item.label === 'Triangular prism' ? '△' : '△'}</span>

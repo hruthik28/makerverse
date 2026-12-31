@@ -39,6 +39,7 @@ docs/RELEASE_BLOCKERS.md text eol=lf
 docs/PROJECT_STATUS.md text eol=lf
 docs/readiness-campaign/** -text
 docs/evidence/** -text
+docs/closure/OD07_OWNER_APPROVAL_20261229.md -text
 docs/MVR-VIS-02/** -text
 docs/screens/** -text
 feasibility/evidence/** -text

@@ -1,5 +1,9 @@
 # V1 blocker register — 2026-12-19
 
+## Acceptance observation — 2026-12-31
+
+The [current evidence index](../ACCEPTANCE_EVIDENCE_INDEX_20261231.md) records local workflow changes and the hosted 502 observation. OR-05 and OR-08 remain open, OD-PAPER-05 remains unsatisfied, and production remains NO_GO. The [OD-07 approval](OD07_OWNER_APPROVAL_20261229.md) covers numerical policy values only.
+
 ## Automated assessment
 
 The [V1 acceptance model](../V1_ACCEPTANCE_MODEL.md) and [release preflight](../RELEASE_PREFLIGHT.md) provide executable dispositions and closure requirements. Local operational checks do not close target, owner, provenance or release gates. The seventh historical Paper hash remains unresolved pending a matching authentic snapshot or a formally recorded disposition.

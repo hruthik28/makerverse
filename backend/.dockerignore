@@ -1,5 +1,7 @@
 **
 !pom.xml
+!src/test/java/com/makerverse/DisposableBrowserApplication.java
+!src/test/java/com/makerverse/platform/exports/ExportWorkerPoolTest.java
 # Re-include source directories so Docker can traverse to the explicit file
 # allowlist below. Files not named below remain excluded by the initial `**`.
 !src/

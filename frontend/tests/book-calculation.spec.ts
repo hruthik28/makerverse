@@ -30,7 +30,7 @@ async function verificationToken(request: APIRequestContext, email: string) {
 }
 
 async function fillValidBook(page: Page) {
-  await page.getByLabel('Binding').selectOption('SADDLE_STITCH');
+  await page.getByLabel('Binding', { exact: true }).selectOption('SADDLE_STITCH');
   await page.getByLabel('Printed pages').selectOption('8');
   await page.getByLabel('Signature capacity').selectOption('8');
   await page.getByLabel('Trim width (mm)').fill('100');
@@ -109,7 +109,7 @@ test('authenticated Book calculation displays both bindings, validation, fit and
   await expect(page.getByText('Blank page slots', { exact: true }).locator('..').locator('dd')).toHaveText('0');
   await expect(page.getByRole('heading', { name: 'Assembly instructions' })).toBeVisible();
 
-  await page.getByLabel('Binding').selectOption('PAMPHLET_STITCH');
+  await page.getByLabel('Binding', { exact: true }).selectOption('PAMPHLET_STITCH');
   await page.getByRole('button', { name: 'Calculate Book' }).click();
   await expect(page.getByRole('region', { name: 'Calculation results' }).getByText('Pamphlet stitch')).toBeVisible();
   await expect(page.getByText('Sewing-hole marks')).toBeVisible();

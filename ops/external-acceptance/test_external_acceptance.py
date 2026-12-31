@@ -34,7 +34,11 @@ class RegisterTests(unittest.TestCase):
             directory = Path(temporary) / 'snapshot'
             shutil.copytree(source, directory)
             clock = SimpleNamespace(datetime=FrozenDatetime, timezone=dt.timezone)
-            with patch.object(supplemental, 'dt', clock):
+            # This test exercises expiry and focused inventory for a sealed historical
+            # fixture. Current-source binding is tested separately by CI validation.
+            with (patch.object(supplemental, 'dt', clock),
+                  patch.object(supplemental, 'source_identity', return_value=receipt['sourceIdentity']),
+                  patch.object(supplemental, 'validate_ci')):
                 with self.assertRaisesRegex(ValueError, 'CI receipt expired'):
                     supplemental.evaluate_current(directory)
                 focused = directory / 'focused.json'

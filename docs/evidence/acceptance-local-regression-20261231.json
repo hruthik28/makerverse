@@ -1,0 +1,14 @@
+{
+  "observedDateUtc": "2026-12-31",
+  "scope": "isolated local candidate; no hosted target execution",
+  "baseCommit": "3174728c751351073b0c02fd7f183d512fe6032d",
+  "backendPostgres": { "tests": 312, "failures": 0, "errors": 0, "skipped": 0 },
+  "frontendUnit": { "tests": 24, "passed": 24 },
+  "frontendProductionBuild": "PASS",
+  "applicationContainerBuild": "PASS",
+  "playwright": { "tests": 41, "passed": 41, "scope": "disposable local PostgreSQL and Mailpit, plus explicitly mocked UI tests" },
+  "ciTooling": { "tests": 190, "passed": 186, "skipped": 4, "failures": 0 },
+  "disposableRecovery": { "backupFailureScenarios": 15, "crossClusterFailureScenarios": 11, "restoreVerification": "PASS" },
+  "productionRelease": "NO_GO",
+  "paperRuntimeActivation": false
+}

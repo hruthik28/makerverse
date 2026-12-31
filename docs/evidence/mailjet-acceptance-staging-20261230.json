@@ -1,0 +1,30 @@
+{
+  "observedAtUtc": "2026-12-30T03:31:58Z",
+  "scope": "non-production hosted acceptance",
+  "mailjet": {
+    "accountActivated": true,
+    "plan": "Free",
+    "dailyEmailLimit": 200,
+    "monthlyEmailLimit": 6000,
+    "individualSenderStatus": "Active",
+    "primarySecretGeneratedForFirstUse": true,
+    "hostedDeliveryVerified": false,
+    "arbitraryRecipientDeliveryVerified": false
+  },
+  "render": {
+    "serviceId": "srv-dcnrkh0ae00c73fk19hg",
+    "serviceName": "makerverse-acceptance-tls",
+    "saveMode": "Save only",
+    "savedKeyNames": [
+      "MAKERVERSE_EMAIL_TRANSPORT",
+      "MAKERVERSE_MAILJET_API_KEY",
+      "MAKERVERSE_MAILJET_API_SECRET",
+      "MAKERVERSE_EMAIL_FROM",
+      "MAKERVERSE_EMAIL_DISPATCH_ENABLED",
+      "SPRING_PROFILES_ACTIVE"
+    ],
+    "stagedDatabaseKeyNamesStillPresent": true,
+    "deploymentAfterSave": "dep-dcnsbv8ae00c73fm28d0",
+    "newCandidateDeployed": false
+  }
+}

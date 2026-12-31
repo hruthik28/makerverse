@@ -75,11 +75,14 @@ public final class PaperPdfExport {
         result.append("0 g\n");
         for (var label : labels) {
             result.append("% panel ").append(label.faceId()).append('\n');
+            double minY = label.pixels().stream().mapToDouble(PaperDesignDerivation.Pixel::y).min().orElseThrow();
+            double maxY = label.pixels().stream().mapToDouble(p -> p.y() + p.size()).max().orElseThrow();
             for (var pixel : label.pixels()) {
-                var a = transform(new PaperNetGenerator.Point(pixel.x(), pixel.y()), placement);
-                var b = transform(new PaperNetGenerator.Point(pixel.x() + pixel.size(), pixel.y() + pixel.size()), placement);
+                double glyphY = minY + maxY - pixel.y() - pixel.size();
+                var a = transform(new PaperNetGenerator.Point(pixel.x(), glyphY), placement);
+                var b = transform(new PaperNetGenerator.Point(pixel.x() + pixel.size(), glyphY + pixel.size()), placement);
                 BigDecimal x = mmToPoints(BigDecimal.valueOf(Math.min(a.x(), b.x())));
-                BigDecimal y = mmToPoints(sheetHeightMm.subtract(BigDecimal.valueOf(Math.max(a.y(), b.y())), PDF_MATH));
+                BigDecimal y = mmToPoints(BigDecimal.valueOf(Math.min(a.y(), b.y())));
                 BigDecimal size = mmToPoints(BigDecimal.valueOf(pixel.size()));
                 result.append(decimal(x)).append(' ').append(decimal(y)).append(' ')
                         .append(decimal(size)).append(' ').append(decimal(size)).append(" re f\n");
@@ -93,9 +96,9 @@ public final class PaperPdfExport {
         PaperNetGenerator.Point start = transform(line.start(), placement);
         PaperNetGenerator.Point end = transform(line.end(), placement);
         BigDecimal startX = mmToPoints(BigDecimal.valueOf(start.x()));
-        BigDecimal startY = mmToPoints(sheetHeightMm.subtract(BigDecimal.valueOf(start.y()), PDF_MATH));
+        BigDecimal startY = mmToPoints(BigDecimal.valueOf(start.y()));
         BigDecimal endX = mmToPoints(BigDecimal.valueOf(end.x()));
-        BigDecimal endY = mmToPoints(sheetHeightMm.subtract(BigDecimal.valueOf(end.y()), PDF_MATH));
+        BigDecimal endY = mmToPoints(BigDecimal.valueOf(end.y()));
         output.append(decimal(startX)).append(' ').append(decimal(startY)).append(" m ")
                 .append(decimal(endX)).append(' ').append(decimal(endY)).append(" l S\n");
     }

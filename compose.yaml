@@ -71,6 +71,8 @@ services:
         condition: service_completed_successfully
     restart: "no"
   app:
+    # Disposable local export tests require a finite cgroup memory ceiling.
+    mem_limit: 1g
     build: ./backend
     environment:
       SPRING_PROFILES_ACTIVE: ${MAKERVERSE_SPRING_PROFILES_ACTIVE:-}
@@ -143,6 +145,8 @@ services:
       - "127.0.0.1:8025:8025"
     # No SMTP port publication, relay/forwarding settings, or persistent mailbox.
   backend-tests:
+    # Exercise the same fail-closed memory observation used by HTTP exports.
+    mem_limit: 1g
     build:
       context: ./backend
       target: build

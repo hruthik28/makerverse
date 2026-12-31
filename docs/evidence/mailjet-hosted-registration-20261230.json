@@ -1,0 +1,31 @@
+{
+  "observedAtUtc": "2026-12-30T03:49:44Z",
+  "scope": "isolated public acceptance",
+  "renderServiceId": "srv-dcnrkh0ae00c73fk19hg",
+  "deploymentId": "dep-dcq7suo473hc73a68lk0",
+  "sourceCommit": "13087744a1eef39a4cdfe7f99357d9d34b22acf1",
+  "deploymentStatus": "live",
+  "publicAcceptanceUrl": "https://makerverse-acceptance-tls.onrender.com/",
+  "playwright": {
+    "anonymousHealthHttpStatus": 200,
+    "anonymousSessionHttpStatus": 401,
+    "registrationAcknowledged": true,
+    "emailVerificationLinkRedeemed": false,
+    "passwordResetTested": false
+  },
+  "supabase": {
+    "projectRef": "hdvnatsdjsfchpffsyul",
+    "expectedMigrationsMatched": 21,
+    "dedicatedRuntimeConnectionsObserved": true,
+    "migratorConnections": 0,
+    "acceptanceAccounts": 1,
+    "verificationOutboxTransportAccepted": 1,
+    "acceptedVerificationRowsWithCiphertextRemoved": 1
+  },
+  "mailjet": {
+    "plan": "Free",
+    "controlledRegistrationDeliveryStatus": "Delivered",
+    "mailboxOwnerConfirmedReceipt": false
+  },
+  "productionRelease": "NO_GO"
+}

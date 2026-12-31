@@ -94,7 +94,7 @@ test('live studios expose accessible controls and support tablet touch and respo
   await axe(page);
   await page.goto('/#/book-calculation');
   await expect(page.getByRole('heading', { name: 'Book calculation' })).toBeVisible();
-  await expect(page.getByLabel('Binding')).toBeVisible();
+  await expect(page.getByLabel('Binding', { exact: true })).toBeVisible();
   await capture(page, 'book-desktop', { browser: browser.version() });
   await axe(page);
   await page.getByRole('button', { name: 'A5 saddle notebook' }).click();
@@ -141,7 +141,7 @@ test('live studios expose accessible controls and support tablet touch and respo
     tablet.setDefaultNavigationTimeout(15_000);
     await tablet.goto('/#/book-calculation', { waitUntil: 'domcontentloaded' });
     await tablet.getByRole('button', { name: 'A6 sewn booklet' }).tap({ timeout: 12_000 });
-    await expect(tablet.getByLabel('Binding')).toHaveValue('PAMPHLET_STITCH');
+    await expect(tablet.getByLabel('Binding', { exact: true })).toHaveValue('PAMPHLET_STITCH');
     await tablet.getByRole('button', { name: 'Calculate Book' }).tap();
     await expect(tablet.getByRole('heading', { name: 'Calculation results' })).toBeVisible();
     await capture(tablet, 'book-touch', { browser: browser.version(), method: 'emulated touch' });
