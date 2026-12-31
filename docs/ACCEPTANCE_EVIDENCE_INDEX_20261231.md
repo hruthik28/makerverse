@@ -13,13 +13,16 @@ Production remains **NO_GO**. No Paper runtime activation or production change i
 | [Book binding](evidence/local-book-binding-20261231.png) | Local Playwright screenshot using mocked API responses. |
 | [Paper preview](evidence/local-paper-preview-20261231.png) | Local Playwright screenshot of the read-only preview. |
 | [Local regression](evidence/acceptance-local-regression-20261231.json) | Disposable PostgreSQL, browser, build and CI tooling results. Browser coverage includes explicitly mocked UI checks. |
+| [Hosted verification](evidence/hosted-acceptance-20261231.json) | Live deployment identity, anonymous Playwright checks, database observations and limitations. |
+| [Hosted Book sign-in](evidence/hosted-book-signin-20261231.png) | Anonymous Book route requires an account. |
+| [Hosted Paper preview](evidence/hosted-paper-preview-20261231.png) | Public read-only Paper preview. |
 | [Evidence hashes](evidence/acceptance-workflow-20261231.sha256) | SHA-256 of the retained files listed in the manifest. |
 
 ## Hosted observations
 
-The Render acceptance service `srv-dcnrkh0ae00c73fk19hg` reports deployment `dep-dcq9h8flot8c73fk2iqg` for commit `3174728c751351073b0c02fd7f183d512fe6032d`. On 2026-12-31, unauthenticated Playwright navigation to its root and readiness endpoint returned 502. No new hosted account, reset, export, or isolation journey was verified in this run.
+The earlier deployment `dep-dcq9h8flot8c73fk2iqg` for `3174728c751351073b0c02fd7f183d512fe6032d` returned 502 in the initial unauthenticated Playwright check. Render subsequently deployed commit `6d49e2246ba3211c108aa4644b44f4468424ae39` as `dep-dcr5a4mgekts738s93l0`. The live root, health and readiness now respond successfully. Anonymous session and protected endpoint checks returned 401. Guest browsing and the read-only Paper preview loaded. The Book route requested sign-in. No new hosted account, reset, export, or isolation journey was verified in this run.
 
-Read-only Supabase inspection of `hdvnatsdjsfchpffsyul` found 21 successful versioned migrations, a restricted `makerverse_acceptance_app` login with inherited `makerverse_app` privileges, no owned public tables and no public-table TRUNCATE privilege. No active runtime sessions were visible at inspection time, so current application TLS and transaction behavior remain unverified. The database clock remained fenced. No database writes or credential changes were made.
+Read-only Supabase inspection of `hdvnatsdjsfchpffsyul` found 21 successful versioned migrations, a restricted `makerverse_acceptance_app` login with inherited `makerverse_app` privileges, no owned public tables and no public-table TRUNCATE privilege. After deployment, ten runtime sessions were visible. PostgreSQL reported no TLS on those visible connections. The application started with the production and acceptance profiles, and the production validator requires `sslmode=verify-full`. The client-to-pooler handshake was not independently captured. The clock remained FENCED with no lineage or epoch. No manual database writes or credential changes were made during hosted inspection.
 
 Mailjet currently publishes a Free allowance of 200 messages per day and 6,000 per month. Historical sender and delivery observations are linked above. No new email was sent during this run.
 
@@ -33,3 +36,4 @@ The disposable PostgreSQL backend suite passed 312/312, frontend unit tests 24/2
 - OR-08 remains open. Target resource, deployment and recovery evidence are incomplete.
 - OD-PAPER-05 remains unsatisfied. Paper stays read-only in the acceptance UI.
 - Shared assistance and conflict review have local client implementations. Shared deletion, cross-studio recovery contracts and hosted acceptance remain unverified.
+- Book and Brick persistence controllers remain restricted to the disposable profile. The acceptance database clock has no provisioned lineage or epoch. Hosted writes and restore cannot be verified until the applicable scope and clock authority are approved and provisioned. The default hosted dashboard still labels its sample projects as prototype content.

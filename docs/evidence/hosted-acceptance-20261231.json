@@ -1,0 +1,40 @@
+{
+  "observedDateUtc": "2026-12-31",
+  "serviceId": "srv-dcnrkh0ae00c73fk19hg",
+  "deploymentId": "dep-dcr5a4mgekts738s93l0",
+  "sourceCommit": "6d49e2246ba3211c108aa4644b44f4468424ae39",
+  "deploymentStatus": "live",
+  "url": "https://makerverse-acceptance-tls.onrender.com/",
+  "browser": {
+    "anonymousLandingLoaded": true,
+    "healthStatus": 200,
+    "readinessStatus": 200,
+    "anonymousSessionStatus": 401,
+    "anonymousBookEndpointStatus": 401,
+    "anonymousBrickCatalogueStatus": 401,
+    "guestNavigation": true,
+    "paperPreviewVisible": true,
+    "bookSignInScreenVisible": true,
+    "authenticatedPersistenceVerified": false,
+    "registrationAndResetVerified": false
+  },
+  "database": {
+    "projectRef": "hdvnatsdjsfchpffsyul",
+    "successfulVersionedMigrations": 21,
+    "latestVersion": 21,
+    "runtimeRole": "makerverse_acceptance_app",
+    "observedRuntimeSessions": 10,
+    "postgresVisibleTlsSessions": 0,
+    "clientToPoolerTlsIndependentlyObserved": false,
+    "clockState": "FENCED",
+    "clockLineagePresent": false,
+    "clockEpochPresent": false
+  },
+  "limitations": [
+    "Render startup reported production and acceptance profiles active. The production configuration validator requires sslmode=verify-full. This is configuration evidence, not an independent client-to-pooler TLS capture.",
+    "Book and Brick persistence controllers are restricted to the disposable profile. The acceptance clock has no provisioned authority.",
+    "No controlled mailbox or authenticated account session was available for new hosted registration, reset, persistence, or cross-account tests.",
+    "Paper runtime remains inactive. No target workload or recovery exercise was performed."
+  ],
+  "productionRelease": "NO_GO"
+}
