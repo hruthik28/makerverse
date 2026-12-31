@@ -1,5 +1,9 @@
 # V1 blocker register — 2026-12-19
 
+## Final acceptance blocker observation — 2026-12-31
+
+The [live evidence](../evidence/final-blocker-verification-20261231.json) records a valid JDBC TLS peer certificate with `verify-full` configured, an ACTIVE Mailjet sender, and a still-fenced database clock. PostgreSQL-facing TLS remains false. The dashboard showed SSL enforcement off. The database custodian must authorize any disconnecting change. The sender custodian must designate a controlled recipient for receipt and redemption tests. The acceptance owner must authorize clock provisioning and a bounded Book/Brick mutation scope. See the [technical handoff](ACCEPTANCE_CLOCK_AND_PERSISTENCE_HANDOFF_20261231.md). OR-05, OR-08 and OD-PAPER-05 retain their existing dispositions.
+
 ## Acceptance observation — 2026-12-31
 
 The [current evidence index](../ACCEPTANCE_EVIDENCE_INDEX_20261231.md) records local workflow changes and the hosted 502 observation. OR-05 and OR-08 remain open, OD-PAPER-05 remains unsatisfied, and production remains NO_GO. The [OD-07 approval](OD07_OWNER_APPROVAL_20261229.md) covers numerical policy values only.

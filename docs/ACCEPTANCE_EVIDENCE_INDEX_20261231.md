@@ -2,6 +2,12 @@
 
 Production remains **NO_GO**. No Paper runtime activation or production change is authorized. This index records local work and observations separately from hosted acceptance.
 
+## Final blocker verification
+
+The [final observation](evidence/final-blocker-verification-20261231.json) and [browser capture](evidence/hosted-final-blocker-browser-20261231.png) identify the live acceptance candidate and read-only results. The existing JDBC socket had a peer certificate with `verify-full` configured. The database-facing leg still reported no TLS. [Supabase explains](https://supabase.com/kb/troubleshooting/pg-stat-ssl-shows-ssl-false-when-connecting-via-the-connection-pooler-59edc3) that pooler upstream connections can be plaintext when project SSL enforcement is off. The authenticated acceptance project dashboard showed the SSL enforcement switch off. Changing it disconnects clients and requires a custodian-approved window.
+
+The Mailjet sender API returned ACTIVE with the configured credentials. No new mail was sent and mailbox receipt remains unverified. The clock remains FENCED. See the [provisioning handoff](closure/ACCEPTANCE_CLOCK_AND_PERSISTENCE_HANDOFF_20261231.md) for the required authority and scoped hosted tests. The [new hash manifest](evidence/final-blocker-20261231.sha256) seals the observation and browser capture.
+
 ## Evidence
 
 | Record | Scope |

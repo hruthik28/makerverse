@@ -1,0 +1,80 @@
+{
+  "observedDateUtc": "2026-12-31",
+  "applicationCommit": "af3b2ba83f65c14878d549273f61ab6ee2038376",
+  "renderServiceId": "srv-dcnrkh0ae00c73fk19hg",
+  "renderDeploymentId": "dep-dcr8m6h42hec73d2aq70",
+  "renderStatus": "live",
+  "url": "https://makerverse-acceptance-tls.onrender.com/",
+  "supabaseProjectId": "hdvnatsdjsfchpffsyul",
+  "hostedReadOnly": {
+    "successfulMigrationVersions": 21,
+    "latestMigration": 21,
+    "restrictedRuntimeLogin": true,
+    "runtimeCanUpdateClock": false,
+    "clockState": "FENCED",
+    "clockProvisioned": false,
+    "postgresDriver": true,
+    "verifyFullConfigured": true,
+    "runtimeRoleMatches": true,
+    "primary": true,
+    "clientTls": "PEER_CERT_PRESENT",
+    "postgresFacingTls": false,
+    "postgresVisibleRuntimeSessions": 15,
+    "postgresVisibleTlsSessions": 0,
+    "mailjetSenderStatus": "ACTIVE",
+    "mailjetCredentialAcceptedForSenderRead": true,
+    "mailReceiptVerified": false,
+    "newMessagesSent": 0,
+    "supabaseSslEnforcementEnabled": false,
+    "supabaseSslSettingObservation": "Authenticated project database settings, Enforce SSL on incoming connections switch off"
+  },
+  "hostedBrowser": {
+    "landingLoaded": true,
+    "readinessStatus": 200,
+    "anonymousSessionStatus": 401,
+    "anonymousProjectsStatus": 401,
+    "authenticatedPersistenceTested": false,
+    "screenshot": "hosted-final-blocker-browser-20261231.png"
+  },
+  "localVerification": {
+    "fullRegressionBackend": {
+      "tests": 319,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "playwright": {
+      "passed": 41,
+      "scope": "disposable local stack and mocked UI cases"
+    },
+    "frontendUnit": {
+      "passed": 24
+    },
+    "frontendProductionBuild": "PASS",
+    "applicationContainerBuild": "PASS",
+    "ciTooling": {
+      "tests": 190,
+      "skipped": 4,
+      "failures": 0
+    },
+    "disposableRecovery": {
+      "backupFailureScenarios": 15,
+      "crossClusterFailureScenarios": 11,
+      "restoreVerification": "PASS"
+    },
+    "fullRegressionCommit": "af3b2ba83f65c14878d549273f61ab6ee2038376",
+    "disposableClockDraft": {
+      "initialTransition": "PASS",
+      "repeatRejected": true,
+      "network": "disabled",
+      "hostedExecution": false
+    }
+  },
+  "limitations": [
+    "The driver socket was inspected read-only using the pinned pgjdbc implementation. Peer certificate presence and validated verify-full configuration are recorded separately.",
+    "PostgreSQL reports only its own connection leg. The project dashboard showed SSL enforcement off. Supabase documents plaintext pooler upstream in this configuration. Enabling enforcement disconnects clients and was not authorized or performed.",
+    "No hosted persistence, cross-account mutation, email receipt, password reset, Paper activation or target load/recovery exercise was authorized and executed."
+  ],
+  "productionRelease": "NO_GO",
+  "paperRuntimeActivation": false
+}
