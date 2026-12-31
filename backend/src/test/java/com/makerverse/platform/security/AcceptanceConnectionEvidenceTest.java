@@ -16,7 +16,8 @@ import static org.mockito.Mockito.*;
 class AcceptanceConnectionEvidenceTest {
     @Test
     void endpointProbeRequiresVerifiedConfigurationAndTlsSupport() throws Exception {
-        assertFalse(AcceptanceConnectionEvidence.probeEndpointTls("jdbc:postgresql://localhost/db?sslmode=require"));
+        assertEquals(AcceptanceConnectionEvidence.EndpointTls.INVALID_CONFIG,
+                AcceptanceConnectionEvidence.probeEndpointTls("jdbc:postgresql://localhost/db?sslmode=require"));
         try (var server = new ServerSocket(0)) {
             var request = CompletableFuture.supplyAsync(() -> {
                 try (var socket = server.accept()) {
@@ -29,7 +30,7 @@ class AcceptanceConnectionEvidenceTest {
                     throw new RuntimeException(failure);
                 }
             });
-            assertFalse(AcceptanceConnectionEvidence.probeEndpointTls(
+            assertEquals(AcceptanceConnectionEvidence.EndpointTls.TLS_DECLINED, AcceptanceConnectionEvidence.probeEndpointTls(
                     "jdbc:postgresql://localhost:" + server.getLocalPort() + "/db?sslmode=verify-full"));
             assertTrue(request.get(5, java.util.concurrent.TimeUnit.SECONDS));
         }

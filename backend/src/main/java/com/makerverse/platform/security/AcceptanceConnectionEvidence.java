@@ -14,6 +14,7 @@ import java.security.GeneralSecurityException;
 import java.security.KeyStore;
 import java.security.cert.CertificateFactory;
 import javax.net.ssl.SSLContext;
+import javax.net.ssl.SSLHandshakeException;
 import javax.net.ssl.SSLSocket;
 import javax.net.ssl.TrustManagerFactory;
 import javax.sql.DataSource;
@@ -63,9 +64,12 @@ public final class AcceptanceConnectionEvidence implements ApplicationRunner {
         }
     }
 
+    enum EndpointTls { VERIFIED, INVALID_CONFIG, CONNECT_FAILED, TLS_DECLINED, CA_UNAVAILABLE, HANDSHAKE_FAILED, PROBE_FAILED }
+
     /** Independently challenges the same PostgreSQL endpoint using the pinned CA and hostname validation. */
-    static boolean probeEndpointTls(String jdbcUrl) {
-        if (jdbcUrl == null || !ProductionConfigurationValidator.validDatabaseUrl(jdbcUrl)) return false;
+    static EndpointTls probeEndpointTls(String jdbcUrl) {
+        if (jdbcUrl == null || !ProductionConfigurationValidator.validDatabaseUrl(jdbcUrl)) return EndpointTls.INVALID_CONFIG;
+        EndpointTls failureStage = EndpointTls.CONNECT_FAILED;
         try {
             URI endpoint = URI.create(jdbcUrl.substring(5));
             String host = endpoint.getHost();
@@ -77,18 +81,24 @@ public final class AcceptanceConnectionEvidence implements ApplicationRunner {
                 output.writeInt(8);
                 output.writeInt(80877103); // PostgreSQL SSLRequest
                 output.flush();
-                if (new DataInputStream(socket.getInputStream()).read() != 'S') return false;
-                try (var tls = (SSLSocket) pinnedContext().getSocketFactory()
+                failureStage = EndpointTls.TLS_DECLINED;
+                if (new DataInputStream(socket.getInputStream()).read() != 'S') return EndpointTls.TLS_DECLINED;
+                failureStage = EndpointTls.CA_UNAVAILABLE;
+                var context = pinnedContext();
+                failureStage = EndpointTls.HANDSHAKE_FAILED;
+                try (var tls = (SSLSocket) context.getSocketFactory()
                         .createSocket(socket, host, port, true)) {
                     var parameters = tls.getSSLParameters();
                     parameters.setEndpointIdentificationAlgorithm("HTTPS");
                     tls.setSSLParameters(parameters);
                     tls.startHandshake();
-                    return true;
+                    return EndpointTls.VERIFIED;
                 }
             }
+        } catch (SSLHandshakeException failure) {
+            return EndpointTls.HANDSHAKE_FAILED;
         } catch (IOException | GeneralSecurityException | RuntimeException failure) {
-            return false;
+            return failureStage;
         }
     }
 
@@ -116,9 +126,9 @@ public final class AcceptanceConnectionEvidence implements ApplicationRunner {
     private void collect() {
         try (var connection = dataSource.getConnection()) {
             var evidence = inspect(connection, configuredUser);
-            boolean endpointTls = evidence.postgresDriver() && evidence.verifyFullConfigured()
-                    && probeEndpointTls(connection.getMetaData().getURL());
-            LOG.info("acceptance_connection_evidence postgresDriver={} verifyFullConfigured={} roleMatches={} postgresFacingTls={} primary={} endpointTlsHostnameVerified={}",
+            EndpointTls endpointTls = evidence.postgresDriver() && evidence.verifyFullConfigured()
+                    ? probeEndpointTls(connection.getMetaData().getURL()) : EndpointTls.INVALID_CONFIG;
+            LOG.info("acceptance_connection_evidence postgresDriver={} verifyFullConfigured={} roleMatches={} postgresFacingTls={} primary={} endpointTls={}",
                     evidence.postgresDriver(), evidence.verifyFullConfigured(), evidence.roleMatches(),
                     evidence.serverConnectionTls(), evidence.primary(), endpointTls);
         } catch (SQLException | RuntimeException failure) {
