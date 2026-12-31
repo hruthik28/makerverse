@@ -34,6 +34,10 @@
 !src/main/java/com/makerverse/platform/security/OpaqueTokenSupport.java
 !src/main/java/com/makerverse/platform/security/SameOriginPolicy.java
 !src/main/java/com/makerverse/platform/security/SecurityConfiguration.java
+!src/main/java/com/makerverse/platform/security/AcceptanceConnectionEvidence.java
+!src/test/java/com/makerverse/platform/security/AcceptanceConnectionEvidenceTest.java
+!src/main/java/com/makerverse/identity/MailjetSenderEvidence.java
+!src/test/java/com/makerverse/identity/MailjetSenderEvidenceTest.java
 !src/main/java/com/makerverse/identity/AccountDataCleanup.java
 !src/main/java/com/makerverse/identity/AccountLifecycleController.java
 !src/main/java/com/makerverse/identity/Argon2PasswordHasher.java
