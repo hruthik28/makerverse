@@ -107,3 +107,7 @@ The [43-gate reconciliation](../V1_POST_QA_RECONCILIATION_20261219.md) and [18-r
 ## Session guard deployment follow-up — 2027-01-01
 
 [Live verification](../evidence/session-guard-deployment-20270101.json) and [hash](../evidence/session-guard-deployment-20270101.sha256) record deployment dep-dcrra92vcj2c7388vck0. The new guard rejects transaction and unknown endpoints before writes. Ten focused tests passed. The configured shared session endpoint still needs actual affinity verification. PostgreSQL-facing TLS remains false. No write profile was enabled.
+
+## Local tooling verification follow-up — 2027-01-01
+
+Added offline archive and ingress consistency checks and strengthened controlled-mail observation. The disposable backend and browser suites passed. These checks do not establish hosted recovery, authenticated ingress telemetry, delivery or authority. See [local evidence](../evidence/local-blocker-tooling-20270101.json) and [SHA-256](../evidence/local-blocker-tooling-20270101.sha256). Existing authority decisions and gate dispositions above remain unchanged.

@@ -1,0 +1,43 @@
+{
+  "recordedAtUtc": "2027-01-01T14:49:58.049780+00:00",
+  "implementationCommit": "c995ad3fa67e29b9d4856d7d64ffb9195472f5dc",
+  "scope": "local and disposable only; no hosted mutations or target measurements",
+  "tests": [
+    {
+      "command": "node --test frontend/scripts/observe-controlled-mail.test.mjs",
+      "result": "passed",
+      "tests": 2,
+      "scope": "local"
+    },
+    {
+      "command": "python -B -m unittest discover -s ops/security -p 'test_*.py' -q",
+      "result": "passed",
+      "tests": 4,
+      "scope": "local"
+    },
+    {
+      "command": "MAKERVERSE_TEST_OFFLINE_ARCHIVE_DOCKER=1; python -B -m unittest discover -s ops/recovery -p 'test_*archive*.py' -v",
+      "result": "passed",
+      "tests": 5,
+      "scope": "local/disposable PostgreSQL"
+    },
+    {
+      "command": ".\\frontend\\scripts\\test-e2e.ps1 -BrowserOnly",
+      "result": "passed",
+      "tests": 41,
+      "scope": "disposable PostgreSQL and Playwright"
+    },
+    {
+      "command": ".\\frontend\\scripts\\test-e2e.ps1",
+      "result": "passed",
+      "tests": 337,
+      "scope": "disposable backend and PostgreSQL"
+    }
+  ],
+  "limitations": [
+    "No hosted email sent or receipt verified",
+    "Ingress telemetry and key custody not authenticated",
+    "No hosted recovery point, SSL enforcement or clock provisioning",
+    "Hosted studio writes disabled; Paper inactive; production NO_GO"
+  ]
+}
