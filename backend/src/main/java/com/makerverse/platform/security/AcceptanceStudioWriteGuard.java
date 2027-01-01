@@ -2,6 +2,8 @@ package com.makerverse.platform.security;
 
 import jakarta.annotation.PostConstruct;
 import java.util.UUID;
+import java.sql.SQLException;
+import javax.sql.DataSource;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Profile;
 import org.springframework.core.env.Environment;
@@ -14,14 +16,16 @@ import org.springframework.stereotype.Component;
 public final class AcceptanceStudioWriteGuard {
     private final Environment environment;
     private final JdbcTemplate jdbc;
+    private final DataSource dataSource;
     private final String approval, lineage, epoch;
 
-    public AcceptanceStudioWriteGuard(Environment environment, JdbcTemplate jdbc,
+    public AcceptanceStudioWriteGuard(Environment environment, JdbcTemplate jdbc, DataSource dataSource,
             @Value("${MAKERVERSE_STUDIO_WRITE_APPROVAL_REF:}") String approval,
             @Value("${makerverse.database-clock.lineage-id:}") String lineage,
             @Value("${makerverse.database-clock.authority-epoch:}") String epoch) {
         this.environment = environment;
         this.jdbc = jdbc;
+        this.dataSource = dataSource;
         this.approval = approval;
         this.lineage = lineage;
         this.epoch = epoch;
@@ -49,6 +53,20 @@ public final class AcceptanceStudioWriteGuard {
                 """, Boolean.class, expectedLineage, expectedEpoch);
         if (!Boolean.TRUE.equals(active))
             throw new IllegalStateException("Acceptance studio clock authority is not active.");
+        try (var connection = dataSource.getConnection()) {
+            if (!secureForWrites(AcceptanceConnectionEvidence.inspect(connection,
+                    environment.getProperty("MAKERVERSE_DATABASE_USER", ""))))
+                throw new IllegalStateException("Acceptance studio database TLS or role evidence is incomplete.");
+        } catch (SQLException failure) {
+            throw new IllegalStateException("Acceptance studio database TLS evidence is unavailable.");
+        }
+    }
+
+    static boolean secureForWrites(AcceptanceConnectionEvidence.Observation observation) {
+        return observation.postgresDriver() && observation.verifyFullConfigured()
+                && observation.roleMatches() && observation.primary()
+                && Boolean.TRUE.equals(observation.serverConnectionTls())
+                && observation.clientTls() == AcceptanceConnectionEvidence.ClientTls.PEER_CERT_PRESENT;
     }
 
     private static UUID canonicalId(String value) {
