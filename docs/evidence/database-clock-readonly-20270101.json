@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUtc": "2027-01-01T16:44:49.890961+00:00",
+  "scope": "hosted read-only provider observation",
+  "project": {
+    "id": "hdvnatsdjsfchpffsyul",
+    "name": "makerverse-public-acceptance",
+    "status": "ACTIVE_HEALTHY",
+    "postgresMajor": 17
+  },
+  "observations": {
+    "primary": true,
+    "applicationMigration": 21,
+    "failedMigrations": 0,
+    "clockRows": 1,
+    "pristineFenced": true,
+    "visibleRuntimeSessions": 0,
+    "visibleRuntimeTlsSessions": 0,
+    "runtimeRole": {
+      "name": "makerverse_acceptance_app",
+      "canLogin": true,
+      "superuser": false,
+      "createRole": false,
+      "createDatabase": false,
+      "bypassRls": false,
+      "clockSelect": true,
+      "clockUpdate": false
+    },
+    "migrationRoleLogin": false
+  },
+  "methods": [
+    "Supabase project metadata",
+    "Read-only SQL aggregate over flyway_schema_history, pg_stat_activity, pg_stat_ssl and pg_is_in_recovery()",
+    "Read-only SQL aggregate over database_clock_watermark",
+    "Read-only pg_roles and has_table_privilege for scoped roles"
+  ],
+  "limitations": [
+    "Zero visible sessions cannot establish PostgreSQL-facing TLS, JDBC peer verification or session affinity.",
+    "No protected recovery point, custodian SSL authorization, clock lineage/epoch approval or provisioning authorization was supplied.",
+    "Provider metadata and catalog observations do not attest an authorized backup or successful target restore."
+  ],
+  "changesPerformed": false,
+  "nextOperation": "Custodian verifies protected recovery and authorizes acceptance-only SSL window; clock authority approves lineage and epoch and database custodian separately authorizes guarded initialization after verified session affinity."
+}

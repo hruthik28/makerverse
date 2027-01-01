@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUtc": "2027-01-01T16:47:35.505126+00:00",
+  "scope": "local-disposable-network-disabled",
+  "command": "python -B ops/acceptance/test_session_affinity_disposable.py",
+  "exitCode": 0,
+  "result": {
+    "probe": {
+      "cleanupVerified": true,
+      "contentionObserved": true,
+      "distinctBackends": true,
+      "primary": true,
+      "releasedAndReacquired": true,
+      "stableAcrossTransactions": true,
+      "status": "PASS"
+    },
+    "scope": "disposable-network-disabled",
+    "wrongDatabaseRejected": true
+  },
+  "missingAuthorizationFlagRejected": true,
+  "files": [
+    {
+      "path": "ops/acceptance/session_affinity.py",
+      "sha256": "b37967ae25c11425c979df9e0cc05ca2e4d469ec9549ad504f9248c0252c4c56"
+    },
+    {
+      "path": "ops/acceptance/test_session_affinity_disposable.py",
+      "sha256": "7f97d45a2c6a5a4885904ab96013f60790c124f3b859b941d57b63784414fbbc"
+    },
+    {
+      "path": "docs/closure/SESSION_AFFINITY_PROBE_20270101.md",
+      "sha256": "4b8ae85a502614ecb7fbace1e564fa4d007ba1a996d84b0fffe7f3653d3fd7d4"
+    }
+  ],
+  "targetExecuted": false,
+  "limitations": [
+    "No hosted session affinity or TLS proof. Actual JDBC and PostgreSQL-facing TLS remain separately gated."
+  ]
+}

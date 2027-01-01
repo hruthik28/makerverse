@@ -1,0 +1,14 @@
+{
+  "observedAtUtc": "2027-01-01T16:46:36.845Z",
+  "scope": "hosted-unauthenticated-read-only",
+  "url": "https://makerverse-acceptance-tls.onrender.com",
+  "rootStatus": 200,
+  "title": "Your projects | MAKERVERSE",
+  "healthStatus": 200,
+  "protectedProjectsStatus": 401,
+  "browserVersion": "159.0.8154.6",
+  "screenshot": {
+    "path": "docs/evidence/closure-hosted-browser-20270101.png",
+    "sha256": "b2f8e44aad45bc8af73da316e9989d27e0895f0d61f5869e4e49da915507073a"
+  }
+}

@@ -1,3 +1,15 @@
+## Parallel acceptance closure — 2027-01-01
+
+The local source-bound campaign passed its seven checks. Cursor status now
+requires a fresh challenge, resource comparison requires all ten approved
+values, and guarded affinity and Book/Brick verification tools are available.
+The hosted browser check passed read-only. Hosted writes, target measurements,
+authority approvals, Paper activation and production release remain gated.
+
+See [parallel execution ledger](closure/PARALLEL_CLOSURE_GATE_LEDGER_20270101.json)
+and [owner review](closure/PARALLEL_OWNER_REVIEW_20270101.md) for evidence,
+dependencies and next operations. Production remains NO_GO.
+
 # MAKERVERSE Project Status
 
 ## Completion follow-up — 2027-01-01
