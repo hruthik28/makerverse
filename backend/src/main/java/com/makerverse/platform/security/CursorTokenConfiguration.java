@@ -16,6 +16,14 @@ import java.util.UUID;
 @Configuration(proxyBeanMethods = false)
 @ConditionalOnProperty(prefix = "makerverse.security.cursor", name = "enabled", havingValue = "true")
 public class CursorTokenConfiguration {
+    @Bean
+    @ConditionalOnProperty(prefix = "makerverse.security.cursor", name = "status-authority-url")
+    CursorKeyStatusAuthority cursorKeyStatusAuthority(Environment environment) {
+        return new HttpsCursorKeyStatusAuthority(
+                required(environment, "makerverse.security.cursor.status-authority-url"),
+                required(environment, "makerverse.security.cursor.status-authority-token"));
+    }
+
     @Bean(destroyMethod = "close")
     ConfiguredCursorKeyProvider cursorKeyProvider(Environment environment, DatabaseCursorTrustedClock clock) {
         return ConfiguredCursorKeyProvider.load(

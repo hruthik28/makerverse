@@ -35,6 +35,8 @@
 !src/main/java/com/makerverse/platform/security/SameOriginPolicy.java
 !src/main/java/com/makerverse/platform/security/SecurityConfiguration.java
 !src/main/java/com/makerverse/platform/security/AcceptanceConnectionEvidence.java
+!src/main/java/com/makerverse/platform/security/HttpsCursorKeyStatusAuthority.java
+!src/test/java/com/makerverse/platform/security/HttpsCursorKeyStatusAuthorityTest.java
 !src/test/java/com/makerverse/platform/security/AcceptanceConnectionEvidenceTest.java
 !src/main/java/com/makerverse/identity/MailjetSenderEvidence.java
 !src/test/java/com/makerverse/identity/MailjetSenderEvidenceTest.java
