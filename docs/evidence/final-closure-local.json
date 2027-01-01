@@ -1,10 +1,32 @@
 {
   "implementationCommit": "bd5d8d40320dbd229172fa3c6a2addede53858b1",
-  "liveApplicationCommit": "af3b2ba83f65c14878d549273f61ab6ee2038376",
-  "liveDeployment": "dep-dcr8m6h42hec73d2aq70",
-  "hostedReadOnly": { "renderStatus": "live", "browserRoot": 502, "browserReadiness": 502, "migration": 21, "clock": "FENCED", "runtimeSessionsObserved": 0, "mailjetSender": "ACTIVE from existing deployment startup log" },
-  "local": { "mavenTests": 322, "mavenSkipped": 88, "mavenFailures": 0, "frontendUnitPassed": 24, "frontendBuild": "PASS", "ciTests": 190, "ciSkipped": 4, "ciFailures": 0, "guardedSqlDisposable": "PASS: wrong database rejected, initial transition accepted, repeat rejected" },
-  "fullPostgresAndPlaywright": "BLOCKED: Docker readiness failed; no Compose resources created in failed attempts",
+  "liveApplicationCommit": "6bf664161a5c074a651b6425c1d0f91013266c03",
+  "liveDeployment": "dep-dcrkc9142hec73ape4q0",
+  "hostedReadOnly": {
+    "renderStatus": "live",
+    "browserRoot": 200,
+    "browserReadiness": 200,
+    "migration": 21,
+    "clock": "FENCED",
+    "runtimeSessionsObserved": 0,
+    "mailjetSender": "ACTIVE from existing deployment startup log",
+    "anonymousSession": 401,
+    "anonymousProjects": 401
+  },
+  "local": {
+    "mavenTests": 322,
+    "mavenSkipped": 0,
+    "mavenFailures": 0,
+    "frontendUnitPassed": 24,
+    "frontendBuild": "PASS",
+    "ciTests": 190,
+    "ciSkipped": 4,
+    "ciFailures": 0,
+    "guardedSqlDisposable": "PASS: wrong database rejected, initial transition accepted, repeat rejected",
+    "postgresRegression": "PASS",
+    "playwrightPassed": 41
+  },
+  "fullPostgresAndPlaywright": "PASS after starting local Docker Desktop",
   "hostedMutations": false,
   "paperActivation": false,
   "production": "NO_GO"
