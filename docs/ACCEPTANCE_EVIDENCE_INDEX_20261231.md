@@ -76,3 +76,7 @@ The disposable PostgreSQL backend suite passed 312/312, frontend unit tests 24/2
 ## Hosted closure follow-up — 2027-01-01
 
 [Observation](evidence/hosted-closure-20270101.json) and [SHA-256](evidence/hosted-closure-20270101.sha256) record deployment dep-dcrq0n8m7kps73a8gsag. The dashboard SSL switch is off. The application logged a verified client TLS peer and PostgreSQL-facing TLS false. The zero-session statistics snapshot cannot establish runtime TLS. The new write guard requires both legs and matching role, primary and clock before startup. No hosted writes or approvals were performed.
+
+## Redacted topology observation — 2027-01-01
+
+[Live topology](evidence/hosted-topology-20270101.json) and [hash](evidence/hosted-topology-20270101.sha256) identify a shared session-pooler endpoint. The configured port does not prove session affinity. The client TLS peer was present and verify-full configured, while PostgreSQL-facing TLS was false. [Supabase explains this behavior](https://supabase.com/kb/troubleshooting/pg_stat_ssl-shows-ssl-false-when-connecting-via-the-connection-pooler-59edc3). SSL enforcement remains off and requires custodian authorization.

@@ -1,0 +1,29 @@
+{
+  "observedUtc": "2027-01-01T12:56:30Z",
+  "applicationCommit": "3f823169efa8e8bb464ccc5fc9f6975c5e7436df",
+  "deployment": "dep-dcrq3e0m7kps73a8qc5g",
+  "service": "srv-dcnrkh0ae00c73fk19hg",
+  "status": "live",
+  "connectionLog": {
+    "observedUtc": "2027-01-01T12:55:11.927007143Z",
+    "configuredEndpoint": "SUPABASE_SHARED_SESSION",
+    "verifyFullConfigured": true,
+    "clientTls": "PEER_CERT_PRESENT",
+    "postgresFacingTls": false,
+    "roleMatches": true,
+    "primary": true,
+    "sessionAffinityProven": false
+  },
+  "database": {
+    "project": "hdvnatsdjsfchpffsyul",
+    "dashboardEnforceSsl": false,
+    "migration": 21,
+    "clock": "FENCED",
+    "authorityUnset": true
+  },
+  "browser": {"landing": "PASS", "readiness": 200, "anonymousProjects": 401},
+  "localTests": {"passed": 9, "failed": 0, "scope": "focused connection and write guard tests"},
+  "hostedWrites": false,
+  "paperActivated": false,
+  "production": "NO_GO"
+}

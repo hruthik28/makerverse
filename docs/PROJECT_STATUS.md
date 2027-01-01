@@ -799,3 +799,5 @@ The tested signed-in dashboard routes to real studios instead of creating tempor
 ## Hosted closure follow-up — 2027-01-01
 
 Acceptance writes now require both observed TLS legs at guard startup. [Live observation](evidence/hosted-closure-20270101.json) records the deployed candidate and remaining authority dependencies. Paper remains disabled and production NO_GO.
+
+The [redacted topology observation](evidence/hosted-topology-20270101.json) confirms the configured shared session endpoint on deployment dep-dcrq3e0m7kps73a8qc5g. Session affinity and PostgreSQL-facing TLS still require custodian verification.
