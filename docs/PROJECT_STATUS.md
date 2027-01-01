@@ -1,5 +1,16 @@
 # MAKERVERSE Project Status
 
+## Acceptance closure follow-up — 2027-01-01
+
+Local guarded provisioning, cursor status transitions, ingress parsing,
+resource cancellation and Mailjet response handling were checked. See the
+[execution pack](closure/ACCEPTANCE_EXECUTION_PACK_20270101.md) and
+[verification record](evidence/acceptance-closure-20270101.json).
+The existing Render deployment recovered from a loading response during
+anonymous browser checks. Hosted mutation, sender receipt, target evidence
+and custodian approvals remain unverified. Paper stays disabled and production
+remains NO_GO.
+
 ## Acceptance integration follow-up — 2027-01-01
 
 Book/Brick route wiring is prepared behind a separate acceptance authorization profile. The guarded Brick client retains mutation identity and deadline for outcome checks. See the [deployment observation](evidence/acceptance-deployment-20270101.json) and [authority handoff](closure/NEXT_ACCEPTANCE_AUTHORITY_HANDOFF.md). Hosted writes, Paper activation and production release remain blocked.

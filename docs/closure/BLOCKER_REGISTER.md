@@ -1,5 +1,14 @@
 # V1 blocker register — 2026-12-19
 
+## Local closure follow-up — 2027-01-01
+
+The [execution pack](ACCEPTANCE_EXECUTION_PACK_20270101.md) and
+[verification record](../evidence/acceptance-closure-20270101.json) cover
+new isolated checks. No hosted authorization or target evidence was added.
+SSL enforcement, clock provisioning, scoped Book/Brick writes and Mailjet
+receipt remain pending. OR-05 and OR-08 remain open. OD-PAPER-05 remains
+unsatisfied and the seventh historical snapshot remains unresolved.
+
 ## Acceptance integration follow-up — 2027-01-01
 
 The [new handoff](NEXT_ACCEPTANCE_AUTHORITY_HANDOFF.md) covers the remaining external decisions. Local Book/Brick route integration is prepared with an opt-in profile and clock checks. The profile has not been enabled. OR-05 and OR-08 remain open and OD-PAPER-05 remains unsatisfied. See [deployment evidence](../evidence/acceptance-deployment-20270101.json) for the deployed identity and limits of verification.

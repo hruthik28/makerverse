@@ -1,0 +1,27 @@
+{
+  "observedAtUtc": "2027-01-01T08:29:42Z",
+  "baselineApplication": "292fe156e5e92eb56ad368717c7925498f561e1f",
+  "baselineEvidence": "acd3c051b961a2f139ae8bd05efa74e272bd6528",
+  "renderService": "srv-dcnrkh0ae00c73fk19hg",
+  "renderDeployment": "dep-dcrlrj942hec73aui0r0",
+  "renderReportedStatus": "live",
+  "browser": {
+    "method": "Playwright anonymous navigation",
+    "initialRootStatus": 502,
+    "initialReadinessStatus": 503,
+    "recoveredRootTitle": "Your projects | MAKERVERSE",
+    "recoveredReadiness": "ready",
+    "protectedProjectsStatus": 401
+  },
+  "localTests": {
+    "targetedMaven": { "tests": 32, "failures": 0, "errors": 0, "skipped": 0 },
+    "controlledMailObserverNode": { "tests": 1, "failures": 0 },
+    "networkDisabledPostgres": "PASS: read-only preflight, wrong database, invalid identity, single-use provisioning, advancement and epoch fencing"
+  },
+  "hostedMutations": false,
+  "messagesSent": false,
+  "deploymentChanged": false,
+  "paperRuntime": "disabled",
+  "production": "NO_GO",
+  "remaining": ["SSL custodian authorization", "clock authority and custodian provisioning", "scoped hosted Book/Brick authorization and verification", "controlled Mailjet receipt", "OR-05 custody", "OR-08 target evidence", "OD-PAPER-05 disposition and seventh historical snapshot"]
+}

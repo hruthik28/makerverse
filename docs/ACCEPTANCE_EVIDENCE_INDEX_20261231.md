@@ -1,5 +1,14 @@
 # Acceptance evidence index — 2026-12-31
 
+## Local closure follow-up — 2027-01-01
+
+The [execution pack](closure/ACCEPTANCE_EXECUTION_PACK_20270101.md) contains
+the guarded database procedures and controlled email observation steps. The
+[verification record](evidence/acceptance-closure-20270101.json) distinguishes
+local tests from anonymous browser observations of the unchanged deployment.
+The [hash manifest](evidence/acceptance-closure-20270101.sha256) covers this
+record and execution pack. Hosted writes and external approvals remain pending.
+
 ## Acceptance integration follow-up — 2027-01-01
 
 The follow-up adds separately authorized Book/Brick route registration and a guarded Brick client. The profile remains off in the hosted environment. The [authority handoff](closure/NEXT_ACCEPTANCE_AUTHORITY_HANDOFF.md) records the decisions and stop conditions. The [deployment observation](evidence/acceptance-deployment-20270101.json) distinguishes deployed code from authorized runtime behavior. Historical observations below retain their original scope.
