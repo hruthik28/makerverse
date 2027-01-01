@@ -6,6 +6,8 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
+import java.security.SecureRandom;
+import java.util.Base64;
 import java.util.concurrent.Semaphore;
 
 /** Read-only adapter to a separately operated key-status authority. No status is cached. */
@@ -14,6 +16,7 @@ final class HttpsCursorKeyStatusAuthority implements CursorKeyStatusAuthority {
     private final String credential;
     private final HttpClient client;
     private final Semaphore requests = new Semaphore(16);
+    private final SecureRandom random = new SecureRandom();
 
     HttpsCursorKeyStatusAuthority(String endpoint, String credential) {
         this(endpoint, credential, HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(2))
@@ -38,15 +41,20 @@ final class HttpsCursorKeyStatusAuthority implements CursorKeyStatusAuthority {
         if (keyId == null || !keyId.matches("[A-Za-z0-9_-]{1,64}") || !requests.tryAcquire())
             throw unavailable();
         try {
+            byte[] challengeBytes = new byte[32];
+            random.nextBytes(challengeBytes);
+            String challenge = Base64.getUrlEncoder().withoutPadding().encodeToString(challengeBytes);
             var request = HttpRequest.newBuilder(endpoint).timeout(Duration.ofSeconds(3))
                     .header("Authorization", "Bearer " + credential)
                     .header("Cache-Control", "no-cache, no-store")
-                    .header("X-Makerverse-Key-Id", keyId).GET().build();
+                    .header("X-Makerverse-Key-Id", keyId)
+                    .header("X-Makerverse-Status-Challenge", challenge).GET().build();
             var response = client.send(request, HttpResponse.BodyHandlers.ofInputStream());
             try (var body = response.body()) {
                 var headers = response.headers();
                 if (response.statusCode() != 200
                         || !headers.allValues("X-Makerverse-Key-Id").equals(java.util.List.of(keyId))
+                        || !headers.allValues("X-Makerverse-Status-Challenge").equals(java.util.List.of(challenge))
                         || headers.allValues("Cache-Control").stream().noneMatch(value ->
                             java.util.Arrays.stream(value.split(",")).anyMatch(v -> v.trim().equalsIgnoreCase("no-store"))))
                     throw unavailable();

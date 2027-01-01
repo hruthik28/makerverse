@@ -191,7 +191,10 @@ def main():
     stage('operations', [[PY, '-B', 'ops/readiness/operations.py', '--run-record', str(package / 'regression-run.json'),
                           '--log', str(package / 'regression.log')]], validate=check_ops)
     stage('validators', [[PY, '-B', '-m', 'unittest', 'discover', '-s', 'ops/readiness', '-p', 'test_*.py'],
-                         [PY, '-B', 'ops/verification/run-current-closure-checks.py']])
+                         [PY, '-B', 'ops/verification/run-current-closure-checks.py'],
+                           ['node', '--test', 'ops/hosted-studios/guard.test.mjs'],
+                           ['node', '--check', 'ops/hosted-studios/run.mjs'],
+                           [PY, '-B', 'ops/acceptance/test_session_affinity_disposable.py']])
     evidence = package / 'local-evidence.json'
     shutil.copyfile(ROOT / 'ops/readiness/requirements.json', package / 'requirements.json')
     preflight_commands = [
