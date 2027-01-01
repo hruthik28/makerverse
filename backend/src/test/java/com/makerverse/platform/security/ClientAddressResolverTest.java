@@ -58,7 +58,7 @@ class ClientAddressResolverTest {
         assertThrows(ClientAddressResolver.InvalidForwardedClientAddress.class, () -> resolver.resolve(missing));
 
         for (String malformed : new String[]{"not-an-ip", "198.51.100.1, 198.51.100.2", " 198.51.100.1", "198.51.100.999",
-                "198.51.100.\u0661"}) {
+                "198.51.100.\u0661", ":".repeat(4096)}) {
             MockHttpServletRequest request = request("10.0.0.2");
             request.addHeader(ClientAddressResolver.CLIENT_ADDRESS_HEADER, malformed);
             assertThrows(ClientAddressResolver.InvalidForwardedClientAddress.class, () -> resolver.resolve(request));

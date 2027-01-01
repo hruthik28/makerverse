@@ -85,7 +85,7 @@ public final class ClientAddressResolver {
     }
 
     private static byte[] parseAddress(String value) {
-        if (value == null || value.isEmpty() || !value.equals(value.trim()) || value.indexOf('%') >= 0) {
+        if (value == null || value.isEmpty() || value.length() > 45 || !value.equals(value.trim()) || value.indexOf('%') >= 0) {
             throw new IllegalArgumentException("Invalid IP address");
         }
         if (value.indexOf(':') < 0) {

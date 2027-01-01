@@ -31,14 +31,15 @@ public final class AcceptanceStudioWriteGuard {
     public void verify() {
         if (!environment.matchesProfiles("production & acceptance")
                 || environment.matchesProfiles("makerverse-disposable-e2e")
-                || !approval.matches("[A-Za-z0-9][A-Za-z0-9._:/-]{7,159}")) {
+                || approval == null || !approval.matches("[A-Za-z0-9][A-Za-z0-9._:/-]{7,159}")) {
             throw new IllegalStateException("Acceptance studio write authorization is incomplete.");
         }
         final UUID expectedLineage, expectedEpoch;
         try {
-            expectedLineage = UUID.fromString(lineage);
-            expectedEpoch = UUID.fromString(epoch);
-        } catch (IllegalArgumentException invalid) {
+            expectedLineage = canonicalId(lineage);
+            expectedEpoch = canonicalId(epoch);
+            if (expectedLineage.equals(expectedEpoch)) throw new IllegalArgumentException();
+        } catch (IllegalArgumentException | NullPointerException invalid) {
             throw new IllegalStateException("Acceptance studio clock identity is invalid.");
         }
         Boolean active = jdbc.queryForObject("""
@@ -48,5 +49,12 @@ public final class AcceptanceStudioWriteGuard {
                 """, Boolean.class, expectedLineage, expectedEpoch);
         if (!Boolean.TRUE.equals(active))
             throw new IllegalStateException("Acceptance studio clock authority is not active.");
+    }
+
+    private static UUID canonicalId(String value) {
+        UUID id = UUID.fromString(value);
+        if (!id.toString().equalsIgnoreCase(value) || id.equals(new UUID(0, 0)))
+            throw new IllegalArgumentException();
+        return id;
     }
 }

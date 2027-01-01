@@ -22,6 +22,12 @@ class AcceptanceStudioWriteGuardTest {
                 "", lineage, epoch).verify());
         assertThrows(IllegalStateException.class, () -> new AcceptanceStudioWriteGuard(env, jdbc,
                 "approval-123", "invalid", epoch).verify());
+        assertThrows(IllegalStateException.class, () -> new AcceptanceStudioWriteGuard(env, jdbc,
+                "approval-123", lineage, lineage).verify());
+        assertThrows(IllegalStateException.class, () -> new AcceptanceStudioWriteGuard(env, jdbc,
+                "approval-123", "00000000-0000-0000-0000-000000000000", epoch).verify());
+        assertThrows(IllegalStateException.class, () -> new AcceptanceStudioWriteGuard(env, jdbc,
+                "approval-123", "1-1-1-1-1", epoch).verify());
         verifyNoInteractions(jdbc);
     }
 

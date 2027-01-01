@@ -50,3 +50,5 @@ frontend/evidence-runs/** -text
 docs/go-current-evidence/** -text
 docs/external-acceptance-register.json text eol=lf
 ops/external-acceptance/*.json text eol=lf
+docs/closure/ACCEPTANCE_EXECUTION_PACK_20270101.md -text
+ops/acceptance/*.sql text eol=lf

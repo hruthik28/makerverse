@@ -35,6 +35,8 @@ final class ExportWorkerPool {
     }
 
     <T> T execute(Callable<T> task, Duration deadline) {
+        if (deadline == null || deadline.isNegative() || deadline.isZero() || deadline.compareTo(Duration.ofSeconds(30)) > 0)
+            throw new IllegalArgumentException("Export deadline must be positive and at most 30 seconds");
         Job<T> job;
         synchronized (this) {
             if (closed) throw unavailable("Export workers closed");

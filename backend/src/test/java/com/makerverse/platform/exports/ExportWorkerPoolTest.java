@@ -11,6 +11,35 @@ import static org.junit.jupiter.api.Assertions.*;
 class ExportWorkerPoolTest {
     private final ExportMemoryBudget.Sample healthy = new ExportMemoryBudget.Sample(10, 100);
 
+    @Test void rejectsUnboundedDeadlinesBeforeAdmission() {
+        var pool = new ExportWorkerPool(() -> Optional.of(healthy));
+        try {
+            for (var deadline : new Duration[]{null, Duration.ZERO, Duration.ofSeconds(-1), Duration.ofSeconds(31)})
+                assertThrows(IllegalArgumentException.class, () -> pool.execute(() -> 1, deadline));
+            assertEquals(0, pool.activeWorkers());
+        } finally { pool.close(Duration.ofSeconds(2)); }
+    }
+
+    @Test void pressureCancelsActiveWorkAndCapacityRecovers() throws Exception {
+        var memory = new java.util.concurrent.atomic.AtomicReference<>(Optional.of(healthy));
+        var pool = new ExportWorkerPool(memory::get);
+        var entered = new CountDownLatch(1);
+        try (var caller = Executors.newSingleThreadExecutor()) {
+            try {
+                var result = caller.submit(() -> assertThrows(ResponseStatusException.class, () -> pool.execute(() -> {
+                    entered.countDown(); Thread.sleep(10_000); return 1;
+                }, Duration.ofSeconds(5))));
+                assertTrue(entered.await(2, TimeUnit.SECONDS));
+                memory.set(Optional.empty());
+                result.get(3, TimeUnit.SECONDS);
+                for (int i = 0; i < 100 && pool.activeWorkers() != 0; i++) Thread.sleep(10);
+                assertEquals(0, pool.activeWorkers());
+                memory.set(Optional.of(healthy));
+                assertEquals(2, pool.execute(() -> 2, Duration.ofSeconds(1)));
+            } finally { pool.close(Duration.ofSeconds(2)); }
+        }
+    }
+
     @Test void rejectsUnavailableOrPressuredMemory() {
         for (var sample : java.util.List.of(Optional.<ExportMemoryBudget.Sample>empty(),
                 Optional.of(new ExportMemoryBudget.Sample(70, 100)))) {
