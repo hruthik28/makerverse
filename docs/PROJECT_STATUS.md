@@ -791,3 +791,7 @@ Frontend build and two focused Playwright visual interaction tests passed. See [
 The [acceptance evidence index](ACCEPTANCE_EVIDENCE_INDEX_20261231.md) records 312/312 disposable PostgreSQL backend tests, 24/24 frontend unit tests, 41/41 Playwright tests, successful application and frontend builds, and CI tooling results. Shared template review and bounded revision-conflict review are implemented locally. Hosted acceptance and target gate evidence remain open. Paper runtime remains inactive and production remains NO_GO.
 
 Render deployed `6d49e2246ba3211c108aa4644b44f4468424ae39` as `dep-dcr5a4mgekts738s93l0`. Anonymous browser health, readiness, guest navigation and protected-route checks passed. Hosted authenticated persistence and email journeys remain unverified. The [hosted record](evidence/hosted-acceptance-20261231.json) documents the fenced clock and remaining profile restrictions.
+
+## Dashboard acceptance follow-up — 2027-01-01
+
+The tested signed-in dashboard routes to real studios instead of creating temporary preview projects. Render deployment dep-dcrp59h42hec73b9j9bg serves commit 2e32ba9ca62f380387670b4139e853661ba33472. Anonymous readiness returned 200 and protected projects returned 401. Hosted writes remain blocked. See [verification](evidence/acceptance-deployment-followup-20270101.json).

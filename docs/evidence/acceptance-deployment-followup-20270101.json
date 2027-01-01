@@ -1,0 +1,28 @@
+{
+  "observedUtc": "2027-01-01T11:51:32Z",
+  "service": "srv-dcnrkh0ae00c73fk19hg",
+  "deployment": "dep-dcrp59h42hec73b9j9bg",
+  "applicationCommit": "2e32ba9ca62f380387670b4139e853661ba33472",
+  "deploymentStatus": "live",
+  "url": "https://makerverse-acceptance-tls.onrender.com/",
+  "anonymousBrowser": {
+    "pageTitle": "Your projects | MAKERVERSE",
+    "readinessStatus": 200,
+    "protectedProjectsStatus": 401,
+    "screenshot": "acceptance-dashboard-live-20270101.png",
+    "screenshotSha256": "e22b50697d51e0c1dcf9beaaaf8d522e6822e4d0613a8306cd52b55072bb60a1",
+    "authenticatedHostedWritesTested": false
+  },
+  "localVerification": {
+    "bookPostgresHttpIntegration": "PASS",
+    "disposableBackupAndRestore": "PASS",
+    "bookPlaywrightPassed": 2,
+    "bookPlaywrightFailed": 0,
+    "frontendBuild": "PASS"
+  },
+  "paperProvenance": "Recovered matching source bytes; original execution custody and registry reconciliation remain unresolved",
+  "hostedWritesAuthorized": false,
+  "emailSent": false,
+  "paperActivated": false,
+  "production": "NO_GO"
+}

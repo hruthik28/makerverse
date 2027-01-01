@@ -68,3 +68,7 @@ The disposable PostgreSQL backend suite passed 312/312, frontend unit tests 24/2
 - OD-PAPER-05 remains unsatisfied. Paper stays read-only in the acceptance UI.
 - Shared assistance and conflict review have local client implementations. Shared deletion, cross-studio recovery contracts and hosted acceptance remain unverified.
 - Book and Brick persistence controllers remain restricted to the disposable profile. The acceptance database clock has no provisioned lineage or epoch. Hosted writes and restore cannot be verified until the applicable scope and clock authority are approved and provisioned. The default hosted dashboard still labels its sample projects as prototype content.
+
+## Dashboard deployment follow-up — 2027-01-01
+
+[Live observation](evidence/acceptance-deployment-followup-20270101.json), [dashboard screenshot](evidence/acceptance-dashboard-live-20270101.png) and [SHA-256 manifest](evidence/acceptance-deployment-followup-20270101.sha256) bind the anonymous browser check to the deployed acceptance commit. Focused Book browser tests passed locally. Hosted authenticated persistence and target approvals remain pending.
