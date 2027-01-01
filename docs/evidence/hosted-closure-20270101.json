@@ -1,0 +1,42 @@
+{
+  "observedUtc": "2027-01-01T12:50:56Z",
+  "applicationCommit": "ef1339c1bad44b1293b2357655eea697061e93a3",
+  "renderService": "srv-dcnrkh0ae00c73fk19hg",
+  "deployment": "dep-dcrq0n8m7kps73a8gsag",
+  "status": "live",
+  "supabaseProject": "hdvnatsdjsfchpffsyul",
+  "database": {
+    "migration": 21,
+    "failedMigrations": 0,
+    "primary": true,
+    "clock": "FENCED",
+    "authorityUnset": true,
+    "dashboardEnforceSsl": false,
+    "observerTls": true,
+    "visibleRuntimeSessionsAtObservation": 0,
+    "runtimeSessionCountsConclusive": false
+  },
+  "renderConnectionLog": {
+    "verifyFullConfigured": true,
+    "roleMatches": true,
+    "clientTls": "PEER_CERT_PRESENT",
+    "postgresFacingTls": false,
+    "primary": true,
+    "scope": "service startup log; not independently bound to every pooled connection"
+  },
+  "profilesObserved": ["production", "acceptance"],
+  "browser": {
+    "landing": "PASS",
+    "readiness": 200,
+    "anonymousProjects": 401,
+    "bookAndBrickRequireSignIn": true,
+    "paperReadOnly": true
+  },
+  "localTests": {
+    "acceptanceConnectionAndWriteGuard": {"passed": 8, "failed": 0}
+  },
+  "mailjet": "Sender plan and receipt not reverified; provider dashboard requires sign-in",
+  "hostedWrites": false,
+  "paperActivated": false,
+  "production": "NO_GO"
+}

@@ -72,3 +72,7 @@ The disposable PostgreSQL backend suite passed 312/312, frontend unit tests 24/2
 ## Dashboard deployment follow-up — 2027-01-01
 
 [Live observation](evidence/acceptance-deployment-followup-20270101.json), [dashboard screenshot](evidence/acceptance-dashboard-live-20270101.png) and [SHA-256 manifest](evidence/acceptance-deployment-followup-20270101.sha256) bind the anonymous browser check to the deployed acceptance commit. Focused Book browser tests passed locally. Hosted authenticated persistence and target approvals remain pending.
+
+## Hosted closure follow-up — 2027-01-01
+
+[Observation](evidence/hosted-closure-20270101.json) and [SHA-256](evidence/hosted-closure-20270101.sha256) record deployment dep-dcrq0n8m7kps73a8gsag. The dashboard SSL switch is off. The application logged a verified client TLS peer and PostgreSQL-facing TLS false. The zero-session statistics snapshot cannot establish runtime TLS. The new write guard requires both legs and matching role, primary and clock before startup. No hosted writes or approvals were performed.

@@ -795,3 +795,7 @@ Render deployed `6d49e2246ba3211c108aa4644b44f4468424ae39` as `dep-dcr5a4mgekts7
 ## Dashboard acceptance follow-up — 2027-01-01
 
 The tested signed-in dashboard routes to real studios instead of creating temporary preview projects. Render deployment dep-dcrp59h42hec73b9j9bg serves commit 2e32ba9ca62f380387670b4139e853661ba33472. Anonymous readiness returned 200 and protected projects returned 401. Hosted writes remain blocked. See [verification](evidence/acceptance-deployment-followup-20270101.json).
+
+## Hosted closure follow-up — 2027-01-01
+
+Acceptance writes now require both observed TLS legs at guard startup. [Live observation](evidence/hosted-closure-20270101.json) records the deployed candidate and remaining authority dependencies. Paper remains disabled and production NO_GO.
