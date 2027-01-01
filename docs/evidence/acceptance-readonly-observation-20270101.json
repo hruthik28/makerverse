@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "observedAtUtc": "2027-01-01T15:01:08Z",
+  "scope": "read-only acceptance observation",
+  "render": {
+    "serviceId": "srv-dcnrkh0ae00c73fk19hg",
+    "serviceType": "web_service",
+    "deploymentId": "dep-dcrra92vcj2c7388vck0",
+    "sourceCommit": "1c36ee312cca2b634372800cfba7688305a06235",
+    "url": "https://makerverse-acceptance-tls.onrender.com/"
+  },
+  "browser": {
+    "initialNavigationStatus": 503,
+    "retryPageTitle": "Your projects | MAKERVERSE",
+    "healthStatus": 200,
+    "protectedProjectsStatus": 401,
+    "unauthenticatedReadyPathStatus": 401
+  },
+  "supabase": {
+    "projectId": "hdvnatsdjsfchpffsyul",
+    "primary": true,
+    "migration": 21,
+    "failedMigrations": 0,
+    "clockState": "FENCED",
+    "runtimeClockRead": true,
+    "runtimeClockUpdate": false,
+    "observerTls": true,
+    "runtimeSessions": 0,
+    "runtimeTlsSessions": 0
+  },
+  "limits": [
+    "Zero visible runtime sessions cannot establish TLS on the pooler-to-PostgreSQL leg.",
+    "Observer TLS does not establish runtime TLS or session affinity.",
+    "No hosted writes, email sends, SSL changes, clock provisioning or deployment were performed."
+  ]
+}

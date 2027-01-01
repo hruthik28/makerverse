@@ -1,0 +1,454 @@
+{
+  "schemaVersion": 1,
+  "sourceIdentity": "source-set-sha256:47086f6bdab406c5f24288ca430543f7ba9f6e663303b4aac6ab4777cd33f5b2",
+  "registrySha256": "efe5febdf16b933a5e3a9c89a9b5329dac02433d692155e557ed889dda957d99",
+  "baselineEvidence": "6af90a1ca35740eb5f5aa9d5a95b8aa779b781a9",
+  "attestationSchema": "ops/readiness/attestation.schema.json",
+  "notice": "Requests do not authorize execution. Signed attestations require independent scoped trust policy. Supplemental acceptance operations do not replace release gates.",
+  "responseTemplate": {
+    "id": null,
+    "gate": null,
+    "kind": null,
+    "status": null,
+    "sourceIdentity": "source-set-sha256:47086f6bdab406c5f24288ca430543f7ba9f6e663303b4aac6ab4777cd33f5b2",
+    "registrySha256": "efe5febdf16b933a5e3a9c89a9b5329dac02433d692155e557ed889dda957d99",
+    "verifiedAt": null,
+    "expiresAt": null,
+    "authorityReference": null,
+    "authorityIdentity": null,
+    "decision": null,
+    "authorizedAction": null,
+    "environmentId": null,
+    "environmentKind": null,
+    "authorizationReference": null,
+    "evidence": [],
+    "keyId": null,
+    "signature": null
+  },
+  "requests": [
+    {
+      "gate": "visual-owner",
+      "kind": "owner",
+      "authority": "Product owner",
+      "scope": {
+        "renderService": "srv-dcnrkh0ae00c73fk19hg",
+        "supabaseProject": "hdvnatsdjsfchpffsyul",
+        "environment": "acceptance-only",
+        "sourceIdentity": "source-set-sha256:47086f6bdab406c5f24288ca430543f7ba9f6e663303b4aac6ab4777cd33f5b2"
+      },
+      "request": "Please review implemented WP11 states against MVR-VIS-02, including missing and historical captures.",
+      "requiredEvidence": "Build-bound screen/viewport review, findings and signed disposition.",
+      "stopConditions": "Stop on missing states or unresolved critical accessibility findings.",
+      "rollback": "Return rejected states for correction; preserve previous captures.",
+      "prerequisites": "Current visual index and browser captures",
+      "responseStatus": "NO_RESPONSE_RECORDED",
+      "response": null
+    },
+    {
+      "gate": "od07-owner",
+      "kind": "owner",
+      "authority": "Product owner",
+      "scope": {
+        "renderService": "srv-dcnrkh0ae00c73fk19hg",
+        "supabaseProject": "hdvnatsdjsfchpffsyul",
+        "environment": "acceptance-only",
+        "sourceIdentity": "source-set-sha256:47086f6bdab406c5f24288ca430543f7ba9f6e663303b4aac6ab4777cd33f5b2"
+      },
+      "request": "Please review the candidate-bound target capacity comparison against the ten already approved OD-07 values and record the WP12 disposition.",
+      "requiredEvidence": "Signed candidate/environment-bound capacity disposition; link existing OD07_OWNER_APPROVAL_20261229.md.",
+      "stopConditions": "Stop if any approved workflow exceeds a bound or target evidence is absent.",
+      "rollback": "Retain approved values and revise candidates through a new owner decision.",
+      "prerequisites": "Authorized representative target measurements",
+      "responseStatus": "NO_RESPONSE_RECORDED",
+      "response": null
+    },
+    {
+      "gate": "resource-target",
+      "kind": "target",
+      "authority": "Deployment and environment operator",
+      "scope": {
+        "renderService": "srv-dcnrkh0ae00c73fk19hg",
+        "supabaseProject": "hdvnatsdjsfchpffsyul",
+        "environment": "acceptance-only",
+        "sourceIdentity": "source-set-sha256:47086f6bdab406c5f24288ca430543f7ba9f6e663303b4aac6ab4777cd33f5b2",
+        "targetRequirement": "separately authorized isolated representative environment"
+      },
+      "request": "Please measure Paper, Book and Brick representative workloads, deadlines, concurrency and recovery on an isolated target.",
+      "requiredEvidence": "Running source/image identity, CPU, cgroup memory and RSS, per-run output correctness, cancellation and two-worker recovery.",
+      "stopConditions": "Stop on identity drift, capacity pressure or failed cancellation.",
+      "rollback": "Cancel load and confirm worker and temporary-resource recovery.",
+      "prerequisites": "Approved isolated target and bounded workload window; Paper activation remains disabled",
+      "responseStatus": "NO_RESPONSE_RECORDED",
+      "response": null
+    },
+    {
+      "gate": "resource-policy-comparison",
+      "kind": "resource-policy",
+      "authority": "Product owner and environment operator",
+      "scope": {
+        "renderService": "srv-dcnrkh0ae00c73fk19hg",
+        "supabaseProject": "hdvnatsdjsfchpffsyul",
+        "environment": "acceptance-only",
+        "sourceIdentity": "source-set-sha256:47086f6bdab406c5f24288ca430543f7ba9f6e663303b4aac6ab4777cd33f5b2",
+        "targetRequirement": "separately authorized isolated representative environment"
+      },
+      "request": "Please compare target observations against approved OD-07 numerical policy.",
+      "requiredEvidence": "Signed policy comparison with workload and accounting references.",
+      "stopConditions": "Stop if target measurements are incomplete or exceed approved bounds.",
+      "rollback": "Keep release blocked and return the limit decision to the owner.",
+      "prerequisites": "resource-target and od07-owner",
+      "responseStatus": "NO_RESPONSE_RECORDED",
+      "response": null
+    },
+    {
+      "gate": "clock-provisioning-authorization",
+      "kind": "acceptance-operation",
+      "authority": "Database custodian",
+      "scope": {
+        "renderService": "srv-dcnrkh0ae00c73fk19hg",
+        "supabaseProject": "hdvnatsdjsfchpffsyul",
+        "environment": "acceptance-only",
+        "sourceIdentity": "source-set-sha256:47086f6bdab406c5f24288ca430543f7ba9f6e663303b4aac6ab4777cd33f5b2"
+      },
+      "request": "Please separately authorize one guarded clock initialization after the clock authority approves lineage and epoch and the database preflight passes.",
+      "requiredEvidence": "Protected recovery reference, stable session affinity, primary, skew at most 100 ms, exclusive lock and durable initialized row.",
+      "stopConditions": "Stop on ambiguous commit, failed affinity, skew or identity mismatch; reconcile the durable row without automatic retry.",
+      "rollback": "Keep writes fenced. Never restore an older watermark as live authority.",
+      "prerequisites": "Approved clock authority identity, separate custodian execution window and verified TLS",
+      "responseStatus": "NO_RESPONSE_RECORDED",
+      "response": null
+    },
+    {
+      "gate": "cursor-target",
+      "kind": "target",
+      "authority": "Key custodian",
+      "scope": {
+        "renderService": "srv-dcnrkh0ae00c73fk19hg",
+        "supabaseProject": "hdvnatsdjsfchpffsyul",
+        "environment": "acceptance-only",
+        "sourceIdentity": "source-set-sha256:47086f6bdab406c5f24288ca430543f7ba9f6e663303b4aac6ab4777cd33f5b2"
+      },
+      "request": "Please provide authenticated deployment-managed cursor status authority and verify key lifecycle.",
+      "requiredEvidence": "Custody and scoped endpoint identity, ACTIVE/DECRYPT_ONLY/REVOKED/unavailable, nonce uniqueness, clock binding and revocation latency.",
+      "stopConditions": "Stop on stale status, untrusted endpoint or missing custody.",
+      "rollback": "Disable listing and preserve audit evidence; use custodian recovery policy.",
+      "prerequisites": "Approved key authority and trusted clock",
+      "responseStatus": "NO_RESPONSE_RECORDED",
+      "response": null
+    },
+    {
+      "gate": "proxy-target",
+      "kind": "target",
+      "authority": "Deployment security owner",
+      "scope": {
+        "renderService": "srv-dcnrkh0ae00c73fk19hg",
+        "supabaseProject": "hdvnatsdjsfchpffsyul",
+        "environment": "acceptance-only",
+        "sourceIdentity": "source-set-sha256:47086f6bdab406c5f24288ca430543f7ba9f6e663303b4aac6ab4777cd33f5b2"
+      },
+      "request": "Please verify trusted immediate peers, canonical header replacement, duplicate/spoof denial and direct-access blocking.",
+      "requiredEvidence": "Correlated edge and application observations bound to actual running image and network topology.",
+      "stopConditions": "Stop if direct access is reachable or peer identity is unverified.",
+      "rollback": "Stop probes; retain restricted configuration and investigate.",
+      "prerequisites": "Approved ingress topology and bounded test window",
+      "responseStatus": "NO_RESPONSE_RECORDED",
+      "response": null
+    },
+    {
+      "gate": "security-target",
+      "kind": "target",
+      "authority": "Deployment security owner",
+      "scope": {
+        "renderService": "srv-dcnrkh0ae00c73fk19hg",
+        "supabaseProject": "hdvnatsdjsfchpffsyul",
+        "environment": "acceptance-only",
+        "sourceIdentity": "source-set-sha256:47086f6bdab406c5f24288ca430543f7ba9f6e663303b4aac6ab4777cd33f5b2"
+      },
+      "request": "Please verify target security controls and disposition of internal findings.",
+      "requiredEvidence": "Authenticated target security observations, key custody and scoped findings disposition.",
+      "stopConditions": "Stop on unexpected access or exposure.",
+      "rollback": "Disable test traffic, retain audit trail and remediate.",
+      "prerequisites": "Approved target security scope, proxy-target and cursor-target",
+      "responseStatus": "NO_RESPONSE_RECORDED",
+      "response": null
+    },
+    {
+      "gate": "clock-target",
+      "kind": "target",
+      "authority": "Clock authority",
+      "scope": {
+        "renderService": "srv-dcnrkh0ae00c73fk19hg",
+        "supabaseProject": "hdvnatsdjsfchpffsyul",
+        "environment": "acceptance-only",
+        "sourceIdentity": "source-set-sha256:47086f6bdab406c5f24288ca430543f7ba9f6e663303b4aac6ab4777cd33f5b2"
+      },
+      "request": "Please approve the clock lineage, epoch, transition identity and fencing policy for this acceptance database. A separate database-custodian decision is required before initialization.",
+      "requiredEvidence": "Identity and transition approval, protected recovery point, session affinity, skew, monotonicity, fencing and restart evidence.",
+      "stopConditions": "Stop on ambiguous commit, skew, stale writer or missing recovery.",
+      "rollback": "Keep writes fenced; reconcile durable row before any retry; never restore an older watermark as live authority.",
+      "prerequisites": "Separate clock authority decision and custodian execution authorization after TLS",
+      "responseStatus": "NO_RESPONSE_RECORDED",
+      "response": null
+    },
+    {
+      "gate": "recovery-target",
+      "kind": "target",
+      "authority": "Database custodian",
+      "scope": {
+        "renderService": "srv-dcnrkh0ae00c73fk19hg",
+        "supabaseProject": "hdvnatsdjsfchpffsyul",
+        "environment": "acceptance-only",
+        "sourceIdentity": "source-set-sha256:47086f6bdab406c5f24288ca430543f7ba9f6e663303b4aac6ab4777cd33f5b2"
+      },
+      "request": "Please authorize an isolated backup and restore rehearsal with explicit RPO/RTO and retention.",
+      "requiredEvidence": "Protected recovery point, hash, verified isolated restore, grants, data integrity, elapsed time and cleanup.",
+      "stopConditions": "Stop on unknown identity, hash mismatch or nonempty destination.",
+      "rollback": "Preserve source; remove only positively identified disposable resources under retention policy.",
+      "prerequisites": "Verified acceptance project and approved recovery destination",
+      "responseStatus": "NO_RESPONSE_RECORDED",
+      "response": null
+    },
+    {
+      "gate": "deployment-configuration",
+      "kind": "target",
+      "authority": "Deployment owner",
+      "scope": {
+        "renderService": "srv-dcnrkh0ae00c73fk19hg",
+        "supabaseProject": "hdvnatsdjsfchpffsyul",
+        "environment": "acceptance-only",
+        "sourceIdentity": "source-set-sha256:47086f6bdab406c5f24288ca430543f7ba9f6e663303b4aac6ab4777cd33f5b2"
+      },
+      "request": "Please verify acceptance-only configuration and dependency health without exposing secrets.",
+      "requiredEvidence": "Running commit/image, secret references by name, TLS on each leg, health, configuration and ingress identity.",
+      "stopConditions": "Stop on production binding, conflicting credentials or failed readiness.",
+      "rollback": "Restore approved acceptance configuration; keep write profiles disabled.",
+      "prerequisites": "Database custodian SSL decision and separate target ownership verification",
+      "responseStatus": "NO_RESPONSE_RECORDED",
+      "response": null
+    },
+    {
+      "gate": "migration-target",
+      "kind": "target",
+      "authority": "Database custodian and environment operator",
+      "scope": {
+        "renderService": "srv-dcnrkh0ae00c73fk19hg",
+        "supabaseProject": "hdvnatsdjsfchpffsyul",
+        "environment": "acceptance-only",
+        "sourceIdentity": "source-set-sha256:47086f6bdab406c5f24288ca430543f7ba9f6e663303b4aac6ab4777cd33f5b2"
+      },
+      "request": "Please verify migration ordering and compatibility on the isolated target.",
+      "requiredEvidence": "V21 history, schema/grants, backup reference, compatibility and rollback evidence.",
+      "stopConditions": "Stop on drift or failed preflight; no unapproved migration.",
+      "rollback": "Preserve source and use reviewed isolated recovery procedure.",
+      "prerequisites": "Protected recovery point and authorized scope",
+      "responseStatus": "NO_RESPONSE_RECORDED",
+      "response": null
+    },
+    {
+      "gate": "rollback-target",
+      "kind": "target",
+      "authority": "Environment operator",
+      "scope": {
+        "renderService": "srv-dcnrkh0ae00c73fk19hg",
+        "supabaseProject": "hdvnatsdjsfchpffsyul",
+        "environment": "acceptance-only",
+        "sourceIdentity": "source-set-sha256:47086f6bdab406c5f24288ca430543f7ba9f6e663303b4aac6ab4777cd33f5b2"
+      },
+      "request": "Please verify a bounded isolated rollback and recovery procedure.",
+      "requiredEvidence": "Candidate-bound rollback observations, irreversible-change review, RPO/RTO and cleanup.",
+      "stopConditions": "Stop if destination or recovery point cannot be independently identified.",
+      "rollback": "Preserve original evidence and source; escalate failed recovery.",
+      "prerequisites": "recovery-target and approved execution window",
+      "responseStatus": "NO_RESPONSE_RECORDED",
+      "response": null
+    },
+    {
+      "gate": "paper-history",
+      "kind": "provenance",
+      "authority": "Evidence custodian and product owner",
+      "scope": {
+        "renderService": "srv-dcnrkh0ae00c73fk19hg",
+        "supabaseProject": "hdvnatsdjsfchpffsyul",
+        "environment": "acceptance-only",
+        "sourceIdentity": "source-set-sha256:47086f6bdab406c5f24288ca430543f7ba9f6e663303b4aac6ab4777cd33f5b2"
+      },
+      "request": "Please establish original execution association for the pinned seventh Paper snapshot or document a formal provenance exception.",
+      "requiredEvidence": "Pinned bytes, original execution custody and registry reconciliation or explicit exception with rationale.",
+      "stopConditions": "Stop on missing custody; matching bytes alone do not establish execution provenance.",
+      "rollback": "Preserve original records and keep the historical claim unresolved.",
+      "prerequisites": "Pinned SHA-256 3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+      "responseStatus": "NO_RESPONSE_RECORDED",
+      "response": null
+    },
+    {
+      "gate": "paper-owner",
+      "kind": "owner",
+      "authority": "Product owner",
+      "scope": {
+        "renderService": "srv-dcnrkh0ae00c73fk19hg",
+        "supabaseProject": "hdvnatsdjsfchpffsyul",
+        "environment": "acceptance-only",
+        "sourceIdentity": "source-set-sha256:47086f6bdab406c5f24288ca430543f7ba9f6e663303b4aac6ab4777cd33f5b2"
+      },
+      "request": "Please decide OD-PAPER-05 criterion by criterion, including the historical disposition.",
+      "requiredEvidence": "Signed readiness disposition, evidence hashes, limitations and target security/resource evidence.",
+      "stopConditions": "Stop if any mandatory criterion lacks evidence or formal disposition.",
+      "rollback": "Keep Paper in V1 scope and runtime disabled.",
+      "prerequisites": "paper-history, target security, resource and recovery evidence",
+      "responseStatus": "NO_RESPONSE_RECORDED",
+      "response": null
+    },
+    {
+      "gate": "paper-activation",
+      "kind": "authorization",
+      "authority": "Product owner and deployment owner",
+      "scope": {
+        "renderService": "srv-dcnrkh0ae00c73fk19hg",
+        "supabaseProject": "hdvnatsdjsfchpffsyul",
+        "environment": "acceptance-only",
+        "sourceIdentity": "source-set-sha256:47086f6bdab406c5f24288ca430543f7ba9f6e663303b4aac6ab4777cd33f5b2"
+      },
+      "request": "Please separately authorize a bounded Paper activation only after readiness passes.",
+      "requiredEvidence": "Scoped activation decision, candidate, window, rollback and hosted verification.",
+      "stopConditions": "Stop if OD-PAPER-05 or target controls remain unsatisfied.",
+      "rollback": "Disable Paper runtime and retain evidence; no production release implied.",
+      "prerequisites": "paper-owner and all applicable target controls",
+      "responseStatus": "NO_RESPONSE_RECORDED",
+      "response": null
+    },
+    {
+      "gate": "shared-assistance",
+      "kind": "authorization",
+      "authority": "Product owner",
+      "scope": {
+        "renderService": "srv-dcnrkh0ae00c73fk19hg",
+        "supabaseProject": "hdvnatsdjsfchpffsyul",
+        "environment": "acceptance-only",
+        "sourceIdentity": "source-set-sha256:47086f6bdab406c5f24288ca430543f7ba9f6e663303b4aac6ab4777cd33f5b2"
+      },
+      "request": "Please decide scoped authorization for versioned template browsing and bounded deterministic suggestions.",
+      "requiredEvidence": "Named studios, approved dimensions/profile pins, explicit confirmation, ambiguity handling and resource contract.",
+      "stopConditions": "Stop on implicit writes, unsupported input or cross-owner access.",
+      "rollback": "Withdraw opt-in; retain existing studio contracts.",
+      "prerequisites": "Separate owner scope approval before implementation",
+      "responseStatus": "NO_RESPONSE_RECORDED",
+      "response": null
+    },
+    {
+      "gate": "shared-workflow",
+      "kind": "authorization",
+      "authority": "Product owner",
+      "scope": {
+        "renderService": "srv-dcnrkh0ae00c73fk19hg",
+        "supabaseProject": "hdvnatsdjsfchpffsyul",
+        "environment": "acceptance-only",
+        "sourceIdentity": "source-set-sha256:47086f6bdab406c5f24288ca430543f7ba9f6e663303b4aac6ab4777cd33f5b2"
+      },
+      "request": "Please decide scoped authorization for shared revision selection, conflict recovery and confirmed deletion.",
+      "requiredEvidence": "Named studios, version/receipt rules, retention, irreversible deletion policy and security tests.",
+      "stopConditions": "Stop on ownership mismatch, uncertain deletion or unsafe replay.",
+      "rollback": "Disable new routes; preserve revisions and receipts; irreversible deletion needs approved recovery policy.",
+      "prerequisites": "Separate owner scope approval before implementation",
+      "responseStatus": "NO_RESPONSE_RECORDED",
+      "response": null
+    },
+    {
+      "gate": "release",
+      "kind": "authorization",
+      "authority": "Release authority",
+      "scope": {
+        "environment": "production-release-decision-only",
+        "sourceIdentity": "source-set-sha256:47086f6bdab406c5f24288ca430543f7ba9f6e663303b4aac6ab4777cd33f5b2",
+        "executionAuthorized": false
+      },
+      "request": "Please decide production release only after every mandatory gate passes and a separately scoped release window is presented. This request authorizes no execution.",
+      "requiredEvidence": "Candidate-bound complete manifest, operational readiness, recovery, security and explicit signed release scope.",
+      "stopConditions": "Stop on any missing gate or authority.",
+      "rollback": "Use separately approved rollback; keep production NO_GO until authorized.",
+      "prerequisites": "All applicable release criteria and separate release window",
+      "responseStatus": "NO_RESPONSE_RECORDED",
+      "response": null
+    },
+    {
+      "gate": "acceptance-ssl",
+      "kind": "acceptance-operation",
+      "authority": "Database custodian",
+      "scope": {
+        "renderService": "srv-dcnrkh0ae00c73fk19hg",
+        "supabaseProject": "hdvnatsdjsfchpffsyul",
+        "environment": "acceptance-only",
+        "sourceIdentity": "source-set-sha256:47086f6bdab406c5f24288ca430543f7ba9f6e663303b4aac6ab4777cd33f5b2"
+      },
+      "request": "Please authorize acceptance-only Supabase SSL enforcement in a disconnect window.",
+      "requiredEvidence": "Project ownership, client inventory, protected recovery point, client verify-full and PostgreSQL-facing TLS after reconnect.",
+      "stopConditions": "Stop on shared clients, unverified recovery or failed reconnect.",
+      "rollback": "Custodian controls reversal and reconnect; writes remain disabled.",
+      "prerequisites": "Independent project identity and approved recovery",
+      "responseStatus": "NO_RESPONSE_RECORDED",
+      "response": null
+    },
+    {
+      "gate": "acceptance-persistence",
+      "kind": "acceptance-operation",
+      "authority": "Acceptance and deployment owners",
+      "scope": {
+        "renderService": "srv-dcnrkh0ae00c73fk19hg",
+        "supabaseProject": "hdvnatsdjsfchpffsyul",
+        "environment": "acceptance-only",
+        "sourceIdentity": "source-set-sha256:47086f6bdab406c5f24288ca430543f7ba9f6e663303b4aac6ab4777cd33f5b2"
+      },
+      "request": "Please authorize two controlled Book/Brick test accounts and a bounded write window.",
+      "requiredEvidence": "Scoped authorization, clock/TLS proof, save/reopen, restore, export, isolation, replay and uncertain outcome evidence.",
+      "stopConditions": "Stop on CSRF, ownership, fencing or transaction failure.",
+      "rollback": "Disable write profile, retain receipts; cleanup only approved test data.",
+      "prerequisites": "TLS and guarded clock provisioning verified",
+      "responseStatus": "NO_RESPONSE_RECORDED",
+      "response": null
+    },
+    {
+      "gate": "mailjet-delivery",
+      "kind": "acceptance-operation",
+      "authority": "Sender custodian and controlled recipient",
+      "scope": {
+        "renderService": "srv-dcnrkh0ae00c73fk19hg",
+        "supabaseProject": "hdvnatsdjsfchpffsyul",
+        "environment": "acceptance-only",
+        "sourceIdentity": "source-set-sha256:47086f6bdab406c5f24288ca430543f7ba9f6e663303b4aac6ab4777cd33f5b2"
+      },
+      "request": "Please confirm current Mailjet Free plan and active sender; designate recipient and authorize verification/reset messages.",
+      "requiredEvidence": "Provider sender status, actual recipient receipt, token redemption, reset replay denial and old-session revocation.",
+      "stopConditions": "Stop on quota, unexpected recipient or missing receipt.",
+      "rollback": "Stop dispatch tests and revoke test sessions; preserve redacted results.",
+      "prerequisites": "Controlled recipient consent; secrets remain in Render",
+      "responseStatus": "NO_RESPONSE_RECORDED",
+      "response": null
+    },
+    {
+      "gate": "acceptance-session-affinity",
+      "kind": "acceptance-operation",
+      "authority": "Database custodian",
+      "scope": {
+        "renderService": "srv-dcnrkh0ae00c73fk19hg",
+        "supabaseProject": "hdvnatsdjsfchpffsyul",
+        "environment": "acceptance-only",
+        "sourceIdentity": "source-set-sha256:47086f6bdab406c5f24288ca430543f7ba9f6e663303b4aac6ab4777cd33f5b2"
+      },
+      "request": "Please verify actual session affinity and both TLS legs before guarded clock provisioning.",
+      "requiredEvidence": "Client hostname/certificate verification, pooler-to-PostgreSQL TLS, backend session identity across transactions, lock contention and skew.",
+      "stopConditions": "Stop on transaction pooling, unstable session identity or unverified TLS.",
+      "rollback": "Leave clock fenced and escalate to provider.",
+      "prerequisites": "Approved connection topology and protected recovery point",
+      "responseStatus": "NO_RESPONSE_RECORDED",
+      "response": null
+    }
+  ],
+  "responseTemplateNotice": "Unsigned template only. Remove fields inapplicable to the selected kind, complete through the controlled authority system, and sign per attestation.schema.json. A rejection or incomplete response cannot pass a gate.",
+  "proposedExecutionBounds": {
+    "notice": "Proposals for authority review only. No window has been authorized.",
+    "ssl": "One acceptance-only reconnect window, up to 30 minutes; stop if other clients are affected.",
+    "clock": "One guarded initialization attempt in a separately approved 15-minute window; reconcile uncertain outcomes.",
+    "persistence": "Two designated test accounts, one 30-minute window, Book and Brick only; no production data.",
+    "mailjet": "One verification and one reset to the designated recipient; no arbitrary recipients.",
+    "resource": "At most two repetitions per approved workload and format in a separately approved isolated window, up to 60 minutes."
+  }
+}

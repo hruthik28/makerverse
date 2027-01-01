@@ -111,3 +111,7 @@ The [43-gate reconciliation](../V1_POST_QA_RECONCILIATION_20261219.md) and [18-r
 ## Local tooling verification follow-up — 2027-01-01
 
 Added offline archive and ingress consistency checks and strengthened controlled-mail observation. The disposable backend and browser suites passed. These checks do not establish hosted recovery, authenticated ingress telemetry, delivery or authority. See [local evidence](../evidence/local-blocker-tooling-20270101.json) and [SHA-256](../evidence/local-blocker-tooling-20270101.sha256). Existing authority decisions and gate dispositions above remain unchanged.
+
+## Full gate reconciliation — 2027-01-01
+
+See the [43-gate reconciliation](COMPLETE_GATE_RECONCILIATION_20270101.md), [authority requests](EXTERNAL_CLOSURE_REQUESTS_20270101.md) and [unsigned response template](external-closure-requests-20270101.json). The source-bound local campaign passes verification with release BLOCKED. WP11 visual disposition, WP12 target capacity, WP14 shared scope and release decisions remain open. No hosted writes or Paper activation occurred.
