@@ -54,6 +54,25 @@ export function reopenBook(projectId: string, version: number) {
   return authClient.getAuthenticatedJson<SavedBook>(`/api/v1/book/saved-configurations/${encodeURIComponent(projectId)}/revisions/${version}`);
 }
 
+export type BookRevisionHistory = {
+  projectId: string; currentVersion: number;
+  revisions: Array<{ revisionId: string; version: number; createdAt: string; current: boolean }>;
+};
+
+export async function getBookRevisionHistory(projectId: string): Promise<BookRevisionHistory> {
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(projectId))
+    throw new Error('Enter a valid Book project ID.');
+  const history = await authClient.getAuthenticatedJson<BookRevisionHistory>(
+    `/api/v1/book/saved-configurations/${encodeURIComponent(projectId)}/revisions`);
+  if (!history || history.projectId !== projectId || !Number.isSafeInteger(history.currentVersion)
+    || !Array.isArray(history.revisions) || !history.revisions.length || history.revisions.length > 100
+    || history.revisions.some((r, i, all) => !Number.isSafeInteger(r.version) || r.version < 1
+      || (i > 0 && all[i - 1].version <= r.version) || r.current !== (r.version === history.currentVersion))
+    || history.revisions.filter(r => r.current).length !== 1)
+    throw new Error('Book revision history could not be verified.');
+  return history;
+}
+
 export type BookExportFormat = 'PDF' | 'SVG' | 'CSV';
 
 export function exportBook(saved: SavedBook, format: BookExportFormat) {

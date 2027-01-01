@@ -224,5 +224,14 @@ test('Book demonstrations save, reopen, recalculate and export both bindings', a
     await expect(page.getByRole('heading', { name: 'Calculation results' })).toBeVisible();
     await page.getByRole('button', { name: 'Save new revision' }).click();
     await expect(page.getByRole('status').filter({ hasText: 'revision 2' })).toBeVisible();
+    await page.getByRole('button', { name: 'View revision history' }).click();
+    const history = page.getByRole('list', { name: 'Book revision history' });
+    await expect(history.getByRole('button', { name: /Revision 2 · current/ })).toBeVisible();
+    await history.getByRole('button', { name: /Revision 1 ·/ }).click();
+    await expect(page.getByRole('button', { name: 'Restore as new revision' })).toBeEnabled();
+    await page.getByRole('button', { name: 'Restore as new revision' }).click();
+    await expect(page.getByRole('status').filter({ hasText: 'revision 3' })).toBeVisible();
+    await page.getByRole('button', { name: 'View revision history' }).click();
+    await expect(history.getByRole('button', { name: /Revision 3 · current/ })).toBeVisible();
   }
 });

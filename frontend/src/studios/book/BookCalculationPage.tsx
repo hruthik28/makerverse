@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { AuthApiError } from '../../api/authClient';
 import type { AuthUser } from '../../api/authClient';
-import { calculateBook, createSavedBook, exportBook, reopenBook, saveBookRevision } from '../../api/bookClient';
-import type { BookCalculation, BookCalculationInput, BookExportFormat, SavedBook } from '../../api/bookClient';
+import { calculateBook, createSavedBook, exportBook, getBookRevisionHistory, reopenBook, saveBookRevision } from '../../api/bookClient';
+import type { BookCalculation, BookCalculationInput, BookExportFormat, BookRevisionHistory, SavedBook } from '../../api/bookClient';
 import { listProjects } from '../../api/projectListingClient';
 import type { ProjectSummary } from '../../api/projectListingClient';
 import { BookPageWorkspace } from './BookPageWorkspace';
@@ -48,6 +48,7 @@ export default function BookCalculationPage() {
   const [error, setError] = useState('');
   const [fieldErrors, setFieldErrors] = useState<Readonly<Record<string, string>>>({});
   const [saved, setSaved] = useState<SavedBook | null>(null);
+  const [history, setHistory] = useState<BookRevisionHistory | null>(null);
   const [savedInputKey, setSavedInputKey] = useState('');
   const [projectId, setProjectId] = useState('');
   const [revision, setRevision] = useState('1');
@@ -166,7 +167,7 @@ export default function BookCalculationPage() {
       const next = operation.projectId
         ? await saveBookRevision(operation.projectId, operation.expectedVersion, operation.input, operation.identity, operation.deadline)
         : await createSavedBook(operation.input, operation.identity, operation.deadline);
-      setSaved(next); setProjectId(next.projectId); setRevision(String(next.revisionVersion));
+      setSaved(next); setHistory(null); setProjectId(next.projectId); setRevision(String(next.revisionVersion));
       setSavedInputKey(JSON.stringify(operation.input));
       setSaveUnknown(false); pendingSave.current = null;
       setNotice(`Saved ${next.name}, revision ${next.revisionVersion}. Project ID: ${next.projectId}`);
@@ -194,10 +195,10 @@ export default function BookCalculationPage() {
     } finally { setBusy(false); }
   }
 
-  async function openProject() {
+  async function openProject(id = projectId.trim(), version = Number(revision)) {
     setBusy(true); setError(''); setNotice('');
     try {
-      const next = await reopenBook(projectId.trim(), Number(revision));
+      const next = await reopenBook(id, version);
       applyOpenedBook(next);
     } catch (reason) { setError(reason instanceof Error ? reason.message : 'Could not reopen the project.'); }
     finally { setBusy(false); }
@@ -206,6 +207,7 @@ export default function BookCalculationPage() {
   function applyOpenedBook(next: SavedBook) {
       requestNumber.current++;
       setSaved(next); setInput(next.configuration); setResult(next.calculation);
+      setHistory(previous => previous?.projectId === next.projectId ? previous : null);
       setSaveUnknown(false);
       setConflict(false); setError('');
       setProjectId(next.projectId); setRevision(String(next.revisionVersion));
@@ -216,6 +218,13 @@ export default function BookCalculationPage() {
       lastRequested.current = JSON.stringify(next.configuration);
       setAutoCalculate(true);
       setNotice(`Opened revision ${next.revisionVersion}.`);
+  }
+
+  async function loadHistory() {
+    if (!saved) return;
+    setError('');
+    try { setHistory(await getBookRevisionHistory(saved.projectId)); }
+    catch { setError('Book revision history could not be loaded.'); }
   }
 
   async function loadProjects(more = false) {
@@ -338,6 +347,16 @@ export default function BookCalculationPage() {
             <button type="button" disabled={!canExport} onClick={() => void download('CSV')}>Download page-order CSV</button>
           </div>
           {saved && <p>Project {saved.projectId} · revision {saved.revisionVersion}{!saved.current && ' · historical revision'}</p>}
+          {saved && <div className="book-calc-action-row">
+            <button type="button" disabled={busy} onClick={() => void loadHistory()}>View revision history</button>
+          </div>}
+          {history && history.projectId === saved?.projectId && <ul aria-label="Book revision history">
+            {history.revisions.map(item => <li key={item.revisionId}>
+              <button type="button" disabled={busy} onClick={() => void openProject(history.projectId, item.version)}>
+                Revision {item.version}{item.current ? ' · current' : ''} · {new Date(item.createdAt).toLocaleString()}
+              </button>
+            </li>)}
+          </ul>}
           <div className="book-calc-open">
             <label>Project ID<input value={projectId} onChange={(event) => setProjectId(event.target.value)} /></label>
             <label>Revision number<input type="number" min="1" value={revision} onChange={(event) => setRevision(event.target.value)} /></label>

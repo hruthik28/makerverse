@@ -95,6 +95,31 @@ public class BookProjectPersistence {
         return transactions.execute(status -> read(owner, project, version));
     }
 
+    public record RevisionSummary(UUID revisionId, long version, Instant createdAt, boolean current) { }
+    public record RevisionHistory(UUID projectId, long currentVersion, List<RevisionSummary> revisions) { }
+
+    public RevisionHistory history(UUID owner, UUID project) {
+        return transactions.execute(status -> {
+            Long head = jdbc.query("""
+                SELECT current_version FROM project
+                 WHERE id=? AND owner_user_id=? AND studio_type='BOOK' FOR SHARE
+                """, rs -> rs.next() ? rs.getLong(1) : null, project, owner);
+            if (head == null) throw new NotFound();
+            List<Long> versions = jdbc.queryForList("""
+                SELECT version FROM project_revision
+                 WHERE project_id=? AND owner_user_id=? AND studio_type='BOOK'
+                 ORDER BY version DESC LIMIT 101
+                """, Long.class, project, owner);
+            if (versions.isEmpty() || versions.size() > 100 || !versions.contains(head)) throw new IntegrityFailure();
+            return new RevisionHistory(project, head, versions.stream().map(version -> {
+                Saved saved;
+                try { saved = read(owner, project, version); }
+                catch (NotFound missingSubtype) { throw new IntegrityFailure(); }
+                return new RevisionSummary(saved.revisionId(), version, saved.createdAt(), version.equals(head));
+            }).toList());
+        });
+    }
+
     public Saved currentForExport(UUID owner, UUID project, UUID revision) {
         return transactions.execute(status -> {
             Long head = current(owner, project);

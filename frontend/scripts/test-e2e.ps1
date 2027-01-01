@@ -3,6 +3,8 @@ param(
     [string] $BackendTestFilter,
     [switch] $RunBrowserTests,
     [switch] $BrowserOnly,
+    [ValidateSet('book-calculation.spec.ts')]
+    [string] $BrowserSpec,
     [switch] $OperationalProbes
 )
 
@@ -364,7 +366,9 @@ try {
             [Environment]::SetEnvironmentVariable('MAKERVERSE_PROJECT_LISTING_TEST_PAGE_SIZE', '2', 'Process')
             Push-Location (Join-Path $PSScriptRoot '..')
             try {
-                if ($BrowserOnly) {
+                if ($BrowserSpec) {
+                    & npx.cmd playwright test $BrowserSpec --reporter=line
+                } elseif ($BrowserOnly) {
                     & npx.cmd playwright test --reporter=line,json
                 } else {
                     & npm run test:e2e:browser

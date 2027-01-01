@@ -189,6 +189,11 @@ class BookSavedWorkflowPostgresHttpIntegrationTest {
                     .andExpect(status().isCreated()).andExpect(jsonPath("$.projectId").value(project));
             String base = "/api/v1/book/saved-configurations/" + project;
             String export = "/api/v1/projects/" + project + "/exports";
+            mvc.perform(auth(get(base + "/revisions"), session)).andExpect(status().isOk())
+                    .andExpect(jsonPath("$.currentVersion").value(1))
+                    .andExpect(jsonPath("$.revisions[0].revisionId").value(revision));
+            mvc.perform(auth(get(base + "/revisions"), foreign)).andExpect(status().isNotFound());
+            mvc.perform(auth(get(base + "/revisions?unexpected=1"), session)).andExpect(status().isBadRequest());
             mvc.perform(auth(get(base + "/revisions/1"), session)).andExpect(status().isOk())
                     .andExpect(jsonPath("$.configuration.bindingType").value(binding));
             mvc.perform(auth(get(base + "/revisions/1"), foreign)).andExpect(status().isNotFound());
@@ -205,6 +210,11 @@ class BookSavedWorkflowPostgresHttpIntegrationTest {
                     .andExpect(status().isOk()).andExpect(jsonPath("$.revisionVersion").value(2))
                     .andReturn().getResponse().getContentAsString();
             String newRevision = com.jayway.jsonpath.JsonPath.read(updated, "$.revisionId");
+            mvc.perform(auth(get(base + "/revisions"), session)).andExpect(status().isOk())
+                    .andExpect(jsonPath("$.currentVersion").value(2))
+                    .andExpect(jsonPath("$.revisions[0].revisionId").value(newRevision))
+                    .andExpect(jsonPath("$.revisions[0].current").value(true))
+                    .andExpect(jsonPath("$.revisions[1].revisionId").value(revision));
             mvc.perform(mutation(auth(post(base + "/revisions"), session), deadline)
                     .content("{\"requestId\":\"" + UUID.randomUUID() + "\",\"expectedVersion\":1,\"configuration\":" + config + "}"))
                     .andExpect(status().isConflict());

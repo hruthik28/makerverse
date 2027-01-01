@@ -74,6 +74,15 @@ public final class BookSavedConfigurationController {
                 .body(response(persistence.reopen(owner, result.projectId(), result.version())));
     }
 
+    @GetMapping("/{projectId}/revisions")
+    public ResponseEntity<BookProjectPersistence.RevisionHistory> history(@PathVariable UUID projectId,
+                                                                          HttpServletRequest request) {
+        UUID owner = admit(request, "studio:book:read");
+        if (!request.getParameterMap().isEmpty())
+            throw new com.makerverse.book.BookValidationException("UNEXPECTED_QUERY", "/");
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(persistence.history(owner, projectId));
+    }
+
     @GetMapping("/{projectId}/revisions/{version}")
     public ResponseEntity<SavedResponse> reopen(@PathVariable UUID projectId, @PathVariable long version,
                                                 HttpServletRequest request) {
