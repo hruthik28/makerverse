@@ -3,7 +3,7 @@
   "scope": "local-disposable",
   "runId": "befa6ec984e24a9eae711742130f9818",
   "sourceIdentity": "source-set-sha256:47086f6bdab406c5f24288ca430543f7ba9f6e663303b4aac6ab4777cd33f5b2",
-  "createdAt": "2027-01-01T15:14:03.590001+00:00",
+  "createdAt": "2027-01-01T15:16:12.102034+00:00",
   "runRecord": "docs/evidence/operational-readiness-befa6ec984e24a9eae711742130f9818/campaign-run.json",
   "artifacts": [
     {
@@ -24,7 +24,7 @@
     },
     {
       "path": "docs/evidence/operational-readiness-befa6ec984e24a9eae711742130f9818/decision-requests.json",
-      "sha256": "0a09a6a71142d14e0324aa989770adb5eaf32240e09982c20a37ef98a0e5d848"
+      "sha256": "336195746f3077553b1b20de59de1c84e7092e3401361fcbb1e988f1d7931b28"
     },
     {
       "path": "docs/evidence/operational-readiness-befa6ec984e24a9eae711742130f9818/environment.json",

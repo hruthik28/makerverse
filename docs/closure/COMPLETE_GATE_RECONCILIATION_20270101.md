@@ -1,6 +1,6 @@
 # Complete acceptance gate reconciliation — 2027-01-01
 
-Production **NO_GO**. The [source-bound evaluator](../evidence/operational-readiness-befa6ec984e24a9eae711742130f9818/evaluation/evaluation.json) reports **BLOCKED**. The [campaign manifest](../evidence/operational-readiness-befa6ec984e24a9eae711742130f9818/manifest.json) has SHA-256 `678d7cae0b7c22ea1cab6aff5c0ae72b8a4515893445e93be6c5b8d734594b89`. The campaign verified 103 artifacts and seven checks. Local results do not establish hosted or owner acceptance.
+Production **NO_GO**. The [source-bound evaluator](../evidence/operational-readiness-befa6ec984e24a9eae711742130f9818/evaluation/evaluation.json) reports **BLOCKED**. The [campaign manifest](../evidence/operational-readiness-befa6ec984e24a9eae711742130f9818/manifest.json) has SHA-256 `3fc237a0f1eb6437442b1542668367d14dd8227a4798ee7cd1d2d2334e6d3e33`. The campaign verified 103 artifacts and seven checks. Local results do not establish hosted or owner acceptance.
 
 Application source set `source-set-sha256:47086f6bdab406c5f24288ca430543f7ba9f6e663303b4aac6ab4777cd33f5b2`. Baseline implementation `c995ad3fa67e29b9d4856d7d64ffb9195472f5dc`, evidence `6af90a1ca35740eb5f5aa9d5a95b8aa779b781a9`. The running service remains at application commit `1c36ee312cca2b634372800cfba7688305a06235`; verify the actual image separately before target execution.
 

@@ -76,7 +76,7 @@
       "supportingArtifacts": [
         {
           "path": "docs/closure/BLOCKER_REGISTER.md",
-          "sha256": "36382c42e961e64a9853a62a44727ca07728d2c7ac305f4ccf8e1218dd4618ff"
+          "sha256": "ad28eac10642769ecef806afac5a15a6c341a74a6c2e901ce1cf50c16aaa8656"
         },
         {
           "path": "docs/evidence/operational-readiness-befa6ec984e24a9eae711742130f9818/regression-run.json",
@@ -114,7 +114,7 @@
       "supportingArtifacts": [
         {
           "path": "docs/closure/BLOCKER_REGISTER.md",
-          "sha256": "36382c42e961e64a9853a62a44727ca07728d2c7ac305f4ccf8e1218dd4618ff"
+          "sha256": "ad28eac10642769ecef806afac5a15a6c341a74a6c2e901ce1cf50c16aaa8656"
         },
         {
           "path": "docs/evidence/operational-readiness-befa6ec984e24a9eae711742130f9818/regression-run.json",
@@ -231,7 +231,7 @@
       "supportingArtifacts": [
         {
           "path": "docs/closure/BLOCKER_REGISTER.md",
-          "sha256": "36382c42e961e64a9853a62a44727ca07728d2c7ac305f4ccf8e1218dd4618ff"
+          "sha256": "ad28eac10642769ecef806afac5a15a6c341a74a6c2e901ce1cf50c16aaa8656"
         }
       ],
       "decision": null,
@@ -575,7 +575,7 @@
       "supportingArtifacts": [
         {
           "path": "docs/closure/BLOCKER_REGISTER.md",
-          "sha256": "36382c42e961e64a9853a62a44727ca07728d2c7ac305f4ccf8e1218dd4618ff"
+          "sha256": "ad28eac10642769ecef806afac5a15a6c341a74a6c2e901ce1cf50c16aaa8656"
         },
         {
           "path": "docs/evidence/operational-readiness-befa6ec984e24a9eae711742130f9818/regression-run.json",
@@ -651,7 +651,7 @@
       "supportingArtifacts": [
         {
           "path": "docs/closure/BLOCKER_REGISTER.md",
-          "sha256": "36382c42e961e64a9853a62a44727ca07728d2c7ac305f4ccf8e1218dd4618ff"
+          "sha256": "ad28eac10642769ecef806afac5a15a6c341a74a6c2e901ce1cf50c16aaa8656"
         },
         {
           "path": "docs/evidence/operational-readiness-befa6ec984e24a9eae711742130f9818/regression-run.json",
@@ -709,7 +709,7 @@
       "supportingArtifacts": [
         {
           "path": "docs/closure/BLOCKER_REGISTER.md",
-          "sha256": "36382c42e961e64a9853a62a44727ca07728d2c7ac305f4ccf8e1218dd4618ff"
+          "sha256": "ad28eac10642769ecef806afac5a15a6c341a74a6c2e901ce1cf50c16aaa8656"
         }
       ],
       "decision": null,
@@ -734,7 +734,7 @@
       "supportingArtifacts": [
         {
           "path": "docs/closure/BLOCKER_REGISTER.md",
-          "sha256": "36382c42e961e64a9853a62a44727ca07728d2c7ac305f4ccf8e1218dd4618ff"
+          "sha256": "ad28eac10642769ecef806afac5a15a6c341a74a6c2e901ce1cf50c16aaa8656"
         }
       ],
       "decision": null,
