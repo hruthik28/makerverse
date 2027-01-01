@@ -33,8 +33,8 @@ import java.util.UUID;
 @ConditionalOnProperty(name = "makerverse.brick.persistence.enabled", havingValue = "true")
 @RequestMapping("/api/v1/brick/saved-configurations")
 public final class BrickSavedConfigurationController {
-    public record CreateRequest(BrickCalculationController.Configuration configuration) { }
-    public record SaveRevisionRequest(Long expectedVersion, BrickCalculationController.Configuration configuration) { }
+    public record CreateRequest(UUID operationId, BrickCalculationController.Configuration configuration) { }
+    public record SaveRevisionRequest(UUID requestId, Long expectedVersion, BrickCalculationController.Configuration configuration) { }
     public record ConfigurationView(String studio, int catalogueVersion, String catalogueRelease,
                                     String gridUnit, List<BrickCalculationController.PlacementInput> placements,
                                     List<BrickCalculationController.InventoryInput> inventory) { }

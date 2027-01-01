@@ -59,13 +59,13 @@ export function exportSavedBrickRevision(projectId: string, revisionId: string, 
   });
 }
 
-export function createSavedBrickConfiguration(input: BrickCalculationInput) {
-  return authClient.postAuthenticatedJson<BrickSavedConfiguration>('/api/v1/brick/saved-configurations', input);
+export function createSavedBrickConfiguration(input: BrickCalculationInput, operationId: string, deadline: string) {
+  return authClient.postAuthenticatedJson<BrickSavedConfiguration>('/api/v1/brick/saved-configurations', { operationId, ...input }, deadline);
 }
 
-export function saveBrickRevision(projectId: string, expectedVersion: number, input: BrickCalculationInput) {
+export function saveBrickRevision(projectId: string, expectedVersion: number, input: BrickCalculationInput, requestId: string, deadline: string) {
   return authClient.postAuthenticatedJson<BrickSavedConfiguration>(
-    `/api/v1/brick/saved-configurations/${encodeURIComponent(projectId)}/revisions`, { expectedVersion, ...input },
+    `/api/v1/brick/saved-configurations/${encodeURIComponent(projectId)}/revisions`, { requestId, expectedVersion, ...input }, deadline,
   );
 }
 

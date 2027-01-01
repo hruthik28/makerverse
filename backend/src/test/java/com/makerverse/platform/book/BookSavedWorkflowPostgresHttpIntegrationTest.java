@@ -55,6 +55,9 @@ class BookSavedWorkflowPostgresHttpIntegrationTest {
     @Autowired com.makerverse.platform.brick.BrickProjectPersistence brick;
     @Autowired com.makerverse.platform.projects.BookMutationCoordinator coordinator;
     @Autowired tools.jackson.databind.ObjectMapper mapper;
+    @Autowired com.makerverse.platform.brick.BrickCatalogueResolver brickCatalogues;
+    @Autowired com.makerverse.identity.PersistentRateLimiter limits;
+    @Autowired com.makerverse.platform.security.ClientAddressResolver addresses;
 
     @BeforeAll static void provisionClock() throws Exception {
         clockFixture(true);
@@ -108,6 +111,42 @@ class BookSavedWorkflowPostgresHttpIntegrationTest {
     }
 
     // Recovery evidence is immutable. The disposable database is removed by the test harness.
+
+    @Test void hostedBrickControllerUsesFencedOwnerScopedWrites() throws Exception {
+        var controller = new com.makerverse.platform.brick.HostedBrickSavedConfigurationController(
+                brick, brickCatalogues, limits, addresses, coordinator, mapper);
+        var http = org.springframework.test.web.servlet.setup.MockMvcBuilders.standaloneSetup(controller)
+                .setControllerAdvice(new BookPersistenceErrors(), new com.makerverse.platform.api.ApiExceptionHandler()).build();
+        String config = """
+                {"studio":"BRICK","catalogueVersion":1,"placements":[
+                {"placementId":"00000000-0000-4000-8000-000000000001","partCode":"unit","color":"red","x":0,"y":0,"z":0,"rotationCode":"0"}],"inventory":[]}
+                """;
+        String body = "{\"operationId\":\"" + UUID.randomUUID() + "\",\"configuration\":" + config + "}";
+        String deadline = deadline();
+        var context = org.springframework.security.core.context.SecurityContextHolder.getContext();
+        try {
+            context.setAuthentication(org.springframework.security.authentication.UsernamePasswordAuthenticationToken.authenticated(
+                    new com.makerverse.identity.OwnerPrincipal(owner, email), null, java.util.List.of()));
+            String created = http.perform(post("/api/v1/brick/saved-configurations").contentType(MediaType.APPLICATION_JSON)
+                    .header("Mutation-Not-After", deadline).content(body)).andExpect(status().isCreated())
+                    .andReturn().getResponse().getContentAsString();
+            String project = com.jayway.jsonpath.JsonPath.read(created, "$.projectId");
+            http.perform(post("/api/v1/brick/saved-configurations").contentType(MediaType.APPLICATION_JSON)
+                    .header("Mutation-Not-After", deadline).content(body)).andExpect(status().isCreated())
+                    .andExpect(jsonPath("$.projectId").value(project));
+            String base = "/api/v1/brick/saved-configurations/" + project;
+            String save = "{\"requestId\":\"" + UUID.randomUUID() + "\",\"expectedVersion\":1,\"configuration\":" + config + "}";
+            http.perform(post(base + "/revisions").contentType(MediaType.APPLICATION_JSON)
+                    .header("Mutation-Not-After", deadline).content(save)).andExpect(status().isOk())
+                    .andExpect(jsonPath("$.revisionVersion").value(2));
+            http.perform(get(base + "/revisions/1")).andExpect(status().isOk());
+            context.setAuthentication(org.springframework.security.authentication.UsernamePasswordAuthenticationToken.authenticated(
+                    new com.makerverse.identity.OwnerPrincipal(other, otherEmail), null, java.util.List.of()));
+            http.perform(get(base + "/revisions/1")).andExpect(status().isNotFound());
+            http.perform(post(base + "/revisions").contentType(MediaType.APPLICATION_JSON)
+                    .header("Mutation-Not-After", deadline).content(save)).andExpect(status().isNotFound());
+        } finally { org.springframework.security.core.context.SecurityContextHolder.clearContext(); }
+    }
 
     @Test void fencedBrickWritesReplayRestoreAndRejectForeignOwners() {
         var mutations = new com.makerverse.platform.brick.FencedBrickMutations(coordinator, brick, mapper);

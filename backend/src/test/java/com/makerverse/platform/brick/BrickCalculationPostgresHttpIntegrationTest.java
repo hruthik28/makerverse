@@ -51,6 +51,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
         "makerverse.email.outbox-key=${MAKERVERSE_TEST_OUTBOX_KEY}",
         "makerverse.brick.calculation.enabled=true",
         "makerverse.brick.persistence.enabled=true",
+        "makerverse.database-clock.lineage-id=${MAKERVERSE_CURSOR_CLOCK_LINEAGE_ID}",
+        "makerverse.database-clock.authority-epoch=${MAKERVERSE_CURSOR_CLOCK_AUTHORITY_EPOCH}",
         "makerverse.brick.history.enabled=true",
         "makerverse.brick.export.enabled=true"
 })

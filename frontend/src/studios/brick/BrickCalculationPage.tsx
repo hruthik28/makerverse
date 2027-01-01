@@ -15,6 +15,8 @@ import './brick-calculation.css';
 type PlacementDraft = Omit<BrickPlacementInput, 'placementId' | 'x' | 'y' | 'z'> & {
   placementId: string; x: string; y: string; z: string;
 };
+type PendingBrickSave = { projectId: string | null; version: number | null; input: BrickCalculationInput; identity: string; deadline: string };
+const mutationDeadline = () => new Date(Date.now() + 120_000).toISOString().replace(/\.(\d{3})Z$/, (_, ms: string) => `.${ms}000Z`);
 
 function newPlacement(x = '0'): PlacementDraft {
   return { placementId: crypto.randomUUID(), partCode: 'unit', color: 'red', x, y: '0', z: '0', rotationCode: '0' };
@@ -41,6 +43,8 @@ const brickTemplates = [
 ] as const;
 
 export default function BrickCalculationPage() {
+  const pendingSave = useRef<PendingBrickSave | null>(null);
+  const [saveUnknown, setSaveUnknown] = useState(false);
   const { user: appUser, status: appStatus } = useAppSession();
   const [user, setUser] = useState<AuthUser | null>(null);
   const [sessionState, setSessionState] = useState<'checking' | 'signed-out' | 'ready' | 'unavailable'>('checking');
@@ -169,6 +173,7 @@ export default function BrickCalculationPage() {
   }
 
   function applySaved(saved: BrickSavedConfiguration) {
+    pendingSave.current = null; setSaveUnknown(false);
     setConflict(false); setError('');
     setCatalogueVersion(saved.configuration.catalogueVersion);    setSavedProjectId(saved.projectId); setSavedVersion(saved.currentVersion);
     setSavedRevisionId(saved.revisionId); setHistoricalRevision(saved.current ? null : saved);
@@ -179,31 +184,42 @@ export default function BrickCalculationPage() {
     setResult(saved.calculation); setSaveNotice(`Opened revision ${saved.revisionVersion} using ${saved.configuration.catalogueRelease}.`);
   }
 
-  async function saveDesign() {
-    if (!user || !result || busy || (historical && !canRestore)) return;
+  async function saveDesign(retry = false) {
+    if (!user || busy || (!retry && (!result || saveUnknown || (historical && !canRestore)))) return;
+    const previous = historicalRevision?.configuration;
+    const input: BrickCalculationInput = previous ? { configuration: {
+      studio: 'BRICK', catalogueVersion: previous.catalogueVersion,
+      placements: previous.placements,
+      inventory: previous.inventory.flatMap(({ partCode, color, availableQuantity }) =>
+        availableQuantity === null ? [] : [{ partCode, color, availableQuantity }]),
+    } } : buildInput();
+    const operation = retry ? pendingSave.current : { projectId: savedProjectId || null, version: savedVersion,
+      input, identity: crypto.randomUUID(), deadline: mutationDeadline() };
+    if (!operation) return;
+    pendingSave.current = operation;
     setBusy(true); setError(''); setSaveNotice('');
     try {
-      const previous = historicalRevision?.configuration;
-      const input: BrickCalculationInput = previous ? { configuration: {
-        studio: 'BRICK', catalogueVersion: previous.catalogueVersion,
-        placements: previous.placements,
-        inventory: previous.inventory.flatMap(({ partCode, color, availableQuantity }) =>
-          availableQuantity === null ? [] : [{ partCode, color, availableQuantity }]),
-      } } : buildInput();
-      const saved = savedProjectId && savedVersion !== null
-        ? await saveBrickRevision(savedProjectId, savedVersion, input)
-        : await createSavedBrickConfiguration(input);
+      const saved = operation.projectId && operation.version !== null
+        ? await saveBrickRevision(operation.projectId, operation.version, operation.input, operation.identity, operation.deadline)
+        : await createSavedBrickConfiguration(operation.input, operation.identity, operation.deadline);
+      pendingSave.current = null; setSaveUnknown(false);
       applySaved(saved);
       setSaveNotice(historicalRevision
         ? `Restored Brick revision ${historicalRevision.revisionVersion} as revision ${saved.revisionVersion}.`
         : `Saved Brick revision ${saved.revisionVersion} in ${saved.projectId}.`);
     } catch (reason) {
-      if (reason instanceof AuthApiError && reason.status === 401) {
+      if (reason instanceof AuthApiError && (reason.code === 'MUTATION_INTENT_CLOSED' || reason.code === 'MUTATION_WINDOW_CLOSED')) {
+        pendingSave.current = null; setSaveUnknown(false); setError('The save closed without committing. You can start a new save.');
+      } else if (retry) {
+        setSaveUnknown(true); setError('The save outcome remains unknown. Check the same save again or reopen the project.');
+      } else if (reason instanceof AuthApiError && reason.status === 401) {
+        pendingSave.current = null;
         setUser(null); setSessionState('signed-out'); setError('Your session expired. Sign in again to save this design.');
       } else if (reason instanceof AuthApiError && reason.status === 409 && savedProjectId && savedVersion !== null) {
+        pendingSave.current = null;
         setConflict(true); setError('The project changed. Review the latest saved revision before replacing your draft.');
-      } else if (reason instanceof AuthApiError) setError(reason.message);
-      else setError('The Brick revision could not be saved. Try again shortly.');
+      } else if (reason instanceof AuthApiError && reason.status < 500) { pendingSave.current = null; setError(reason.message); }
+      else { setSaveUnknown(true); setError('Save outcome unknown. Check the same save before starting another.'); }
     } finally { setBusy(false); }
   }
 
@@ -274,7 +290,7 @@ export default function BrickCalculationPage() {
           <p>{catalogue?.version === 2 && !savedProjectId ? "The expanded workbench catalogue is available for calculations. Saving this release is not yet enabled." : "Saving is explicit. Revisions retain their exact immutable synthetic catalogue release."}</p>
           {historical && <p>{canRestore ? 'Restore this configuration as a new revision.'
             : 'This revision can be viewed. Restoration requires its catalogue release to be active.'}</p>}
-          <button className="brick-calc-button" type="button" disabled={busy || conflict || !result || (catalogue?.version === 2 && !savedProjectId) || (historical && !canRestore)}
+          <button className="brick-calc-button" type="button" disabled={busy || saveUnknown || conflict || !result || (catalogue?.version === 2 && !savedProjectId) || (historical && !canRestore)}
             onClick={() => void saveDesign()}>
             {busy ? 'Saving…' : historical ? 'Restore as new revision' : savedVersion === null ? 'Save as Brick project'
               : `Save new revision (current ${savedVersion})`}
@@ -287,6 +303,7 @@ export default function BrickCalculationPage() {
               onChange={(event) => setReopenVersion(event.target.value)} /></label>
             <button className="brick-calc-secondary" type="submit" disabled={busy}>Reopen saved revision</button>
           </form>
+          {saveUnknown && pendingSave.current && <button type="button" disabled={busy} onClick={() => void saveDesign(true)}>Check save outcome</button>}
           {saveNotice && <p role="status">{saveNotice}</p>}
           {error && <p className="brick-calc-error" role="alert">{error}</p>}
         </section>

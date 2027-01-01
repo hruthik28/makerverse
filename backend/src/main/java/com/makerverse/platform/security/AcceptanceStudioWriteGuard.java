@@ -1,0 +1,52 @@
+package com.makerverse.platform.security;
+
+import jakarta.annotation.PostConstruct;
+import java.util.UUID;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Profile;
+import org.springframework.core.env.Environment;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.stereotype.Component;
+
+/** Rejects incomplete acceptance write configuration. An approval reference is not itself an approval. */
+@Component
+@Profile("makerverse-authorized-studio-writes")
+public final class AcceptanceStudioWriteGuard {
+    private final Environment environment;
+    private final JdbcTemplate jdbc;
+    private final String approval, lineage, epoch;
+
+    public AcceptanceStudioWriteGuard(Environment environment, JdbcTemplate jdbc,
+            @Value("${MAKERVERSE_STUDIO_WRITE_APPROVAL_REF:}") String approval,
+            @Value("${makerverse.database-clock.lineage-id:}") String lineage,
+            @Value("${makerverse.database-clock.authority-epoch:}") String epoch) {
+        this.environment = environment;
+        this.jdbc = jdbc;
+        this.approval = approval;
+        this.lineage = lineage;
+        this.epoch = epoch;
+    }
+
+    @PostConstruct
+    public void verify() {
+        if (!environment.matchesProfiles("production & acceptance")
+                || environment.matchesProfiles("makerverse-disposable-e2e")
+                || !approval.matches("[A-Za-z0-9][A-Za-z0-9._:/-]{7,159}")) {
+            throw new IllegalStateException("Acceptance studio write authorization is incomplete.");
+        }
+        final UUID expectedLineage, expectedEpoch;
+        try {
+            expectedLineage = UUID.fromString(lineage);
+            expectedEpoch = UUID.fromString(epoch);
+        } catch (IllegalArgumentException invalid) {
+            throw new IllegalStateException("Acceptance studio clock identity is invalid.");
+        }
+        Boolean active = jdbc.queryForObject("""
+                SELECT NOT pg_is_in_recovery() AND lifecycle_state='ACTIVE'
+                  AND lineage_id=? AND authority_epoch=?
+                  FROM public.database_clock_watermark WHERE singleton
+                """, Boolean.class, expectedLineage, expectedEpoch);
+        if (!Boolean.TRUE.equals(active))
+            throw new IllegalStateException("Acceptance studio clock authority is not active.");
+    }
+}

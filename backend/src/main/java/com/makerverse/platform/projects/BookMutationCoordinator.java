@@ -4,7 +4,7 @@ import com.makerverse.platform.persistence.DatabaseClockWatermark;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.node.ObjectNode;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnExpression;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
 
@@ -23,8 +23,8 @@ import java.util.UUID;
 
 /** Fenced, owner-scoped Book mutations using the shared durable intent/attempt ledger. */
 @Service
-@Profile("makerverse-disposable-e2e")
-@ConditionalOnProperty(name = "makerverse.book.persistence.enabled", havingValue = "true")
+@Profile("makerverse-disposable-e2e | (production & acceptance & makerverse-authorized-studio-writes)")
+@ConditionalOnExpression("${makerverse.book.persistence.enabled:false} or ${makerverse.brick.persistence.enabled:false}")
 public final class BookMutationCoordinator {
     private final MutationRecoveryStore store = new MutationRecoveryStore();
     private final DatabaseClockWatermark clock;
