@@ -2,6 +2,20 @@
 
 Current status is NOT SATISFIED. This sheet records no decision and authorizes no activation.
 
+## Current evidence disposition
+
+The [January regression](../evidence/acceptance-preauth-20270101.json) reran the disposable suite. The [detailed crosswalk](../PAPER_LOCAL_ACCEPTANCE.md) identifies the geometry, canonical vectors, persistence, export and security tests. The owner must review the original evidence manifests and the following remaining conditions.
+
+| Criterion | Disposition and required evidence |
+| --- | --- |
+| Geometry, nets and fit | Local tests passed for the approved families, bounds and invalid inputs. Review the named vectors and numerical contract in the crosswalk. |
+| Canonicalization | Local canonical byte and fingerprint vectors passed. Historical provenance still includes an unresolved seventh hash. Supply the matching authentic snapshot or record a formal disposition. |
+| Persistence and recovery | Disposable transaction, ownership, replay and recovery tests passed. Hosted clock and authorization remain fenced. Preserve the original recovery evidence. |
+| Exports | Local deterministic PDF and SVG tests passed. Review actual artifact hashes in the historical manifests. General runtime routes remain disabled. |
+| Security | Disposable authenticated and CSRF tests passed. Target ingress and key custody evidence remain outstanding under OR-05 and OR-08. |
+| Resource limits | OD-07 numerical limits were approved. Target capacity and cancellation measurements require a separate bounded authorized window and candidate identity. |
+| Activation | No activation decision is recorded. Request separate scoped authorization only after all applicable criteria are satisfied. |
+
 ## Evidence
 
 Review [the Paper acceptance crosswalk](../PAPER_LOCAL_ACCEPTANCE.md), [completion report](../PAPER_COMPLETION_REPORT.md), [current gate report](../ACCEPTANCE_GATES_EXHAUSTION_20261219.md), and [current regression record](../evidence/acceptance-gates-20261219/regression-run.json). The current manifest contains evidence hashes.

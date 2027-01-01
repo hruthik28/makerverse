@@ -1,0 +1,46 @@
+{
+  "observedDateUtc": "2027-01-01",
+  "implementationCommit": "fc16e71914d1b6aa917a4db86feb31c1bd98d66d",
+  "hosted": {
+    "serviceId": "srv-dcnrkh0ae00c73fk19hg",
+    "deploymentId": "dep-dcrkc9142hec73ape4q0",
+    "applicationCommit": "6bf664161a5c074a651b6425c1d0f91013266c03",
+    "url": "https://makerverse-acceptance-tls.onrender.com/",
+    "browserRootInitial": 503,
+    "browserRootRetry": 200,
+    "browserReadinessRetry": 200,
+    "anonymousSession": 401,
+    "anonymousProjects": 401,
+    "databaseProject": "hdvnatsdjsfchpffsyul",
+    "latestMigration": 21,
+    "failedMigrations": 0,
+    "primary": true,
+    "restrictedRuntimeRoleCount": 1,
+    "clock": "FENCED",
+    "authorityUnset": true,
+    "hostedMutations": false,
+    "emailSent": false,
+    "sslSettingChanged": false
+  },
+  "local": {
+    "backendTests": 323,
+    "backendFailures": 0,
+    "backendSkipped": 0,
+    "postgresFencedBrickRegression": "PASS",
+    "playwrightPassed": 41,
+    "frontendUnitPassed": 24,
+    "frontendBuild": "PASS",
+    "applicationContainerBuild": "PASS",
+    "pythonToolingTests": 217,
+    "pythonToolingSkipped": 4,
+    "pythonToolingFailures": 0,
+    "disposableBackupFailureScenarios": 15,
+    "disposableCrossClusterFailureScenarios": 11
+  },
+  "limitations": [
+    "Hosted authenticated persistence and email receipt remain unverified.",
+    "Local fenced Brick boundary is not registered as a hosted route.",
+    "No new SSL enforcement, key custody, ingress or target capacity evidence was collected.",
+    "Paper remains inactive; OD-PAPER-05 unsatisfied; OR-05 and OR-08 open; production NO_GO."
+  ]
+}

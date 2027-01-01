@@ -1,5 +1,9 @@
 # MAKERVERSE Project Status
 
+## Pre-authorization closure — 2027-01-01
+
+The [evidence index](ACCEPTANCE_EVIDENCE_INDEX_20261231.md) records the new disposable regression and read-only hosted checks. The internal Brick mutation boundary now uses the clock-fenced ledger and checks ownership before reservation. Hosted write routes remain disabled. Production is NO_GO and Paper activation remains blocked. The [owner handoff](closure/FINAL_ACCEPTANCE_OWNER_HANDOFF.md) lists required decisions and stop conditions.
+
 ## Final acceptance preparation
 
 See [owner handoff](closure/FINAL_ACCEPTANCE_OWNER_HANDOFF.md) and [local evidence](evidence/final-closure-local.json). The opt-in cursor adapter and guarded clock draft are implemented. Hosted persistence and Paper remain gated. After starting Docker Desktop, the full disposable regression passed 322 backend tests and 41 Playwright tests. The acceptance service returned HTTP 200 after redeployment. Production remains NO_GO.

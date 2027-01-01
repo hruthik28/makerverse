@@ -1,5 +1,9 @@
 # Acceptance evidence index — 2026-12-31
 
+## Pre-authorization verification — 2027-01-01
+
+The [new observation](evidence/acceptance-preauth-20270101.json) and [browser capture](evidence/acceptance-preauth-browser-20270101.png) are sealed by the [SHA-256 manifest](evidence/acceptance-preauth-20270101.sha256). The tested local implementation adds an internal fenced Brick mutation boundary. It is not wired to hosted routes. The live service still runs the previously deployed commit. Anonymous browser checks recovered from an initial Render loading 503 to root and readiness 200, with protected endpoints 401. No hosted writes or messages were sent. See the [owner handoff](closure/FINAL_ACCEPTANCE_OWNER_HANDOFF.md) for decisions and stop conditions.
+
 Production remains **NO_GO**. No Paper runtime activation or production change is authorized. This index records local work and observations separately from hosted acceptance.
 
 ## Final blocker verification
