@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUtc": "2027-01-01T17:18:35.913620+00:00",
+  "scope": "hosted read-only provider observation",
+  "project": {
+    "id": "hdvnatsdjsfchpffsyul",
+    "name": "makerverse-public-acceptance",
+    "status": "ACTIVE_HEALTHY",
+    "postgresMajor": 17
+  },
+  "observations": {
+    "primary": true,
+    "applicationMigration": 21,
+    "failedMigrations": 0,
+    "pristineFenced": true,
+    "visibleRuntimeSessions": 0,
+    "visibleRuntimeTlsSessions": 0,
+    "runtimeRoleScoped": true
+  },
+  "methods": [
+    "Supabase project metadata",
+    "Read-only SQL aggregate over flyway_schema_history, database_clock_watermark, pg_stat_activity, pg_stat_ssl, pg_roles and has_table_privilege"
+  ],
+  "limitations": [
+    "The runtime role check confirms login without superuser, role creation, database creation or bypass-RLS privileges, clock SELECT and no clock UPDATE.",
+    "Zero visible runtime sessions do not establish client TLS, PostgreSQL-facing TLS or session affinity.",
+    "No backup or restore was verified; no custodian approvals or SSL setting changes were observed or performed."
+  ],
+  "changesPerformed": false,
+  "nextOperation": "Obtain protected recovery evidence and database-custodian SSL authorization. Obtain independent clock lineage and epoch approval and separate custodian provisioning authorization after session-affinity verification."
+}

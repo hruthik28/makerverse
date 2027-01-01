@@ -1,0 +1,252 @@
+{
+  "environment": "local",
+  "checks": [
+    {
+      "directory": ".",
+      "command": [
+        "C:\\Users\\REDACTED\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "ops/verification",
+        "-p",
+        "test_*.py"
+      ],
+      "startUtc": "2027-01-01T17:17:10.999422+00:00",
+      "endUtc": "2027-01-01T17:17:11.189075+00:00",
+      "exitCode": 0,
+      "outputSha256": "26d94dc49966a9038fd2a003705c2b8fd81b0a401b9c059a9f291c8bdd104bc3",
+      "outputLines": 5,
+      "summary": [
+        "Ran 7 tests in 0.036s"
+      ]
+    },
+    {
+      "directory": ".",
+      "command": [
+        "C:\\Users\\REDACTED\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "ops/closure-resource",
+        "-p",
+        "test_*.py"
+      ],
+      "startUtc": "2027-01-01T17:17:11.189170+00:00",
+      "endUtc": "2027-01-01T17:17:11.461442+00:00",
+      "exitCode": 0,
+      "outputSha256": "d4a2c6021ab1ed039535616c57f3a3b05cf69e5bb1aaa059bc5fe4bc5865cb0c",
+      "outputLines": 5,
+      "summary": [
+        "Ran 2 tests in 0.128s"
+      ]
+    },
+    {
+      "directory": ".",
+      "command": [
+        "C:\\Users\\REDACTED\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "ops/closure",
+        "-p",
+        "test_*.py"
+      ],
+      "startUtc": "2027-01-01T17:17:11.461523+00:00",
+      "endUtc": "2027-01-01T17:17:11.627604+00:00",
+      "exitCode": 0,
+      "outputSha256": "5e37aac41945e4d5ca99fb3f80bfe0447928454f85cb94e924b1e16accb3d129",
+      "outputLines": 5,
+      "summary": [
+        "Ran 1 test in 0.034s"
+      ]
+    },
+    {
+      "directory": ".",
+      "command": [
+        "C:\\Users\\REDACTED\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "ops/verification/verify-current-visual.py"
+      ],
+      "startUtc": "2027-01-01T17:17:11.627691+00:00",
+      "endUtc": "2027-01-01T17:17:11.919244+00:00",
+      "exitCode": 0,
+      "outputSha256": "be60d457a1fde2d91e90beb513c221b08e16cd08d5ce504a53918b671f6676ca",
+      "outputLines": 1,
+      "summary": [
+        "Verified 89 pending WP11 references source-set-sha256:fbd36b544a342c04c19573d7c28604f10f3cee3ceffea53ca8f03a711d9314b6"
+      ]
+    },
+    {
+      "directory": ".",
+      "command": [
+        "C:\\Users\\REDACTED\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "docs/closure/visual-archive-verify.py"
+      ],
+      "startUtc": "2027-01-01T17:17:11.919314+00:00",
+      "endUtc": "2027-01-01T17:17:12.182146+00:00",
+      "exitCode": 0,
+      "outputSha256": "de050e92ccf38707381f6d8803c68a0a4e71a35a6e6ddfd4e689ad3b86c97de4",
+      "outputLines": 65,
+      "summary": []
+    },
+    {
+      "directory": ".",
+      "command": [
+        "pwsh",
+        "-NoProfile",
+        "-File",
+        "ops/security/Test-RedactedSecurityConfiguration.Tests.ps1"
+      ],
+      "startUtc": "2027-01-01T17:17:12.182315+00:00",
+      "endUtc": "2027-01-01T17:17:21.022972+00:00",
+      "exitCode": 0,
+      "outputSha256": "93bc60d28ef5c7b02441f2a9cec1ef215ec1a503442e74012d46689f088f2ea2",
+      "outputLines": 1,
+      "summary": [
+        "Redacted security configuration validator: 12 synthetic scenarios passed."
+      ]
+    },
+    {
+      "directory": ".",
+      "command": [
+        "pwsh",
+        "-NoProfile",
+        "-File",
+        "ops/security/Test-TargetSecurityEvidence.Tests.ps1"
+      ],
+      "startUtc": "2027-01-01T17:17:21.023057+00:00",
+      "endUtc": "2027-01-01T17:17:26.734627+00:00",
+      "exitCode": 0,
+      "outputSha256": "0cf40a3f9758738787c8ad42bce34c64b741b7d6f4a1e99b28fd26d4e3cd6eaf",
+      "outputLines": 1,
+      "summary": [
+        "Target security evidence validator: 8 scenarios passed (synthetic)."
+      ]
+    },
+    {
+      "directory": ".",
+      "command": [
+        "pwsh",
+        "-NoProfile",
+        "-File",
+        "ops/closure/Test-SecurityHandoff.Tests.ps1"
+      ],
+      "startUtc": "2027-01-01T17:17:26.734729+00:00",
+      "endUtc": "2027-01-01T17:17:34.367530+00:00",
+      "exitCode": 0,
+      "outputSha256": "0bb64f8c7bdeb130b332c1140416c56a231f5b007b8a5fe4a22528b3ec532389",
+      "outputLines": 5,
+      "summary": [
+        "Synthetic handoff smoke tests passed."
+      ]
+    },
+    {
+      "directory": ".",
+      "command": [
+        "pwsh",
+        "-NoProfile",
+        "-File",
+        "ops/recovery/Test-RecoveryEvidence.Tests.ps1"
+      ],
+      "startUtc": "2027-01-01T17:17:34.367629+00:00",
+      "endUtc": "2027-01-01T17:17:40.535454+00:00",
+      "exitCode": 0,
+      "outputSha256": "c71a761635d43fc2aec8147b64a490f42c9aba160cf2d95239c5f864e0c45f3a",
+      "outputLines": 1,
+      "summary": [
+        "Recovery manifest synthetic tests passed (10 scenarios)."
+      ]
+    },
+    {
+      "directory": ".",
+      "command": [
+        "pwsh",
+        "-NoProfile",
+        "-File",
+        "ops/verification/Test-WP14Blockers.Tests.ps1"
+      ],
+      "startUtc": "2027-01-01T17:17:40.535542+00:00",
+      "endUtc": "2027-01-01T17:17:52.634574+00:00",
+      "exitCode": 0,
+      "outputSha256": "d5a4db41899977f9ab49eb5996b8a3cc5797fd653ec49d551bea3aee2a1b6b92",
+      "outputLines": 1,
+      "summary": [
+        "WP14 blocker validator: 10 scenarios passed."
+      ]
+    },
+    {
+      "directory": ".",
+      "command": [
+        "pwsh",
+        "-NoProfile",
+        "-File",
+        "ops/verification/Test-WP14Evidence.Tests.ps1"
+      ],
+      "startUtc": "2027-01-01T17:17:52.634659+00:00",
+      "endUtc": "2027-01-01T17:18:00.631685+00:00",
+      "exitCode": 0,
+      "outputSha256": "0ed54d42c61d9152c5432f72ed5960e100e229ae003bfc2dac95b40c0e83af05",
+      "outputLines": 1,
+      "summary": [
+        "WP14 manifest validator: 12 scenarios passed."
+      ]
+    },
+    {
+      "directory": ".",
+      "command": [
+        "pwsh",
+        "-NoProfile",
+        "-File",
+        "ops/verification/Test-EvidenceProvenance.ps1"
+      ],
+      "startUtc": "2027-01-01T17:18:00.631762+00:00",
+      "endUtc": "2027-01-01T17:18:01.473963+00:00",
+      "exitCode": 0,
+      "outputSha256": "f04e94db6ca00e3065fe5bf4e24f55ba11ad46b792db4f306d21e9e3502b6bae",
+      "outputLines": 3,
+      "summary": [
+        "ArtifactEntries=262 LocalLinks=469 Failures=0"
+      ]
+    },
+    {
+      "directory": "frontend",
+      "command": [
+        "npm.cmd",
+        "run",
+        "test:unit"
+      ],
+      "startUtc": "2027-01-01T17:18:01.474045+00:00",
+      "endUtc": "2027-01-01T17:18:02.317232+00:00",
+      "exitCode": 0,
+      "outputSha256": "a6b536788530fa69528f381e5e079e48896241cf04c85dffaba0371d0777318c",
+      "outputLines": 11,
+      "summary": [
+        "Test Files  8 passed (8)",
+        "Tests  25 passed (25)",
+        "Duration  307ms (tests 46%, import 29%, transform 13%, worker 11%, environment 1%)"
+      ]
+    },
+    {
+      "directory": "frontend",
+      "command": [
+        "npm.cmd",
+        "run",
+        "build"
+      ],
+      "startUtc": "2027-01-01T17:18:02.317313+00:00",
+      "endUtc": "2027-01-01T17:18:03.391713+00:00",
+      "exitCode": 0,
+      "outputSha256": "a0102b0688703700a2f7a433389ae066c5bc62015606662991f6d8b06f2adeea",
+      "outputLines": 12,
+      "summary": []
+    }
+  ]
+}

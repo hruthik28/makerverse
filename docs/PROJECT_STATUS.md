@@ -1,3 +1,15 @@
+## Privacy-safe parallel closure follow-up
+
+The guarded studio runner now restores server-read historical content.
+Sanitized OR-05/OR-08 intake requires typed, candidate-bound observations.
+The unchanged application regression was reused and the revised local
+verification campaign passed. No personal mailbox was accessed and no
+hosted writes or messages were sent.
+
+See the [resumed gate ledger](closure/RESUMED_CLOSURE_GATE_LEDGER_20270101.json)
+and [privacy-safe authority requests](closure/privacy-safe-requests-20270101/README.md).
+Production remains NO_GO and Paper activation remains blocked.
+
 ## Parallel acceptance closure — 2027-01-01
 
 The local source-bound campaign passed its seven checks. Cursor status now

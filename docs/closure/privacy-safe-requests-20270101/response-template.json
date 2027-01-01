@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "gate": null,
+  "authorityRole": null,
+  "decision": null,
+  "scopeReference": null,
+  "candidateCommit": null,
+  "sourceIdentity": null,
+  "registrySha256": null,
+  "evidenceReferences": [],
+  "approvalReference": null,
+  "verifiedAt": null,
+  "expiresAt": null,
+  "controlledAttestationReference": null,
+  "note": "Unsigned intake reference only. Verify the actual signed authority record using the independently pinned trust policy."
+}

@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 1,
+  "candidateBinding": {
+    "path": "docs/closure/privacy-safe-requests-20270101/candidate-binding.json",
+    "sha256": "90705471dce01756613065841627d59c68502e7b79f3c9752f22eddf7926fbdd"
+  },
+  "requests": [
+    {
+      "gate": "visual-owner",
+      "authorityRole": "Product owner",
+      "request": {
+        "path": "docs/closure/privacy-safe-requests-20270101/visual-owner.md",
+        "sha256": "e8485e32bbf4d9cdd82f39d35d65001f1c41fd769bf2e26033f10890d9d558cd"
+      },
+      "delivery": "UNSENT",
+      "response": "NO_VERIFIED_RESPONSE",
+      "contact": "Trusted authority channel to be verified by the operator"
+    },
+    {
+      "gate": "od07-owner",
+      "authorityRole": "Product owner",
+      "request": {
+        "path": "docs/closure/privacy-safe-requests-20270101/od07-owner.md",
+        "sha256": "07fdbe2752aff5f76d9bdac99e5d2e0c95b9413253e1b6ae0a869665ef56cf82"
+      },
+      "delivery": "UNSENT",
+      "response": "NO_VERIFIED_RESPONSE",
+      "contact": "Trusted authority channel to be verified by the operator"
+    },
+    {
+      "gate": "resource-target",
+      "authorityRole": "Deployment and environment operator",
+      "request": {
+        "path": "docs/closure/privacy-safe-requests-20270101/resource-target.md",
+        "sha256": "5ed2a4ba0ec0425a423363520ca0f43891a045cf62856f4796db17f79fcd441d"
+      },
+      "delivery": "UNSENT",
+      "response": "NO_VERIFIED_RESPONSE",
+      "contact": "Trusted authority channel to be verified by the operator"
+    },
+    {
+      "gate": "resource-policy-comparison",
+      "authorityRole": "Product owner and environment operator",
+      "request": {
+        "path": "docs/closure/privacy-safe-requests-20270101/resource-policy-comparison.md",
+        "sha256": "96f38b88bec01a7726aa2c8b33792f8e084e174124c06456efa895ae46e04b94"
+      },
+      "delivery": "UNSENT",
+      "response": "NO_VERIFIED_RESPONSE",
+      "contact": "Trusted authority channel to be verified by the operator"
+    },
+    {
+      "gate": "clock-provisioning-authorization",
+      "authorityRole": "Database custodian",
+      "request": {
+        "path": "docs/closure/privacy-safe-requests-20270101/clock-provisioning-authorization.md",
+        "sha256": "b287667ffef828a0ff8f0a315c87d7ac1c309a9db09f3b668c63d91732695842"
+      },
+      "delivery": "UNSENT",
+      "response": "NO_VERIFIED_RESPONSE",
+      "contact": "Trusted authority channel to be verified by the operator"
+    },
+    {
+      "gate": "cursor-target",
+      "authorityRole": "Key custodian",
+      "request": {
+        "path": "docs/closure/privacy-safe-requests-20270101/cursor-target.md",
+        "sha256": "1fdeddc05fa1a544a8dd1c9741b3a46f881b16b886c85b1bb26f9c86eb5cb217"
+      },
+      "delivery": "UNSENT",
+      "response": "NO_VERIFIED_RESPONSE",
+      "contact": "Trusted authority channel to be verified by the operator"
+    },
+    {
+      "gate": "proxy-target",
+      "authorityRole": "Deployment security owner",
+      "request": {
+        "path": "docs/closure/privacy-safe-requests-20270101/proxy-target.md",
+        "sha256": "5471d46facb3674ec174f4a710c7f3949d5ac30e70fc5a70b2dc651f1f34ffbf"
+      },
+      "delivery": "UNSENT",
+      "response": "NO_VERIFIED_RESPONSE",
+      "contact": "Trusted authority channel to be verified by the operator"
+    },
+    {
+      "gate": "security-target",
+      "authorityRole": "Deployment security owner",
+      "request": {
+        "path": "docs/closure/privacy-safe-requests-20270101/security-target.md",
+        "sha256": "a42c5813edda58a9ecb290eef4d8c2c214f6660ebf98d78b19eda69ae5d80df3"
+      },
+      "delivery": "UNSENT",
+      "response": "NO_VERIFIED_RESPONSE",
+      "contact": "Trusted authority channel to be verified by the operator"
+    },
+    {
+      "gate": "clock-target",
+      "authorityRole": "Clock authority",
+      "request": {
+        "path": "docs/closure/privacy-safe-requests-20270101/clock-target.md",
+        "sha256": "907b288a84f800fcc52e411424653304e27456877c7db1b3508909b217028fd6"
+      },
+      "delivery": "UNSENT",
+      "response": "NO_VERIFIED_RESPONSE",
+      "contact": "Trusted authority channel to be verified by the operator"
+    },
+    {
+      "gate": "recovery-target",
+      "authorityRole": "Database custodian",
+      "request": {
+        "path": "docs/closure/privacy-safe-requests-20270101/recovery-target.md",
+        "sha256": "b028b0edfadf346b05c87ad79f7cfc90c861007f3f6aff2677715c25caabb27a"
+      },
+      "delivery": "UNSENT",
+      "response": "NO_VERIFIED_RESPONSE",
+      "contact": "Trusted authority channel to be verified by the operator"
+    },
+    {
+      "gate": "deployment-configuration",
+      "authorityRole": "Deployment owner",
+      "request": {
+        "path": "docs/closure/privacy-safe-requests-20270101/deployment-configuration.md",
+        "sha256": "373c71e06fc3eb8c528ccd5dc866639bb6252e8c3b6d9d3d18dc182aebd1f290"
+      },
+      "delivery": "UNSENT",
+      "response": "NO_VERIFIED_RESPONSE",
+      "contact": "Trusted authority channel to be verified by the operator"
+    },
+    {
+      "gate": "migration-target",
+      "authorityRole": "Database custodian and environment operator",
+      "request": {
+        "path": "docs/closure/privacy-safe-requests-20270101/migration-target.md",
+        "sha256": "eb2a2a70e711d7a0d9a40dc282470ae094336d78cd89ae945a918621c6fa8af5"
+      },
+      "delivery": "UNSENT",
+      "response": "NO_VERIFIED_RESPONSE",
+      "contact": "Trusted authority channel to be verified by the operator"
+    },
+    {
+      "gate": "rollback-target",
+      "authorityRole": "Environment operator",
+      "request": {
+        "path": "docs/closure/privacy-safe-requests-20270101/rollback-target.md",
+        "sha256": "27c494070e2fb90077e7f342c9db8c88da2b35c4fbdb8d718f3eb9d3da275b2a"
+      },
+      "delivery": "UNSENT",
+      "response": "NO_VERIFIED_RESPONSE",
+      "contact": "Trusted authority channel to be verified by the operator"
+    },
+    {
+      "gate": "paper-history",
+      "authorityRole": "Evidence custodian and product owner",
+      "request": {
+        "path": "docs/closure/privacy-safe-requests-20270101/paper-history.md",
+        "sha256": "cb44f834ef004af67e4eb09266ba27217b5df992056e28ce61eb47afa4254283"
+      },
+      "delivery": "UNSENT",
+      "response": "NO_VERIFIED_RESPONSE",
+      "contact": "Trusted authority channel to be verified by the operator"
+    },
+    {
+      "gate": "paper-owner",
+      "authorityRole": "Product owner",
+      "request": {
+        "path": "docs/closure/privacy-safe-requests-20270101/paper-owner.md",
+        "sha256": "811049a78a12bc7753a37826fd8dd9bd4abf2d18536313f004fba59c423d4846"
+      },
+      "delivery": "UNSENT",
+      "response": "NO_VERIFIED_RESPONSE",
+      "contact": "Trusted authority channel to be verified by the operator"
+    },
+    {
+      "gate": "paper-activation",
+      "authorityRole": "Product owner and deployment owner",
+      "request": {
+        "path": "docs/closure/privacy-safe-requests-20270101/paper-activation.md",
+        "sha256": "02781fee51a5a33ecd5367ba938486ea590f4eace5eda4c484d9048541d66e5c"
+      },
+      "delivery": "UNSENT",
+      "response": "NO_VERIFIED_RESPONSE",
+      "contact": "Trusted authority channel to be verified by the operator"
+    },
+    {
+      "gate": "shared-assistance",
+      "authorityRole": "Product owner",
+      "request": {
+        "path": "docs/closure/privacy-safe-requests-20270101/shared-assistance.md",
+        "sha256": "d1d26bbc913a112e800ff2f4fdf12d2a7e147a46f720fbc8fb3de144a39466b6"
+      },
+      "delivery": "UNSENT",
+      "response": "NO_VERIFIED_RESPONSE",
+      "contact": "Trusted authority channel to be verified by the operator"
+    },
+    {
+      "gate": "shared-workflow",
+      "authorityRole": "Product owner",
+      "request": {
+        "path": "docs/closure/privacy-safe-requests-20270101/shared-workflow.md",
+        "sha256": "e82f0506e0e4a3750387dc96e2860c40ee221cf56ab51dfa233386cb1012d2c9"
+      },
+      "delivery": "UNSENT",
+      "response": "NO_VERIFIED_RESPONSE",
+      "contact": "Trusted authority channel to be verified by the operator"
+    },
+    {
+      "gate": "release",
+      "authorityRole": "Release authority",
+      "request": {
+        "path": "docs/closure/privacy-safe-requests-20270101/release.md",
+        "sha256": "e73f3404ee28024a4263e8ee74410360686f3e1c42ce2c1109584c6a1afd1445"
+      },
+      "delivery": "UNSENT",
+      "response": "NO_VERIFIED_RESPONSE",
+      "contact": "Trusted authority channel to be verified by the operator"
+    },
+    {
+      "gate": "acceptance-ssl",
+      "authorityRole": "Database custodian",
+      "request": {
+        "path": "docs/closure/privacy-safe-requests-20270101/acceptance-ssl.md",
+        "sha256": "a1f51af06e138651fbb9c77f2853dc4ca20f81a390bda41bc34e815978663333"
+      },
+      "delivery": "UNSENT",
+      "response": "NO_VERIFIED_RESPONSE",
+      "contact": "Trusted authority channel to be verified by the operator"
+    },
+    {
+      "gate": "acceptance-persistence",
+      "authorityRole": "Acceptance and deployment owners",
+      "request": {
+        "path": "docs/closure/privacy-safe-requests-20270101/acceptance-persistence.md",
+        "sha256": "e84c0cf65056bebc306689cce56a91a462e34d94d025156a4a258cf2c0ff4e82"
+      },
+      "delivery": "UNSENT",
+      "response": "NO_VERIFIED_RESPONSE",
+      "contact": "Trusted authority channel to be verified by the operator"
+    },
+    {
+      "gate": "mailjet-delivery",
+      "authorityRole": "Sender custodian and controlled recipient",
+      "request": {
+        "path": "docs/closure/privacy-safe-requests-20270101/mailjet-delivery.md",
+        "sha256": "09d5ab71f9aaec93d3004d2c958019931b3f43882d1ec773f2960e9b32df4101"
+      },
+      "delivery": "UNSENT",
+      "response": "NO_VERIFIED_RESPONSE",
+      "contact": "Trusted authority channel to be verified by the operator"
+    },
+    {
+      "gate": "acceptance-session-affinity",
+      "authorityRole": "Database custodian",
+      "request": {
+        "path": "docs/closure/privacy-safe-requests-20270101/acceptance-session-affinity.md",
+        "sha256": "04bf1d7d6811c8acf5f5d707dabc8b03c1f232c19d3b1917733b49da788e94dc"
+      },
+      "delivery": "UNSENT",
+      "response": "NO_VERIFIED_RESPONSE",
+      "contact": "Trusted authority channel to be verified by the operator"
+    }
+  ],
+  "note": "No personal mailbox access or messages. Requests are unsigned and grant no authority."
+}
