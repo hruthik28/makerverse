@@ -54,12 +54,22 @@ public final class AcceptanceStudioWriteGuard {
         if (!Boolean.TRUE.equals(active))
             throw new IllegalStateException("Acceptance studio clock authority is not active.");
         try (var connection = dataSource.getConnection()) {
+            var endpoint = AcceptanceConnectionEvidence.classifyEndpoint(connection.getMetaData().getURL());
+            if (!allowsSessionFence(endpoint))
+                throw new IllegalStateException("Acceptance studio writes require a session-capable database endpoint.");
             if (!secureForWrites(AcceptanceConnectionEvidence.inspect(connection,
                     environment.getProperty("MAKERVERSE_DATABASE_USER", ""))))
                 throw new IllegalStateException("Acceptance studio database TLS or role evidence is incomplete.");
         } catch (SQLException failure) {
             throw new IllegalStateException("Acceptance studio database TLS evidence is unavailable.");
         }
+    }
+
+    // Endpoint mode is only a prerequisite. The custodian must still demonstrate
+    // session affinity and lock contention before provisioning the clock.
+    static boolean allowsSessionFence(AcceptanceConnectionEvidence.Endpoint endpoint) {
+        return endpoint == AcceptanceConnectionEvidence.Endpoint.SUPABASE_SHARED_SESSION
+                || endpoint == AcceptanceConnectionEvidence.Endpoint.SUPABASE_DIRECT;
     }
 
     static boolean secureForWrites(AcceptanceConnectionEvidence.Observation observation) {

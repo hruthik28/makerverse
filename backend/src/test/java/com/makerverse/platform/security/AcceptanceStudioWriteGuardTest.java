@@ -3,6 +3,7 @@ package com.makerverse.platform.security;
 import java.util.UUID;
 import java.sql.SQLException;
 import java.sql.Connection;
+import java.sql.DatabaseMetaData;
 import javax.sql.DataSource;
 import org.junit.jupiter.api.Test;
 import org.springframework.mock.env.MockEnvironment;
@@ -78,10 +79,13 @@ class AcceptanceStudioWriteGuardTest {
         when(jdbc.queryForObject(anyString(), eq(Boolean.class), eq(UUID.fromString(lineage)),
                 eq(UUID.fromString(epoch)))).thenReturn(true);
         var connection = mock(Connection.class);
+        var metadata = mock(DatabaseMetaData.class);
+        when(connection.getMetaData()).thenReturn(metadata);
+        when(metadata.getURL()).thenReturn("jdbc:postgresql://region.pooler.supabase.com:5432/app");
         when(source.getConnection()).thenReturn(connection);
         var guard = new AcceptanceStudioWriteGuard(env, jdbc, source, "approval-123", lineage, epoch);
         var peer = AcceptanceConnectionEvidence.ClientTls.PEER_CERT_PRESENT;
-        try (var inspection = mockStatic(AcceptanceConnectionEvidence.class)) {
+        try (var inspection = mockStatic(AcceptanceConnectionEvidence.class, CALLS_REAL_METHODS)) {
             inspection.when(() -> AcceptanceConnectionEvidence.inspect(connection, "runtime"))
                     .thenReturn(new AcceptanceConnectionEvidence.Observation(true, true, true, false, true, peer),
                             new AcceptanceConnectionEvidence.Observation(true, true, true, true, true, peer));
@@ -89,5 +93,14 @@ class AcceptanceStudioWriteGuardTest {
             guard.verify();
         }
         verify(connection, times(2)).close();
+    }
+
+    @Test void rejectsTransactionPoolersAndUnknownEndpoints() {
+        for (var endpoint : AcceptanceConnectionEvidence.Endpoint.values()) {
+            boolean expected = endpoint == AcceptanceConnectionEvidence.Endpoint.SUPABASE_SHARED_SESSION
+                    || endpoint == AcceptanceConnectionEvidence.Endpoint.SUPABASE_DIRECT;
+            if (expected) assertTrue(AcceptanceStudioWriteGuard.allowsSessionFence(endpoint));
+            else assertFalse(AcceptanceStudioWriteGuard.allowsSessionFence(endpoint));
+        }
     }
 }
