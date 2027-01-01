@@ -88,7 +88,11 @@ test('authenticated Book calculation displays both bindings, validation, fit and
   await page.goto(`/#/verify-email?token=${encodeURIComponent(token)}`);
   await page.getByRole('button', { name: 'Verify email' }).click();
   await expect(page.getByRole('heading', { name: 'Your account' })).toBeVisible();
-  await page.getByRole('link', { name: 'Calculate a Book' }).click();
+  await page.getByRole('link', { name: 'Back to projects' }).click();
+  await expect(page.getByRole('heading', { name: 'Continue in a studio' })).toBeVisible();
+  await page.getByRole('link', { name: /New project/ }).click();
+  await page.getByRole('radio', { name: /Book Studio/ }).check();
+  await page.getByRole('button', { name: 'Open studio' }).click();
   await expect(page.getByRole('heading', { name: 'Book calculation' })).toBeVisible();
   // Exercise the real authenticated form at narrow and tablet widths.
   for (const viewport of [{ width: 390, height: 844 }, { width: 900, height: 900 }]) {

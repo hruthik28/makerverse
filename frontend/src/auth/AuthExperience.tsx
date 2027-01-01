@@ -118,7 +118,7 @@ export default function AuthExperience() {
           </form>}
 
           {view !== 'account' && view !== 'login' && <div className="auth-footer"><button type="button" onClick={() => switchView('login')}>Return to sign in</button></div>}
-          <a className="auth-back" href="#/projects">Back to project preview</a>
+          <a className="auth-back" href="#/projects">Back to projects</a>
         </section>
       </main>
       <footer className="auth-footnote">Your account session applies across MAKERVERSE.</footer>

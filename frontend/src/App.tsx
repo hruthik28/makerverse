@@ -123,6 +123,10 @@ function App() {
   function notify(message: string) { setToast(message); }
   function createProject(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (sessionStatus === 'account') {
+      window.location.hash = studioEntries.find(entry => entry.studio === newStudio)!.href;
+      return;
+    }
     const name = newName.trim();
     if (!name) return;
     const now = new Date().toISOString();
@@ -198,7 +202,7 @@ function App() {
           </>}
         </div>
         <div className="topbar-actions">
-          <span className="prototype-pill"><span aria-hidden="true" />Prototype</span>
+          <span className="prototype-pill"><span aria-hidden="true" />{sessionStatus === 'account' ? 'Acceptance' : 'Prototype'}</span>
           <button className="avatar-button" type="button" aria-label={sessionStatus === 'guest' ? 'Guest account options' : sessionStatus === 'account' ? 'Account' : 'Sign in or manage your account'} onClick={() => { window.location.hash = '#/auth'; }}>{sessionStatus === 'guest' ? 'Guest' : sessionStatus === 'account' || route.liveListing ? 'Account' : 'Sign in'}</button>
         </div>
       </header>
@@ -207,13 +211,15 @@ function App() {
         <span className="prototype-note-mark" aria-hidden="true">i</span>
         {route.screen === 'brick-revision-history' || route.screen === 'brick-revision-view'
           ? 'Disposable integration view. Brick revision data is read only.'
-          : route.liveListing ? 'Disposable integration view. Manage saved project metadata.'
+          : route.liveListing ? 'Manage saved project metadata.'
+          : sessionStatus === 'account' ? 'Account workspace. Open a studio to work with your saved designs where available.'
           : 'Prototype preview. Sample designs are illustrations; changes stay in this browser session.'}
       </div>
 
       {activePage && <p className={`service-status service-status--${serviceState}`} role="status" aria-live="polite">
         {serviceState === 'checking' ? 'Checking application service…'
           : route.liveListing ? serviceState === 'available' ? 'Application service connected; saved metadata is loaded for this signed-in owner.' : 'Application service unavailable. Saved project metadata cannot be loaded.'
+            : sessionStatus === 'account' ? serviceState === 'available' ? 'Application service connected.' : 'Application service unavailable. Try again shortly.'
             : serviceState === 'available' ? 'Application service connected; project features remain prototype-only.'
               : 'Application service unavailable. Refresh after the local services are running. Project features remain prototype-only.'}
       </p>}
@@ -231,19 +237,21 @@ function App() {
           <main id="main-content" className={`dashboard-main${route.screen === 'dashboard' ? ' dashboard-studios' : ''}`} tabIndex={-1}>
             {route.screen === 'new' ? <>
               <div className="page-heading page-heading--narrow">
-                <div><p className="eyebrow">New work</p><h1>{title}</h1><p className="lede">Choose a studio and give this project a name. You can start from a supported example in the next step.</p></div>
+                <div><p className="eyebrow">New work</p><h1>{title}</h1><p className="lede">{sessionStatus === 'account' ? 'Choose a studio to open its workspace.' : 'Choose a studio and give this project a name. You can start from a supported example in the next step.'}</p></div>
               </div>
               <form className="project-form" onSubmit={createProject}>
+                {sessionStatus !== 'account' && <>
                 <label className="field-label" htmlFor="project-name">Project name</label>
                 <input id="project-name" name="projectName" autoComplete="off" value={newName} onChange={(event) => setNewName(event.target.value)} placeholder="e.g. Weekend paper lantern…" />
+                </>}
                 <fieldset className="studio-picker">
                   <legend>Choose a studio</legend>
                   <StudioChoice studio="paper" selected={newStudio === 'paper'} onChoose={setNewStudio} title="Paper Studio" subtitle="Foldable models and printable nets" mark="P" />
                   <StudioChoice studio="book" selected={newStudio === 'book'} onChoose={setNewStudio} title="Book Studio" subtitle="Small books, signatures and bindings" mark="B" />
                   <StudioChoice studio="brick" selected={newStudio === 'brick'} onChoose={setNewStudio} title="Brick Studio" subtitle="Structures from a curated parts catalogue" mark="▧" />
                 </fieldset>
-                <div className="form-actions"><a className="button button--quiet" href="#/projects">Cancel</a><button className="button button--primary" type="submit" disabled={!newName.trim()}>Create project <span aria-hidden="true">↗</span></button></div>
-                <p className="prototype-caption">This creates a temporary project in the current prototype session only.</p>
+                <div className="form-actions"><a className="button button--quiet" href="#/projects">Cancel</a><button className="button button--primary" type="submit" disabled={sessionStatus !== 'account' && !newName.trim()}>{sessionStatus === 'account' ? 'Open studio' : 'Create project'} <span aria-hidden="true">↗</span></button></div>
+                <p className="prototype-caption">{sessionStatus === 'account' ? 'Save from the studio when persistence is available.' : 'This creates a temporary project in the current prototype session only.'}</p>
               </form>
             </> : <>
               <div className="page-heading">
@@ -263,7 +271,10 @@ function App() {
                     <span className="studio-entry-arrow" aria-hidden="true">↗</span>
                   </a>)}
               </nav>
-              {route.liveListing ? <ProjectListingPanel /> : <>
+              {route.liveListing ? <ProjectListingPanel /> : sessionStatus === 'account' ? <section className="empty-state">
+                <h2>Continue in a studio</h2>
+                <p>Open Book or Brick to access save and revision controls when acceptance persistence is enabled.</p>
+              </section> : <>
               <section className="project-tools" aria-label="Project list controls">
                 <label className="search-control"><span className="search-icon" aria-hidden="true">⌕</span><span className="visually-hidden">Search projects by name</span><input type="search" name="projectSearch" autoComplete="off" placeholder="Search projects…" value={query} onChange={(event) => setQuery(event.target.value)} /></label>
                 <div className="filter-control"><label htmlFor="studio-filter">Studio</label><select id="studio-filter" value={filter} onChange={(event) => setFilter(event.target.value as 'all' | Studio)}><option value="all">All studios</option><option value="paper">Paper</option><option value="book">Book</option><option value="brick">Brick</option></select></div>
