@@ -253,6 +253,32 @@ class PaperProjectPersistencePostgresIntegrationTest {
         }
     }
 
+    @Test void paperRevisionRejectsTamperedStoredFingerprint() throws Exception {
+        String url=required("MAKERVERSE_TEST_DATABASE_URL"),appPassword=required("MAKERVERSE_TEST_DATABASE_PASSWORD"),migrationPassword=required("MAKERVERSE_TEST_MIGRATOR_PASSWORD");
+        UUID owner=UUID.randomUUID(),foreign=UUID.randomUUID(),lineage=UUID.randomUUID(),epoch=UUID.randomUUID();
+        var persistence=new PaperProjectPersistence(new DriverManagerDataSource(url,"makerverse_app",appPassword),new ObjectMapper(),Duration.ofSeconds(10));
+        String deadline=DEADLINE.format(Instant.now().plusSeconds(240));
+        try {
+            prepareDisposableOwnerAndClock(url,migrationPassword,owner,foreign,lineage,epoch);
+            var created=persistence.create(owner,UUID.randomUUID(),"integrity fixture","PAPER",deadline,lineage,epoch);
+            assertTrue(persistence.getRevision(owner,created.projectId(),created.revisionId()).isPresent());
+            try(var migration=DriverManager.getConnection(url,"makerverse_migrator",migrationPassword);
+                var statement=migration.prepareStatement("UPDATE project_revision SET configuration_hash=? WHERE id=?")) {
+                statement.setBytes(1,new byte[32]);
+                statement.setObject(2,created.revisionId());
+                assertEquals(1,statement.executeUpdate());
+            }
+            assertThrows(PaperProjectPersistence.PersistenceIntegrityException.class,
+                    () -> persistence.getRevision(owner,created.projectId(),created.revisionId()));
+            assertTrue(persistence.getRevision(foreign,created.projectId(),created.revisionId()).isEmpty());
+        } finally {
+            try(var migration=DriverManager.getConnection(url,"makerverse_migrator",migrationPassword);var statement=migration.createStatement()){
+                statement.execute("UPDATE database_clock_watermark SET lifecycle_state='FENCED',lineage_id=NULL,authority_epoch=NULL,watermark_at=NULL,transition_id=NULL,provisioning_evidence_ref=NULL,initialized_at=NULL,updated_at=clock_timestamp() WHERE singleton");
+                statement.execute("DELETE FROM project WHERE owner_user_id='"+owner+"'");
+            }
+        }
+    }
+
     @Test void liveReplayReceiptsAllowTemporaryOverflowThenExpireIntoBoundedReclamation() throws Exception {
         String url=required("MAKERVERSE_TEST_DATABASE_URL"),appPassword=required("MAKERVERSE_TEST_DATABASE_PASSWORD"),migrationPassword=required("MAKERVERSE_TEST_MIGRATOR_PASSWORD");
         UUID owner=UUID.randomUUID(),foreign=UUID.randomUUID(),lineage=UUID.randomUUID(),epoch=UUID.randomUUID();
