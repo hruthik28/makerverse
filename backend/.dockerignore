@@ -13,6 +13,7 @@
 !src/main/java/com/makerverse/platform/brick/BrickCatalogueResolver.java
 !src/main/java/com/makerverse/platform/brick/BrickProjectNotFoundException.java
 !src/main/java/com/makerverse/platform/brick/BrickProjectPersistence.java
+!src/main/java/com/makerverse/platform/brick/FencedBrickMutations.java
 !src/main/java/com/makerverse/platform/brick/BrickRevisionConflictException.java
 !src/main/java/com/makerverse/platform/brick/BrickRevisionRetentionUnavailableException.java
 !src/main/java/com/makerverse/platform/brick/BrickSavedConfigurationController.java

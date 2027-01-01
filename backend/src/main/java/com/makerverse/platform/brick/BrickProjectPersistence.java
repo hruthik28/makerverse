@@ -40,44 +40,78 @@ public class BrickProjectPersistence {
     }
 
     public SavedBrickRevision create(UUID ownerId, BrickDesign design, int catalogueVersion) {
+        return transactions.execute(status -> createInTransaction(ownerId, design, catalogueVersion));
+    }
+
+    private SavedBrickRevision createInTransaction(UUID ownerId, BrickDesign design, int catalogueVersion) {
         Objects.requireNonNull(ownerId); Objects.requireNonNull(design);
         BrickCatalogueRelease release = catalogues.resolve(BrickCatalogueRelease.T10_CANDIDATE_1, catalogueVersion);
         analyzer.assess(design, release);
         UUID projectId = UUID.randomUUID(), revisionId = UUID.randomUUID();
-        return transactions.execute(status -> {
-            jdbc.update("""
-                    INSERT INTO project(id,owner_user_id,studio_type,name,created_at,updated_at,current_version,metadata_version)
-                    VALUES (?,?, 'BRICK','Brick design',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP,1,1)
-                    """, projectId, ownerId);
-            insertRevision(projectId, ownerId, revisionId, 1, design, release);
-            return readOwned(ownerId, projectId, 1);
-        });
+        jdbc.update("""
+                INSERT INTO project(id,owner_user_id,studio_type,name,created_at,updated_at,current_version,metadata_version)
+                VALUES (?,?, 'BRICK','Brick design',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP,1,1)
+                """, projectId, ownerId);
+        insertRevision(projectId, ownerId, revisionId, 1, design, release);
+        return readOwned(ownerId, projectId, 1);
     }
 
     public SavedBrickRevision save(UUID ownerId, UUID projectId, long expectedVersion,
                                    BrickDesign design, int catalogueVersion) {
+        return transactions.execute(status -> saveInTransaction(ownerId, projectId, expectedVersion, design, catalogueVersion));
+    }
+
+    private SavedBrickRevision saveInTransaction(UUID ownerId, UUID projectId, long expectedVersion,
+                                                  BrickDesign design, int catalogueVersion) {
         Objects.requireNonNull(ownerId); Objects.requireNonNull(projectId); Objects.requireNonNull(design);
         if (expectedVersion < 1) throw new IllegalArgumentException("expected version must be positive");
         BrickCatalogueRelease release = catalogues.resolve(BrickCatalogueRelease.T10_CANDIDATE_1, catalogueVersion);
         analyzer.assess(design, release);
         UUID revisionId = UUID.randomUUID();
-        return transactions.execute(status -> {
-            Long currentVersion = jdbc.query("""
-                    SELECT current_version FROM project
-                     WHERE id=? AND owner_user_id=? AND studio_type='BRICK' FOR UPDATE
-                    """, rs -> rs.next() ? rs.getLong(1) : null, projectId, ownerId);
-            if (currentVersion == null) throw new BrickProjectNotFoundException();
-            if (currentVersion != expectedVersion) throw new BrickRevisionConflictException(expectedVersion, currentVersion);
-            long nextVersion = Math.addExact(currentVersion, 1);
-            insertRevision(projectId, ownerId, revisionId, nextVersion, design, release);
-            int advanced = jdbc.update("""
-                    UPDATE project SET current_version=?,updated_at=CURRENT_TIMESTAMP
-                     WHERE id=? AND owner_user_id=? AND studio_type='BRICK' AND current_version=?
-                    """, nextVersion, projectId, ownerId, expectedVersion);
-            if (advanced != 1) throw new BrickRevisionConflictException(expectedVersion, currentVersion);
-            enforceRetentionCap(projectId);
-            return readOwned(ownerId, projectId, nextVersion);
-        });
+        Long currentVersion = jdbc.query("""
+                SELECT current_version FROM project
+                 WHERE id=? AND owner_user_id=? AND studio_type='BRICK' FOR UPDATE
+                """, rs -> rs.next() ? rs.getLong(1) : null, projectId, ownerId);
+        if (currentVersion == null) throw new BrickProjectNotFoundException();
+        if (currentVersion != expectedVersion) throw new BrickRevisionConflictException(expectedVersion, currentVersion);
+        long nextVersion = Math.addExact(currentVersion, 1);
+        insertRevision(projectId, ownerId, revisionId, nextVersion, design, release);
+        int advanced = jdbc.update("""
+                UPDATE project SET current_version=?,updated_at=CURRENT_TIMESTAMP
+                 WHERE id=? AND owner_user_id=? AND studio_type='BRICK' AND current_version=?
+                """, nextVersion, projectId, ownerId, expectedVersion);
+        if (advanced != 1) throw new BrickRevisionConflictException(expectedVersion, currentVersion);
+        enforceRetentionCap(projectId);
+        return readOwned(ownerId, projectId, nextVersion);
+    }
+
+    void requireOwned(UUID owner, UUID project) {
+        Boolean owned = jdbc.query("SELECT true FROM project WHERE id=? AND owner_user_id=? AND studio_type='BRICK'",
+                rs -> rs.next() ? rs.getBoolean(1) : false, project, owner);
+        if (!Boolean.TRUE.equals(owned)) throw new BrickProjectNotFoundException();
+    }
+
+    // Only the fenced coordinator supplies this connection. Never commit it here.
+    SavedBrickRevision writeFenced(java.sql.Connection connection, UUID owner, UUID project, Long expected,
+                                   BrickDesign design, int catalogueVersion, ObjectMapper mapper) {
+        var connectionJdbc = new JdbcTemplate(
+                new org.springframework.jdbc.datasource.SingleConnectionDataSource(connection, true));
+        var bound = new BrickProjectPersistence(connectionJdbc,
+                transactions, new DatabaseBrickCatalogueResolver(connectionJdbc), mapper);
+        return project == null ? bound.createInTransaction(owner, design, catalogueVersion)
+                : bound.saveInTransaction(owner, project, Objects.requireNonNull(expected), design, catalogueVersion);
+    }
+
+    byte[] requestIdentity(BrickDesign design, int catalogueVersion, Long expected) {
+        var release = catalogues.resolve(BrickCatalogueRelease.T10_CANDIDATE_1, catalogueVersion);
+        analyzer.assess(design, release);
+        var snapshot = codec.encode(null, design, catalogueVersion, release.releaseId());
+        var mapper = new ObjectMapper();
+        var body = mapper.createObjectNode();
+        body.put("studio", "BRICK");
+        body.put("snapshot", java.util.Base64.getEncoder().encodeToString(snapshot.snapshot()));
+        if (expected != null) body.put("expectedVersion", expected);
+        return mapper.writeValueAsBytes(body);
     }
 
     public SavedBrickRevision reopen(UUID ownerId, UUID projectId, long version) {

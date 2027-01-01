@@ -38,6 +38,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
         "makerverse.email.outbox-key=${MAKERVERSE_TEST_OUTBOX_KEY}",
         "makerverse.book.persistence.enabled=true",
         "makerverse.book.export.enabled=true",
+        "makerverse.brick.persistence.enabled=true",
         "makerverse.database-clock.lineage-id=${MAKERVERSE_CURSOR_CLOCK_LINEAGE_ID}",
         "makerverse.database-clock.authority-epoch=${MAKERVERSE_CURSOR_CLOCK_AUTHORITY_EPOCH}"
 })
@@ -51,6 +52,9 @@ class BookSavedWorkflowPostgresHttpIntegrationTest {
     @Autowired MockMvc mvc;
     @Autowired JdbcTemplate jdbc;
     @Autowired PasswordEncoder passwords;
+    @Autowired com.makerverse.platform.brick.BrickProjectPersistence brick;
+    @Autowired com.makerverse.platform.projects.BookMutationCoordinator coordinator;
+    @Autowired tools.jackson.databind.ObjectMapper mapper;
 
     @BeforeAll static void provisionClock() throws Exception {
         clockFixture(true);
@@ -104,6 +108,28 @@ class BookSavedWorkflowPostgresHttpIntegrationTest {
     }
 
     // Recovery evidence is immutable. The disposable database is removed by the test harness.
+
+    @Test void fencedBrickWritesReplayRestoreAndRejectForeignOwners() {
+        var mutations = new com.makerverse.platform.brick.FencedBrickMutations(coordinator, brick, mapper);
+        var design = new com.makerverse.brick.BrickDesign("test", java.util.List.of(
+                new com.makerverse.brick.BrickPlacement("a", "unit", "red", 0, 0, 0, 0)), java.util.Map.of());
+        var operation = UUID.randomUUID();
+        String deadline = deadline();
+        var created = mutations.execute(owner, null, operation, deadline, null, design, 1);
+        org.junit.jupiter.api.Assertions.assertEquals(created,
+                mutations.execute(owner, null, operation, deadline, null, design, 1));
+        var saved = mutations.execute(owner, created.projectId(), UUID.randomUUID(), deadline, 1L, design, 1);
+        org.junit.jupiter.api.Assertions.assertEquals(2, saved.version());
+        var first = brick.reopen(owner, created.projectId(), 1);
+        brick.readCurrentForExport(owner, created.projectId(), saved.revisionId());
+        var restored = mutations.execute(owner, created.projectId(), UUID.randomUUID(), deadline, 2L, first.design(), 1);
+        org.junit.jupiter.api.Assertions.assertEquals(3, restored.version());
+        org.junit.jupiter.api.Assertions.assertEquals(3, brick.history(owner, created.projectId()).revisions().size());
+        org.junit.jupiter.api.Assertions.assertThrows(com.makerverse.platform.brick.BrickProjectNotFoundException.class,
+                () -> mutations.execute(other, created.projectId(), UUID.randomUUID(), deadline, 3L, design, 1));
+        org.junit.jupiter.api.Assertions.assertThrows(com.makerverse.platform.brick.BrickProjectNotFoundException.class,
+                () -> brick.readCurrentForExport(other, created.projectId(), restored.revisionId()));
+    }
 
     @Test void bothBindingsSaveReopenAndExportOnlyCurrentOwnedFittingRevision() throws Exception {
         Session session = login(email), foreign = login(otherEmail);
