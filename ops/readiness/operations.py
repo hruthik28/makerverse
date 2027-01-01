@@ -65,6 +65,12 @@ def playwright_summary(text):
     return count
 
 
+def validation_migration_counts(text, expected):
+    counts = re.findall(r'Successfully validated (\d+) migrations\b', text)
+    if not counts or any(int(count) != expected for count in counts):
+        raise ValueError('Migration validation count differs from reviewed catalog')
+
+
 def operational_log(root, run_path, log_path, require_failure_probes=False):
     run = load(run_path)
     if run.get('exitCode') != 0 or run.get('logSha256', '').lower() != sha(log_path):
@@ -92,7 +98,10 @@ def operational_log(root, run_path, log_path, require_failure_probes=False):
         raise ValueError('Live connection, slow-query, application pool and bounded memory probes required')
     if any(probe.get(k) != 200 for k in ('liveness','readiness','database','liveWithoutDatabase','readyAfterRestart')) or not 500 <= probe.get('readyWithoutDatabase', 0) <= 599:
         raise ValueError('Operational health result mismatch')
-    for pattern in ('Successfully validated 19 migrations', 'Disposable backup failure-path tests passed',
+    catalog = load(root / 'ops/readiness/migrations.json')
+    migrations(root, catalog)
+    validation_migration_counts(text, len(catalog))
+    for pattern in ('Disposable backup failure-path tests passed',
                     'Disposable cross-cluster failure-path tests passed', 'Volume makerverse-e2e-'):
         if pattern not in text:
             raise ValueError('Missing operational evidence: ' + pattern)

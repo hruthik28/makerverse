@@ -8,11 +8,11 @@ import threading
 import unittest
 
 from evaluate import ROOT, load, sha
-from operations import configuration, migrations, operational_log, playwright_summary
+from operations import configuration, migrations, operational_log, playwright_summary, validation_migration_counts
 
 
 def successful_playwright_log(count):
-    return '\n'.join(f'  ok  {i} tests\\example.spec.ts:1:1 › test' for i in range(1, count + 1)) + f'\n  {count} passed (1.1m)\n'
+    return '\n'.join(f'  ok  {i} tests\\example.spec.ts:1:1 ÃƒÂ¢Ã¢â€šÂ¬Ã‚Âº test' for i in range(1, count + 1)) + f'\n  {count} passed (1.1m)\n'
 
 
 class OperationsTests(unittest.TestCase):
@@ -37,6 +37,13 @@ class OperationsTests(unittest.TestCase):
             with self.subTest(log=log), self.assertRaises(ValueError):
                 playwright_summary(log)
         self.assertEqual(playwright_summary('\x1b[32m' + valid + '\x1b[0m'), 3)
+
+    def test_validation_migration_counts_match_reviewed_catalog(self):
+        validation_migration_counts('Successfully validated 21 migrations', 21)
+        for text in ('', 'Successfully validated 19 migrations',
+                     'Successfully validated 21 migrations\nSuccessfully validated 20 migrations'):
+            with self.subTest(text=text), self.assertRaises(ValueError):
+                validation_migration_counts(text, 21)
 
     def test_configuration_rejects_unsafe_values(self):
         configuration(self.config)
@@ -113,7 +120,7 @@ class OperationsTests(unittest.TestCase):
             folder = Path(directory)
             log = folder / 'regression.log'
             run = folder / 'run.json'
-            markers = ('Successfully validated 19 migrations\nDisposable backup failure-path tests passed\n'
+            markers = (f"Successfully validated {len(load(ROOT / 'ops/readiness/migrations.json'))} migrations\nDisposable backup failure-path tests passed\n"
                        'Disposable cross-cluster failure-path tests passed\nVolume makerverse-e2e-\n'
                        + successful_playwright_log(27))
             def write(data):

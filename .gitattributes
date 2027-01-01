@@ -52,3 +52,9 @@ docs/external-acceptance-register.json text eol=lf
 ops/external-acceptance/*.json text eol=lf
 docs/closure/ACCEPTANCE_EXECUTION_PACK_20270101.md -text
 ops/acceptance/*.sql text eol=lf
+
+# Preserve the sealed review bytes and the execution harness identity.
+docs/closure/visual-review.json -text
+docs/closure/visual-review-current.json -text
+docs/closure/visual-review-post-qa.json -text
+frontend/scripts/test-e2e.ps1 -text
