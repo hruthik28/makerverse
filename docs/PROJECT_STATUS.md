@@ -1,5 +1,9 @@
 # MAKERVERSE Project Status
 
+## Final acceptance preparation
+
+See [owner handoff](closure/FINAL_ACCEPTANCE_OWNER_HANDOFF.md) and [local evidence](evidence/final-closure-local.json). The opt-in cursor adapter and guarded clock draft are implemented. Hosted persistence and Paper remain gated. The full disposable browser regression was blocked by Docker readiness. Production remains NO_GO.
+
 ## Final acceptance blocker verification — 2026-12-31
 
 The [current evidence index](ACCEPTANCE_EVIDENCE_INDEX_20261231.md) records the live acceptance deployment, actual JDBC socket observation, active Mailjet sender and remaining authority boundaries. The [clock handoff](closure/ACCEPTANCE_CLOCK_AND_PERSISTENCE_HANDOFF_20261231.md) specifies provisioning and hosted test scope. OR-05 and OR-08 remain open, OD-PAPER-05 remains unsatisfied, and production remains NO_GO. No Paper activation occurred.
