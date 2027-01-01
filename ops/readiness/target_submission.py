@@ -116,6 +116,10 @@ def validate(root, artifacts, gate, identity, environment, verified_at, now, max
             module.validate(attachments['security-review'], environment)
             if timestamp(load(attachments['security-review'])['observedAt']) > observed:
                 raise ValueError('Security review observation is future')
+    if gate in ('cursor-target', 'proxy-target'):
+        from security_observations import validate_security_observations
+        validate_security_observations(root, attachments, gate, identity, environment, authorization,
+                                       observed, now, max_age)
     if gate == 'resource-target':
         if 'resource-manifest' not in attachments:
             raise ValueError('Resource manifest required')

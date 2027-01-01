@@ -1,7 +1,8 @@
 import { readFile } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
 import { createRequire } from 'node:module';
-import { validateScope, sha256 } from './guard.mjs';
+import { isDeepStrictEqual } from 'node:util';
+import { validateScope, sha256, restoreInput } from './guard.mjs';
 
 let stage = 'scope preflight';
 const results = [];
@@ -34,10 +35,12 @@ async function main() {
     async function request(context, method, path, body, token, until) {
       active();
       check(path.startsWith('/api/v1/') && !path.includes('://'));
+      const remaining = approved.endsAt - Date.now();
+      check(remaining > 0);
       const headers = { Origin: approved.origin, Accept: 'application/json' };
       if (token) headers['X-CSRF-TOKEN'] = token;
       if (until) headers['Mutation-Not-After'] = until;
-      return context.request.fetch(path, { method, data: body, headers, maxRedirects: 0, timeout: 30000 });
+      return context.request.fetch(path, { method, data: body, headers, maxRedirects: 0, timeout: Math.min(30000, remaining) });
     }
     async function json(context, method, path, body, token, until, allowed = [200]) {
       const response = await request(context, method, path, body, token, until);
@@ -102,6 +105,8 @@ async function main() {
       ]);
       check(saved.revisionVersion === 2);
       check(concurrentReplay.revisionId === saved.revisionId);
+      if (studio === 'book') check(saved.configuration.printedPageCount === edited.printedPageCount);
+      else check(saved.configuration.placements[0].x === edited.placements[0].x);
       const repeated = await json(owner, 'POST', `${base}/${project}/revisions`, change, ownerToken, saveDeadline);
       check(repeated.revisionId === saved.revisionId && repeated.revisionVersion === 2);
       const conflict = await request(owner, 'POST', `${base}/${project}/revisions`,
@@ -116,9 +121,15 @@ async function main() {
       const missingCsrf = await request(owner, 'POST', `${base}/${project}/revisions`,
         { requestId: randomUUID(), expectedVersion: 2, configuration: initial }, undefined, deadline(approved.endsAt));
       check([403, 401].includes(missingCsrf.status()));
+      const historical = await json(owner, 'GET', `${base}/${project}/revisions/1`);
+      check(historical.revisionId === first.revisionId && historical.currentVersion === 2);
+      const originalInput = restoreInput(studio, first.configuration);
+      const historicalInput = restoreInput(studio, historical.configuration);
+      check(isDeepStrictEqual(originalInput, historicalInput));
       const restored = await json(owner, 'POST', `${base}/${project}/revisions`,
-        { requestId: randomUUID(), expectedVersion: 2, configuration: initial }, ownerToken, deadline(approved.endsAt));
+        { requestId: randomUUID(), expectedVersion: 2, configuration: historicalInput }, ownerToken, deadline(approved.endsAt));
       check(restored.revisionVersion === 3);
+      check(isDeepStrictEqual(restoreInput(studio, restored.configuration), historicalInput));
       const history = await json(owner, 'GET', `${base}/${project}/revisions`);
       check(history.currentVersion === 3 && history.revisions.map(r => r.version).join(',') === '3,2,1');
       stage = `${studio} login persistence and exports`;
@@ -130,6 +141,10 @@ async function main() {
       check((await request(owner, 'GET', '/api/v1/auth/session')).status() === 200);
       const reopened = await json(owner, 'GET', `${base}/${project}/revisions/1`);
       check(reopened.revisionId === first.revisionId && reopened.currentVersion === 3);
+      check(isDeepStrictEqual(restoreInput(studio, reopened.configuration), historicalInput));
+      const current = await json(owner, 'GET', `${base}/${project}/revisions/3`);
+      check(current.revisionId === restored.revisionId &&
+        isDeepStrictEqual(restoreInput(studio, current.configuration), historicalInput));
       const artifacts = [];
       for (const format of formats) {
         const path = `/api/v1/projects/${project}/exports`;

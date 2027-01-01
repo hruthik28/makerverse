@@ -3,6 +3,32 @@ import { createHash } from 'node:crypto';
 export const sha256 = value => createHash('sha256').update(value).digest('hex');
 export const accountHash = email => sha256(email.trim().toLowerCase());
 
+// Build a write request from an owner-scoped historical response. In particular,
+// Brick's response includes catalogue metadata which is not a write input.
+export function restoreInput(studio, configuration) {
+  if (!configuration || typeof configuration !== 'object') throw new Error('Invalid historical configuration');
+  if (studio === 'book') {
+    const { bindingType, printedPageCount, signatureCapacity, trimWidthMm, trimHeightMm,
+      sheetWidthMm, sheetHeightMm, margins, stockThicknessMm, pageOrder } = configuration;
+    if (!bindingType || !Number.isSafeInteger(printedPageCount) || !Number.isSafeInteger(signatureCapacity) ||
+        !trimWidthMm || !trimHeightMm || !sheetWidthMm || !sheetHeightMm || !margins) {
+      throw new Error('Invalid historical Book configuration');
+    }
+    return { bindingType, printedPageCount, signatureCapacity, trimWidthMm, trimHeightMm,
+      sheetWidthMm, sheetHeightMm, margins, ...(stockThicknessMm != null ? { stockThicknessMm } : {}),
+      ...(pageOrder != null ? { pageOrder } : {}) };
+  }
+  if (studio === 'brick') {
+    const { studio: kind, catalogueVersion, placements, inventory } = configuration;
+    if (kind !== 'BRICK' || !Number.isSafeInteger(catalogueVersion) ||
+        !Array.isArray(placements) || !Array.isArray(inventory)) {
+      throw new Error('Invalid historical Brick configuration');
+    }
+    return { studio: kind, catalogueVersion, placements, inventory };
+  }
+  throw new Error('Unknown studio');
+}
+
 // This checks the scope of an independently reviewed approval record. It cannot
 // establish the identity or authority of its author.
 export function validateScope(record, env, now = Date.now()) {

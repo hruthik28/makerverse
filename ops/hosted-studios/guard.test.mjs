@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { accountHash, validateScope } from './guard.mjs';
+import { accountHash, restoreInput, validateScope } from './guard.mjs';
 
 const now = Date.parse('2027-01-01T12:00:00Z');
 const env = {
@@ -33,4 +33,21 @@ test('requires explicit bounded scope and distinct designated accounts', () => {
   assert.throws(() => validateScope(scope, { ...env, MAKERVERSE_HOSTED_STUDIOS_EXECUTE: '' }, now));
   assert.throws(() => validateScope(scope, { ...env, MAKERVERSE_TEST_OTHER_EMAIL: env.MAKERVERSE_TEST_OWNER_EMAIL }, now));
   assert.throws(() => validateScope(scope, { ...env, MAKERVERSE_TEST_OWNER_PASSWORD: '' }, now));
+});
+
+test('restores historical inputs while dropping read-only catalogue metadata', () => {
+  const book = {
+    bindingType: 'SADDLE_STITCH', printedPageCount: 24, signatureCapacity: 24,
+    trimWidthMm: '148', trimHeightMm: '210', sheetWidthMm: '320', sheetHeightMm: '230',
+    margins: { topMm: '0', rightMm: '0', bottomMm: '0', leftMm: '0' },
+    stockThicknessMm: '0.10', pageOrder: [1, 2, 3, 4],
+  };
+  assert.deepEqual(restoreInput('book', { ...book, readOnly: true }), book);
+  const brick = { studio: 'BRICK', catalogueVersion: 1,
+    placements: [{ placementId: 'part', partCode: 'unit', color: 'red', x: 0, y: 0, z: 0, rotationCode: '0' }],
+    inventory: [] };
+  assert.deepEqual(restoreInput('brick', { ...brick, catalogueRelease: 'RELEASE', gridUnit: null }), brick);
+  assert.throws(() => restoreInput('brick', { ...brick, studio: 'PAPER' }));
+  assert.throws(() => restoreInput('book', {}));
+  assert.throws(() => restoreInput('paper', brick));
 });
