@@ -1,0 +1,54 @@
+{
+  "observedDateUtc": "2027-01-01",
+  "serviceId": "srv-dcnrkh0ae00c73fk19hg",
+  "url": "https://makerverse-acceptance-tls.onrender.com/",
+  "deployments": [
+    {
+      "id": "dep-dcrlivjl550s73b578b0",
+      "commit": "00ff7ea3eaefd38eb6074013c06423c8be4ec599",
+      "statusAtObservation": "live",
+      "browserRoot": 200,
+      "readiness": 200
+    },
+    {
+      "id": "dep-dcrlrj942hec73aui0r0",
+      "commit": "292fe156e5e92eb56ad368717c7925498f561e1f",
+      "statusAtObservation": "live",
+      "browserRoot": 200,
+      "health": 200,
+      "readiness": 200,
+      "anonymousSession": 401,
+      "anonymousProjects": 401,
+      "anonymousBookRevision": 401,
+      "anonymousBrickRevision": 401,
+      "mailjetSenderStartupLog": "ACTIVE"
+    }
+  ],
+  "database": {
+    "project": "hdvnatsdjsfchpffsyul",
+    "latestMigration": 21,
+    "failedMigrations": 0,
+    "primary": true,
+    "clock": "FENCED",
+    "authorityUnset": true
+  },
+  "localVerification": {
+    "disposableBackendTests": 326,
+    "disposableBackendFailures": 0,
+    "playwrightPassed": 41,
+    "frontendUnitPassed": 25,
+    "frontendBuild": "PASS",
+    "guardAndProfileTestsPassed": 3,
+    "finalBrickOnlyPostgresTestsPassed": 15,
+    "backupFailureScenarios": 15,
+    "crossClusterFailureScenarios": 11,
+    "note": "The final coordinator condition and profile test were verified by focused tests after the full suite."
+  },
+  "limits": [
+    "No hosted authenticated writes or email delivery tests were authorized or performed.",
+    "Anonymous 401 responses establish authentication denial; they do not independently establish route registration.",
+    "The separately authorized studio write profile was not enabled. Its startup guard requires an active matching clock, which remains fenced.",
+    "No SSL enforcement setting, key custody, ingress topology, target measurement or Paper activation changed.",
+    "OR-05 and OR-08 remain open. OD-PAPER-05 remains unsatisfied. Production remains NO_GO."
+  ]
+}

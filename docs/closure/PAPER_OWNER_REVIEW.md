@@ -4,6 +4,21 @@ Current status is NOT SATISFIED. This sheet records no decision and authorizes n
 
 ## Current evidence disposition
 
+### Technical recommendation
+
+| Criterion | Recommendation | Scope |
+| --- | --- | --- |
+| Approved geometry and net vectors | PASS | Local deterministic tests and approved family crosswalk only. |
+| Canonical bytes and validation | PASS | Local approved vectors and rejection tests only. |
+| Historical provenance | NOT SATISFIED | The seventh historical hash lacks a matching authentic snapshot or owner disposition. |
+| Atomic persistence and recovery | PASS | Disposable PostgreSQL evidence only. Hosted authority remains blocked. |
+| Deterministic PDF and SVG | PASS | Local artifact tests only. Runtime activation is outside this result. |
+| Security and ownership | PASS | Disposable session, CSRF and ownership tests only. |
+| Target ingress and resource capacity | BLOCKED | Requires authorized target identity, ingress observations and OD-07 measurements. |
+| Hosted runtime and activation | BLOCKED | Requires separate owner decisions and complete evidence. Keep runtime disabled. |
+
+Overall recommendation is NOT SATISFIED. These scoped technical findings grant no product-owner disposition.
+
 The [January regression](../evidence/acceptance-preauth-20270101.json) reran the disposable suite. The [detailed crosswalk](../PAPER_LOCAL_ACCEPTANCE.md) identifies the geometry, canonical vectors, persistence, export and security tests. The owner must review the original evidence manifests and the following remaining conditions.
 
 | Criterion | Disposition and required evidence |

@@ -1,5 +1,9 @@
 # Acceptance evidence index — 2026-12-31
 
+## Acceptance integration follow-up — 2027-01-01
+
+The follow-up adds separately authorized Book/Brick route registration and a guarded Brick client. The profile remains off in the hosted environment. The [authority handoff](closure/NEXT_ACCEPTANCE_AUTHORITY_HANDOFF.md) records the decisions and stop conditions. The [deployment observation](evidence/acceptance-deployment-20270101.json) distinguishes deployed code from authorized runtime behavior. Historical observations below retain their original scope.
+
 ## Pre-authorization verification — 2027-01-01
 
 The [new observation](evidence/acceptance-preauth-20270101.json) and [browser capture](evidence/acceptance-preauth-browser-20270101.png) are sealed by the [SHA-256 manifest](evidence/acceptance-preauth-20270101.sha256). The tested local implementation adds an internal fenced Brick mutation boundary. It is not wired to hosted routes. The live service still runs the previously deployed commit. Anonymous browser checks recovered from an initial Render loading 503 to root and readiness 200, with protected endpoints 401. No hosted writes or messages were sent. See the [owner handoff](closure/FINAL_ACCEPTANCE_OWNER_HANDOFF.md) for decisions and stop conditions.

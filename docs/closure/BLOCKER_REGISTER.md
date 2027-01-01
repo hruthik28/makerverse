@@ -1,5 +1,9 @@
 # V1 blocker register — 2026-12-19
 
+## Acceptance integration follow-up — 2027-01-01
+
+The [new handoff](NEXT_ACCEPTANCE_AUTHORITY_HANDOFF.md) covers the remaining external decisions. Local Book/Brick route integration is prepared with an opt-in profile and clock checks. The profile has not been enabled. OR-05 and OR-08 remain open and OD-PAPER-05 remains unsatisfied. See [deployment evidence](../evidence/acceptance-deployment-20270101.json) for the deployed identity and limits of verification.
+
 ## Pre-authorization verification — 2027-01-01
 
 See [new evidence](../evidence/acceptance-preauth-20270101.json). The acceptance database remains at V21 with a FENCED clock and unset authority. The local Brick fenced mutation boundary passed disposable PostgreSQL testing. Hosted Book/Brick route wiring and authorized hosted journeys remain outstanding. Render briefly returned 503 during loading, then root and readiness returned 200. No authority, SSL setting, hosted writes or Paper runtime changed. OR-05 and OR-08 remain open, OD-PAPER-05 remains unsatisfied, and production remains NO_GO.

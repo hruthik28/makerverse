@@ -1,5 +1,9 @@
 # MAKERVERSE Project Status
 
+## Acceptance integration follow-up — 2027-01-01
+
+Book/Brick route wiring is prepared behind a separate acceptance authorization profile. The guarded Brick client retains mutation identity and deadline for outcome checks. See the [deployment observation](evidence/acceptance-deployment-20270101.json) and [authority handoff](closure/NEXT_ACCEPTANCE_AUTHORITY_HANDOFF.md). Hosted writes, Paper activation and production release remain blocked.
+
 ## Pre-authorization closure — 2027-01-01
 
 The [evidence index](ACCEPTANCE_EVIDENCE_INDEX_20261231.md) records the new disposable regression and read-only hosted checks. The internal Brick mutation boundary now uses the clock-fenced ledger and checks ownership before reservation. Hosted write routes remain disabled. Production is NO_GO and Paper activation remains blocked. The [owner handoff](closure/FINAL_ACCEPTANCE_OWNER_HANDOFF.md) lists required decisions and stop conditions.
