@@ -20,3 +20,22 @@ Obtain explicit authorization for the source, isolated nonproduction destination
 ```
 
 The validator requires PowerShell 7.5 or newer. Its scope is `isolated-nonproduction`; it rejects missing/extra fields, duplicate properties, identical cluster fingerprints, failed checks and exceeded objectives. Synthetic tests do not connect to any database. No arbitrary target connection or restore is automated by this validator. Actual evidence, authorization and independently checked identities remain prerequisites. The local exercise is invoked through `.\frontend\scripts\test-e2e.ps1` only.
+
+
+## Offline archive preflight
+
+For an authorized operator holding a controlled local PostgreSQL custom archive,
+record the expected SHA-256 independently and run
+
+```powershell
+python -B ops/recovery/verify_backup_archive.py --archive <local-archive> --sha256 <independently-recorded-sha256>
+```
+
+The local PostgreSQL `pg_restore` executable must be on PATH. This checks the
+pinned bytes and catalogue readability without connecting to a database. It does
+not establish backup provenance, a recovery point, restore success or approval.
+The disposable synthetic restore test is opt-in with
+`MAKERVERSE_TEST_OFFLINE_ARCHIVE_DOCKER=1` and
+`python -B -m unittest discover -s ops/recovery -p 'test_*archive*.py' -v`.
+It uses isolated network-disabled temporary PostgreSQL containers. Real recovery
+still requires the custodian procedure above.

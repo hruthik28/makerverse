@@ -54,3 +54,24 @@ pwsh -NoProfile -File ops/closure/Test-SecurityHandoff.ps1 -Directory <approved-
 The combined check also rejects duplicate manifest fields, unexpected manifest fields and mismatched environment identities. It runs entirely offline. Its success does not establish the truth of a control or reviewer independence.
 
 Exit 0 establishes structural validity only. Exit 1 requires correction or further investigation. Review original provenance and target behavior separately. Preserve evidence under the approved retention policy. Remove only temporary synthetic test resources owned by the authorized exercise. Never delete or rotate production keys as cleanup.
+
+
+## Offline ingress observation validation
+
+The deployment/security custodian must independently attest the target identity,
+permitted peer ranges and expected client addresses. Keep actual addresses and
+request identifiers in controlled evidence storage. Collect correlated edge and
+application observations for the baseline, spoofed, duplicate-header and direct
+access cases under an authorized target window. The unit fixtures in
+`ops/security/test_verify_ingress_observations.py` illustrate the required JSON
+shape using synthetic addresses.
+
+```powershell
+python -B ops/security/verify_ingress_observations.py --policy <controlled-policy.json> --policy-sha256 <custodian-pinned-sha256> --observations <controlled-observations.json>
+```
+
+The policy digest must come from the custodian through an independent channel.
+The validator checks structure and consistency only. It cannot authenticate
+telemetry, establish isolation or close OR-08. Preserve original evidence and
+obtain security-owner review. Do not run target probes without the approved
+window and scope.

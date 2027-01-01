@@ -17,8 +17,25 @@ export function classifyResponse(url, method, status) {
   try {
     const parsed = new URL(url);
     const route = parsed.origin === origin && method === 'POST' && routes.get(parsed.pathname);
-    return route && Number.isInteger(status) ? { route, status } : null;
+    return route && Number.isInteger(status) && status >= 100 && status <= 599 ? { route, status } : null;
   } catch { return null; }
+}
+
+// Acknowledgement alone is not delivery. This is an operator-assisted
+// observation, and cannot authenticate the recipient or the provider.
+export function assessObservation(events, confirmations) {
+  const required = [['registration', 202], ['verification', 200],
+    ['reset-request', 202], ['reset-redemption', 204], ['login', 200]];
+  let next = 0;
+  for (const event of events) {
+    if (next < required.length && event.route === required[next][0] && event.status === required[next][1]) next++;
+  }
+  const checks = ['verificationReceipt', 'resetReceipt', 'resetReplayRejected', 'oldSessionRevoked'];
+  return {
+    workflowResponsesObserved: next === required.length,
+    operatorConfirmationsComplete: checks.every(key => confirmations[key] === true),
+    deliveryIndependentlyVerified: false,
+  };
 }
 
 async function main() {
@@ -37,16 +54,21 @@ async function main() {
     const events = [];
     page.on('response', response => {
       const event = classifyResponse(response.url(), response.request().method(), response.status());
-      if (event) events.push(event);
+      if (event && events.length < 256) events.push(event);
     });
     await page.goto(origin);
-    await terminal.question('Use the browser with the designated mailbox to register, verify and reset. Press Enter when finished: ');
-    const verification = await terminal.question('Did the recipient actually receive the verification message? [yes/no] ');
-    const reset = await terminal.question('Did the recipient actually receive the reset message? [yes/no] ');
+    await terminal.question('Register, verify, reset and log in with the designated account. Check reset replay and the old session in a separate browser context. Press Enter when finished: ');
+    const confirmations = {};
+    for (const [key, question] of [
+      ['verificationReceipt', 'Did the designated recipient receive the verification message?'],
+      ['resetReceipt', 'Did the designated recipient receive the reset message?'],
+      ['resetReplayRejected', 'Was a second redemption of the reset link rejected?'],
+      ['oldSessionRevoked', 'Was the old session rejected after reset?'],
+    ]) confirmations[key] = (await terminal.question(question + ' [yes/no] ')).trim() === 'yes';
     console.log(JSON.stringify({
-      observedAt: new Date().toISOString(), origin, events,
-      operatorReportedReceipt: { verification: verification === 'yes', reset: reset === 'yes' },
-      note: 'Receipt is operator-reported. Check successful redemption and session revocation separately.'
+      observedAt: new Date().toISOString(), origin, events, operatorConfirmations: confirmations,
+      assessment: assessObservation(events, confirmations),
+      note: 'Receipt, replay and revocation are operator-reported. Obtain controlled evidence for independent verification.'
     }, null, 2));
   } finally {
     if (browser) await browser.close();

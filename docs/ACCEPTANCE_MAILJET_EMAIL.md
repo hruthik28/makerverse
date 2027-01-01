@@ -139,3 +139,19 @@ password-reset criteria remain open. A second controlled recipient distinct
 from the sender would let the acceptance test distinguish a same-address
 send from delivery to another account.
 [Mailjet delivery status semantics](https://documentation.mailjet.com/hc/en-us/articles/360048398994)
+
+
+## Controlled delivery observation
+
+The existing browser observer requires an authorized controlled recipient.
+Its local regression check is
+
+```powershell
+node --test frontend/scripts/observe-controlled-mail.test.mjs
+```
+
+For a hosted test, obtain recipient authorization first. Observe the registration,
+verification, reset request, redemption and subsequent login in order. The
+operator must separately confirm receipt and token behavior. Provider acceptance
+or a successful HTTP response alone does not establish mailbox delivery.
+Do not retain tokens or mailbox contents in evidence.
