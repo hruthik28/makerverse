@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "observedDuringUtc": "2027-01-01T16:11:37Z/2027-01-01T16:13:30Z",
+  "scope": "read-only hosted observation",
+  "render": {
+    "serviceId": "srv-dcnrkh0ae00c73fk19hg",
+    "deploymentId": "dep-dcrra92vcj2c7388vck0",
+    "commit": "1c36ee312cca2b634372800cfba7688305a06235",
+    "status": "live",
+    "autoDeploy": "no"
+  },
+  "browser": {
+    "initialStatus": 503,
+    "retryPageTitle": "Your projects | MAKERVERSE",
+    "healthStatus": 200,
+    "protectedProjectsStatus": 401,
+    "screenshot": {
+      "path": "docs/evidence/hosted-readonly-20270101.png",
+      "sha256": "e22b50697d51e0c1dcf9beaaaf8d522e6822e4d0613a8306cd52b55072bb60a1"
+    }
+  },
+  "database": {
+    "project": "hdvnatsdjsfchpffsyul",
+    "primary": true,
+    "migration": 21,
+    "failedMigrations": 0,
+    "clock": "FENCED",
+    "runtimeClockUpdate": false,
+    "visibleRuntimeSessions": 0,
+    "visibleRuntimeTlsSessions": 0
+  },
+  "limitations": [
+    "Zero visible sessions do not verify pooler-to-PostgreSQL TLS or session affinity.",
+    "No hosted mutations, email sends, target loads, SSL changes, clock initialization or deployment."
+  ]
+}

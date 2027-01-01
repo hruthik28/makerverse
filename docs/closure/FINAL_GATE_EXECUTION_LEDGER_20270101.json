@@ -1,0 +1,1329 @@
+{
+  "schemaVersion": 1,
+  "observedAtUtc": "2027-01-01T16:30:53.739737+00:00",
+  "sourceIdentity": "source-set-sha256:e29f603fd054f5c19e083302216dfb7acb75d8041d25775c2bcc9b1c3aeab534",
+  "baselineCommit": "14919d73b0caa1c90e42aae2eca1606db434e14e",
+  "release": "BLOCKED",
+  "manifest": {
+    "path": "docs/evidence/operational-readiness-216f2a030780497095d10039c3a45f37/manifest.json",
+    "sha256": "5446e70de0ab39b69a980044b1b22666d0fe4d28d3942a82cc4591dc8e59c274"
+  },
+  "gates": [
+    {
+      "id": "book-binding-cover-and-fit",
+      "status": "PASS_LOCAL",
+      "requirement": "Book binding, cover and fit",
+      "environment": "local-disposable",
+      "completedAction": "Source-bound disposable regression and focused checks passed for the listed criterion.",
+      "localTestNames": [
+        "BookBindingReferenceTest",
+        "BookSheetFitAssessorTest"
+      ],
+      "browserTestNames": [],
+      "evidence": [
+        {
+          "path": "docs/evidence/operational-readiness-216f2a030780497095d10039c3a45f37/regression-run.json",
+          "sha256": "72aded74a7d56c5d4704dc59a833bc0860a5b7d39f6284e2ea5809cc1c9184e8"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-216f2a030780497095d10039c3a45f37/regression.log",
+          "sha256": "82c9b6de5ac24f6c6f91f6c67beffc1d05c1cdef8e704c644486d12b0f15262b"
+        }
+      ],
+      "assessmentReference": {
+        "path": "docs/evidence/final-gate-recheck-20270101.json",
+        "sha256": "9cef7a39922c50eece9d257dcd4eeca4a0714fdd9632f743f8c78a1023edc1f4"
+      },
+      "dependencies": [],
+      "responsibleAuthority": null,
+      "remainingAuthorityResponse": null,
+      "nextOperation": "No local action required for this recorded criterion; retain source-bound evidence."
+    },
+    {
+      "id": "book-saved-revision-and-exports",
+      "status": "PASS_LOCAL",
+      "requirement": "Book saved revision and exports",
+      "environment": "local-disposable",
+      "completedAction": "Source-bound disposable regression and focused checks passed for the listed criterion.",
+      "localTestNames": [
+        "BookPrintExporterTest",
+        "BookExportWorkloadTest",
+        "BookSavedWorkflowPostgresHttpIntegrationTest"
+      ],
+      "browserTestNames": [
+        "book-calculation.spec.ts"
+      ],
+      "evidence": [
+        {
+          "path": "docs/evidence/operational-readiness-216f2a030780497095d10039c3a45f37/regression-run.json",
+          "sha256": "72aded74a7d56c5d4704dc59a833bc0860a5b7d39f6284e2ea5809cc1c9184e8"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-216f2a030780497095d10039c3a45f37/regression.log",
+          "sha256": "82c9b6de5ac24f6c6f91f6c67beffc1d05c1cdef8e704c644486d12b0f15262b"
+        }
+      ],
+      "assessmentReference": {
+        "path": "docs/evidence/final-gate-recheck-20270101.json",
+        "sha256": "9cef7a39922c50eece9d257dcd4eeca4a0714fdd9632f743f8c78a1023edc1f4"
+      },
+      "dependencies": [],
+      "responsibleAuthority": null,
+      "remainingAuthorityResponse": null,
+      "nextOperation": "No local action required for this recorded criterion; retain source-bound evidence."
+    },
+    {
+      "id": "book-sizes-page-counts-and-signatures",
+      "status": "PASS_LOCAL",
+      "requirement": "Book sizes, page counts and signatures",
+      "environment": "local-disposable",
+      "completedAction": "Source-bound disposable regression and focused checks passed for the listed criterion.",
+      "localTestNames": [
+        "BookConfigurationTest",
+        "BookImpositionPlannerTest"
+      ],
+      "browserTestNames": [],
+      "evidence": [
+        {
+          "path": "docs/evidence/operational-readiness-216f2a030780497095d10039c3a45f37/regression-run.json",
+          "sha256": "72aded74a7d56c5d4704dc59a833bc0860a5b7d39f6284e2ea5809cc1c9184e8"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-216f2a030780497095d10039c3a45f37/regression.log",
+          "sha256": "82c9b6de5ac24f6c6f91f6c67beffc1d05c1cdef8e704c644486d12b0f15262b"
+        }
+      ],
+      "assessmentReference": {
+        "path": "docs/evidence/final-gate-recheck-20270101.json",
+        "sha256": "9cef7a39922c50eece9d257dcd4eeca4a0714fdd9632f743f8c78a1023edc1f4"
+      },
+      "dependencies": [],
+      "responsibleAuthority": null,
+      "remainingAuthorityResponse": null,
+      "nextOperation": "No local action required for this recorded criterion; retain source-bound evidence."
+    },
+    {
+      "id": "brick-catalogue-placements-and-connection-rules",
+      "status": "PASS_LOCAL",
+      "requirement": "Brick catalogue, placements and connection rules",
+      "environment": "local-disposable",
+      "completedAction": "Source-bound disposable regression and focused checks passed for the listed criterion.",
+      "localTestNames": [
+        "BrickDesignAnalyzerTest",
+        "BrickCalculationProjectionTest"
+      ],
+      "browserTestNames": [],
+      "evidence": [
+        {
+          "path": "docs/evidence/operational-readiness-216f2a030780497095d10039c3a45f37/regression-run.json",
+          "sha256": "72aded74a7d56c5d4704dc59a833bc0860a5b7d39f6284e2ea5809cc1c9184e8"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-216f2a030780497095d10039c3a45f37/regression.log",
+          "sha256": "82c9b6de5ac24f6c6f91f6c67beffc1d05c1cdef8e704c644486d12b0f15262b"
+        }
+      ],
+      "assessmentReference": {
+        "path": "docs/evidence/final-gate-recheck-20270101.json",
+        "sha256": "9cef7a39922c50eece9d257dcd4eeca4a0714fdd9632f743f8c78a1023edc1f4"
+      },
+      "dependencies": [],
+      "responsibleAuthority": null,
+      "remainingAuthorityResponse": null,
+      "nextOperation": "No local action required for this recorded criterion; retain source-bound evidence."
+    },
+    {
+      "id": "brick-inventory-instructions-and-preview",
+      "status": "PASS_LOCAL",
+      "requirement": "Brick inventory, instructions and preview",
+      "environment": "local-disposable",
+      "completedAction": "Source-bound disposable regression and focused checks passed for the listed criterion.",
+      "localTestNames": [
+        "BrickDesignAnalyzerTest",
+        "BrickCalculationProjectionTest"
+      ],
+      "browserTestNames": [
+        "brick-calculation.spec.ts"
+      ],
+      "evidence": [
+        {
+          "path": "docs/evidence/operational-readiness-216f2a030780497095d10039c3a45f37/regression-run.json",
+          "sha256": "72aded74a7d56c5d4704dc59a833bc0860a5b7d39f6284e2ea5809cc1c9184e8"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-216f2a030780497095d10039c3a45f37/regression.log",
+          "sha256": "82c9b6de5ac24f6c6f91f6c67beffc1d05c1cdef8e704c644486d12b0f15262b"
+        }
+      ],
+      "assessmentReference": {
+        "path": "docs/evidence/final-gate-recheck-20270101.json",
+        "sha256": "9cef7a39922c50eece9d257dcd4eeca4a0714fdd9632f743f8c78a1023edc1f4"
+      },
+      "dependencies": [],
+      "responsibleAuthority": null,
+      "remainingAuthorityResponse": null,
+      "nextOperation": "No local action required for this recorded criterion; retain source-bound evidence."
+    },
+    {
+      "id": "brick-saved-identity-history-and-exports",
+      "status": "PASS_LOCAL",
+      "requirement": "Brick saved identity, history and exports",
+      "environment": "local-disposable",
+      "completedAction": "Source-bound disposable regression and focused checks passed for the listed criterion.",
+      "localTestNames": [
+        "BrickRevisionExportServiceTest",
+        "BrickCalculationPostgresHttpIntegrationTest",
+        "BrickRevisionHistoryFeatureFlagTest"
+      ],
+      "browserTestNames": [
+        "brick-calculation.spec.ts"
+      ],
+      "evidence": [
+        {
+          "path": "docs/evidence/operational-readiness-216f2a030780497095d10039c3a45f37/regression-run.json",
+          "sha256": "72aded74a7d56c5d4704dc59a833bc0860a5b7d39f6284e2ea5809cc1c9184e8"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-216f2a030780497095d10039c3a45f37/regression.log",
+          "sha256": "82c9b6de5ac24f6c6f91f6c67beffc1d05c1cdef8e704c644486d12b0f15262b"
+        }
+      ],
+      "assessmentReference": {
+        "path": "docs/evidence/final-gate-recheck-20270101.json",
+        "sha256": "9cef7a39922c50eece9d257dcd4eeca4a0714fdd9632f743f8c78a1023edc1f4"
+      },
+      "dependencies": [],
+      "responsibleAuthority": null,
+      "remainingAuthorityResponse": null,
+      "nextOperation": "No local action required for this recorded criterion; retain source-bound evidence."
+    },
+    {
+      "id": "clock-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "requirement": "Provide approved clock lineage, fencing and restart evidence.",
+      "environment": "not verified on target",
+      "completedAction": "Reviewed source-bound evaluation and prerequisites; no target or owner pass recorded.",
+      "localTestNames": [],
+      "browserTestNames": [],
+      "evidence": [],
+      "assessmentReference": {
+        "path": "docs/evidence/final-gate-recheck-20270101.json",
+        "sha256": "9cef7a39922c50eece9d257dcd4eeca4a0714fdd9632f743f8c78a1023edc1f4"
+      },
+      "dependencies": [],
+      "responsibleAuthority": "Clock authority",
+      "remainingAuthorityResponse": "No verified response recorded",
+      "nextOperation": "Please approve the clock lineage, epoch, transition identity and fencing policy for this acceptance database. A separate database-custodian decision is required before initialization."
+    },
+    {
+      "id": "cursor-and-key-lifecycle",
+      "status": "PASS_LOCAL",
+      "requirement": "Cursor and key lifecycle",
+      "environment": "local-disposable",
+      "completedAction": "Source-bound disposable regression and focused checks passed for the listed criterion.",
+      "localTestNames": [
+        "CursorTokenCipherTest",
+        "CursorClaimsCodecTest",
+        "ConfiguredCursorKeyProviderTest",
+        "CursorNoncePostgresIntegrationTest",
+        "CursorProjectListingPostgresIntegrationTest"
+      ],
+      "browserTestNames": [],
+      "evidence": [
+        {
+          "path": "docs/evidence/operational-readiness-216f2a030780497095d10039c3a45f37/regression-run.json",
+          "sha256": "72aded74a7d56c5d4704dc59a833bc0860a5b7d39f6284e2ea5809cc1c9184e8"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-216f2a030780497095d10039c3a45f37/regression.log",
+          "sha256": "82c9b6de5ac24f6c6f91f6c67beffc1d05c1cdef8e704c644486d12b0f15262b"
+        }
+      ],
+      "assessmentReference": {
+        "path": "docs/evidence/final-gate-recheck-20270101.json",
+        "sha256": "9cef7a39922c50eece9d257dcd4eeca4a0714fdd9632f743f8c78a1023edc1f4"
+      },
+      "dependencies": [],
+      "responsibleAuthority": null,
+      "remainingAuthorityResponse": null,
+      "nextOperation": "No local action required for this recorded criterion; retain source-bound evidence."
+    },
+    {
+      "id": "cursor-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "requirement": "Provide target cursor key custody, rotation, revocation and clock evidence.",
+      "environment": "not verified on target",
+      "completedAction": "Reviewed source-bound evaluation and prerequisites; no target or owner pass recorded.",
+      "localTestNames": [],
+      "browserTestNames": [],
+      "evidence": [],
+      "assessmentReference": {
+        "path": "docs/evidence/final-gate-recheck-20270101.json",
+        "sha256": "9cef7a39922c50eece9d257dcd4eeca4a0714fdd9632f743f8c78a1023edc1f4"
+      },
+      "dependencies": [],
+      "responsibleAuthority": "Key custodian",
+      "remainingAuthorityResponse": "No verified response recorded",
+      "nextOperation": "Please provide authenticated deployment-managed cursor status authority and verify key lifecycle."
+    },
+    {
+      "id": "deployment-configuration",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "requirement": "Validate the intended deployment configuration",
+      "environment": "not verified on target",
+      "completedAction": "Reviewed source-bound evaluation and prerequisites; no target or owner pass recorded.",
+      "localTestNames": [],
+      "browserTestNames": [],
+      "evidence": [],
+      "assessmentReference": {
+        "path": "docs/evidence/final-gate-recheck-20270101.json",
+        "sha256": "9cef7a39922c50eece9d257dcd4eeca4a0714fdd9632f743f8c78a1023edc1f4"
+      },
+      "dependencies": [
+        {
+          "id": "schema-and-recovery",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "responsibleAuthority": "Deployment owner",
+      "remainingAuthorityResponse": "No verified response recorded",
+      "nextOperation": "Please verify acceptance-only configuration and dependency health without exposing secrets."
+    },
+    {
+      "id": "evidence-and-release",
+      "status": "PASS_LOCAL",
+      "requirement": "Evidence and release",
+      "environment": "local-disposable",
+      "completedAction": "Source-bound disposable regression and focused checks passed for the listed criterion.",
+      "localTestNames": [],
+      "browserTestNames": [],
+      "evidence": [
+        {
+          "path": "docs/evidence/operational-readiness-216f2a030780497095d10039c3a45f37/regression-run.json",
+          "sha256": "72aded74a7d56c5d4704dc59a833bc0860a5b7d39f6284e2ea5809cc1c9184e8"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-216f2a030780497095d10039c3a45f37/regression.log",
+          "sha256": "82c9b6de5ac24f6c6f91f6c67beffc1d05c1cdef8e704c644486d12b0f15262b"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-216f2a030780497095d10039c3a45f37/validator-report.json",
+          "sha256": "5d1bafbb7fc7263b3d7936f90faf9313dd7757f911425e2cf01b353c10982efa"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-216f2a030780497095d10039c3a45f37/validators.log",
+          "sha256": "1c2cea3fad69f4a40e1905b7846d1252add5395d1f061056ee1f43b53b5738ff"
+        }
+      ],
+      "assessmentReference": {
+        "path": "docs/evidence/final-gate-recheck-20270101.json",
+        "sha256": "9cef7a39922c50eece9d257dcd4eeca4a0714fdd9632f743f8c78a1023edc1f4"
+      },
+      "dependencies": [],
+      "responsibleAuthority": null,
+      "remainingAuthorityResponse": null,
+      "nextOperation": "No local action required for this recorded criterion; retain source-bound evidence."
+    },
+    {
+      "id": "legacy-data",
+      "status": "NOT_APPLICABLE",
+      "requirement": "External legacy dataset is outside current V1 scope under the recorded owner decision.",
+      "environment": "document review",
+      "completedAction": "Recorded owner applicability decision verified.",
+      "localTestNames": [],
+      "browserTestNames": [],
+      "evidence": [
+        {
+          "path": "docs/OWNER_DECISIONS.md",
+          "sha256": "86a2cfa5b6e5381132faa1ac72e2a70eee540084eeb93472bcd25b6a3ef5118a"
+        }
+      ],
+      "assessmentReference": {
+        "path": "docs/evidence/final-gate-recheck-20270101.json",
+        "sha256": "9cef7a39922c50eece9d257dcd4eeca4a0714fdd9632f743f8c78a1023edc1f4"
+      },
+      "dependencies": [],
+      "responsibleAuthority": "Product owner if scope changes",
+      "remainingAuthorityResponse": null,
+      "nextOperation": "Reassess only if V1 legacy-data scope changes."
+    },
+    {
+      "id": "limits-and-load",
+      "status": "PASS_LOCAL",
+      "requirement": "Limits and load",
+      "environment": "local-disposable",
+      "completedAction": "Source-bound disposable regression and focused checks passed for the listed criterion.",
+      "localTestNames": [
+        "BrickExportAllocationEvidenceTest",
+        "RequestPayloadCandidateTest",
+        "BookExportWorkloadTest"
+      ],
+      "browserTestNames": [],
+      "evidence": [
+        {
+          "path": "docs/evidence/operational-readiness-216f2a030780497095d10039c3a45f37/regression-run.json",
+          "sha256": "72aded74a7d56c5d4704dc59a833bc0860a5b7d39f6284e2ea5809cc1c9184e8"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-216f2a030780497095d10039c3a45f37/regression.log",
+          "sha256": "82c9b6de5ac24f6c6f91f6c67beffc1d05c1cdef8e704c644486d12b0f15262b"
+        }
+      ],
+      "assessmentReference": {
+        "path": "docs/evidence/final-gate-recheck-20270101.json",
+        "sha256": "9cef7a39922c50eece9d257dcd4eeca4a0714fdd9632f743f8c78a1023edc1f4"
+      },
+      "dependencies": [],
+      "responsibleAuthority": null,
+      "remainingAuthorityResponse": null,
+      "nextOperation": "No local action required for this recorded criterion; retain source-bound evidence."
+    },
+    {
+      "id": "migration-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "requirement": "Verify target migration compatibility",
+      "environment": "not verified on target",
+      "completedAction": "Reviewed source-bound evaluation and prerequisites; no target or owner pass recorded.",
+      "localTestNames": [],
+      "browserTestNames": [],
+      "evidence": [],
+      "assessmentReference": {
+        "path": "docs/evidence/final-gate-recheck-20270101.json",
+        "sha256": "9cef7a39922c50eece9d257dcd4eeca4a0714fdd9632f743f8c78a1023edc1f4"
+      },
+      "dependencies": [
+        {
+          "id": "schema-and-recovery",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "responsibleAuthority": "Database custodian and environment operator",
+      "remainingAuthorityResponse": "No verified response recorded",
+      "nextOperation": "Please verify migration ordering and compatibility on the isolated target."
+    },
+    {
+      "id": "od07-owner",
+      "status": "BLOCKED_OWNER_DECISION",
+      "requirement": "Record owner approval of OD-07 numerical limits after target evaluation.",
+      "environment": "authority or implementation pending",
+      "completedAction": "Reviewed source-bound evaluation and prerequisites; no target or owner pass recorded.",
+      "localTestNames": [],
+      "browserTestNames": [],
+      "evidence": [],
+      "assessmentReference": {
+        "path": "docs/evidence/final-gate-recheck-20270101.json",
+        "sha256": "9cef7a39922c50eece9d257dcd4eeca4a0714fdd9632f743f8c78a1023edc1f4"
+      },
+      "dependencies": [
+        {
+          "id": "resource-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        }
+      ],
+      "responsibleAuthority": "Product owner",
+      "remainingAuthorityResponse": "No verified response recorded",
+      "nextOperation": "Please review the candidate-bound target capacity comparison against the ten already approved OD-07 values and record the WP12 disposition."
+    },
+    {
+      "id": "paper-activation",
+      "status": "NOT_AUTHORIZED",
+      "requirement": "Obtain separate explicit Paper runtime activation authorization.",
+      "environment": "authority or implementation pending",
+      "completedAction": "Reviewed source-bound evaluation and prerequisites; no target or owner pass recorded.",
+      "localTestNames": [],
+      "browserTestNames": [],
+      "evidence": [],
+      "assessmentReference": {
+        "path": "docs/evidence/final-gate-recheck-20270101.json",
+        "sha256": "9cef7a39922c50eece9d257dcd4eeca4a0714fdd9632f743f8c78a1023edc1f4"
+      },
+      "dependencies": [
+        {
+          "id": "paper-owner",
+          "status": "BLOCKED_OWNER_DECISION"
+        },
+        {
+          "id": "cursor-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "security-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        }
+      ],
+      "responsibleAuthority": "Product owner and deployment owner",
+      "remainingAuthorityResponse": "No verified response recorded",
+      "nextOperation": "Please separately authorize a bounded Paper activation only after readiness passes."
+    },
+    {
+      "id": "paper-cuts-folds-labels-and-instructions",
+      "status": "PASS_LOCAL",
+      "requirement": "Paper cuts, folds, labels and instructions",
+      "environment": "local-disposable",
+      "completedAction": "Source-bound disposable regression and focused checks passed for the listed criterion.",
+      "localTestNames": [
+        "PaperNetMarkingsTest",
+        "PaperAssemblyInstructionsTest"
+      ],
+      "browserTestNames": [],
+      "evidence": [
+        {
+          "path": "docs/evidence/operational-readiness-216f2a030780497095d10039c3a45f37/regression-run.json",
+          "sha256": "72aded74a7d56c5d4704dc59a833bc0860a5b7d39f6284e2ea5809cc1c9184e8"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-216f2a030780497095d10039c3a45f37/regression.log",
+          "sha256": "82c9b6de5ac24f6c6f91f6c67beffc1d05c1cdef8e704c644486d12b0f15262b"
+        }
+      ],
+      "assessmentReference": {
+        "path": "docs/evidence/final-gate-recheck-20270101.json",
+        "sha256": "9cef7a39922c50eece9d257dcd4eeca4a0714fdd9632f743f8c78a1023edc1f4"
+      },
+      "dependencies": [],
+      "responsibleAuthority": null,
+      "remainingAuthorityResponse": null,
+      "nextOperation": "No local action required for this recorded criterion; retain source-bound evidence."
+    },
+    {
+      "id": "paper-four-families-dimensions-and-topology",
+      "status": "PASS_LOCAL",
+      "requirement": "Paper four families, dimensions and topology",
+      "environment": "local-disposable",
+      "completedAction": "Source-bound disposable regression and focused checks passed for the listed criterion.",
+      "localTestNames": [
+        "PaperSolidGeneratorTest",
+        "PaperNetGeneratorTest"
+      ],
+      "browserTestNames": [],
+      "evidence": [
+        {
+          "path": "docs/evidence/operational-readiness-216f2a030780497095d10039c3a45f37/regression-run.json",
+          "sha256": "72aded74a7d56c5d4704dc59a833bc0860a5b7d39f6284e2ea5809cc1c9184e8"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-216f2a030780497095d10039c3a45f37/regression.log",
+          "sha256": "82c9b6de5ac24f6c6f91f6c67beffc1d05c1cdef8e704c644486d12b0f15262b"
+        }
+      ],
+      "assessmentReference": {
+        "path": "docs/evidence/final-gate-recheck-20270101.json",
+        "sha256": "9cef7a39922c50eece9d257dcd4eeca4a0714fdd9632f743f8c78a1023edc1f4"
+      },
+      "dependencies": [],
+      "responsibleAuthority": null,
+      "remainingAuthorityResponse": null,
+      "nextOperation": "No local action required for this recorded criterion; retain source-bound evidence."
+    },
+    {
+      "id": "paper-history",
+      "status": "NOT_SATISFIED",
+      "requirement": "Supply authentic snapshot matching the seventh historical Paper hash.",
+      "environment": "authority or implementation pending",
+      "completedAction": "Reviewed source-bound evaluation and prerequisites; no target or owner pass recorded.",
+      "localTestNames": [],
+      "browserTestNames": [],
+      "evidence": [],
+      "assessmentReference": {
+        "path": "docs/evidence/final-gate-recheck-20270101.json",
+        "sha256": "9cef7a39922c50eece9d257dcd4eeca4a0714fdd9632f743f8c78a1023edc1f4"
+      },
+      "dependencies": [],
+      "responsibleAuthority": "Evidence custodian and product owner",
+      "remainingAuthorityResponse": "No verified response recorded",
+      "nextOperation": "Please establish original execution association for the pinned seventh Paper snapshot or document a formal provenance exception."
+    },
+    {
+      "id": "paper-owner",
+      "status": "BLOCKED_OWNER_DECISION",
+      "requirement": "Record explicit OD-PAPER-05 readiness disposition.",
+      "environment": "authority or implementation pending",
+      "completedAction": "Reviewed source-bound evaluation and prerequisites; no target or owner pass recorded.",
+      "localTestNames": [],
+      "browserTestNames": [],
+      "evidence": [],
+      "assessmentReference": {
+        "path": "docs/evidence/final-gate-recheck-20270101.json",
+        "sha256": "9cef7a39922c50eece9d257dcd4eeca4a0714fdd9632f743f8c78a1023edc1f4"
+      },
+      "dependencies": [
+        {
+          "id": "paper-four-families-dimensions-and-topology",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-cuts-folds-labels-and-instructions",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-sheet-fit-and-estimates",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-pdf-and-svg-zip",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-save-and-canonical-identity",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-persistence-and-security",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "responsibleAuthority": "Product owner",
+      "remainingAuthorityResponse": "No verified response recorded",
+      "nextOperation": "Please decide OD-PAPER-05 criterion by criterion, including the historical disposition."
+    },
+    {
+      "id": "paper-pdf-and-svg-zip",
+      "status": "PASS_LOCAL",
+      "requirement": "Paper PDF and SVG ZIP",
+      "environment": "local-disposable",
+      "completedAction": "Source-bound disposable regression and focused checks passed for the listed criterion.",
+      "localTestNames": [
+        "PaperPdfExportTest",
+        "PaperSvgZipExportTest"
+      ],
+      "browserTestNames": [],
+      "evidence": [
+        {
+          "path": "docs/evidence/operational-readiness-216f2a030780497095d10039c3a45f37/regression-run.json",
+          "sha256": "72aded74a7d56c5d4704dc59a833bc0860a5b7d39f6284e2ea5809cc1c9184e8"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-216f2a030780497095d10039c3a45f37/regression.log",
+          "sha256": "82c9b6de5ac24f6c6f91f6c67beffc1d05c1cdef8e704c644486d12b0f15262b"
+        }
+      ],
+      "assessmentReference": {
+        "path": "docs/evidence/final-gate-recheck-20270101.json",
+        "sha256": "9cef7a39922c50eece9d257dcd4eeca4a0714fdd9632f743f8c78a1023edc1f4"
+      },
+      "dependencies": [],
+      "responsibleAuthority": null,
+      "remainingAuthorityResponse": null,
+      "nextOperation": "No local action required for this recorded criterion; retain source-bound evidence."
+    },
+    {
+      "id": "paper-persistence-and-security",
+      "status": "PASS_LOCAL",
+      "requirement": "Paper persistence and security",
+      "environment": "local-disposable",
+      "completedAction": "Disposable regression includes stored Paper fingerprint tampering and foreign-owner denial.",
+      "localTestNames": [
+        "PaperProjectPersistencePostgresIntegrationTest",
+        "PaperProjectHttpPostgresIntegrationTest",
+        "PaperProjectControllerFeatureFlagTest"
+      ],
+      "browserTestNames": [],
+      "evidence": [
+        {
+          "path": "docs/evidence/operational-readiness-216f2a030780497095d10039c3a45f37/regression-run.json",
+          "sha256": "72aded74a7d56c5d4704dc59a833bc0860a5b7d39f6284e2ea5809cc1c9184e8"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-216f2a030780497095d10039c3a45f37/regression.log",
+          "sha256": "82c9b6de5ac24f6c6f91f6c67beffc1d05c1cdef8e704c644486d12b0f15262b"
+        }
+      ],
+      "assessmentReference": {
+        "path": "docs/evidence/final-gate-recheck-20270101.json",
+        "sha256": "9cef7a39922c50eece9d257dcd4eeca4a0714fdd9632f743f8c78a1023edc1f4"
+      },
+      "dependencies": [],
+      "responsibleAuthority": null,
+      "remainingAuthorityResponse": null,
+      "nextOperation": "No local action required for this recorded criterion; retain source-bound evidence."
+    },
+    {
+      "id": "paper-runtime",
+      "status": "NOT_SATISFIED",
+      "requirement": "Implement and verify separately authorized Paper runtime.",
+      "environment": "authority or implementation pending",
+      "completedAction": "Reviewed source-bound evaluation and prerequisites; no target or owner pass recorded.",
+      "localTestNames": [],
+      "browserTestNames": [],
+      "evidence": [],
+      "assessmentReference": {
+        "path": "docs/evidence/final-gate-recheck-20270101.json",
+        "sha256": "9cef7a39922c50eece9d257dcd4eeca4a0714fdd9632f743f8c78a1023edc1f4"
+      },
+      "dependencies": [
+        {
+          "id": "paper-activation",
+          "status": "NOT_AUTHORIZED"
+        }
+      ],
+      "responsibleAuthority": "Owner then authorized implementation",
+      "remainingAuthorityResponse": "No verified response recorded",
+      "nextOperation": "After the separate scope authorization passes, implement and verify this gated capability within that scope."
+    },
+    {
+      "id": "paper-save-and-canonical-identity",
+      "status": "PASS_LOCAL",
+      "requirement": "Paper save and canonical identity",
+      "environment": "local-disposable",
+      "completedAction": "Source-bound disposable regression and focused checks passed for the listed criterion.",
+      "localTestNames": [
+        "PaperSaveContractTest",
+        "PaperCanonicalizerTest",
+        "PaperRawInputFingerprintTest"
+      ],
+      "browserTestNames": [],
+      "evidence": [
+        {
+          "path": "docs/evidence/operational-readiness-216f2a030780497095d10039c3a45f37/regression-run.json",
+          "sha256": "72aded74a7d56c5d4704dc59a833bc0860a5b7d39f6284e2ea5809cc1c9184e8"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-216f2a030780497095d10039c3a45f37/regression.log",
+          "sha256": "82c9b6de5ac24f6c6f91f6c67beffc1d05c1cdef8e704c644486d12b0f15262b"
+        }
+      ],
+      "assessmentReference": {
+        "path": "docs/evidence/final-gate-recheck-20270101.json",
+        "sha256": "9cef7a39922c50eece9d257dcd4eeca4a0714fdd9632f743f8c78a1023edc1f4"
+      },
+      "dependencies": [],
+      "responsibleAuthority": null,
+      "remainingAuthorityResponse": null,
+      "nextOperation": "No local action required for this recorded criterion; retain source-bound evidence."
+    },
+    {
+      "id": "paper-sheet-fit-and-estimates",
+      "status": "PASS_LOCAL",
+      "requirement": "Paper sheet fit and estimates",
+      "environment": "local-disposable",
+      "completedAction": "Source-bound disposable regression and focused checks passed for the listed criterion.",
+      "localTestNames": [
+        "PaperSheetLayoutTest",
+        "PaperNetMeasurementsTest",
+        "PaperDesignDerivationTest"
+      ],
+      "browserTestNames": [],
+      "evidence": [
+        {
+          "path": "docs/evidence/operational-readiness-216f2a030780497095d10039c3a45f37/regression-run.json",
+          "sha256": "72aded74a7d56c5d4704dc59a833bc0860a5b7d39f6284e2ea5809cc1c9184e8"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-216f2a030780497095d10039c3a45f37/regression.log",
+          "sha256": "82c9b6de5ac24f6c6f91f6c67beffc1d05c1cdef8e704c644486d12b0f15262b"
+        }
+      ],
+      "assessmentReference": {
+        "path": "docs/evidence/final-gate-recheck-20270101.json",
+        "sha256": "9cef7a39922c50eece9d257dcd4eeca4a0714fdd9632f743f8c78a1023edc1f4"
+      },
+      "dependencies": [],
+      "responsibleAuthority": null,
+      "remainingAuthorityResponse": null,
+      "nextOperation": "No local action required for this recorded criterion; retain source-bound evidence."
+    },
+    {
+      "id": "password-csrf-and-authorization",
+      "status": "PASS_LOCAL",
+      "requirement": "Password, CSRF and authorization",
+      "environment": "local-disposable",
+      "completedAction": "Source-bound disposable regression and focused checks passed for the listed criterion.",
+      "localTestNames": [
+        "Argon2PasswordHasherTest",
+        "PasswordPolicyTest",
+        "CsrfHttpFlowTest",
+        "SecurityBoundaryTest",
+        "SameOriginPolicyTest"
+      ],
+      "browserTestNames": [],
+      "evidence": [
+        {
+          "path": "docs/evidence/operational-readiness-216f2a030780497095d10039c3a45f37/regression-run.json",
+          "sha256": "72aded74a7d56c5d4704dc59a833bc0860a5b7d39f6284e2ea5809cc1c9184e8"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-216f2a030780497095d10039c3a45f37/regression.log",
+          "sha256": "82c9b6de5ac24f6c6f91f6c67beffc1d05c1cdef8e704c644486d12b0f15262b"
+        }
+      ],
+      "assessmentReference": {
+        "path": "docs/evidence/final-gate-recheck-20270101.json",
+        "sha256": "9cef7a39922c50eece9d257dcd4eeca4a0714fdd9632f743f8c78a1023edc1f4"
+      },
+      "dependencies": [],
+      "responsibleAuthority": null,
+      "remainingAuthorityResponse": null,
+      "nextOperation": "No local action required for this recorded criterion; retain source-bound evidence."
+    },
+    {
+      "id": "project-revisions-and-recovery",
+      "status": "PASS_LOCAL",
+      "requirement": "Project revisions and recovery",
+      "environment": "local-disposable",
+      "completedAction": "Source-bound disposable regression and focused checks passed for the listed criterion.",
+      "localTestNames": [
+        "PaperProjectPersistencePostgresIntegrationTest",
+        "ProjectReceiptRetentionJobTest",
+        "DatabaseClockWatermarkPostgresIntegrationTest"
+      ],
+      "browserTestNames": [],
+      "evidence": [
+        {
+          "path": "docs/evidence/operational-readiness-216f2a030780497095d10039c3a45f37/regression-run.json",
+          "sha256": "72aded74a7d56c5d4704dc59a833bc0860a5b7d39f6284e2ea5809cc1c9184e8"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-216f2a030780497095d10039c3a45f37/regression.log",
+          "sha256": "82c9b6de5ac24f6c6f91f6c67beffc1d05c1cdef8e704c644486d12b0f15262b"
+        }
+      ],
+      "assessmentReference": {
+        "path": "docs/evidence/final-gate-recheck-20270101.json",
+        "sha256": "9cef7a39922c50eece9d257dcd4eeca4a0714fdd9632f743f8c78a1023edc1f4"
+      },
+      "dependencies": [],
+      "responsibleAuthority": null,
+      "remainingAuthorityResponse": null,
+      "nextOperation": "No local action required for this recorded criterion; retain source-bound evidence."
+    },
+    {
+      "id": "proxy-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "requirement": "Provide deployed proxy peers, header overwrite, direct access and request-path evidence.",
+      "environment": "not verified on target",
+      "completedAction": "Reviewed source-bound evaluation and prerequisites; no target or owner pass recorded.",
+      "localTestNames": [],
+      "browserTestNames": [],
+      "evidence": [],
+      "assessmentReference": {
+        "path": "docs/evidence/final-gate-recheck-20270101.json",
+        "sha256": "9cef7a39922c50eece9d257dcd4eeca4a0714fdd9632f743f8c78a1023edc1f4"
+      },
+      "dependencies": [],
+      "responsibleAuthority": "Deployment security owner",
+      "remainingAuthorityResponse": "No verified response recorded",
+      "nextOperation": "Please verify trusted immediate peers, canonical header replacement, duplicate/spoof denial and direct-access blocking."
+    },
+    {
+      "id": "proxy-trust-and-secret-redaction",
+      "status": "PASS_LOCAL",
+      "requirement": "Proxy trust and secret redaction",
+      "environment": "local-disposable",
+      "completedAction": "Source-bound disposable regression and focused checks passed for the listed criterion.",
+      "localTestNames": [
+        "ClientAddressResolverTest",
+        "DeliverySecretCipherTest",
+        "EncryptionKeyRotationPostgresIntegrationTest"
+      ],
+      "browserTestNames": [],
+      "evidence": [
+        {
+          "path": "docs/evidence/operational-readiness-216f2a030780497095d10039c3a45f37/regression-run.json",
+          "sha256": "72aded74a7d56c5d4704dc59a833bc0860a5b7d39f6284e2ea5809cc1c9184e8"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-216f2a030780497095d10039c3a45f37/regression.log",
+          "sha256": "82c9b6de5ac24f6c6f91f6c67beffc1d05c1cdef8e704c644486d12b0f15262b"
+        }
+      ],
+      "assessmentReference": {
+        "path": "docs/evidence/final-gate-recheck-20270101.json",
+        "sha256": "9cef7a39922c50eece9d257dcd4eeca4a0714fdd9632f743f8c78a1023edc1f4"
+      },
+      "dependencies": [],
+      "responsibleAuthority": null,
+      "remainingAuthorityResponse": null,
+      "nextOperation": "No local action required for this recorded criterion; retain source-bound evidence."
+    },
+    {
+      "id": "recovery-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "requirement": "Provide authorized isolated restore, RPO/RTO, monitoring and cleanup evidence.",
+      "environment": "not verified on target",
+      "completedAction": "Reviewed source-bound evaluation and prerequisites; no target or owner pass recorded.",
+      "localTestNames": [],
+      "browserTestNames": [],
+      "evidence": [],
+      "assessmentReference": {
+        "path": "docs/evidence/final-gate-recheck-20270101.json",
+        "sha256": "9cef7a39922c50eece9d257dcd4eeca4a0714fdd9632f743f8c78a1023edc1f4"
+      },
+      "dependencies": [],
+      "responsibleAuthority": "Database custodian",
+      "remainingAuthorityResponse": "No verified response recorded",
+      "nextOperation": "Please authorize an isolated backup and restore rehearsal with explicit RPO/RTO and retention."
+    },
+    {
+      "id": "registration-verification-and-reset",
+      "status": "PASS_LOCAL",
+      "requirement": "Registration, verification and reset",
+      "environment": "local-disposable",
+      "completedAction": "Source-bound disposable regression and focused checks passed for the listed criterion.",
+      "localTestNames": [
+        "AuthSessionPostgresHttpIntegrationTest",
+        "EmailOutboxMailpitPostgresIntegrationTest",
+        "IdentityRetentionPostgresIntegrationTest"
+      ],
+      "browserTestNames": [
+        "auth-flow.spec.ts"
+      ],
+      "evidence": [
+        {
+          "path": "docs/evidence/operational-readiness-216f2a030780497095d10039c3a45f37/regression-run.json",
+          "sha256": "72aded74a7d56c5d4704dc59a833bc0860a5b7d39f6284e2ea5809cc1c9184e8"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-216f2a030780497095d10039c3a45f37/regression.log",
+          "sha256": "82c9b6de5ac24f6c6f91f6c67beffc1d05c1cdef8e704c644486d12b0f15262b"
+        }
+      ],
+      "assessmentReference": {
+        "path": "docs/evidence/final-gate-recheck-20270101.json",
+        "sha256": "9cef7a39922c50eece9d257dcd4eeca4a0714fdd9632f743f8c78a1023edc1f4"
+      },
+      "dependencies": [],
+      "responsibleAuthority": null,
+      "remainingAuthorityResponse": null,
+      "nextOperation": "No local action required for this recorded criterion; retain source-bound evidence."
+    },
+    {
+      "id": "release",
+      "status": "NOT_AUTHORIZED",
+      "requirement": "Obtain separate explicit release authorization after all applicable gates pass.",
+      "environment": "authority or implementation pending",
+      "completedAction": "Reviewed source-bound evaluation and prerequisites; no target or owner pass recorded.",
+      "localTestNames": [],
+      "browserTestNames": [],
+      "evidence": [],
+      "assessmentReference": {
+        "path": "docs/evidence/final-gate-recheck-20270101.json",
+        "sha256": "9cef7a39922c50eece9d257dcd4eeca4a0714fdd9632f743f8c78a1023edc1f4"
+      },
+      "dependencies": [
+        {
+          "id": "paper-four-families-dimensions-and-topology",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-cuts-folds-labels-and-instructions",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-sheet-fit-and-estimates",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-pdf-and-svg-zip",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-save-and-canonical-identity",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-persistence-and-security",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "book-sizes-page-counts-and-signatures",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "book-binding-cover-and-fit",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "book-saved-revision-and-exports",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "brick-catalogue-placements-and-connection-rules",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "brick-inventory-instructions-and-preview",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "brick-saved-identity-history-and-exports",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "registration-verification-and-reset",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "password-csrf-and-authorization",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "cursor-and-key-lifecycle",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "proxy-trust-and-secret-redaction",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "project-revisions-and-recovery",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "schema-and-recovery",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "responsive-and-accessible-workflows",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "limits-and-load",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "evidence-and-release",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "visual-owner",
+          "status": "BLOCKED_OWNER_DECISION"
+        },
+        {
+          "id": "od07-owner",
+          "status": "BLOCKED_OWNER_DECISION"
+        },
+        {
+          "id": "cursor-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "proxy-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "security-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "clock-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "recovery-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "paper-activation",
+          "status": "NOT_AUTHORIZED"
+        },
+        {
+          "id": "shared-assistance",
+          "status": "NOT_AUTHORIZED"
+        },
+        {
+          "id": "shared-workflow",
+          "status": "NOT_AUTHORIZED"
+        },
+        {
+          "id": "paper-history",
+          "status": "NOT_SATISFIED"
+        },
+        {
+          "id": "legacy-data",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "id": "paper-runtime",
+          "status": "NOT_SATISFIED"
+        },
+        {
+          "id": "shared-assistance-implementation",
+          "status": "NOT_SATISFIED"
+        },
+        {
+          "id": "shared-workflow-implementation",
+          "status": "NOT_SATISFIED"
+        },
+        {
+          "id": "deployment-configuration",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "migration-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "rollback-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "resource-policy-comparison",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        }
+      ],
+      "responsibleAuthority": "Release authority",
+      "remainingAuthorityResponse": "No verified response recorded",
+      "nextOperation": "Please decide production release only after every mandatory gate passes and a separately scoped release window is presented. This request authorizes no execution."
+    },
+    {
+      "id": "resource-policy-comparison",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "requirement": "Compare authenticated target measurements against formally approved OD-07 limits",
+      "environment": "not verified on target",
+      "completedAction": "Reviewed source-bound evaluation and prerequisites; no target or owner pass recorded.",
+      "localTestNames": [],
+      "browserTestNames": [],
+      "evidence": [],
+      "assessmentReference": {
+        "path": "docs/evidence/final-gate-recheck-20270101.json",
+        "sha256": "9cef7a39922c50eece9d257dcd4eeca4a0714fdd9632f743f8c78a1023edc1f4"
+      },
+      "dependencies": [
+        {
+          "id": "resource-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "od07-owner",
+          "status": "BLOCKED_OWNER_DECISION"
+        }
+      ],
+      "responsibleAuthority": "Product owner and environment operator",
+      "remainingAuthorityResponse": "No verified response recorded",
+      "nextOperation": "Please compare target observations against approved OD-07 numerical policy."
+    },
+    {
+      "id": "resource-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "requirement": "Provide representative target workload, memory and concurrency measurements.",
+      "environment": "not verified on target",
+      "completedAction": "Reviewed source-bound evaluation and prerequisites; no target or owner pass recorded.",
+      "localTestNames": [],
+      "browserTestNames": [],
+      "evidence": [],
+      "assessmentReference": {
+        "path": "docs/evidence/final-gate-recheck-20270101.json",
+        "sha256": "9cef7a39922c50eece9d257dcd4eeca4a0714fdd9632f743f8c78a1023edc1f4"
+      },
+      "dependencies": [
+        {
+          "id": "limits-and-load",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "responsibleAuthority": "Deployment and environment operator",
+      "remainingAuthorityResponse": "No verified response recorded",
+      "nextOperation": "Please measure Paper, Book and Brick representative workloads, deadlines, concurrency and recovery on an isolated target."
+    },
+    {
+      "id": "responsive-and-accessible-workflows",
+      "status": "PASS_LOCAL",
+      "requirement": "Responsive and accessible workflows",
+      "environment": "local-disposable",
+      "completedAction": "Source-bound disposable regression and focused checks passed for the listed criterion.",
+      "localTestNames": [],
+      "browserTestNames": [
+        "accessibility.spec.ts",
+        "prototype.spec.ts",
+        "book-calculation.spec.ts",
+        "brick-calculation.spec.ts",
+        "visual-matrix.spec.ts"
+      ],
+      "evidence": [
+        {
+          "path": "docs/evidence/operational-readiness-216f2a030780497095d10039c3a45f37/regression-run.json",
+          "sha256": "72aded74a7d56c5d4704dc59a833bc0860a5b7d39f6284e2ea5809cc1c9184e8"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-216f2a030780497095d10039c3a45f37/regression.log",
+          "sha256": "82c9b6de5ac24f6c6f91f6c67beffc1d05c1cdef8e704c644486d12b0f15262b"
+        }
+      ],
+      "assessmentReference": {
+        "path": "docs/evidence/final-gate-recheck-20270101.json",
+        "sha256": "9cef7a39922c50eece9d257dcd4eeca4a0714fdd9632f743f8c78a1023edc1f4"
+      },
+      "dependencies": [],
+      "responsibleAuthority": null,
+      "remainingAuthorityResponse": null,
+      "nextOperation": "No local action required for this recorded criterion; retain source-bound evidence."
+    },
+    {
+      "id": "rollback-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "requirement": "Verify target rollback readiness",
+      "environment": "not verified on target",
+      "completedAction": "Reviewed source-bound evaluation and prerequisites; no target or owner pass recorded.",
+      "localTestNames": [],
+      "browserTestNames": [],
+      "evidence": [],
+      "assessmentReference": {
+        "path": "docs/evidence/final-gate-recheck-20270101.json",
+        "sha256": "9cef7a39922c50eece9d257dcd4eeca4a0714fdd9632f743f8c78a1023edc1f4"
+      },
+      "dependencies": [
+        {
+          "id": "schema-and-recovery",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "responsibleAuthority": "Environment operator",
+      "remainingAuthorityResponse": "No verified response recorded",
+      "nextOperation": "Please verify a bounded isolated rollback and recovery procedure."
+    },
+    {
+      "id": "schema-and-recovery",
+      "status": "PASS_LOCAL",
+      "requirement": "Schema and recovery",
+      "environment": "local-disposable",
+      "completedAction": "Source-bound disposable regression and focused checks passed for the listed criterion.",
+      "localTestNames": [
+        "CoreSchemaPostgresIntegrationTest",
+        "PostgresMigrationUpgradeIntegrationTest"
+      ],
+      "browserTestNames": [],
+      "evidence": [
+        {
+          "path": "docs/evidence/operational-readiness-216f2a030780497095d10039c3a45f37/regression-run.json",
+          "sha256": "72aded74a7d56c5d4704dc59a833bc0860a5b7d39f6284e2ea5809cc1c9184e8"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-216f2a030780497095d10039c3a45f37/regression.log",
+          "sha256": "82c9b6de5ac24f6c6f91f6c67beffc1d05c1cdef8e704c644486d12b0f15262b"
+        }
+      ],
+      "assessmentReference": {
+        "path": "docs/evidence/final-gate-recheck-20270101.json",
+        "sha256": "9cef7a39922c50eece9d257dcd4eeca4a0714fdd9632f743f8c78a1023edc1f4"
+      },
+      "dependencies": [],
+      "responsibleAuthority": null,
+      "remainingAuthorityResponse": null,
+      "nextOperation": "No local action required for this recorded criterion; retain source-bound evidence."
+    },
+    {
+      "id": "security-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "requirement": "Provide target key custody, security behavior and internal findings disposition.",
+      "environment": "not verified on target",
+      "completedAction": "Reviewed source-bound evaluation and prerequisites; no target or owner pass recorded.",
+      "localTestNames": [],
+      "browserTestNames": [],
+      "evidence": [],
+      "assessmentReference": {
+        "path": "docs/evidence/final-gate-recheck-20270101.json",
+        "sha256": "9cef7a39922c50eece9d257dcd4eeca4a0714fdd9632f743f8c78a1023edc1f4"
+      },
+      "dependencies": [],
+      "responsibleAuthority": "Deployment security owner",
+      "remainingAuthorityResponse": "No verified response recorded",
+      "nextOperation": "Please verify target security controls and disposition of internal findings."
+    },
+    {
+      "id": "shared-assistance",
+      "status": "NOT_AUTHORIZED",
+      "requirement": "Obtain scoped owner authorization for shared assistance and verify implementation.",
+      "environment": "authority or implementation pending",
+      "completedAction": "Reviewed source-bound evaluation and prerequisites; no target or owner pass recorded.",
+      "localTestNames": [],
+      "browserTestNames": [],
+      "evidence": [],
+      "assessmentReference": {
+        "path": "docs/evidence/final-gate-recheck-20270101.json",
+        "sha256": "9cef7a39922c50eece9d257dcd4eeca4a0714fdd9632f743f8c78a1023edc1f4"
+      },
+      "dependencies": [],
+      "responsibleAuthority": "Product owner",
+      "remainingAuthorityResponse": "No verified response recorded",
+      "nextOperation": "Please decide scoped authorization for versioned template browsing and bounded deterministic suggestions."
+    },
+    {
+      "id": "shared-assistance-implementation",
+      "status": "NOT_SATISFIED",
+      "requirement": "Implement and verify authorized shared assistance.",
+      "environment": "authority or implementation pending",
+      "completedAction": "Reviewed source-bound evaluation and prerequisites; no target or owner pass recorded.",
+      "localTestNames": [],
+      "browserTestNames": [],
+      "evidence": [],
+      "assessmentReference": {
+        "path": "docs/evidence/final-gate-recheck-20270101.json",
+        "sha256": "9cef7a39922c50eece9d257dcd4eeca4a0714fdd9632f743f8c78a1023edc1f4"
+      },
+      "dependencies": [
+        {
+          "id": "shared-assistance",
+          "status": "NOT_AUTHORIZED"
+        }
+      ],
+      "responsibleAuthority": "Owner then authorized implementation",
+      "remainingAuthorityResponse": "No verified response recorded",
+      "nextOperation": "After the separate scope authorization passes, implement and verify this gated capability within that scope."
+    },
+    {
+      "id": "shared-workflow",
+      "status": "NOT_AUTHORIZED",
+      "requirement": "Obtain scoped owner authorization for shared recovery and deletion and verify implementation.",
+      "environment": "authority or implementation pending",
+      "completedAction": "Reviewed source-bound evaluation and prerequisites; no target or owner pass recorded.",
+      "localTestNames": [],
+      "browserTestNames": [],
+      "evidence": [],
+      "assessmentReference": {
+        "path": "docs/evidence/final-gate-recheck-20270101.json",
+        "sha256": "9cef7a39922c50eece9d257dcd4eeca4a0714fdd9632f743f8c78a1023edc1f4"
+      },
+      "dependencies": [],
+      "responsibleAuthority": "Product owner",
+      "remainingAuthorityResponse": "No verified response recorded",
+      "nextOperation": "Please decide scoped authorization for shared revision selection, conflict recovery and confirmed deletion."
+    },
+    {
+      "id": "shared-workflow-implementation",
+      "status": "NOT_SATISFIED",
+      "requirement": "Implement and verify authorized shared recovery and deletion.",
+      "environment": "authority or implementation pending",
+      "completedAction": "Reviewed source-bound evaluation and prerequisites; no target or owner pass recorded.",
+      "localTestNames": [],
+      "browserTestNames": [],
+      "evidence": [],
+      "assessmentReference": {
+        "path": "docs/evidence/final-gate-recheck-20270101.json",
+        "sha256": "9cef7a39922c50eece9d257dcd4eeca4a0714fdd9632f743f8c78a1023edc1f4"
+      },
+      "dependencies": [
+        {
+          "id": "shared-workflow",
+          "status": "NOT_AUTHORIZED"
+        }
+      ],
+      "responsibleAuthority": "Owner then authorized implementation",
+      "remainingAuthorityResponse": "No verified response recorded",
+      "nextOperation": "After the separate scope authorization passes, implement and verify this gated capability within that scope."
+    },
+    {
+      "id": "visual-owner",
+      "status": "BLOCKED_OWNER_DECISION",
+      "requirement": "Record explicit owner visual disposition against reviewed build.",
+      "environment": "authority or implementation pending",
+      "completedAction": "Reviewed source-bound evaluation and prerequisites; no target or owner pass recorded.",
+      "localTestNames": [],
+      "browserTestNames": [],
+      "evidence": [],
+      "assessmentReference": {
+        "path": "docs/evidence/final-gate-recheck-20270101.json",
+        "sha256": "9cef7a39922c50eece9d257dcd4eeca4a0714fdd9632f743f8c78a1023edc1f4"
+      },
+      "dependencies": [
+        {
+          "id": "responsive-and-accessible-workflows",
+          "status": "PASS_LOCAL"
+        }
+      ],
+      "responsibleAuthority": "Product owner",
+      "remainingAuthorityResponse": "No verified response recorded",
+      "nextOperation": "Please review implemented WP11 states against MVR-VIS-02, including missing and historical captures."
+    }
+  ],
+  "note": "Evidence hashes for existing paths use committed Git bytes. Local evidence does not establish target acceptance."
+}

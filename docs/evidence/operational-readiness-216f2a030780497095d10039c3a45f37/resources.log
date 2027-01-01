@@ -1,0 +1,1 @@
+Command: ["pwsh", "-NoProfile", "-File", "ops/closure-resource/Invoke-LocalResourceEvidence.ps1", "-OutputDirectory", "H:\\Coding\\AI\\Codex\\makerverse\\.local\\mailjet-render-candidate-20261230\\.local\\operational-readiness-216f2a030780497095d10039c3a45f37\\resources", "-Repetitions", "2", "-TimeoutSeconds", "180", "-MemoryMiB", "1024"]
