@@ -1,0 +1,33 @@
+{
+  "observedUtc": "2027-01-01T14:12:53Z",
+  "applicationCommit": "3f823169efa8e8bb464ccc5fc9f6975c5e7436df",
+  "evidenceBaseline": "c4d4cf99f738aaa96cc82672517fb576b1c25705",
+  "deployment": "dep-dcrq3e0m7kps73a8qc5g",
+  "service": "srv-dcnrkh0ae00c73fk19hg",
+  "project": "hdvnatsdjsfchpffsyul",
+  "readOnlyPreflight": {
+    "migration": 21, "failedMigrations": 0, "primary": true,
+    "clockPristine": true, "runtimeRoleExists": true,
+    "runtimeClockRead": true, "runtimeClockUpdate": false,
+    "observerTls": true, "runtimeSessions": 0, "runtimeTlsSessions": 0
+  },
+  "render": {
+    "type": "web_service", "plan": "free", "publicIpv4Rule": "all",
+    "trustedImmediatePeerVerified": false, "deploymentLive": true
+  },
+  "supabaseDashboard": {
+    "enforceSsl": false, "scheduledBackupsIncluded": false,
+    "externalBackupVerified": false
+  },
+  "browser": {
+    "initialLanding": 502, "initialReadiness": 502,
+    "afterStartupLanding": 200, "afterStartupReadiness": 200,
+    "anonymousProjects": 401
+  },
+  "paper": {
+    "matchingSourceBytes": true, "originalExecutionCustody": false,
+    "productDecision": "requested; alternate disposition selected, details pending",
+    "activation": "BLOCKED"
+  },
+  "hostedWrites": false, "emailSent": false, "production": "NO_GO"
+}

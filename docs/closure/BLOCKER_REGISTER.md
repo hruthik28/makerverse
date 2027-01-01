@@ -1,5 +1,25 @@
 # V1 blocker register — 2026-12-19
 
+## Current acceptance decisions — 2027-01-01
+
+This section is the current acceptance blocker register. Earlier entries retain
+their original observation dates. See the [authority requests](TOTAL_BLOCKER_AUTHORITY_REQUESTS_20270101.md),
+[live preflight](../evidence/total-blocker-observation-20270101.json) and
+[SHA-256](../evidence/total-blocker-observation-20270101.sha256).
+
+| Gate | Previous status | Action and actual verification | Final status and dependency |
+|---|---|---|---|
+| Availability | Live | Browser initially returned 502 during startup; independent retry returned landing/readiness 200 and protected projects 401. Render logs showed Spring startup completed. | Live at retry. Free-service cold starts remain possible. |
+| Supabase TLS | Enforcement off | Read-only SQL and dashboard checked. Configured shared session endpoint, client peer TLS and verify-full logged; PostgreSQL-facing TLS false. Zero visible runtime sessions in the SQL snapshot is inconclusive. | NOT SATISFIED. Database custodian must verify recovery and approve the disconnect window. |
+| Recovery | Target recovery unverified | Supabase Free dashboard reports no scheduled backups. No external recovery point was verified. Existing disposable recovery evidence remains local only. | BLOCKED. Custodian must establish a protected, tested recovery point or provide existing evidence. |
+| Trusted clock | FENCED | Executed the [read-only preflight](../../ops/acceptance/closure-observation-readonly.sql). V21, primary, pristine fenced row, runtime clock read true and update false. No authority identity present. | FENCED. Clock authority approves identities and policy; custodian separately authorizes one initialization after affinity, skew and backup checks. |
+| Book / Brick | Hosted writes disabled | Verified running profiles are production and acceptance, without the scoped write profile. No hosted mutation attempted. | BLOCKED. Requires TLS, provisioned clock and scoped acceptance/deployment approval. |
+| Mailjet | Historical sender active | Render credential key names exist; current provider dashboard requires sign-in. No recipient authorization or receipt observed. | PENDING. Sender custodian verifies plan/sender and designates a controlled recipient. |
+| OR-05 | OPEN | Reviewed the HTTPS status adapter and key/nonce controls. No actual custodian endpoint or custody attestation established. | OPEN. Key custodian supplies authenticated status authority and target revocation evidence. |
+| OR-08 | OPEN | Render reports a public Free web service and an all-IPv4 inbound rule. Actual trusted immediate peers and direct-path denial are unverified. No target load was run. | OPEN. Deployment/security owner authorizes topology verification and bounded target measurements. |
+| OD-PAPER-05 | NOT SATISFIED | Rechecked the recovered snapshot hash and historical association record. Matching bytes do not establish execution custody. Product owner requested an alternate disposition; details remain pending. | NOT SATISFIED until a genuine documented decision and applicable target evidence. Separate activation authorization remains required. |
+| Production | NO_GO | No production action taken. | NO_GO until all mandatory gates and release authority are satisfied. |
+
 ## Completion follow-up — 2027-01-01
 
 The [Paper recovery record](PAPER_PROVENANCE_RECOVERY_20270101.md) preserves
