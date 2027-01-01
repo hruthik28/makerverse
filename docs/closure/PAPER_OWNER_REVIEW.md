@@ -1,5 +1,10 @@
 # OD-PAPER-05 owner decision package
 
+The [recovered historical snapshot](PAPER_PROVENANCE_RECOVERY_20270101.md)
+matches the pinned original manifest's bytes. Its original execution custody
+and the registry discrepancy remain unresolved. This does not change the gate
+disposition below.
+
 Current status is NOT SATISFIED. This sheet records no decision and authorizes no activation.
 
 ## Current evidence disposition

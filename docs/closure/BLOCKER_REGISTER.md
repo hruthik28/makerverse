@@ -1,5 +1,12 @@
 # V1 blocker register — 2026-12-19
 
+## Completion follow-up — 2027-01-01
+
+The [Paper recovery record](PAPER_PROVENANCE_RECOVERY_20270101.md) preserves
+matching source bytes from the local Git object store. No reachable source-path
+commit or original execution custody was established. The registry mismatch and
+custodian disposition remain open. Book history passed focused disposable tests.
+
 ## Local closure follow-up — 2027-01-01
 
 The [execution pack](ACCEPTANCE_EXECUTION_PACK_20270101.md) and

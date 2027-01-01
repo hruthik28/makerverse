@@ -1,5 +1,13 @@
 # Acceptance evidence index — 2026-12-31
 
+## Completion follow-up — 2027-01-01
+
+The [completion record](evidence/acceptance-completion-20270101.json) covers
+focused Book history tests, read-only provider observations and the recovered
+Paper snapshot. Verify the [SHA-256 manifest](evidence/acceptance-completion-20270101.sha256).
+The [provenance record](closure/PAPER_PROVENANCE_RECOVERY_20270101.md) retains
+the distinction between matching bytes and original execution custody.
+
 ## Local closure follow-up — 2027-01-01
 
 The [execution pack](closure/ACCEPTANCE_EXECUTION_PACK_20270101.md) contains

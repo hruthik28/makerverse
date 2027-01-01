@@ -1,0 +1,51 @@
+{
+  "observedUtc": "2027-01-01T09:55:06.141413+00:00",
+  "applicationCommit": "72aa0ae64c9531c0ccff339b48c6d38cc5cda395",
+  "baselineDeployment": {
+    "service": "srv-dcnrkh0ae00c73fk19hg",
+    "deployment": "dep-dcrlrj942hec73aui0r0",
+    "commit": "292fe156e5e92eb56ad368717c7925498f561e1f"
+  },
+  "acceptanceDatabase": {
+    "project": "hdvnatsdjsfchpffsyul",
+    "migration": 21,
+    "failedMigrations": 0,
+    "clock": "FENCED",
+    "authorityUnset": true,
+    "primary": true,
+    "visibleRuntimeSessions": 0,
+    "visibleDatabaseTlsSessions": 0,
+    "sessionObservationConclusive": false
+  },
+  "localVerification": {
+    "frontendBuild": "PASS",
+    "postgresBookWorkflow": "PASS",
+    "disposableBackupAndCrossClusterRecovery": "PASS",
+    "bookPlaywright": {
+      "passed": 2,
+      "failed": 0
+    },
+    "scope": "disposable only"
+  },
+  "paperRecovery": {
+    "gitBlob": "7909a59be06d8545f607603c247215f5ea52f406",
+    "sha256": "3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+    "bytes": 126145,
+    "reachableSourcePathCommits": 0,
+    "originalExecutionCustodyEstablished": false,
+    "registryMatchesManifest": false
+  },
+  "hostedWrites": false,
+  "emailSent": false,
+  "paperActivated": false,
+  "production": "NO_GO",
+  "pending": [
+    "database custodian SSL authorization",
+    "clock authority identity and custodian provisioning authorization",
+    "scoped hosted Book/Brick writes",
+    "controlled Mailjet receipt",
+    "OR-05 key custody",
+    "OR-08 target evidence",
+    "OD-PAPER-05 disposition and provenance custody"
+  ]
+}

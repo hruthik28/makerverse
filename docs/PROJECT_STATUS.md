@@ -1,5 +1,13 @@
 # MAKERVERSE Project Status
 
+## Completion follow-up — 2027-01-01
+
+Book revision history is available through the owner-scoped saved-project API
+and workspace, with disposable PostgreSQL and Playwright restoration checks.
+The [Paper recovery record](closure/PAPER_PROVENANCE_RECOVERY_20270101.md)
+preserves a byte-matching orphan Git blob. Execution custody remains open.
+Hosted mutations and Paper activation remain disabled pending authority.
+
 ## Acceptance closure follow-up — 2027-01-01
 
 Local guarded provisioning, cursor status transitions, ingress parsing,
