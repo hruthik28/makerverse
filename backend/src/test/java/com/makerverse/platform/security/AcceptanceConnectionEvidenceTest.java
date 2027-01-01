@@ -16,6 +16,21 @@ import static org.mockito.Mockito.*;
 
 class AcceptanceConnectionEvidenceTest {
     @Test
+    void classifiesConfiguredEndpointsWithoutExposingTheirAddresses() {
+        assertEquals(AcceptanceConnectionEvidence.Endpoint.SUPABASE_SHARED_SESSION,
+                AcceptanceConnectionEvidence.classifyEndpoint("jdbc:postgresql://region.pooler.supabase.com:5432/app"));
+        assertEquals(AcceptanceConnectionEvidence.Endpoint.SUPABASE_SHARED_TRANSACTION,
+                AcceptanceConnectionEvidence.classifyEndpoint("jdbc:postgresql://region.pooler.supabase.com:6543/app"));
+        assertEquals(AcceptanceConnectionEvidence.Endpoint.SUPABASE_DIRECT,
+                AcceptanceConnectionEvidence.classifyEndpoint("jdbc:postgresql://db.abc.supabase.co/app"));
+        assertEquals(AcceptanceConnectionEvidence.Endpoint.SUPABASE_DEDICATED_TRANSACTION,
+                AcceptanceConnectionEvidence.classifyEndpoint("jdbc:postgresql://db.abc.supabase.co:6543/app"));
+        assertEquals(AcceptanceConnectionEvidence.Endpoint.OTHER,
+                AcceptanceConnectionEvidence.classifyEndpoint("jdbc:postgresql://region.pooler.supabase.com.example.org/app"));
+        assertEquals(AcceptanceConnectionEvidence.Endpoint.UNAVAILABLE,
+                AcceptanceConnectionEvidence.classifyEndpoint(null));
+    }
+    @Test
     void distinguishesPlaintextMissingAndVerifiedPeerSessions() throws Exception {
         assertEquals(AcceptanceConnectionEvidence.ClientTls.UNAVAILABLE, AcceptanceConnectionEvidence.inspectSocket(null));
         assertEquals(AcceptanceConnectionEvidence.ClientTls.PLAINTEXT, AcceptanceConnectionEvidence.inspectSocket(new Socket()));

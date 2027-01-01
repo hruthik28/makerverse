@@ -1,6 +1,7 @@
 package com.makerverse.platform.security;
 
 import java.net.Socket;
+import java.net.URI;
 import java.sql.Connection;
 import java.sql.SQLException;
 import javax.net.ssl.SSLSocket;
@@ -31,6 +32,8 @@ public final class AcceptanceConnectionEvidence implements ApplicationRunner {
     }
 
     enum ClientTls { PEER_CERT_PRESENT, PLAINTEXT, UNAVAILABLE }
+    enum Endpoint { SUPABASE_SHARED_SESSION, SUPABASE_SHARED_TRANSACTION,
+        SUPABASE_DIRECT, SUPABASE_DEDICATED_TRANSACTION, OTHER, UNAVAILABLE }
     record Observation(boolean postgresDriver, boolean verifyFullConfigured, boolean roleMatches,
                        Boolean serverConnectionTls, boolean primary, ClientTls clientTls) { }
 
@@ -84,6 +87,31 @@ public final class AcceptanceConnectionEvidence implements ApplicationRunner {
         }
     }
 
+    /** Classify the configured endpoint without logging hostnames or connection strings.
+     * Port classification does not establish actual session affinity.
+     */
+    static Endpoint classifyEndpoint(String jdbcUrl) {
+        try {
+            if (jdbcUrl == null || !jdbcUrl.startsWith("jdbc:postgresql://")) return Endpoint.UNAVAILABLE;
+            var uri = URI.create(jdbcUrl.substring(5));
+            String host = uri.getHost();
+            if (host == null) return Endpoint.UNAVAILABLE;
+            host = host.toLowerCase(java.util.Locale.ROOT);
+            int port = uri.getPort() == -1 ? 5432 : uri.getPort();
+            if (host.endsWith(".pooler.supabase.com")) {
+                if (port == 5432) return Endpoint.SUPABASE_SHARED_SESSION;
+                if (port == 6543) return Endpoint.SUPABASE_SHARED_TRANSACTION;
+            }
+            if (host.matches("db\\.[a-z0-9]+\\.supabase\\.co")) {
+                if (port == 5432) return Endpoint.SUPABASE_DIRECT;
+                if (port == 6543) return Endpoint.SUPABASE_DEDICATED_TRANSACTION;
+            }
+            return Endpoint.OTHER;
+        } catch (IllegalArgumentException invalid) {
+            return Endpoint.UNAVAILABLE;
+        }
+    }
+
     @Override public void run(ApplicationArguments args) {
         Thread.ofVirtual().name("acceptance-connection-evidence").start(this::collect);
     }
@@ -91,9 +119,10 @@ public final class AcceptanceConnectionEvidence implements ApplicationRunner {
     private void collect() {
         try (var connection = dataSource.getConnection()) {
             var evidence = inspect(connection, configuredUser);
-            LOG.info("acceptance_connection_evidence postgresDriver={} verifyFullConfigured={} roleMatches={} postgresFacingTls={} primary={} clientTls={}",
+            LOG.info("acceptance_connection_evidence postgresDriver={} verifyFullConfigured={} roleMatches={} postgresFacingTls={} primary={} clientTls={} endpoint={}",
                     evidence.postgresDriver(), evidence.verifyFullConfigured(), evidence.roleMatches(),
-                    evidence.serverConnectionTls(), evidence.primary(), evidence.clientTls());
+                    evidence.serverConnectionTls(), evidence.primary(), evidence.clientTls(),
+                    classifyEndpoint(connection.getMetaData().getURL()));
         } catch (SQLException | RuntimeException failure) {
             LOG.warn("acceptance_connection_evidence unavailable");
         }
