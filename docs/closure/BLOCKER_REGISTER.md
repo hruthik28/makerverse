@@ -103,3 +103,7 @@ The original register bytes referenced by the immutable baseline are retained in
 ## Post-QA reconciliation — 2026-12-19
 
 The [43-gate reconciliation](../V1_POST_QA_RECONCILIATION_20261219.md) and [18-request handoff](POST_QA_EXTERNAL_HANDOFF_20261219.md) preserve formal dispositions. Current preflight returns FAILED for 21 local gates due to the pinned regression source mismatch. The [manual accessibility protocol](MANUAL_ACCESSIBILITY_PROTOCOL.md) remains NOT EXECUTED. External evidence, owner decisions and separate authorization remain outstanding.
+
+## Session guard deployment follow-up — 2027-01-01
+
+[Live verification](../evidence/session-guard-deployment-20270101.json) and [hash](../evidence/session-guard-deployment-20270101.sha256) record deployment dep-dcrra92vcj2c7388vck0. The new guard rejects transaction and unknown endpoints before writes. Ten focused tests passed. The configured shared session endpoint still needs actual affinity verification. PostgreSQL-facing TLS remains false. No write profile was enabled.

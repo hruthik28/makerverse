@@ -1,0 +1,20 @@
+{
+  "applicationCommit": "1c36ee312cca2b634372800cfba7688305a06235",
+  "deployment": "dep-dcrra92vcj2c7388vck0",
+  "status": "live",
+  "connectionLog": {
+    "observedUtc": "2027-01-01T14:18:13.626155492Z",
+    "endpoint": "SUPABASE_SHARED_SESSION",
+    "verifyFullConfigured": true,
+    "clientTls": "PEER_CERT_PRESENT",
+    "postgresFacingTls": false,
+    "roleMatches": true,
+    "primary": true
+  },
+  "browser": {"landing": 200, "readiness": 200, "anonymousProjects": 401},
+  "focusedTests": {"passed": 10, "failed": 0},
+  "guard": "Rejects transaction poolers and unknown endpoints; actual session affinity requires custodian verification",
+  "hostedWrites": false,
+  "production": "NO_GO",
+  "paperActivated": false
+}
