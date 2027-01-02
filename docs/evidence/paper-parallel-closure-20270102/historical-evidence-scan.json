@@ -1,0 +1,25 @@
+{
+  "command": "python -B ops/verification/audit-evidence-graph.py",
+  "exitCode": 1,
+  "referenceCount": 3403,
+  "linksChecked": 749,
+  "statuses": {
+    "match": 2727,
+    "missing": 628,
+    "different": 48
+  },
+  "missingByCategory": {
+    "artifact": 614,
+    "artifactSha256": 3,
+    "logs": 8,
+    "samples": 3
+  },
+  "problems": [
+    "docs\\closure\\BLOCKER_REGISTER.md: invalid link ../evidence/qa-accessibility-20261219T132622Z/",
+    "docs\\closure\\FINAL_PENDING_GATE_EXECUTION_20270101.md: invalid link docs/evidence/operational-readiness-216f2a030780497095d10039c3a45f37/manifest.json",
+    "docs\\closure\\POST_QA_EXTERNAL_HANDOFF_20261219.md: invalid link CROSS_CLUSTER_RECOVERY_PROCEDURE.md",
+    "docs\\closure\\POST_QA_EXTERNAL_HANDOFF_20261219.md: invalid link RELEASE_CRITERIA.md",
+    "docs\\closure\\V1_RESOURCE_CLOSURE_DOSSIER.md: invalid link ../evidence/operational-readiness-2eefd6cb714b45f285acf1f58f93610c/resource-raw.log"
+  ],
+  "scope": "Historical evidence scan; missing and different references remain unresolved. No historical artifacts were rewritten."
+}

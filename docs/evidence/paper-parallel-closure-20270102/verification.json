@@ -1,0 +1,78 @@
+{
+  "scope": "Local and disposable only",
+  "baseline": "d76b254e39460298c91bfca1f45057bd116ac530",
+  "checks": [
+    {
+      "command": "python -B -m unittest discover -s ops/readiness -p 'test_*.py'",
+      "exitCode": 0,
+      "tests": 92
+    },
+    {
+      "command": "python -B -m unittest discover -s ops/verification -p 'test_*.py'",
+      "exitCode": 0,
+      "tests": 10
+    },
+    {
+      "command": "python -B -m unittest discover -s ops/closure-resource -p 'test_*.py'",
+      "exitCode": 0,
+      "tests": 2
+    },
+    {
+      "command": "python -B -m unittest discover -s ops/closure -p 'test_*.py'",
+      "exitCode": 0,
+      "tests": 1
+    },
+    {
+      "command": "pwsh -NoProfile -File ops/readiness/Invoke-SecurityVerification.ps1",
+      "exitCode": 0
+    },
+    {
+      "command": "pwsh -NoProfile -File ops/readiness/Invoke-RecoveryVerification.ps1",
+      "exitCode": 0
+    },
+    {
+      "command": "pwsh -NoProfile -File ops/verification/Test-EvidenceProvenance.ps1",
+      "exitCode": 0
+    },
+    {
+      "command": "python -B ops/ci/audit_paper_git_objects.py",
+      "exitCode": 0
+    },
+    {
+      "command": "pwsh -NoProfile -File ops/verification/Invoke-CrossStudioRegression.ps1 -OutputDirectory .local/paper-disposable-regression-retry -OperationalProbes",
+      "exitCode": 0,
+      "backendTests": 340,
+      "backendFailures": 0,
+      "playwrightPassed": 42,
+      "sourceIdentity": "source-set-sha256:093df4e07f42a7ef334b0ddf5711a658ff27710100605f7c3a4a410cf061d32f",
+      "logSha256": "9a9c356a4e30a3119c0b7492a78f67e3306c2ea570ee829e2260b79520143eb7",
+      "rawLogPublished": false
+    },
+    {
+      "command": "python -B ops/readiness/authority_contracts.py",
+      "exitCode": 0,
+      "gates": 43,
+      "reachable": 43
+    },
+    {
+      "command": "python -B ops/readiness/evaluate.py --output .local/paper-final2-evaluation",
+      "exitCode": 2,
+      "result": "BLOCKED"
+    }
+  ],
+  "initialBrowserAttempt": "Failed before browser execution because locked frontend dependencies were absent. npm ci completed; guarded retry passed.",
+  "gateStatusChanges": [],
+  "gateCounts": {
+    "PASS_LOCAL": 21,
+    "BLOCKED_EXTERNAL_EVIDENCE": 10,
+    "NOT_APPLICABLE": 1,
+    "BLOCKED_OWNER_DECISION": 3,
+    "NOT_AUTHORIZED": 4,
+    "NOT_SATISFIED": 4
+  },
+  "limitations": [
+    "No hosted probes, database changes, deployment, Paper activation or external approvals.",
+    "Raw disposable log remains local because it may contain test configuration. Its hash is recorded for local verification.",
+    "Historical evidence scan has unresolved missing/changed references; see historical-evidence-scan.json."
+  ]
+}
