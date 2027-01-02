@@ -37,6 +37,12 @@ try {
     $invalid = $provision.Clone()
     $invalid[3] = 'lineage=00000000-0000-0000-0000-000000000000'
     Invoke-ContainerSql $invalid $false
+    $duplicate = $provision.Clone()
+    $duplicate[5] = 'epoch=11111111-1111-4111-8111-111111111111'
+    Invoke-ContainerSql $duplicate $false
+    $missingEvidence = $provision.Clone()
+    $missingEvidence[9] = 'evidence=short'
+    Invoke-ContainerSql $missingEvidence $false
     Invoke-ContainerSql $provision
     Invoke-ContainerSql $provision $false
     Invoke-ContainerSql @('-v', 'expected_database=makerverse', '-f', '/tmp/makerverse-preflight/clock-preflight-readonly.sql') $false

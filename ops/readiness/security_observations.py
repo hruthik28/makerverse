@@ -38,15 +38,18 @@ def validate_security_observations(root, attachments, gate, identity, environmen
     fields = {'schemaVersion', 'environmentId', 'sourceIdentity', 'sourceCommit', 'imageDigest',
               'authorizationReference', 'observedAt'}
     if gate == 'proxy-target':
-        fields.add('addressMappingVerified')
+        fields.update(('addressMappingVerified', 'sourcePolicySha256', 'sourceObservationsSha256'))
     exact(target, fields)
-    if (target['schemaVersion'] != 1 or target['environmentId'] != environment or
+    if (type(target['schemaVersion']) is not int or target['schemaVersion'] != 1 or target['environmentId'] != environment or
             target['sourceIdentity'] != identity or target['authorizationReference'] != authorization or
             not isinstance(target['sourceCommit'], str) or not re.fullmatch('[0-9a-f]{40}', target['sourceCommit']) or
             not isinstance(target['imageDigest'], str) or not re.fullmatch('sha256:[0-9a-f]{64}', target['imageDigest'])):
         raise ValueError('Target identity binding mismatch')
     check_time(target['observedAt'], observed, now, max_age)
     if gate == 'proxy-target':
+        if any(not isinstance(target[k], str) or not re.fullmatch('[0-9a-f]{64}', target[k])
+               for k in ('sourcePolicySha256', 'sourceObservationsSha256')):
+            raise ValueError('Custodian original ingress evidence hashes required')
         if target['addressMappingVerified'] is not True or not {'ingress-policy', 'ingress-observations'} <= set(attachments):
             raise ValueError('Custodian-verified sanitized ingress mapping required')
         spec = importlib.util.spec_from_file_location('ingress_validator', Path(__file__).resolve().parents[1] / 'security/verify_ingress_observations.py')
@@ -75,7 +78,7 @@ def validate_security_observations(root, attachments, gate, identity, environmen
     data = load(attachments['cursor-observations'])
     exact(data, {'schemaVersion', 'environmentId', 'sourceIdentity', 'sourceCommit', 'imageDigest',
                  'authorizationReference', 'observedAt', 'cases'})
-    if data['schemaVersion'] != 1 or any(data[k] != target[k] for k in (
+    if type(data['schemaVersion']) is not int or data['schemaVersion'] != 1 or any(data[k] != target[k] for k in (
             'environmentId', 'sourceIdentity', 'sourceCommit', 'imageDigest', 'authorizationReference')):
         raise ValueError('Cursor target identity mismatch')
     check_time(data['observedAt'], observed, now, max_age)
@@ -85,7 +88,7 @@ def validate_security_observations(root, attachments, gate, identity, environmen
     for case in data['cases']:
         exact(case, {'id', 'outcome', 'observedAt', 'evidence'})
         cid = case['id']
-        if cid not in CURSOR_OUTCOMES or cid in seen or case['outcome'] != CURSOR_OUTCOMES[cid]:
+        if not isinstance(cid, str) or cid not in CURSOR_OUTCOMES or cid in seen or case['outcome'] != CURSOR_OUTCOMES[cid]:
             raise ValueError('Cursor observation mismatch')
         seen.add(cid)
         check_time(case['observedAt'], timestamp(data['observedAt']), now, max_age)
@@ -94,7 +97,7 @@ def validate_security_observations(root, attachments, gate, identity, environmen
         exact(detail, {'schemaVersion', 'caseId', 'environmentId', 'sourceIdentity', 'sourceCommit',
                        'imageDigest', 'authorizationReference', 'observedAt', 'outcome',
                        'keyReference', 'sourceEvidenceSha256'})
-        if (detail['schemaVersion'] != 1 or detail['caseId'] != cid or
+        if (type(detail['schemaVersion']) is not int or detail['schemaVersion'] != 1 or detail['caseId'] != cid or
                 detail['observedAt'] != case['observedAt'] or detail['outcome'] != case['outcome'] or
                 any(detail[k] != target[k] for k in ('environmentId', 'sourceIdentity', 'sourceCommit',
                                                     'imageDigest', 'authorizationReference')) or

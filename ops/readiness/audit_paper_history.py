@@ -6,9 +6,26 @@ from pathlib import Path
 from datetime import datetime
 
 ROOT = Path(__file__).resolve().parents[2]
+RETAINED_PATH = "docs/evidence/paper-provenance-20270101/PaperProjectPersistencePostgresIntegrationTest.java.snapshot"
+RETAINED_SHA256 = "3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65"
+RETAINED_GIT_BLOB = "7909a59be06d8545f607603c247215f5ea52f406"
 spec = importlib.util.spec_from_file_location("search", ROOT / "ops/verification/search-paper-provenance.py")
 search = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(search)
+
+
+def verify_retained_snapshot(root, expected_sha256, expected_git_blob):
+    """Verify retained bytes without asserting historical execution custody."""
+    path = root / RETAINED_PATH
+    if not path.is_file():
+        raise ValueError("Retained Paper snapshot missing")
+    data = path.read_bytes()
+    digest = hashlib.sha256(data).hexdigest()
+    blob = hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\0" + data).hexdigest()
+    if digest != expected_sha256 or blob != expected_git_blob:
+        raise ValueError("Retained Paper snapshot integrity mismatch")
+    return dict(path=RETAINED_PATH, sha256=digest, gitBlob=blob,
+                custody="UNVERIFIED")
 
 
 def audit(root=ROOT):
@@ -45,8 +62,16 @@ def audit(root=ROOT):
                              originalSnapshotMatches=snapshot["matches"], searchErrors=snapshot["errors"],
                              disposition="LATER_HASH_CORROBORATED" if later_hash else "HISTORICAL_SNAPSHOT_UNAVAILABLE"))
     result = search.search(root)
-    return dict(findings=findings, snapshotSearch=result,
-                disposition="CORROBORATED" if result["matches"] else "HISTORICAL_SNAPSHOT_UNAVAILABLE")
+    historical = next(row["historicalSha256"] for row in records
+                      if row["path"].endswith("/PaperProjectPersistencePostgresIntegrationTest.java"))
+    if historical != RETAINED_SHA256:
+        raise ValueError("Retained snapshot differs from pinned historical manifest")
+    retained = verify_retained_snapshot(root, historical, RETAINED_GIT_BLOB)
+    for finding in findings:
+        if finding["path"].endswith("/PaperProjectPersistencePostgresIntegrationTest.java"):
+            finding["disposition"] = "RETAINED_BYTES_MATCH_CUSTODY_UNVERIFIED"
+    return dict(findings=findings, snapshotSearch=result, retainedSnapshot=retained,
+                disposition="RETAINED_BYTES_MATCH_CUSTODY_UNVERIFIED")
 
 
 if __name__ == "__main__":

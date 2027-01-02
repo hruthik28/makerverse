@@ -61,8 +61,29 @@ class SecurityObservationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.validate('cursor-target')
 
+    def test_cursor_rejects_stale_replayed_and_malformed_observations(self):
+        data = self.cursor()
+        for change in ('stale', 'future', 'duplicate', 'invalid-id', 'boolean-version', 'wrong-image'):
+            altered = copy.deepcopy(data)
+            if change == 'stale':
+                altered['observedAt'] = '2026-12-19T08:00:00Z'
+            elif change == 'future':
+                altered['observedAt'] = '2026-12-19T13:00:00Z'
+            elif change == 'duplicate':
+                altered['cases'][-1] = altered['cases'][0]
+            elif change == 'invalid-id':
+                altered['cases'][0]['id'] = []
+            elif change == 'boolean-version':
+                altered['schemaVersion'] = True
+            else:
+                altered['imageDigest'] = 'sha256:' + 'f' * 64
+            self.put('cursor-observations', altered)
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.validate('cursor-target')
+
     def ingress(self):
-        target = dict(self.target, addressMappingVerified=True)
+        target = dict(self.target, addressMappingVerified=True, sourcePolicySha256='d' * 64,
+                      sourceObservationsSha256='e' * 64)
         self.put('target-identity', target)
         policy = dict(schemaVersion=1, environmentId=target['environmentId'], sourceCommit=target['sourceCommit'],
                       imageDigest=target['imageDigest'], trustedPeerCidrs=['192.0.2.0/24'],
@@ -91,7 +112,12 @@ class SecurityObservationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.validate('proxy-target')
         self.put('ingress-observations', observations)
-        self.put('target-identity', dict(self.target, addressMappingVerified=False))
+        self.put('target-identity', dict(self.target, addressMappingVerified=False, sourcePolicySha256='d' * 64,
+                                         sourceObservationsSha256='e' * 64))
+        with self.assertRaises(ValueError):
+            self.validate('proxy-target')
+        self.put('target-identity', dict(self.target, addressMappingVerified=True, sourcePolicySha256='invalid',
+                                         sourceObservationsSha256='e' * 64))
         with self.assertRaises(ValueError):
             self.validate('proxy-target')
 
