@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "implementationCommit": "8dd8ce52adf8ea9dd517d7864057948f2459117a",
+  "sourceIdentity": "source-set-sha256:fbd36b544a342c04c19573d7c28604f10f3cee3ceffea53ca8f03a711d9314b6",
+  "registrySha256": "9c35e310e8a3dcd539f8e2225f8f21b2a33a6a09f9dbf55e65857b0a1f728e18",
+  "artifacts": [
+    {
+      "path": "docs/evidence/receipt-closure-20270102/gate-ledger.json",
+      "sha256": "6ea3caafa96774b4e6f0bad52b615b1b807bafedf6453fa7b59a501f4aa30096"
+    },
+    {
+      "path": "docs/evidence/receipt-closure-20270102/test-results.json",
+      "sha256": "fe7262bb50233f21ae5e707cf77d33554e822a65379c982288fadf5c2746460f"
+    }
+  ]
+}

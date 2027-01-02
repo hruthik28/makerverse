@@ -1,0 +1,69 @@
+{
+  "implementationCommit": "8dd8ce52adf8ea9dd517d7864057948f2459117a",
+  "environment": "local and disposable loopback PostgreSQL; no hosted mutations",
+  "tests": [
+    {
+      "command": "python -B -m unittest discover -s ops/readiness -p \"test_*.py\"",
+      "result": "PASS",
+      "run": 78,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "command": "python -B ops/readiness/authority_contracts.py",
+      "result": "PASS",
+      "gates": 43,
+      "reachable": 43,
+      "authorityContracts": 25,
+      "supplementalOperations": 7
+    },
+    {
+      "command": "python -B ops/readiness/build_current_report.py --historical",
+      "result": "PASS"
+    },
+    {
+      "command": "python -B ops/acceptance/test_preflight_native.py <postgresql-16-bin>",
+      "result": "PASS",
+      "scope": "disposable native PostgreSQL"
+    },
+    {
+      "command": "python -B ops/acceptance/test_runtime_tls_native.py <postgresql-16-bin>",
+      "result": "PASS",
+      "wrongCaRejected": true,
+      "wrongHostnameRejected": true,
+      "scope": "disposable loopback PostgreSQL"
+    },
+    {
+      "command": "mvn -o -B '-Dtest=**/security/*Test,**/*Persistence*Test,**/*Postgres*Test' test",
+      "workingDirectory": "backend",
+      "result": "PASS_WITH_SKIPS",
+      "run": 158,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 91
+    },
+    {
+      "command": "python -B ops/readiness/evaluate.py --evidence docs/evidence/operational-readiness-74dd2c0404e14530bd2d29fd4bc23dc9/local-evidence.json --local-run docs/evidence/operational-readiness-74dd2c0404e14530bd2d29fd4bc23dc9/regression-run.json --output <local-output>",
+      "result": "BLOCKED",
+      "exitCode": 2
+    },
+    {
+      "command": "docker --context desktop-linux info",
+      "result": "UNAVAILABLE",
+      "reason": "Docker engine pipe unavailable; full Compose and Playwright regression not run"
+    }
+  ],
+  "gateCounts": {
+    "BLOCKED_EXTERNAL_EVIDENCE": 10,
+    "BLOCKED_OWNER_DECISION": 3,
+    "NOT_APPLICABLE": 1,
+    "NOT_AUTHORIZED": 4,
+    "NOT_SATISFIED": 4,
+    "PASS_LOCAL": 21
+  },
+  "limitations": [
+    "Synthetic keys and disposable fixtures only; no genuine authority records or target evidence supplied.",
+    "No hosted writes, deployment, Paper activation or production release.",
+    "The previous complete local regression record was reused by the evaluator; this run did not rerun the complete application regression."
+  ]
+}
