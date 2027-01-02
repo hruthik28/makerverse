@@ -1,0 +1,524 @@
+{
+  "previousPath": "docs/evidence/clock-fence-recovery-20270102/evaluation/evaluation.json",
+  "previousSha256": "76cbd3e4a6f172b1f6278c948931e93241924a169f58375edaeb96fbe14446d3",
+  "currentPath": "docs/evidence/shared-recovery-gates-20270102/evaluation/evaluation.json",
+  "currentSha256": "37fc128bb551d748b34694f5e82291796466ed845356d2956d4e17c8731e7a03",
+  "changedCount": 0,
+  "gates": [
+    {
+      "id": "book-binding-cover-and-fit",
+      "previous": "PASS_LOCAL",
+      "current": "PASS_LOCAL",
+      "changed": false,
+      "previousChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentClosure": null
+    },
+    {
+      "id": "book-saved-revision-and-exports",
+      "previous": "PASS_LOCAL",
+      "current": "PASS_LOCAL",
+      "changed": false,
+      "previousChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentClosure": null
+    },
+    {
+      "id": "book-sizes-page-counts-and-signatures",
+      "previous": "PASS_LOCAL",
+      "current": "PASS_LOCAL",
+      "changed": false,
+      "previousChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentClosure": null
+    },
+    {
+      "id": "brick-catalogue-placements-and-connection-rules",
+      "previous": "PASS_LOCAL",
+      "current": "PASS_LOCAL",
+      "changed": false,
+      "previousChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentClosure": null
+    },
+    {
+      "id": "brick-inventory-instructions-and-preview",
+      "previous": "PASS_LOCAL",
+      "current": "PASS_LOCAL",
+      "changed": false,
+      "previousChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentClosure": null
+    },
+    {
+      "id": "brick-saved-identity-history-and-exports",
+      "previous": "PASS_LOCAL",
+      "current": "PASS_LOCAL",
+      "changed": false,
+      "previousChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentClosure": null
+    },
+    {
+      "id": "clock-target",
+      "previous": "BLOCKED_EXTERNAL_EVIDENCE",
+      "current": "BLOCKED_EXTERNAL_EVIDENCE",
+      "changed": false,
+      "previousChecks": [],
+      "currentChecks": [],
+      "currentClosure": "Provide approved clock lineage, fencing and restart evidence."
+    },
+    {
+      "id": "cursor-and-key-lifecycle",
+      "previous": "PASS_LOCAL",
+      "current": "PASS_LOCAL",
+      "changed": false,
+      "previousChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentClosure": null
+    },
+    {
+      "id": "cursor-target",
+      "previous": "BLOCKED_EXTERNAL_EVIDENCE",
+      "current": "BLOCKED_EXTERNAL_EVIDENCE",
+      "changed": false,
+      "previousChecks": [],
+      "currentChecks": [],
+      "currentClosure": "Provide target cursor key custody, rotation, revocation and clock evidence."
+    },
+    {
+      "id": "deployment-configuration",
+      "previous": "BLOCKED_EXTERNAL_EVIDENCE",
+      "current": "BLOCKED_EXTERNAL_EVIDENCE",
+      "changed": false,
+      "previousChecks": [],
+      "currentChecks": [],
+      "currentClosure": "Provide authorized target configuration, secret-reference, dependency health and proxy evidence."
+    },
+    {
+      "id": "evidence-and-release",
+      "previous": "PASS_LOCAL",
+      "current": "PASS_LOCAL",
+      "changed": false,
+      "previousChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Complete focused validation inventory verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "Complete focused validation inventory verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentClosure": null
+    },
+    {
+      "id": "legacy-data",
+      "previous": "NOT_APPLICABLE",
+      "current": "NOT_APPLICABLE",
+      "changed": false,
+      "previousChecks": [],
+      "currentChecks": [],
+      "currentClosure": null
+    },
+    {
+      "id": "limits-and-load",
+      "previous": "PASS_LOCAL",
+      "current": "PASS_LOCAL",
+      "changed": false,
+      "previousChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentClosure": null
+    },
+    {
+      "id": "migration-target",
+      "previous": "BLOCKED_EXTERNAL_EVIDENCE",
+      "current": "BLOCKED_EXTERNAL_EVIDENCE",
+      "changed": false,
+      "previousChecks": [],
+      "currentChecks": [],
+      "currentClosure": "Provide isolated target migration ordering, compatibility, backup and application verification."
+    },
+    {
+      "id": "od07-owner",
+      "previous": "BLOCKED_OWNER_DECISION",
+      "current": "BLOCKED_OWNER_DECISION",
+      "changed": false,
+      "previousChecks": [],
+      "currentChecks": [],
+      "currentClosure": "Record owner approval of OD-07 numerical limits after target evaluation."
+    },
+    {
+      "id": "paper-activation",
+      "previous": "NOT_AUTHORIZED",
+      "current": "NOT_AUTHORIZED",
+      "changed": false,
+      "previousChecks": [],
+      "currentChecks": [],
+      "currentClosure": "Obtain separate explicit Paper runtime activation authorization."
+    },
+    {
+      "id": "paper-cuts-folds-labels-and-instructions",
+      "previous": "PASS_LOCAL",
+      "current": "PASS_LOCAL",
+      "changed": false,
+      "previousChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentClosure": null
+    },
+    {
+      "id": "paper-four-families-dimensions-and-topology",
+      "previous": "PASS_LOCAL",
+      "current": "PASS_LOCAL",
+      "changed": false,
+      "previousChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentClosure": null
+    },
+    {
+      "id": "paper-history",
+      "previous": "NOT_SATISFIED",
+      "current": "NOT_SATISFIED",
+      "changed": false,
+      "previousChecks": [],
+      "currentChecks": [],
+      "currentClosure": "Verify original Paper execution custody or a formally approved provenance exception."
+    },
+    {
+      "id": "paper-owner",
+      "previous": "BLOCKED_OWNER_DECISION",
+      "current": "BLOCKED_OWNER_DECISION",
+      "changed": false,
+      "previousChecks": [],
+      "currentChecks": [],
+      "currentClosure": "Record explicit OD-PAPER-05 readiness disposition."
+    },
+    {
+      "id": "paper-pdf-and-svg-zip",
+      "previous": "PASS_LOCAL",
+      "current": "PASS_LOCAL",
+      "changed": false,
+      "previousChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentClosure": null
+    },
+    {
+      "id": "paper-persistence-and-security",
+      "previous": "PASS_LOCAL",
+      "current": "PASS_LOCAL",
+      "changed": false,
+      "previousChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentClosure": null
+    },
+    {
+      "id": "paper-runtime",
+      "previous": "NOT_SATISFIED",
+      "current": "NOT_SATISFIED",
+      "changed": false,
+      "previousChecks": [],
+      "currentChecks": [],
+      "currentClosure": "Implement and verify separately authorized Paper runtime."
+    },
+    {
+      "id": "paper-save-and-canonical-identity",
+      "previous": "PASS_LOCAL",
+      "current": "PASS_LOCAL",
+      "changed": false,
+      "previousChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentClosure": null
+    },
+    {
+      "id": "paper-sheet-fit-and-estimates",
+      "previous": "PASS_LOCAL",
+      "current": "PASS_LOCAL",
+      "changed": false,
+      "previousChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentClosure": null
+    },
+    {
+      "id": "password-csrf-and-authorization",
+      "previous": "PASS_LOCAL",
+      "current": "PASS_LOCAL",
+      "changed": false,
+      "previousChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentClosure": null
+    },
+    {
+      "id": "project-revisions-and-recovery",
+      "previous": "PASS_LOCAL",
+      "current": "PASS_LOCAL",
+      "changed": false,
+      "previousChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentClosure": null
+    },
+    {
+      "id": "proxy-target",
+      "previous": "BLOCKED_EXTERNAL_EVIDENCE",
+      "current": "BLOCKED_EXTERNAL_EVIDENCE",
+      "changed": false,
+      "previousChecks": [],
+      "currentChecks": [],
+      "currentClosure": "Provide deployed proxy peers, header overwrite, direct access and request-path evidence."
+    },
+    {
+      "id": "proxy-trust-and-secret-redaction",
+      "previous": "PASS_LOCAL",
+      "current": "PASS_LOCAL",
+      "changed": false,
+      "previousChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentClosure": null
+    },
+    {
+      "id": "recovery-target",
+      "previous": "BLOCKED_EXTERNAL_EVIDENCE",
+      "current": "BLOCKED_EXTERNAL_EVIDENCE",
+      "changed": false,
+      "previousChecks": [],
+      "currentChecks": [],
+      "currentClosure": "Provide authorized isolated restore, RPO/RTO, monitoring and cleanup evidence."
+    },
+    {
+      "id": "registration-verification-and-reset",
+      "previous": "PASS_LOCAL",
+      "current": "PASS_LOCAL",
+      "changed": false,
+      "previousChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentClosure": null
+    },
+    {
+      "id": "release",
+      "previous": "NOT_AUTHORIZED",
+      "current": "NOT_AUTHORIZED",
+      "changed": false,
+      "previousChecks": [],
+      "currentChecks": [],
+      "currentClosure": "Obtain separate explicit release authorization after all applicable gates pass."
+    },
+    {
+      "id": "resource-policy-comparison",
+      "previous": "BLOCKED_EXTERNAL_EVIDENCE",
+      "current": "BLOCKED_EXTERNAL_EVIDENCE",
+      "changed": false,
+      "previousChecks": [],
+      "currentChecks": [],
+      "currentClosure": "Provide authenticated target measurements and approved limits, then verify all measurements against those limits."
+    },
+    {
+      "id": "resource-target",
+      "previous": "BLOCKED_EXTERNAL_EVIDENCE",
+      "current": "BLOCKED_EXTERNAL_EVIDENCE",
+      "changed": false,
+      "previousChecks": [],
+      "currentChecks": [],
+      "currentClosure": "Provide representative target workload, memory and concurrency measurements."
+    },
+    {
+      "id": "responsive-and-accessible-workflows",
+      "previous": "PASS_LOCAL",
+      "current": "PASS_LOCAL",
+      "changed": false,
+      "previousChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentClosure": null
+    },
+    {
+      "id": "rollback-target",
+      "previous": "BLOCKED_EXTERNAL_EVIDENCE",
+      "current": "BLOCKED_EXTERNAL_EVIDENCE",
+      "changed": false,
+      "previousChecks": [],
+      "currentChecks": [],
+      "currentClosure": "Provide authorized isolated restore or rollback exercise, irreversible-operation review and recovery objectives."
+    },
+    {
+      "id": "schema-and-recovery",
+      "previous": "PASS_LOCAL",
+      "current": "PASS_LOCAL",
+      "changed": false,
+      "previousChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentChecks": [
+        "artifact hashes, timestamp and source identity verified",
+        "complete local regression corroborated by log"
+      ],
+      "currentClosure": null
+    },
+    {
+      "id": "security-target",
+      "previous": "BLOCKED_EXTERNAL_EVIDENCE",
+      "current": "BLOCKED_EXTERNAL_EVIDENCE",
+      "changed": false,
+      "previousChecks": [],
+      "currentChecks": [],
+      "currentClosure": "Provide target key custody, security behavior and internal findings disposition."
+    },
+    {
+      "id": "shared-assistance",
+      "previous": "NOT_AUTHORIZED",
+      "current": "NOT_AUTHORIZED",
+      "changed": false,
+      "previousChecks": [],
+      "currentChecks": [],
+      "currentClosure": "Obtain scoped owner authorization for shared assistance and verify implementation."
+    },
+    {
+      "id": "shared-assistance-implementation",
+      "previous": "NOT_SATISFIED",
+      "current": "NOT_SATISFIED",
+      "changed": false,
+      "previousChecks": [],
+      "currentChecks": [],
+      "currentClosure": "Implement and verify authorized shared assistance."
+    },
+    {
+      "id": "shared-workflow",
+      "previous": "NOT_AUTHORIZED",
+      "current": "NOT_AUTHORIZED",
+      "changed": false,
+      "previousChecks": [],
+      "currentChecks": [],
+      "currentClosure": "Obtain scoped owner authorization for shared recovery and deletion and verify implementation."
+    },
+    {
+      "id": "shared-workflow-implementation",
+      "previous": "NOT_SATISFIED",
+      "current": "NOT_SATISFIED",
+      "changed": false,
+      "previousChecks": [],
+      "currentChecks": [],
+      "currentClosure": "Implement and verify authorized shared recovery and deletion."
+    },
+    {
+      "id": "visual-owner",
+      "previous": "BLOCKED_OWNER_DECISION",
+      "current": "BLOCKED_OWNER_DECISION",
+      "changed": false,
+      "previousChecks": [],
+      "currentChecks": [],
+      "currentClosure": "Record explicit owner visual disposition against reviewed build."
+    }
+  ]
+}

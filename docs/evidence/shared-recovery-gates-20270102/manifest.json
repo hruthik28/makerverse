@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "files": [
+    {
+      "path": "docs/evidence/shared-recovery-gates-20270102/evaluation/evaluation.json",
+      "sha256": "37fc128bb551d748b34694f5e82291796466ed845356d2956d4e17c8731e7a03"
+    },
+    {
+      "path": "docs/evidence/shared-recovery-gates-20270102/evaluation/evaluation.md",
+      "sha256": "51453fb6d1f25cf8c9dc7555643b1a0189175c8f4a87d2afbaed48c42f8a1183"
+    },
+    {
+      "path": "docs/evidence/shared-recovery-gates-20270102/focused-checks.json",
+      "sha256": "0cfe875ab1f0a6818e90d86117f3b505f3577975b5cd5f824e50e7703c683b6f"
+    },
+    {
+      "path": "docs/evidence/shared-recovery-gates-20270102/focused-checks.log",
+      "sha256": "9ec0b85f777699920e8dc6fcbb425f6f65115fa2c742b5519c92c0fa0961c582"
+    },
+    {
+      "path": "docs/evidence/shared-recovery-gates-20270102/gate-comparison.json",
+      "sha256": "ce3a50407e97824d951aa55750356b68a86e6d3a37f514c894e460a6708b06b2"
+    },
+    {
+      "path": "docs/evidence/shared-recovery-gates-20270102/local-evidence.json",
+      "sha256": "88a57b0dd2948091182abc9ef1d4ce1326ce5479df02f33aace4ada0f46bc48b"
+    },
+    {
+      "path": "docs/evidence/shared-recovery-gates-20270102/observation.json",
+      "sha256": "f367ac24407863579d2c6919f574156707dfeb04c3b78edf5aa5c2bc50ca5cfc"
+    },
+    {
+      "path": "docs/evidence/shared-recovery-gates-20270102/regression-run.json",
+      "sha256": "cedb91949a1beb676ca78a4a8706033fb5a740ef8c70f832050d408983c1dca3"
+    },
+    {
+      "path": "docs/evidence/shared-recovery-gates-20270102/regression.log",
+      "sha256": "02c2df49b853f61ae163632dae9ae0ed967cbdc92bdaa050b0033f2530d65fcb"
+    }
+  ]
+}

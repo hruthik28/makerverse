@@ -88,3 +88,10 @@ The disposable PostgreSQL backend suite passed 312/312, frontend unit tests 24/2
 ## Clock fence recovery follow-up - 2027-01-02
 
 [Source-bound regression](evidence/clock-fence-recovery-20270102/regression-run.json), [read-only observations](evidence/clock-fence-recovery-20270102/observation.json), [gate evaluation](evidence/clock-fence-recovery-20270102/evaluation/evaluation.json) and [SHA-256 manifest](evidence/clock-fence-recovery-20270102/manifest.json). Hosted TLS and authority gates remain blocked.
+
+## Studio recovery and gate reconciliation - 2027-01-02
+
+[Evidence manifest](evidence/shared-recovery-gates-20270102/manifest.json) and
+[gate comparison](evidence/shared-recovery-gates-20270102/gate-comparison.json)
+bind the local regression to the updated implementation. All 43 statuses match
+the previous published evaluation. Owner and target evidence remain pending.

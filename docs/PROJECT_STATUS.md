@@ -961,3 +961,15 @@ and production remains NO_GO.
 ## Clock fence recovery follow-up - 2027-01-02
 
 The shared clock fence now discards a connection when lock acquisition is uncertain. The local disposable regression passed 342 backend tests and 42 browser journeys. The [source-bound evidence](evidence/clock-fence-recovery-20270102/manifest.json) records the 43-gate evaluation. Hosted readiness recovered after loading responses, but the runtime TLS snapshot had no visible sessions. No hosted change or Paper activation occurred. Production remains NO_GO.
+
+## Studio recovery and gate reconciliation - 2027-01-02
+
+Book and Brick draft recovery now reads the retained current revision before
+reconciling an uncertain save. Book revision responses are checked for project
+and revision identity. Shared template aliases use consistent normalization.
+
+The [source-bound evidence](evidence/shared-recovery-gates-20270102/manifest.json)
+includes the [43-gate comparison](evidence/shared-recovery-gates-20270102/gate-comparison.json).
+No gate status changed. The local disposable run passed 342 backend tests and
+42 Playwright tests. Hosted operations and Paper activation were not performed.
+Production remains NO_GO.

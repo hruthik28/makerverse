@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "implementationCommit": "679e710e7461f7b051f0b85bd28ad27386db8b38",
+  "scope": "Local disposable regression and gate reconciliation. No hosted operations or new authority receipts.",
+  "local": {
+    "backendTests": 342,
+    "backendFailures": 0,
+    "backendErrors": 0,
+    "backendSkipped": 0,
+    "playwrightPassed": 42,
+    "readinessUnitTests": 96,
+    "focusedChecks": 14,
+    "newFrontendUnitTests": 5
+  },
+  "comparison": {
+    "previousGateEvaluation": "docs/evidence/clock-fence-recovery-20270102/evaluation/evaluation.json",
+    "changedGateStatuses": 0,
+    "note": "Both published evaluations contain three owner-blocked gates: od07-owner, paper-owner and visual-owner. No PASS_LOCAL to owner transition is present in these evaluations."
+  },
+  "changes": [
+    "Validate Book revision response identity and current flags.",
+    "Recover Book and Brick drafts against the retained current revision.",
+    "Normalize shared template alias matching consistently.",
+    "Add a read-only gate evaluation comparison utility."
+  ],
+  "hostedActions": {
+    "writes": false,
+    "sslChange": false,
+    "clockInitialization": false,
+    "deployment": false,
+    "paperActivation": false
+  },
+  "production": "NO_GO"
+}
