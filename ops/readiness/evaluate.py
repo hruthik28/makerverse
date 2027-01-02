@@ -15,7 +15,7 @@ STATES = {'PASS_LOCAL', 'PASS_TARGET', 'PASS_OWNER_APPROVED', 'IMPLEMENTED_UNVER
 SUCCESS = {'PASS_LOCAL', 'PASS_TARGET', 'PASS_OWNER_APPROVED', 'NOT_APPLICABLE'}
 EXPECTED = {'local': 'PASS_LOCAL', 'target': 'PASS_TARGET', 'owner': 'PASS_OWNER_APPROVED',
             'authorization': 'PASS_OWNER_APPROVED', 'applicability': 'NOT_APPLICABLE',
-            'provenance': 'PASS_LOCAL', 'resource-policy': 'PASS_TARGET'}
+            'provenance': 'PASS_OWNER_APPROVED', 'resource-policy': 'PASS_TARGET'}
 SUCCESS = SUCCESS | {'NOT_APPLICABLE'}
 BROWSER_RESULT = re.compile(r'\b(\d+) passed \(([\d.]+(?:ms|s|m)(?: [\d.]+s)?)\)')
 
@@ -176,6 +176,50 @@ def trusted_records(root, policy_path, pin):
     return records
 
 
+def validate_provenance(root, gate, record, trusted, identity, registry_hash, when, now):
+    """Matching bytes alone cannot establish historical execution custody."""
+    artifacts = record.get('artifacts', [])
+    if (record.get('status') != 'PASS_OWNER_APPROVED' or len(artifacts) != 2 or
+            artifacts[0]['sha256'] != gate['historicalSha256']):
+        raise ValueError('Historical snapshot and signed custody disposition required')
+    attestation_id = record.get('custodyAttestation')
+    if attestation_id not in trusted:
+        raise ValueError('Pinned custody or owner exception attestation required')
+    attestation, _ = trusted[attestation_id]
+    if (attestation.get('gate') != gate['id'] or attestation.get('kind') != 'owner' or
+            attestation.get('status') != 'PASS_OWNER_APPROVED' or attestation.get('decision') != 'APPROVED' or
+            attestation.get('sourceIdentity') != identity or attestation.get('registrySha256') != registry_hash or
+            attestation.get('evidence') != artifacts or not attestation.get('authorityIdentity') or
+            not attestation.get('authorityReference') or timestamp(attestation['verifiedAt']) != when or
+            when > now or ('expiresAt' in attestation and timestamp(attestation['expiresAt']) < now)):
+        raise ValueError('Custody attestation scope mismatch')
+    snapshot = verify_artifact(root, artifacts[0]).read_bytes()
+    blob = hashlib.sha1(b'blob ' + str(len(snapshot)).encode('ascii') + bytes(1) + snapshot).hexdigest()
+    disposition = load(verify_artifact(root, artifacts[1]))
+    fields = {'schemaVersion', 'disposition', 'historicalSha256', 'gitBlob', 'sourceIdentity',
+              'registrySha256', 'authorityReference', 'reviewedAt', 'registryReconciliationReference',
+              'originalExecutionEvidenceSha256', 'exceptionReference'}
+    if (set(disposition) != fields or type(disposition['schemaVersion']) is not int or
+            disposition['schemaVersion'] != 1 or disposition['historicalSha256'] != gate['historicalSha256'] or
+            disposition['gitBlob'] != blob or disposition['sourceIdentity'] != identity or
+            disposition['registrySha256'] != registry_hash or
+            disposition['authorityReference'] != attestation['authorityReference'] or
+            timestamp(disposition['reviewedAt']) != when or
+            not isinstance(disposition['registryReconciliationReference'], str) or
+            not disposition['registryReconciliationReference'].strip()):
+        raise ValueError('Historical custody disposition mismatch')
+    if disposition['disposition'] == 'ORIGINAL_CUSTODY_VERIFIED':
+        digest = disposition['originalExecutionEvidenceSha256']
+        if not isinstance(digest, str) or not re.fullmatch('[0-9a-f]{64}', digest) or disposition['exceptionReference'] is not None:
+            raise ValueError('Original execution custody evidence required')
+    elif disposition['disposition'] == 'OWNER_EXCEPTION_APPROVED':
+        if (not isinstance(disposition['exceptionReference'], str) or not disposition['exceptionReference'].strip()
+                or disposition['originalExecutionEvidenceSha256'] is not None):
+            raise ValueError('Formal owner exception reference required')
+    else:
+        raise ValueError('Unrecognized custody disposition')
+
+
 def evaluate(root, registry, evidence, identity, now, trusted=None, local_run=None):
     trusted = trusted or {}
     if registry.get('schemaVersion') != 1 or evidence.get('schemaVersion') != 1:
@@ -246,9 +290,8 @@ def evaluate(root, registry, evidence, identity, now, trusted=None, local_run=No
                     refs.append(a['path'])
                 checks.append('artifact hashes, timestamp and source identity verified')
                 if kind == 'provenance':
-                    if len(r['artifacts']) != 1 or r['artifacts'][0]['sha256'] != gate['historicalSha256'] or r['status'] != 'PASS_LOCAL':
-                        raise ValueError('Historical snapshot does not match recorded identity')
-                    checks.append('Historical snapshot matches original recorded hash')
+                    validate_provenance(root, gate, r, trusted, identity, registry_identity(registry), when, now)
+                    checks.append('Historical bytes and independently pinned custody disposition verified')
                 elif kind == 'resource-policy':
                     from evaluate_resource_limits import validate_comparison
                     if r.get('status') != 'PASS_TARGET' or r.get('scope') != kind:

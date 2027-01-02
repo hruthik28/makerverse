@@ -198,9 +198,50 @@ class EvaluationTests(unittest.TestCase):
         self.assertEqual(self.results()['history'],'NOT_SATISFIED')
         self.evidence['records'].append(dict(id='snapshot',gate='history',status='PASS_LOCAL',provenance='current',
             verifiedAt=self.when,sourceIdentity=self.identity,artifacts=[dict(path=decision.name,sha256=sha(decision))]))
-        self.assertEqual(self.results()['history'],'PASS_LOCAL')
+        self.assertEqual(self.results()['history'],'FAILED')  # Matching bytes alone do not establish custody.
         self.evidence['records'].append(copy.deepcopy(self.record))
         with self.assertRaises(ValueError): self.results()
+
+    def test_provenance_requires_scoped_custody_or_formal_exception(self):
+        snapshot = self.root / 'snapshot'
+        snapshot.write_bytes(b'historical synthetic fixture')
+        data = snapshot.read_bytes()
+        blob = hashlib.sha1(b'blob ' + str(len(data)).encode() + bytes(1) + data).hexdigest()
+        self.registry['gates'].append(dict(id='history', kind='provenance', closure='Custody',
+                                           historicalSha256=sha(snapshot)))
+        disposition = self.root / 'disposition.json'
+        document = dict(schemaVersion=1, disposition='ORIGINAL_CUSTODY_VERIFIED',
+            historicalSha256=sha(snapshot), gitBlob=blob, sourceIdentity=self.identity,
+            registrySha256=registry_identity(self.registry), authorityReference='test-custodian',
+            reviewedAt=self.when, registryReconciliationReference='test-reconciliation',
+            originalExecutionEvidenceSha256='b' * 64, exceptionReference=None)
+        disposition.write_text(json.dumps(document))
+        artifacts = [dict(path=p.name, sha256=sha(p)) for p in (snapshot, disposition)]
+        record = dict(id='history-record', gate='history', status='PASS_OWNER_APPROVED',
+            provenance='current', verifiedAt=self.when, sourceIdentity=self.identity,
+            artifacts=artifacts, custodyAttestation='custody')
+        self.evidence['records'].append(record)
+        self.assertEqual(self.results()['history'], 'FAILED')
+        attestation = dict(gate='history', kind='owner', status='PASS_OWNER_APPROVED', decision='APPROVED',
+            sourceIdentity=self.identity, registrySha256=registry_identity(self.registry),
+            authorityIdentity='test-owner', authorityReference='test-custodian',
+            verifiedAt=self.when, evidence=copy.deepcopy(artifacts))
+        trusted = {'custody': (attestation, {})}
+        self.assertEqual(self.results(trusted)['history'], 'PASS_OWNER_APPROVED')
+        attestation['sourceIdentity'] = 'wrong'
+        self.assertEqual(self.results(trusted)['history'], 'FAILED')
+        attestation['sourceIdentity'] = self.identity
+        document.update(disposition='OWNER_EXCEPTION_APPROVED', originalExecutionEvidenceSha256=None,
+                        exceptionReference='test-exception')
+        disposition.write_text(json.dumps(document))
+        self.assertEqual(self.results(trusted)['history'], 'FAILED')  # Changed signed evidence.
+        artifacts[1]['sha256'] = sha(disposition)
+        attestation['evidence'] = copy.deepcopy(artifacts)  # Newly verified test attestation.
+        self.assertEqual(self.results(trusted)['history'], 'PASS_OWNER_APPROVED')
+        document['exceptionReference'] = None
+        disposition.write_text(json.dumps(document))
+        artifacts[1]['sha256'] = sha(disposition)
+        self.assertEqual(self.results(trusted)['history'], 'FAILED')
 
     def test_trust_pin_and_path_escape(self):
         policy = self.root/'policy.json'; policy.write_text('{"schemaVersion":1,"records":[]}')

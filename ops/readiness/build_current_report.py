@@ -3,6 +3,7 @@ import argparse
 from collections import Counter
 import datetime as dt
 import hashlib
+import importlib.util
 import json
 from pathlib import Path
 import subprocess
@@ -123,7 +124,7 @@ def historical_validation_root(receipt):
         root = Path(directory)
         for name in TOOLS:
             data = subprocess.check_output(['git', 'show', commit + ':' + name], cwd=ROOT)
-            if name in ('ops/readiness/evaluate.py', 'ops/readiness/ci_regression.py'):
+            if name == 'ops/readiness/ci_regression.py':
                 if (ROOT / name).read_bytes().replace(b'\r\n', b'\n') != data.replace(b'\r\n', b'\n'):
                     raise ValueError('Historical evaluator implementation differs')
             destination = root / name
@@ -141,6 +142,16 @@ def historical_validation_root(receipt):
             destination.parent.mkdir(parents=True, exist_ok=True)
             destination.write_bytes(source.read_bytes())
         yield root
+
+
+def historical_evaluator(root):
+    # The sealed receipt must be evaluated by its own Git-pinned implementation.
+    # Loading that copy keeps later security fixes out of historical results.
+    path = root / 'ops/readiness/evaluate.py'
+    spec = importlib.util.spec_from_file_location('sealed_historical_evaluator', path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 def verify(historical=False):
@@ -181,7 +192,8 @@ def verify(historical=False):
     if historical:
         with historical_validation_root(receipt) as historical_root:
             validate(historical_root, receipt, identity)
-            results = evaluate(historical_root, registry, load(ROOT / INDEX), identity, as_of)
+            results = historical_evaluator(historical_root).evaluate(
+                historical_root, registry, load(ROOT / INDEX), identity, as_of)
     else:
         results = evaluate(ROOT, registry, load(ROOT / INDEX), identity, as_of)
     if (report['productionDecision'] != 'NO_GO' or report['sourceIdentity'] != identity or
