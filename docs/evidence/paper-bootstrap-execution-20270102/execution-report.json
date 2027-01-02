@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "observedAtUtc": "2027-01-02T12:44:37.054532+00:00",
+  "baselineCommit": "fa094e2ef499be8f5670e48985f820efe80785d0",
+  "scope": "Local read-only bootstrap readiness and offline gate evaluation",
+  "discovery": {
+    "managedPin": "UNAVAILABLE_OR_UNVERIFIED",
+    "uniqueJsonExamined": 698,
+    "signatureShapeCandidates": [],
+    "namedMaterialCandidates": [],
+    "skipped": 0,
+    "limitation": "Discovery only; candidate shapes do not establish trust or authorization."
+  },
+  "operationsExecuted": [
+    "Verified remote branch head",
+    "Read security administrator packet and protected intake checklist",
+    "Ran read-only managed-pin access-control check and scoped evidence discovery",
+    "Ran offline 43-gate evaluator"
+  ],
+  "bootstrap": {
+    "status": "BLOCKED_MISSING_INDEPENDENT_AUTHORITY_INPUTS",
+    "installed": false,
+    "administratorApproval": "NOT_SUPPLIED_OR_VERIFIED",
+    "approvedPublicPolicy": "NOT_SUPPLIED_OR_VERIFIED",
+    "independentFingerprint": "NOT_SUPPLIED_OR_VERIFIED",
+    "protectedHostAndJournalCustody": "NOT_ATTESTED"
+  },
+  "receipts": {
+    "authenticated": 0,
+    "accepted": 0,
+    "rejectedAfterAuthenticationAttempt": 0,
+    "reason": "No qualifying independently supplied receipt or trusted policy was available."
+  },
+  "evaluation": {
+    "exitCode": 2,
+    "release": "BLOCKED",
+    "gateCount": 43,
+    "statuses": {
+      "PASS_LOCAL": 21,
+      "BLOCKED_EXTERNAL_EVIDENCE": 10,
+      "NOT_APPLICABLE": 1,
+      "BLOCKED_OWNER_DECISION": 3,
+      "NOT_AUTHORIZED": 4,
+      "NOT_SATISFIED": 4
+    },
+    "changedGates": [],
+    "sourceIdentityMatches": true,
+    "registryMatches": true
+  },
+  "hostedOperations": 0,
+  "paperActivation": "BLOCKED",
+  "production": "NO_GO"
+}
