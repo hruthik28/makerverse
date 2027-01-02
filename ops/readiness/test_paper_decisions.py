@@ -20,6 +20,17 @@ class PaperDecisionTests(unittest.TestCase):
         (self.root / name).write_bytes(data)
         return dict(path=name, sha256=hashlib.sha256(data).hexdigest())
 
+    def test_registry_matches_pinned_original_manifest_and_retained_bytes(self):
+        from evaluate import ROOT
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("paper_audit", ROOT / "ops/ci/audit_paper_git_objects.py")
+        audit = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(audit)
+        expected = audit.expected_hash(ROOT)
+        registry = json.loads((ROOT / "ops/readiness/requirements.json").read_text(encoding="utf8"))
+        self.assertEqual(next(g for g in registry["gates"] if g["id"] == "paper-history")["historicalSha256"], expected)
+        self.assertEqual(hashlib.sha256((ROOT / "docs/evidence/paper-provenance-20270101/PaperProjectPersistencePostgresIntegrationTest.java.snapshot").read_bytes()).hexdigest(), expected)
+
     def test_owner_requires_every_bound_criterion(self):
         records = {g: dict(gate=g, artifacts=[dict(sha256="b" * 64)]) for g in OWNER_GATES}
         doc = dict(schemaVersion=1, kind="paper-readiness-disposition", disposition="SATISFIED",
@@ -34,6 +45,31 @@ class PaperDecisionTests(unittest.TestCase):
         with self.assertRaises(ValueError): check()
         doc["criteria"].pop()
         with self.assertRaises(ValueError): check()
+
+    def test_activation_scope_rejects_expired_premature_and_wrong_candidate(self):
+        import datetime as dt
+        from intake_authority import validate_scope
+        expected = dict(**self.identity, environmentId="synthetic", sourceCommit="b" * 40,
+                        imageDigest="sha256:" + "c" * 64)
+        scope = dict(schemaVersion=1, recordId="synthetic-activation", gate="paper-activation",
+                     kind="authorization", **expected, windowStart="2027-01-02T12:00:00Z",
+                     windowEnd="2027-01-02T13:00:00Z", nonce="d" * 32)
+        record = dict(id=scope["recordId"], gate=scope["gate"], kind=scope["kind"], **self.identity,
+                      environmentKind="target", environmentId="synthetic",
+                      verifiedAt="2027-01-02T11:00:00Z", expiresAt="2027-01-02T14:00:00Z",
+                      intakeScope=self.ref("scope.json", scope))
+        now = dt.datetime(2027, 1, 2, 12, 30, tzinfo=dt.timezone.utc)
+        validate_scope(self.root, record, expected, now)
+        for field, value in (("expiresAt", "2027-01-02T12:00:00Z"),
+                             ("verifiedAt", "2027-01-02T12:15:00Z")):
+            old = record[field]
+            record[field] = value
+            with self.assertRaises(ValueError): validate_scope(self.root, record, expected, now)
+            record[field] = old
+        with self.assertRaises(ValueError):
+            validate_scope(self.root, record, {**expected, "imageDigest": "sha256:" + "e" * 64}, now)
+        (self.root / "scope.json").write_text("{}")
+        with self.assertRaises(ValueError): validate_scope(self.root, record, expected, now)
 
     def test_activation_requires_exact_scope_and_separate_dependencies(self):
         scope = dict(environmentId="synthetic", sourceCommit="b" * 40, imageDigest="sha256:" + "c" * 64,

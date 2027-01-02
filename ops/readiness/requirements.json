@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
   "localAnchor": {
-    "runSha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003",
-    "logSha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c",
-    "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+    "runSha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5",
+    "logSha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9",
+    "sourceIdentity": "source-set-sha256:093df4e07f42a7ef334b0ddf5711a658ff27710100605f7c3a4a410cf061d32f",
     "backend": [
-      298,
+      340,
       0,
       0,
       0
     ],
-    "browserPassed": 20,
+    "browserPassed": 42,
     "runMaxAgeSeconds": 86400,
-    "focusedSha256": "641e5a5685e42eff3ab396099a54d507baa7657c551b8a38e5ac139f6d136120"
+    "focusedSha256": "d89a20a47573c46f000b9db83fbecdfdaa1dfefb1b27f8932b2077c4d12e3360"
   },
   "gates": [
     {
@@ -454,7 +454,7 @@
       "requirement": "Verify original Paper execution custody or a formally approved provenance exception.",
       "closure": "Verify original Paper execution custody or a formally approved provenance exception.",
       "dependsOn": [],
-      "historicalSha256": "3075b2afc8a33a025a6129580f00b79d461bfebf1d2c153e6825dc5d863f65"
+      "historicalSha256": "3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65"
     },
     {
       "id": "legacy-data",

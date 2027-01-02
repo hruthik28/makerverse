@@ -1,3 +1,11 @@
+## Paper V1 final readiness — 2027-01-02
+
+Disposable PostgreSQL and browser verification restored. The Paper SVG ZIP
+response and historical registry fingerprint were corrected. See the
+[readiness report](closure/PAPER_V1_FINAL_READINESS_20270102.md) and
+[authority matrix](closure/PAPER_V1_AUTHORITY_EXECUTION_20270102.md).
+Paper remains in V1 with protected runtime disabled. Production remains NO_GO.
+
 ## Privacy-safe parallel closure follow-up
 
 The guarded studio runner now restores server-read historical content.

@@ -181,8 +181,9 @@ public final class PaperWorkspaceController {
         byte[] fingerprint = fingerprintBytes(revision.get().fingerprint());
         var artifact = DisposableExports.run(() -> PaperCanvasV2RevisionExport.export(
                 revision.get().canonicalSnapshot().getBytes(java.nio.charset.StandardCharsets.UTF_8), fingerprint,
-                "pdf".equals(format) ? PaperCanvasV2RevisionExport.Format.PDF : PaperCanvasV2RevisionExport.Format.SVG));
-        String extension = "pdf".equals(format) ? "pdf" : "svg";
+                "pdf".equals(format) ? PaperCanvasV2RevisionExport.Format.PDF : PaperCanvasV2RevisionExport.Format.SVG,
+                projectId, version));
+        String extension = "pdf".equals(format) ? "pdf" : "zip";
         return ResponseEntity.ok().cacheControl(CacheControl.noStore())
                 .contentType(MediaType.parseMediaType(artifact.format().mediaType()))
                 .header(HttpHeaders.CONTENT_DISPOSITION,

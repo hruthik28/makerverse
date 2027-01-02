@@ -57,7 +57,8 @@ def audit(root=ROOT):
                 or set(contract["roles"]) != set(op["kinds"])):
             raise ValueError("Supplemental contract mismatch: " + gid)
     for gid, dependencies in {
-        "paper-owner": {"paper-history"},
+        "paper-owner": {"paper-history", "cursor-target", "security-target", "proxy-target",
+                        "clock-target", "recovery-target", "resource-policy-comparison"},
         "paper-activation": {"paper-owner", "cursor-target", "security-target", "proxy-target",
                              "clock-target", "recovery-target", "deployment-configuration",
                              "migration-target", "rollback-target", "resource-policy-comparison"},

@@ -84,3 +84,84 @@ test('disposable Paper HTTP integration creates and saves through an authenticat
   expect(result.projectId).toBeTruthy();
   expect(result.savedProjectId).toBe(result.projectId);
 });
+
+
+test('disposable Paper workspace validates, saves, reopens, exports and isolates revisions', async ({ page, request }) => {
+  test.setTimeout(180_000);
+  const email = `paper-workspace-${crypto.randomUUID()}@example.invalid`;
+  const other = `paper-other-${crypto.randomUUID()}@example.invalid`;
+  const password = 'Makerverse-Paper-workspace-20270102!';
+  async function register(address: string) {
+    await page.goto('/#/auth');
+    await page.getByRole('button', { name: 'Create an account' }).click();
+    await page.getByLabel('Email address').fill(address);
+    await page.getByLabel('Password').fill(password);
+    await page.getByRole('button', { name: 'Create account' }).click();
+    await expect(page.getByRole('status')).toContainText('If this address can be registered');
+    const token = await verificationToken(request, address);
+    await page.goto(`/#/verify-email?token=${encodeURIComponent(token)}`);
+    await page.getByRole('button', { name: 'Verify email' }).click();
+    await expect(page.getByRole('status')).toContainText('Your email is verified and you are signed in');
+  }
+
+  await register(email);
+  await page.goto('/#/paper-workspace');
+  await expect(page.getByRole('region', { name: 'Paper catalogue' })).toBeVisible();
+  for (const family of ['Cuboid', 'Triangular prism', 'Square pyramid', 'Cube']) {
+    await page.getByRole('button', { name: family, exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Save Paper project' })).toBeEnabled();
+    await expect(page.getByRole('heading', { name: 'Print assessment' })).toBeVisible();
+  }
+  const edge = page.getByLabel('edge', { exact: true });
+  await edge.fill('0');
+  await expect(page.getByRole('button', { name: 'Save Paper project' })).toBeDisabled();
+  await edge.fill('25.0');
+  await expect(page.getByRole('button', { name: 'Save Paper project' })).toBeEnabled();
+  await page.getByLabel('Project name').fill('Disposable Paper integration');
+  await page.getByRole('button', { name: 'Save Paper project' }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'Saved revision' })).toContainText('Project ID:');
+  const notice = await page.getByRole('status').filter({ hasText: 'Saved revision' }).innerText();
+  const id = /Project ID: ([0-9a-f-]{36})/.exec(notice)?.[1];
+  expect(id).toBeTruthy();
+  await edge.fill('30.0');
+  await page.getByRole('button', { name: 'Save Paper project' }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'Saved revision' })).toContainText('Saved revision 3');
+  await page.getByRole('button', { name: 'Revision 2', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Restore as new revision' })).toBeVisible();
+  await page.getByRole('button', { name: 'Restore as new revision' }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'Restored revision' })).toContainText('revision 4');
+  for (const [label, extension] of [['Download PDF', '.pdf'], ['Download SVG ZIP', '.zip']]) {
+    const download = page.waitForEvent('download');
+    await page.getByRole('button', { name: label }).click();
+    const file = await download;
+    expect(file.suggestedFilename()).toMatch(new RegExp(extension + '$'));
+    const stream = await file.createReadStream();
+    const chunks: Buffer[] = [];
+    for await (const chunk of stream) chunks.push(Buffer.from(chunk));
+    const bytes = Buffer.concat(chunks);
+    expect(bytes.subarray(0, extension === '.pdf' ? 4 : 2).toString()).toBe(extension === '.pdf' ? '%PDF' : 'PK');
+  }
+  await page.goto('/#/auth');
+  await page.getByRole('button', { name: 'Sign out' }).click();
+  await page.getByLabel('Email address').fill(email);
+  await page.getByLabel('Password').fill(password);
+  await page.getByRole('button', { name: 'Sign in' }).click();
+  await expect(page.getByRole('heading', { name: 'Your account' })).toBeVisible();
+  await page.goto('/#/paper-workspace');
+  await page.getByLabel('Project ID').fill(id!);
+  await page.getByRole('button', { name: 'Open Paper project' }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'Opened revision' })).toContainText('4');
+  await page.reload();
+  await page.getByLabel('Project ID').fill(id!);
+  await page.getByRole('button', { name: 'Open Paper project' }).click();
+  await expect(page.getByRole('button', { name: 'Revision 2', exact: true })).toBeVisible();
+  await page.goto('/#/auth');
+  await page.getByRole('button', { name: 'Sign out' }).click();
+  await register(other);
+  const denied = await page.evaluate(async projectId => {
+    const response = await fetch('/api/v1/paper/workspace/projects/' + projectId, { credentials: 'same-origin' });
+    const history = await fetch('/api/v1/paper/workspace/projects/' + projectId + '/canvas-v2/revisions/2', { credentials: 'same-origin' });
+    return [response.status, history.status];
+  }, id!);
+  expect(denied).toEqual([404, 404]);
+});

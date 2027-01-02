@@ -378,7 +378,8 @@ class EvaluationTests(unittest.TestCase):
         registry = load(ROOT/'ops/readiness/requirements.json')
         evidence = load(ROOT/'ops/readiness/evidence.json')
         result = {r['id']:r['status'] for r in evaluate(ROOT, registry, evidence,
-                  registry['localAnchor']['sourceIdentity'], self.now + dt.timedelta(days=1))}
+                  registry['localAnchor']['sourceIdentity'],
+                  timestamp(evidence['records'][0]['verifiedAt']) + dt.timedelta(seconds=1))}
         self.assertEqual(result['release'], 'NOT_AUTHORIZED')
         self.assertNotIn('FAILED', result.values())
 
