@@ -76,20 +76,22 @@ depend on the local object store.
    [clock handoff](ACCEPTANCE_CLOCK_AND_PERSISTENCE_HANDOFF_20261231.md).
    Stop if identity, fencing, recovery or authorization differs. Never
    retry an uncertain committed transition without independent reconciliation.
-6. The key custodian authorizes and independently verifies `cursor-target`
-   using key identifiers and custody references only. Record active,
+6. The deployment security owner authorizes `cursor-target`. The independent
+   key custodian verifies it using key identifiers and custody references only. Record active,
    decrypt-only, revoked, unavailable, stale/replayed, rotation/recovery,
    nonce uniqueness and clock-fence outcomes. Never provide key material.
 7. The deployment security owner authorizes `proxy-target` and
-   `security-target`; the environment operator supplies candidate-bound
-   ingress, direct-access, header, CSRF and ownership observations. The
+   `security-target`. A distinct authorized identity in that role verifies
+   candidate-bound ingress, direct-access, header, CSRF and ownership observations. The
    deployment security owner separately authorizes `resource-target`;
    the environment operator records bounded workload, cancellation,
    saturation and recovery observations against all ten OD-07 limits.
    The offline resource collector does not perform target execution.
-8. The database custodian and environment operator supply `recovery-target`,
-   `migration-target` and `rollback-target` evidence. The deployment owner
-   supplies `deployment-configuration` with actual image, source, migration,
+8. The database custodian authorizes and independently verifies
+   `recovery-target` and `migration-target` using distinct identities.
+   The deployment owner authorizes `rollback-target` and the environment
+   operator verifies it. The deployment owner separately authorizes and
+   independently verifies `deployment-configuration` with actual image, source, migration,
    configuration and rollback binding. Stop on irreversible operations,
    restore mismatch, failed cleanup or missing authorization.
 9. The product owner reviews every criterion in [Paper owner review](PAPER_OWNER_REVIEW.md)

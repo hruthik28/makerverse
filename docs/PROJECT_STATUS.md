@@ -1,3 +1,7 @@
+## Paper external authority packets - 2027-01-02
+
+The [unsigned authority packets](evidence/paper-authority-packets-20270102/INDEX.md) map all 43 gates to separate responsible authorities and protected intake. No approvals or target evidence were received. Paper remains blocked and production remains NO_GO.
+
 ## Paper administrator execution handoff - 2027-01-02
 
 The [administrator checklist](closure/PAPER_TRUST_ADMIN_EXECUTION_CHECKLIST_20270102.md) now covers protected intake and journal-bound evidence export. Local tooling does not provision trust or authorize hosted operations. Paper remains blocked and production remains NO_GO.

@@ -58,3 +58,5 @@ docs/closure/visual-review.json -text
 docs/closure/visual-review-current.json -text
 docs/closure/visual-review-post-qa.json -text
 frontend/scripts/test-e2e.ps1 -text
+
+docs/closure/PAPER_AUTHORITY_OPERATIONS_20270102.md text eol=lf
