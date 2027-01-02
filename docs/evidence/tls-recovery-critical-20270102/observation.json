@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2027-01-02T13:58:52.494174+00:00",
+  "implementationCommit": "685d1db3ea737b0e3627148f26552ed5a15cd597",
+  "scope": "Read-only provider observations and local disposable tests; not independently signed authority or target approval.",
+  "render": {
+    "serviceId": "srv-dcnrkh0ae00c73fk19hg",
+    "deploymentId": "dep-dcrra92vcj2c7388vck0",
+    "deployedCommit": "1c36ee312cca2b634372800cfba7688305a06235",
+    "logTimestamp": "2027-01-02T13:30:07.856582119Z",
+    "clientTlsPeerCertificatePresent": true,
+    "verifyFullConfigured": true,
+    "postgresFacingTls": false,
+    "roleMatches": true,
+    "primary": true,
+    "endpointClassification": "SUPABASE_SHARED_SESSION"
+  },
+  "supabase": {
+    "projectId": "hdvnatsdjsfchpffsyul",
+    "runtimeRole": "makerverse_acceptance_app",
+    "postgresVisibleSessions": [
+      {
+        "ssl": false,
+        "count": 11
+      }
+    ],
+    "query": "Read-only aggregate of pg_stat_activity joined with pg_stat_ssl for runtime role"
+  },
+  "trust": {
+    "managedPin": "unavailable or unverified",
+    "authenticatedCustodianAuthorization": false
+  },
+  "limitations": [
+    "Application log is a historical observation, not an independent handshake attestation.",
+    "PostgreSQL statistics do not identify each client or establish session affinity.",
+    "The live project SSL setting was not changed or independently re-read.",
+    "No protected recovery point or authorized change window was verified."
+  ],
+  "hostedActions": {
+    "sslChange": false,
+    "recovery": false,
+    "clockInitialization": false,
+    "deployment": false,
+    "writes": false,
+    "paperActivation": false
+  },
+  "tests": [
+    {
+      "command": "pwsh -NoProfile -NonInteractive -File ops/acceptance/test-tls-disposable.ps1",
+      "result": "PASS: TLS and wrong CA/hostname rejection"
+    },
+    {
+      "command": "pwsh -NoProfile -NonInteractive -File ops/acceptance/test-recovery-disposable.ps1",
+      "result": "PASS: disposable backup/restore schema, data and privileges"
+    },
+    {
+      "command": "python -B ops/acceptance/test_session_affinity_disposable.py",
+      "result": "PASS: disposable contention, release, distinct sessions and wrong database rejection"
+    },
+    {
+      "command": "MAKERVERSE_TEST_OFFLINE_ARCHIVE_DOCKER=1 python -B -m unittest discover -s ops/recovery -p test_backup_archive_postgres.py -v",
+      "result": "1 passed"
+    },
+    {
+      "command": "python -B -m unittest discover -s ops/acceptance -p test_session_affinity_safety.py -v",
+      "result": "1 passed"
+    },
+    {
+      "command": "python -B -m unittest discover -s ops/acceptance -p test_verify_runtime_tls.py -v",
+      "result": "4 passed"
+    },
+    {
+      "command": "python -B -m unittest discover -s ops/recovery -p test_verify_backup_archive.py -v",
+      "result": "4 passed"
+    },
+    {
+      "command": "python -B -m unittest discover -s ops/readiness -p test_*.py",
+      "result": "94 passed"
+    }
+  ]
+}

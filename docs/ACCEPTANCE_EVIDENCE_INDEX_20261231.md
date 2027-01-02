@@ -80,3 +80,7 @@ The disposable PostgreSQL backend suite passed 312/312, frontend unit tests 24/2
 ## Redacted topology observation — 2027-01-01
 
 [Live topology](evidence/hosted-topology-20270101.json) and [hash](evidence/hosted-topology-20270101.sha256) identify a shared session-pooler endpoint. The configured port does not prove session affinity. The client TLS peer was present and verify-full configured, while PostgreSQL-facing TLS was false. [Supabase explains this behavior](https://supabase.com/kb/troubleshooting/pg_stat_ssl-shows-ssl-false-when-connecting-via-the-connection-pooler-59edc3). SSL enforcement remains off and requires custodian authorization.
+
+## TLS and recovery critical path - 2027-01-02
+
+[Observation and test results](evidence/tls-recovery-critical-20270102/observation.json), [gate evaluation](evidence/tls-recovery-critical-20270102/evaluation.json) and [SHA-256 manifest](evidence/tls-recovery-critical-20270102/manifest.json). The live PostgreSQL-facing leg reported plaintext; the historical application log reported a peer certificate with verify-full configured. No custodian authorization was authenticated, and no hosted change or recovery was executed.
