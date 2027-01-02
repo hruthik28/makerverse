@@ -1,0 +1,28 @@
+{
+  "scope": "Local readiness tooling only; no hosted authority operations or managed pin provisioning",
+  "baseline": "503ca39175934861677822254ecd258792a772c6",
+  "checks": [
+    {
+      "command": "python -B -m unittest discover -s ops/readiness -p 'test_*.py'",
+      "result": "PASS_LOCAL",
+      "tests": 91
+    },
+    {
+      "command": "python -B ops/readiness/authority_contracts.py",
+      "result": "PASS_LOCAL",
+      "gates": 43,
+      "reachable": 43,
+      "authorityContracts": 25,
+      "supplementalOperations": 7
+    },
+    {
+      "command": "python -B ops/readiness/evaluate.py --output .local/paper-admin-execution-evaluation",
+      "result": "BLOCKED",
+      "exitCode": 2
+    }
+  ],
+  "limitations": [
+    "No independently managed trust pin or genuine authority receipts were provisioned or accepted.",
+    "No hosted verification, deployment, Paper activation or production release was performed."
+  ]
+}
