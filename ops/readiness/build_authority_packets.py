@@ -336,7 +336,7 @@ def build(root, output):
                 lines += ["Disposition path: " + item["branch"]]
             lines += ["- `" + e["path"] + "` — `" + e["sha256"] + "`" for e in item["evidence"]]
             lines += [""]
-        (output / "roles" / (role + ".md")).write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+        (output / "roles" / (role + ".md")).write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8", newline="\n")
     write_json(output / "sha256-manifest.json", {
         p.relative_to(output).as_posix(): digest(p)
         for p in sorted(output.rglob("*")) if p.is_file()
