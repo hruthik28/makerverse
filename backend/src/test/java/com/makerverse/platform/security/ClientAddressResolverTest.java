@@ -99,6 +99,15 @@ class ClientAddressResolverTest {
     }
 
     @Test
+    void proxyCidrsMustNameTheirNetworkAddress() {
+        for (String cidr : new String[]{"10.0.0.1/8", "192.0.2.129/25", "2001:db8::1/64",
+                "::ffff:192.0.2.1"}) {
+            assertThrows(IllegalArgumentException.class, () -> new ClientAddressResolver(true, cidr));
+        }
+        assertDoesNotThrow(() -> new ClientAddressResolver(true, "192.0.2.128/25,2001:db8::/64"));
+    }
+
+    @Test
     void resolvedAddressIsTheSourceIdentityPassedToRateLimiter() {
         JdbcTemplate jdbc = mock(JdbcTemplate.class);
         PersistentRateLimiter limits = mock(PersistentRateLimiter.class);

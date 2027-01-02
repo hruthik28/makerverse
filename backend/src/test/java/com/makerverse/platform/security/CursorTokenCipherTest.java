@@ -96,6 +96,29 @@ class CursorTokenCipherTest {
     }
 
     @Test
+    void rejectsOversizedKeyIdsBeforeConsultingTheDecryptionProvider() {
+        String maximum = "a".repeat(64);
+        CursorTokenCipher valid = new CursorTokenCipher(new TestKeys(maximum, key(9)), new TestNonces());
+        String token = valid.seal(CLAIMS);
+        assertArrayEquals(CLAIMS, valid.open(token));
+
+        CursorTokenCipher.KeyProvider neverResolve = new CursorTokenCipher.KeyProvider() {
+            @Override public CursorTokenCipher.ActiveKey activeKey() {
+                throw new AssertionError("Unexpected active key lookup");
+            }
+            @Override public Optional<byte[]> keyForDecryption(String keyId) {
+                throw new AssertionError("Malformed key ID reached provider");
+            }
+        };
+        CursorTokenCipher guarded = new CursorTokenCipher(neverResolve, new TestNonces());
+        String payload = token.substring(token.lastIndexOf('.') + 1);
+        assertThrows(CursorTokenCipher.InvalidCursor.class,
+                () -> guarded.open("v1." + maximum + "a." + payload));
+        assertThrows(CursorTokenCipher.KeyUnavailable.class, () -> new CursorTokenCipher(
+                new TestKeys(maximum + "a", key(9)), new TestNonces()).seal(CLAIMS));
+    }
+
+    @Test
     void nonceProviderFailureAndWrongNonceLengthFailClosed() {
         TestKeys keys = new TestKeys("active", key(8));
         assertThrows(CursorTokenCipher.NonceUnavailable.class,

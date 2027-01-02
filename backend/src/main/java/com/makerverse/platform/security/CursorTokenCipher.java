@@ -23,7 +23,8 @@ public final class CursorTokenCipher {
     private static final int NONCE_BYTES = 12;
     private static final int TAG_BITS = 128;
     private static final int TAG_BYTES = TAG_BITS / 8;
-    private static final Pattern KEY_ID = Pattern.compile("[A-Za-z0-9_-]+");
+    // Match the configured key provider and status authority's identifier contract.
+    private static final Pattern KEY_ID = Pattern.compile("[A-Za-z0-9_-]{1,64}");
     private static final Base64.Encoder ENCODER = Base64.getUrlEncoder().withoutPadding();
     private static final Base64.Decoder DECODER = Base64.getUrlDecoder();
 
@@ -72,7 +73,7 @@ public final class CursorTokenCipher {
     /** Opens a canonical v1 token. Unknown/revoked keys and malformed tokens fail uniformly. */
     public byte[] open(String token) {
         if (token == null) throw new InvalidCursor();
-        String[] parts = token.split("\\.", -1);
+        String[] parts = token.split("\\.", 4);
         if (parts.length != 3 || !VERSION.equals(parts[0]) || !validKeyId(parts[1])
                 || parts[2].isEmpty() || parts[2].contains("=")) {
             throw new InvalidCursor();

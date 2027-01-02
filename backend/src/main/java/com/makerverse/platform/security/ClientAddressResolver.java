@@ -7,6 +7,7 @@ import org.springframework.stereotype.Component;
 import java.net.InetAddress;
 import java.net.UnknownHostException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Enumeration;
 import java.util.List;
 
@@ -62,6 +63,9 @@ public final class ClientAddressResolver {
             if (slash != value.lastIndexOf('/')) throw new IllegalArgumentException("Invalid trusted proxy CIDR");
             String addressText = slash < 0 ? value : value.substring(0, slash);
             byte[] address = parseAddress(addressText);
+            if (addressText.indexOf(':') >= 0 && address.length != 16) {
+                throw new IllegalArgumentException("IPv4-mapped IPv6 proxy CIDRs are unsupported");
+            }
             int bits = address.length * 8;
             if (slash >= 0) {
                 String prefixText = value.substring(slash + 1);
@@ -132,6 +136,10 @@ public final class ClientAddressResolver {
             int remainingBits = prefixBits % 8;
             if (remainingBits != 0) network[wholeBytes] &= (byte) (0xff << (8 - remainingBits));
             for (int i = wholeBytes + (remainingBits == 0 ? 0 : 1); i < network.length; i++) network[i] = 0;
+            // Reject ambiguous declarations rather than silently widening a trusted peer.
+            if (!Arrays.equals(address, network)) {
+                throw new IllegalArgumentException("Trusted proxy CIDR must use its network address");
+            }
         }
 
         private boolean contains(byte[] address) {

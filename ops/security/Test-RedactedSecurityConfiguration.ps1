@@ -17,11 +17,19 @@ function Test-LiteralCidr([string]$value) {
     }
     $ip = $null
     if (-not [Net.IPAddress]::TryParse($address, [ref]$ip)) { return $false }
+    if ($ip.IsIPv4MappedToIPv6) { return $false }
     if ($parts.Count -eq 2) {
         if ($parts[1] -notmatch '^[0-9]{1,3}\z') { return $false }
         $max = $ip.GetAddressBytes().Length * 8
         # A zero prefix trusts every peer in the address family.
         if ([int]$parts[1] -eq 0 -or [int]$parts[1] -gt $max) { return $false }
+        $bytes = $ip.GetAddressBytes()
+        $prefix = [int]$parts[1]
+        for ($bit = $prefix; $bit -lt $max; $bit++) {
+            if (($bytes[[int][Math]::Floor($bit / 8)] -band (1 -shl (7 - ($bit % 8)))) -ne 0) {
+                return $false
+            }
+        }
     }
     return $true
 }

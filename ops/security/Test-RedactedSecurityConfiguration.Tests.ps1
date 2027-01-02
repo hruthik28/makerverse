@@ -32,6 +32,10 @@ try {
     $config.clock.state = 'PROVISIONED'; Invoke-Check 1
     $config.clock.state = 'FENCED'
     $config.proxy.cidrs = @('0.0.0.0/0'); Invoke-Check 1
+    $config.proxy.cidrs = @('192.0.2.129/25'); Invoke-Check 1
+    $config.proxy.cidrs = @('2001:db8::1/64'); Invoke-Check 1
+    $config.proxy.cidrs = @('::ffff:192.0.2.1'); Invoke-Check 1
+    $config.proxy.cidrs = @('192.0.2.128/25','2001:db8::/64'); Invoke-Check 0
     $config.proxy.cidrs = @('192.0.2.1/32')
     $config.keys.csrf['unexpectedSecretField'] = 'synthetic'; Invoke-Check 1
     $config.keys.csrf.Remove('unexpectedSecretField')
