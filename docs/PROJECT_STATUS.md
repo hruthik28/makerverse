@@ -875,3 +875,12 @@ custody and target evidence. See the [operator checklist](closure/FINAL_AUTHORIT
 The readiness tests passed 70/70. Read-only browser checks observed a loading
 503 followed by a 200 ready response. No hosted changes or approvals occurred.
 Production remains NO_GO and Paper remains disabled.
+
+## Receipt-to-gate verification
+
+Offline intake now binds signer roles, independent time proofs and a protected
+journal checkpoint. Direct and dependency transitions are recorded atomically.
+The [operator checklist](closure/FINAL_AUTHORITY_INTAKE_CHECKLIST.md) describes
+the authority contract and rejection conditions. No genuine authority receipts
+or hosted operations were supplied. Production remains NO_GO and Paper
+protected runtime remains disabled.

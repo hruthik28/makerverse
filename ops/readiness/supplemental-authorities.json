@@ -29,6 +29,11 @@
       "authorizationChecks": ["clock-verification", "tls-verification", "test-accounts", "cleanup"],
       "targetChecks": ["book-save-restore-export", "brick-save-restore-export", "cross-account-denial", "replay", "uncertain-outcome", "restart"]
     },
+    "mailjet-recipient-authorization": {
+      "kinds": ["authorization"],
+      "gates": ["registration-verification-and-reset"],
+      "authorizationChecks": ["controlled-recipient", "consent"]
+    },
     "mailjet-delivery": {
       "kinds": ["authorization", "target"],
       "gates": ["registration-verification-and-reset", "security-target"],

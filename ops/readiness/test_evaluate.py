@@ -307,15 +307,20 @@ class EvaluationTests(unittest.TestCase):
         authorization = dict(gate=gate['id'], kind='authorization', authorizedAction=gate['id'],
             status='PASS_OWNER_APPROVED', decision='APPROVED', sourceIdentity=self.identity,
             registrySha256=rh, environmentKind='target', environmentId='test', authorityIdentity='test-owner',
-            authorityReference='test-reference', verifiedAt='2026-12-19T10:00:00Z', expiresAt='2026-12-19T12:00:00Z')
+            keyId='test-authorization-key', authorityReference='test-reference', verifiedAt='2026-12-19T10:00:00Z', expiresAt='2026-12-19T12:00:00Z')
         write_scope()
         record = dict(artifacts=[dict(path=submission.name, sha256=sha(submission))])
-        attestation = dict(authorizationReference='window', environmentId='test')
+        attestation = dict(authorizationReference='window', environmentId='test', authorityIdentity='test-verifier', keyId='test-verifier-key')
         def check(trusted):
             validate_target_authorization(self.root, gate, record, attestation, trusted, self.identity, rh)
         with self.assertRaises(ValueError): check({})
         trusted = {'window': (authorization, {})}
         check(trusted)
+        for field in ('authorityIdentity', 'keyId'):
+            original = attestation[field]
+            attestation[field] = authorization[field]
+            with self.assertRaises(ValueError): check(trusted)
+            attestation[field] = original
         for field, value in [('windowEnd', '2026-12-19T10:45:00Z'), ('sourceCommit', 'd' * 40),
                              ('environmentId', 'other')]:
             previous = scope_data[field]
@@ -338,7 +343,8 @@ class EvaluationTests(unittest.TestCase):
     def test_signed_authority_policy_rejects_tampering_and_wrong_key_scope(self):
         n, private = generate_test_rsa_key()
         key = dict(keyId='test-key', modulusHex=format(n, 'x'), exponent=65537,
-                   authorityIdentity='test-owner', kinds=['authorization'], gates=['release'])
+                   authorityIdentity='test-owner', kinds=['authorization'], gates=['release'],
+                   roles=['release-authority'])
         record = dict(id='signed', gate='release', kind='authorization', status='PASS_OWNER_APPROVED',
                       sourceIdentity=self.identity, registrySha256=registry_identity(self.registry),
                       verifiedAt=self.when, authorityReference='test-reference', authorityIdentity='test-owner',

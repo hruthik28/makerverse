@@ -6,9 +6,13 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from intake_authority import (record_receipts, validate_intake, validate_scope,
+from intake_authority import (validate_intake, validate_scope,
                               validate_supplement, validate_target_binding)
 from evaluate import ROOT
+from receipt_journal import append_receipt, known_receipts
+import sqlite3
+from contextlib import closing
+import time
 
 
 class IntakeTests(unittest.TestCase):
@@ -60,19 +64,30 @@ class IntakeTests(unittest.TestCase):
 
     def test_receipts_are_atomic_and_replay_is_rejected(self):
         db = self.root / "receipts.sqlite"
-        record_receipts(db, [("id1", "hash1", "nonce1")])
+        context = dict(self.expected, earliestUtc=self.now.isoformat())
+        def append(rows):
+            head = "0" * 64
+            if db.exists():
+                from receipt_journal import read_chain
+                with closing(sqlite3.connect(db)) as connection:
+                    head, _ = read_chain(connection)
+            return append_receipt(db, rows, [], context, time.monotonic_ns() + 10**10, head)
+        append([("id1", "hash1", "nonce1")])
         with self.assertRaises(ValueError):
-            record_receipts(db, [("id2", "hash2", "nonce2"), ("id3", "hash3", "nonce1")])
-        record_receipts(db, [("id2", "hash2", "nonce2")])
+            append([("id2", "hash2", "nonce2"), ("id3", "hash3", "nonce1")])
+        self.assertNotIn(("id2", "hash2"), known_receipts(db))
+        append([("id2", "hash2", "nonce2")])
         with self.assertRaises(ValueError):
-            record_receipts(db, [("id1", "hash1", "nonce1")])
+            append([("id1", "hash1", "nonce1")])
 
     def test_untrusted_input_never_creates_receipt(self):
         db = self.root / "receipts.sqlite"
         with patch("intake_authority.trusted_records", side_effect=ValueError("untrusted")):
             with self.assertRaises(ValueError):
                 validate_intake(self.root, "policy", "pin", {"records": []},
-                                {"gates": []}, self.expected, self.now, db)
+                                {"gates": []}, self.expected, self.now, db,
+                                baseline={"records": []}, earliest=self.now,
+                                time_proof_hash="0" * 64, deadline_ns=time.monotonic_ns() + 10**10)
         self.assertFalse(db.exists())
 
     def test_missing_scope_and_wrong_target_identity_are_rejected(self):

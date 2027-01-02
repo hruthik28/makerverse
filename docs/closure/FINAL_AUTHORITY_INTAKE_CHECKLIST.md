@@ -22,25 +22,80 @@ performs no hosted operations.
    authority records. Evaluate local and derived records separately. The
    candidate source must match the checkout.
 4. Use a durable operator-controlled receipt database outside the checkout.
-   Protect its directory and backups against submitter writes. Do not delete
-   or replace it to retry a rejected record. The intake transaction rejects
-   repeated record IDs, record hashes and signer nonces. Supporting execution
-   authorizations may be referenced again for distinct observations while
-   valid. They do not authorize another execution.
-5. Run the offline command with independently verified values. The output
-   must be a new file. Do not substitute a hash calculated from an untrusted
-   policy for the independently provisioned fingerprint.
+   Protect its directory and backups against submitter writes. Independently
+   retain the last accepted journal head outside that directory. Supply 64
+   zeroes only for a genuinely new journal. Never reset the head to retry.
+   Legacy receipt-only stores require independent reconciliation.
+5. Supply a new output path, current baseline evidence and independently
+   verified candidate values. The command emits a random challenge and waits
+   for the independent time authority to place its signed proof at the given
+   path. Press Enter only after the proof is available, within 120 seconds.
+   The authority signs the challenge, candidate and a UTC uncertainty interval
+   of at most two seconds. There is no local-clock fallback.
 
-   python -B ops/readiness/intake_authority.py --trust-policy <public-policy> --trust-sha256 <independent-pin> --evidence <repository-relative-evidence-json> --environment-id <verified-environment> --source-commit <verified-commit> --image-digest <verified-image-digest> --receipt-db <protected-local-db> --output <new-report>
+   ```text
+   python -B ops/readiness/intake_authority.py --trust-policy <public-policy> --trust-sha256 <independent-pin> --evidence <submitted-evidence> --baseline-evidence <current-baseline> --time-proof <signed-time-proof> --environment-id <verified-environment> --source-commit <verified-commit> --image-digest <verified-image-digest> --receipt-db <protected-local-db> --journal-head <independently-retained-head> --output <new-report>
+   ```
 
-6. Review the report and hashes. VERIFIED_FOR_INTAKE means the submitted
-   records validated. Dependency-blocked gates stay blocked. Intake does not
-   run probes, change infrastructure, sign records, or authorize release.
+6. Review the report and journal. VERIFIED_FOR_INTAKE means the records
+   validated, not that operations are authorized or dependencies passed.
+   Direct transitions identify the submitted receipt. Dependency transitions
+   identify their causal receipts and remain distinct from direct approvals.
+   Store the new head independently before another intake. The journal commits
+   receipts, transitions and the time watermark together. Hash chaining detects
+   alteration relative to the independently retained head, including truncation.
+   A privileged rewrite cannot be detected using the rewritten database alone.
+
+   ```text
+   python -B ops/readiness/receipt_journal.py --database <protected-local-db>
+   python -B ops/readiness/authority_contracts.py
+   python -B -m unittest discover -s ops/readiness -p "test_*.py"
+   ```
+
    An output failure after receipt creation requires operator review of the
-   receipt store before recovery. Keep original signed records immutable.
-   Evaluate the complete current evidence set with evaluate.py after
-   incorporating reviewed records. The resource-policy comparison is derived
-   from authenticated resource evidence and OD-07 owner approval.
+   journal before recovery. Keep original signed records immutable. Evaluate
+   the complete reviewed evidence set separately with evaluate.py. The
+   evaluator is a read-only preview and does not grant execution authority.
+
+## Receipt and authority contract
+
+The exact gate, signer roles, required checks and supplemental gate mappings
+are enumerated in [authority-contracts.json](../../ops/readiness/authority-contracts.json).
+A policy key must independently bind keyId, authorityIdentity, RSA modulusHex,
+exponent 65537, kinds, gates and roles. The security administrator installs the
+managed policy fingerprint under the protected operating-system procedure.
+The submitter cannot install or choose the pin. No fingerprint is supplied here.
+
+Each normal signed record requires id, gate, kind, status, decision,
+sourceIdentity, registrySha256, verifiedAt, expiresAt, environmentKind set to
+target, environmentId, authorityReference, authorityIdentity, keyId, signature,
+evidence and intakeScope. Authorization records also require authorizedAction.
+Target observations require authorizationReference to a separately signed
+same-gate authorization from a different authority and key. Evidence and
+intakeScope are repository-relative path and lowercase SHA-256 pairs.
+The [scope schema](../../ops/readiness/intake-scope.schema.json) binds source,
+commit, image, registry, environment, nonce and window. Signatures use
+RSASSA-PKCS1-v1_5 with SHA-256, Base64 encoded, over UTF-8 compact sorted JSON
+with the signature field omitted. Duplicate JSON fields are rejected.
+
+Owner decisions use signed-disposition evidence. Target evidence uses the
+typed target submission and all contract checks. Paper history requires
+original custodian evidence or a product-owner exception with rationale, risk
+and compensating controls. A matching source hash alone is insufficient.
+Supplemental evidence uses schemaVersion 1, gate, kind, scopeSha256,
+authorizationReference and checks. Each check has name, observedAt, path,
+sha256 and result PASS. Supplemental records do not directly close gates.
+Clock provisioning requires separate lineage approval and custodian authority.
+Mailjet delivery requires separate controlled-recipient authorization.
+The time authority supplies the [time proof](../../ops/readiness/intake-time-proof.schema.json)
+with its own independently pinned role and key. It cannot sign the submitted
+authority records in the same intake.
+
+Reject missing pins, untrusted roles, invalid signatures, altered or missing
+artifacts, scope or candidate mismatches, stale or premature records, expired
+windows, duplicate nonces, replayed receipts, changed checkpoints and uncertain
+time. A rejected transaction leaves no partial receipts or transitions.
+No receipt enables hosted writes, clock initialization, Paper or deployment.
 
 ## Database execution order after separate authorization
 

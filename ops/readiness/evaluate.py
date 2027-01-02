@@ -30,7 +30,7 @@ def signing_bytes(record):
 
 def verify_signature(record, key):
     """Verify RSASSA-PKCS1-v1_5 with SHA-256 using a pinned public key."""
-    if (set(key) != {'keyId', 'modulusHex', 'exponent', 'authorityIdentity', 'kinds', 'gates'} or
+    if (set(key) - {'roles'} != {'keyId', 'modulusHex', 'exponent', 'authorityIdentity', 'kinds', 'gates'} or
             not isinstance(key['modulusHex'], str) or
             not re.fullmatch(r'[0-9a-f]{512,2048}', key['modulusHex']) or
             key['exponent'] != 65537 or not isinstance(key['kinds'], list) or
@@ -242,6 +242,19 @@ def trusted_records(root, policy_path, pin):
         if record['keyId'] not in keys:
             raise ValueError('Unknown authority key')
         verify_signature(record, keys[record['keyId']])
+        from authority_contracts import check_role
+        contracts = load(ROOT / 'ops/readiness/authority-contracts.json')['contracts']
+        role = None
+        if record['gate'] == 'paper-history':
+            if len(record['evidence']) < 2:
+                raise ValueError('Paper custody disposition required')
+            ref = record['evidence'][1]
+            disposition = load_verified(safe(root, ref['path']), ref['sha256']).get('disposition')
+            role = {'ORIGINAL_CUSTODY_VERIFIED': 'evidence-custodian',
+                    'OWNER_EXCEPTION_APPROVED': 'product-owner'}.get(disposition)
+            if not role:
+                raise ValueError('Unknown Paper custody disposition')
+        check_role(record, policy, contracts, role)
         for reference in record['evidence']:
             if set(reference) != {'path', 'sha256'}:
                 raise ValueError('Malformed attestation evidence')
@@ -258,6 +271,9 @@ def validate_target_authorization(root, gate, record, attestation, trusted, iden
     if reference not in trusted:
         raise ValueError('Pinned target execution authorization required')
     authorization, _ = trusted[reference]
+    if (authorization.get('authorityIdentity') == attestation.get('authorityIdentity')
+            or authorization.get('keyId') == attestation.get('keyId')):
+        raise ValueError('Independent target authorization authority required')
     if (authorization.get('gate') != gate['id'] or authorization.get('kind') != 'authorization' or
             authorization.get('authorizedAction') != gate['id'] or
             authorization.get('status') != 'PASS_OWNER_APPROVED' or authorization.get('decision') != 'APPROVED' or

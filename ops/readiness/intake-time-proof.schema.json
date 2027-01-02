@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Independent intake time proof",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "gate",
+    "kind",
+    "authorityIdentity",
+    "keyId",
+    "signature",
+    "challenge",
+    "earliestUtc",
+    "latestUtc",
+    "sourceIdentity",
+    "registrySha256",
+    "environmentId",
+    "sourceCommit",
+    "imageDigest"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "gate": {
+      "type": "string",
+      "minLength": 1,
+      "const": "intake-time-authority"
+    },
+    "kind": {
+      "type": "string",
+      "minLength": 1,
+      "const": "authorization"
+    },
+    "authorityIdentity": {
+      "type": "string",
+      "minLength": 1
+    },
+    "keyId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "signature": {
+      "type": "string",
+      "minLength": 1
+    },
+    "challenge": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "earliestUtc": {
+      "type": "string",
+      "minLength": 1,
+      "format": "date-time"
+    },
+    "latestUtc": {
+      "type": "string",
+      "minLength": 1,
+      "format": "date-time"
+    },
+    "sourceIdentity": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^source-set-sha256:[0-9a-f]{64}$"
+    },
+    "registrySha256": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "environmentId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceCommit": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "imageDigest": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    }
+  }
+}
