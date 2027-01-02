@@ -57,15 +57,17 @@ For Windows, inspect the system-selected location with these read-only commands 
     $pin = Join-Path ([Environment]::GetFolderPath('CommonApplicationData')) 'MAKERVERSE\trust-policy.sha256'
     Get-Acl (Split-Path $pin) | Format-List Owner,AccessToString
     Get-Acl $pin | Format-List Owner,AccessToString
-    Get-FileHash -Algorithm SHA256 -LiteralPath <approved-public-policy>
+    $policy = Read-Host 'Absolute path to independently reviewed public policy'
+    Get-FileHash -Algorithm SHA256 -LiteralPath $policy
 
-For Unix, inspect ownership, modes and the policy digest. The expected owner is root and no group or other write bits may be set.
+For Linux, inspect ownership, modes and the policy digest. The expected owner is root and no group or other write bits may be set.
 
     namei -l /etc/makerverse/trust-policy.sha256
     stat -c '%U %G %a %n' /etc/makerverse /etc/makerverse/trust-policy.sha256
-    sha256sum <approved-public-policy>
+    read -r policy
+    sha256sum -- "$policy"
 
-Use the [operator handoff](PAPER_EXTERNAL_AUTHORITY_OPERATOR_HANDOFF_20270102.md) for the challenge-bound intake command. The expected result for a complete, independently approved batch is VERIFIED_FOR_INTAKE with a new journal head. It grants no hosted execution authority. Missing pin, wrong fingerprint, stale proof, invalid signature or wrong scope must yield rejection. Retain the journal head independently.
+Use the [administrator execution checklist](PAPER_TRUST_ADMIN_EXECUTION_CHECKLIST_20270102.md) for the challenge-bound intake and journal-bound export commands. The expected result for a complete, independently approved batch is VERIFIED_FOR_INTAKE with a new journal head. It grants no hosted execution authority. Missing pin, wrong fingerprint, stale proof, invalid signature or wrong scope must yield rejection. Retain the journal head independently.
 
 ## Public signer rotation and revocation
 

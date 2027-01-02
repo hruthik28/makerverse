@@ -43,20 +43,9 @@ Use the [Paper decision contract](PAPER_OWNER_REVIEW.md) and the exact required 
 6. The deployment operator binds configuration, migration and rollback observations to the same candidate. Run bounded Paper, Book and Brick export workloads only in an authorized isolated target window. Capture sequential/concurrent CSV and PDF correctness and fingerprints, RSS/cgroup memory, deadline/cancellation, saturation and recovery. Check all ten approved OD-07 values in OD07_OWNER_APPROVAL_20261229.md. Existing numerical policy approval does not establish target capacity or satisfy the separate signed candidate-bound owner gate.
 7. The product owner reviews OD-PAPER-05 against the verified records. Only after all dependencies pass may the deployment owner separately authorize the exact Paper activation scope. Stop on any missing, stale, contradictory or failed evidence. This campaign does not deploy or activate.
 
-## Read-only intake and journal checks
+## Intake and journal checks
 
-Run in a protected review checkout. Angle-bracket values are independently supplied operator inputs. No credential values belong in commands or reports. The managed trust owner must provision the pin before intake. The time authority signs the fresh challenge and candidate-bound UTC interval within 120 seconds, with at most two seconds of uncertainty. No local-clock fallback is allowed.
-
-    python -B ops/readiness/authority_contracts.py
-    python -B -m unittest discover -s ops/readiness -p "test_*.py"
-    python -B ops/readiness/receipt_journal.py --database <protected-journal>
-    python -B ops/readiness/intake_authority.py --trust-policy <public-policy> --trust-sha256 <independent-pin> --evidence <submitted-evidence> --baseline-evidence <current-baseline> --time-proof <signed-time-proof> --environment-id <verified-environment> --source-commit <verified-commit> --image-digest <verified-sha256-digest> --receipt-db <protected-journal> --journal-head <independently-retained-head> --output <new-report> --rejection-report <new-protected-rejection-report>
-    python -B ops/readiness/evaluate.py --evidence <reviewed-complete-evidence> --trust-policy <public-policy> --trust-sha256 <independent-pin> --output <new-evaluation-directory>
-
-The intake command prompts for a fresh independently signed time proof. The journal head must be independently retained. Use zeroes only for a genuinely new journal. After each accepted receipt, retain the new head independently and use the reviewed complete evidence set for the next evaluation. Supplemental receipts do not directly close gates. Preserve rejection report hashes and the protected original submission. The rejection summary is untrusted and contains hashes, not approvals. If output fails after journal commit, inspect the journal and reconcile before retrying. Do not reset or truncate the journal.
-
-A VERIFIED_FOR_INTAKE result grants no execution authority. The evaluator must still show all applicable prerequisites satisfied. Stop on invalid signatures, unknown roles, mismatched identity, expiry, replay, altered artifacts, journal/checkpoint mismatch or uncertain trusted time.
-
+Use the [administrator execution checklist](PAPER_TRUST_ADMIN_EXECUTION_CHECKLIST_20270102.md) for the exact inputs, protected local journal writes, challenge-bound time proof, journal-bound evidence export and evaluator commands. The intake tool does not operate on hosted infrastructure. Its success output grants no execution authority.
 
 ## OD-07 target comparison
 

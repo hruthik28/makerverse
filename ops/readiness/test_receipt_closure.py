@@ -108,6 +108,7 @@ class ReceiptClosureTests(unittest.TestCase):
     def test_signed_receipt_changes_only_its_gate(self):
         _, evidence = self.fixture()
         report = self.ingest(evidence)
+        self.assertEqual(report["candidateEvidenceForReview"], evidence)
         self.assertEqual([t["gate"] for t in report["transitions"] if t["transitionType"] == "RECEIPT"],
                          ["shared-assistance"])
         for transition in report["transitions"]:

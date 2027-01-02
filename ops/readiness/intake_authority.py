@@ -14,7 +14,7 @@ import uuid
 from evaluate import (ROOT, evaluate, load, load_verified, registry_identity, safe,
                       source_identity, timestamp, trusted_records)
 from intake_time import trusted_bounds
-from receipt_journal import append_receipt, known_receipts
+from receipt_journal import append_receipt, known_receipts, canonical
 from authority_contracts import audit, check_role
 
 
@@ -326,11 +326,15 @@ def validate_intake(root, policy, pin, evidence, registry, expected, now, databa
                             "causalReceiptIdentities": [receipt_by_gate[g]["receiptIdentity"] for g in originating],
                             "validation": "VERIFIED_DEPENDENCY",
                             "timestampUpperUtc": now.isoformat()})
-    context = {**expected, "earliestUtc": earliest.isoformat(), "latestUtc": now.isoformat(),
+    candidate_evidence = {"schemaVersion": 1, "records": regular["records"]}
+    candidate_hash = hashlib.sha256(canonical(candidate_evidence)).hexdigest()
+    context = {**expected, "candidateEvidenceSha256": candidate_hash,
+               "earliestUtc": earliest.isoformat(), "latestUtc": now.isoformat(),
                "timeProofSha256": time_proof_hash, "timeAuthority": time_authority, "records": reports,
                "baselineReceipts": {r["gate"]: r["id"] for r in old_regular if r["id"] in trusted}}
     journal = append_receipt(database, receipts, transitions, context, deadline_ns, journal_head)
     return {"status": "VERIFIED_FOR_INTAKE", "records": reports,
+            "candidateEvidenceForReview": candidate_evidence,
             "transitions": transitions, "journal": journal,
             "evaluationPreview": [{"id": r["id"], "status": r["status"]} for r in results],
             "notice": "Receipt does not authorize execution or close dependencies."}
@@ -346,7 +350,7 @@ def write_rejection_report(path, evidence_path, error, journal_committed=False, 
     from receipt_journal import canonical
     message = str(error)
     reasons = {
-        "Independent managed pin mismatch": "TRUST_PIN_MISMATCH",
+        "Independent managed trust pin mismatch": "TRUST_PIN_MISMATCH",
         "Managed trust pin unavailable": "TRUST_PIN_UNAVAILABLE",
         "Invalid authority signature": "INVALID_SIGNATURE",
         "Public key scope mismatch": "SIGNER_SCOPE_MISMATCH",
