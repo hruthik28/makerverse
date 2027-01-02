@@ -1,3 +1,7 @@
+## Paper trust bootstrap - 2027-01-02
+
+The public policy schema now requires signer roles, matching the intake validator. The [administrator package](closure/SECURITY_ADMIN_TRUST_BOOTSTRAP_20270102.md) documents independent provisioning and revocation. No managed pin or genuine signed authority record was available in the inspected environment. Paper remains blocked and production remains NO_GO.
+
 ## Paper external authority intake - 2027-01-02
 
 The [operator handoff](closure/PAPER_EXTERNAL_AUTHORITY_OPERATOR_HANDOFF_20270102.md) reconciles the authority workstreams. The [43-gate ledger](evidence/paper-authority-intake-20270102/gate-ledger.json) remains blocked. Rejected intake attempts can now retain a protected hash-only audit. The 85 local authority tests passed. No hosted operation or Paper activation was performed.

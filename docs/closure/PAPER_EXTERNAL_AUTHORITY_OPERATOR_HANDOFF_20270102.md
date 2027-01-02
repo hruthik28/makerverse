@@ -25,6 +25,8 @@ Historical SHA-256 is 3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d
 
 ## Records and trust
 
+The [security administrator bootstrap package](SECURITY_ADMIN_TRUST_BOOTSTRAP_20270102.md) specifies the protected runner, role scopes, independent fingerprint check, installation and public-key revocation procedure.
+
 The security administrator independently installs the protected policy pin and verifies signer identity, public keys, role, gate, kind and policy provenance. Follow [managed trust](MANAGED_TRUST_AND_TARGET_AUTHORIZATION.md). The submitter must not control the pin or the journal. No pin is inferred from a submitted policy.
 
 Use [attestation.schema.json](../../ops/readiness/attestation.schema.json), [intake-scope.schema.json](../../ops/readiness/intake-scope.schema.json), [target-submission.schema.json](../../ops/readiness/target-submission.schema.json), [target-observation.schema.json](../../ops/readiness/target-observation.schema.json) and [intake-time-proof.schema.json](../../ops/readiness/intake-time-proof.schema.json). The exact signer roles and check names are in [authority-contracts.json](../../ops/readiness/authority-contracts.json) and [supplemental-authorities.json](../../ops/readiness/supplemental-authorities.json). Bind every artifact by repository-relative path and SHA-256. Bind the source set, registry, actual source commit, image digest, environment, unique signer nonce and UTC window. A target signer and its execution authorizer must be independent. Keep credentials and private keys outside the checkout.
