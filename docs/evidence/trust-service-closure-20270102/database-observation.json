@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "scope": "hosted-read-only",
+  "projectId": "hdvnatsdjsfchpffsyul",
+  "primary": true,
+  "migration": 21,
+  "clockState": "FENCED",
+  "observerTls": true,
+  "serverSsl": "on",
+  "runtimeSessions": 10,
+  "postgresFacingRuntimeTls": 0,
+  "postgresFacingRuntimePlaintext": 10,
+  "unknown": 0,
+  "allObservedRuntimeSessionsIdle": true,
+  "method": "Read-only aggregate of pg_stat_activity joined to pg_stat_ssl, filtered to the acceptance runtime role.",
+  "limitation": "These observations do not establish application-to-pooler TLS or session affinity. The observed PostgreSQL-facing sessions were plaintext. No hosted settings changed."
+}

@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "implementationCommit": "1eccdc82bdc3b0d9b1006676647333fa9c8c26ca",
+  "sourceIdentity": "source-set-sha256:fbd36b544a342c04c19573d7c28604f10f3cee3ceffea53ca8f03a711d9314b6",
+  "registrySha256": "efe5febdf16b933a5e3a9c89a9b5329dac02433d692155e557ed889dda957d99",
+  "automationIdentity": "automation-sha256:c1a4d0dc0533d674bcafc457145aa6ee025a9456857abbea0b1715be15ff25c2",
+  "previousEvidenceCommit": "7b078ced8e1bc0b09c452a08b8ebe29cc877def9"
+}

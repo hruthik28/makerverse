@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2027-01-02T04:48:15.411773+00:00",
+  "scope": "acceptance-hosted-read-only",
+  "serviceId": "srv-dcnrkh0ae00c73fk19hg",
+  "deploymentId": "dep-dcrra92vcj2c7388vck0",
+  "reportedCommit": "1c36ee312cca2b634372800cfba7688305a06235",
+  "plan": "free",
+  "healthPath": "/api/v1/health/ready",
+  "autoDeploy": "no",
+  "startup": {
+    "startingLogUtc": "2027-01-02T04:25:11.73523967Z",
+    "startedLogUtc": "2027-01-02T04:26:06.036743802Z",
+    "reportedStartupSeconds": 60.695
+  },
+  "browser": {
+    "initial": "Render application loading 503",
+    "laterLanding": "Your projects | MAKERVERSE",
+    "readiness": "ready",
+    "databaseHealth": "connected"
+  },
+  "logs": {
+    "recentHealthResponses": "200",
+    "recentApplicationExceptionObserved": false,
+    "historicalFailures": [
+      "2026-12-30: certificate file not found",
+      "2026-12-30: database password authentication failed"
+    ]
+  },
+  "diagnosis": "Observed startup overlaps the prior 503. Free-service spin-up is consistent with Render documentation and the loading page. The exact trigger for every 503 is not independently confirmed.",
+  "references": [
+    "https://render.com/docs/free",
+    "https://render.com/docs/health-checks",
+    "https://render.com/articles/do-render-apps-sleep-or-have-cold-starts"
+  ],
+  "stop": "No restart, deployment or configuration change performed."
+}

@@ -24,6 +24,14 @@ dependencies and next operations. Production remains NO_GO.
 
 # MAKERVERSE Project Status
 
+## Trust and service closure — 2027-01-02
+
+The [closure report](closure/TRUST_SERVICE_CLOSURE_20270102.md) records
+read-only service diagnostics, the observed PostgreSQL-facing plaintext
+sessions, managed trust-pin enforcement and signed target-window validation.
+The 61-test readiness suite passed. The [43-gate ledger](evidence/trust-service-closure-20270102/gate-ledger.json)
+remains blocked. Production is NO_GO and Paper activation remains disabled.
+
 ## Owner-authorized closure — 2027-01-02
 
 Paper provenance now requires a signed custody disposition or formal exception.

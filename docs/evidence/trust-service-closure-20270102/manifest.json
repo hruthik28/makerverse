@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "scope": "scoped-local-and-hosted-read-only",
+  "implementationCommit": "1eccdc82bdc3b0d9b1006676647333fa9c8c26ca",
+  "artifacts": [
+    {
+      "path": "docs/evidence/trust-service-closure-20270102/authorization-templates/clock-target.json",
+      "sha256": "91a6a89afaf3289f019758286efaae061ab3f7611fd6a1f4d3d46c9bcde4fbdf"
+    },
+    {
+      "path": "docs/evidence/trust-service-closure-20270102/authorization-templates/cursor-target.json",
+      "sha256": "ce36a01f28244bb61a953df5fdbeed574bffcffe0a28ba0506e3282656c5a99b"
+    },
+    {
+      "path": "docs/evidence/trust-service-closure-20270102/authorization-templates/deployment-configuration.json",
+      "sha256": "bec43d1493e69cab4d4c8bbd942984d21739c6d01c8e79ba042c56ee1a4a8657"
+    },
+    {
+      "path": "docs/evidence/trust-service-closure-20270102/authorization-templates/migration-target.json",
+      "sha256": "9040d5963fa2040f4636cb2f8f342d5b1c7cc371dc17060bdaf67fdd391ad5ad"
+    },
+    {
+      "path": "docs/evidence/trust-service-closure-20270102/authorization-templates/proxy-target.json",
+      "sha256": "67820325724305ee73fdcddaca85f48b329ef44d57e717b72eea7c928213086a"
+    },
+    {
+      "path": "docs/evidence/trust-service-closure-20270102/authorization-templates/recovery-target.json",
+      "sha256": "1b8569d05e2cc766c86442842815aea707d2d1f041d0d14431232fdebcf6680c"
+    },
+    {
+      "path": "docs/evidence/trust-service-closure-20270102/authorization-templates/resource-target.json",
+      "sha256": "3f6935b16d671dc3e636661bcce01575f45a84439762e104704cd0985dc8faf4"
+    },
+    {
+      "path": "docs/evidence/trust-service-closure-20270102/authorization-templates/rollback-target.json",
+      "sha256": "0d51a09ff868b278ca6bd06e4f1c63bbba3bb6d2bab85e7886ecd252d242e995"
+    },
+    {
+      "path": "docs/evidence/trust-service-closure-20270102/authorization-templates/security-target.json",
+      "sha256": "1274cd329203efc9100d4d50c645e1a072c309b910fcc45f75f10b734f4ed662"
+    },
+    {
+      "path": "docs/evidence/trust-service-closure-20270102/candidate-binding.json",
+      "sha256": "8b66d6136271bb33ebbd86534e43d00a3e742f11543b6ae62390f60252bac9d4"
+    },
+    {
+      "path": "docs/evidence/trust-service-closure-20270102/database-observation.json",
+      "sha256": "c8ac08c38dd6c626216678b0cc6d1223a1dd120475609085ec99d75d868966e1"
+    },
+    {
+      "path": "docs/evidence/trust-service-closure-20270102/evaluation.json",
+      "sha256": "e77598bc4db02bd2f07ffee4e340763f979168054d3f441ed8c28dbaeb1d21d1"
+    },
+    {
+      "path": "docs/evidence/trust-service-closure-20270102/execution-scope.template.json",
+      "sha256": "80938033505da3f34da04cb35c3ff70d9a914ad097827d1f1bd4df6064d8382e"
+    },
+    {
+      "path": "docs/evidence/trust-service-closure-20270102/gate-ledger.json",
+      "sha256": "b585b19b7169a045253e95afe0cb31280b76a4ca0ac54e67544fa3aa4a74a834"
+    },
+    {
+      "path": "docs/evidence/trust-service-closure-20270102/service-diagnosis.json",
+      "sha256": "88cba33c95e97fcfcb4b51ce7f52a46c742641ddbc3d2a969608fa7b3cc4cf98"
+    },
+    {
+      "path": "docs/evidence/trust-service-closure-20270102/test-results.json",
+      "sha256": "b27a1cf5d652241543634bf741df58d6f5e6b10b98bd4c4a7f98b00e759bca13"
+    },
+    {
+      "path": "docs/evidence/trust-service-closure-20270102/trust-anchor-request.json",
+      "sha256": "1cd1a67116e64afcce2b4fadf98a830389a1c7252a5f13d072869fa1a7c75f82"
+    }
+  ]
+}

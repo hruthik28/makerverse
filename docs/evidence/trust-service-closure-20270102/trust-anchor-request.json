@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "state": "BLOCKED_EXTERNAL_EVIDENCE",
+  "authorityRole": "Independent security owner",
+  "policySha256": null,
+  "authorityIdentity": null,
+  "approvedKeyScopes": null,
+  "provenanceReference": null,
+  "expiresAt": null,
+  "signature": null,
+  "required": [
+    "Independently verified public policy and key ownership",
+    "SHA-256 of exact policy bytes via trusted channel",
+    "Administrator-managed host pin at documented OS location",
+    "Scoped signer identity, gate and kind permissions",
+    "Separate signed execution windows for every target"
+  ],
+  "note": "Unsigned request only. No fingerprint or approval has been invented."
+}

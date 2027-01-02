@@ -1,0 +1,64 @@
+[
+  {
+    "command": [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "ops/readiness",
+      "-p",
+      "test_*.py"
+    ],
+    "startedAt": "2027-01-02T04:51:06.456778+00:00",
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "stdout": "",
+    "stderr": ".............................................................\n----------------------------------------------------------------------\nRan 61 tests in 10.695s\n\nOK\n"
+  },
+  {
+    "command": [
+      "python",
+      "-B",
+      "ops/acceptance/test_preflight_native.py",
+      "H:/Softwares/Programming/PostgreSQL/16/bin"
+    ],
+    "startedAt": "2027-01-02T04:44:46.650941+00:00",
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "stdout": "PASS: disposable native affinity, clock preflight, invalid identities, evidence, single-use and fencing\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python",
+      "-B",
+      "ops/readiness/build_current_report.py",
+      "--historical"
+    ],
+    "startedAt": "2027-01-02T04:51:17.479747+00:00",
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "stdout": "Sealed closure manifest and evaluator verified\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python",
+      "-B",
+      "ops/readiness/evaluate.py",
+      "--evidence",
+      "docs/evidence/operational-readiness-74dd2c0404e14530bd2d29fd4bc23dc9/local-evidence.json",
+      "--local-run",
+      "docs/evidence/operational-readiness-74dd2c0404e14530bd2d29fd4bc23dc9/regression-run.json",
+      "--output",
+      ".local/trust-service-evaluation-v2"
+    ],
+    "startedAt": "2027-01-02T04:51:21.801203+00:00",
+    "exitCode": 2,
+    "expectedExitCode": 2,
+    "stdout": "BLOCKED\n",
+    "stderr": ""
+  }
+]
