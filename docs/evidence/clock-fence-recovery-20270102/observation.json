@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2027-01-02T14:20:54.581089+00:00",
+  "implementationCommit": "80cd2132a5a4159ea1b15245d1ce03e28f00ed60",
+  "scope": "Read-only provider observations, anonymous browser checks, and local disposable regression. No independently authenticated authority receipt.",
+  "render": {
+    "serviceId": "srv-dcnrkh0ae00c73fk19hg",
+    "deploymentId": "dep-dcrra92vcj2c7388vck0",
+    "deployedCommit": "1c36ee312cca2b634372800cfba7688305a06235",
+    "providerStatus": "live",
+    "browserReadiness": [
+      "502",
+      "503 application loading",
+      "ready"
+    ],
+    "landing": "Your projects | MAKERVERSE, prototype data"
+  },
+  "supabase": {
+    "projectId": "hdvnatsdjsfchpffsyul",
+    "runtimeRole": "makerverse_acceptance_app",
+    "runtimeSessionSnapshot": "No visible sessions returned by pg_stat_activity joined to pg_stat_ssl",
+    "limitation": "Zero visible sessions cannot verify either TLS leg or session affinity."
+  },
+  "trust": {
+    "managedPin": "unavailable or unverified",
+    "authenticatedCustodianReceipts": 0
+  },
+  "actions": {
+    "hostedWrites": false,
+    "sslChange": false,
+    "clockInitialization": false,
+    "deployment": false,
+    "paperActivation": false
+  },
+  "local": {
+    "clockFenceFix": "Abort pooled connection after uncertain lock acquisition; surface unknown outcome if abort fails.",
+    "backendTests": 342,
+    "backendFailures": 0,
+    "backendErrors": 0,
+    "backendSkipped": 0,
+    "playwrightPassed": 42,
+    "focusedInventoryChecks": 14,
+    "focusedClockTests": 2
+  },
+  "gateDisposition": "21 PASS_LOCAL, 10 BLOCKED_EXTERNAL_EVIDENCE, 3 BLOCKED_OWNER_DECISION, 4 NOT_AUTHORIZED, 4 NOT_SATISFIED, 1 NOT_APPLICABLE. Release BLOCKED."
+}

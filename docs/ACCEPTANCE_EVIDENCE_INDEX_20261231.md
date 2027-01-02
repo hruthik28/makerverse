@@ -84,3 +84,7 @@ The disposable PostgreSQL backend suite passed 312/312, frontend unit tests 24/2
 ## TLS and recovery critical path - 2027-01-02
 
 [Observation and test results](evidence/tls-recovery-critical-20270102/observation.json), [gate evaluation](evidence/tls-recovery-critical-20270102/evaluation.json) and [SHA-256 manifest](evidence/tls-recovery-critical-20270102/manifest.json). The live PostgreSQL-facing leg reported plaintext; the historical application log reported a peer certificate with verify-full configured. No custodian authorization was authenticated, and no hosted change or recovery was executed.
+
+## Clock fence recovery follow-up - 2027-01-02
+
+[Source-bound regression](evidence/clock-fence-recovery-20270102/regression-run.json), [read-only observations](evidence/clock-fence-recovery-20270102/observation.json), [gate evaluation](evidence/clock-fence-recovery-20270102/evaluation/evaluation.json) and [SHA-256 manifest](evidence/clock-fence-recovery-20270102/manifest.json). Hosted TLS and authority gates remain blocked.

@@ -957,3 +957,7 @@ records the local provenance reconciliation and scoped authority sequence.
 The registry and pinned manifest agree on the retained bytes. Execution
 custody and the signed disposition remain outstanding. Paper stays disabled
 and production remains NO_GO.
+
+## Clock fence recovery follow-up - 2027-01-02
+
+The shared clock fence now discards a connection when lock acquisition is uncertain. The local disposable regression passed 342 backend tests and 42 browser journeys. The [source-bound evidence](evidence/clock-fence-recovery-20270102/manifest.json) records the 43-gate evaluation. Hosted readiness recovered after loading responses, but the runtime TLS snapshot had no visible sessions. No hosted change or Paper activation occurred. Production remains NO_GO.
