@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "files": [
+    {
+      "path": "docs/evidence/final-local-gaps-20270102/evaluation/evaluation.json",
+      "sha256": "2704661e94f446655d595ca70ac470e890d9cace54e336909b7ea21f6b40ce07"
+    },
+    {
+      "path": "docs/evidence/final-local-gaps-20270102/evaluation/evaluation.md",
+      "sha256": "51453fb6d1f25cf8c9dc7555643b1a0189175c8f4a87d2afbaed48c42f8a1183"
+    },
+    {
+      "path": "docs/evidence/final-local-gaps-20270102/focused-checks.json",
+      "sha256": "012f276412b6d54d5de6fa2f8544854f9008dfde23f0a0829690a92a78ccde56"
+    },
+    {
+      "path": "docs/evidence/final-local-gaps-20270102/focused-checks.log",
+      "sha256": "38c4050108fca16900d275f355d01878292d7813e14ea015720ea1f05469313f"
+    },
+    {
+      "path": "docs/evidence/final-local-gaps-20270102/gate-comparison.json",
+      "sha256": "038c398fe17c85cbc0520bb99f2e5738edab4da2f9ad6fa427057fd6d87da867"
+    },
+    {
+      "path": "docs/evidence/final-local-gaps-20270102/local-evidence.json",
+      "sha256": "c8930fe28344f6f87f191982b26b9e3b67e61e6604ea6e17f8a6c977c316af62"
+    },
+    {
+      "path": "docs/evidence/final-local-gaps-20270102/observation.json",
+      "sha256": "d3dc17974161b63bc295e708e094c890dac49d4e001b48883bbb826100a309d7"
+    },
+    {
+      "path": "docs/evidence/final-local-gaps-20270102/regression-run.json",
+      "sha256": "34f690455fe24ee3f4df9af3d4cb00dc9b449015c34b25478d868fcb246a276d"
+    },
+    {
+      "path": "docs/evidence/final-local-gaps-20270102/regression.log",
+      "sha256": "7bb53a27808c17aa69ac3dcae7139e59f4f5a5fede04b70033435c71fbaf7512"
+    },
+    {
+      "path": "docs/evidence/final-local-gaps-20270102/remaining-gates.json",
+      "sha256": "22b486aa2656a9e538e991ef0f89ac6e524f477e6752792dd335d33f7e130742"
+    }
+  ]
+}

@@ -1,0 +1,461 @@
+{
+  "sourceIdentity": "source-set-sha256:2a8105df282cd7c9aa0b23136c4c44e3703681df3e65497a66dfe19e473d5d8a",
+  "gates": [
+    {
+      "id": "clock-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "required": "Provide approved clock lineage, fencing and restart evidence.",
+      "classification": "external target evidence",
+      "dependencies": []
+    },
+    {
+      "id": "cursor-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "required": "Provide target cursor key custody, rotation, revocation and clock evidence.",
+      "classification": "external target evidence",
+      "dependencies": []
+    },
+    {
+      "id": "deployment-configuration",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "required": "Provide authorized target configuration, secret-reference, dependency health and proxy evidence.",
+      "classification": "external target evidence",
+      "dependencies": [
+        {
+          "id": "schema-and-recovery",
+          "status": "PASS_LOCAL"
+        }
+      ]
+    },
+    {
+      "id": "migration-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "required": "Provide isolated target migration ordering, compatibility, backup and application verification.",
+      "classification": "external target evidence",
+      "dependencies": [
+        {
+          "id": "schema-and-recovery",
+          "status": "PASS_LOCAL"
+        }
+      ]
+    },
+    {
+      "id": "od07-owner",
+      "status": "BLOCKED_OWNER_DECISION",
+      "required": "Record owner approval of OD-07 numerical limits after target evaluation.",
+      "classification": "authenticated owner decision and target capacity",
+      "dependencies": [
+        {
+          "id": "resource-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        }
+      ]
+    },
+    {
+      "id": "paper-activation",
+      "status": "NOT_AUTHORIZED",
+      "required": "Obtain separate explicit Paper runtime activation authorization.",
+      "classification": "separate deployment authorization",
+      "dependencies": [
+        {
+          "id": "paper-owner",
+          "status": "BLOCKED_OWNER_DECISION"
+        },
+        {
+          "id": "cursor-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "security-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "proxy-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "clock-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "recovery-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "deployment-configuration",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "migration-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "rollback-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "resource-policy-comparison",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        }
+      ]
+    },
+    {
+      "id": "paper-history",
+      "status": "NOT_SATISFIED",
+      "required": "Verify original Paper execution custody or a formally approved provenance exception.",
+      "classification": "external provenance or owner exception",
+      "dependencies": []
+    },
+    {
+      "id": "paper-owner",
+      "status": "BLOCKED_OWNER_DECISION",
+      "required": "Record explicit OD-PAPER-05 readiness disposition.",
+      "classification": "authenticated product-owner decision after dependencies",
+      "dependencies": [
+        {
+          "id": "paper-four-families-dimensions-and-topology",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-cuts-folds-labels-and-instructions",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-sheet-fit-and-estimates",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-pdf-and-svg-zip",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-save-and-canonical-identity",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-persistence-and-security",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-history",
+          "status": "NOT_SATISFIED"
+        },
+        {
+          "id": "cursor-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "security-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "proxy-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "clock-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "recovery-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "resource-policy-comparison",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        }
+      ]
+    },
+    {
+      "id": "paper-runtime",
+      "status": "NOT_SATISFIED",
+      "required": "Implement and verify separately authorized Paper runtime.",
+      "classification": "authorization then implementation",
+      "dependencies": [
+        {
+          "id": "paper-activation",
+          "status": "NOT_AUTHORIZED"
+        }
+      ]
+    },
+    {
+      "id": "proxy-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "required": "Provide deployed proxy peers, header overwrite, direct access and request-path evidence.",
+      "classification": "external target evidence",
+      "dependencies": []
+    },
+    {
+      "id": "recovery-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "required": "Provide authorized isolated restore, RPO/RTO, monitoring and cleanup evidence.",
+      "classification": "external target evidence",
+      "dependencies": []
+    },
+    {
+      "id": "release",
+      "status": "NOT_AUTHORIZED",
+      "required": "Obtain separate explicit release authorization after all applicable gates pass.",
+      "classification": "separate release authorization",
+      "dependencies": [
+        {
+          "id": "paper-four-families-dimensions-and-topology",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-cuts-folds-labels-and-instructions",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-sheet-fit-and-estimates",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-pdf-and-svg-zip",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-save-and-canonical-identity",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "paper-persistence-and-security",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "book-sizes-page-counts-and-signatures",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "book-binding-cover-and-fit",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "book-saved-revision-and-exports",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "brick-catalogue-placements-and-connection-rules",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "brick-inventory-instructions-and-preview",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "brick-saved-identity-history-and-exports",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "registration-verification-and-reset",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "password-csrf-and-authorization",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "cursor-and-key-lifecycle",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "proxy-trust-and-secret-redaction",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "project-revisions-and-recovery",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "schema-and-recovery",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "responsive-and-accessible-workflows",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "limits-and-load",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "evidence-and-release",
+          "status": "PASS_LOCAL"
+        },
+        {
+          "id": "visual-owner",
+          "status": "BLOCKED_OWNER_DECISION"
+        },
+        {
+          "id": "od07-owner",
+          "status": "BLOCKED_OWNER_DECISION"
+        },
+        {
+          "id": "cursor-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "proxy-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "security-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "clock-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "recovery-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "paper-activation",
+          "status": "NOT_AUTHORIZED"
+        },
+        {
+          "id": "shared-assistance",
+          "status": "NOT_AUTHORIZED"
+        },
+        {
+          "id": "shared-workflow",
+          "status": "NOT_AUTHORIZED"
+        },
+        {
+          "id": "paper-history",
+          "status": "NOT_SATISFIED"
+        },
+        {
+          "id": "legacy-data",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "id": "paper-runtime",
+          "status": "NOT_SATISFIED"
+        },
+        {
+          "id": "shared-assistance-implementation",
+          "status": "NOT_SATISFIED"
+        },
+        {
+          "id": "shared-workflow-implementation",
+          "status": "NOT_SATISFIED"
+        },
+        {
+          "id": "deployment-configuration",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "migration-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "rollback-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "resource-policy-comparison",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        }
+      ]
+    },
+    {
+      "id": "resource-policy-comparison",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "required": "Provide authenticated target measurements and approved limits, then verify all measurements against those limits.",
+      "classification": "external target evidence",
+      "dependencies": [
+        {
+          "id": "resource-target",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        {
+          "id": "od07-owner",
+          "status": "BLOCKED_OWNER_DECISION"
+        }
+      ]
+    },
+    {
+      "id": "resource-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "required": "Provide representative target workload, memory and concurrency measurements.",
+      "classification": "external target evidence",
+      "dependencies": [
+        {
+          "id": "limits-and-load",
+          "status": "PASS_LOCAL"
+        }
+      ]
+    },
+    {
+      "id": "rollback-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "required": "Provide authorized isolated restore or rollback exercise, irreversible-operation review and recovery objectives.",
+      "classification": "external target evidence",
+      "dependencies": [
+        {
+          "id": "schema-and-recovery",
+          "status": "PASS_LOCAL"
+        }
+      ]
+    },
+    {
+      "id": "security-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "required": "Provide target key custody, security behavior and internal findings disposition.",
+      "classification": "external target evidence",
+      "dependencies": []
+    },
+    {
+      "id": "shared-assistance",
+      "status": "NOT_AUTHORIZED",
+      "required": "Obtain scoped owner authorization for shared assistance and verify implementation.",
+      "classification": "scoped owner authorization",
+      "dependencies": []
+    },
+    {
+      "id": "shared-assistance-implementation",
+      "status": "NOT_SATISFIED",
+      "required": "Implement and verify authorized shared assistance.",
+      "classification": "authorization then implementation",
+      "dependencies": [
+        {
+          "id": "shared-assistance",
+          "status": "NOT_AUTHORIZED"
+        }
+      ]
+    },
+    {
+      "id": "shared-workflow",
+      "status": "NOT_AUTHORIZED",
+      "required": "Obtain scoped owner authorization for shared recovery and deletion and verify implementation.",
+      "classification": "scoped owner authorization",
+      "dependencies": []
+    },
+    {
+      "id": "shared-workflow-implementation",
+      "status": "NOT_SATISFIED",
+      "required": "Implement and verify authorized shared recovery and deletion.",
+      "classification": "authorization then implementation",
+      "dependencies": [
+        {
+          "id": "shared-workflow",
+          "status": "NOT_AUTHORIZED"
+        }
+      ]
+    },
+    {
+      "id": "visual-owner",
+      "status": "BLOCKED_OWNER_DECISION",
+      "required": "Record explicit owner visual disposition against reviewed build.",
+      "classification": "authenticated product-owner decision",
+      "dependencies": [
+        {
+          "id": "responsive-and-accessible-workflows",
+          "status": "PASS_LOCAL"
+        }
+      ]
+    }
+  ]
+}

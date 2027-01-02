@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "implementationCommit": "ce8d216655817604a2a7403737fb094ea6927043",
+  "scope": "Local disposable verification and read-only public readiness observation.",
+  "local": {
+    "backendTests": 349,
+    "backendFailures": 0,
+    "backendErrors": 0,
+    "backendSkipped": 0,
+    "playwrightPassed": 42,
+    "focusedChecks": 14,
+    "acceptanceUnitTests": 8,
+    "mailObserverTests": 3,
+    "sharedBrowserFocusedTests": 5,
+    "mailjetDelivery": "No live send. Observer checks provider acceptance and redemption separately from operator-reported receipt.",
+    "paper": "Disposable workspace covers server-authoritative placement, export gating and lost-response replay; protected runtime stays disabled.",
+    "additionalPaperIdentityUnitTests": 2,
+    "testOrder": "Full regression preceded the two additional focused unit tests; application source was unchanged."
+  },
+  "hostedReadOnly": {
+    "serviceId": "srv-dcnrkh0ae00c73fk19hg",
+    "deploymentId": "dep-dcrra92vcj2c7388vck0",
+    "deployedCommit": "1c36ee312cca2b634372800cfba7688305a06235",
+    "url": "https://makerverse-acceptance-tls.onrender.com/api/v1/health/ready",
+    "observedAtUtc": "2027-01-02T15:53:12Z",
+    "result": "Browser initially received Render loading 503, then read-only GET returned 200 ready. No authenticated writes or target TLS proof."
+  },
+  "gateChanges": 0,
+  "hostedActions": {
+    "writes": false,
+    "emailSending": false,
+    "sslChange": false,
+    "clockInitialization": false,
+    "deployment": false,
+    "paperActivation": false
+  },
+  "production": "NO_GO"
+}

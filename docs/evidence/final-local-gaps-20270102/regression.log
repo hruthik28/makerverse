@@ -1,0 +1,125 @@
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.697 s -- in com.makerverse.brick.BrickDesignAnalyzerTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.041 s -- in com.makerverse.brick.BrickWorkbenchCatalogueTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.526 s -- in com.makerverse.platform.exports.ExportWorkerPoolTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.019 s -- in com.makerverse.platform.brick.BrickCalculationProjectionTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 22.57 s -- in com.makerverse.platform.brick.BrickExportAllocationEvidenceTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.947 s -- in com.makerverse.platform.brick.BrickSavedRevisionExportFeatureFlagTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.298 s -- in com.makerverse.platform.brick.HostedBrickRouteProfileTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.058 s -- in com.makerverse.platform.brick.BrickCalculationFeatureFlagTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 17.19 s -- in com.makerverse.platform.brick.BrickCalculationPostgresHttpIntegrationTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 18.61 s -- in com.makerverse.platform.brick.BrickRevisionExportServiceTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.060 s -- in com.makerverse.platform.brick.BrickRevisionHistoryFeatureFlagTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.764 s -- in com.makerverse.platform.brick.RequestPayloadCandidateTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in com.makerverse.platform.projects.RequestFieldPathTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.466 s -- in com.makerverse.platform.projects.PaperCanvasV2RequestBoundsTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.034 s -- in com.makerverse.platform.projects.PaperRawInputFingerprintTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.990 s -- in com.makerverse.platform.projects.PaperProjectHttpPostgresIntegrationTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.031 s -- in com.makerverse.platform.projects.PaperCanonicalizerTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.191 s -- in com.makerverse.platform.projects.PaperSaveContractTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.130 s -- in com.makerverse.platform.projects.ProjectMetadataRenameFeatureFlagTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.039 s -- in com.makerverse.platform.projects.PaperProjectControllerFeatureFlagTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.31 s -- in com.makerverse.platform.projects.CursorProjectListingPostgresIntegrationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.089 s -- in com.makerverse.platform.projects.PaperCanvasV2RevisionExportTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.103 s -- in com.makerverse.platform.projects.ProjectReceiptRetentionJobTest
+[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 24.19 s -- in com.makerverse.platform.projects.PaperProjectPersistencePostgresIntegrationTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.319 s -- in com.makerverse.platform.book.BookCalculationPostgresHttpIntegrationTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.685 s -- in com.makerverse.platform.book.BookSavedWorkflowPostgresHttpIntegrationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.025 s -- in com.makerverse.platform.book.BookCalculationFeatureFlagTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.034 s -- in com.makerverse.platform.architecture.ModuleBoundaryTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.274 s -- in com.makerverse.platform.health.HealthControllerTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.188 s -- in com.makerverse.platform.api.RequestValidationApiTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.242 s -- in com.makerverse.platform.api.ApiExceptionHandlerTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.026 s -- in com.makerverse.platform.api.HealthApiTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.266 s -- in com.makerverse.platform.persistence.PostgresMigrationUpgradeIntegrationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.053 s -- in com.makerverse.platform.persistence.CoreSchemaPostgresIntegrationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.378 s -- in com.makerverse.platform.persistence.DatabaseClockFenceFailureTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.453 s -- in com.makerverse.platform.persistence.DatabaseClockWatermarkPostgresIntegrationTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.040 s -- in com.makerverse.platform.security.ClientAddressResolverTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in com.makerverse.platform.security.RevocationCheckedCursorKeysTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in com.makerverse.platform.security.ProductionConfigurationValidatorTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.239 s -- in com.makerverse.platform.security.NonWebMigrationContextTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in com.makerverse.platform.security.ConfiguredCursorKeyProviderTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.590 s -- in com.makerverse.platform.security.SecurityBoundaryTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.019 s -- in com.makerverse.platform.security.CursorTokenCipherTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.293 s -- in com.makerverse.platform.security.IdentityRetentionPostgresIntegrationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.153 s -- in com.makerverse.platform.security.EncryptionKeyRotationPostgresIntegrationTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.011 s -- in com.makerverse.platform.security.AuthSessionPostgresHttpIntegrationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.makerverse.platform.security.OpaqueTokenSupportTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.574 s -- in com.makerverse.platform.security.CursorTokenConfigurationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.460 s -- in com.makerverse.platform.security.CursorNoncePostgresIntegrationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.955 s -- in com.makerverse.platform.security.EmailOutboxMailpitPostgresIntegrationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in com.makerverse.platform.security.SameOriginPolicyTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.373 s -- in com.makerverse.platform.security.AcceptanceStudioWriteGuardTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.676 s -- in com.makerverse.platform.security.AcceptanceConnectionEvidenceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.690 s -- in com.makerverse.platform.security.CsrfHttpFlowTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.313 s -- in com.makerverse.platform.security.HttpsCursorKeyStatusAuthorityTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.049 s -- in com.makerverse.platform.security.CursorClaimsCodecTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.077 s -- in com.makerverse.book.BookPrintExporterTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.413 s -- in com.makerverse.book.BookImpositionPlannerTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.051 s -- in com.makerverse.book.BookSheetFitAssessorTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.150 s -- in com.makerverse.book.BookExportWorkloadTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in com.makerverse.book.BookConfigurationTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in com.makerverse.book.BookBindingReferenceTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in com.makerverse.identity.PasswordPolicyTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in com.makerverse.identity.MailjetSenderEvidenceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in com.makerverse.identity.DeliverySecretCipherTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.049 s -- in com.makerverse.identity.PersistentRateLimiterTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.182 s -- in com.makerverse.identity.Argon2PasswordHasherTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in com.makerverse.identity.CsrfTokenCipherTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.464 s -- in com.makerverse.identity.MailjetControlledPostgresIntegrationTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.021 s -- in com.makerverse.identity.MailjetEmailDeliveryTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in com.makerverse.paper.PaperSolidGeneratorTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.102 s -- in com.makerverse.paper.PaperNetGeneratorTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.021 s -- in com.makerverse.paper.PaperAssemblyInstructionsTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.224 s -- in com.makerverse.paper.PaperSvgZipExportTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.125 s -- in com.makerverse.paper.PaperPdfExportTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in com.makerverse.paper.PaperNetMarkingsTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in com.makerverse.paper.PaperNetMeasurementsTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.054 s -- in com.makerverse.paper.PaperSheetLayoutTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.204 s -- in com.makerverse.paper.PaperLocalWorkloadTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.092 s -- in com.makerverse.paper.PaperDesignDerivationTest
+[INFO] Tests run: 349, Failures: 0, Errors: 0, Skipped: 0
+  ok  1 tests\accessibility-preferences.spec.ts:3:1 › reduced motion disables smooth scrolling and keeps keyboard focus visible (942ms)
+  ok  2 tests\accessibility-preferences.spec.ts:21:1 › narrow viewport retains keyboard access to confirmation and restores focus (815ms)
+  ok  3 tests\accessibility.spec.ts:24:1 › prototype routes have no axe WCAG 2.2 A/AA or WCAG 2.1 AA violations (23.5s)
+  ok  4 tests\accessibility.spec.ts:66:1 › dashboard confirmation supports keyboard dismissal and restores focus (500ms)
+  ok  5 tests\accessibility.spec.ts:79:1 › dashboard reflows at a narrow CSS viewport (423ms)
+  ok  6 tests\auth-flow.spec.ts:33:1 › real PostgreSQL account journey: registration, verification, login, logout, reset and session revocation (15.8s)
+  ok  7 tests\auth-flow.spec.ts:149:1 › authentication screens support visible keyboard focus and pass axe checks at phone width (2.4s)
+  ok  8 tests\auth-link-routing.spec.ts:3:1 › verification link remains available after initialization and is removed from the address bar (468ms)
+  ok  9 tests\auth-link-routing.spec.ts:10:1 › reset link remains available after initialization and is removed from the address bar (444ms)
+  ok 10 tests\auth-link-routing.spec.ts:17:1 › guest browsing is available from sign in without creating an account (1.2s)
+  ok 11 tests\auth-link-routing.spec.ts:32:1 › an application account is reused across studio navigation (822ms)
+  ok 12 tests\auth-pacing.spec.ts:4:1 › shared auth pacing separates concurrent contexts without mixing scopes (2ms)
+  ok 13 tests\book-calculation.spec.ts:69:1 › authenticated Book calculation displays both bindings, validation, fit and all supported tuples (15.6s)
+  ok 14 tests\book-calculation.spec.ts:176:1 › Book demonstrations save, reopen, recalculate and export both bindings (10.8s)
+  ok 15 tests\book-paper-visual.spec.ts:3:1 › Paper previews expose validated nets, folds and local downloads (1.5s)
+  ok 16 tests\book-paper-visual.spec.ts:23:1 › Book shows calculated sheets and binding-specific guides, and adds pages (2.6s)
+  ok 17 tests\brick-calculation.spec.ts:37:1 › Brick restores a saved configuration as a new revision (4.1s)
+  ok 18 tests\brick-calculation.spec.ts:104:1 › authenticated Brick calculation derives, explicitly saves and reopens an owner-scoped revision (22.8s)
+  ok 19 tests\brick-calculation.spec.ts:618:1 › owner-scoped project rename is live-mode gated, validates input, handles stale versions and reads back persisted metadata (5.7s)
+  ok 20 tests\brick-visual-picker.spec.ts:3:1 › select a visual part and edit it directly in the workspace (943ms)
+  ok 21 tests\paper-disposable-api.spec.ts:29:1 › disposable Paper HTTP integration creates and saves through an authenticated browser session (3.1s)
+  ok 22 tests\paper-disposable-api.spec.ts:89:1 › disposable Paper workspace validates, saves, reopens, exports and isolates revisions (15.0s)
+  ok 23 tests\prototype.spec.ts:3:1 › the application declares a servable SVG favicon (521ms)
+  ok 24 tests\prototype.spec.ts:12:1 › the live project view exposes account navigation (472ms)
+  ok 25 tests\prototype.spec.ts:26:1 › the frontend proxy reaches the real backend and handles a service failure without a false success (851ms)
+  ok 26 tests\prototype.spec.ts:58:1 › dashboard filters sample projects and creates a local project in a chosen studio (1.9s)
+  ok 27 tests\prototype.spec.ts:91:1 › studio workspace navigation keeps sample content explicitly nonfunctional (1.3s)
+  ok 28 tests\prototype.spec.ts:121:1 › tablet and small-screen workspace retain a readable canvas and reachable inspector (1.9s)
+  ok 29 tests\prototype.spec.ts:190:1 › keyboard focus is visible and key text/control colors meet 4.5:1 contrast (1.5s)
+  ok 30 tests\prototype.spec.ts:250:1 › keyboard-only project creation reaches, selects, and submits the studio form (945ms)
+  ok 31 tests\prototype.spec.ts:288:1 › keyboard-only delete confirmation supports Escape and restores trigger focus (684ms)
+  ok 32 tests\prototype.spec.ts:318:1 › primary prototype routes produce no browser console or page errors (933ms)
+  ok 33 tests\qa-accessibility-closure.spec.ts:71:1 › live studios expose accessible controls and support tablet touch and responsive reflow (10.4s)
+  ok 34 tests\qa-accessibility-closure.spec.ts:173:1 › prototype dialog supports keyboard dismissal and restores visible focus (807ms)
+  ok 35 tests\qa-accessibility-closure.spec.ts:193:1 › revoked session blocks a real export and allows recovery after sign-in (8.2s)
+  ok 36 tests\qa-accessibility-closure.spec.ts:229:1 › concurrent project edits reject a stale save and reload the real revision (6.2s)
+  ok 37 tests\qa-accessibility-closure.spec.ts:263:1 › native Chromium tab zoom preserves studio access at 200 and 400 percent (7.7s)
+  ok 38 tests\studio-templates.spec.ts:3:1 › Paper template suggestions require confirmation and reject unsupported names (605ms)
+  ok 39 tests\visual-matrix.spec.ts:20:1 › Brick sample disclosures and canvas controls remain separate at responsive widths (546ms)
+  ok 40 tests\visual-matrix.spec.ts:41:3 › visual route matrix at 1440px (2.1s)
+  ok 41 tests\visual-matrix.spec.ts:41:3 › visual route matrix at 900px (1.8s)
+  ok 42 tests\visual-matrix.spec.ts:41:3 › visual route matrix at 390px (2.0s)
+  42 passed (3.1m)
+ Volume makerverse-e2e-58898f47fb214cb1a6c39ed4a58af108_makerverse-db Removed

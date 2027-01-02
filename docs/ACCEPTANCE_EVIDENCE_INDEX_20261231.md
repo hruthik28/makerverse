@@ -101,3 +101,9 @@ the previous published evaluation. Owner and target evidence remain pending.
 [Source-bound local evidence](evidence/remaining-gates-20270102/manifest.json)
 and [gate comparison](evidence/remaining-gates-20270102/gate-comparison.json)
 record the latest integrated regression. No target or owner approvals were inferred.
+
+## Final local gap closure - 2027-01-02
+
+[Manifest](evidence/final-local-gaps-20270102/manifest.json) and
+[remaining gate predicates](evidence/final-local-gaps-20270102/remaining-gates.json)
+record the current source-bound results. External approvals remain outstanding.
