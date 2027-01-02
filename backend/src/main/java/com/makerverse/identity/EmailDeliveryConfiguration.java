@@ -24,7 +24,10 @@ class EmailDeliveryConfiguration {
             JavaMailSender sender = smtpSender.getObject();
             return (outboxId, message) -> sender.send(message);
         }
-        if (environment.matchesProfiles("production & acceptance")) {
+        if ("resend".equals(transport) || "brevo".equals(transport) || "mailjet".equals(transport)) {
+            if (!environment.matchesProfiles("production & acceptance")) {
+                throw new IllegalStateException("Email API transport requires both production and acceptance profiles");
+            }
             if ("resend".equals(transport)) return new ResendEmailDelivery(resendKey);
             if ("brevo".equals(transport)) return new BrevoEmailDelivery(brevoKey);
             if ("mailjet".equals(transport)) return new MailjetEmailDelivery(mailjetKey, mailjetSecret);
