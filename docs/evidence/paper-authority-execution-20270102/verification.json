@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "baseline": "c4cfdddaef6e8800bc26ca969adf3a20cde79833",
+  "checks": [
+    {
+      "command": "git ls-remote origin refs/heads/codex/acceptance-render-tls",
+      "result": "MATCH_BASELINE"
+    },
+    {
+      "command": "python -B ops/readiness/verify_authority_packets.py --directory docs/evidence/paper-authority-packets-20270102",
+      "result": "PASS_LOCAL",
+      "requests": 40,
+      "files": 22
+    },
+    {
+      "command": "python -B ops/readiness/authority_contracts.py",
+      "result": "PASS_LOCAL",
+      "gates": 43,
+      "reachable": 43,
+      "contracts": 25
+    },
+    {
+      "command": "python -B ops/readiness/evaluate.py --output <new-directory>",
+      "result": "BLOCKED",
+      "exitCode": 2
+    },
+    {
+      "command": "python -B ops/ci/audit_paper_git_objects.py",
+      "result": "PASS_LOCAL",
+      "matchingBlobs": 1,
+      "custodyEstablished": false
+    },
+    {
+      "check": "Managed public pin access-control check",
+      "result": "UNAVAILABLE_OR_UNVERIFIED"
+    },
+    {
+      "check": "Tracked evidence JSON signature-shape scan",
+      "result": "NO_NONEMPTY_SIGNATURE_CANDIDATES",
+      "examined": 873,
+      "unsignedShapes": 22,
+      "limitation": "Shape search excludes schema, fixture, test, template and example paths; it does not authenticate external records."
+    },
+    {
+      "check": "Queue identity, uniqueness and reference consistency",
+      "result": "PASS_LOCAL",
+      "requests": 40,
+      "authorityPackets": 16,
+      "bootstrapPackets": 1,
+      "contextReferences": 29,
+      "paperCriteria": 13
+    }
+  ],
+  "authenticatedReceipts": 0,
+  "targetOperations": 0,
+  "newlyPassedTargetOrOwnerGates": 0,
+  "paperActivation": "BLOCKED",
+  "production": "NO_GO"
+}

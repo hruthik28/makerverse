@@ -1,0 +1,2680 @@
+{
+  "schemaVersion": 1,
+  "baselineEvidenceCommit": "c4cfdddaef6e8800bc26ca969adf3a20cde79833",
+  "sourceIdentity": "source-set-sha256:093df4e07f42a7ef334b0ddf5711a658ff27710100605f7c3a4a410cf061d32f",
+  "registrySha256": "12c2ad40c15d7fb542551ed9007c682aa622272f7ec6f119d195456ee788dad5",
+  "status": "PREPARED_UNSIGNED",
+  "managedTrust": "UNAVAILABLE_OR_UNVERIFIED",
+  "authenticatedReceipts": 0,
+  "authorityRoleCount": 17,
+  "requestCount": 40,
+  "uniqueContextReferenceCount": 29,
+  "contextReferences": {
+    "docs/closure/OD07_OWNER_APPROVAL_20261229.md@383c2027cc241bf593b51495a5c4b2fdbcd97289e9860c48bc762e4770454902": {
+      "path": "docs/closure/OD07_OWNER_APPROVAL_20261229.md",
+      "sha256": "383c2027cc241bf593b51495a5c4b2fdbcd97289e9860c48bc762e4770454902",
+      "basis": "baseline-git-blob",
+      "use": "context only; not target evidence or approval"
+    },
+    "docs/closure/PAPER_AUTHORITY_OPERATIONS_20270102.md@222d4724ad251867529a87ea22efa5730be906543e5dfe68ccb11240486bca94": {
+      "path": "docs/closure/PAPER_AUTHORITY_OPERATIONS_20270102.md",
+      "sha256": "222d4724ad251867529a87ea22efa5730be906543e5dfe68ccb11240486bca94",
+      "basis": "published-runbook-lf",
+      "use": "context only; not target evidence or approval"
+    },
+    "docs/closure/PAPER_TRUST_ADMIN_EXECUTION_CHECKLIST_20270102.md@cbe9e61cfb26dd1f6247215dbfba93c30c14c4b4d8a0ad568fbf4c2d3b6ead64": {
+      "path": "docs/closure/PAPER_TRUST_ADMIN_EXECUTION_CHECKLIST_20270102.md",
+      "sha256": "cbe9e61cfb26dd1f6247215dbfba93c30c14c4b4d8a0ad568fbf4c2d3b6ead64",
+      "basis": "baseline-git-blob",
+      "use": "context only; not target evidence or approval"
+    },
+    "docs/closure/SECURITY_ADMIN_TRUST_BOOTSTRAP_20270102.md@8c36ce21cbcdee7701afc3c718f7c49fc0bc7ab1dd6c7c4ed3ba38012fbfbecf": {
+      "path": "docs/closure/SECURITY_ADMIN_TRUST_BOOTSTRAP_20270102.md",
+      "sha256": "8c36ce21cbcdee7701afc3c718f7c49fc0bc7ab1dd6c7c4ed3ba38012fbfbecf",
+      "basis": "baseline-git-blob",
+      "use": "context only; not target evidence or approval"
+    },
+    "docs/evidence/paper-final-20261218/manifest.json@8ae7e1c5a8030629289f465a83e1534fdc190b97deec17f5647bca7873f8208c": {
+      "path": "docs/evidence/paper-final-20261218/manifest.json",
+      "sha256": "8ae7e1c5a8030629289f465a83e1534fdc190b97deec17f5647bca7873f8208c",
+      "basis": "baseline-git-blob",
+      "use": "context only; not target evidence or approval"
+    },
+    "docs/evidence/paper-final-20270102/regression-run.json@e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5": {
+      "path": "docs/evidence/paper-final-20270102/regression-run.json",
+      "sha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5",
+      "basis": "baseline-git-blob",
+      "use": "context only; not target evidence or approval"
+    },
+    "docs/evidence/paper-final-20270102/regression.log@62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9": {
+      "path": "docs/evidence/paper-final-20270102/regression.log",
+      "sha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9",
+      "basis": "baseline-git-blob",
+      "use": "context only; not target evidence or approval"
+    },
+    "docs/evidence/paper-parallel-closure-20270102/gate-ledger.json@203d626a7ef9947440dd34152501c9f8df50d7dc2b331bec44fbb46be899b92e": {
+      "path": "docs/evidence/paper-parallel-closure-20270102/gate-ledger.json",
+      "sha256": "203d626a7ef9947440dd34152501c9f8df50d7dc2b331bec44fbb46be899b92e",
+      "basis": "baseline-git-blob",
+      "use": "context only; not target evidence or approval"
+    },
+    "docs/evidence/paper-parallel-closure-20270102/historical-custody-audit.json@0888a9f4587f25b55bf9a8ffcaab89d4ad1ee550d6647b6e08ccb105d2585c6e": {
+      "path": "docs/evidence/paper-parallel-closure-20270102/historical-custody-audit.json",
+      "sha256": "0888a9f4587f25b55bf9a8ffcaab89d4ad1ee550d6647b6e08ccb105d2585c6e",
+      "basis": "baseline-git-blob",
+      "use": "context only; not target evidence or approval"
+    },
+    "docs/evidence/paper-parallel-closure-20270102/sha256-manifest.json@3a69aa0ab54e100758188e52b7c230d6cca9b602099db2af9385f4c2386bfcad": {
+      "path": "docs/evidence/paper-parallel-closure-20270102/sha256-manifest.json",
+      "sha256": "3a69aa0ab54e100758188e52b7c230d6cca9b602099db2af9385f4c2386bfcad",
+      "basis": "baseline-git-blob",
+      "use": "context only; not target evidence or approval"
+    },
+    "docs/evidence/paper-parallel-closure-20270102/verification.json@e495acfb998bb1a4dc34c911b1796ff5b67a5b621af901b8651fac8999ee1fc0": {
+      "path": "docs/evidence/paper-parallel-closure-20270102/verification.json",
+      "sha256": "e495acfb998bb1a4dc34c911b1796ff5b67a5b621af901b8651fac8999ee1fc0",
+      "basis": "baseline-git-blob",
+      "use": "context only; not target evidence or approval"
+    },
+    "docs/evidence/paper-provenance-20270101/PaperProjectPersistencePostgresIntegrationTest.java.snapshot@3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65": {
+      "path": "docs/evidence/paper-provenance-20270101/PaperProjectPersistencePostgresIntegrationTest.java.snapshot",
+      "sha256": "3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+      "basis": "baseline-git-blob",
+      "use": "context only; not target evidence or approval"
+    },
+    "ops/readiness/attestation.schema.json@37d574ea873e3b65210e539b2cb4a341398b5198ea5d825371b715251fde34b6": {
+      "path": "ops/readiness/attestation.schema.json",
+      "sha256": "37d574ea873e3b65210e539b2cb4a341398b5198ea5d825371b715251fde34b6",
+      "basis": "baseline-git-blob",
+      "use": "context only; not target evidence or approval"
+    },
+    "ops/readiness/authority-contracts.json@bf34e6215195dac6e742d7af95ab40f386ec0cc685726e7f33d1039693eef34d": {
+      "path": "ops/readiness/authority-contracts.json",
+      "sha256": "bf34e6215195dac6e742d7af95ab40f386ec0cc685726e7f33d1039693eef34d",
+      "basis": "baseline-git-blob",
+      "use": "context only; not target evidence or approval"
+    },
+    "ops/readiness/intake-scope.schema.json@b8acb13a95e3be796d6ba048a78a55b5570dcdb0c647397c8e5553b60d4cae7c": {
+      "path": "ops/readiness/intake-scope.schema.json",
+      "sha256": "b8acb13a95e3be796d6ba048a78a55b5570dcdb0c647397c8e5553b60d4cae7c",
+      "basis": "baseline-git-blob",
+      "use": "context only; not target evidence or approval"
+    },
+    "ops/readiness/intake-time-proof.schema.json@138d5eee56b88fa3c7bbf6ef007624be955d314ccf83fcdf6ddc921d412f829d": {
+      "path": "ops/readiness/intake-time-proof.schema.json",
+      "sha256": "138d5eee56b88fa3c7bbf6ef007624be955d314ccf83fcdf6ddc921d412f829d",
+      "basis": "baseline-git-blob",
+      "use": "context only; not target evidence or approval"
+    },
+    "ops/readiness/requirements.json@b6fd4833ed09ba1db910817a5dd0bea71f3739fc2e6ca34615d2b3779a2c3aca": {
+      "path": "ops/readiness/requirements.json",
+      "sha256": "b6fd4833ed09ba1db910817a5dd0bea71f3739fc2e6ca34615d2b3779a2c3aca",
+      "basis": "baseline-git-blob",
+      "use": "context only; not target evidence or approval"
+    },
+    "ops/readiness/supplemental-authorities.json@e6e559546e29bebad48645ed582a3ec4507f0c9506be8624418a4e1de8fff6d6": {
+      "path": "ops/readiness/supplemental-authorities.json",
+      "sha256": "e6e559546e29bebad48645ed582a3ec4507f0c9506be8624418a4e1de8fff6d6",
+      "basis": "baseline-git-blob",
+      "use": "context only; not target evidence or approval"
+    },
+    "ops/readiness/target-observation.schema.json@15f9a706133f39dcc2bb24ec4b37c888d20dbd01370157e8a463566754fca060": {
+      "path": "ops/readiness/target-observation.schema.json",
+      "sha256": "15f9a706133f39dcc2bb24ec4b37c888d20dbd01370157e8a463566754fca060",
+      "basis": "baseline-git-blob",
+      "use": "context only; not target evidence or approval"
+    },
+    "ops/readiness/target-submission.schema.json@99bfc2da105cfb6a32820ee3792ab6148969a1560769993bf53d43a7e2c8f2c8": {
+      "path": "ops/readiness/target-submission.schema.json",
+      "sha256": "99bfc2da105cfb6a32820ee3792ab6148969a1560769993bf53d43a7e2c8f2c8",
+      "basis": "baseline-git-blob",
+      "use": "context only; not target evidence or approval"
+    },
+    "ops/readiness/trust-policy.schema.json@746328c8aa108b24b40cd0a6a77b9eb2c65e224d19acc1d9e1d508eee73f314f": {
+      "path": "ops/readiness/trust-policy.schema.json",
+      "sha256": "746328c8aa108b24b40cd0a6a77b9eb2c65e224d19acc1d9e1d508eee73f314f",
+      "basis": "baseline-git-blob",
+      "use": "context only; not target evidence or approval"
+    },
+    "ops/readiness/evaluate_resource_limits.py@43145b97d66d09986f022697613c1cf9c6e70ff0a47a1d77c077bd4d12aeb894": {
+      "path": "ops/readiness/evaluate_resource_limits.py",
+      "sha256": "43145b97d66d09986f022697613c1cf9c6e70ff0a47a1d77c077bd4d12aeb894",
+      "basis": "baseline-git-blob",
+      "use": "context only; not target evidence or approval"
+    },
+    "ops/readiness/paper_decisions.py@8cfc02f483b1dfec4acac55fdf9d5b63cc15c4a09dc1f8e74eaa5629980a0fdc": {
+      "path": "ops/readiness/paper_decisions.py",
+      "sha256": "8cfc02f483b1dfec4acac55fdf9d5b63cc15c4a09dc1f8e74eaa5629980a0fdc",
+      "basis": "baseline-git-blob",
+      "use": "context only; not target evidence or approval"
+    },
+    "docs/closure/PAPER_PROVENANCE_REVIEW_20270101.md@a6b12eeffa29096bc7dc94d91bc3bdd0327d06b0f6015e77f513e29d6d68a3f6": {
+      "path": "docs/closure/PAPER_PROVENANCE_REVIEW_20270101.md",
+      "sha256": "a6b12eeffa29096bc7dc94d91bc3bdd0327d06b0f6015e77f513e29d6d68a3f6",
+      "basis": "baseline-git-blob",
+      "use": "context only; not target evidence or approval"
+    },
+    "docs/closure/PAPER_OWNER_REVIEW.md@b2a188990f0e428e02589a22de956a7b05eaed8ea03a6b2e0aa1a6442254f40c": {
+      "path": "docs/closure/PAPER_OWNER_REVIEW.md",
+      "sha256": "b2a188990f0e428e02589a22de956a7b05eaed8ea03a6b2e0aa1a6442254f40c",
+      "basis": "baseline-git-blob",
+      "use": "context only; not target evidence or approval"
+    },
+    "docs/evidence/paper-final-20270102/focused-checks.json@d89a20a47573c46f000b9db83fbecdfdaa1dfefb1b27f8932b2077c4d12e3360": {
+      "path": "docs/evidence/paper-final-20270102/focused-checks.json",
+      "sha256": "d89a20a47573c46f000b9db83fbecdfdaa1dfefb1b27f8932b2077c4d12e3360",
+      "basis": "baseline-git-blob",
+      "use": "context only; not target evidence or approval"
+    },
+    "docs/evidence/paper-final-20270102/focused-checks.log@696fca5b56be0c25c39d2e5a3c2b49ed8bf7939566b3fd52da78e22f8d017905": {
+      "path": "docs/evidence/paper-final-20270102/focused-checks.log",
+      "sha256": "696fca5b56be0c25c39d2e5a3c2b49ed8bf7939566b3fd52da78e22f8d017905",
+      "basis": "baseline-git-blob",
+      "use": "context only; not target evidence or approval"
+    },
+    "docs/WP11_VISUAL_EVIDENCE.md@6be8dd734299556fc3b13725bb0e20e9ca0e6f3b133a82fafb2f75be03cf1403": {
+      "path": "docs/WP11_VISUAL_EVIDENCE.md",
+      "sha256": "6be8dd734299556fc3b13725bb0e20e9ca0e6f3b133a82fafb2f75be03cf1403",
+      "basis": "baseline-git-blob",
+      "use": "context only; not target evidence or approval"
+    },
+    "docs/closure/visual-review-current.json@300f6554741cd5f7773e5722c04ab9bcbd7cfcab7a52056ae97b1802f872914d": {
+      "path": "docs/closure/visual-review-current.json",
+      "sha256": "300f6554741cd5f7773e5722c04ab9bcbd7cfcab7a52056ae97b1802f872914d",
+      "basis": "baseline-git-blob",
+      "use": "context only; not target evidence or approval"
+    }
+  },
+  "localEvidence": {
+    "book-binding-cover-and-fit": [
+      {
+        "path": "docs/evidence/paper-final-20270102/regression-run.json",
+        "gitBlobSha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5"
+      },
+      {
+        "path": "docs/evidence/paper-final-20270102/regression.log",
+        "gitBlobSha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9"
+      }
+    ],
+    "book-saved-revision-and-exports": [
+      {
+        "path": "docs/evidence/paper-final-20270102/regression-run.json",
+        "gitBlobSha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5"
+      },
+      {
+        "path": "docs/evidence/paper-final-20270102/regression.log",
+        "gitBlobSha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9"
+      }
+    ],
+    "book-sizes-page-counts-and-signatures": [
+      {
+        "path": "docs/evidence/paper-final-20270102/regression-run.json",
+        "gitBlobSha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5"
+      },
+      {
+        "path": "docs/evidence/paper-final-20270102/regression.log",
+        "gitBlobSha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9"
+      }
+    ],
+    "brick-catalogue-placements-and-connection-rules": [
+      {
+        "path": "docs/evidence/paper-final-20270102/regression-run.json",
+        "gitBlobSha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5"
+      },
+      {
+        "path": "docs/evidence/paper-final-20270102/regression.log",
+        "gitBlobSha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9"
+      }
+    ],
+    "brick-inventory-instructions-and-preview": [
+      {
+        "path": "docs/evidence/paper-final-20270102/regression-run.json",
+        "gitBlobSha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5"
+      },
+      {
+        "path": "docs/evidence/paper-final-20270102/regression.log",
+        "gitBlobSha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9"
+      }
+    ],
+    "brick-saved-identity-history-and-exports": [
+      {
+        "path": "docs/evidence/paper-final-20270102/regression-run.json",
+        "gitBlobSha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5"
+      },
+      {
+        "path": "docs/evidence/paper-final-20270102/regression.log",
+        "gitBlobSha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9"
+      }
+    ],
+    "cursor-and-key-lifecycle": [
+      {
+        "path": "docs/evidence/paper-final-20270102/regression-run.json",
+        "gitBlobSha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5"
+      },
+      {
+        "path": "docs/evidence/paper-final-20270102/regression.log",
+        "gitBlobSha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9"
+      }
+    ],
+    "evidence-and-release": [
+      {
+        "path": "docs/evidence/paper-final-20270102/regression-run.json",
+        "gitBlobSha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5"
+      },
+      {
+        "path": "docs/evidence/paper-final-20270102/regression.log",
+        "gitBlobSha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9"
+      },
+      {
+        "path": "docs/evidence/paper-final-20270102/focused-checks.json",
+        "gitBlobSha256": "d89a20a47573c46f000b9db83fbecdfdaa1dfefb1b27f8932b2077c4d12e3360"
+      },
+      {
+        "path": "docs/evidence/paper-final-20270102/focused-checks.log",
+        "gitBlobSha256": "696fca5b56be0c25c39d2e5a3c2b49ed8bf7939566b3fd52da78e22f8d017905"
+      }
+    ],
+    "limits-and-load": [
+      {
+        "path": "docs/evidence/paper-final-20270102/regression-run.json",
+        "gitBlobSha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5"
+      },
+      {
+        "path": "docs/evidence/paper-final-20270102/regression.log",
+        "gitBlobSha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9"
+      }
+    ],
+    "paper-cuts-folds-labels-and-instructions": [
+      {
+        "path": "docs/evidence/paper-final-20270102/regression-run.json",
+        "gitBlobSha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5"
+      },
+      {
+        "path": "docs/evidence/paper-final-20270102/regression.log",
+        "gitBlobSha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9"
+      }
+    ],
+    "paper-four-families-dimensions-and-topology": [
+      {
+        "path": "docs/evidence/paper-final-20270102/regression-run.json",
+        "gitBlobSha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5"
+      },
+      {
+        "path": "docs/evidence/paper-final-20270102/regression.log",
+        "gitBlobSha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9"
+      }
+    ],
+    "paper-pdf-and-svg-zip": [
+      {
+        "path": "docs/evidence/paper-final-20270102/regression-run.json",
+        "gitBlobSha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5"
+      },
+      {
+        "path": "docs/evidence/paper-final-20270102/regression.log",
+        "gitBlobSha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9"
+      }
+    ],
+    "paper-persistence-and-security": [
+      {
+        "path": "docs/evidence/paper-final-20270102/regression-run.json",
+        "gitBlobSha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5"
+      },
+      {
+        "path": "docs/evidence/paper-final-20270102/regression.log",
+        "gitBlobSha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9"
+      }
+    ],
+    "paper-save-and-canonical-identity": [
+      {
+        "path": "docs/evidence/paper-final-20270102/regression-run.json",
+        "gitBlobSha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5"
+      },
+      {
+        "path": "docs/evidence/paper-final-20270102/regression.log",
+        "gitBlobSha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9"
+      }
+    ],
+    "paper-sheet-fit-and-estimates": [
+      {
+        "path": "docs/evidence/paper-final-20270102/regression-run.json",
+        "gitBlobSha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5"
+      },
+      {
+        "path": "docs/evidence/paper-final-20270102/regression.log",
+        "gitBlobSha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9"
+      }
+    ],
+    "password-csrf-and-authorization": [
+      {
+        "path": "docs/evidence/paper-final-20270102/regression-run.json",
+        "gitBlobSha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5"
+      },
+      {
+        "path": "docs/evidence/paper-final-20270102/regression.log",
+        "gitBlobSha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9"
+      }
+    ],
+    "project-revisions-and-recovery": [
+      {
+        "path": "docs/evidence/paper-final-20270102/regression-run.json",
+        "gitBlobSha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5"
+      },
+      {
+        "path": "docs/evidence/paper-final-20270102/regression.log",
+        "gitBlobSha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9"
+      }
+    ],
+    "proxy-trust-and-secret-redaction": [
+      {
+        "path": "docs/evidence/paper-final-20270102/regression-run.json",
+        "gitBlobSha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5"
+      },
+      {
+        "path": "docs/evidence/paper-final-20270102/regression.log",
+        "gitBlobSha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9"
+      }
+    ],
+    "registration-verification-and-reset": [
+      {
+        "path": "docs/evidence/paper-final-20270102/regression-run.json",
+        "gitBlobSha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5"
+      },
+      {
+        "path": "docs/evidence/paper-final-20270102/regression.log",
+        "gitBlobSha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9"
+      }
+    ],
+    "responsive-and-accessible-workflows": [
+      {
+        "path": "docs/evidence/paper-final-20270102/regression-run.json",
+        "gitBlobSha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5"
+      },
+      {
+        "path": "docs/evidence/paper-final-20270102/regression.log",
+        "gitBlobSha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9"
+      }
+    ],
+    "schema-and-recovery": [
+      {
+        "path": "docs/evidence/paper-final-20270102/regression-run.json",
+        "gitBlobSha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5"
+      },
+      {
+        "path": "docs/evidence/paper-final-20270102/regression.log",
+        "gitBlobSha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9"
+      }
+    ]
+  },
+  "byAuthority": {
+    "acceptance-owner": [
+      {
+        "requestId": "acceptance-owner/acceptance-persistence/authorization",
+        "gate": "acceptance-persistence",
+        "kind": "authorization",
+        "branch": null,
+        "affectedGates": [
+          "book-saved-revision-and-exports",
+          "brick-saved-identity-history-and-exports",
+          "security-target"
+        ],
+        "checks": [
+          "clock-verification",
+          "tls-verification",
+          "test-accounts",
+          "cleanup"
+        ],
+        "attachments": [
+          "supplemental-observations"
+        ],
+        "detail": "Acceptance owner authorizes scoped Book/Brick test accounts only after clock and TLS pass. Independent verifier records save, restore, export, isolation, replay, uncertain outcome and restart.",
+        "dependencies": {
+          "security-target": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        "currentGateStatuses": {
+          "book-saved-revision-and-exports": "PASS_LOCAL",
+          "brick-saved-identity-history-and-exports": "PASS_LOCAL",
+          "security-target": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        "contextReferenceKeys": [
+          "docs/closure/OD07_OWNER_APPROVAL_20261229.md@383c2027cc241bf593b51495a5c4b2fdbcd97289e9860c48bc762e4770454902",
+          "docs/closure/PAPER_AUTHORITY_OPERATIONS_20270102.md@222d4724ad251867529a87ea22efa5730be906543e5dfe68ccb11240486bca94",
+          "docs/closure/PAPER_TRUST_ADMIN_EXECUTION_CHECKLIST_20270102.md@cbe9e61cfb26dd1f6247215dbfba93c30c14c4b4d8a0ad568fbf4c2d3b6ead64",
+          "docs/closure/SECURITY_ADMIN_TRUST_BOOTSTRAP_20270102.md@8c36ce21cbcdee7701afc3c718f7c49fc0bc7ab1dd6c7c4ed3ba38012fbfbecf",
+          "docs/evidence/paper-final-20261218/manifest.json@8ae7e1c5a8030629289f465a83e1534fdc190b97deec17f5647bca7873f8208c",
+          "docs/evidence/paper-final-20270102/regression-run.json@e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5",
+          "docs/evidence/paper-final-20270102/regression.log@62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9",
+          "docs/evidence/paper-parallel-closure-20270102/gate-ledger.json@203d626a7ef9947440dd34152501c9f8df50d7dc2b331bec44fbb46be899b92e",
+          "docs/evidence/paper-parallel-closure-20270102/historical-custody-audit.json@0888a9f4587f25b55bf9a8ffcaab89d4ad1ee550d6647b6e08ccb105d2585c6e",
+          "docs/evidence/paper-parallel-closure-20270102/sha256-manifest.json@3a69aa0ab54e100758188e52b7c230d6cca9b602099db2af9385f4c2386bfcad",
+          "docs/evidence/paper-parallel-closure-20270102/verification.json@e495acfb998bb1a4dc34c911b1796ff5b67a5b621af901b8651fac8999ee1fc0",
+          "docs/evidence/paper-provenance-20270101/PaperProjectPersistencePostgresIntegrationTest.java.snapshot@3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+          "ops/readiness/attestation.schema.json@37d574ea873e3b65210e539b2cb4a341398b5198ea5d825371b715251fde34b6",
+          "ops/readiness/authority-contracts.json@bf34e6215195dac6e742d7af95ab40f386ec0cc685726e7f33d1039693eef34d",
+          "ops/readiness/intake-scope.schema.json@b8acb13a95e3be796d6ba048a78a55b5570dcdb0c647397c8e5553b60d4cae7c",
+          "ops/readiness/intake-time-proof.schema.json@138d5eee56b88fa3c7bbf6ef007624be955d314ccf83fcdf6ddc921d412f829d",
+          "ops/readiness/requirements.json@b6fd4833ed09ba1db910817a5dd0bea71f3739fc2e6ca34615d2b3779a2c3aca",
+          "ops/readiness/supplemental-authorities.json@e6e559546e29bebad48645ed582a3ec4507f0c9506be8624418a4e1de8fff6d6",
+          "ops/readiness/target-observation.schema.json@15f9a706133f39dcc2bb24ec4b37c888d20dbd01370157e8a463566754fca060",
+          "ops/readiness/target-submission.schema.json@99bfc2da105cfb6a32820ee3792ab6148969a1560769993bf53d43a7e2c8f2c8",
+          "ops/readiness/trust-policy.schema.json@746328c8aa108b24b40cd0a6a77b9eb2c65e224d19acc1d9e1d508eee73f314f"
+        ],
+        "responseStatus": "NOT_RECEIVED"
+      }
+    ],
+    "acceptance-verifier": [
+      {
+        "requestId": "acceptance-verifier/acceptance-persistence/target",
+        "gate": "acceptance-persistence",
+        "kind": "target",
+        "branch": null,
+        "affectedGates": [
+          "book-saved-revision-and-exports",
+          "brick-saved-identity-history-and-exports",
+          "security-target"
+        ],
+        "checks": [
+          "book-save-restore-export",
+          "brick-save-restore-export",
+          "cross-account-denial",
+          "replay",
+          "uncertain-outcome",
+          "restart"
+        ],
+        "attachments": [
+          "supplemental-observations"
+        ],
+        "detail": "Acceptance owner authorizes scoped Book/Brick test accounts only after clock and TLS pass. Independent verifier records save, restore, export, isolation, replay, uncertain outcome and restart.",
+        "dependencies": {
+          "security-target": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        "currentGateStatuses": {
+          "book-saved-revision-and-exports": "PASS_LOCAL",
+          "brick-saved-identity-history-and-exports": "PASS_LOCAL",
+          "security-target": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        "contextReferenceKeys": [
+          "docs/closure/OD07_OWNER_APPROVAL_20261229.md@383c2027cc241bf593b51495a5c4b2fdbcd97289e9860c48bc762e4770454902",
+          "docs/closure/PAPER_AUTHORITY_OPERATIONS_20270102.md@222d4724ad251867529a87ea22efa5730be906543e5dfe68ccb11240486bca94",
+          "docs/closure/PAPER_TRUST_ADMIN_EXECUTION_CHECKLIST_20270102.md@cbe9e61cfb26dd1f6247215dbfba93c30c14c4b4d8a0ad568fbf4c2d3b6ead64",
+          "docs/closure/SECURITY_ADMIN_TRUST_BOOTSTRAP_20270102.md@8c36ce21cbcdee7701afc3c718f7c49fc0bc7ab1dd6c7c4ed3ba38012fbfbecf",
+          "docs/evidence/paper-final-20261218/manifest.json@8ae7e1c5a8030629289f465a83e1534fdc190b97deec17f5647bca7873f8208c",
+          "docs/evidence/paper-final-20270102/regression-run.json@e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5",
+          "docs/evidence/paper-final-20270102/regression.log@62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9",
+          "docs/evidence/paper-parallel-closure-20270102/gate-ledger.json@203d626a7ef9947440dd34152501c9f8df50d7dc2b331bec44fbb46be899b92e",
+          "docs/evidence/paper-parallel-closure-20270102/historical-custody-audit.json@0888a9f4587f25b55bf9a8ffcaab89d4ad1ee550d6647b6e08ccb105d2585c6e",
+          "docs/evidence/paper-parallel-closure-20270102/sha256-manifest.json@3a69aa0ab54e100758188e52b7c230d6cca9b602099db2af9385f4c2386bfcad",
+          "docs/evidence/paper-parallel-closure-20270102/verification.json@e495acfb998bb1a4dc34c911b1796ff5b67a5b621af901b8651fac8999ee1fc0",
+          "docs/evidence/paper-provenance-20270101/PaperProjectPersistencePostgresIntegrationTest.java.snapshot@3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+          "ops/readiness/attestation.schema.json@37d574ea873e3b65210e539b2cb4a341398b5198ea5d825371b715251fde34b6",
+          "ops/readiness/authority-contracts.json@bf34e6215195dac6e742d7af95ab40f386ec0cc685726e7f33d1039693eef34d",
+          "ops/readiness/intake-scope.schema.json@b8acb13a95e3be796d6ba048a78a55b5570dcdb0c647397c8e5553b60d4cae7c",
+          "ops/readiness/intake-time-proof.schema.json@138d5eee56b88fa3c7bbf6ef007624be955d314ccf83fcdf6ddc921d412f829d",
+          "ops/readiness/requirements.json@b6fd4833ed09ba1db910817a5dd0bea71f3739fc2e6ca34615d2b3779a2c3aca",
+          "ops/readiness/supplemental-authorities.json@e6e559546e29bebad48645ed582a3ec4507f0c9506be8624418a4e1de8fff6d6",
+          "ops/readiness/target-observation.schema.json@15f9a706133f39dcc2bb24ec4b37c888d20dbd01370157e8a463566754fca060",
+          "ops/readiness/target-submission.schema.json@99bfc2da105cfb6a32820ee3792ab6148969a1560769993bf53d43a7e2c8f2c8",
+          "ops/readiness/trust-policy.schema.json@746328c8aa108b24b40cd0a6a77b9eb2c65e224d19acc1d9e1d508eee73f314f"
+        ],
+        "responseStatus": "NOT_RECEIVED"
+      }
+    ],
+    "clock-authority": [
+      {
+        "requestId": "clock-authority/clock-lineage-authorization/authorization",
+        "gate": "clock-lineage-authorization",
+        "kind": "authorization",
+        "branch": null,
+        "affectedGates": [
+          "clock-target",
+          "cursor-target"
+        ],
+        "checks": [
+          "lineage",
+          "epoch",
+          "transition",
+          "authority-identity"
+        ],
+        "attachments": [
+          "supplemental-observations"
+        ],
+        "detail": "Clock authority approves lineage, epoch and transition identities. This does not authorize database initialization.",
+        "dependencies": {
+          "clock-target": "BLOCKED_EXTERNAL_EVIDENCE",
+          "cursor-target": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        "currentGateStatuses": {
+          "clock-target": "BLOCKED_EXTERNAL_EVIDENCE",
+          "cursor-target": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        "contextReferenceKeys": [
+          "docs/closure/OD07_OWNER_APPROVAL_20261229.md@383c2027cc241bf593b51495a5c4b2fdbcd97289e9860c48bc762e4770454902",
+          "docs/closure/PAPER_AUTHORITY_OPERATIONS_20270102.md@222d4724ad251867529a87ea22efa5730be906543e5dfe68ccb11240486bca94",
+          "docs/closure/PAPER_TRUST_ADMIN_EXECUTION_CHECKLIST_20270102.md@cbe9e61cfb26dd1f6247215dbfba93c30c14c4b4d8a0ad568fbf4c2d3b6ead64",
+          "docs/closure/SECURITY_ADMIN_TRUST_BOOTSTRAP_20270102.md@8c36ce21cbcdee7701afc3c718f7c49fc0bc7ab1dd6c7c4ed3ba38012fbfbecf",
+          "docs/evidence/paper-final-20261218/manifest.json@8ae7e1c5a8030629289f465a83e1534fdc190b97deec17f5647bca7873f8208c",
+          "docs/evidence/paper-parallel-closure-20270102/gate-ledger.json@203d626a7ef9947440dd34152501c9f8df50d7dc2b331bec44fbb46be899b92e",
+          "docs/evidence/paper-parallel-closure-20270102/historical-custody-audit.json@0888a9f4587f25b55bf9a8ffcaab89d4ad1ee550d6647b6e08ccb105d2585c6e",
+          "docs/evidence/paper-parallel-closure-20270102/sha256-manifest.json@3a69aa0ab54e100758188e52b7c230d6cca9b602099db2af9385f4c2386bfcad",
+          "docs/evidence/paper-parallel-closure-20270102/verification.json@e495acfb998bb1a4dc34c911b1796ff5b67a5b621af901b8651fac8999ee1fc0",
+          "docs/evidence/paper-provenance-20270101/PaperProjectPersistencePostgresIntegrationTest.java.snapshot@3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+          "ops/readiness/attestation.schema.json@37d574ea873e3b65210e539b2cb4a341398b5198ea5d825371b715251fde34b6",
+          "ops/readiness/authority-contracts.json@bf34e6215195dac6e742d7af95ab40f386ec0cc685726e7f33d1039693eef34d",
+          "ops/readiness/intake-scope.schema.json@b8acb13a95e3be796d6ba048a78a55b5570dcdb0c647397c8e5553b60d4cae7c",
+          "ops/readiness/intake-time-proof.schema.json@138d5eee56b88fa3c7bbf6ef007624be955d314ccf83fcdf6ddc921d412f829d",
+          "ops/readiness/requirements.json@b6fd4833ed09ba1db910817a5dd0bea71f3739fc2e6ca34615d2b3779a2c3aca",
+          "ops/readiness/supplemental-authorities.json@e6e559546e29bebad48645ed582a3ec4507f0c9506be8624418a4e1de8fff6d6",
+          "ops/readiness/target-observation.schema.json@15f9a706133f39dcc2bb24ec4b37c888d20dbd01370157e8a463566754fca060",
+          "ops/readiness/target-submission.schema.json@99bfc2da105cfb6a32820ee3792ab6148969a1560769993bf53d43a7e2c8f2c8",
+          "ops/readiness/trust-policy.schema.json@746328c8aa108b24b40cd0a6a77b9eb2c65e224d19acc1d9e1d508eee73f314f"
+        ],
+        "responseStatus": "NOT_RECEIVED"
+      },
+      {
+        "requestId": "clock-authority/clock-target/target",
+        "gate": "clock-target",
+        "kind": "target",
+        "branch": null,
+        "affectedGates": [
+          "clock-target"
+        ],
+        "checks": [
+          "cleanup",
+          "clock-authority",
+          "clock-fencing",
+          "restart",
+          "unavailable-authority"
+        ],
+        "attachments": [
+          "target-identity",
+          "security-manifest",
+          "per-check observation attachments"
+        ],
+        "detail": "Provide lineage and fencing, restart and unavailable-authority observations after separately authorized provisioning. Database custodian authorizes execution; clock authority verifies the result.",
+        "dependencies": {},
+        "currentGateStatuses": {
+          "clock-target": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        "contextReferenceKeys": [
+          "docs/closure/OD07_OWNER_APPROVAL_20261229.md@383c2027cc241bf593b51495a5c4b2fdbcd97289e9860c48bc762e4770454902",
+          "docs/closure/PAPER_AUTHORITY_OPERATIONS_20270102.md@222d4724ad251867529a87ea22efa5730be906543e5dfe68ccb11240486bca94",
+          "docs/closure/PAPER_TRUST_ADMIN_EXECUTION_CHECKLIST_20270102.md@cbe9e61cfb26dd1f6247215dbfba93c30c14c4b4d8a0ad568fbf4c2d3b6ead64",
+          "docs/closure/SECURITY_ADMIN_TRUST_BOOTSTRAP_20270102.md@8c36ce21cbcdee7701afc3c718f7c49fc0bc7ab1dd6c7c4ed3ba38012fbfbecf",
+          "docs/evidence/paper-final-20261218/manifest.json@8ae7e1c5a8030629289f465a83e1534fdc190b97deec17f5647bca7873f8208c",
+          "docs/evidence/paper-parallel-closure-20270102/gate-ledger.json@203d626a7ef9947440dd34152501c9f8df50d7dc2b331bec44fbb46be899b92e",
+          "docs/evidence/paper-parallel-closure-20270102/historical-custody-audit.json@0888a9f4587f25b55bf9a8ffcaab89d4ad1ee550d6647b6e08ccb105d2585c6e",
+          "docs/evidence/paper-parallel-closure-20270102/sha256-manifest.json@3a69aa0ab54e100758188e52b7c230d6cca9b602099db2af9385f4c2386bfcad",
+          "docs/evidence/paper-parallel-closure-20270102/verification.json@e495acfb998bb1a4dc34c911b1796ff5b67a5b621af901b8651fac8999ee1fc0",
+          "docs/evidence/paper-provenance-20270101/PaperProjectPersistencePostgresIntegrationTest.java.snapshot@3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+          "ops/readiness/attestation.schema.json@37d574ea873e3b65210e539b2cb4a341398b5198ea5d825371b715251fde34b6",
+          "ops/readiness/authority-contracts.json@bf34e6215195dac6e742d7af95ab40f386ec0cc685726e7f33d1039693eef34d",
+          "ops/readiness/intake-scope.schema.json@b8acb13a95e3be796d6ba048a78a55b5570dcdb0c647397c8e5553b60d4cae7c",
+          "ops/readiness/intake-time-proof.schema.json@138d5eee56b88fa3c7bbf6ef007624be955d314ccf83fcdf6ddc921d412f829d",
+          "ops/readiness/requirements.json@b6fd4833ed09ba1db910817a5dd0bea71f3739fc2e6ca34615d2b3779a2c3aca",
+          "ops/readiness/supplemental-authorities.json@e6e559546e29bebad48645ed582a3ec4507f0c9506be8624418a4e1de8fff6d6",
+          "ops/readiness/target-observation.schema.json@15f9a706133f39dcc2bb24ec4b37c888d20dbd01370157e8a463566754fca060",
+          "ops/readiness/target-submission.schema.json@99bfc2da105cfb6a32820ee3792ab6148969a1560769993bf53d43a7e2c8f2c8",
+          "ops/readiness/trust-policy.schema.json@746328c8aa108b24b40cd0a6a77b9eb2c65e224d19acc1d9e1d508eee73f314f"
+        ],
+        "responseStatus": "NOT_RECEIVED"
+      }
+    ],
+    "controlled-recipient": [
+      {
+        "requestId": "controlled-recipient/mailjet-recipient-authorization/authorization",
+        "gate": "mailjet-recipient-authorization",
+        "kind": "authorization",
+        "branch": null,
+        "affectedGates": [
+          "registration-verification-and-reset"
+        ],
+        "checks": [
+          "controlled-recipient",
+          "consent"
+        ],
+        "attachments": [
+          "supplemental-observations"
+        ],
+        "detail": "Controlled recipient supplies explicit consent using the approved channel. Do not include mailbox contents or credentials.",
+        "dependencies": {},
+        "currentGateStatuses": {
+          "registration-verification-and-reset": "PASS_LOCAL"
+        },
+        "contextReferenceKeys": [
+          "docs/closure/OD07_OWNER_APPROVAL_20261229.md@383c2027cc241bf593b51495a5c4b2fdbcd97289e9860c48bc762e4770454902",
+          "docs/closure/PAPER_AUTHORITY_OPERATIONS_20270102.md@222d4724ad251867529a87ea22efa5730be906543e5dfe68ccb11240486bca94",
+          "docs/closure/PAPER_TRUST_ADMIN_EXECUTION_CHECKLIST_20270102.md@cbe9e61cfb26dd1f6247215dbfba93c30c14c4b4d8a0ad568fbf4c2d3b6ead64",
+          "docs/closure/SECURITY_ADMIN_TRUST_BOOTSTRAP_20270102.md@8c36ce21cbcdee7701afc3c718f7c49fc0bc7ab1dd6c7c4ed3ba38012fbfbecf",
+          "docs/evidence/paper-final-20261218/manifest.json@8ae7e1c5a8030629289f465a83e1534fdc190b97deec17f5647bca7873f8208c",
+          "docs/evidence/paper-final-20270102/regression-run.json@e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5",
+          "docs/evidence/paper-final-20270102/regression.log@62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9",
+          "docs/evidence/paper-parallel-closure-20270102/gate-ledger.json@203d626a7ef9947440dd34152501c9f8df50d7dc2b331bec44fbb46be899b92e",
+          "docs/evidence/paper-parallel-closure-20270102/historical-custody-audit.json@0888a9f4587f25b55bf9a8ffcaab89d4ad1ee550d6647b6e08ccb105d2585c6e",
+          "docs/evidence/paper-parallel-closure-20270102/sha256-manifest.json@3a69aa0ab54e100758188e52b7c230d6cca9b602099db2af9385f4c2386bfcad",
+          "docs/evidence/paper-parallel-closure-20270102/verification.json@e495acfb998bb1a4dc34c911b1796ff5b67a5b621af901b8651fac8999ee1fc0",
+          "docs/evidence/paper-provenance-20270101/PaperProjectPersistencePostgresIntegrationTest.java.snapshot@3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+          "ops/readiness/attestation.schema.json@37d574ea873e3b65210e539b2cb4a341398b5198ea5d825371b715251fde34b6",
+          "ops/readiness/authority-contracts.json@bf34e6215195dac6e742d7af95ab40f386ec0cc685726e7f33d1039693eef34d",
+          "ops/readiness/intake-scope.schema.json@b8acb13a95e3be796d6ba048a78a55b5570dcdb0c647397c8e5553b60d4cae7c",
+          "ops/readiness/intake-time-proof.schema.json@138d5eee56b88fa3c7bbf6ef007624be955d314ccf83fcdf6ddc921d412f829d",
+          "ops/readiness/requirements.json@b6fd4833ed09ba1db910817a5dd0bea71f3739fc2e6ca34615d2b3779a2c3aca",
+          "ops/readiness/supplemental-authorities.json@e6e559546e29bebad48645ed582a3ec4507f0c9506be8624418a4e1de8fff6d6",
+          "ops/readiness/target-observation.schema.json@15f9a706133f39dcc2bb24ec4b37c888d20dbd01370157e8a463566754fca060",
+          "ops/readiness/target-submission.schema.json@99bfc2da105cfb6a32820ee3792ab6148969a1560769993bf53d43a7e2c8f2c8",
+          "ops/readiness/trust-policy.schema.json@746328c8aa108b24b40cd0a6a77b9eb2c65e224d19acc1d9e1d508eee73f314f"
+        ],
+        "responseStatus": "NOT_RECEIVED"
+      }
+    ],
+    "database-custodian": [
+      {
+        "requestId": "database-custodian/acceptance-session-affinity/authorization",
+        "gate": "acceptance-session-affinity",
+        "kind": "authorization",
+        "branch": null,
+        "affectedGates": [
+          "clock-target",
+          "deployment-configuration"
+        ],
+        "checks": [
+          "project-identity",
+          "probe-window",
+          "cleanup"
+        ],
+        "attachments": [
+          "supplemental-observations"
+        ],
+        "detail": "Database custodian authorizes the scoped probe; independent verifier records backend affinity, contention, TLS, skew and cleanup.",
+        "dependencies": {
+          "clock-target": "BLOCKED_EXTERNAL_EVIDENCE",
+          "deployment-configuration": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        "currentGateStatuses": {
+          "clock-target": "BLOCKED_EXTERNAL_EVIDENCE",
+          "deployment-configuration": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        "contextReferenceKeys": [
+          "docs/closure/OD07_OWNER_APPROVAL_20261229.md@383c2027cc241bf593b51495a5c4b2fdbcd97289e9860c48bc762e4770454902",
+          "docs/closure/PAPER_AUTHORITY_OPERATIONS_20270102.md@222d4724ad251867529a87ea22efa5730be906543e5dfe68ccb11240486bca94",
+          "docs/closure/PAPER_TRUST_ADMIN_EXECUTION_CHECKLIST_20270102.md@cbe9e61cfb26dd1f6247215dbfba93c30c14c4b4d8a0ad568fbf4c2d3b6ead64",
+          "docs/closure/SECURITY_ADMIN_TRUST_BOOTSTRAP_20270102.md@8c36ce21cbcdee7701afc3c718f7c49fc0bc7ab1dd6c7c4ed3ba38012fbfbecf",
+          "docs/evidence/paper-final-20261218/manifest.json@8ae7e1c5a8030629289f465a83e1534fdc190b97deec17f5647bca7873f8208c",
+          "docs/evidence/paper-final-20270102/regression-run.json@e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5",
+          "docs/evidence/paper-final-20270102/regression.log@62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9",
+          "docs/evidence/paper-parallel-closure-20270102/gate-ledger.json@203d626a7ef9947440dd34152501c9f8df50d7dc2b331bec44fbb46be899b92e",
+          "docs/evidence/paper-parallel-closure-20270102/historical-custody-audit.json@0888a9f4587f25b55bf9a8ffcaab89d4ad1ee550d6647b6e08ccb105d2585c6e",
+          "docs/evidence/paper-parallel-closure-20270102/sha256-manifest.json@3a69aa0ab54e100758188e52b7c230d6cca9b602099db2af9385f4c2386bfcad",
+          "docs/evidence/paper-parallel-closure-20270102/verification.json@e495acfb998bb1a4dc34c911b1796ff5b67a5b621af901b8651fac8999ee1fc0",
+          "docs/evidence/paper-provenance-20270101/PaperProjectPersistencePostgresIntegrationTest.java.snapshot@3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+          "ops/readiness/attestation.schema.json@37d574ea873e3b65210e539b2cb4a341398b5198ea5d825371b715251fde34b6",
+          "ops/readiness/authority-contracts.json@bf34e6215195dac6e742d7af95ab40f386ec0cc685726e7f33d1039693eef34d",
+          "ops/readiness/intake-scope.schema.json@b8acb13a95e3be796d6ba048a78a55b5570dcdb0c647397c8e5553b60d4cae7c",
+          "ops/readiness/intake-time-proof.schema.json@138d5eee56b88fa3c7bbf6ef007624be955d314ccf83fcdf6ddc921d412f829d",
+          "ops/readiness/requirements.json@b6fd4833ed09ba1db910817a5dd0bea71f3739fc2e6ca34615d2b3779a2c3aca",
+          "ops/readiness/supplemental-authorities.json@e6e559546e29bebad48645ed582a3ec4507f0c9506be8624418a4e1de8fff6d6",
+          "ops/readiness/target-observation.schema.json@15f9a706133f39dcc2bb24ec4b37c888d20dbd01370157e8a463566754fca060",
+          "ops/readiness/target-submission.schema.json@99bfc2da105cfb6a32820ee3792ab6148969a1560769993bf53d43a7e2c8f2c8",
+          "ops/readiness/trust-policy.schema.json@746328c8aa108b24b40cd0a6a77b9eb2c65e224d19acc1d9e1d508eee73f314f"
+        ],
+        "responseStatus": "NOT_RECEIVED"
+      },
+      {
+        "requestId": "database-custodian/acceptance-ssl/authorization",
+        "gate": "acceptance-ssl",
+        "kind": "authorization",
+        "branch": null,
+        "affectedGates": [
+          "deployment-configuration",
+          "security-target",
+          "recovery-target",
+          "clock-target"
+        ],
+        "checks": [
+          "project-identity",
+          "protected-recovery",
+          "client-inventory",
+          "disconnect-window",
+          "rollback"
+        ],
+        "attachments": [
+          "supplemental-observations"
+        ],
+        "detail": "Database custodian authorizes the acceptance-only disconnect window and recovery; independent database verifier observes both TLS legs and reconnection. No change is authorized by this packet.",
+        "dependencies": {
+          "clock-target": "BLOCKED_EXTERNAL_EVIDENCE",
+          "deployment-configuration": "BLOCKED_EXTERNAL_EVIDENCE",
+          "recovery-target": "BLOCKED_EXTERNAL_EVIDENCE",
+          "security-target": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        "currentGateStatuses": {
+          "deployment-configuration": "BLOCKED_EXTERNAL_EVIDENCE",
+          "security-target": "BLOCKED_EXTERNAL_EVIDENCE",
+          "recovery-target": "BLOCKED_EXTERNAL_EVIDENCE",
+          "clock-target": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        "contextReferenceKeys": [
+          "docs/closure/OD07_OWNER_APPROVAL_20261229.md@383c2027cc241bf593b51495a5c4b2fdbcd97289e9860c48bc762e4770454902",
+          "docs/closure/PAPER_AUTHORITY_OPERATIONS_20270102.md@222d4724ad251867529a87ea22efa5730be906543e5dfe68ccb11240486bca94",
+          "docs/closure/PAPER_TRUST_ADMIN_EXECUTION_CHECKLIST_20270102.md@cbe9e61cfb26dd1f6247215dbfba93c30c14c4b4d8a0ad568fbf4c2d3b6ead64",
+          "docs/closure/SECURITY_ADMIN_TRUST_BOOTSTRAP_20270102.md@8c36ce21cbcdee7701afc3c718f7c49fc0bc7ab1dd6c7c4ed3ba38012fbfbecf",
+          "docs/evidence/paper-final-20261218/manifest.json@8ae7e1c5a8030629289f465a83e1534fdc190b97deec17f5647bca7873f8208c",
+          "docs/evidence/paper-final-20270102/regression-run.json@e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5",
+          "docs/evidence/paper-final-20270102/regression.log@62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9",
+          "docs/evidence/paper-parallel-closure-20270102/gate-ledger.json@203d626a7ef9947440dd34152501c9f8df50d7dc2b331bec44fbb46be899b92e",
+          "docs/evidence/paper-parallel-closure-20270102/historical-custody-audit.json@0888a9f4587f25b55bf9a8ffcaab89d4ad1ee550d6647b6e08ccb105d2585c6e",
+          "docs/evidence/paper-parallel-closure-20270102/sha256-manifest.json@3a69aa0ab54e100758188e52b7c230d6cca9b602099db2af9385f4c2386bfcad",
+          "docs/evidence/paper-parallel-closure-20270102/verification.json@e495acfb998bb1a4dc34c911b1796ff5b67a5b621af901b8651fac8999ee1fc0",
+          "docs/evidence/paper-provenance-20270101/PaperProjectPersistencePostgresIntegrationTest.java.snapshot@3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+          "ops/readiness/attestation.schema.json@37d574ea873e3b65210e539b2cb4a341398b5198ea5d825371b715251fde34b6",
+          "ops/readiness/authority-contracts.json@bf34e6215195dac6e742d7af95ab40f386ec0cc685726e7f33d1039693eef34d",
+          "ops/readiness/intake-scope.schema.json@b8acb13a95e3be796d6ba048a78a55b5570dcdb0c647397c8e5553b60d4cae7c",
+          "ops/readiness/intake-time-proof.schema.json@138d5eee56b88fa3c7bbf6ef007624be955d314ccf83fcdf6ddc921d412f829d",
+          "ops/readiness/requirements.json@b6fd4833ed09ba1db910817a5dd0bea71f3739fc2e6ca34615d2b3779a2c3aca",
+          "ops/readiness/supplemental-authorities.json@e6e559546e29bebad48645ed582a3ec4507f0c9506be8624418a4e1de8fff6d6",
+          "ops/readiness/target-observation.schema.json@15f9a706133f39dcc2bb24ec4b37c888d20dbd01370157e8a463566754fca060",
+          "ops/readiness/target-submission.schema.json@99bfc2da105cfb6a32820ee3792ab6148969a1560769993bf53d43a7e2c8f2c8",
+          "ops/readiness/trust-policy.schema.json@746328c8aa108b24b40cd0a6a77b9eb2c65e224d19acc1d9e1d508eee73f314f"
+        ],
+        "responseStatus": "NOT_RECEIVED"
+      },
+      {
+        "requestId": "database-custodian/clock-provisioning-authorization/authorization",
+        "gate": "clock-provisioning-authorization",
+        "kind": "authorization",
+        "branch": null,
+        "affectedGates": [
+          "clock-target",
+          "cursor-target",
+          "paper-activation"
+        ],
+        "checks": [
+          "clock-lineage-authorization",
+          "ssl-verification",
+          "session-affinity",
+          "protected-recovery",
+          "single-use-window",
+          "stop-and-recovery"
+        ],
+        "attachments": [
+          "supplemental-observations"
+        ],
+        "detail": "Database custodian separately authorizes the one-time guarded transition after lineage, TLS, affinity and protected recovery verification. Stop on uncertain commit.",
+        "dependencies": {
+          "clock-target": "BLOCKED_EXTERNAL_EVIDENCE",
+          "cursor-target": "BLOCKED_EXTERNAL_EVIDENCE",
+          "deployment-configuration": "BLOCKED_EXTERNAL_EVIDENCE",
+          "migration-target": "BLOCKED_EXTERNAL_EVIDENCE",
+          "od07-owner": "BLOCKED_OWNER_DECISION",
+          "paper-activation": "NOT_AUTHORIZED",
+          "paper-history": "NOT_SATISFIED",
+          "paper-owner": "BLOCKED_OWNER_DECISION",
+          "proxy-target": "BLOCKED_EXTERNAL_EVIDENCE",
+          "recovery-target": "BLOCKED_EXTERNAL_EVIDENCE",
+          "resource-policy-comparison": "BLOCKED_EXTERNAL_EVIDENCE",
+          "resource-target": "BLOCKED_EXTERNAL_EVIDENCE",
+          "rollback-target": "BLOCKED_EXTERNAL_EVIDENCE",
+          "security-target": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        "currentGateStatuses": {
+          "clock-target": "BLOCKED_EXTERNAL_EVIDENCE",
+          "cursor-target": "BLOCKED_EXTERNAL_EVIDENCE",
+          "paper-activation": "NOT_AUTHORIZED"
+        },
+        "contextReferenceKeys": [
+          "docs/closure/OD07_OWNER_APPROVAL_20261229.md@383c2027cc241bf593b51495a5c4b2fdbcd97289e9860c48bc762e4770454902",
+          "docs/closure/PAPER_AUTHORITY_OPERATIONS_20270102.md@222d4724ad251867529a87ea22efa5730be906543e5dfe68ccb11240486bca94",
+          "docs/closure/PAPER_TRUST_ADMIN_EXECUTION_CHECKLIST_20270102.md@cbe9e61cfb26dd1f6247215dbfba93c30c14c4b4d8a0ad568fbf4c2d3b6ead64",
+          "docs/closure/SECURITY_ADMIN_TRUST_BOOTSTRAP_20270102.md@8c36ce21cbcdee7701afc3c718f7c49fc0bc7ab1dd6c7c4ed3ba38012fbfbecf",
+          "docs/evidence/paper-final-20261218/manifest.json@8ae7e1c5a8030629289f465a83e1534fdc190b97deec17f5647bca7873f8208c",
+          "docs/evidence/paper-final-20270102/regression-run.json@e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5",
+          "docs/evidence/paper-final-20270102/regression.log@62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9",
+          "docs/evidence/paper-parallel-closure-20270102/gate-ledger.json@203d626a7ef9947440dd34152501c9f8df50d7dc2b331bec44fbb46be899b92e",
+          "docs/evidence/paper-parallel-closure-20270102/historical-custody-audit.json@0888a9f4587f25b55bf9a8ffcaab89d4ad1ee550d6647b6e08ccb105d2585c6e",
+          "docs/evidence/paper-parallel-closure-20270102/sha256-manifest.json@3a69aa0ab54e100758188e52b7c230d6cca9b602099db2af9385f4c2386bfcad",
+          "docs/evidence/paper-parallel-closure-20270102/verification.json@e495acfb998bb1a4dc34c911b1796ff5b67a5b621af901b8651fac8999ee1fc0",
+          "docs/evidence/paper-provenance-20270101/PaperProjectPersistencePostgresIntegrationTest.java.snapshot@3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+          "ops/readiness/attestation.schema.json@37d574ea873e3b65210e539b2cb4a341398b5198ea5d825371b715251fde34b6",
+          "ops/readiness/authority-contracts.json@bf34e6215195dac6e742d7af95ab40f386ec0cc685726e7f33d1039693eef34d",
+          "ops/readiness/intake-scope.schema.json@b8acb13a95e3be796d6ba048a78a55b5570dcdb0c647397c8e5553b60d4cae7c",
+          "ops/readiness/intake-time-proof.schema.json@138d5eee56b88fa3c7bbf6ef007624be955d314ccf83fcdf6ddc921d412f829d",
+          "ops/readiness/requirements.json@b6fd4833ed09ba1db910817a5dd0bea71f3739fc2e6ca34615d2b3779a2c3aca",
+          "ops/readiness/supplemental-authorities.json@e6e559546e29bebad48645ed582a3ec4507f0c9506be8624418a4e1de8fff6d6",
+          "ops/readiness/target-observation.schema.json@15f9a706133f39dcc2bb24ec4b37c888d20dbd01370157e8a463566754fca060",
+          "ops/readiness/target-submission.schema.json@99bfc2da105cfb6a32820ee3792ab6148969a1560769993bf53d43a7e2c8f2c8",
+          "ops/readiness/trust-policy.schema.json@746328c8aa108b24b40cd0a6a77b9eb2c65e224d19acc1d9e1d508eee73f314f"
+        ],
+        "responseStatus": "NOT_RECEIVED"
+      },
+      {
+        "requestId": "database-custodian/clock-target/authorization",
+        "gate": "clock-target",
+        "kind": "authorization",
+        "branch": null,
+        "affectedGates": [
+          "clock-target"
+        ],
+        "checks": [
+          "candidate identity",
+          "environment",
+          "source commit",
+          "image digest",
+          "window start",
+          "window end",
+          "stop conditions",
+          "cleanup reference"
+        ],
+        "attachments": [
+          "execution-scope document"
+        ],
+        "detail": "Provide lineage and fencing, restart and unavailable-authority observations after separately authorized provisioning. Database custodian authorizes execution; clock authority verifies the result.",
+        "dependencies": {},
+        "currentGateStatuses": {
+          "clock-target": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        "contextReferenceKeys": [
+          "docs/closure/OD07_OWNER_APPROVAL_20261229.md@383c2027cc241bf593b51495a5c4b2fdbcd97289e9860c48bc762e4770454902",
+          "docs/closure/PAPER_AUTHORITY_OPERATIONS_20270102.md@222d4724ad251867529a87ea22efa5730be906543e5dfe68ccb11240486bca94",
+          "docs/closure/PAPER_TRUST_ADMIN_EXECUTION_CHECKLIST_20270102.md@cbe9e61cfb26dd1f6247215dbfba93c30c14c4b4d8a0ad568fbf4c2d3b6ead64",
+          "docs/closure/SECURITY_ADMIN_TRUST_BOOTSTRAP_20270102.md@8c36ce21cbcdee7701afc3c718f7c49fc0bc7ab1dd6c7c4ed3ba38012fbfbecf",
+          "docs/evidence/paper-final-20261218/manifest.json@8ae7e1c5a8030629289f465a83e1534fdc190b97deec17f5647bca7873f8208c",
+          "docs/evidence/paper-parallel-closure-20270102/gate-ledger.json@203d626a7ef9947440dd34152501c9f8df50d7dc2b331bec44fbb46be899b92e",
+          "docs/evidence/paper-parallel-closure-20270102/historical-custody-audit.json@0888a9f4587f25b55bf9a8ffcaab89d4ad1ee550d6647b6e08ccb105d2585c6e",
+          "docs/evidence/paper-parallel-closure-20270102/sha256-manifest.json@3a69aa0ab54e100758188e52b7c230d6cca9b602099db2af9385f4c2386bfcad",
+          "docs/evidence/paper-parallel-closure-20270102/verification.json@e495acfb998bb1a4dc34c911b1796ff5b67a5b621af901b8651fac8999ee1fc0",
+          "docs/evidence/paper-provenance-20270101/PaperProjectPersistencePostgresIntegrationTest.java.snapshot@3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+          "ops/readiness/attestation.schema.json@37d574ea873e3b65210e539b2cb4a341398b5198ea5d825371b715251fde34b6",
+          "ops/readiness/authority-contracts.json@bf34e6215195dac6e742d7af95ab40f386ec0cc685726e7f33d1039693eef34d",
+          "ops/readiness/intake-scope.schema.json@b8acb13a95e3be796d6ba048a78a55b5570dcdb0c647397c8e5553b60d4cae7c",
+          "ops/readiness/intake-time-proof.schema.json@138d5eee56b88fa3c7bbf6ef007624be955d314ccf83fcdf6ddc921d412f829d",
+          "ops/readiness/requirements.json@b6fd4833ed09ba1db910817a5dd0bea71f3739fc2e6ca34615d2b3779a2c3aca",
+          "ops/readiness/supplemental-authorities.json@e6e559546e29bebad48645ed582a3ec4507f0c9506be8624418a4e1de8fff6d6",
+          "ops/readiness/target-observation.schema.json@15f9a706133f39dcc2bb24ec4b37c888d20dbd01370157e8a463566754fca060",
+          "ops/readiness/target-submission.schema.json@99bfc2da105cfb6a32820ee3792ab6148969a1560769993bf53d43a7e2c8f2c8",
+          "ops/readiness/trust-policy.schema.json@746328c8aa108b24b40cd0a6a77b9eb2c65e224d19acc1d9e1d508eee73f314f"
+        ],
+        "responseStatus": "NOT_RECEIVED"
+      },
+      {
+        "requestId": "database-custodian/migration-target/authorization",
+        "gate": "migration-target",
+        "kind": "authorization",
+        "branch": null,
+        "affectedGates": [
+          "migration-target"
+        ],
+        "checks": [
+          "candidate identity",
+          "environment",
+          "source commit",
+          "image digest",
+          "window start",
+          "window end",
+          "stop conditions",
+          "cleanup reference"
+        ],
+        "attachments": [
+          "execution-scope document"
+        ],
+        "detail": "Provide the reviewed migration catalog, order, compatibility and irreversible-operation review with backup and cleanup evidence. Stop before any unapproved migration.",
+        "dependencies": {},
+        "currentGateStatuses": {
+          "migration-target": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        "contextReferenceKeys": [
+          "docs/closure/OD07_OWNER_APPROVAL_20261229.md@383c2027cc241bf593b51495a5c4b2fdbcd97289e9860c48bc762e4770454902",
+          "docs/closure/PAPER_AUTHORITY_OPERATIONS_20270102.md@222d4724ad251867529a87ea22efa5730be906543e5dfe68ccb11240486bca94",
+          "docs/closure/PAPER_TRUST_ADMIN_EXECUTION_CHECKLIST_20270102.md@cbe9e61cfb26dd1f6247215dbfba93c30c14c4b4d8a0ad568fbf4c2d3b6ead64",
+          "docs/closure/SECURITY_ADMIN_TRUST_BOOTSTRAP_20270102.md@8c36ce21cbcdee7701afc3c718f7c49fc0bc7ab1dd6c7c4ed3ba38012fbfbecf",
+          "docs/evidence/paper-final-20261218/manifest.json@8ae7e1c5a8030629289f465a83e1534fdc190b97deec17f5647bca7873f8208c",
+          "docs/evidence/paper-final-20270102/regression-run.json@e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5",
+          "docs/evidence/paper-final-20270102/regression.log@62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9",
+          "docs/evidence/paper-parallel-closure-20270102/gate-ledger.json@203d626a7ef9947440dd34152501c9f8df50d7dc2b331bec44fbb46be899b92e",
+          "docs/evidence/paper-parallel-closure-20270102/historical-custody-audit.json@0888a9f4587f25b55bf9a8ffcaab89d4ad1ee550d6647b6e08ccb105d2585c6e",
+          "docs/evidence/paper-parallel-closure-20270102/sha256-manifest.json@3a69aa0ab54e100758188e52b7c230d6cca9b602099db2af9385f4c2386bfcad",
+          "docs/evidence/paper-parallel-closure-20270102/verification.json@e495acfb998bb1a4dc34c911b1796ff5b67a5b621af901b8651fac8999ee1fc0",
+          "docs/evidence/paper-provenance-20270101/PaperProjectPersistencePostgresIntegrationTest.java.snapshot@3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+          "ops/readiness/attestation.schema.json@37d574ea873e3b65210e539b2cb4a341398b5198ea5d825371b715251fde34b6",
+          "ops/readiness/authority-contracts.json@bf34e6215195dac6e742d7af95ab40f386ec0cc685726e7f33d1039693eef34d",
+          "ops/readiness/intake-scope.schema.json@b8acb13a95e3be796d6ba048a78a55b5570dcdb0c647397c8e5553b60d4cae7c",
+          "ops/readiness/intake-time-proof.schema.json@138d5eee56b88fa3c7bbf6ef007624be955d314ccf83fcdf6ddc921d412f829d",
+          "ops/readiness/requirements.json@b6fd4833ed09ba1db910817a5dd0bea71f3739fc2e6ca34615d2b3779a2c3aca",
+          "ops/readiness/supplemental-authorities.json@e6e559546e29bebad48645ed582a3ec4507f0c9506be8624418a4e1de8fff6d6",
+          "ops/readiness/target-observation.schema.json@15f9a706133f39dcc2bb24ec4b37c888d20dbd01370157e8a463566754fca060",
+          "ops/readiness/target-submission.schema.json@99bfc2da105cfb6a32820ee3792ab6148969a1560769993bf53d43a7e2c8f2c8",
+          "ops/readiness/trust-policy.schema.json@746328c8aa108b24b40cd0a6a77b9eb2c65e224d19acc1d9e1d508eee73f314f"
+        ],
+        "responseStatus": "NOT_RECEIVED"
+      },
+      {
+        "requestId": "database-custodian/migration-target/target",
+        "gate": "migration-target",
+        "kind": "target",
+        "branch": null,
+        "affectedGates": [
+          "migration-target"
+        ],
+        "checks": [
+          "application-compatibility",
+          "backup-integrity",
+          "cleanup",
+          "irreversible-operations",
+          "migration-compatibility",
+          "migration-order"
+        ],
+        "attachments": [
+          "target-identity",
+          "backup-report",
+          "migration-report",
+          "per-check observation attachments"
+        ],
+        "detail": "Provide the reviewed migration catalog, order, compatibility and irreversible-operation review with backup and cleanup evidence. Stop before any unapproved migration.",
+        "dependencies": {},
+        "currentGateStatuses": {
+          "migration-target": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        "contextReferenceKeys": [
+          "docs/closure/OD07_OWNER_APPROVAL_20261229.md@383c2027cc241bf593b51495a5c4b2fdbcd97289e9860c48bc762e4770454902",
+          "docs/closure/PAPER_AUTHORITY_OPERATIONS_20270102.md@222d4724ad251867529a87ea22efa5730be906543e5dfe68ccb11240486bca94",
+          "docs/closure/PAPER_TRUST_ADMIN_EXECUTION_CHECKLIST_20270102.md@cbe9e61cfb26dd1f6247215dbfba93c30c14c4b4d8a0ad568fbf4c2d3b6ead64",
+          "docs/closure/SECURITY_ADMIN_TRUST_BOOTSTRAP_20270102.md@8c36ce21cbcdee7701afc3c718f7c49fc0bc7ab1dd6c7c4ed3ba38012fbfbecf",
+          "docs/evidence/paper-final-20261218/manifest.json@8ae7e1c5a8030629289f465a83e1534fdc190b97deec17f5647bca7873f8208c",
+          "docs/evidence/paper-final-20270102/regression-run.json@e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5",
+          "docs/evidence/paper-final-20270102/regression.log@62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9",
+          "docs/evidence/paper-parallel-closure-20270102/gate-ledger.json@203d626a7ef9947440dd34152501c9f8df50d7dc2b331bec44fbb46be899b92e",
+          "docs/evidence/paper-parallel-closure-20270102/historical-custody-audit.json@0888a9f4587f25b55bf9a8ffcaab89d4ad1ee550d6647b6e08ccb105d2585c6e",
+          "docs/evidence/paper-parallel-closure-20270102/sha256-manifest.json@3a69aa0ab54e100758188e52b7c230d6cca9b602099db2af9385f4c2386bfcad",
+          "docs/evidence/paper-parallel-closure-20270102/verification.json@e495acfb998bb1a4dc34c911b1796ff5b67a5b621af901b8651fac8999ee1fc0",
+          "docs/evidence/paper-provenance-20270101/PaperProjectPersistencePostgresIntegrationTest.java.snapshot@3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+          "ops/readiness/attestation.schema.json@37d574ea873e3b65210e539b2cb4a341398b5198ea5d825371b715251fde34b6",
+          "ops/readiness/authority-contracts.json@bf34e6215195dac6e742d7af95ab40f386ec0cc685726e7f33d1039693eef34d",
+          "ops/readiness/intake-scope.schema.json@b8acb13a95e3be796d6ba048a78a55b5570dcdb0c647397c8e5553b60d4cae7c",
+          "ops/readiness/intake-time-proof.schema.json@138d5eee56b88fa3c7bbf6ef007624be955d314ccf83fcdf6ddc921d412f829d",
+          "ops/readiness/requirements.json@b6fd4833ed09ba1db910817a5dd0bea71f3739fc2e6ca34615d2b3779a2c3aca",
+          "ops/readiness/supplemental-authorities.json@e6e559546e29bebad48645ed582a3ec4507f0c9506be8624418a4e1de8fff6d6",
+          "ops/readiness/target-observation.schema.json@15f9a706133f39dcc2bb24ec4b37c888d20dbd01370157e8a463566754fca060",
+          "ops/readiness/target-submission.schema.json@99bfc2da105cfb6a32820ee3792ab6148969a1560769993bf53d43a7e2c8f2c8",
+          "ops/readiness/trust-policy.schema.json@746328c8aa108b24b40cd0a6a77b9eb2c65e224d19acc1d9e1d508eee73f314f"
+        ],
+        "responseStatus": "NOT_RECEIVED"
+      },
+      {
+        "requestId": "database-custodian/recovery-target/authorization",
+        "gate": "recovery-target",
+        "kind": "authorization",
+        "branch": null,
+        "affectedGates": [
+          "recovery-target"
+        ],
+        "checks": [
+          "candidate identity",
+          "environment",
+          "source commit",
+          "image digest",
+          "window start",
+          "window end",
+          "stop conditions",
+          "cleanup reference"
+        ],
+        "attachments": [
+          "execution-scope document"
+        ],
+        "detail": "Provide a protected backup and isolated restore, schema, data, ownership, privilege, RPO/RTO and cleanup evidence. Separate authorization from verification identities.",
+        "dependencies": {},
+        "currentGateStatuses": {
+          "recovery-target": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        "contextReferenceKeys": [
+          "docs/closure/OD07_OWNER_APPROVAL_20261229.md@383c2027cc241bf593b51495a5c4b2fdbcd97289e9860c48bc762e4770454902",
+          "docs/closure/PAPER_AUTHORITY_OPERATIONS_20270102.md@222d4724ad251867529a87ea22efa5730be906543e5dfe68ccb11240486bca94",
+          "docs/closure/PAPER_TRUST_ADMIN_EXECUTION_CHECKLIST_20270102.md@cbe9e61cfb26dd1f6247215dbfba93c30c14c4b4d8a0ad568fbf4c2d3b6ead64",
+          "docs/closure/SECURITY_ADMIN_TRUST_BOOTSTRAP_20270102.md@8c36ce21cbcdee7701afc3c718f7c49fc0bc7ab1dd6c7c4ed3ba38012fbfbecf",
+          "docs/evidence/paper-final-20261218/manifest.json@8ae7e1c5a8030629289f465a83e1534fdc190b97deec17f5647bca7873f8208c",
+          "docs/evidence/paper-parallel-closure-20270102/gate-ledger.json@203d626a7ef9947440dd34152501c9f8df50d7dc2b331bec44fbb46be899b92e",
+          "docs/evidence/paper-parallel-closure-20270102/historical-custody-audit.json@0888a9f4587f25b55bf9a8ffcaab89d4ad1ee550d6647b6e08ccb105d2585c6e",
+          "docs/evidence/paper-parallel-closure-20270102/sha256-manifest.json@3a69aa0ab54e100758188e52b7c230d6cca9b602099db2af9385f4c2386bfcad",
+          "docs/evidence/paper-parallel-closure-20270102/verification.json@e495acfb998bb1a4dc34c911b1796ff5b67a5b621af901b8651fac8999ee1fc0",
+          "docs/evidence/paper-provenance-20270101/PaperProjectPersistencePostgresIntegrationTest.java.snapshot@3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+          "ops/readiness/attestation.schema.json@37d574ea873e3b65210e539b2cb4a341398b5198ea5d825371b715251fde34b6",
+          "ops/readiness/authority-contracts.json@bf34e6215195dac6e742d7af95ab40f386ec0cc685726e7f33d1039693eef34d",
+          "ops/readiness/intake-scope.schema.json@b8acb13a95e3be796d6ba048a78a55b5570dcdb0c647397c8e5553b60d4cae7c",
+          "ops/readiness/intake-time-proof.schema.json@138d5eee56b88fa3c7bbf6ef007624be955d314ccf83fcdf6ddc921d412f829d",
+          "ops/readiness/requirements.json@b6fd4833ed09ba1db910817a5dd0bea71f3739fc2e6ca34615d2b3779a2c3aca",
+          "ops/readiness/supplemental-authorities.json@e6e559546e29bebad48645ed582a3ec4507f0c9506be8624418a4e1de8fff6d6",
+          "ops/readiness/target-observation.schema.json@15f9a706133f39dcc2bb24ec4b37c888d20dbd01370157e8a463566754fca060",
+          "ops/readiness/target-submission.schema.json@99bfc2da105cfb6a32820ee3792ab6148969a1560769993bf53d43a7e2c8f2c8",
+          "ops/readiness/trust-policy.schema.json@746328c8aa108b24b40cd0a6a77b9eb2c65e224d19acc1d9e1d508eee73f314f"
+        ],
+        "responseStatus": "NOT_RECEIVED"
+      },
+      {
+        "requestId": "database-custodian/recovery-target/target",
+        "gate": "recovery-target",
+        "kind": "target",
+        "branch": null,
+        "affectedGates": [
+          "recovery-target"
+        ],
+        "checks": [
+          "backup-integrity",
+          "cleanup",
+          "data",
+          "migration-history",
+          "ownership",
+          "privileges",
+          "restore",
+          "rpo-rto",
+          "schema"
+        ],
+        "attachments": [
+          "target-identity",
+          "recovery-manifest",
+          "per-check observation attachments"
+        ],
+        "detail": "Provide a protected backup and isolated restore, schema, data, ownership, privilege, RPO/RTO and cleanup evidence. Separate authorization from verification identities.",
+        "dependencies": {},
+        "currentGateStatuses": {
+          "recovery-target": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        "contextReferenceKeys": [
+          "docs/closure/OD07_OWNER_APPROVAL_20261229.md@383c2027cc241bf593b51495a5c4b2fdbcd97289e9860c48bc762e4770454902",
+          "docs/closure/PAPER_AUTHORITY_OPERATIONS_20270102.md@222d4724ad251867529a87ea22efa5730be906543e5dfe68ccb11240486bca94",
+          "docs/closure/PAPER_TRUST_ADMIN_EXECUTION_CHECKLIST_20270102.md@cbe9e61cfb26dd1f6247215dbfba93c30c14c4b4d8a0ad568fbf4c2d3b6ead64",
+          "docs/closure/SECURITY_ADMIN_TRUST_BOOTSTRAP_20270102.md@8c36ce21cbcdee7701afc3c718f7c49fc0bc7ab1dd6c7c4ed3ba38012fbfbecf",
+          "docs/evidence/paper-final-20261218/manifest.json@8ae7e1c5a8030629289f465a83e1534fdc190b97deec17f5647bca7873f8208c",
+          "docs/evidence/paper-parallel-closure-20270102/gate-ledger.json@203d626a7ef9947440dd34152501c9f8df50d7dc2b331bec44fbb46be899b92e",
+          "docs/evidence/paper-parallel-closure-20270102/historical-custody-audit.json@0888a9f4587f25b55bf9a8ffcaab89d4ad1ee550d6647b6e08ccb105d2585c6e",
+          "docs/evidence/paper-parallel-closure-20270102/sha256-manifest.json@3a69aa0ab54e100758188e52b7c230d6cca9b602099db2af9385f4c2386bfcad",
+          "docs/evidence/paper-parallel-closure-20270102/verification.json@e495acfb998bb1a4dc34c911b1796ff5b67a5b621af901b8651fac8999ee1fc0",
+          "docs/evidence/paper-provenance-20270101/PaperProjectPersistencePostgresIntegrationTest.java.snapshot@3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+          "ops/readiness/attestation.schema.json@37d574ea873e3b65210e539b2cb4a341398b5198ea5d825371b715251fde34b6",
+          "ops/readiness/authority-contracts.json@bf34e6215195dac6e742d7af95ab40f386ec0cc685726e7f33d1039693eef34d",
+          "ops/readiness/intake-scope.schema.json@b8acb13a95e3be796d6ba048a78a55b5570dcdb0c647397c8e5553b60d4cae7c",
+          "ops/readiness/intake-time-proof.schema.json@138d5eee56b88fa3c7bbf6ef007624be955d314ccf83fcdf6ddc921d412f829d",
+          "ops/readiness/requirements.json@b6fd4833ed09ba1db910817a5dd0bea71f3739fc2e6ca34615d2b3779a2c3aca",
+          "ops/readiness/supplemental-authorities.json@e6e559546e29bebad48645ed582a3ec4507f0c9506be8624418a4e1de8fff6d6",
+          "ops/readiness/target-observation.schema.json@15f9a706133f39dcc2bb24ec4b37c888d20dbd01370157e8a463566754fca060",
+          "ops/readiness/target-submission.schema.json@99bfc2da105cfb6a32820ee3792ab6148969a1560769993bf53d43a7e2c8f2c8",
+          "ops/readiness/trust-policy.schema.json@746328c8aa108b24b40cd0a6a77b9eb2c65e224d19acc1d9e1d508eee73f314f"
+        ],
+        "responseStatus": "NOT_RECEIVED"
+      }
+    ],
+    "delivery-verifier": [
+      {
+        "requestId": "delivery-verifier/mailjet-delivery/target",
+        "gate": "mailjet-delivery",
+        "kind": "target",
+        "branch": null,
+        "affectedGates": [
+          "registration-verification-and-reset",
+          "security-target"
+        ],
+        "checks": [
+          "sender-status",
+          "recipient-receipt",
+          "verification-redemption",
+          "reset-redemption",
+          "replay-denial",
+          "session-revocation"
+        ],
+        "attachments": [
+          "supplemental-observations"
+        ],
+        "detail": "Sender custodian verifies free-plan sender and recipient consent before authorization. Delivery verifier records actual receipt, redemption, replay denial and session revocation. No messages are sent by this package.",
+        "dependencies": {
+          "security-target": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        "currentGateStatuses": {
+          "registration-verification-and-reset": "PASS_LOCAL",
+          "security-target": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        "contextReferenceKeys": [
+          "docs/closure/OD07_OWNER_APPROVAL_20261229.md@383c2027cc241bf593b51495a5c4b2fdbcd97289e9860c48bc762e4770454902",
+          "docs/closure/PAPER_AUTHORITY_OPERATIONS_20270102.md@222d4724ad251867529a87ea22efa5730be906543e5dfe68ccb11240486bca94",
+          "docs/closure/PAPER_TRUST_ADMIN_EXECUTION_CHECKLIST_20270102.md@cbe9e61cfb26dd1f6247215dbfba93c30c14c4b4d8a0ad568fbf4c2d3b6ead64",
+          "docs/closure/SECURITY_ADMIN_TRUST_BOOTSTRAP_20270102.md@8c36ce21cbcdee7701afc3c718f7c49fc0bc7ab1dd6c7c4ed3ba38012fbfbecf",
+          "docs/evidence/paper-final-20261218/manifest.json@8ae7e1c5a8030629289f465a83e1534fdc190b97deec17f5647bca7873f8208c",
+          "docs/evidence/paper-final-20270102/regression-run.json@e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5",
+          "docs/evidence/paper-final-20270102/regression.log@62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9",
+          "docs/evidence/paper-parallel-closure-20270102/gate-ledger.json@203d626a7ef9947440dd34152501c9f8df50d7dc2b331bec44fbb46be899b92e",
+          "docs/evidence/paper-parallel-closure-20270102/historical-custody-audit.json@0888a9f4587f25b55bf9a8ffcaab89d4ad1ee550d6647b6e08ccb105d2585c6e",
+          "docs/evidence/paper-parallel-closure-20270102/sha256-manifest.json@3a69aa0ab54e100758188e52b7c230d6cca9b602099db2af9385f4c2386bfcad",
+          "docs/evidence/paper-parallel-closure-20270102/verification.json@e495acfb998bb1a4dc34c911b1796ff5b67a5b621af901b8651fac8999ee1fc0",
+          "docs/evidence/paper-provenance-20270101/PaperProjectPersistencePostgresIntegrationTest.java.snapshot@3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+          "ops/readiness/attestation.schema.json@37d574ea873e3b65210e539b2cb4a341398b5198ea5d825371b715251fde34b6",
+          "ops/readiness/authority-contracts.json@bf34e6215195dac6e742d7af95ab40f386ec0cc685726e7f33d1039693eef34d",
+          "ops/readiness/intake-scope.schema.json@b8acb13a95e3be796d6ba048a78a55b5570dcdb0c647397c8e5553b60d4cae7c",
+          "ops/readiness/intake-time-proof.schema.json@138d5eee56b88fa3c7bbf6ef007624be955d314ccf83fcdf6ddc921d412f829d",
+          "ops/readiness/requirements.json@b6fd4833ed09ba1db910817a5dd0bea71f3739fc2e6ca34615d2b3779a2c3aca",
+          "ops/readiness/supplemental-authorities.json@e6e559546e29bebad48645ed582a3ec4507f0c9506be8624418a4e1de8fff6d6",
+          "ops/readiness/target-observation.schema.json@15f9a706133f39dcc2bb24ec4b37c888d20dbd01370157e8a463566754fca060",
+          "ops/readiness/target-submission.schema.json@99bfc2da105cfb6a32820ee3792ab6148969a1560769993bf53d43a7e2c8f2c8",
+          "ops/readiness/trust-policy.schema.json@746328c8aa108b24b40cd0a6a77b9eb2c65e224d19acc1d9e1d508eee73f314f"
+        ],
+        "responseStatus": "NOT_RECEIVED"
+      }
+    ],
+    "deployment-owner": [
+      {
+        "requestId": "deployment-owner/deployment-configuration/authorization",
+        "gate": "deployment-configuration",
+        "kind": "authorization",
+        "branch": null,
+        "affectedGates": [
+          "deployment-configuration"
+        ],
+        "checks": [
+          "candidate identity",
+          "environment",
+          "source commit",
+          "image digest",
+          "window start",
+          "window end",
+          "stop conditions",
+          "cleanup reference"
+        ],
+        "attachments": [
+          "execution-scope document"
+        ],
+        "detail": "Provide candidate source and image identity, redacted configuration and secret references, dependency health, proxy, clock and artifact integrity observations. Separate authorization and verification identities.",
+        "dependencies": {},
+        "currentGateStatuses": {
+          "deployment-configuration": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        "contextReferenceKeys": [
+          "docs/closure/OD07_OWNER_APPROVAL_20261229.md@383c2027cc241bf593b51495a5c4b2fdbcd97289e9860c48bc762e4770454902",
+          "docs/closure/PAPER_AUTHORITY_OPERATIONS_20270102.md@222d4724ad251867529a87ea22efa5730be906543e5dfe68ccb11240486bca94",
+          "docs/closure/PAPER_TRUST_ADMIN_EXECUTION_CHECKLIST_20270102.md@cbe9e61cfb26dd1f6247215dbfba93c30c14c4b4d8a0ad568fbf4c2d3b6ead64",
+          "docs/closure/SECURITY_ADMIN_TRUST_BOOTSTRAP_20270102.md@8c36ce21cbcdee7701afc3c718f7c49fc0bc7ab1dd6c7c4ed3ba38012fbfbecf",
+          "docs/evidence/paper-final-20261218/manifest.json@8ae7e1c5a8030629289f465a83e1534fdc190b97deec17f5647bca7873f8208c",
+          "docs/evidence/paper-final-20270102/regression-run.json@e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5",
+          "docs/evidence/paper-final-20270102/regression.log@62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9",
+          "docs/evidence/paper-parallel-closure-20270102/gate-ledger.json@203d626a7ef9947440dd34152501c9f8df50d7dc2b331bec44fbb46be899b92e",
+          "docs/evidence/paper-parallel-closure-20270102/historical-custody-audit.json@0888a9f4587f25b55bf9a8ffcaab89d4ad1ee550d6647b6e08ccb105d2585c6e",
+          "docs/evidence/paper-parallel-closure-20270102/sha256-manifest.json@3a69aa0ab54e100758188e52b7c230d6cca9b602099db2af9385f4c2386bfcad",
+          "docs/evidence/paper-parallel-closure-20270102/verification.json@e495acfb998bb1a4dc34c911b1796ff5b67a5b621af901b8651fac8999ee1fc0",
+          "docs/evidence/paper-provenance-20270101/PaperProjectPersistencePostgresIntegrationTest.java.snapshot@3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+          "ops/readiness/attestation.schema.json@37d574ea873e3b65210e539b2cb4a341398b5198ea5d825371b715251fde34b6",
+          "ops/readiness/authority-contracts.json@bf34e6215195dac6e742d7af95ab40f386ec0cc685726e7f33d1039693eef34d",
+          "ops/readiness/intake-scope.schema.json@b8acb13a95e3be796d6ba048a78a55b5570dcdb0c647397c8e5553b60d4cae7c",
+          "ops/readiness/intake-time-proof.schema.json@138d5eee56b88fa3c7bbf6ef007624be955d314ccf83fcdf6ddc921d412f829d",
+          "ops/readiness/requirements.json@b6fd4833ed09ba1db910817a5dd0bea71f3739fc2e6ca34615d2b3779a2c3aca",
+          "ops/readiness/supplemental-authorities.json@e6e559546e29bebad48645ed582a3ec4507f0c9506be8624418a4e1de8fff6d6",
+          "ops/readiness/target-observation.schema.json@15f9a706133f39dcc2bb24ec4b37c888d20dbd01370157e8a463566754fca060",
+          "ops/readiness/target-submission.schema.json@99bfc2da105cfb6a32820ee3792ab6148969a1560769993bf53d43a7e2c8f2c8",
+          "ops/readiness/trust-policy.schema.json@746328c8aa108b24b40cd0a6a77b9eb2c65e224d19acc1d9e1d508eee73f314f"
+        ],
+        "responseStatus": "NOT_RECEIVED"
+      },
+      {
+        "requestId": "deployment-owner/deployment-configuration/target",
+        "gate": "deployment-configuration",
+        "kind": "target",
+        "branch": null,
+        "affectedGates": [
+          "deployment-configuration"
+        ],
+        "checks": [
+          "artifact-integrity",
+          "cleanup",
+          "clock",
+          "configuration",
+          "dependency-health",
+          "proxy",
+          "secret-references"
+        ],
+        "attachments": [
+          "target-identity",
+          "redacted-config",
+          "per-check observation attachments"
+        ],
+        "detail": "Provide candidate source and image identity, redacted configuration and secret references, dependency health, proxy, clock and artifact integrity observations. Separate authorization and verification identities.",
+        "dependencies": {},
+        "currentGateStatuses": {
+          "deployment-configuration": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        "contextReferenceKeys": [
+          "docs/closure/OD07_OWNER_APPROVAL_20261229.md@383c2027cc241bf593b51495a5c4b2fdbcd97289e9860c48bc762e4770454902",
+          "docs/closure/PAPER_AUTHORITY_OPERATIONS_20270102.md@222d4724ad251867529a87ea22efa5730be906543e5dfe68ccb11240486bca94",
+          "docs/closure/PAPER_TRUST_ADMIN_EXECUTION_CHECKLIST_20270102.md@cbe9e61cfb26dd1f6247215dbfba93c30c14c4b4d8a0ad568fbf4c2d3b6ead64",
+          "docs/closure/SECURITY_ADMIN_TRUST_BOOTSTRAP_20270102.md@8c36ce21cbcdee7701afc3c718f7c49fc0bc7ab1dd6c7c4ed3ba38012fbfbecf",
+          "docs/evidence/paper-final-20261218/manifest.json@8ae7e1c5a8030629289f465a83e1534fdc190b97deec17f5647bca7873f8208c",
+          "docs/evidence/paper-final-20270102/regression-run.json@e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5",
+          "docs/evidence/paper-final-20270102/regression.log@62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9",
+          "docs/evidence/paper-parallel-closure-20270102/gate-ledger.json@203d626a7ef9947440dd34152501c9f8df50d7dc2b331bec44fbb46be899b92e",
+          "docs/evidence/paper-parallel-closure-20270102/historical-custody-audit.json@0888a9f4587f25b55bf9a8ffcaab89d4ad1ee550d6647b6e08ccb105d2585c6e",
+          "docs/evidence/paper-parallel-closure-20270102/sha256-manifest.json@3a69aa0ab54e100758188e52b7c230d6cca9b602099db2af9385f4c2386bfcad",
+          "docs/evidence/paper-parallel-closure-20270102/verification.json@e495acfb998bb1a4dc34c911b1796ff5b67a5b621af901b8651fac8999ee1fc0",
+          "docs/evidence/paper-provenance-20270101/PaperProjectPersistencePostgresIntegrationTest.java.snapshot@3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+          "ops/readiness/attestation.schema.json@37d574ea873e3b65210e539b2cb4a341398b5198ea5d825371b715251fde34b6",
+          "ops/readiness/authority-contracts.json@bf34e6215195dac6e742d7af95ab40f386ec0cc685726e7f33d1039693eef34d",
+          "ops/readiness/intake-scope.schema.json@b8acb13a95e3be796d6ba048a78a55b5570dcdb0c647397c8e5553b60d4cae7c",
+          "ops/readiness/intake-time-proof.schema.json@138d5eee56b88fa3c7bbf6ef007624be955d314ccf83fcdf6ddc921d412f829d",
+          "ops/readiness/requirements.json@b6fd4833ed09ba1db910817a5dd0bea71f3739fc2e6ca34615d2b3779a2c3aca",
+          "ops/readiness/supplemental-authorities.json@e6e559546e29bebad48645ed582a3ec4507f0c9506be8624418a4e1de8fff6d6",
+          "ops/readiness/target-observation.schema.json@15f9a706133f39dcc2bb24ec4b37c888d20dbd01370157e8a463566754fca060",
+          "ops/readiness/target-submission.schema.json@99bfc2da105cfb6a32820ee3792ab6148969a1560769993bf53d43a7e2c8f2c8",
+          "ops/readiness/trust-policy.schema.json@746328c8aa108b24b40cd0a6a77b9eb2c65e224d19acc1d9e1d508eee73f314f"
+        ],
+        "responseStatus": "NOT_RECEIVED"
+      },
+      {
+        "requestId": "deployment-owner/paper-activation/authorization",
+        "gate": "paper-activation",
+        "kind": "authorization",
+        "branch": null,
+        "affectedGates": [
+          "paper-activation"
+        ],
+        "checks": [
+          "paper-owner",
+          "od07-owner",
+          "rollback-target",
+          "routes",
+          "window",
+          "stop conditions"
+        ],
+        "attachments": [
+          "paper-activation-scope"
+        ],
+        "detail": "Supply a separately signed paper-activation-scope with exact routes, candidate, environment, window, limits, rollback and owner disposition references and stop conditions. All dependencies must pass first. This packet performs no activation.",
+        "dependencies": {
+          "clock-target": "BLOCKED_EXTERNAL_EVIDENCE",
+          "cursor-target": "BLOCKED_EXTERNAL_EVIDENCE",
+          "deployment-configuration": "BLOCKED_EXTERNAL_EVIDENCE",
+          "migration-target": "BLOCKED_EXTERNAL_EVIDENCE",
+          "od07-owner": "BLOCKED_OWNER_DECISION",
+          "paper-history": "NOT_SATISFIED",
+          "paper-owner": "BLOCKED_OWNER_DECISION",
+          "proxy-target": "BLOCKED_EXTERNAL_EVIDENCE",
+          "recovery-target": "BLOCKED_EXTERNAL_EVIDENCE",
+          "resource-policy-comparison": "BLOCKED_EXTERNAL_EVIDENCE",
+          "resource-target": "BLOCKED_EXTERNAL_EVIDENCE",
+          "rollback-target": "BLOCKED_EXTERNAL_EVIDENCE",
+          "security-target": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        "currentGateStatuses": {
+          "paper-activation": "NOT_AUTHORIZED"
+        },
+        "contextReferenceKeys": [
+          "docs/closure/OD07_OWNER_APPROVAL_20261229.md@383c2027cc241bf593b51495a5c4b2fdbcd97289e9860c48bc762e4770454902",
+          "docs/closure/PAPER_AUTHORITY_OPERATIONS_20270102.md@222d4724ad251867529a87ea22efa5730be906543e5dfe68ccb11240486bca94",
+          "docs/closure/PAPER_TRUST_ADMIN_EXECUTION_CHECKLIST_20270102.md@cbe9e61cfb26dd1f6247215dbfba93c30c14c4b4d8a0ad568fbf4c2d3b6ead64",
+          "docs/closure/SECURITY_ADMIN_TRUST_BOOTSTRAP_20270102.md@8c36ce21cbcdee7701afc3c718f7c49fc0bc7ab1dd6c7c4ed3ba38012fbfbecf",
+          "docs/evidence/paper-final-20261218/manifest.json@8ae7e1c5a8030629289f465a83e1534fdc190b97deec17f5647bca7873f8208c",
+          "docs/evidence/paper-final-20270102/regression-run.json@e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5",
+          "docs/evidence/paper-final-20270102/regression.log@62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9",
+          "docs/evidence/paper-parallel-closure-20270102/gate-ledger.json@203d626a7ef9947440dd34152501c9f8df50d7dc2b331bec44fbb46be899b92e",
+          "docs/evidence/paper-parallel-closure-20270102/historical-custody-audit.json@0888a9f4587f25b55bf9a8ffcaab89d4ad1ee550d6647b6e08ccb105d2585c6e",
+          "docs/evidence/paper-parallel-closure-20270102/sha256-manifest.json@3a69aa0ab54e100758188e52b7c230d6cca9b602099db2af9385f4c2386bfcad",
+          "docs/evidence/paper-parallel-closure-20270102/verification.json@e495acfb998bb1a4dc34c911b1796ff5b67a5b621af901b8651fac8999ee1fc0",
+          "docs/evidence/paper-provenance-20270101/PaperProjectPersistencePostgresIntegrationTest.java.snapshot@3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+          "ops/readiness/attestation.schema.json@37d574ea873e3b65210e539b2cb4a341398b5198ea5d825371b715251fde34b6",
+          "ops/readiness/authority-contracts.json@bf34e6215195dac6e742d7af95ab40f386ec0cc685726e7f33d1039693eef34d",
+          "ops/readiness/intake-scope.schema.json@b8acb13a95e3be796d6ba048a78a55b5570dcdb0c647397c8e5553b60d4cae7c",
+          "ops/readiness/intake-time-proof.schema.json@138d5eee56b88fa3c7bbf6ef007624be955d314ccf83fcdf6ddc921d412f829d",
+          "ops/readiness/paper_decisions.py@8cfc02f483b1dfec4acac55fdf9d5b63cc15c4a09dc1f8e74eaa5629980a0fdc",
+          "ops/readiness/requirements.json@b6fd4833ed09ba1db910817a5dd0bea71f3739fc2e6ca34615d2b3779a2c3aca",
+          "ops/readiness/supplemental-authorities.json@e6e559546e29bebad48645ed582a3ec4507f0c9506be8624418a4e1de8fff6d6",
+          "ops/readiness/target-observation.schema.json@15f9a706133f39dcc2bb24ec4b37c888d20dbd01370157e8a463566754fca060",
+          "ops/readiness/target-submission.schema.json@99bfc2da105cfb6a32820ee3792ab6148969a1560769993bf53d43a7e2c8f2c8",
+          "ops/readiness/trust-policy.schema.json@746328c8aa108b24b40cd0a6a77b9eb2c65e224d19acc1d9e1d508eee73f314f"
+        ],
+        "responseStatus": "NOT_RECEIVED"
+      },
+      {
+        "requestId": "deployment-owner/rollback-target/authorization",
+        "gate": "rollback-target",
+        "kind": "authorization",
+        "branch": null,
+        "affectedGates": [
+          "rollback-target"
+        ],
+        "checks": [
+          "candidate identity",
+          "environment",
+          "source commit",
+          "image digest",
+          "window start",
+          "window end",
+          "stop conditions",
+          "cleanup reference"
+        ],
+        "attachments": [
+          "execution-scope document"
+        ],
+        "detail": "Provide isolated restore and rollback readiness, irreversible-operation review, RPO/RTO, monitoring and cleanup. Do not assume migrations can be reversed.",
+        "dependencies": {},
+        "currentGateStatuses": {
+          "rollback-target": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        "contextReferenceKeys": [
+          "docs/closure/OD07_OWNER_APPROVAL_20261229.md@383c2027cc241bf593b51495a5c4b2fdbcd97289e9860c48bc762e4770454902",
+          "docs/closure/PAPER_AUTHORITY_OPERATIONS_20270102.md@222d4724ad251867529a87ea22efa5730be906543e5dfe68ccb11240486bca94",
+          "docs/closure/PAPER_TRUST_ADMIN_EXECUTION_CHECKLIST_20270102.md@cbe9e61cfb26dd1f6247215dbfba93c30c14c4b4d8a0ad568fbf4c2d3b6ead64",
+          "docs/closure/SECURITY_ADMIN_TRUST_BOOTSTRAP_20270102.md@8c36ce21cbcdee7701afc3c718f7c49fc0bc7ab1dd6c7c4ed3ba38012fbfbecf",
+          "docs/evidence/paper-final-20261218/manifest.json@8ae7e1c5a8030629289f465a83e1534fdc190b97deec17f5647bca7873f8208c",
+          "docs/evidence/paper-final-20270102/regression-run.json@e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5",
+          "docs/evidence/paper-final-20270102/regression.log@62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9",
+          "docs/evidence/paper-parallel-closure-20270102/gate-ledger.json@203d626a7ef9947440dd34152501c9f8df50d7dc2b331bec44fbb46be899b92e",
+          "docs/evidence/paper-parallel-closure-20270102/historical-custody-audit.json@0888a9f4587f25b55bf9a8ffcaab89d4ad1ee550d6647b6e08ccb105d2585c6e",
+          "docs/evidence/paper-parallel-closure-20270102/sha256-manifest.json@3a69aa0ab54e100758188e52b7c230d6cca9b602099db2af9385f4c2386bfcad",
+          "docs/evidence/paper-parallel-closure-20270102/verification.json@e495acfb998bb1a4dc34c911b1796ff5b67a5b621af901b8651fac8999ee1fc0",
+          "docs/evidence/paper-provenance-20270101/PaperProjectPersistencePostgresIntegrationTest.java.snapshot@3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+          "ops/readiness/attestation.schema.json@37d574ea873e3b65210e539b2cb4a341398b5198ea5d825371b715251fde34b6",
+          "ops/readiness/authority-contracts.json@bf34e6215195dac6e742d7af95ab40f386ec0cc685726e7f33d1039693eef34d",
+          "ops/readiness/intake-scope.schema.json@b8acb13a95e3be796d6ba048a78a55b5570dcdb0c647397c8e5553b60d4cae7c",
+          "ops/readiness/intake-time-proof.schema.json@138d5eee56b88fa3c7bbf6ef007624be955d314ccf83fcdf6ddc921d412f829d",
+          "ops/readiness/requirements.json@b6fd4833ed09ba1db910817a5dd0bea71f3739fc2e6ca34615d2b3779a2c3aca",
+          "ops/readiness/supplemental-authorities.json@e6e559546e29bebad48645ed582a3ec4507f0c9506be8624418a4e1de8fff6d6",
+          "ops/readiness/target-observation.schema.json@15f9a706133f39dcc2bb24ec4b37c888d20dbd01370157e8a463566754fca060",
+          "ops/readiness/target-submission.schema.json@99bfc2da105cfb6a32820ee3792ab6148969a1560769993bf53d43a7e2c8f2c8",
+          "ops/readiness/trust-policy.schema.json@746328c8aa108b24b40cd0a6a77b9eb2c65e224d19acc1d9e1d508eee73f314f"
+        ],
+        "responseStatus": "NOT_RECEIVED"
+      }
+    ],
+    "deployment-security-owner": [
+      {
+        "requestId": "deployment-security-owner/cursor-target/authorization",
+        "gate": "cursor-target",
+        "kind": "authorization",
+        "branch": null,
+        "affectedGates": [
+          "cursor-target"
+        ],
+        "checks": [
+          "candidate identity",
+          "environment",
+          "source commit",
+          "image digest",
+          "window start",
+          "window end",
+          "stop conditions",
+          "cleanup reference"
+        ],
+        "attachments": [
+          "execution-scope document"
+        ],
+        "detail": "Provide candidate-bound key custody, rotation, retained-decrypt, revocation, nonce uniqueness and clock observations. Use key references only. The deployment security owner authorizes; the key custodian independently verifies.",
+        "dependencies": {},
+        "currentGateStatuses": {
+          "cursor-target": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        "contextReferenceKeys": [
+          "docs/closure/OD07_OWNER_APPROVAL_20261229.md@383c2027cc241bf593b51495a5c4b2fdbcd97289e9860c48bc762e4770454902",
+          "docs/closure/PAPER_AUTHORITY_OPERATIONS_20270102.md@222d4724ad251867529a87ea22efa5730be906543e5dfe68ccb11240486bca94",
+          "docs/closure/PAPER_TRUST_ADMIN_EXECUTION_CHECKLIST_20270102.md@cbe9e61cfb26dd1f6247215dbfba93c30c14c4b4d8a0ad568fbf4c2d3b6ead64",
+          "docs/closure/SECURITY_ADMIN_TRUST_BOOTSTRAP_20270102.md@8c36ce21cbcdee7701afc3c718f7c49fc0bc7ab1dd6c7c4ed3ba38012fbfbecf",
+          "docs/evidence/paper-final-20261218/manifest.json@8ae7e1c5a8030629289f465a83e1534fdc190b97deec17f5647bca7873f8208c",
+          "docs/evidence/paper-parallel-closure-20270102/gate-ledger.json@203d626a7ef9947440dd34152501c9f8df50d7dc2b331bec44fbb46be899b92e",
+          "docs/evidence/paper-parallel-closure-20270102/historical-custody-audit.json@0888a9f4587f25b55bf9a8ffcaab89d4ad1ee550d6647b6e08ccb105d2585c6e",
+          "docs/evidence/paper-parallel-closure-20270102/sha256-manifest.json@3a69aa0ab54e100758188e52b7c230d6cca9b602099db2af9385f4c2386bfcad",
+          "docs/evidence/paper-parallel-closure-20270102/verification.json@e495acfb998bb1a4dc34c911b1796ff5b67a5b621af901b8651fac8999ee1fc0",
+          "docs/evidence/paper-provenance-20270101/PaperProjectPersistencePostgresIntegrationTest.java.snapshot@3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+          "ops/readiness/attestation.schema.json@37d574ea873e3b65210e539b2cb4a341398b5198ea5d825371b715251fde34b6",
+          "ops/readiness/authority-contracts.json@bf34e6215195dac6e742d7af95ab40f386ec0cc685726e7f33d1039693eef34d",
+          "ops/readiness/intake-scope.schema.json@b8acb13a95e3be796d6ba048a78a55b5570dcdb0c647397c8e5553b60d4cae7c",
+          "ops/readiness/intake-time-proof.schema.json@138d5eee56b88fa3c7bbf6ef007624be955d314ccf83fcdf6ddc921d412f829d",
+          "ops/readiness/requirements.json@b6fd4833ed09ba1db910817a5dd0bea71f3739fc2e6ca34615d2b3779a2c3aca",
+          "ops/readiness/supplemental-authorities.json@e6e559546e29bebad48645ed582a3ec4507f0c9506be8624418a4e1de8fff6d6",
+          "ops/readiness/target-observation.schema.json@15f9a706133f39dcc2bb24ec4b37c888d20dbd01370157e8a463566754fca060",
+          "ops/readiness/target-submission.schema.json@99bfc2da105cfb6a32820ee3792ab6148969a1560769993bf53d43a7e2c8f2c8",
+          "ops/readiness/trust-policy.schema.json@746328c8aa108b24b40cd0a6a77b9eb2c65e224d19acc1d9e1d508eee73f314f"
+        ],
+        "responseStatus": "NOT_RECEIVED"
+      },
+      {
+        "requestId": "deployment-security-owner/proxy-target/authorization",
+        "gate": "proxy-target",
+        "kind": "authorization",
+        "branch": null,
+        "affectedGates": [
+          "proxy-target"
+        ],
+        "checks": [
+          "candidate identity",
+          "environment",
+          "source commit",
+          "image digest",
+          "window start",
+          "window end",
+          "stop conditions",
+          "cleanup reference"
+        ],
+        "attachments": [
+          "execution-scope document"
+        ],
+        "detail": "Provide trusted peer policy and ingress observations, header overwrite and direct-origin denial, bound to the actual candidate. Use sanitized address mappings and retain original observations under custodian control.",
+        "dependencies": {},
+        "currentGateStatuses": {
+          "proxy-target": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        "contextReferenceKeys": [
+          "docs/closure/OD07_OWNER_APPROVAL_20261229.md@383c2027cc241bf593b51495a5c4b2fdbcd97289e9860c48bc762e4770454902",
+          "docs/closure/PAPER_AUTHORITY_OPERATIONS_20270102.md@222d4724ad251867529a87ea22efa5730be906543e5dfe68ccb11240486bca94",
+          "docs/closure/PAPER_TRUST_ADMIN_EXECUTION_CHECKLIST_20270102.md@cbe9e61cfb26dd1f6247215dbfba93c30c14c4b4d8a0ad568fbf4c2d3b6ead64",
+          "docs/closure/SECURITY_ADMIN_TRUST_BOOTSTRAP_20270102.md@8c36ce21cbcdee7701afc3c718f7c49fc0bc7ab1dd6c7c4ed3ba38012fbfbecf",
+          "docs/evidence/paper-final-20261218/manifest.json@8ae7e1c5a8030629289f465a83e1534fdc190b97deec17f5647bca7873f8208c",
+          "docs/evidence/paper-parallel-closure-20270102/gate-ledger.json@203d626a7ef9947440dd34152501c9f8df50d7dc2b331bec44fbb46be899b92e",
+          "docs/evidence/paper-parallel-closure-20270102/historical-custody-audit.json@0888a9f4587f25b55bf9a8ffcaab89d4ad1ee550d6647b6e08ccb105d2585c6e",
+          "docs/evidence/paper-parallel-closure-20270102/sha256-manifest.json@3a69aa0ab54e100758188e52b7c230d6cca9b602099db2af9385f4c2386bfcad",
+          "docs/evidence/paper-parallel-closure-20270102/verification.json@e495acfb998bb1a4dc34c911b1796ff5b67a5b621af901b8651fac8999ee1fc0",
+          "docs/evidence/paper-provenance-20270101/PaperProjectPersistencePostgresIntegrationTest.java.snapshot@3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+          "ops/readiness/attestation.schema.json@37d574ea873e3b65210e539b2cb4a341398b5198ea5d825371b715251fde34b6",
+          "ops/readiness/authority-contracts.json@bf34e6215195dac6e742d7af95ab40f386ec0cc685726e7f33d1039693eef34d",
+          "ops/readiness/intake-scope.schema.json@b8acb13a95e3be796d6ba048a78a55b5570dcdb0c647397c8e5553b60d4cae7c",
+          "ops/readiness/intake-time-proof.schema.json@138d5eee56b88fa3c7bbf6ef007624be955d314ccf83fcdf6ddc921d412f829d",
+          "ops/readiness/requirements.json@b6fd4833ed09ba1db910817a5dd0bea71f3739fc2e6ca34615d2b3779a2c3aca",
+          "ops/readiness/supplemental-authorities.json@e6e559546e29bebad48645ed582a3ec4507f0c9506be8624418a4e1de8fff6d6",
+          "ops/readiness/target-observation.schema.json@15f9a706133f39dcc2bb24ec4b37c888d20dbd01370157e8a463566754fca060",
+          "ops/readiness/target-submission.schema.json@99bfc2da105cfb6a32820ee3792ab6148969a1560769993bf53d43a7e2c8f2c8",
+          "ops/readiness/trust-policy.schema.json@746328c8aa108b24b40cd0a6a77b9eb2c65e224d19acc1d9e1d508eee73f314f"
+        ],
+        "responseStatus": "NOT_RECEIVED"
+      },
+      {
+        "requestId": "deployment-security-owner/proxy-target/target",
+        "gate": "proxy-target",
+        "kind": "target",
+        "branch": null,
+        "affectedGates": [
+          "proxy-target"
+        ],
+        "checks": [
+          "cleanup",
+          "direct-access",
+          "header-sanitization",
+          "proxy-peers",
+          "request-path"
+        ],
+        "attachments": [
+          "target-identity",
+          "security-manifest",
+          "ingress-policy",
+          "ingress-observations",
+          "per-check observation attachments"
+        ],
+        "detail": "Provide trusted peer policy and ingress observations, header overwrite and direct-origin denial, bound to the actual candidate. Use sanitized address mappings and retain original observations under custodian control.",
+        "dependencies": {},
+        "currentGateStatuses": {
+          "proxy-target": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        "contextReferenceKeys": [
+          "docs/closure/OD07_OWNER_APPROVAL_20261229.md@383c2027cc241bf593b51495a5c4b2fdbcd97289e9860c48bc762e4770454902",
+          "docs/closure/PAPER_AUTHORITY_OPERATIONS_20270102.md@222d4724ad251867529a87ea22efa5730be906543e5dfe68ccb11240486bca94",
+          "docs/closure/PAPER_TRUST_ADMIN_EXECUTION_CHECKLIST_20270102.md@cbe9e61cfb26dd1f6247215dbfba93c30c14c4b4d8a0ad568fbf4c2d3b6ead64",
+          "docs/closure/SECURITY_ADMIN_TRUST_BOOTSTRAP_20270102.md@8c36ce21cbcdee7701afc3c718f7c49fc0bc7ab1dd6c7c4ed3ba38012fbfbecf",
+          "docs/evidence/paper-final-20261218/manifest.json@8ae7e1c5a8030629289f465a83e1534fdc190b97deec17f5647bca7873f8208c",
+          "docs/evidence/paper-parallel-closure-20270102/gate-ledger.json@203d626a7ef9947440dd34152501c9f8df50d7dc2b331bec44fbb46be899b92e",
+          "docs/evidence/paper-parallel-closure-20270102/historical-custody-audit.json@0888a9f4587f25b55bf9a8ffcaab89d4ad1ee550d6647b6e08ccb105d2585c6e",
+          "docs/evidence/paper-parallel-closure-20270102/sha256-manifest.json@3a69aa0ab54e100758188e52b7c230d6cca9b602099db2af9385f4c2386bfcad",
+          "docs/evidence/paper-parallel-closure-20270102/verification.json@e495acfb998bb1a4dc34c911b1796ff5b67a5b621af901b8651fac8999ee1fc0",
+          "docs/evidence/paper-provenance-20270101/PaperProjectPersistencePostgresIntegrationTest.java.snapshot@3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+          "ops/readiness/attestation.schema.json@37d574ea873e3b65210e539b2cb4a341398b5198ea5d825371b715251fde34b6",
+          "ops/readiness/authority-contracts.json@bf34e6215195dac6e742d7af95ab40f386ec0cc685726e7f33d1039693eef34d",
+          "ops/readiness/intake-scope.schema.json@b8acb13a95e3be796d6ba048a78a55b5570dcdb0c647397c8e5553b60d4cae7c",
+          "ops/readiness/intake-time-proof.schema.json@138d5eee56b88fa3c7bbf6ef007624be955d314ccf83fcdf6ddc921d412f829d",
+          "ops/readiness/requirements.json@b6fd4833ed09ba1db910817a5dd0bea71f3739fc2e6ca34615d2b3779a2c3aca",
+          "ops/readiness/supplemental-authorities.json@e6e559546e29bebad48645ed582a3ec4507f0c9506be8624418a4e1de8fff6d6",
+          "ops/readiness/target-observation.schema.json@15f9a706133f39dcc2bb24ec4b37c888d20dbd01370157e8a463566754fca060",
+          "ops/readiness/target-submission.schema.json@99bfc2da105cfb6a32820ee3792ab6148969a1560769993bf53d43a7e2c8f2c8",
+          "ops/readiness/trust-policy.schema.json@746328c8aa108b24b40cd0a6a77b9eb2c65e224d19acc1d9e1d508eee73f314f"
+        ],
+        "responseStatus": "NOT_RECEIVED"
+      },
+      {
+        "requestId": "deployment-security-owner/resource-target/authorization",
+        "gate": "resource-target",
+        "kind": "authorization",
+        "branch": null,
+        "affectedGates": [
+          "resource-target"
+        ],
+        "checks": [
+          "candidate identity",
+          "environment",
+          "source commit",
+          "image digest",
+          "window start",
+          "window end",
+          "stop conditions",
+          "cleanup reference"
+        ],
+        "attachments": [
+          "execution-scope document"
+        ],
+        "detail": "Provide authorized bounded CSV/PDF sequential and concurrent observations, correctness, fingerprints, memory, cancellation and cleanup. Bind the ten OD-07 policy observations to the actual candidate.",
+        "dependencies": {},
+        "currentGateStatuses": {
+          "resource-target": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        "contextReferenceKeys": [
+          "docs/closure/OD07_OWNER_APPROVAL_20261229.md@383c2027cc241bf593b51495a5c4b2fdbcd97289e9860c48bc762e4770454902",
+          "docs/closure/PAPER_AUTHORITY_OPERATIONS_20270102.md@222d4724ad251867529a87ea22efa5730be906543e5dfe68ccb11240486bca94",
+          "docs/closure/PAPER_TRUST_ADMIN_EXECUTION_CHECKLIST_20270102.md@cbe9e61cfb26dd1f6247215dbfba93c30c14c4b4d8a0ad568fbf4c2d3b6ead64",
+          "docs/closure/SECURITY_ADMIN_TRUST_BOOTSTRAP_20270102.md@8c36ce21cbcdee7701afc3c718f7c49fc0bc7ab1dd6c7c4ed3ba38012fbfbecf",
+          "docs/evidence/paper-final-20261218/manifest.json@8ae7e1c5a8030629289f465a83e1534fdc190b97deec17f5647bca7873f8208c",
+          "docs/evidence/paper-final-20270102/regression-run.json@e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5",
+          "docs/evidence/paper-final-20270102/regression.log@62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9",
+          "docs/evidence/paper-parallel-closure-20270102/gate-ledger.json@203d626a7ef9947440dd34152501c9f8df50d7dc2b331bec44fbb46be899b92e",
+          "docs/evidence/paper-parallel-closure-20270102/historical-custody-audit.json@0888a9f4587f25b55bf9a8ffcaab89d4ad1ee550d6647b6e08ccb105d2585c6e",
+          "docs/evidence/paper-parallel-closure-20270102/sha256-manifest.json@3a69aa0ab54e100758188e52b7c230d6cca9b602099db2af9385f4c2386bfcad",
+          "docs/evidence/paper-parallel-closure-20270102/verification.json@e495acfb998bb1a4dc34c911b1796ff5b67a5b621af901b8651fac8999ee1fc0",
+          "docs/evidence/paper-provenance-20270101/PaperProjectPersistencePostgresIntegrationTest.java.snapshot@3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+          "ops/readiness/attestation.schema.json@37d574ea873e3b65210e539b2cb4a341398b5198ea5d825371b715251fde34b6",
+          "ops/readiness/authority-contracts.json@bf34e6215195dac6e742d7af95ab40f386ec0cc685726e7f33d1039693eef34d",
+          "ops/readiness/evaluate_resource_limits.py@43145b97d66d09986f022697613c1cf9c6e70ff0a47a1d77c077bd4d12aeb894",
+          "ops/readiness/intake-scope.schema.json@b8acb13a95e3be796d6ba048a78a55b5570dcdb0c647397c8e5553b60d4cae7c",
+          "ops/readiness/intake-time-proof.schema.json@138d5eee56b88fa3c7bbf6ef007624be955d314ccf83fcdf6ddc921d412f829d",
+          "ops/readiness/requirements.json@b6fd4833ed09ba1db910817a5dd0bea71f3739fc2e6ca34615d2b3779a2c3aca",
+          "ops/readiness/supplemental-authorities.json@e6e559546e29bebad48645ed582a3ec4507f0c9506be8624418a4e1de8fff6d6",
+          "ops/readiness/target-observation.schema.json@15f9a706133f39dcc2bb24ec4b37c888d20dbd01370157e8a463566754fca060",
+          "ops/readiness/target-submission.schema.json@99bfc2da105cfb6a32820ee3792ab6148969a1560769993bf53d43a7e2c8f2c8",
+          "ops/readiness/trust-policy.schema.json@746328c8aa108b24b40cd0a6a77b9eb2c65e224d19acc1d9e1d508eee73f314f"
+        ],
+        "responseStatus": "NOT_RECEIVED"
+      },
+      {
+        "requestId": "deployment-security-owner/security-target/authorization",
+        "gate": "security-target",
+        "kind": "authorization",
+        "branch": null,
+        "affectedGates": [
+          "security-target"
+        ],
+        "checks": [
+          "candidate identity",
+          "environment",
+          "source commit",
+          "image digest",
+          "window start",
+          "window end",
+          "stop conditions",
+          "cleanup reference"
+        ],
+        "attachments": [
+          "execution-scope document"
+        ],
+        "detail": "Provide security handoff and review covering sessions, reset, CSRF, ownership, rate limits, redaction, database privileges and key custody. Authorization and verification require distinct identities and keys.",
+        "dependencies": {},
+        "currentGateStatuses": {
+          "security-target": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        "contextReferenceKeys": [
+          "docs/closure/OD07_OWNER_APPROVAL_20261229.md@383c2027cc241bf593b51495a5c4b2fdbcd97289e9860c48bc762e4770454902",
+          "docs/closure/PAPER_AUTHORITY_OPERATIONS_20270102.md@222d4724ad251867529a87ea22efa5730be906543e5dfe68ccb11240486bca94",
+          "docs/closure/PAPER_TRUST_ADMIN_EXECUTION_CHECKLIST_20270102.md@cbe9e61cfb26dd1f6247215dbfba93c30c14c4b4d8a0ad568fbf4c2d3b6ead64",
+          "docs/closure/SECURITY_ADMIN_TRUST_BOOTSTRAP_20270102.md@8c36ce21cbcdee7701afc3c718f7c49fc0bc7ab1dd6c7c4ed3ba38012fbfbecf",
+          "docs/evidence/paper-final-20261218/manifest.json@8ae7e1c5a8030629289f465a83e1534fdc190b97deec17f5647bca7873f8208c",
+          "docs/evidence/paper-parallel-closure-20270102/gate-ledger.json@203d626a7ef9947440dd34152501c9f8df50d7dc2b331bec44fbb46be899b92e",
+          "docs/evidence/paper-parallel-closure-20270102/historical-custody-audit.json@0888a9f4587f25b55bf9a8ffcaab89d4ad1ee550d6647b6e08ccb105d2585c6e",
+          "docs/evidence/paper-parallel-closure-20270102/sha256-manifest.json@3a69aa0ab54e100758188e52b7c230d6cca9b602099db2af9385f4c2386bfcad",
+          "docs/evidence/paper-parallel-closure-20270102/verification.json@e495acfb998bb1a4dc34c911b1796ff5b67a5b621af901b8651fac8999ee1fc0",
+          "docs/evidence/paper-provenance-20270101/PaperProjectPersistencePostgresIntegrationTest.java.snapshot@3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+          "ops/readiness/attestation.schema.json@37d574ea873e3b65210e539b2cb4a341398b5198ea5d825371b715251fde34b6",
+          "ops/readiness/authority-contracts.json@bf34e6215195dac6e742d7af95ab40f386ec0cc685726e7f33d1039693eef34d",
+          "ops/readiness/intake-scope.schema.json@b8acb13a95e3be796d6ba048a78a55b5570dcdb0c647397c8e5553b60d4cae7c",
+          "ops/readiness/intake-time-proof.schema.json@138d5eee56b88fa3c7bbf6ef007624be955d314ccf83fcdf6ddc921d412f829d",
+          "ops/readiness/requirements.json@b6fd4833ed09ba1db910817a5dd0bea71f3739fc2e6ca34615d2b3779a2c3aca",
+          "ops/readiness/supplemental-authorities.json@e6e559546e29bebad48645ed582a3ec4507f0c9506be8624418a4e1de8fff6d6",
+          "ops/readiness/target-observation.schema.json@15f9a706133f39dcc2bb24ec4b37c888d20dbd01370157e8a463566754fca060",
+          "ops/readiness/target-submission.schema.json@99bfc2da105cfb6a32820ee3792ab6148969a1560769993bf53d43a7e2c8f2c8",
+          "ops/readiness/trust-policy.schema.json@746328c8aa108b24b40cd0a6a77b9eb2c65e224d19acc1d9e1d508eee73f314f"
+        ],
+        "responseStatus": "NOT_RECEIVED"
+      },
+      {
+        "requestId": "deployment-security-owner/security-target/target",
+        "gate": "security-target",
+        "kind": "target",
+        "branch": null,
+        "affectedGates": [
+          "security-target"
+        ],
+        "checks": [
+          "authentication-session",
+          "cleanup",
+          "csrf-origin",
+          "database-privileges",
+          "findings-disposition",
+          "key-custody",
+          "key-rotation",
+          "ownership",
+          "rate-limits",
+          "redaction",
+          "reset-verification"
+        ],
+        "attachments": [
+          "target-identity",
+          "security-manifest",
+          "security-review",
+          "per-check observation attachments"
+        ],
+        "detail": "Provide security handoff and review covering sessions, reset, CSRF, ownership, rate limits, redaction, database privileges and key custody. Authorization and verification require distinct identities and keys.",
+        "dependencies": {},
+        "currentGateStatuses": {
+          "security-target": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        "contextReferenceKeys": [
+          "docs/closure/OD07_OWNER_APPROVAL_20261229.md@383c2027cc241bf593b51495a5c4b2fdbcd97289e9860c48bc762e4770454902",
+          "docs/closure/PAPER_AUTHORITY_OPERATIONS_20270102.md@222d4724ad251867529a87ea22efa5730be906543e5dfe68ccb11240486bca94",
+          "docs/closure/PAPER_TRUST_ADMIN_EXECUTION_CHECKLIST_20270102.md@cbe9e61cfb26dd1f6247215dbfba93c30c14c4b4d8a0ad568fbf4c2d3b6ead64",
+          "docs/closure/SECURITY_ADMIN_TRUST_BOOTSTRAP_20270102.md@8c36ce21cbcdee7701afc3c718f7c49fc0bc7ab1dd6c7c4ed3ba38012fbfbecf",
+          "docs/evidence/paper-final-20261218/manifest.json@8ae7e1c5a8030629289f465a83e1534fdc190b97deec17f5647bca7873f8208c",
+          "docs/evidence/paper-parallel-closure-20270102/gate-ledger.json@203d626a7ef9947440dd34152501c9f8df50d7dc2b331bec44fbb46be899b92e",
+          "docs/evidence/paper-parallel-closure-20270102/historical-custody-audit.json@0888a9f4587f25b55bf9a8ffcaab89d4ad1ee550d6647b6e08ccb105d2585c6e",
+          "docs/evidence/paper-parallel-closure-20270102/sha256-manifest.json@3a69aa0ab54e100758188e52b7c230d6cca9b602099db2af9385f4c2386bfcad",
+          "docs/evidence/paper-parallel-closure-20270102/verification.json@e495acfb998bb1a4dc34c911b1796ff5b67a5b621af901b8651fac8999ee1fc0",
+          "docs/evidence/paper-provenance-20270101/PaperProjectPersistencePostgresIntegrationTest.java.snapshot@3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+          "ops/readiness/attestation.schema.json@37d574ea873e3b65210e539b2cb4a341398b5198ea5d825371b715251fde34b6",
+          "ops/readiness/authority-contracts.json@bf34e6215195dac6e742d7af95ab40f386ec0cc685726e7f33d1039693eef34d",
+          "ops/readiness/intake-scope.schema.json@b8acb13a95e3be796d6ba048a78a55b5570dcdb0c647397c8e5553b60d4cae7c",
+          "ops/readiness/intake-time-proof.schema.json@138d5eee56b88fa3c7bbf6ef007624be955d314ccf83fcdf6ddc921d412f829d",
+          "ops/readiness/requirements.json@b6fd4833ed09ba1db910817a5dd0bea71f3739fc2e6ca34615d2b3779a2c3aca",
+          "ops/readiness/supplemental-authorities.json@e6e559546e29bebad48645ed582a3ec4507f0c9506be8624418a4e1de8fff6d6",
+          "ops/readiness/target-observation.schema.json@15f9a706133f39dcc2bb24ec4b37c888d20dbd01370157e8a463566754fca060",
+          "ops/readiness/target-submission.schema.json@99bfc2da105cfb6a32820ee3792ab6148969a1560769993bf53d43a7e2c8f2c8",
+          "ops/readiness/trust-policy.schema.json@746328c8aa108b24b40cd0a6a77b9eb2c65e224d19acc1d9e1d508eee73f314f"
+        ],
+        "responseStatus": "NOT_RECEIVED"
+      }
+    ],
+    "environment-operator": [
+      {
+        "requestId": "environment-operator/resource-target/target",
+        "gate": "resource-target",
+        "kind": "target",
+        "branch": null,
+        "affectedGates": [
+          "resource-target"
+        ],
+        "checks": [
+          "cleanup",
+          "correctness",
+          "csv-concurrent",
+          "csv-sequential",
+          "fingerprints",
+          "memory",
+          "pdf-concurrent",
+          "pdf-sequential"
+        ],
+        "attachments": [
+          "target-identity",
+          "resource-manifest",
+          "per-check observation attachments"
+        ],
+        "detail": "Provide authorized bounded CSV/PDF sequential and concurrent observations, correctness, fingerprints, memory, cancellation and cleanup. Bind the ten OD-07 policy observations to the actual candidate.",
+        "dependencies": {},
+        "currentGateStatuses": {
+          "resource-target": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        "contextReferenceKeys": [
+          "docs/closure/OD07_OWNER_APPROVAL_20261229.md@383c2027cc241bf593b51495a5c4b2fdbcd97289e9860c48bc762e4770454902",
+          "docs/closure/PAPER_AUTHORITY_OPERATIONS_20270102.md@222d4724ad251867529a87ea22efa5730be906543e5dfe68ccb11240486bca94",
+          "docs/closure/PAPER_TRUST_ADMIN_EXECUTION_CHECKLIST_20270102.md@cbe9e61cfb26dd1f6247215dbfba93c30c14c4b4d8a0ad568fbf4c2d3b6ead64",
+          "docs/closure/SECURITY_ADMIN_TRUST_BOOTSTRAP_20270102.md@8c36ce21cbcdee7701afc3c718f7c49fc0bc7ab1dd6c7c4ed3ba38012fbfbecf",
+          "docs/evidence/paper-final-20261218/manifest.json@8ae7e1c5a8030629289f465a83e1534fdc190b97deec17f5647bca7873f8208c",
+          "docs/evidence/paper-final-20270102/regression-run.json@e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5",
+          "docs/evidence/paper-final-20270102/regression.log@62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9",
+          "docs/evidence/paper-parallel-closure-20270102/gate-ledger.json@203d626a7ef9947440dd34152501c9f8df50d7dc2b331bec44fbb46be899b92e",
+          "docs/evidence/paper-parallel-closure-20270102/historical-custody-audit.json@0888a9f4587f25b55bf9a8ffcaab89d4ad1ee550d6647b6e08ccb105d2585c6e",
+          "docs/evidence/paper-parallel-closure-20270102/sha256-manifest.json@3a69aa0ab54e100758188e52b7c230d6cca9b602099db2af9385f4c2386bfcad",
+          "docs/evidence/paper-parallel-closure-20270102/verification.json@e495acfb998bb1a4dc34c911b1796ff5b67a5b621af901b8651fac8999ee1fc0",
+          "docs/evidence/paper-provenance-20270101/PaperProjectPersistencePostgresIntegrationTest.java.snapshot@3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+          "ops/readiness/attestation.schema.json@37d574ea873e3b65210e539b2cb4a341398b5198ea5d825371b715251fde34b6",
+          "ops/readiness/authority-contracts.json@bf34e6215195dac6e742d7af95ab40f386ec0cc685726e7f33d1039693eef34d",
+          "ops/readiness/evaluate_resource_limits.py@43145b97d66d09986f022697613c1cf9c6e70ff0a47a1d77c077bd4d12aeb894",
+          "ops/readiness/intake-scope.schema.json@b8acb13a95e3be796d6ba048a78a55b5570dcdb0c647397c8e5553b60d4cae7c",
+          "ops/readiness/intake-time-proof.schema.json@138d5eee56b88fa3c7bbf6ef007624be955d314ccf83fcdf6ddc921d412f829d",
+          "ops/readiness/requirements.json@b6fd4833ed09ba1db910817a5dd0bea71f3739fc2e6ca34615d2b3779a2c3aca",
+          "ops/readiness/supplemental-authorities.json@e6e559546e29bebad48645ed582a3ec4507f0c9506be8624418a4e1de8fff6d6",
+          "ops/readiness/target-observation.schema.json@15f9a706133f39dcc2bb24ec4b37c888d20dbd01370157e8a463566754fca060",
+          "ops/readiness/target-submission.schema.json@99bfc2da105cfb6a32820ee3792ab6148969a1560769993bf53d43a7e2c8f2c8",
+          "ops/readiness/trust-policy.schema.json@746328c8aa108b24b40cd0a6a77b9eb2c65e224d19acc1d9e1d508eee73f314f"
+        ],
+        "responseStatus": "NOT_RECEIVED"
+      },
+      {
+        "requestId": "environment-operator/rollback-target/target",
+        "gate": "rollback-target",
+        "kind": "target",
+        "branch": null,
+        "affectedGates": [
+          "rollback-target"
+        ],
+        "checks": [
+          "cleanup",
+          "irreversible-operations",
+          "monitoring",
+          "restore",
+          "rollback-readiness",
+          "rpo-rto"
+        ],
+        "attachments": [
+          "target-identity",
+          "recovery-manifest",
+          "rollback-report",
+          "per-check observation attachments"
+        ],
+        "detail": "Provide isolated restore and rollback readiness, irreversible-operation review, RPO/RTO, monitoring and cleanup. Do not assume migrations can be reversed.",
+        "dependencies": {},
+        "currentGateStatuses": {
+          "rollback-target": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        "contextReferenceKeys": [
+          "docs/closure/OD07_OWNER_APPROVAL_20261229.md@383c2027cc241bf593b51495a5c4b2fdbcd97289e9860c48bc762e4770454902",
+          "docs/closure/PAPER_AUTHORITY_OPERATIONS_20270102.md@222d4724ad251867529a87ea22efa5730be906543e5dfe68ccb11240486bca94",
+          "docs/closure/PAPER_TRUST_ADMIN_EXECUTION_CHECKLIST_20270102.md@cbe9e61cfb26dd1f6247215dbfba93c30c14c4b4d8a0ad568fbf4c2d3b6ead64",
+          "docs/closure/SECURITY_ADMIN_TRUST_BOOTSTRAP_20270102.md@8c36ce21cbcdee7701afc3c718f7c49fc0bc7ab1dd6c7c4ed3ba38012fbfbecf",
+          "docs/evidence/paper-final-20261218/manifest.json@8ae7e1c5a8030629289f465a83e1534fdc190b97deec17f5647bca7873f8208c",
+          "docs/evidence/paper-final-20270102/regression-run.json@e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5",
+          "docs/evidence/paper-final-20270102/regression.log@62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9",
+          "docs/evidence/paper-parallel-closure-20270102/gate-ledger.json@203d626a7ef9947440dd34152501c9f8df50d7dc2b331bec44fbb46be899b92e",
+          "docs/evidence/paper-parallel-closure-20270102/historical-custody-audit.json@0888a9f4587f25b55bf9a8ffcaab89d4ad1ee550d6647b6e08ccb105d2585c6e",
+          "docs/evidence/paper-parallel-closure-20270102/sha256-manifest.json@3a69aa0ab54e100758188e52b7c230d6cca9b602099db2af9385f4c2386bfcad",
+          "docs/evidence/paper-parallel-closure-20270102/verification.json@e495acfb998bb1a4dc34c911b1796ff5b67a5b621af901b8651fac8999ee1fc0",
+          "docs/evidence/paper-provenance-20270101/PaperProjectPersistencePostgresIntegrationTest.java.snapshot@3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+          "ops/readiness/attestation.schema.json@37d574ea873e3b65210e539b2cb4a341398b5198ea5d825371b715251fde34b6",
+          "ops/readiness/authority-contracts.json@bf34e6215195dac6e742d7af95ab40f386ec0cc685726e7f33d1039693eef34d",
+          "ops/readiness/intake-scope.schema.json@b8acb13a95e3be796d6ba048a78a55b5570dcdb0c647397c8e5553b60d4cae7c",
+          "ops/readiness/intake-time-proof.schema.json@138d5eee56b88fa3c7bbf6ef007624be955d314ccf83fcdf6ddc921d412f829d",
+          "ops/readiness/requirements.json@b6fd4833ed09ba1db910817a5dd0bea71f3739fc2e6ca34615d2b3779a2c3aca",
+          "ops/readiness/supplemental-authorities.json@e6e559546e29bebad48645ed582a3ec4507f0c9506be8624418a4e1de8fff6d6",
+          "ops/readiness/target-observation.schema.json@15f9a706133f39dcc2bb24ec4b37c888d20dbd01370157e8a463566754fca060",
+          "ops/readiness/target-submission.schema.json@99bfc2da105cfb6a32820ee3792ab6148969a1560769993bf53d43a7e2c8f2c8",
+          "ops/readiness/trust-policy.schema.json@746328c8aa108b24b40cd0a6a77b9eb2c65e224d19acc1d9e1d508eee73f314f"
+        ],
+        "responseStatus": "NOT_RECEIVED"
+      }
+    ],
+    "evidence-custodian": [
+      {
+        "requestId": "evidence-custodian/paper-history/owner",
+        "gate": "paper-history",
+        "kind": "owner",
+        "branch": "ORIGINAL_CUSTODY_VERIFIED",
+        "affectedGates": [
+          "paper-history"
+        ],
+        "checks": [
+          "pinned snapshot",
+          "registry reconciliation",
+          "ORIGINAL_CUSTODY_VERIFIED",
+          "authority reference"
+        ],
+        "attachments": [
+          "pinned snapshot",
+          "custody disposition",
+          "original execution statement",
+          "original execution evidence"
+        ],
+        "detail": "Retain the pinned snapshot and disposition. The snapshot matches the pinned manifest and registry; original execution custody is unverified. Evidence custodian supplies the original execution association and statement plus original evidence, or product owner supplies a formal exception with rationale, risk and compensating controls. Include registryReconciliationReference in either path.",
+        "dependencies": {},
+        "currentGateStatuses": {
+          "paper-history": "NOT_SATISFIED"
+        },
+        "contextReferenceKeys": [
+          "docs/closure/OD07_OWNER_APPROVAL_20261229.md@383c2027cc241bf593b51495a5c4b2fdbcd97289e9860c48bc762e4770454902",
+          "docs/closure/PAPER_AUTHORITY_OPERATIONS_20270102.md@222d4724ad251867529a87ea22efa5730be906543e5dfe68ccb11240486bca94",
+          "docs/closure/PAPER_PROVENANCE_REVIEW_20270101.md@a6b12eeffa29096bc7dc94d91bc3bdd0327d06b0f6015e77f513e29d6d68a3f6",
+          "docs/closure/PAPER_TRUST_ADMIN_EXECUTION_CHECKLIST_20270102.md@cbe9e61cfb26dd1f6247215dbfba93c30c14c4b4d8a0ad568fbf4c2d3b6ead64",
+          "docs/closure/SECURITY_ADMIN_TRUST_BOOTSTRAP_20270102.md@8c36ce21cbcdee7701afc3c718f7c49fc0bc7ab1dd6c7c4ed3ba38012fbfbecf",
+          "docs/evidence/paper-final-20261218/manifest.json@8ae7e1c5a8030629289f465a83e1534fdc190b97deec17f5647bca7873f8208c",
+          "docs/evidence/paper-parallel-closure-20270102/gate-ledger.json@203d626a7ef9947440dd34152501c9f8df50d7dc2b331bec44fbb46be899b92e",
+          "docs/evidence/paper-parallel-closure-20270102/historical-custody-audit.json@0888a9f4587f25b55bf9a8ffcaab89d4ad1ee550d6647b6e08ccb105d2585c6e",
+          "docs/evidence/paper-parallel-closure-20270102/sha256-manifest.json@3a69aa0ab54e100758188e52b7c230d6cca9b602099db2af9385f4c2386bfcad",
+          "docs/evidence/paper-parallel-closure-20270102/verification.json@e495acfb998bb1a4dc34c911b1796ff5b67a5b621af901b8651fac8999ee1fc0",
+          "docs/evidence/paper-provenance-20270101/PaperProjectPersistencePostgresIntegrationTest.java.snapshot@3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+          "ops/readiness/attestation.schema.json@37d574ea873e3b65210e539b2cb4a341398b5198ea5d825371b715251fde34b6",
+          "ops/readiness/authority-contracts.json@bf34e6215195dac6e742d7af95ab40f386ec0cc685726e7f33d1039693eef34d",
+          "ops/readiness/intake-scope.schema.json@b8acb13a95e3be796d6ba048a78a55b5570dcdb0c647397c8e5553b60d4cae7c",
+          "ops/readiness/intake-time-proof.schema.json@138d5eee56b88fa3c7bbf6ef007624be955d314ccf83fcdf6ddc921d412f829d",
+          "ops/readiness/requirements.json@b6fd4833ed09ba1db910817a5dd0bea71f3739fc2e6ca34615d2b3779a2c3aca",
+          "ops/readiness/supplemental-authorities.json@e6e559546e29bebad48645ed582a3ec4507f0c9506be8624418a4e1de8fff6d6",
+          "ops/readiness/target-observation.schema.json@15f9a706133f39dcc2bb24ec4b37c888d20dbd01370157e8a463566754fca060",
+          "ops/readiness/target-submission.schema.json@99bfc2da105cfb6a32820ee3792ab6148969a1560769993bf53d43a7e2c8f2c8",
+          "ops/readiness/trust-policy.schema.json@746328c8aa108b24b40cd0a6a77b9eb2c65e224d19acc1d9e1d508eee73f314f"
+        ],
+        "responseStatus": "NOT_RECEIVED"
+      }
+    ],
+    "independent-database-verifier": [
+      {
+        "requestId": "independent-database-verifier/acceptance-session-affinity/target",
+        "gate": "acceptance-session-affinity",
+        "kind": "target",
+        "branch": null,
+        "affectedGates": [
+          "clock-target",
+          "deployment-configuration"
+        ],
+        "checks": [
+          "client-verify-full",
+          "postgres-tls",
+          "backend-affinity",
+          "lock-contention",
+          "clock-skew",
+          "cleanup"
+        ],
+        "attachments": [
+          "supplemental-observations"
+        ],
+        "detail": "Database custodian authorizes the scoped probe; independent verifier records backend affinity, contention, TLS, skew and cleanup.",
+        "dependencies": {
+          "clock-target": "BLOCKED_EXTERNAL_EVIDENCE",
+          "deployment-configuration": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        "currentGateStatuses": {
+          "clock-target": "BLOCKED_EXTERNAL_EVIDENCE",
+          "deployment-configuration": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        "contextReferenceKeys": [
+          "docs/closure/OD07_OWNER_APPROVAL_20261229.md@383c2027cc241bf593b51495a5c4b2fdbcd97289e9860c48bc762e4770454902",
+          "docs/closure/PAPER_AUTHORITY_OPERATIONS_20270102.md@222d4724ad251867529a87ea22efa5730be906543e5dfe68ccb11240486bca94",
+          "docs/closure/PAPER_TRUST_ADMIN_EXECUTION_CHECKLIST_20270102.md@cbe9e61cfb26dd1f6247215dbfba93c30c14c4b4d8a0ad568fbf4c2d3b6ead64",
+          "docs/closure/SECURITY_ADMIN_TRUST_BOOTSTRAP_20270102.md@8c36ce21cbcdee7701afc3c718f7c49fc0bc7ab1dd6c7c4ed3ba38012fbfbecf",
+          "docs/evidence/paper-final-20261218/manifest.json@8ae7e1c5a8030629289f465a83e1534fdc190b97deec17f5647bca7873f8208c",
+          "docs/evidence/paper-final-20270102/regression-run.json@e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5",
+          "docs/evidence/paper-final-20270102/regression.log@62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9",
+          "docs/evidence/paper-parallel-closure-20270102/gate-ledger.json@203d626a7ef9947440dd34152501c9f8df50d7dc2b331bec44fbb46be899b92e",
+          "docs/evidence/paper-parallel-closure-20270102/historical-custody-audit.json@0888a9f4587f25b55bf9a8ffcaab89d4ad1ee550d6647b6e08ccb105d2585c6e",
+          "docs/evidence/paper-parallel-closure-20270102/sha256-manifest.json@3a69aa0ab54e100758188e52b7c230d6cca9b602099db2af9385f4c2386bfcad",
+          "docs/evidence/paper-parallel-closure-20270102/verification.json@e495acfb998bb1a4dc34c911b1796ff5b67a5b621af901b8651fac8999ee1fc0",
+          "docs/evidence/paper-provenance-20270101/PaperProjectPersistencePostgresIntegrationTest.java.snapshot@3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+          "ops/readiness/attestation.schema.json@37d574ea873e3b65210e539b2cb4a341398b5198ea5d825371b715251fde34b6",
+          "ops/readiness/authority-contracts.json@bf34e6215195dac6e742d7af95ab40f386ec0cc685726e7f33d1039693eef34d",
+          "ops/readiness/intake-scope.schema.json@b8acb13a95e3be796d6ba048a78a55b5570dcdb0c647397c8e5553b60d4cae7c",
+          "ops/readiness/intake-time-proof.schema.json@138d5eee56b88fa3c7bbf6ef007624be955d314ccf83fcdf6ddc921d412f829d",
+          "ops/readiness/requirements.json@b6fd4833ed09ba1db910817a5dd0bea71f3739fc2e6ca34615d2b3779a2c3aca",
+          "ops/readiness/supplemental-authorities.json@e6e559546e29bebad48645ed582a3ec4507f0c9506be8624418a4e1de8fff6d6",
+          "ops/readiness/target-observation.schema.json@15f9a706133f39dcc2bb24ec4b37c888d20dbd01370157e8a463566754fca060",
+          "ops/readiness/target-submission.schema.json@99bfc2da105cfb6a32820ee3792ab6148969a1560769993bf53d43a7e2c8f2c8",
+          "ops/readiness/trust-policy.schema.json@746328c8aa108b24b40cd0a6a77b9eb2c65e224d19acc1d9e1d508eee73f314f"
+        ],
+        "responseStatus": "NOT_RECEIVED"
+      },
+      {
+        "requestId": "independent-database-verifier/acceptance-ssl/target",
+        "gate": "acceptance-ssl",
+        "kind": "target",
+        "branch": null,
+        "affectedGates": [
+          "deployment-configuration",
+          "security-target",
+          "recovery-target",
+          "clock-target"
+        ],
+        "checks": [
+          "client-verify-full",
+          "postgres-tls",
+          "reconnection"
+        ],
+        "attachments": [
+          "supplemental-observations"
+        ],
+        "detail": "Database custodian authorizes the acceptance-only disconnect window and recovery; independent database verifier observes both TLS legs and reconnection. No change is authorized by this packet.",
+        "dependencies": {
+          "clock-target": "BLOCKED_EXTERNAL_EVIDENCE",
+          "deployment-configuration": "BLOCKED_EXTERNAL_EVIDENCE",
+          "recovery-target": "BLOCKED_EXTERNAL_EVIDENCE",
+          "security-target": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        "currentGateStatuses": {
+          "deployment-configuration": "BLOCKED_EXTERNAL_EVIDENCE",
+          "security-target": "BLOCKED_EXTERNAL_EVIDENCE",
+          "recovery-target": "BLOCKED_EXTERNAL_EVIDENCE",
+          "clock-target": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        "contextReferenceKeys": [
+          "docs/closure/OD07_OWNER_APPROVAL_20261229.md@383c2027cc241bf593b51495a5c4b2fdbcd97289e9860c48bc762e4770454902",
+          "docs/closure/PAPER_AUTHORITY_OPERATIONS_20270102.md@222d4724ad251867529a87ea22efa5730be906543e5dfe68ccb11240486bca94",
+          "docs/closure/PAPER_TRUST_ADMIN_EXECUTION_CHECKLIST_20270102.md@cbe9e61cfb26dd1f6247215dbfba93c30c14c4b4d8a0ad568fbf4c2d3b6ead64",
+          "docs/closure/SECURITY_ADMIN_TRUST_BOOTSTRAP_20270102.md@8c36ce21cbcdee7701afc3c718f7c49fc0bc7ab1dd6c7c4ed3ba38012fbfbecf",
+          "docs/evidence/paper-final-20261218/manifest.json@8ae7e1c5a8030629289f465a83e1534fdc190b97deec17f5647bca7873f8208c",
+          "docs/evidence/paper-final-20270102/regression-run.json@e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5",
+          "docs/evidence/paper-final-20270102/regression.log@62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9",
+          "docs/evidence/paper-parallel-closure-20270102/gate-ledger.json@203d626a7ef9947440dd34152501c9f8df50d7dc2b331bec44fbb46be899b92e",
+          "docs/evidence/paper-parallel-closure-20270102/historical-custody-audit.json@0888a9f4587f25b55bf9a8ffcaab89d4ad1ee550d6647b6e08ccb105d2585c6e",
+          "docs/evidence/paper-parallel-closure-20270102/sha256-manifest.json@3a69aa0ab54e100758188e52b7c230d6cca9b602099db2af9385f4c2386bfcad",
+          "docs/evidence/paper-parallel-closure-20270102/verification.json@e495acfb998bb1a4dc34c911b1796ff5b67a5b621af901b8651fac8999ee1fc0",
+          "docs/evidence/paper-provenance-20270101/PaperProjectPersistencePostgresIntegrationTest.java.snapshot@3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+          "ops/readiness/attestation.schema.json@37d574ea873e3b65210e539b2cb4a341398b5198ea5d825371b715251fde34b6",
+          "ops/readiness/authority-contracts.json@bf34e6215195dac6e742d7af95ab40f386ec0cc685726e7f33d1039693eef34d",
+          "ops/readiness/intake-scope.schema.json@b8acb13a95e3be796d6ba048a78a55b5570dcdb0c647397c8e5553b60d4cae7c",
+          "ops/readiness/intake-time-proof.schema.json@138d5eee56b88fa3c7bbf6ef007624be955d314ccf83fcdf6ddc921d412f829d",
+          "ops/readiness/requirements.json@b6fd4833ed09ba1db910817a5dd0bea71f3739fc2e6ca34615d2b3779a2c3aca",
+          "ops/readiness/supplemental-authorities.json@e6e559546e29bebad48645ed582a3ec4507f0c9506be8624418a4e1de8fff6d6",
+          "ops/readiness/target-observation.schema.json@15f9a706133f39dcc2bb24ec4b37c888d20dbd01370157e8a463566754fca060",
+          "ops/readiness/target-submission.schema.json@99bfc2da105cfb6a32820ee3792ab6148969a1560769993bf53d43a7e2c8f2c8",
+          "ops/readiness/trust-policy.schema.json@746328c8aa108b24b40cd0a6a77b9eb2c65e224d19acc1d9e1d508eee73f314f"
+        ],
+        "responseStatus": "NOT_RECEIVED"
+      }
+    ],
+    "key-custodian": [
+      {
+        "requestId": "key-custodian/cursor-target/target",
+        "gate": "cursor-target",
+        "kind": "target",
+        "branch": null,
+        "affectedGates": [
+          "cursor-target"
+        ],
+        "checks": [
+          "cleanup",
+          "clock-authority",
+          "cursor-key-custody",
+          "key-rotation",
+          "nonce-uniqueness",
+          "retained-decrypt",
+          "revocation"
+        ],
+        "attachments": [
+          "target-identity",
+          "security-manifest",
+          "cursor-observations",
+          "per-check observation attachments"
+        ],
+        "detail": "Provide candidate-bound key custody, rotation, retained-decrypt, revocation, nonce uniqueness and clock observations. Use key references only. The deployment security owner authorizes; the key custodian independently verifies.",
+        "dependencies": {},
+        "currentGateStatuses": {
+          "cursor-target": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        "contextReferenceKeys": [
+          "docs/closure/OD07_OWNER_APPROVAL_20261229.md@383c2027cc241bf593b51495a5c4b2fdbcd97289e9860c48bc762e4770454902",
+          "docs/closure/PAPER_AUTHORITY_OPERATIONS_20270102.md@222d4724ad251867529a87ea22efa5730be906543e5dfe68ccb11240486bca94",
+          "docs/closure/PAPER_TRUST_ADMIN_EXECUTION_CHECKLIST_20270102.md@cbe9e61cfb26dd1f6247215dbfba93c30c14c4b4d8a0ad568fbf4c2d3b6ead64",
+          "docs/closure/SECURITY_ADMIN_TRUST_BOOTSTRAP_20270102.md@8c36ce21cbcdee7701afc3c718f7c49fc0bc7ab1dd6c7c4ed3ba38012fbfbecf",
+          "docs/evidence/paper-final-20261218/manifest.json@8ae7e1c5a8030629289f465a83e1534fdc190b97deec17f5647bca7873f8208c",
+          "docs/evidence/paper-parallel-closure-20270102/gate-ledger.json@203d626a7ef9947440dd34152501c9f8df50d7dc2b331bec44fbb46be899b92e",
+          "docs/evidence/paper-parallel-closure-20270102/historical-custody-audit.json@0888a9f4587f25b55bf9a8ffcaab89d4ad1ee550d6647b6e08ccb105d2585c6e",
+          "docs/evidence/paper-parallel-closure-20270102/sha256-manifest.json@3a69aa0ab54e100758188e52b7c230d6cca9b602099db2af9385f4c2386bfcad",
+          "docs/evidence/paper-parallel-closure-20270102/verification.json@e495acfb998bb1a4dc34c911b1796ff5b67a5b621af901b8651fac8999ee1fc0",
+          "docs/evidence/paper-provenance-20270101/PaperProjectPersistencePostgresIntegrationTest.java.snapshot@3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+          "ops/readiness/attestation.schema.json@37d574ea873e3b65210e539b2cb4a341398b5198ea5d825371b715251fde34b6",
+          "ops/readiness/authority-contracts.json@bf34e6215195dac6e742d7af95ab40f386ec0cc685726e7f33d1039693eef34d",
+          "ops/readiness/intake-scope.schema.json@b8acb13a95e3be796d6ba048a78a55b5570dcdb0c647397c8e5553b60d4cae7c",
+          "ops/readiness/intake-time-proof.schema.json@138d5eee56b88fa3c7bbf6ef007624be955d314ccf83fcdf6ddc921d412f829d",
+          "ops/readiness/requirements.json@b6fd4833ed09ba1db910817a5dd0bea71f3739fc2e6ca34615d2b3779a2c3aca",
+          "ops/readiness/supplemental-authorities.json@e6e559546e29bebad48645ed582a3ec4507f0c9506be8624418a4e1de8fff6d6",
+          "ops/readiness/target-observation.schema.json@15f9a706133f39dcc2bb24ec4b37c888d20dbd01370157e8a463566754fca060",
+          "ops/readiness/target-submission.schema.json@99bfc2da105cfb6a32820ee3792ab6148969a1560769993bf53d43a7e2c8f2c8",
+          "ops/readiness/trust-policy.schema.json@746328c8aa108b24b40cd0a6a77b9eb2c65e224d19acc1d9e1d508eee73f314f"
+        ],
+        "responseStatus": "NOT_RECEIVED"
+      }
+    ],
+    "product-owner": [
+      {
+        "requestId": "product-owner/od07-owner/owner",
+        "gate": "od07-owner",
+        "kind": "owner",
+        "branch": null,
+        "affectedGates": [
+          "od07-owner"
+        ],
+        "checks": [
+          "pageDefault",
+          "pageMaximum",
+          "jsonBodyBytes",
+          "studioConfigurationBytes",
+          "brickPlacements",
+          "completedExportBytes",
+          "brickExportBytes",
+          "exportDeadlineMs",
+          "concurrentExports",
+          "peakRssPercentExclusive"
+        ],
+        "attachments": [
+          "signed-disposition"
+        ],
+        "detail": "Review the ten previously approved numerical limits against authenticated target measurements. Provide the current signed disposition; retain the historical OD-07 approval unchanged.",
+        "dependencies": {
+          "resource-target": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        "currentGateStatuses": {
+          "od07-owner": "BLOCKED_OWNER_DECISION"
+        },
+        "contextReferenceKeys": [
+          "docs/closure/OD07_OWNER_APPROVAL_20261229.md@383c2027cc241bf593b51495a5c4b2fdbcd97289e9860c48bc762e4770454902",
+          "docs/closure/PAPER_AUTHORITY_OPERATIONS_20270102.md@222d4724ad251867529a87ea22efa5730be906543e5dfe68ccb11240486bca94",
+          "docs/closure/PAPER_TRUST_ADMIN_EXECUTION_CHECKLIST_20270102.md@cbe9e61cfb26dd1f6247215dbfba93c30c14c4b4d8a0ad568fbf4c2d3b6ead64",
+          "docs/closure/SECURITY_ADMIN_TRUST_BOOTSTRAP_20270102.md@8c36ce21cbcdee7701afc3c718f7c49fc0bc7ab1dd6c7c4ed3ba38012fbfbecf",
+          "docs/evidence/paper-final-20261218/manifest.json@8ae7e1c5a8030629289f465a83e1534fdc190b97deec17f5647bca7873f8208c",
+          "docs/evidence/paper-final-20270102/regression-run.json@e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5",
+          "docs/evidence/paper-final-20270102/regression.log@62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9",
+          "docs/evidence/paper-parallel-closure-20270102/gate-ledger.json@203d626a7ef9947440dd34152501c9f8df50d7dc2b331bec44fbb46be899b92e",
+          "docs/evidence/paper-parallel-closure-20270102/historical-custody-audit.json@0888a9f4587f25b55bf9a8ffcaab89d4ad1ee550d6647b6e08ccb105d2585c6e",
+          "docs/evidence/paper-parallel-closure-20270102/sha256-manifest.json@3a69aa0ab54e100758188e52b7c230d6cca9b602099db2af9385f4c2386bfcad",
+          "docs/evidence/paper-parallel-closure-20270102/verification.json@e495acfb998bb1a4dc34c911b1796ff5b67a5b621af901b8651fac8999ee1fc0",
+          "docs/evidence/paper-provenance-20270101/PaperProjectPersistencePostgresIntegrationTest.java.snapshot@3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+          "ops/readiness/attestation.schema.json@37d574ea873e3b65210e539b2cb4a341398b5198ea5d825371b715251fde34b6",
+          "ops/readiness/authority-contracts.json@bf34e6215195dac6e742d7af95ab40f386ec0cc685726e7f33d1039693eef34d",
+          "ops/readiness/evaluate_resource_limits.py@43145b97d66d09986f022697613c1cf9c6e70ff0a47a1d77c077bd4d12aeb894",
+          "ops/readiness/intake-scope.schema.json@b8acb13a95e3be796d6ba048a78a55b5570dcdb0c647397c8e5553b60d4cae7c",
+          "ops/readiness/intake-time-proof.schema.json@138d5eee56b88fa3c7bbf6ef007624be955d314ccf83fcdf6ddc921d412f829d",
+          "ops/readiness/requirements.json@b6fd4833ed09ba1db910817a5dd0bea71f3739fc2e6ca34615d2b3779a2c3aca",
+          "ops/readiness/supplemental-authorities.json@e6e559546e29bebad48645ed582a3ec4507f0c9506be8624418a4e1de8fff6d6",
+          "ops/readiness/target-observation.schema.json@15f9a706133f39dcc2bb24ec4b37c888d20dbd01370157e8a463566754fca060",
+          "ops/readiness/target-submission.schema.json@99bfc2da105cfb6a32820ee3792ab6148969a1560769993bf53d43a7e2c8f2c8",
+          "ops/readiness/trust-policy.schema.json@746328c8aa108b24b40cd0a6a77b9eb2c65e224d19acc1d9e1d508eee73f314f"
+        ],
+        "responseStatus": "NOT_RECEIVED"
+      },
+      {
+        "requestId": "product-owner/paper-history/owner",
+        "gate": "paper-history",
+        "kind": "owner",
+        "branch": "OWNER_EXCEPTION_APPROVED",
+        "affectedGates": [
+          "paper-history"
+        ],
+        "checks": [
+          "pinned snapshot",
+          "registry reconciliation",
+          "OWNER_EXCEPTION_APPROVED",
+          "authority reference"
+        ],
+        "attachments": [
+          "pinned snapshot",
+          "custody disposition",
+          "formal exception"
+        ],
+        "detail": "Retain the pinned snapshot and disposition. The snapshot matches the pinned manifest and registry; original execution custody is unverified. Evidence custodian supplies the original execution association and statement plus original evidence, or product owner supplies a formal exception with rationale, risk and compensating controls. Include registryReconciliationReference in either path.",
+        "dependencies": {},
+        "currentGateStatuses": {
+          "paper-history": "NOT_SATISFIED"
+        },
+        "contextReferenceKeys": [
+          "docs/closure/OD07_OWNER_APPROVAL_20261229.md@383c2027cc241bf593b51495a5c4b2fdbcd97289e9860c48bc762e4770454902",
+          "docs/closure/PAPER_AUTHORITY_OPERATIONS_20270102.md@222d4724ad251867529a87ea22efa5730be906543e5dfe68ccb11240486bca94",
+          "docs/closure/PAPER_PROVENANCE_REVIEW_20270101.md@a6b12eeffa29096bc7dc94d91bc3bdd0327d06b0f6015e77f513e29d6d68a3f6",
+          "docs/closure/PAPER_TRUST_ADMIN_EXECUTION_CHECKLIST_20270102.md@cbe9e61cfb26dd1f6247215dbfba93c30c14c4b4d8a0ad568fbf4c2d3b6ead64",
+          "docs/closure/SECURITY_ADMIN_TRUST_BOOTSTRAP_20270102.md@8c36ce21cbcdee7701afc3c718f7c49fc0bc7ab1dd6c7c4ed3ba38012fbfbecf",
+          "docs/evidence/paper-final-20261218/manifest.json@8ae7e1c5a8030629289f465a83e1534fdc190b97deec17f5647bca7873f8208c",
+          "docs/evidence/paper-parallel-closure-20270102/gate-ledger.json@203d626a7ef9947440dd34152501c9f8df50d7dc2b331bec44fbb46be899b92e",
+          "docs/evidence/paper-parallel-closure-20270102/historical-custody-audit.json@0888a9f4587f25b55bf9a8ffcaab89d4ad1ee550d6647b6e08ccb105d2585c6e",
+          "docs/evidence/paper-parallel-closure-20270102/sha256-manifest.json@3a69aa0ab54e100758188e52b7c230d6cca9b602099db2af9385f4c2386bfcad",
+          "docs/evidence/paper-parallel-closure-20270102/verification.json@e495acfb998bb1a4dc34c911b1796ff5b67a5b621af901b8651fac8999ee1fc0",
+          "docs/evidence/paper-provenance-20270101/PaperProjectPersistencePostgresIntegrationTest.java.snapshot@3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+          "ops/readiness/attestation.schema.json@37d574ea873e3b65210e539b2cb4a341398b5198ea5d825371b715251fde34b6",
+          "ops/readiness/authority-contracts.json@bf34e6215195dac6e742d7af95ab40f386ec0cc685726e7f33d1039693eef34d",
+          "ops/readiness/intake-scope.schema.json@b8acb13a95e3be796d6ba048a78a55b5570dcdb0c647397c8e5553b60d4cae7c",
+          "ops/readiness/intake-time-proof.schema.json@138d5eee56b88fa3c7bbf6ef007624be955d314ccf83fcdf6ddc921d412f829d",
+          "ops/readiness/requirements.json@b6fd4833ed09ba1db910817a5dd0bea71f3739fc2e6ca34615d2b3779a2c3aca",
+          "ops/readiness/supplemental-authorities.json@e6e559546e29bebad48645ed582a3ec4507f0c9506be8624418a4e1de8fff6d6",
+          "ops/readiness/target-observation.schema.json@15f9a706133f39dcc2bb24ec4b37c888d20dbd01370157e8a463566754fca060",
+          "ops/readiness/target-submission.schema.json@99bfc2da105cfb6a32820ee3792ab6148969a1560769993bf53d43a7e2c8f2c8",
+          "ops/readiness/trust-policy.schema.json@746328c8aa108b24b40cd0a6a77b9eb2c65e224d19acc1d9e1d508eee73f314f"
+        ],
+        "responseStatus": "NOT_RECEIVED"
+      },
+      {
+        "requestId": "product-owner/paper-owner/owner",
+        "gate": "paper-owner",
+        "kind": "owner",
+        "branch": null,
+        "affectedGates": [
+          "paper-owner"
+        ],
+        "checks": [
+          "clock-target",
+          "cursor-target",
+          "paper-cuts-folds-labels-and-instructions",
+          "paper-four-families-dimensions-and-topology",
+          "paper-history",
+          "paper-pdf-and-svg-zip",
+          "paper-persistence-and-security",
+          "paper-save-and-canonical-identity",
+          "paper-sheet-fit-and-estimates",
+          "proxy-target",
+          "recovery-target",
+          "resource-policy-comparison",
+          "security-target"
+        ],
+        "attachments": [
+          "paper-readiness-disposition"
+        ],
+        "detail": "Supply one paper-readiness-disposition with all criteria in paper_decisions.OWNER_GATES, each bound to the corresponding evaluated record and artifact hash; no unresolved conditions for SATISFIED. This grants no activation.",
+        "dependencies": {
+          "clock-target": "BLOCKED_EXTERNAL_EVIDENCE",
+          "cursor-target": "BLOCKED_EXTERNAL_EVIDENCE",
+          "od07-owner": "BLOCKED_OWNER_DECISION",
+          "paper-history": "NOT_SATISFIED",
+          "proxy-target": "BLOCKED_EXTERNAL_EVIDENCE",
+          "recovery-target": "BLOCKED_EXTERNAL_EVIDENCE",
+          "resource-policy-comparison": "BLOCKED_EXTERNAL_EVIDENCE",
+          "resource-target": "BLOCKED_EXTERNAL_EVIDENCE",
+          "security-target": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        "currentGateStatuses": {
+          "paper-owner": "BLOCKED_OWNER_DECISION"
+        },
+        "contextReferenceKeys": [
+          "docs/closure/OD07_OWNER_APPROVAL_20261229.md@383c2027cc241bf593b51495a5c4b2fdbcd97289e9860c48bc762e4770454902",
+          "docs/closure/PAPER_AUTHORITY_OPERATIONS_20270102.md@222d4724ad251867529a87ea22efa5730be906543e5dfe68ccb11240486bca94",
+          "docs/closure/PAPER_OWNER_REVIEW.md@b2a188990f0e428e02589a22de956a7b05eaed8ea03a6b2e0aa1a6442254f40c",
+          "docs/closure/PAPER_TRUST_ADMIN_EXECUTION_CHECKLIST_20270102.md@cbe9e61cfb26dd1f6247215dbfba93c30c14c4b4d8a0ad568fbf4c2d3b6ead64",
+          "docs/closure/SECURITY_ADMIN_TRUST_BOOTSTRAP_20270102.md@8c36ce21cbcdee7701afc3c718f7c49fc0bc7ab1dd6c7c4ed3ba38012fbfbecf",
+          "docs/evidence/paper-final-20261218/manifest.json@8ae7e1c5a8030629289f465a83e1534fdc190b97deec17f5647bca7873f8208c",
+          "docs/evidence/paper-final-20270102/regression-run.json@e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5",
+          "docs/evidence/paper-final-20270102/regression.log@62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9",
+          "docs/evidence/paper-parallel-closure-20270102/gate-ledger.json@203d626a7ef9947440dd34152501c9f8df50d7dc2b331bec44fbb46be899b92e",
+          "docs/evidence/paper-parallel-closure-20270102/historical-custody-audit.json@0888a9f4587f25b55bf9a8ffcaab89d4ad1ee550d6647b6e08ccb105d2585c6e",
+          "docs/evidence/paper-parallel-closure-20270102/sha256-manifest.json@3a69aa0ab54e100758188e52b7c230d6cca9b602099db2af9385f4c2386bfcad",
+          "docs/evidence/paper-parallel-closure-20270102/verification.json@e495acfb998bb1a4dc34c911b1796ff5b67a5b621af901b8651fac8999ee1fc0",
+          "docs/evidence/paper-provenance-20270101/PaperProjectPersistencePostgresIntegrationTest.java.snapshot@3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+          "ops/readiness/attestation.schema.json@37d574ea873e3b65210e539b2cb4a341398b5198ea5d825371b715251fde34b6",
+          "ops/readiness/authority-contracts.json@bf34e6215195dac6e742d7af95ab40f386ec0cc685726e7f33d1039693eef34d",
+          "ops/readiness/intake-scope.schema.json@b8acb13a95e3be796d6ba048a78a55b5570dcdb0c647397c8e5553b60d4cae7c",
+          "ops/readiness/intake-time-proof.schema.json@138d5eee56b88fa3c7bbf6ef007624be955d314ccf83fcdf6ddc921d412f829d",
+          "ops/readiness/paper_decisions.py@8cfc02f483b1dfec4acac55fdf9d5b63cc15c4a09dc1f8e74eaa5629980a0fdc",
+          "ops/readiness/requirements.json@b6fd4833ed09ba1db910817a5dd0bea71f3739fc2e6ca34615d2b3779a2c3aca",
+          "ops/readiness/supplemental-authorities.json@e6e559546e29bebad48645ed582a3ec4507f0c9506be8624418a4e1de8fff6d6",
+          "ops/readiness/target-observation.schema.json@15f9a706133f39dcc2bb24ec4b37c888d20dbd01370157e8a463566754fca060",
+          "ops/readiness/target-submission.schema.json@99bfc2da105cfb6a32820ee3792ab6148969a1560769993bf53d43a7e2c8f2c8",
+          "ops/readiness/trust-policy.schema.json@746328c8aa108b24b40cd0a6a77b9eb2c65e224d19acc1d9e1d508eee73f314f"
+        ],
+        "responseStatus": "NOT_RECEIVED"
+      },
+      {
+        "requestId": "product-owner/shared-assistance/authorization",
+        "gate": "shared-assistance",
+        "kind": "authorization",
+        "branch": null,
+        "affectedGates": [
+          "shared-assistance"
+        ],
+        "checks": [],
+        "attachments": [
+          "signed-disposition"
+        ],
+        "detail": "Record scoped product-owner authorization for shared assistance. Implementation and verification remain separate gates.",
+        "dependencies": {},
+        "currentGateStatuses": {
+          "shared-assistance": "NOT_AUTHORIZED"
+        },
+        "contextReferenceKeys": [
+          "docs/closure/OD07_OWNER_APPROVAL_20261229.md@383c2027cc241bf593b51495a5c4b2fdbcd97289e9860c48bc762e4770454902",
+          "docs/closure/PAPER_AUTHORITY_OPERATIONS_20270102.md@222d4724ad251867529a87ea22efa5730be906543e5dfe68ccb11240486bca94",
+          "docs/closure/PAPER_TRUST_ADMIN_EXECUTION_CHECKLIST_20270102.md@cbe9e61cfb26dd1f6247215dbfba93c30c14c4b4d8a0ad568fbf4c2d3b6ead64",
+          "docs/closure/SECURITY_ADMIN_TRUST_BOOTSTRAP_20270102.md@8c36ce21cbcdee7701afc3c718f7c49fc0bc7ab1dd6c7c4ed3ba38012fbfbecf",
+          "docs/evidence/paper-final-20261218/manifest.json@8ae7e1c5a8030629289f465a83e1534fdc190b97deec17f5647bca7873f8208c",
+          "docs/evidence/paper-parallel-closure-20270102/gate-ledger.json@203d626a7ef9947440dd34152501c9f8df50d7dc2b331bec44fbb46be899b92e",
+          "docs/evidence/paper-parallel-closure-20270102/historical-custody-audit.json@0888a9f4587f25b55bf9a8ffcaab89d4ad1ee550d6647b6e08ccb105d2585c6e",
+          "docs/evidence/paper-parallel-closure-20270102/sha256-manifest.json@3a69aa0ab54e100758188e52b7c230d6cca9b602099db2af9385f4c2386bfcad",
+          "docs/evidence/paper-parallel-closure-20270102/verification.json@e495acfb998bb1a4dc34c911b1796ff5b67a5b621af901b8651fac8999ee1fc0",
+          "docs/evidence/paper-provenance-20270101/PaperProjectPersistencePostgresIntegrationTest.java.snapshot@3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+          "ops/readiness/attestation.schema.json@37d574ea873e3b65210e539b2cb4a341398b5198ea5d825371b715251fde34b6",
+          "ops/readiness/authority-contracts.json@bf34e6215195dac6e742d7af95ab40f386ec0cc685726e7f33d1039693eef34d",
+          "ops/readiness/intake-scope.schema.json@b8acb13a95e3be796d6ba048a78a55b5570dcdb0c647397c8e5553b60d4cae7c",
+          "ops/readiness/intake-time-proof.schema.json@138d5eee56b88fa3c7bbf6ef007624be955d314ccf83fcdf6ddc921d412f829d",
+          "ops/readiness/requirements.json@b6fd4833ed09ba1db910817a5dd0bea71f3739fc2e6ca34615d2b3779a2c3aca",
+          "ops/readiness/supplemental-authorities.json@e6e559546e29bebad48645ed582a3ec4507f0c9506be8624418a4e1de8fff6d6",
+          "ops/readiness/target-observation.schema.json@15f9a706133f39dcc2bb24ec4b37c888d20dbd01370157e8a463566754fca060",
+          "ops/readiness/target-submission.schema.json@99bfc2da105cfb6a32820ee3792ab6148969a1560769993bf53d43a7e2c8f2c8",
+          "ops/readiness/trust-policy.schema.json@746328c8aa108b24b40cd0a6a77b9eb2c65e224d19acc1d9e1d508eee73f314f"
+        ],
+        "responseStatus": "NOT_RECEIVED"
+      },
+      {
+        "requestId": "product-owner/shared-workflow/authorization",
+        "gate": "shared-workflow",
+        "kind": "authorization",
+        "branch": null,
+        "affectedGates": [
+          "shared-workflow"
+        ],
+        "checks": [],
+        "attachments": [
+          "signed-disposition"
+        ],
+        "detail": "Record scoped product-owner authorization for shared revision recovery and deletion. Implementation and verification remain separate gates.",
+        "dependencies": {},
+        "currentGateStatuses": {
+          "shared-workflow": "NOT_AUTHORIZED"
+        },
+        "contextReferenceKeys": [
+          "docs/closure/OD07_OWNER_APPROVAL_20261229.md@383c2027cc241bf593b51495a5c4b2fdbcd97289e9860c48bc762e4770454902",
+          "docs/closure/PAPER_AUTHORITY_OPERATIONS_20270102.md@222d4724ad251867529a87ea22efa5730be906543e5dfe68ccb11240486bca94",
+          "docs/closure/PAPER_TRUST_ADMIN_EXECUTION_CHECKLIST_20270102.md@cbe9e61cfb26dd1f6247215dbfba93c30c14c4b4d8a0ad568fbf4c2d3b6ead64",
+          "docs/closure/SECURITY_ADMIN_TRUST_BOOTSTRAP_20270102.md@8c36ce21cbcdee7701afc3c718f7c49fc0bc7ab1dd6c7c4ed3ba38012fbfbecf",
+          "docs/evidence/paper-final-20261218/manifest.json@8ae7e1c5a8030629289f465a83e1534fdc190b97deec17f5647bca7873f8208c",
+          "docs/evidence/paper-parallel-closure-20270102/gate-ledger.json@203d626a7ef9947440dd34152501c9f8df50d7dc2b331bec44fbb46be899b92e",
+          "docs/evidence/paper-parallel-closure-20270102/historical-custody-audit.json@0888a9f4587f25b55bf9a8ffcaab89d4ad1ee550d6647b6e08ccb105d2585c6e",
+          "docs/evidence/paper-parallel-closure-20270102/sha256-manifest.json@3a69aa0ab54e100758188e52b7c230d6cca9b602099db2af9385f4c2386bfcad",
+          "docs/evidence/paper-parallel-closure-20270102/verification.json@e495acfb998bb1a4dc34c911b1796ff5b67a5b621af901b8651fac8999ee1fc0",
+          "docs/evidence/paper-provenance-20270101/PaperProjectPersistencePostgresIntegrationTest.java.snapshot@3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+          "ops/readiness/attestation.schema.json@37d574ea873e3b65210e539b2cb4a341398b5198ea5d825371b715251fde34b6",
+          "ops/readiness/authority-contracts.json@bf34e6215195dac6e742d7af95ab40f386ec0cc685726e7f33d1039693eef34d",
+          "ops/readiness/intake-scope.schema.json@b8acb13a95e3be796d6ba048a78a55b5570dcdb0c647397c8e5553b60d4cae7c",
+          "ops/readiness/intake-time-proof.schema.json@138d5eee56b88fa3c7bbf6ef007624be955d314ccf83fcdf6ddc921d412f829d",
+          "ops/readiness/requirements.json@b6fd4833ed09ba1db910817a5dd0bea71f3739fc2e6ca34615d2b3779a2c3aca",
+          "ops/readiness/supplemental-authorities.json@e6e559546e29bebad48645ed582a3ec4507f0c9506be8624418a4e1de8fff6d6",
+          "ops/readiness/target-observation.schema.json@15f9a706133f39dcc2bb24ec4b37c888d20dbd01370157e8a463566754fca060",
+          "ops/readiness/target-submission.schema.json@99bfc2da105cfb6a32820ee3792ab6148969a1560769993bf53d43a7e2c8f2c8",
+          "ops/readiness/trust-policy.schema.json@746328c8aa108b24b40cd0a6a77b9eb2c65e224d19acc1d9e1d508eee73f314f"
+        ],
+        "responseStatus": "NOT_RECEIVED"
+      },
+      {
+        "requestId": "product-owner/visual-owner/owner",
+        "gate": "visual-owner",
+        "kind": "owner",
+        "branch": null,
+        "affectedGates": [
+          "visual-owner"
+        ],
+        "checks": [],
+        "attachments": [
+          "signed-disposition"
+        ],
+        "detail": "Review the bound visual build and accessibility evidence and record the product owner's explicit visual disposition.",
+        "dependencies": {},
+        "currentGateStatuses": {
+          "visual-owner": "BLOCKED_OWNER_DECISION"
+        },
+        "contextReferenceKeys": [
+          "docs/WP11_VISUAL_EVIDENCE.md@6be8dd734299556fc3b13725bb0e20e9ca0e6f3b133a82fafb2f75be03cf1403",
+          "docs/closure/OD07_OWNER_APPROVAL_20261229.md@383c2027cc241bf593b51495a5c4b2fdbcd97289e9860c48bc762e4770454902",
+          "docs/closure/PAPER_AUTHORITY_OPERATIONS_20270102.md@222d4724ad251867529a87ea22efa5730be906543e5dfe68ccb11240486bca94",
+          "docs/closure/PAPER_TRUST_ADMIN_EXECUTION_CHECKLIST_20270102.md@cbe9e61cfb26dd1f6247215dbfba93c30c14c4b4d8a0ad568fbf4c2d3b6ead64",
+          "docs/closure/SECURITY_ADMIN_TRUST_BOOTSTRAP_20270102.md@8c36ce21cbcdee7701afc3c718f7c49fc0bc7ab1dd6c7c4ed3ba38012fbfbecf",
+          "docs/closure/visual-review-current.json@300f6554741cd5f7773e5722c04ab9bcbd7cfcab7a52056ae97b1802f872914d",
+          "docs/evidence/paper-final-20261218/manifest.json@8ae7e1c5a8030629289f465a83e1534fdc190b97deec17f5647bca7873f8208c",
+          "docs/evidence/paper-final-20270102/regression-run.json@e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5",
+          "docs/evidence/paper-final-20270102/regression.log@62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9",
+          "docs/evidence/paper-parallel-closure-20270102/gate-ledger.json@203d626a7ef9947440dd34152501c9f8df50d7dc2b331bec44fbb46be899b92e",
+          "docs/evidence/paper-parallel-closure-20270102/historical-custody-audit.json@0888a9f4587f25b55bf9a8ffcaab89d4ad1ee550d6647b6e08ccb105d2585c6e",
+          "docs/evidence/paper-parallel-closure-20270102/sha256-manifest.json@3a69aa0ab54e100758188e52b7c230d6cca9b602099db2af9385f4c2386bfcad",
+          "docs/evidence/paper-parallel-closure-20270102/verification.json@e495acfb998bb1a4dc34c911b1796ff5b67a5b621af901b8651fac8999ee1fc0",
+          "docs/evidence/paper-provenance-20270101/PaperProjectPersistencePostgresIntegrationTest.java.snapshot@3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+          "ops/readiness/attestation.schema.json@37d574ea873e3b65210e539b2cb4a341398b5198ea5d825371b715251fde34b6",
+          "ops/readiness/authority-contracts.json@bf34e6215195dac6e742d7af95ab40f386ec0cc685726e7f33d1039693eef34d",
+          "ops/readiness/intake-scope.schema.json@b8acb13a95e3be796d6ba048a78a55b5570dcdb0c647397c8e5553b60d4cae7c",
+          "ops/readiness/intake-time-proof.schema.json@138d5eee56b88fa3c7bbf6ef007624be955d314ccf83fcdf6ddc921d412f829d",
+          "ops/readiness/requirements.json@b6fd4833ed09ba1db910817a5dd0bea71f3739fc2e6ca34615d2b3779a2c3aca",
+          "ops/readiness/supplemental-authorities.json@e6e559546e29bebad48645ed582a3ec4507f0c9506be8624418a4e1de8fff6d6",
+          "ops/readiness/target-observation.schema.json@15f9a706133f39dcc2bb24ec4b37c888d20dbd01370157e8a463566754fca060",
+          "ops/readiness/target-submission.schema.json@99bfc2da105cfb6a32820ee3792ab6148969a1560769993bf53d43a7e2c8f2c8",
+          "ops/readiness/trust-policy.schema.json@746328c8aa108b24b40cd0a6a77b9eb2c65e224d19acc1d9e1d508eee73f314f"
+        ],
+        "responseStatus": "NOT_RECEIVED"
+      }
+    ],
+    "release-authority": [
+      {
+        "requestId": "release-authority/release/authorization",
+        "gate": "release",
+        "kind": "authorization",
+        "branch": null,
+        "affectedGates": [
+          "release"
+        ],
+        "checks": [],
+        "attachments": [
+          "signed-disposition"
+        ],
+        "detail": "Obtain separate release-authority authorization only after all applicable dependencies pass. This request grants no deployment permission.",
+        "dependencies": {
+          "clock-target": "BLOCKED_EXTERNAL_EVIDENCE",
+          "cursor-target": "BLOCKED_EXTERNAL_EVIDENCE",
+          "deployment-configuration": "BLOCKED_EXTERNAL_EVIDENCE",
+          "migration-target": "BLOCKED_EXTERNAL_EVIDENCE",
+          "od07-owner": "BLOCKED_OWNER_DECISION",
+          "paper-activation": "NOT_AUTHORIZED",
+          "paper-history": "NOT_SATISFIED",
+          "paper-owner": "BLOCKED_OWNER_DECISION",
+          "paper-runtime": "NOT_SATISFIED",
+          "proxy-target": "BLOCKED_EXTERNAL_EVIDENCE",
+          "recovery-target": "BLOCKED_EXTERNAL_EVIDENCE",
+          "resource-policy-comparison": "BLOCKED_EXTERNAL_EVIDENCE",
+          "resource-target": "BLOCKED_EXTERNAL_EVIDENCE",
+          "rollback-target": "BLOCKED_EXTERNAL_EVIDENCE",
+          "security-target": "BLOCKED_EXTERNAL_EVIDENCE",
+          "shared-assistance": "NOT_AUTHORIZED",
+          "shared-assistance-implementation": "NOT_SATISFIED",
+          "shared-workflow": "NOT_AUTHORIZED",
+          "shared-workflow-implementation": "NOT_SATISFIED",
+          "visual-owner": "BLOCKED_OWNER_DECISION"
+        },
+        "currentGateStatuses": {
+          "release": "NOT_AUTHORIZED"
+        },
+        "contextReferenceKeys": [
+          "docs/closure/OD07_OWNER_APPROVAL_20261229.md@383c2027cc241bf593b51495a5c4b2fdbcd97289e9860c48bc762e4770454902",
+          "docs/closure/PAPER_AUTHORITY_OPERATIONS_20270102.md@222d4724ad251867529a87ea22efa5730be906543e5dfe68ccb11240486bca94",
+          "docs/closure/PAPER_TRUST_ADMIN_EXECUTION_CHECKLIST_20270102.md@cbe9e61cfb26dd1f6247215dbfba93c30c14c4b4d8a0ad568fbf4c2d3b6ead64",
+          "docs/closure/SECURITY_ADMIN_TRUST_BOOTSTRAP_20270102.md@8c36ce21cbcdee7701afc3c718f7c49fc0bc7ab1dd6c7c4ed3ba38012fbfbecf",
+          "docs/evidence/paper-final-20261218/manifest.json@8ae7e1c5a8030629289f465a83e1534fdc190b97deec17f5647bca7873f8208c",
+          "docs/evidence/paper-final-20270102/focused-checks.json@d89a20a47573c46f000b9db83fbecdfdaa1dfefb1b27f8932b2077c4d12e3360",
+          "docs/evidence/paper-final-20270102/focused-checks.log@696fca5b56be0c25c39d2e5a3c2b49ed8bf7939566b3fd52da78e22f8d017905",
+          "docs/evidence/paper-final-20270102/regression-run.json@e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5",
+          "docs/evidence/paper-final-20270102/regression.log@62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9",
+          "docs/evidence/paper-parallel-closure-20270102/gate-ledger.json@203d626a7ef9947440dd34152501c9f8df50d7dc2b331bec44fbb46be899b92e",
+          "docs/evidence/paper-parallel-closure-20270102/historical-custody-audit.json@0888a9f4587f25b55bf9a8ffcaab89d4ad1ee550d6647b6e08ccb105d2585c6e",
+          "docs/evidence/paper-parallel-closure-20270102/sha256-manifest.json@3a69aa0ab54e100758188e52b7c230d6cca9b602099db2af9385f4c2386bfcad",
+          "docs/evidence/paper-parallel-closure-20270102/verification.json@e495acfb998bb1a4dc34c911b1796ff5b67a5b621af901b8651fac8999ee1fc0",
+          "docs/evidence/paper-provenance-20270101/PaperProjectPersistencePostgresIntegrationTest.java.snapshot@3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+          "ops/readiness/attestation.schema.json@37d574ea873e3b65210e539b2cb4a341398b5198ea5d825371b715251fde34b6",
+          "ops/readiness/authority-contracts.json@bf34e6215195dac6e742d7af95ab40f386ec0cc685726e7f33d1039693eef34d",
+          "ops/readiness/intake-scope.schema.json@b8acb13a95e3be796d6ba048a78a55b5570dcdb0c647397c8e5553b60d4cae7c",
+          "ops/readiness/intake-time-proof.schema.json@138d5eee56b88fa3c7bbf6ef007624be955d314ccf83fcdf6ddc921d412f829d",
+          "ops/readiness/requirements.json@b6fd4833ed09ba1db910817a5dd0bea71f3739fc2e6ca34615d2b3779a2c3aca",
+          "ops/readiness/supplemental-authorities.json@e6e559546e29bebad48645ed582a3ec4507f0c9506be8624418a4e1de8fff6d6",
+          "ops/readiness/target-observation.schema.json@15f9a706133f39dcc2bb24ec4b37c888d20dbd01370157e8a463566754fca060",
+          "ops/readiness/target-submission.schema.json@99bfc2da105cfb6a32820ee3792ab6148969a1560769993bf53d43a7e2c8f2c8",
+          "ops/readiness/trust-policy.schema.json@746328c8aa108b24b40cd0a6a77b9eb2c65e224d19acc1d9e1d508eee73f314f"
+        ],
+        "responseStatus": "NOT_RECEIVED"
+      }
+    ],
+    "security-administrator": [
+      {
+        "requestId": "security-administrator/trust-bootstrap",
+        "gate": null,
+        "kind": "administrative",
+        "branch": null,
+        "affectedGates": [],
+        "checks": [
+          "independent fingerprint",
+          "effective access",
+          "protected verifier",
+          "journal custody"
+        ],
+        "attachments": [
+          "administrator approval and ACL record",
+          "independent fingerprint comparison reference",
+          "reviewed verifier identity and protected journal checkpoint"
+        ],
+        "detail": "Follow the security bootstrap. Independently verify policy and public-key identities, install the approved pin through the administrator-controlled process and retain the audit record. No gate approval is implied.",
+        "dependencies": {},
+        "currentGateStatuses": {},
+        "contextReferenceKeys": [
+          "docs/evidence/paper-parallel-closure-20270102/gate-ledger.json@203d626a7ef9947440dd34152501c9f8df50d7dc2b331bec44fbb46be899b92e",
+          "docs/evidence/paper-parallel-closure-20270102/verification.json@e495acfb998bb1a4dc34c911b1796ff5b67a5b621af901b8651fac8999ee1fc0",
+          "docs/evidence/paper-parallel-closure-20270102/sha256-manifest.json@3a69aa0ab54e100758188e52b7c230d6cca9b602099db2af9385f4c2386bfcad",
+          "docs/evidence/paper-parallel-closure-20270102/historical-custody-audit.json@0888a9f4587f25b55bf9a8ffcaab89d4ad1ee550d6647b6e08ccb105d2585c6e",
+          "docs/evidence/paper-provenance-20270101/PaperProjectPersistencePostgresIntegrationTest.java.snapshot@3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+          "docs/evidence/paper-final-20261218/manifest.json@8ae7e1c5a8030629289f465a83e1534fdc190b97deec17f5647bca7873f8208c",
+          "ops/readiness/authority-contracts.json@bf34e6215195dac6e742d7af95ab40f386ec0cc685726e7f33d1039693eef34d",
+          "ops/readiness/supplemental-authorities.json@e6e559546e29bebad48645ed582a3ec4507f0c9506be8624418a4e1de8fff6d6",
+          "ops/readiness/requirements.json@b6fd4833ed09ba1db910817a5dd0bea71f3739fc2e6ca34615d2b3779a2c3aca",
+          "docs/closure/OD07_OWNER_APPROVAL_20261229.md@383c2027cc241bf593b51495a5c4b2fdbcd97289e9860c48bc762e4770454902",
+          "ops/readiness/attestation.schema.json@37d574ea873e3b65210e539b2cb4a341398b5198ea5d825371b715251fde34b6",
+          "ops/readiness/intake-scope.schema.json@b8acb13a95e3be796d6ba048a78a55b5570dcdb0c647397c8e5553b60d4cae7c",
+          "ops/readiness/intake-time-proof.schema.json@138d5eee56b88fa3c7bbf6ef007624be955d314ccf83fcdf6ddc921d412f829d",
+          "ops/readiness/target-submission.schema.json@99bfc2da105cfb6a32820ee3792ab6148969a1560769993bf53d43a7e2c8f2c8",
+          "ops/readiness/target-observation.schema.json@15f9a706133f39dcc2bb24ec4b37c888d20dbd01370157e8a463566754fca060",
+          "ops/readiness/trust-policy.schema.json@746328c8aa108b24b40cd0a6a77b9eb2c65e224d19acc1d9e1d508eee73f314f",
+          "docs/closure/PAPER_AUTHORITY_OPERATIONS_20270102.md@222d4724ad251867529a87ea22efa5730be906543e5dfe68ccb11240486bca94",
+          "docs/closure/PAPER_TRUST_ADMIN_EXECUTION_CHECKLIST_20270102.md@cbe9e61cfb26dd1f6247215dbfba93c30c14c4b4d8a0ad568fbf4c2d3b6ead64",
+          "docs/closure/SECURITY_ADMIN_TRUST_BOOTSTRAP_20270102.md@8c36ce21cbcdee7701afc3c718f7c49fc0bc7ab1dd6c7c4ed3ba38012fbfbecf"
+        ],
+        "responseStatus": "NOT_RECEIVED"
+      }
+    ],
+    "sender-custodian": [
+      {
+        "requestId": "sender-custodian/mailjet-delivery/authorization",
+        "gate": "mailjet-delivery",
+        "kind": "authorization",
+        "branch": null,
+        "affectedGates": [
+          "registration-verification-and-reset",
+          "security-target"
+        ],
+        "checks": [
+          "sender-status",
+          "free-plan",
+          "controlled-recipient",
+          "consent"
+        ],
+        "attachments": [
+          "supplemental-observations"
+        ],
+        "detail": "Sender custodian verifies free-plan sender and recipient consent before authorization. Delivery verifier records actual receipt, redemption, replay denial and session revocation. No messages are sent by this package.",
+        "dependencies": {
+          "security-target": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        "currentGateStatuses": {
+          "registration-verification-and-reset": "PASS_LOCAL",
+          "security-target": "BLOCKED_EXTERNAL_EVIDENCE"
+        },
+        "contextReferenceKeys": [
+          "docs/closure/OD07_OWNER_APPROVAL_20261229.md@383c2027cc241bf593b51495a5c4b2fdbcd97289e9860c48bc762e4770454902",
+          "docs/closure/PAPER_AUTHORITY_OPERATIONS_20270102.md@222d4724ad251867529a87ea22efa5730be906543e5dfe68ccb11240486bca94",
+          "docs/closure/PAPER_TRUST_ADMIN_EXECUTION_CHECKLIST_20270102.md@cbe9e61cfb26dd1f6247215dbfba93c30c14c4b4d8a0ad568fbf4c2d3b6ead64",
+          "docs/closure/SECURITY_ADMIN_TRUST_BOOTSTRAP_20270102.md@8c36ce21cbcdee7701afc3c718f7c49fc0bc7ab1dd6c7c4ed3ba38012fbfbecf",
+          "docs/evidence/paper-final-20261218/manifest.json@8ae7e1c5a8030629289f465a83e1534fdc190b97deec17f5647bca7873f8208c",
+          "docs/evidence/paper-final-20270102/regression-run.json@e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5",
+          "docs/evidence/paper-final-20270102/regression.log@62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9",
+          "docs/evidence/paper-parallel-closure-20270102/gate-ledger.json@203d626a7ef9947440dd34152501c9f8df50d7dc2b331bec44fbb46be899b92e",
+          "docs/evidence/paper-parallel-closure-20270102/historical-custody-audit.json@0888a9f4587f25b55bf9a8ffcaab89d4ad1ee550d6647b6e08ccb105d2585c6e",
+          "docs/evidence/paper-parallel-closure-20270102/sha256-manifest.json@3a69aa0ab54e100758188e52b7c230d6cca9b602099db2af9385f4c2386bfcad",
+          "docs/evidence/paper-parallel-closure-20270102/verification.json@e495acfb998bb1a4dc34c911b1796ff5b67a5b621af901b8651fac8999ee1fc0",
+          "docs/evidence/paper-provenance-20270101/PaperProjectPersistencePostgresIntegrationTest.java.snapshot@3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+          "ops/readiness/attestation.schema.json@37d574ea873e3b65210e539b2cb4a341398b5198ea5d825371b715251fde34b6",
+          "ops/readiness/authority-contracts.json@bf34e6215195dac6e742d7af95ab40f386ec0cc685726e7f33d1039693eef34d",
+          "ops/readiness/intake-scope.schema.json@b8acb13a95e3be796d6ba048a78a55b5570dcdb0c647397c8e5553b60d4cae7c",
+          "ops/readiness/intake-time-proof.schema.json@138d5eee56b88fa3c7bbf6ef007624be955d314ccf83fcdf6ddc921d412f829d",
+          "ops/readiness/requirements.json@b6fd4833ed09ba1db910817a5dd0bea71f3739fc2e6ca34615d2b3779a2c3aca",
+          "ops/readiness/supplemental-authorities.json@e6e559546e29bebad48645ed582a3ec4507f0c9506be8624418a4e1de8fff6d6",
+          "ops/readiness/target-observation.schema.json@15f9a706133f39dcc2bb24ec4b37c888d20dbd01370157e8a463566754fca060",
+          "ops/readiness/target-submission.schema.json@99bfc2da105cfb6a32820ee3792ab6148969a1560769993bf53d43a7e2c8f2c8",
+          "ops/readiness/trust-policy.schema.json@746328c8aa108b24b40cd0a6a77b9eb2c65e224d19acc1d9e1d508eee73f314f"
+        ],
+        "responseStatus": "NOT_RECEIVED"
+      }
+    ],
+    "time-authority": [
+      {
+        "requestId": "time-authority/intake-time-authority/authorization",
+        "gate": "intake-time-authority",
+        "kind": "authorization",
+        "branch": null,
+        "affectedGates": [],
+        "checks": [],
+        "attachments": [
+          "challenge-bound time proof"
+        ],
+        "detail": "Independently sign the fresh challenge in the time-proof schema during the protected intake session. The time signer must be distinct from every record signer. Never pre-sign or use local wall time as authority.",
+        "dependencies": {},
+        "currentGateStatuses": {},
+        "contextReferenceKeys": [
+          "docs/closure/OD07_OWNER_APPROVAL_20261229.md@383c2027cc241bf593b51495a5c4b2fdbcd97289e9860c48bc762e4770454902",
+          "docs/closure/PAPER_AUTHORITY_OPERATIONS_20270102.md@222d4724ad251867529a87ea22efa5730be906543e5dfe68ccb11240486bca94",
+          "docs/closure/PAPER_TRUST_ADMIN_EXECUTION_CHECKLIST_20270102.md@cbe9e61cfb26dd1f6247215dbfba93c30c14c4b4d8a0ad568fbf4c2d3b6ead64",
+          "docs/closure/SECURITY_ADMIN_TRUST_BOOTSTRAP_20270102.md@8c36ce21cbcdee7701afc3c718f7c49fc0bc7ab1dd6c7c4ed3ba38012fbfbecf",
+          "docs/evidence/paper-final-20261218/manifest.json@8ae7e1c5a8030629289f465a83e1534fdc190b97deec17f5647bca7873f8208c",
+          "docs/evidence/paper-parallel-closure-20270102/gate-ledger.json@203d626a7ef9947440dd34152501c9f8df50d7dc2b331bec44fbb46be899b92e",
+          "docs/evidence/paper-parallel-closure-20270102/historical-custody-audit.json@0888a9f4587f25b55bf9a8ffcaab89d4ad1ee550d6647b6e08ccb105d2585c6e",
+          "docs/evidence/paper-parallel-closure-20270102/sha256-manifest.json@3a69aa0ab54e100758188e52b7c230d6cca9b602099db2af9385f4c2386bfcad",
+          "docs/evidence/paper-parallel-closure-20270102/verification.json@e495acfb998bb1a4dc34c911b1796ff5b67a5b621af901b8651fac8999ee1fc0",
+          "docs/evidence/paper-provenance-20270101/PaperProjectPersistencePostgresIntegrationTest.java.snapshot@3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+          "ops/readiness/attestation.schema.json@37d574ea873e3b65210e539b2cb4a341398b5198ea5d825371b715251fde34b6",
+          "ops/readiness/authority-contracts.json@bf34e6215195dac6e742d7af95ab40f386ec0cc685726e7f33d1039693eef34d",
+          "ops/readiness/intake-scope.schema.json@b8acb13a95e3be796d6ba048a78a55b5570dcdb0c647397c8e5553b60d4cae7c",
+          "ops/readiness/intake-time-proof.schema.json@138d5eee56b88fa3c7bbf6ef007624be955d314ccf83fcdf6ddc921d412f829d",
+          "ops/readiness/requirements.json@b6fd4833ed09ba1db910817a5dd0bea71f3739fc2e6ca34615d2b3779a2c3aca",
+          "ops/readiness/supplemental-authorities.json@e6e559546e29bebad48645ed582a3ec4507f0c9506be8624418a4e1de8fff6d6",
+          "ops/readiness/target-observation.schema.json@15f9a706133f39dcc2bb24ec4b37c888d20dbd01370157e8a463566754fca060",
+          "ops/readiness/target-submission.schema.json@99bfc2da105cfb6a32820ee3792ab6148969a1560769993bf53d43a7e2c8f2c8",
+          "ops/readiness/trust-policy.schema.json@746328c8aa108b24b40cd0a6a77b9eb2c65e224d19acc1d9e1d508eee73f314f"
+        ],
+        "responseStatus": "NOT_RECEIVED"
+      }
+    ]
+  },
+  "paperOwnerCriteria": [
+    {
+      "gate": "clock-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "localArtifacts": [],
+      "requiredAction": "Provide approved clock lineage, fencing and restart evidence."
+    },
+    {
+      "gate": "cursor-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "localArtifacts": [],
+      "requiredAction": "Provide target cursor key custody, rotation, revocation and clock evidence."
+    },
+    {
+      "gate": "paper-cuts-folds-labels-and-instructions",
+      "status": "PASS_LOCAL",
+      "localArtifacts": [
+        {
+          "path": "docs/evidence/paper-final-20270102/regression-run.json",
+          "gitBlobSha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5"
+        },
+        {
+          "path": "docs/evidence/paper-final-20270102/regression.log",
+          "gitBlobSha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9"
+        }
+      ],
+      "requiredAction": null
+    },
+    {
+      "gate": "paper-four-families-dimensions-and-topology",
+      "status": "PASS_LOCAL",
+      "localArtifacts": [
+        {
+          "path": "docs/evidence/paper-final-20270102/regression-run.json",
+          "gitBlobSha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5"
+        },
+        {
+          "path": "docs/evidence/paper-final-20270102/regression.log",
+          "gitBlobSha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9"
+        }
+      ],
+      "requiredAction": null
+    },
+    {
+      "gate": "paper-history",
+      "status": "NOT_SATISFIED",
+      "localArtifacts": [],
+      "requiredAction": "Verify original Paper execution custody or a formally approved provenance exception."
+    },
+    {
+      "gate": "paper-pdf-and-svg-zip",
+      "status": "PASS_LOCAL",
+      "localArtifacts": [
+        {
+          "path": "docs/evidence/paper-final-20270102/regression-run.json",
+          "gitBlobSha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5"
+        },
+        {
+          "path": "docs/evidence/paper-final-20270102/regression.log",
+          "gitBlobSha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9"
+        }
+      ],
+      "requiredAction": null
+    },
+    {
+      "gate": "paper-persistence-and-security",
+      "status": "PASS_LOCAL",
+      "localArtifacts": [
+        {
+          "path": "docs/evidence/paper-final-20270102/regression-run.json",
+          "gitBlobSha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5"
+        },
+        {
+          "path": "docs/evidence/paper-final-20270102/regression.log",
+          "gitBlobSha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9"
+        }
+      ],
+      "requiredAction": null
+    },
+    {
+      "gate": "paper-save-and-canonical-identity",
+      "status": "PASS_LOCAL",
+      "localArtifacts": [
+        {
+          "path": "docs/evidence/paper-final-20270102/regression-run.json",
+          "gitBlobSha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5"
+        },
+        {
+          "path": "docs/evidence/paper-final-20270102/regression.log",
+          "gitBlobSha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9"
+        }
+      ],
+      "requiredAction": null
+    },
+    {
+      "gate": "paper-sheet-fit-and-estimates",
+      "status": "PASS_LOCAL",
+      "localArtifacts": [
+        {
+          "path": "docs/evidence/paper-final-20270102/regression-run.json",
+          "gitBlobSha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5"
+        },
+        {
+          "path": "docs/evidence/paper-final-20270102/regression.log",
+          "gitBlobSha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9"
+        }
+      ],
+      "requiredAction": null
+    },
+    {
+      "gate": "proxy-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "localArtifacts": [],
+      "requiredAction": "Provide deployed proxy peers, header overwrite, direct access and request-path evidence."
+    },
+    {
+      "gate": "recovery-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "localArtifacts": [],
+      "requiredAction": "Provide authorized isolated restore, RPO/RTO, monitoring and cleanup evidence."
+    },
+    {
+      "gate": "resource-policy-comparison",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "localArtifacts": [],
+      "requiredAction": "Provide authenticated target measurements and approved limits, then verify all measurements against those limits."
+    },
+    {
+      "gate": "security-target",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "localArtifacts": [],
+      "requiredAction": "Provide target key custody, security behavior and internal findings disposition."
+    }
+  ],
+  "decisionRecords": [
+    {
+      "kind": "product-owner-disposition",
+      "gate": "paper-owner",
+      "status": "DRAFT_ONLY",
+      "decision": null,
+      "authorityReference": null,
+      "criteria": [
+        "clock-target",
+        "cursor-target",
+        "paper-cuts-folds-labels-and-instructions",
+        "paper-four-families-dimensions-and-topology",
+        "paper-history",
+        "paper-pdf-and-svg-zip",
+        "paper-persistence-and-security",
+        "paper-save-and-canonical-identity",
+        "paper-sheet-fit-and-estimates",
+        "proxy-target",
+        "recovery-target",
+        "resource-policy-comparison",
+        "security-target"
+      ]
+    },
+    {
+      "kind": "deployment-owner-activation",
+      "gate": "paper-activation",
+      "status": "DRAFT_ONLY",
+      "decision": null,
+      "authorityReference": null,
+      "prerequisite": "paper-owner and all mandatory dependencies pass; separate scoped routes, window, limits and rollback"
+    }
+  ],
+  "notes": [
+    "Context references are deduplicated by path and digest. Separate authorization and observation requests are retained.",
+    "Paper history original-custody and owner-exception paths are alternatives, not two required approvals.",
+    "No prepared request or local result advances a target or owner gate."
+  ]
+}
