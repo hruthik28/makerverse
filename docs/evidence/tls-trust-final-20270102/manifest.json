@@ -1,0 +1,18 @@
+{
+  "artifacts": [
+    {
+      "path": "docs/evidence/tls-trust-final-20270102/gate-ledger.json",
+      "sha256": "5c07c44c85d5c7bab6961fe26109f8734b1336e8b5c905006bd4ffca000aa5cb"
+    },
+    {
+      "path": "docs/evidence/tls-trust-final-20270102/hosted-observation.json",
+      "sha256": "d0881eb04d06d159c93c8ede4081b4a61a6bd822dbcf761b4dfa35d78cfe2538"
+    },
+    {
+      "path": "docs/evidence/tls-trust-final-20270102/test-results.json",
+      "sha256": "00b9e28c6cfc5b797617d0b12e98f71d65b008343a6e4a2fa0ef4f9b302fb8e1"
+    }
+  ],
+  "implementationCommit": "eb1cc13140de65049be774426f5629828081ea29",
+  "schemaVersion": 1
+}

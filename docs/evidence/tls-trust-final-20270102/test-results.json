@@ -1,0 +1,31 @@
+{
+  "implementationCommit": "eb1cc13140de65049be774426f5629828081ea29",
+  "limits": "No hosted write, target resource measurement, authority signature, or full application regression was performed.",
+  "releaseEvaluator": {
+    "exitCode": 2,
+    "result": "BLOCKED"
+  },
+  "scope": "local-and-disposable",
+  "tests": [
+    {
+      "command": "python -B -m unittest discover -s ops/acceptance -p test_verify_runtime_tls.py -v",
+      "exitCode": 0,
+      "result": "4 tests passed"
+    },
+    {
+      "command": "python -B -m unittest discover -s ops/readiness -p test_*.py",
+      "exitCode": 0,
+      "result": "63 tests passed"
+    },
+    {
+      "command": "python ops/acceptance/test_preflight_native.py <postgres-bin>",
+      "exitCode": 0,
+      "result": "Disposable clock and affinity passed"
+    },
+    {
+      "command": "python ops/acceptance/test_runtime_tls_native.py <postgres-bin>",
+      "exitCode": 0,
+      "result": "Disposable loopback PostgreSQL TLS passed; wrong CA and wrong hostname rejected"
+    }
+  ]
+}

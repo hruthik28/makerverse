@@ -850,3 +850,18 @@ The tested signed-in dashboard routes to real studios instead of creating tempor
 Acceptance writes now require both observed TLS legs at guard startup. [Live observation](evidence/hosted-closure-20270101.json) records the deployed candidate and remaining authority dependencies. Paper remains disabled and production NO_GO.
 
 The [redacted topology observation](evidence/hosted-topology-20270101.json) confirms the configured shared session endpoint on deployment dep-dcrq3e0m7kps73a8qc5g. Session affinity and PostgreSQL-facing TLS still require custodian verification.
+## TLS and trust finalization — 2027-01-02
+
+Read-only provider checks found V21 and a pristine FENCED clock. No runtime
+sessions were visible in the fresh snapshot. Supabase documents the
+pooler-to-PostgreSQL plaintext behavior seen in the earlier observation.
+The new read-only probe passed against disposable TLS PostgreSQL, including
+wrong-CA and wrong-hostname rejection. The evaluator now parses the exact
+bytes it hashes for pinned policy and attestation records.
+
+See the [procedure](closure/TLS_TRUST_FINALIZATION_20270102.md) and
+[evidence manifest](evidence/tls-trust-final-20270102/manifest.json).
+The 43-gate evaluation remains blocked. Hosted TLS, independent trust
+installation, target evidence and owner decisions remain pending. No hosted
+configuration, database, clock, deployment or Paper activation was changed.
+Production remains NO_GO.

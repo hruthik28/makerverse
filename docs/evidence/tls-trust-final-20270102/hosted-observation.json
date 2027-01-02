@@ -1,0 +1,37 @@
+{
+  "browser": [
+    {
+      "path": "/api/v1/health/ready",
+      "status": 502
+    },
+    {
+      "path": "/",
+      "status": 503
+    },
+    {
+      "path": "/api/v1/health/ready",
+      "status": 503
+    }
+  ],
+  "browserResult": "Render loading responses observed; no hosted availability claim",
+  "database": {
+    "clockPristine": true,
+    "migration": 21,
+    "observerTls": true,
+    "primary": true,
+    "runtimePlaintext": 0,
+    "runtimeSessions": 0,
+    "runtimeTls": 0
+  },
+  "deployedCommit": "1c36ee312cca2b634372800cfba7688305a06235",
+  "hostedChanges": false,
+  "limitations": [
+    "Zero runtime sessions is inconclusive for runtime TLS and affinity.",
+    "Render environment key names do not verify values. Current SSL enforcement setting not independently rechecked.",
+    "Historical ten plaintext sessions describe PostgreSQL-facing connections only."
+  ],
+  "projectId": "hdvnatsdjsfchpffsyul",
+  "renderDeployment": "dep-dcrra92vcj2c7388vck0",
+  "renderService": "srv-dcnrkh0ae00c73fk19hg",
+  "scope": "hosted-read-only"
+}
