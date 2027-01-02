@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import type { PointerEvent } from 'react';
 import { useAppSession } from '../../auth/AppSession';
-import { assessPaper, createPaper, derivePaper, openPaper, paperAvailable, paperCanvasHistory, openPaperCanvasRevision, savePaperCanvasV2, exportPaperCanvasRevision } from '../../api/paperClient';
+import { assessPaper, createPaper, derivePaper, openPaper, paperAvailable, paperCanvasHistory, openPaperCanvasRevision, savePaperCanvasV2, exportPaperCanvasRevision, paperMutationDeadline } from '../../api/paperClient';
+import { AuthApiError } from '../../api/authClient';
 import type { PaperAssessment, PaperCanvasRevision, PaperCanvasV2, PaperConfig, PaperDesign, PaperFamily, PaperProject } from '../../api/paperClient';
 import { svgPoint, useEditHistory } from '../editHistory';import { useTouchDrag } from '../useTouchDrag';
 import { usePinchZoom } from '../usePinchZoom';
@@ -20,6 +21,11 @@ const presets: Record<PaperFamily, Record<string, string>> = {
 type Draft = { config: PaperConfig; x: number; y: number; rotation: number };
 // The persisted canvas includes placement and fold stage as well as dimensions.
 const canvasKey = (draft: Draft, step: number) => JSON.stringify({ draft, step });
+type PendingCanvasWrite = {
+  project: PaperProject | null; name: string; createId: string; createDeadline: string;
+  saveId: string; saveDeadline: string; configuration: PaperCanvasV2; key: string;
+  restoreVersion?: number;
+};
 const initial = (): Draft => ({ config: { studio: 'PAPER', modelFamily: 'CUBE',
   dimensions: { unit: 'mm', parameters: { ...presets.CUBE } } }, x: 105, y: 148.5, rotation: 0 });
 const snap = (n: number) => Math.round(n * 2) / 2;
@@ -44,6 +50,8 @@ export default function PaperWorkspace() {
   const [name, setName] = useState('Paper design');
   const [openId, setOpenId] = useState('');
   const [busy, setBusy] = useState(false);
+  const [saveUnknown, setSaveUnknown] = useState(false);
+  const pendingWrite = useRef<PendingCanvasWrite | null>(null);
   const [step, setStep] = useState(0);
   const [view, setView] = useState<'net' | 'solid' | 'fold' | 'origami'>('net');
   const [zoom, setZoom] = useState(1);
@@ -153,27 +161,61 @@ export default function PaperWorkspace() {
       if (next.x >= 5 + halfW && next.x <= 205 - halfW && next.y >= 5 + halfH && next.y <= 292 - halfH) commit(next);
     }
   }
-  async function save() {
-    if (!validDesign || busy) return;
-    setBusy(true); setNotice(''); setError('');
+  function prepareWrite(configuration: PaperCanvasV2, key: string, restoreVersion?: number): PendingCanvasWrite {
+    return { project, name: name.trim(), createId: crypto.randomUUID(), createDeadline: paperMutationDeadline(),
+      saveId: crypto.randomUUID(), saveDeadline: paperMutationDeadline(), configuration, key, restoreVersion };
+  }
+
+  async function writeCanvas(operation: PendingCanvasWrite, retry = false) {
+    pendingWrite.current = operation;
+    setBusy(true); setError(''); setNotice('');
     try {
-      const p = project ?? await createPaper(name.trim());
-      if (!project) setProject({ ...p, configuration: {} });
-      const configuration: PaperCanvasV2 = { studio: 'PAPER',
+      if (!operation.project) {
+        operation.project = { ...await createPaper(operation.name, operation.createId, operation.createDeadline), configuration: {} };
+        setProject(operation.project);
+      }
+      const p = operation.project;
+      const saved = await savePaperCanvasV2(p.projectId, p.version, operation.configuration,
+        operation.saveId, operation.saveDeadline);
+      setProject({ ...p, version: saved.version });
+      setSelectedRevision(null); setSavedKey(operation.key);
+      setSaveUnknown(false); pendingWrite.current = null;
+      if (operation.restoreVersion !== undefined) {
+        const object = saved.configuration.objects[0];
+        const config: PaperConfig = { studio: 'PAPER', modelFamily: object.modelFamily, dimensions: object.dimensions };
+        commit({ config, x: object.centerXUm / 1000, y: object.centerYUm / 1000, rotation: object.quarterTurns * 90 });
+        setStep(object.foldStage);
+        setNotice('Restored revision ' + operation.restoreVersion + ' as revision ' + saved.version + '.');
+      } else {
+        setNotice('Saved revision ' + saved.version + '. Project ID: ' + saved.projectId);
+      }
+      // A failed history read cannot turn a confirmed write into an unknown save.
+      try { setHistoryVersions((await paperCanvasHistory(saved.projectId)).map(item => item.version)); }
+      catch { setError('The save succeeded, but revision history could not be refreshed.'); }
+    } catch (reason) {
+      const closed = reason instanceof AuthApiError &&
+        (reason.code === 'MUTATION_INTENT_CLOSED' || reason.code === 'MUTATION_WINDOW_CLOSED');
+      const rejected = !retry && reason instanceof AuthApiError && reason.status >= 400 && reason.status < 500
+        && reason.status !== 408 && reason.status !== 429;
+      if (closed || rejected) {
+        pendingWrite.current = null; setSaveUnknown(false);
+        setError(closed ? 'The save window closed without committing. Start a new save.'
+          : 'The save was rejected. Reopen the latest revision before trying again.');
+      } else {
+        setSaveUnknown(true);
+        setError('Save outcome unknown. Check the same save before starting another.');
+      }
+    } finally { setBusy(false); }
+  }
+
+  async function save() {
+    if (!validDesign || busy || saveUnknown) return;
+    const configuration: PaperCanvasV2 = { studio: 'PAPER',
         sheet: { widthUm: 210000, heightUm: 297000, topUm: 5000, rightUm: 5000, bottomUm: 5000, leftUm: 5000 },
         objects: [{ id: canvasObjectId, modelFamily: draft.config.modelFamily, dimensions: draft.config.dimensions,
           centerXUm: Math.round(draft.x * 1000), centerYUm: Math.round(draft.y * 1000), quarterTurns: draft.rotation / 90,
           foldStage: step, foldDirection: 'MOUNTAIN' }] };
-      const savedRevision = await savePaperCanvasV2(p.projectId, p.version, configuration);
-      const saved = { projectId: savedRevision.projectId, name: p.name, version: savedRevision.version,
-        configuration: draft.config };
-      setProject(saved);
-      setSelectedRevision(null);
-      setSavedKey(canvasKey(draft, step));
-      setNotice('Saved revision ' + saved.version + '. Project ID: ' + saved.projectId);
-      setHistoryVersions((await paperCanvasHistory(saved.projectId)).map(item => item.version));
-    } catch { setError('Save could not be confirmed. Open the project before retrying to check its current version.'); }
-    finally { setBusy(false); }
+    await writeCanvas(prepareWrite(configuration, canvasKey(draft, step)));
   }
   async function open() {
     setBusy(true); setError(''); setNotice('');
@@ -210,22 +252,12 @@ export default function PaperWorkspace() {
     finally { setBusy(false); }
   }
   async function restoreRevision() {
-    if (!project || !selectedRevision || busy || selectedRevision.version >= project.version) return;
-    setBusy(true); setError(''); setNotice('');
-    try {
-      const restored = await savePaperCanvasV2(project.projectId, project.version, selectedRevision.configuration);
-      const object = restored.configuration.objects[0];
-      const config: PaperConfig = { studio: 'PAPER', modelFamily: object.modelFamily, dimensions: object.dimensions };
-      const placement = { x: object.centerXUm / 1000, y: object.centerYUm / 1000, rotation: object.quarterTurns * 90 };
-      commit({ config, ...placement });
-      setStep(object.foldStage);
-      setProject({ ...project, version: restored.version, configuration: config });
-      setSelectedRevision(null);
-      setSavedKey(canvasKey({ config, ...placement }, object.foldStage));
-      setHistoryVersions((await paperCanvasHistory(project.projectId)).map(item => item.version));
-      setNotice('Restored revision ' + selectedRevision.version + ' as revision ' + restored.version + '.');
-    } catch { setError('Restore could not be confirmed. Reopen the project before retrying.'); }
-    finally { setBusy(false); }
+    if (!project || !selectedRevision || busy || saveUnknown || selectedRevision.version >= project.version) return;
+    const object = selectedRevision.configuration.objects[0];
+    if (!object) return;
+    const config: PaperConfig = { studio: 'PAPER', modelFamily: object.modelFamily, dimensions: object.dimensions };
+    const restoredDraft = { config, x: object.centerXUm / 1000, y: object.centerYUm / 1000, rotation: object.quarterTurns * 90 };
+    await writeCanvas(prepareWrite(selectedRevision.configuration, canvasKey(restoredDraft, object.foldStage), selectedRevision.version));
   }
   async function download(format: 'pdf'|'svg') {
     if (!project || savedKey !== canvasKey(draft, step) || assessment?.layout.status !== 'FITS') return;
@@ -335,16 +367,18 @@ export default function PaperWorkspace() {
       <section><h2>Save and reopen</h2>
         <label>Project name<input value={name} maxLength={120} disabled={!!project} onChange={e=>setName(e.target.value)} /></label>
         {selectedRevision && project && selectedRevision.version < project.version
-          ? <button disabled={busy} onClick={() => void restoreRevision()}>Restore as new revision</button>
-          : <button disabled={!validDesign || busy || !name.trim()} onClick={()=>void save()}>Save Paper project</button>}
+          ? <button disabled={busy || saveUnknown} onClick={() => void restoreRevision()}>Restore as new revision</button>
+          : <button disabled={!validDesign || busy || saveUnknown || !name.trim()} onClick={()=>void save()}>Save Paper project</button>}
+        {saveUnknown && pendingWrite.current && <button disabled={busy}
+          onClick={() => { const operation = pendingWrite.current; if (operation) void writeCanvas(operation, true); }}>Check Paper save outcome</button>}
         <label>Project ID<input value={openId} onChange={e=>setOpenId(e.target.value)} /></label>
-        <button disabled={busy || !/^[0-9a-f-]{36}$/.test(openId)} onClick={()=>void open()}>Open Paper project</button>
+        <button disabled={busy || saveUnknown || !/^[0-9a-f-]{36}$/.test(openId)} onClick={()=>void open()}>Open Paper project</button>
         <p>Print exports use the validated, automatically centered A4 layout of the saved revision. Canvas positioning is a workspace view.</p>
         <button disabled={!project || busy || savedKey !== canvasKey(draft, step) || assessment?.layout.status !== 'FITS'} onClick={()=>void download('pdf')}>Download PDF</button>
         <button disabled={!project || busy || savedKey !== canvasKey(draft, step) || assessment?.layout.status !== 'FITS'} onClick={()=>void download('svg')}>Download SVG ZIP</button>
         {historyVersions.length > 0 && <div aria-label="Paper revision history"><strong>History</strong>{historyVersions.map(version =>
-          <button key={version} disabled={busy} onClick={() => void openHistory(version)}>Revision {version}</button>)}</div>}
-        <button disabled={busy} onClick={()=>{setProject(null); setSelectedRevision(null); setHistoryVersions([]); setSavedKey(''); setName('Paper design'); commit(initial()); setStep(0);}}>New project</button>
+          <button key={version} disabled={busy || saveUnknown} onClick={() => void openHistory(version)}>Revision {version}</button>)}</div>}
+        <button disabled={busy || saveUnknown} onClick={()=>{setProject(null); setSelectedRevision(null); setHistoryVersions([]); setSavedKey(''); setName('Paper design'); commit(initial()); setStep(0);}}>New project</button>
       </section>
       {notice && <p className="studio-feedback" role="status">{notice}</p>}{error && <p className="studio-feedback" role="alert">{error}</p>}
       </>}

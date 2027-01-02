@@ -129,7 +129,16 @@ test('disposable Paper workspace validates, saves, reopens, exports and isolates
   await page.getByRole('button', { name: 'Undo' }).click();
   await expect(page.getByRole('button', { name: 'Download PDF' })).toBeEnabled();
   await edge.fill('30.0');
+  // The server commits the revision, but the browser loses the response.
+  await page.route('**/canvas-v2/revisions', async route => {
+    const response = await route.fetch();
+    expect(response.ok()).toBeTruthy();
+    await route.abort('failed');
+  }, { times: 1 });
   await page.getByRole('button', { name: 'Save Paper project' }).click();
+  await expect(page.getByRole('button', { name: 'Check Paper save outcome' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Save Paper project' })).toBeDisabled();
+  await page.getByRole('button', { name: 'Check Paper save outcome' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Saved revision' })).toContainText('Saved revision 3');
   await page.getByRole('button', { name: 'Revision 2', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Restore as new revision' })).toBeVisible();

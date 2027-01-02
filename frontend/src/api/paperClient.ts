@@ -11,14 +11,24 @@ export type PaperDesign = {
   instructions: Array<{ index: number; text: string; targetIds: string[] }>;
 };
 export type PaperProject = { projectId: string; name: string; version: number; configuration: Partial<PaperConfig> };
-const deadline = () => new Date(Date.now() + 120000).toISOString().replace(/\.(\d{3})Z$/, '.$1000Z');
+export const paperMutationDeadline = () => new Date(Date.now() + 120000).toISOString().replace(/\.(\d{3})Z$/, '.$1000Z');
+const deadline = paperMutationDeadline;
 export const derivePaper = (config: PaperConfig) => authClient.postAuthenticatedJson<PaperDesign>('/api/v1/paper/workspace/derive', config);
 export const paperAvailable = () => authClient.getAuthenticatedJson<{ available: boolean }>('/api/v1/paper/workspace');
 export const openPaper = (id: string) => authClient.getAuthenticatedJson<PaperProject>('/api/v1/paper/workspace/projects/' + encodeURIComponent(id));
-export async function createPaper(name: string) {
-  const response = await authClient.postAuthenticatedJson<{ project: { projectId: string; name: string; currentVersion: number } }>(
-    '/api/v1/projects', { operationId: crypto.randomUUID(), name, studio: 'PAPER' }, deadline());
-  return { projectId: response.project.projectId, name: response.project.name, version: response.project.currentVersion };
+export async function createPaper(name: string, operationId: string, mutationDeadline: string) {
+  const response = await authClient.postAuthenticatedJson<
+    { project: { projectId: string; name: string; currentVersion: number } } |
+    { operationId: string; projectId: string; state: string }>(
+    '/api/v1/projects', { operationId, name, studio: 'PAPER' }, mutationDeadline);
+  if ('project' in response && response.project?.projectId && response.project.currentVersion === 1) {
+    return { projectId: response.project.projectId, name: response.project.name, version: 1 };
+  }
+  if ('operationId' in response && response.operationId === operationId && response.state === 'ACTIVE' && response.projectId) {
+    // A replay confirms the original creation. The save still checks version 1.
+    return { projectId: response.projectId, name, version: 1 };
+  }
+  throw new Error('The Paper creation response could not be verified.');
 }
 export async function savePaper(projectId: string, version: number, configuration: PaperConfig) {
   const response = await authClient.putAuthenticatedJson<{ project: { projectId: string; name: string; currentVersion: number } }>(
@@ -42,11 +52,20 @@ export type PaperCanvasV2 = {
 };
 export type PaperCanvasRevision = { projectId: string; revisionId: string; version: number; createdAt: string;
   configuration: PaperCanvasV2; canonicalSnapshot: string; fingerprint: string; replayed: boolean };
-const canvasEnvelope = (version: number, configuration: PaperCanvasV2) => ({ requestId: crypto.randomUUID(),
+const canvasEnvelope = (version: number, configuration: PaperCanvasV2, requestId: string) => ({ requestId,
   expectedVersion: version, studioSchemaVersion: 2, derivationVersion: 'PAPER-CANVAS-2', configuration });
-export const savePaperCanvasV2 = (id: string, version: number, configuration: PaperCanvasV2) =>
-  authClient.postAuthenticatedJson<PaperCanvasRevision>('/api/v1/paper/workspace/projects/' + encodeURIComponent(id) + '/canvas-v2/revisions',
-    canvasEnvelope(version, configuration), deadline());
+export async function savePaperCanvasV2(id: string, version: number, configuration: PaperCanvasV2,
+                                        requestId: string, mutationDeadline: string) {
+  const result = await authClient.postAuthenticatedJson<PaperCanvasRevision>(
+    '/api/v1/paper/workspace/projects/' + encodeURIComponent(id) + '/canvas-v2/revisions',
+    canvasEnvelope(version, configuration, requestId), mutationDeadline);
+  if (result.projectId !== id || result.version !== version + 1 || !result.revisionId
+      || result.configuration?.studio !== 'PAPER' || !Array.isArray(result.configuration.objects)
+      || result.configuration.objects.length !== 1 || !result.configuration.objects[0]?.dimensions) {
+    throw new Error('The Paper revision response could not be verified.');
+  }
+  return result;
+}
 export const paperCanvasHistory = (id: string) =>
   authClient.getAuthenticatedJson<PaperCanvasRevision[]>('/api/v1/paper/workspace/projects/' + encodeURIComponent(id) + '/canvas-v2/revisions');
 export const openPaperCanvasRevision = (id: string, version: number) =>
