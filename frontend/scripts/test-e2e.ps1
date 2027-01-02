@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('PaperProjectPersistencePostgresIntegrationTest', 'PaperProjectHttpPostgresIntegrationTest', 'CoreSchemaPostgresIntegrationTest', 'PostgresMigrationUpgradeIntegrationTest', 'AuthSessionPostgresHttpIntegrationTest', 'EmailOutboxMailpitPostgresIntegrationTest', 'IdentityRetentionPostgresIntegrationTest', 'EncryptionKeyRotationPostgresIntegrationTest', 'BookCalculationPostgresHttpIntegrationTest', 'BookSavedWorkflowPostgresHttpIntegrationTest', 'BrickCalculationPostgresHttpIntegrationTest', 'CursorNoncePostgresIntegrationTest', 'CursorProjectListingPostgresIntegrationTest')]
+    [ValidateSet('PaperProjectPersistencePostgresIntegrationTest', 'PaperProjectHttpPostgresIntegrationTest', 'CoreSchemaPostgresIntegrationTest', 'PostgresMigrationUpgradeIntegrationTest', 'AuthSessionPostgresHttpIntegrationTest', 'EmailOutboxMailpitPostgresIntegrationTest', 'MailjetControlledPostgresIntegrationTest', 'IdentityRetentionPostgresIntegrationTest', 'EncryptionKeyRotationPostgresIntegrationTest', 'BookCalculationPostgresHttpIntegrationTest', 'BookSavedWorkflowPostgresHttpIntegrationTest', 'BrickCalculationPostgresHttpIntegrationTest', 'CursorNoncePostgresIntegrationTest', 'CursorProjectListingPostgresIntegrationTest')]
     [string] $BackendTestFilter,
     [switch] $RunBrowserTests,
     [switch] $BrowserOnly,
