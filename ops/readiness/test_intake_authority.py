@@ -1,0 +1,126 @@
+import datetime as dt
+import hashlib
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from intake_authority import (record_receipts, validate_intake, validate_scope,
+                              validate_supplement, validate_target_binding)
+from evaluate import ROOT
+
+
+class IntakeTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.now = dt.datetime(2027, 1, 2, 12, tzinfo=dt.timezone.utc)
+        self.expected = dict(sourceIdentity="source-set-sha256:" + "1" * 64,
+                             registrySha256="2" * 64, environmentId="test-target",
+                             sourceCommit="3" * 40, imageDigest="sha256:" + "4" * 64)
+        self.scope = dict(schemaVersion=1, recordId="decision", gate="visual-owner", kind="owner",
+                          **self.expected, windowStart="2027-01-02T11:00:00Z",
+                          windowEnd="2027-01-02T13:00:00Z", nonce="5" * 32)
+        self.record = dict(id="decision", gate="visual-owner", kind="owner",
+                           sourceIdentity=self.expected["sourceIdentity"],
+                           registrySha256=self.expected["registrySha256"],
+                           environmentKind="target", environmentId="test-target",
+                           verifiedAt="2027-01-02T11:30:00Z", expiresAt="2027-01-02T14:00:00Z")
+        self.save_scope()
+
+    def save_scope(self):
+        data = json.dumps(self.scope).encode()
+        (self.root / "scope.json").write_bytes(data)
+        self.record["intakeScope"] = dict(path="scope.json", sha256=hashlib.sha256(data).hexdigest())
+
+    def test_rejects_changed_scope_wrong_candidate_and_expiry(self):
+        validate_scope(self.root, self.record, self.expected, self.now)
+        (self.root / "scope.json").write_text("{}")
+        with self.assertRaises(ValueError):
+            validate_scope(self.root, self.record, self.expected, self.now)
+        self.save_scope()
+        with self.assertRaises(ValueError):
+            validate_scope(self.root, self.record, {**self.expected, "sourceCommit": "6" * 40}, self.now)
+        self.record["expiresAt"] = "2027-01-02T11:59:00Z"
+        with self.assertRaises(ValueError):
+            validate_scope(self.root, self.record, self.expected, self.now)
+
+    def test_authorization_must_precede_and_cover_window(self):
+        self.record["kind"] = self.scope["kind"] = "authorization"
+        self.save_scope()
+        with self.assertRaises(ValueError):
+            validate_scope(self.root, self.record, self.expected, self.now)
+        self.record["verifiedAt"] = "2027-01-02T10:00:00Z"
+        validate_scope(self.root, self.record, self.expected, self.now)
+        self.record["expiresAt"] = "2027-01-02T12:30:00Z"
+        with self.assertRaises(ValueError):
+            validate_scope(self.root, self.record, self.expected, self.now)
+
+    def test_receipts_are_atomic_and_replay_is_rejected(self):
+        db = self.root / "receipts.sqlite"
+        record_receipts(db, [("id1", "hash1", "nonce1")])
+        with self.assertRaises(ValueError):
+            record_receipts(db, [("id2", "hash2", "nonce2"), ("id3", "hash3", "nonce1")])
+        record_receipts(db, [("id2", "hash2", "nonce2")])
+        with self.assertRaises(ValueError):
+            record_receipts(db, [("id1", "hash1", "nonce1")])
+
+    def test_untrusted_input_never_creates_receipt(self):
+        db = self.root / "receipts.sqlite"
+        with patch("intake_authority.trusted_records", side_effect=ValueError("untrusted")):
+            with self.assertRaises(ValueError):
+                validate_intake(self.root, "policy", "pin", {"records": []},
+                                {"gates": []}, self.expected, self.now, db)
+        self.assertFalse(db.exists())
+
+    def test_missing_scope_and_wrong_target_identity_are_rejected(self):
+        del self.record["intakeScope"]
+        with self.assertRaises(ValueError):
+            validate_scope(self.root, self.record, self.expected, self.now)
+        data = json.dumps(dict(attachments=[dict(role="target-identity", path="identity.json", sha256="0" * 64)])).encode()
+        (self.root / "submission.json").write_bytes(data)
+        self.record["evidence"] = [dict(path="submission.json", sha256=hashlib.sha256(data).hexdigest())]
+        with self.assertRaises(ValueError):
+            validate_target_binding(self.root, self.record, {"kind": "target"}, self.scope, self.expected)
+
+    def test_supplement_requires_complete_hash_bound_observations(self):
+        operations = {"acceptance-ssl": {"kinds": ["authorization"], "authorizationChecks": ["recovery"]}}
+        self.record.update(gate="acceptance-ssl", kind="authorization", authorizedAction="acceptance-ssl")
+        raw = self.root / "recovery.txt"
+        raw.write_text("synthetic fixture")
+        check = dict(name="recovery", observedAt="2027-01-02T11:00:00Z",
+                     path=raw.name, sha256=hashlib.sha256(raw.read_bytes()).hexdigest(), result="PASS")
+        document = dict(schemaVersion=1, gate="acceptance-ssl", kind="authorization",
+                        scopeSha256=self.record["intakeScope"]["sha256"],
+                        authorizationReference=None, checks=[check])
+        def save():
+            path = self.root / "supplement.json"
+            path.write_text(json.dumps(document))
+            self.record["evidence"] = [dict(path=path.name, sha256=hashlib.sha256(path.read_bytes()).hexdigest())]
+        save()
+        validate_supplement(self.root, self.record, self.scope, operations, {})
+        raw.write_text("tampered")
+        with self.assertRaises(ValueError):
+            validate_supplement(self.root, self.record, self.scope, operations, {})
+        document["checks"] = []
+        save()
+        with self.assertRaises(ValueError):
+            validate_supplement(self.root, self.record, self.scope, operations, {})
+
+    def test_authority_requests_map_to_real_gates_and_paper_dependencies(self):
+        registry = json.loads((ROOT / "ops/readiness/requirements.json").read_text())
+        gates = {g["id"]: g for g in registry["gates"]}
+        operations = json.loads((ROOT / "ops/readiness/supplemental-authorities.json").read_text())["operations"]
+        requests = json.loads((ROOT / "docs/closure/external-closure-requests-20270101.json").read_text())["requests"]
+        self.assertTrue(all(r["gate"] in gates or r["gate"] in operations for r in requests))
+        self.assertTrue(all(g in gates for op in operations.values() for g in op["gates"]))
+        self.assertIn("paper-history", gates["paper-owner"]["dependsOn"])
+        for gate in ("paper-owner", "resource-policy-comparison", "proxy-target", "clock-target",
+                     "recovery-target", "security-target", "cursor-target", "rollback-target"):
+            self.assertIn(gate, gates["paper-activation"]["dependsOn"])
+
+
+if __name__ == "__main__":
+    unittest.main()

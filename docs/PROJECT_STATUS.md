@@ -865,3 +865,13 @@ The 43-gate evaluation remains blocked. Hosted TLS, independent trust
 installation, target evidence and owner decisions remain pending. No hosted
 configuration, database, clock, deployment or Paper activation was changed.
 Production remains NO_GO.
+
+## Final authority intake follow-up
+
+Offline intake now checks independently pinned signatures, candidate scopes,
+expiry and durable replay receipts. Supplemental authority records map to the
+43-gate graph. Paper owner and activation dependencies now include historical
+custody and target evidence. See the [operator checklist](closure/FINAL_AUTHORITY_INTAKE_CHECKLIST.md).
+The readiness tests passed 70/70. Read-only browser checks observed a loading
+503 followed by a 200 ready response. No hosted changes or approvals occurred.
+Production remains NO_GO and Paper remains disabled.

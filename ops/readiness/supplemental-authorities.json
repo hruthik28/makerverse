@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "operations": {
+    "acceptance-ssl": {
+      "kinds": ["authorization", "target"],
+      "gates": ["deployment-configuration", "security-target", "recovery-target", "clock-target"],
+      "authorizationChecks": ["project-identity", "protected-recovery", "client-inventory", "disconnect-window", "rollback"],
+      "targetChecks": ["client-verify-full", "postgres-tls", "reconnection"]
+    },
+    "acceptance-session-affinity": {
+      "kinds": ["authorization", "target"],
+      "gates": ["clock-target", "deployment-configuration"],
+      "authorizationChecks": ["project-identity", "probe-window", "cleanup"],
+      "targetChecks": ["client-verify-full", "postgres-tls", "backend-affinity", "lock-contention", "clock-skew", "cleanup"]
+    },
+    "clock-lineage-authorization": {
+      "kinds": ["authorization"],
+      "gates": ["clock-target", "cursor-target"],
+      "authorizationChecks": ["lineage", "epoch", "transition", "authority-identity"]
+    },
+    "clock-provisioning-authorization": {
+      "kinds": ["authorization"],
+      "gates": ["clock-target", "cursor-target", "paper-activation"],
+      "authorizationChecks": ["clock-lineage-authorization", "ssl-verification", "session-affinity", "protected-recovery", "single-use-window", "stop-and-recovery"]
+    },
+    "acceptance-persistence": {
+      "kinds": ["authorization", "target"],
+      "gates": ["book-saved-revision-and-exports", "brick-saved-identity-history-and-exports", "security-target"],
+      "authorizationChecks": ["clock-verification", "tls-verification", "test-accounts", "cleanup"],
+      "targetChecks": ["book-save-restore-export", "brick-save-restore-export", "cross-account-denial", "replay", "uncertain-outcome", "restart"]
+    },
+    "mailjet-delivery": {
+      "kinds": ["authorization", "target"],
+      "gates": ["registration-verification-and-reset", "security-target"],
+      "authorizationChecks": ["sender-status", "free-plan", "controlled-recipient", "consent"],
+      "targetChecks": ["sender-status", "recipient-receipt", "verification-redemption", "reset-redemption", "replay-denial", "session-revocation"]
+    }
+  }
+}

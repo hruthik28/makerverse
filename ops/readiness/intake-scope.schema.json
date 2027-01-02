@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Signed authority intake scope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "recordId", "gate", "kind", "sourceIdentity",
+    "registrySha256", "environmentId", "sourceCommit", "imageDigest",
+    "windowStart", "windowEnd", "nonce"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "recordId": {"type": "string", "minLength": 1},
+    "gate": {"type": "string", "minLength": 1},
+    "kind": {"enum": ["target", "owner", "authorization"]},
+    "sourceIdentity": {"type": "string", "pattern": "^source-set-sha256:[0-9a-f]{64}$"},
+    "registrySha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "environmentId": {"type": "string", "minLength": 1},
+    "sourceCommit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "imageDigest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "windowStart": {"type": "string", "format": "date-time"},
+    "windowEnd": {"type": "string", "format": "date-time"},
+    "nonce": {"type": "string", "pattern": "^[0-9a-f]{32,128}$"}
+  }
+}

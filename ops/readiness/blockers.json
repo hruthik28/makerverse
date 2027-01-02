@@ -186,7 +186,8 @@
         "paper-sheet-fit-and-estimates",
         "paper-pdf-and-svg-zip",
         "paper-save-and-canonical-identity",
-        "paper-persistence-and-security"
+        "paper-persistence-and-security",
+        "paper-history"
       ],
       "autonomousClosure": false,
       "applicability": "APPLICABLE",
@@ -210,7 +211,14 @@
       "dependsOn": [
         "paper-owner",
         "cursor-target",
-        "security-target"
+        "security-target",
+        "proxy-target",
+        "clock-target",
+        "recovery-target",
+        "deployment-configuration",
+        "migration-target",
+        "rollback-target",
+        "resource-policy-comparison"
       ],
       "autonomousClosure": false,
       "applicability": "APPLICABLE",

@@ -215,7 +215,8 @@ def trusted_records(root, policy_path, pin):
         record = load_verified(artifact, entry['sha256'])
         required = {'id', 'gate', 'kind', 'status', 'sourceIdentity', 'registrySha256', 'verifiedAt',
                     'authorityReference', 'authorityIdentity', 'keyId', 'signature', 'decision', 'evidence'}
-        allowed = required | {'expiresAt', 'environmentId', 'environmentKind', 'authorizedAction', 'authorityIdentity', 'authorizationReference'}
+        allowed = required | {'expiresAt', 'environmentId', 'environmentKind', 'authorizedAction', 'authorityIdentity',
+                              'authorizationReference', 'intakeScope'}
         if record.get('kind') == 'target':
             required |= {'expiresAt', 'authorizationReference'}
         if record.get('kind') in ('owner', 'authorization'):
@@ -297,7 +298,7 @@ def validate_target_authorization(root, gate, record, attestation, trusted, iden
 def validate_provenance(root, gate, record, trusted, identity, registry_hash, when, now):
     """Matching bytes alone cannot establish historical execution custody."""
     artifacts = record.get('artifacts', [])
-    if (record.get('status') != 'PASS_OWNER_APPROVED' or len(artifacts) != 2 or
+    if (record.get('status') != 'PASS_OWNER_APPROVED' or len(artifacts) < 3 or
             artifacts[0]['sha256'] != gate['historicalSha256']):
         raise ValueError('Historical snapshot and signed custody disposition required')
     attestation_id = record.get('custodyAttestation')
@@ -312,8 +313,10 @@ def validate_provenance(root, gate, record, trusted, identity, registry_hash, wh
             when > now or ('expiresAt' in attestation and timestamp(attestation['expiresAt']) < now)):
         raise ValueError('Custody attestation scope mismatch')
     snapshot = verify_artifact(root, artifacts[0]).read_bytes()
+    if hashlib.sha256(snapshot).hexdigest() != artifacts[0]['sha256']:
+        raise ValueError('Historical snapshot changed')
     blob = hashlib.sha1(b'blob ' + str(len(snapshot)).encode('ascii') + bytes(1) + snapshot).hexdigest()
-    disposition = load(verify_artifact(root, artifacts[1]))
+    disposition = load_verified(safe(root, artifacts[1]['path']), artifacts[1]['sha256'])
     fields = {'schemaVersion', 'disposition', 'historicalSha256', 'gitBlob', 'sourceIdentity',
               'registrySha256', 'authorityReference', 'reviewedAt', 'registryReconciliationReference',
               'originalExecutionEvidenceSha256', 'exceptionReference'}
@@ -328,12 +331,35 @@ def validate_provenance(root, gate, record, trusted, identity, registry_hash, wh
         raise ValueError('Historical custody disposition mismatch')
     if disposition['disposition'] == 'ORIGINAL_CUSTODY_VERIFIED':
         digest = disposition['originalExecutionEvidenceSha256']
-        if not isinstance(digest, str) or not re.fullmatch('[0-9a-f]{64}', digest) or disposition['exceptionReference'] is not None:
+        if (len(artifacts) != 4 or digest != artifacts[3]['sha256']
+                or disposition['exceptionReference'] is not None):
             raise ValueError('Original execution custody evidence required')
+        statement = load_verified(safe(root, artifacts[2]['path']), artifacts[2]['sha256'])
+        expected = {'schemaVersion', 'kind', 'historicalSha256', 'gitBlob', 'sourceIdentity',
+                    'registrySha256', 'authorityReference', 'registryReconciliationReference',
+                    'originalExecutionEvidenceSha256', 'executionReference'}
+        if (set(statement) != expected or statement['schemaVersion'] != 1
+                or statement['kind'] != 'original-execution-custody'
+                or any(statement[k] != disposition[k] for k in
+                       ('historicalSha256', 'gitBlob', 'sourceIdentity', 'registrySha256',
+                        'authorityReference', 'registryReconciliationReference', 'originalExecutionEvidenceSha256'))
+                or not isinstance(statement['executionReference'], str) or not statement['executionReference'].strip()):
+            raise ValueError('Original custody statement mismatch')
+        verify_artifact(root, artifacts[3])
     elif disposition['disposition'] == 'OWNER_EXCEPTION_APPROVED':
-        if (not isinstance(disposition['exceptionReference'], str) or not disposition['exceptionReference'].strip()
+        if (len(artifacts) != 3 or not isinstance(disposition['exceptionReference'], str) or not disposition['exceptionReference'].strip()
                 or disposition['originalExecutionEvidenceSha256'] is not None):
             raise ValueError('Formal owner exception reference required')
+        exception = load_verified(safe(root, artifacts[2]['path']), artifacts[2]['sha256'])
+        expected = {'schemaVersion', 'kind', 'historicalSha256', 'sourceIdentity', 'registrySha256',
+                    'authorityReference', 'exceptionReference', 'rationale', 'risk', 'compensatingControls'}
+        if (set(exception) != expected or exception['schemaVersion'] != 1
+                or exception['kind'] != 'paper-provenance-exception'
+                or any(exception[k] != disposition[k] for k in
+                       ('historicalSha256', 'sourceIdentity', 'registrySha256', 'authorityReference', 'exceptionReference'))
+                or any(not isinstance(exception[k], str) or not exception[k].strip()
+                       for k in ('rationale', 'risk', 'compensatingControls'))):
+            raise ValueError('Formal exception scope mismatch')
     else:
         raise ValueError('Unrecognized custody disposition')
 

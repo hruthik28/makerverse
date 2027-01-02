@@ -215,9 +215,17 @@ class EvaluationTests(unittest.TestCase):
             historicalSha256=sha(snapshot), gitBlob=blob, sourceIdentity=self.identity,
             registrySha256=registry_identity(self.registry), authorityReference='test-custodian',
             reviewedAt=self.when, registryReconciliationReference='test-reconciliation',
-            originalExecutionEvidenceSha256='b' * 64, exceptionReference=None)
+            originalExecutionEvidenceSha256=None, exceptionReference=None)
+        raw = self.root / 'original-run.log'
+        raw.write_bytes(b'synthetic original execution fixture')
+        document['originalExecutionEvidenceSha256'] = sha(raw)
+        statement = self.root / 'custody.json'
+        statement.write_text(json.dumps(dict(schemaVersion=1, kind='original-execution-custody',
+            **{k: document[k] for k in ('historicalSha256', 'gitBlob', 'sourceIdentity', 'registrySha256',
+                'authorityReference', 'registryReconciliationReference', 'originalExecutionEvidenceSha256')},
+            executionReference='synthetic-run')))
         disposition.write_text(json.dumps(document))
-        artifacts = [dict(path=p.name, sha256=sha(p)) for p in (snapshot, disposition)]
+        artifacts = [dict(path=p.name, sha256=sha(p)) for p in (snapshot, disposition, statement, raw)]
         record = dict(id='history-record', gate='history', status='PASS_OWNER_APPROVED',
             provenance='current', verifiedAt=self.when, sourceIdentity=self.identity,
             artifacts=artifacts, custodyAttestation='custody')
@@ -229,6 +237,9 @@ class EvaluationTests(unittest.TestCase):
             verifiedAt=self.when, evidence=copy.deepcopy(artifacts))
         trusted = {'custody': (attestation, {})}
         self.assertEqual(self.results(trusted)['history'], 'PASS_OWNER_APPROVED')
+        raw.write_bytes(b'altered original execution fixture')
+        self.assertEqual(self.results(trusted)['history'], 'FAILED')
+        raw.write_bytes(b'synthetic original execution fixture')
         attestation['sourceIdentity'] = 'wrong'
         self.assertEqual(self.results(trusted)['history'], 'FAILED')
         attestation['sourceIdentity'] = self.identity
@@ -237,8 +248,20 @@ class EvaluationTests(unittest.TestCase):
         disposition.write_text(json.dumps(document))
         self.assertEqual(self.results(trusted)['history'], 'FAILED')  # Changed signed evidence.
         artifacts[1]['sha256'] = sha(disposition)
+        exception = self.root / 'exception.json'
+        exception.write_text(json.dumps(dict(schemaVersion=1, kind='paper-provenance-exception',
+            **{k: document[k] for k in ('historicalSha256', 'sourceIdentity', 'registrySha256',
+                                         'authorityReference', 'exceptionReference')},
+            rationale='synthetic rationale', risk='synthetic risk', compensatingControls='synthetic controls')))
+        artifacts[:] = artifacts[:2] + [dict(path=exception.name, sha256=sha(exception))]
         attestation['evidence'] = copy.deepcopy(artifacts)  # Newly verified test attestation.
         self.assertEqual(self.results(trusted)['history'], 'PASS_OWNER_APPROVED')
+        bad_exception = json.loads(exception.read_text())
+        bad_exception['risk'] = ''
+        exception.write_text(json.dumps(bad_exception))
+        artifacts[2]['sha256'] = sha(exception)
+        attestation['evidence'] = copy.deepcopy(artifacts)
+        self.assertEqual(self.results(trusted)['history'], 'FAILED')
         document['exceptionReference'] = None
         disposition.write_text(json.dumps(document))
         artifacts[1]['sha256'] = sha(disposition)

@@ -190,6 +190,10 @@ def verify(historical=False):
     if as_of > dt.datetime.now(dt.timezone.utc) or as_of < timestamp(receipt['endUtc']):
         raise ValueError('Invalid recorded evaluation time')
     if historical:
+        # The sealed report binds the registry at the tested commit, not a
+        # later registry with additional gate dependencies.
+        registry = json.loads(subprocess.check_output(
+            ['git', 'show', receipt['sourceCommit'] + ':ops/readiness/requirements.json'], cwd=ROOT))
         with historical_validation_root(receipt) as historical_root:
             validate(historical_root, receipt, identity)
             results = historical_evaluator(historical_root).evaluate(
