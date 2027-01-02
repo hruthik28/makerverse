@@ -15,6 +15,9 @@ def docker(*args, check=True):
 
 
 def main():
+    endpoint = docker("context", "inspect", CONTEXT, "--format", "{{.Endpoints.docker.Host}}")
+    if endpoint.stdout.strip() != "npipe:////./pipe/dockerDesktopLinuxEngine":
+        raise RuntimeError("An allowlisted local Docker Desktop endpoint is required")
     run = uuid.uuid4().hex
     container = None
     try:

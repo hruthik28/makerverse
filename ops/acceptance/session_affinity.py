@@ -5,20 +5,22 @@ Transient session advisory locks are used and explicitly released.
 """
 import argparse
 import json
+import os
 import queue
 import re
 import secrets
 import subprocess
 import threading
 import time
+from verify_runtime_tls import connection_info
 
 
 class Session:
-    def __init__(self, command, timeout=15):
+    def __init__(self, command, timeout=15, env=None):
         self.timeout = timeout
         self.lines = queue.Queue()
         self.process = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                                        stderr=subprocess.DEVNULL, text=True, bufsize=1)
+                                        stderr=subprocess.DEVNULL, text=True, bufsize=1, env=env)
         threading.Thread(target=self._read, daemon=True).start()
 
     def _read(self):
@@ -76,14 +78,14 @@ def inspect(session, database):
     return row["pid"]
 
 
-def probe(command, database):
+def probe(command, database, env=None):
     # The random key is unrelated to the application clock fence.
     a, b = secrets.randbelow(2**30) + 1, secrets.randbelow(2**30) + 1
     sessions = []
     acquired = False
     try:
         for _ in range(2):
-            sessions.append(Session(command))
+            sessions.append(Session(command, env=env))
         holder, challenger = sessions
         holder_pid = inspect(holder, database)
         challenger_pid = inspect(challenger, database)
@@ -94,9 +96,11 @@ def probe(command, database):
             session.query("BEGIN; COMMIT;")
             if inspect(session, database) != pid:
                 raise RuntimeError("backend changed across transaction boundary")
+        # A timeout can occur after the server acquired the lock. Attempt cleanup
+        # even when the acquisition response never arrives.
+        acquired = True
         if holder.scalar(f"SELECT pg_try_advisory_lock({a}, {b});") != "t":
             raise RuntimeError("test lock unavailable")
-        acquired = True
         holder.query("BEGIN; COMMIT;")
         if inspect(holder, database) != holder_pid or inspect(challenger, database) != challenger_pid:
             raise RuntimeError("backend changed during lock test")
@@ -106,10 +110,10 @@ def probe(command, database):
             raise RuntimeError("independent session did not observe contention")
         if holder.scalar(f"SELECT pg_advisory_unlock({a}, {b});") != "t":
             raise RuntimeError("holder could not release lock")
-        acquired = False
+        # The challenger can acquire the lock even if its response times out.
+        acquired = True
         if challenger.scalar(f"SELECT pg_try_advisory_lock({a}, {b});") != "t":
             raise RuntimeError("lock did not become available")
-        acquired = True
         if challenger.scalar(f"SELECT pg_advisory_unlock({a}, {b});") != "t":
             raise RuntimeError("challenger could not release lock")
         acquired = False
@@ -133,6 +137,7 @@ def main():
     parser.add_argument("--service", required=True, help="Externally configured libpq service")
     parser.add_argument("--host", required=True, help="Independently verified TLS hostname")
     parser.add_argument("--database", required=True, help="Expected database name")
+    parser.add_argument("--root-cert", required=True, help="Absolute path to independently approved CA")
     parser.add_argument("--authorization-reference", required=True, help="Approved scoped window reference")
     parser.add_argument("--execute-authorized-probe", action="store_true")
     args = parser.parse_args()
@@ -141,11 +146,12 @@ def main():
             or not re.fullmatch(r"[A-Za-z0-9.-]+", args.host)
             or not re.fullmatch(r"[A-Za-z0-9_]+", args.database)):
         parser.error("explicit approval and validated service, hostname and database are required")
-    # Explicit sslmode overrides any weaker setting in the service definition.
-    conninfo = f"service={args.service} host={args.host} dbname={args.database} sslmode=verify-full gssencmode=disable connect_timeout=10"
-    command = ["psql", "-X", "-qAt", "-v", "ON_ERROR_STOP=1", "--dbname", conninfo]
     try:
-        result = probe(command, args.database)
+        conninfo = connection_info(args.service, args.host, args.database, args.root_cert)
+        env = {key: value for key, value in os.environ.items()
+               if not key.upper().startswith("PG") or key.upper() in {"PGSERVICEFILE", "PGPASSFILE"}}
+        command = ["psql", "-X", "-w", "-qAt", "-v", "ON_ERROR_STOP=1", "--dbname", conninfo]
+        result = probe(command, args.database, env=env)
     except (RuntimeError, OSError, ValueError, subprocess.SubprocessError):
         print(json.dumps({"status": "FAILED", "cleanupVerified": False,
                           "action": "Stop and have the custodian inspect session locks before retrying."}))

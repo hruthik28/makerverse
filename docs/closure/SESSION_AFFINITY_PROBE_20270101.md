@@ -15,7 +15,7 @@ Configure the named libpq service outside the repository with approved credentia
 and trusted CA roots. Verify that the service has the approved session endpoint.
 With the authorized hostname, database and approval reference supplied privately:
 
-    python -B ops/acceptance/session_affinity.py --service makerverse_acceptance_custodian --host <verified-tls-hostname> --database <verified-database> --authorization-reference <approved-window-reference> --execute-authorized-probe
+    python -B ops/acceptance/session_affinity.py --service makerverse_acceptance_custodian --host <verified-tls-hostname> --database <verified-database> --root-cert <absolute-approved-ca-path> --authorization-reference <approved-window-reference> --execute-authorized-probe
 
 The command explicitly requires certificate and hostname verification and disables
 GSS encryption negotiation so that TLS is used. The approval flag records operator
