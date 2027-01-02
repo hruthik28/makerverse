@@ -1,0 +1,21 @@
+{
+  "command": [
+    "python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "ops/readiness",
+    "-p",
+    "test_*.py"
+  ],
+  "startUtc": "2027-01-02T07:19:33.458345+00:00",
+  "endUtc": "2027-01-02T07:19:47.472026+00:00",
+  "exitCode": 0,
+  "tests": 82,
+  "environment": "local",
+  "result": "OK",
+  "outputSha256": "93bd68462ee2faecc4199d6bf8a6e77e558e66960ca0705ddb5423428b6c0f45",
+  "outputTreatment": "Successful unittest summary only; diagnostic output omitted."
+}

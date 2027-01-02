@@ -7,20 +7,20 @@
       "status": "PASS_LOCAL",
       "scope": "local",
       "provenance": "current",
-      "verifiedAt": "2026-12-19T07:04:03.7910672Z",
-      "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "verifiedAt": "2027-01-02T07:16:45.024505+00:00",
+      "sourceIdentity": "source-set-sha256:093df4e07f42a7ef334b0ddf5711a658ff27710100605f7c3a4a410cf061d32f",
       "artifacts": [
         {
-          "path": "docs/evidence/ai-only-20261219/regression-run.json",
-          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+          "path": "docs/evidence/paper-final-20270102/regression-run.json",
+          "sha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5"
         },
         {
-          "path": "docs/evidence/ai-only-20261219/regression.txt",
-          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+          "path": "docs/evidence/paper-final-20270102/regression.log",
+          "sha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9"
         }
       ],
-      "runRecord": "docs/evidence/ai-only-20261219/regression-run.json",
-      "log": "docs/evidence/ai-only-20261219/regression.txt"
+      "runRecord": "docs/evidence/paper-final-20270102/regression-run.json",
+      "log": "docs/evidence/paper-final-20270102/regression.log"
     },
     {
       "id": "local-paper-cuts-folds-labels-and-instructions",
@@ -28,20 +28,20 @@
       "status": "PASS_LOCAL",
       "scope": "local",
       "provenance": "current",
-      "verifiedAt": "2026-12-19T07:04:03.7910672Z",
-      "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "verifiedAt": "2027-01-02T07:16:45.024505+00:00",
+      "sourceIdentity": "source-set-sha256:093df4e07f42a7ef334b0ddf5711a658ff27710100605f7c3a4a410cf061d32f",
       "artifacts": [
         {
-          "path": "docs/evidence/ai-only-20261219/regression-run.json",
-          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+          "path": "docs/evidence/paper-final-20270102/regression-run.json",
+          "sha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5"
         },
         {
-          "path": "docs/evidence/ai-only-20261219/regression.txt",
-          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+          "path": "docs/evidence/paper-final-20270102/regression.log",
+          "sha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9"
         }
       ],
-      "runRecord": "docs/evidence/ai-only-20261219/regression-run.json",
-      "log": "docs/evidence/ai-only-20261219/regression.txt"
+      "runRecord": "docs/evidence/paper-final-20270102/regression-run.json",
+      "log": "docs/evidence/paper-final-20270102/regression.log"
     },
     {
       "id": "local-paper-sheet-fit-and-estimates",
@@ -49,20 +49,20 @@
       "status": "PASS_LOCAL",
       "scope": "local",
       "provenance": "current",
-      "verifiedAt": "2026-12-19T07:04:03.7910672Z",
-      "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "verifiedAt": "2027-01-02T07:16:45.024505+00:00",
+      "sourceIdentity": "source-set-sha256:093df4e07f42a7ef334b0ddf5711a658ff27710100605f7c3a4a410cf061d32f",
       "artifacts": [
         {
-          "path": "docs/evidence/ai-only-20261219/regression-run.json",
-          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+          "path": "docs/evidence/paper-final-20270102/regression-run.json",
+          "sha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5"
         },
         {
-          "path": "docs/evidence/ai-only-20261219/regression.txt",
-          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+          "path": "docs/evidence/paper-final-20270102/regression.log",
+          "sha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9"
         }
       ],
-      "runRecord": "docs/evidence/ai-only-20261219/regression-run.json",
-      "log": "docs/evidence/ai-only-20261219/regression.txt"
+      "runRecord": "docs/evidence/paper-final-20270102/regression-run.json",
+      "log": "docs/evidence/paper-final-20270102/regression.log"
     },
     {
       "id": "local-paper-pdf-and-svg-zip",
@@ -70,20 +70,20 @@
       "status": "PASS_LOCAL",
       "scope": "local",
       "provenance": "current",
-      "verifiedAt": "2026-12-19T07:04:03.7910672Z",
-      "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "verifiedAt": "2027-01-02T07:16:45.024505+00:00",
+      "sourceIdentity": "source-set-sha256:093df4e07f42a7ef334b0ddf5711a658ff27710100605f7c3a4a410cf061d32f",
       "artifacts": [
         {
-          "path": "docs/evidence/ai-only-20261219/regression-run.json",
-          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+          "path": "docs/evidence/paper-final-20270102/regression-run.json",
+          "sha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5"
         },
         {
-          "path": "docs/evidence/ai-only-20261219/regression.txt",
-          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+          "path": "docs/evidence/paper-final-20270102/regression.log",
+          "sha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9"
         }
       ],
-      "runRecord": "docs/evidence/ai-only-20261219/regression-run.json",
-      "log": "docs/evidence/ai-only-20261219/regression.txt"
+      "runRecord": "docs/evidence/paper-final-20270102/regression-run.json",
+      "log": "docs/evidence/paper-final-20270102/regression.log"
     },
     {
       "id": "local-paper-save-and-canonical-identity",
@@ -91,20 +91,20 @@
       "status": "PASS_LOCAL",
       "scope": "local",
       "provenance": "current",
-      "verifiedAt": "2026-12-19T07:04:03.7910672Z",
-      "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "verifiedAt": "2027-01-02T07:16:45.024505+00:00",
+      "sourceIdentity": "source-set-sha256:093df4e07f42a7ef334b0ddf5711a658ff27710100605f7c3a4a410cf061d32f",
       "artifacts": [
         {
-          "path": "docs/evidence/ai-only-20261219/regression-run.json",
-          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+          "path": "docs/evidence/paper-final-20270102/regression-run.json",
+          "sha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5"
         },
         {
-          "path": "docs/evidence/ai-only-20261219/regression.txt",
-          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+          "path": "docs/evidence/paper-final-20270102/regression.log",
+          "sha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9"
         }
       ],
-      "runRecord": "docs/evidence/ai-only-20261219/regression-run.json",
-      "log": "docs/evidence/ai-only-20261219/regression.txt"
+      "runRecord": "docs/evidence/paper-final-20270102/regression-run.json",
+      "log": "docs/evidence/paper-final-20270102/regression.log"
     },
     {
       "id": "local-paper-persistence-and-security",
@@ -112,20 +112,20 @@
       "status": "PASS_LOCAL",
       "scope": "local",
       "provenance": "current",
-      "verifiedAt": "2026-12-19T07:04:03.7910672Z",
-      "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "verifiedAt": "2027-01-02T07:16:45.024505+00:00",
+      "sourceIdentity": "source-set-sha256:093df4e07f42a7ef334b0ddf5711a658ff27710100605f7c3a4a410cf061d32f",
       "artifacts": [
         {
-          "path": "docs/evidence/ai-only-20261219/regression-run.json",
-          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+          "path": "docs/evidence/paper-final-20270102/regression-run.json",
+          "sha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5"
         },
         {
-          "path": "docs/evidence/ai-only-20261219/regression.txt",
-          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+          "path": "docs/evidence/paper-final-20270102/regression.log",
+          "sha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9"
         }
       ],
-      "runRecord": "docs/evidence/ai-only-20261219/regression-run.json",
-      "log": "docs/evidence/ai-only-20261219/regression.txt"
+      "runRecord": "docs/evidence/paper-final-20270102/regression-run.json",
+      "log": "docs/evidence/paper-final-20270102/regression.log"
     },
     {
       "id": "local-book-sizes-page-counts-and-signatures",
@@ -133,20 +133,20 @@
       "status": "PASS_LOCAL",
       "scope": "local",
       "provenance": "current",
-      "verifiedAt": "2026-12-19T07:04:03.7910672Z",
-      "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "verifiedAt": "2027-01-02T07:16:45.024505+00:00",
+      "sourceIdentity": "source-set-sha256:093df4e07f42a7ef334b0ddf5711a658ff27710100605f7c3a4a410cf061d32f",
       "artifacts": [
         {
-          "path": "docs/evidence/ai-only-20261219/regression-run.json",
-          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+          "path": "docs/evidence/paper-final-20270102/regression-run.json",
+          "sha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5"
         },
         {
-          "path": "docs/evidence/ai-only-20261219/regression.txt",
-          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+          "path": "docs/evidence/paper-final-20270102/regression.log",
+          "sha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9"
         }
       ],
-      "runRecord": "docs/evidence/ai-only-20261219/regression-run.json",
-      "log": "docs/evidence/ai-only-20261219/regression.txt"
+      "runRecord": "docs/evidence/paper-final-20270102/regression-run.json",
+      "log": "docs/evidence/paper-final-20270102/regression.log"
     },
     {
       "id": "local-book-binding-cover-and-fit",
@@ -154,20 +154,20 @@
       "status": "PASS_LOCAL",
       "scope": "local",
       "provenance": "current",
-      "verifiedAt": "2026-12-19T07:04:03.7910672Z",
-      "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "verifiedAt": "2027-01-02T07:16:45.024505+00:00",
+      "sourceIdentity": "source-set-sha256:093df4e07f42a7ef334b0ddf5711a658ff27710100605f7c3a4a410cf061d32f",
       "artifacts": [
         {
-          "path": "docs/evidence/ai-only-20261219/regression-run.json",
-          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+          "path": "docs/evidence/paper-final-20270102/regression-run.json",
+          "sha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5"
         },
         {
-          "path": "docs/evidence/ai-only-20261219/regression.txt",
-          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+          "path": "docs/evidence/paper-final-20270102/regression.log",
+          "sha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9"
         }
       ],
-      "runRecord": "docs/evidence/ai-only-20261219/regression-run.json",
-      "log": "docs/evidence/ai-only-20261219/regression.txt"
+      "runRecord": "docs/evidence/paper-final-20270102/regression-run.json",
+      "log": "docs/evidence/paper-final-20270102/regression.log"
     },
     {
       "id": "local-book-saved-revision-and-exports",
@@ -175,20 +175,20 @@
       "status": "PASS_LOCAL",
       "scope": "local",
       "provenance": "current",
-      "verifiedAt": "2026-12-19T07:04:03.7910672Z",
-      "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "verifiedAt": "2027-01-02T07:16:45.024505+00:00",
+      "sourceIdentity": "source-set-sha256:093df4e07f42a7ef334b0ddf5711a658ff27710100605f7c3a4a410cf061d32f",
       "artifacts": [
         {
-          "path": "docs/evidence/ai-only-20261219/regression-run.json",
-          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+          "path": "docs/evidence/paper-final-20270102/regression-run.json",
+          "sha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5"
         },
         {
-          "path": "docs/evidence/ai-only-20261219/regression.txt",
-          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+          "path": "docs/evidence/paper-final-20270102/regression.log",
+          "sha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9"
         }
       ],
-      "runRecord": "docs/evidence/ai-only-20261219/regression-run.json",
-      "log": "docs/evidence/ai-only-20261219/regression.txt"
+      "runRecord": "docs/evidence/paper-final-20270102/regression-run.json",
+      "log": "docs/evidence/paper-final-20270102/regression.log"
     },
     {
       "id": "local-brick-catalogue-placements-and-connection-rules",
@@ -196,20 +196,20 @@
       "status": "PASS_LOCAL",
       "scope": "local",
       "provenance": "current",
-      "verifiedAt": "2026-12-19T07:04:03.7910672Z",
-      "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "verifiedAt": "2027-01-02T07:16:45.024505+00:00",
+      "sourceIdentity": "source-set-sha256:093df4e07f42a7ef334b0ddf5711a658ff27710100605f7c3a4a410cf061d32f",
       "artifacts": [
         {
-          "path": "docs/evidence/ai-only-20261219/regression-run.json",
-          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+          "path": "docs/evidence/paper-final-20270102/regression-run.json",
+          "sha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5"
         },
         {
-          "path": "docs/evidence/ai-only-20261219/regression.txt",
-          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+          "path": "docs/evidence/paper-final-20270102/regression.log",
+          "sha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9"
         }
       ],
-      "runRecord": "docs/evidence/ai-only-20261219/regression-run.json",
-      "log": "docs/evidence/ai-only-20261219/regression.txt"
+      "runRecord": "docs/evidence/paper-final-20270102/regression-run.json",
+      "log": "docs/evidence/paper-final-20270102/regression.log"
     },
     {
       "id": "local-brick-inventory-instructions-and-preview",
@@ -217,20 +217,20 @@
       "status": "PASS_LOCAL",
       "scope": "local",
       "provenance": "current",
-      "verifiedAt": "2026-12-19T07:04:03.7910672Z",
-      "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "verifiedAt": "2027-01-02T07:16:45.024505+00:00",
+      "sourceIdentity": "source-set-sha256:093df4e07f42a7ef334b0ddf5711a658ff27710100605f7c3a4a410cf061d32f",
       "artifacts": [
         {
-          "path": "docs/evidence/ai-only-20261219/regression-run.json",
-          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+          "path": "docs/evidence/paper-final-20270102/regression-run.json",
+          "sha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5"
         },
         {
-          "path": "docs/evidence/ai-only-20261219/regression.txt",
-          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+          "path": "docs/evidence/paper-final-20270102/regression.log",
+          "sha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9"
         }
       ],
-      "runRecord": "docs/evidence/ai-only-20261219/regression-run.json",
-      "log": "docs/evidence/ai-only-20261219/regression.txt"
+      "runRecord": "docs/evidence/paper-final-20270102/regression-run.json",
+      "log": "docs/evidence/paper-final-20270102/regression.log"
     },
     {
       "id": "local-brick-saved-identity-history-and-exports",
@@ -238,20 +238,20 @@
       "status": "PASS_LOCAL",
       "scope": "local",
       "provenance": "current",
-      "verifiedAt": "2026-12-19T07:04:03.7910672Z",
-      "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "verifiedAt": "2027-01-02T07:16:45.024505+00:00",
+      "sourceIdentity": "source-set-sha256:093df4e07f42a7ef334b0ddf5711a658ff27710100605f7c3a4a410cf061d32f",
       "artifacts": [
         {
-          "path": "docs/evidence/ai-only-20261219/regression-run.json",
-          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+          "path": "docs/evidence/paper-final-20270102/regression-run.json",
+          "sha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5"
         },
         {
-          "path": "docs/evidence/ai-only-20261219/regression.txt",
-          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+          "path": "docs/evidence/paper-final-20270102/regression.log",
+          "sha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9"
         }
       ],
-      "runRecord": "docs/evidence/ai-only-20261219/regression-run.json",
-      "log": "docs/evidence/ai-only-20261219/regression.txt"
+      "runRecord": "docs/evidence/paper-final-20270102/regression-run.json",
+      "log": "docs/evidence/paper-final-20270102/regression.log"
     },
     {
       "id": "local-registration-verification-and-reset",
@@ -259,20 +259,20 @@
       "status": "PASS_LOCAL",
       "scope": "local",
       "provenance": "current",
-      "verifiedAt": "2026-12-19T07:04:03.7910672Z",
-      "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "verifiedAt": "2027-01-02T07:16:45.024505+00:00",
+      "sourceIdentity": "source-set-sha256:093df4e07f42a7ef334b0ddf5711a658ff27710100605f7c3a4a410cf061d32f",
       "artifacts": [
         {
-          "path": "docs/evidence/ai-only-20261219/regression-run.json",
-          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+          "path": "docs/evidence/paper-final-20270102/regression-run.json",
+          "sha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5"
         },
         {
-          "path": "docs/evidence/ai-only-20261219/regression.txt",
-          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+          "path": "docs/evidence/paper-final-20270102/regression.log",
+          "sha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9"
         }
       ],
-      "runRecord": "docs/evidence/ai-only-20261219/regression-run.json",
-      "log": "docs/evidence/ai-only-20261219/regression.txt"
+      "runRecord": "docs/evidence/paper-final-20270102/regression-run.json",
+      "log": "docs/evidence/paper-final-20270102/regression.log"
     },
     {
       "id": "local-password-csrf-and-authorization",
@@ -280,20 +280,20 @@
       "status": "PASS_LOCAL",
       "scope": "local",
       "provenance": "current",
-      "verifiedAt": "2026-12-19T07:04:03.7910672Z",
-      "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "verifiedAt": "2027-01-02T07:16:45.024505+00:00",
+      "sourceIdentity": "source-set-sha256:093df4e07f42a7ef334b0ddf5711a658ff27710100605f7c3a4a410cf061d32f",
       "artifacts": [
         {
-          "path": "docs/evidence/ai-only-20261219/regression-run.json",
-          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+          "path": "docs/evidence/paper-final-20270102/regression-run.json",
+          "sha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5"
         },
         {
-          "path": "docs/evidence/ai-only-20261219/regression.txt",
-          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+          "path": "docs/evidence/paper-final-20270102/regression.log",
+          "sha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9"
         }
       ],
-      "runRecord": "docs/evidence/ai-only-20261219/regression-run.json",
-      "log": "docs/evidence/ai-only-20261219/regression.txt"
+      "runRecord": "docs/evidence/paper-final-20270102/regression-run.json",
+      "log": "docs/evidence/paper-final-20270102/regression.log"
     },
     {
       "id": "local-cursor-and-key-lifecycle",
@@ -301,20 +301,20 @@
       "status": "PASS_LOCAL",
       "scope": "local",
       "provenance": "current",
-      "verifiedAt": "2026-12-19T07:04:03.7910672Z",
-      "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "verifiedAt": "2027-01-02T07:16:45.024505+00:00",
+      "sourceIdentity": "source-set-sha256:093df4e07f42a7ef334b0ddf5711a658ff27710100605f7c3a4a410cf061d32f",
       "artifacts": [
         {
-          "path": "docs/evidence/ai-only-20261219/regression-run.json",
-          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+          "path": "docs/evidence/paper-final-20270102/regression-run.json",
+          "sha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5"
         },
         {
-          "path": "docs/evidence/ai-only-20261219/regression.txt",
-          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+          "path": "docs/evidence/paper-final-20270102/regression.log",
+          "sha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9"
         }
       ],
-      "runRecord": "docs/evidence/ai-only-20261219/regression-run.json",
-      "log": "docs/evidence/ai-only-20261219/regression.txt"
+      "runRecord": "docs/evidence/paper-final-20270102/regression-run.json",
+      "log": "docs/evidence/paper-final-20270102/regression.log"
     },
     {
       "id": "local-proxy-trust-and-secret-redaction",
@@ -322,20 +322,20 @@
       "status": "PASS_LOCAL",
       "scope": "local",
       "provenance": "current",
-      "verifiedAt": "2026-12-19T07:04:03.7910672Z",
-      "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "verifiedAt": "2027-01-02T07:16:45.024505+00:00",
+      "sourceIdentity": "source-set-sha256:093df4e07f42a7ef334b0ddf5711a658ff27710100605f7c3a4a410cf061d32f",
       "artifacts": [
         {
-          "path": "docs/evidence/ai-only-20261219/regression-run.json",
-          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+          "path": "docs/evidence/paper-final-20270102/regression-run.json",
+          "sha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5"
         },
         {
-          "path": "docs/evidence/ai-only-20261219/regression.txt",
-          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+          "path": "docs/evidence/paper-final-20270102/regression.log",
+          "sha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9"
         }
       ],
-      "runRecord": "docs/evidence/ai-only-20261219/regression-run.json",
-      "log": "docs/evidence/ai-only-20261219/regression.txt"
+      "runRecord": "docs/evidence/paper-final-20270102/regression-run.json",
+      "log": "docs/evidence/paper-final-20270102/regression.log"
     },
     {
       "id": "local-project-revisions-and-recovery",
@@ -343,20 +343,20 @@
       "status": "PASS_LOCAL",
       "scope": "local",
       "provenance": "current",
-      "verifiedAt": "2026-12-19T07:04:03.7910672Z",
-      "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "verifiedAt": "2027-01-02T07:16:45.024505+00:00",
+      "sourceIdentity": "source-set-sha256:093df4e07f42a7ef334b0ddf5711a658ff27710100605f7c3a4a410cf061d32f",
       "artifacts": [
         {
-          "path": "docs/evidence/ai-only-20261219/regression-run.json",
-          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+          "path": "docs/evidence/paper-final-20270102/regression-run.json",
+          "sha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5"
         },
         {
-          "path": "docs/evidence/ai-only-20261219/regression.txt",
-          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+          "path": "docs/evidence/paper-final-20270102/regression.log",
+          "sha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9"
         }
       ],
-      "runRecord": "docs/evidence/ai-only-20261219/regression-run.json",
-      "log": "docs/evidence/ai-only-20261219/regression.txt"
+      "runRecord": "docs/evidence/paper-final-20270102/regression-run.json",
+      "log": "docs/evidence/paper-final-20270102/regression.log"
     },
     {
       "id": "local-schema-and-recovery",
@@ -364,20 +364,20 @@
       "status": "PASS_LOCAL",
       "scope": "local",
       "provenance": "current",
-      "verifiedAt": "2026-12-19T07:04:03.7910672Z",
-      "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "verifiedAt": "2027-01-02T07:16:45.024505+00:00",
+      "sourceIdentity": "source-set-sha256:093df4e07f42a7ef334b0ddf5711a658ff27710100605f7c3a4a410cf061d32f",
       "artifacts": [
         {
-          "path": "docs/evidence/ai-only-20261219/regression-run.json",
-          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+          "path": "docs/evidence/paper-final-20270102/regression-run.json",
+          "sha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5"
         },
         {
-          "path": "docs/evidence/ai-only-20261219/regression.txt",
-          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+          "path": "docs/evidence/paper-final-20270102/regression.log",
+          "sha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9"
         }
       ],
-      "runRecord": "docs/evidence/ai-only-20261219/regression-run.json",
-      "log": "docs/evidence/ai-only-20261219/regression.txt"
+      "runRecord": "docs/evidence/paper-final-20270102/regression-run.json",
+      "log": "docs/evidence/paper-final-20270102/regression.log"
     },
     {
       "id": "local-responsive-and-accessible-workflows",
@@ -385,20 +385,20 @@
       "status": "PASS_LOCAL",
       "scope": "local",
       "provenance": "current",
-      "verifiedAt": "2026-12-19T07:04:03.7910672Z",
-      "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "verifiedAt": "2027-01-02T07:16:45.024505+00:00",
+      "sourceIdentity": "source-set-sha256:093df4e07f42a7ef334b0ddf5711a658ff27710100605f7c3a4a410cf061d32f",
       "artifacts": [
         {
-          "path": "docs/evidence/ai-only-20261219/regression-run.json",
-          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+          "path": "docs/evidence/paper-final-20270102/regression-run.json",
+          "sha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5"
         },
         {
-          "path": "docs/evidence/ai-only-20261219/regression.txt",
-          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+          "path": "docs/evidence/paper-final-20270102/regression.log",
+          "sha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9"
         }
       ],
-      "runRecord": "docs/evidence/ai-only-20261219/regression-run.json",
-      "log": "docs/evidence/ai-only-20261219/regression.txt"
+      "runRecord": "docs/evidence/paper-final-20270102/regression-run.json",
+      "log": "docs/evidence/paper-final-20270102/regression.log"
     },
     {
       "id": "local-limits-and-load",
@@ -406,20 +406,20 @@
       "status": "PASS_LOCAL",
       "scope": "local",
       "provenance": "current",
-      "verifiedAt": "2026-12-19T07:04:03.7910672Z",
-      "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "verifiedAt": "2027-01-02T07:16:45.024505+00:00",
+      "sourceIdentity": "source-set-sha256:093df4e07f42a7ef334b0ddf5711a658ff27710100605f7c3a4a410cf061d32f",
       "artifacts": [
         {
-          "path": "docs/evidence/ai-only-20261219/regression-run.json",
-          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+          "path": "docs/evidence/paper-final-20270102/regression-run.json",
+          "sha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5"
         },
         {
-          "path": "docs/evidence/ai-only-20261219/regression.txt",
-          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+          "path": "docs/evidence/paper-final-20270102/regression.log",
+          "sha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9"
         }
       ],
-      "runRecord": "docs/evidence/ai-only-20261219/regression-run.json",
-      "log": "docs/evidence/ai-only-20261219/regression.txt"
+      "runRecord": "docs/evidence/paper-final-20270102/regression-run.json",
+      "log": "docs/evidence/paper-final-20270102/regression.log"
     },
     {
       "id": "local-evidence-and-release",
@@ -427,32 +427,36 @@
       "status": "PASS_LOCAL",
       "scope": "local",
       "provenance": "current",
-      "verifiedAt": "2026-12-19T07:04:03.7910672Z",
-      "sourceIdentity": "source-set-sha256:7e2528da9e6383cd76d8096adeecf3d54c1d90bdf09c4bec5db13975a7f4e919",
+      "verifiedAt": "2027-01-02T07:16:45.024505+00:00",
+      "sourceIdentity": "source-set-sha256:093df4e07f42a7ef334b0ddf5711a658ff27710100605f7c3a4a410cf061d32f",
       "artifacts": [
         {
-          "path": "docs/evidence/ai-only-20261219/regression-run.json",
-          "sha256": "542c7dbc148e36359fba8424dbeb3220659aa74f90466469bf62be11a623d003"
+          "path": "docs/evidence/paper-final-20270102/regression-run.json",
+          "sha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5"
         },
         {
-          "path": "docs/evidence/ai-only-20261219/regression.txt",
-          "sha256": "4d6ecedc2eeb2218b08a988a84eb2263e9604517e34c6d1de5be83b9fe1b6c9c"
+          "path": "docs/evidence/paper-final-20270102/regression.log",
+          "sha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9"
         },
         {
-          "path": "docs/evidence/ai-only-20261219/focused-checks.json",
-          "sha256": "641e5a5685e42eff3ab396099a54d507baa7657c551b8a38e5ac139f6d136120"
+          "path": "docs/evidence/paper-final-20270102/focused-checks.json",
+          "sha256": "d89a20a47573c46f000b9db83fbecdfdaa1dfefb1b27f8932b2077c4d12e3360"
+        },
+        {
+          "path": "docs/evidence/paper-final-20270102/focused-checks.log",
+          "sha256": "696fca5b56be0c25c39d2e5a3c2b49ed8bf7939566b3fd52da78e22f8d017905"
         }
       ],
-      "runRecord": "docs/evidence/ai-only-20261219/regression-run.json",
-      "log": "docs/evidence/ai-only-20261219/regression.txt",
-      "validationRecord": "docs/evidence/ai-only-20261219/focused-checks.json"
+      "runRecord": "docs/evidence/paper-final-20270102/regression-run.json",
+      "log": "docs/evidence/paper-final-20270102/regression.log",
+      "validationRecord": "docs/evidence/paper-final-20270102/focused-checks.json",
+      "validatorLog": "docs/evidence/paper-final-20270102/focused-checks.log"
     }
-  ]
-,
+  ],
   "supplementaryEvidence": {
-  "path": "docs/closure/POST_QA_EVIDENCE_GRAPH.json",
-  "sha256": "27506a410ba90c2ca0e0ba56662b3debb3a73c7c87b587587d8f408e9e75347f",
-  "scope": "supplementary-only",
-  "acceptanceEffect": "none"
-}
+    "path": "docs/closure/POST_QA_EVIDENCE_GRAPH.json",
+    "sha256": "27506a410ba90c2ca0e0ba56662b3debb3a73c7c87b587587d8f408e9e75347f",
+    "scope": "supplementary-only",
+    "acceptanceEffect": "none"
+  }
 }

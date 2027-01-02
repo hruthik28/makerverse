@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "sourceIdentity": "source-set-sha256:093df4e07f42a7ef334b0ddf5711a658ff27710100605f7c3a4a410cf061d32f",
+  "artifacts": [
+    {
+      "path": "docs/evidence/paper-final-20270102/focused-checks.json",
+      "sha256": "d89a20a47573c46f000b9db83fbecdfdaa1dfefb1b27f8932b2077c4d12e3360"
+    },
+    {
+      "path": "docs/evidence/paper-final-20270102/focused-checks.log",
+      "sha256": "696fca5b56be0c25c39d2e5a3c2b49ed8bf7939566b3fd52da78e22f8d017905"
+    },
+    {
+      "path": "docs/evidence/paper-final-20270102/gate-ledger.json",
+      "sha256": "645b89d018a2279db26b0ea332f8acb6bbed25b536e75eb55e43b208adbe9c1c"
+    },
+    {
+      "path": "docs/evidence/paper-final-20270102/local-evidence.json",
+      "sha256": "5819282f43d268103869401bf3d1c52716d5371b4d050f7634bd1ad6ad03d55b"
+    },
+    {
+      "path": "docs/evidence/paper-final-20270102/provenance-audit.json",
+      "sha256": "068df7c570f437872084775d306fa33d1940071a59690892b08b8dc0907d4543"
+    },
+    {
+      "path": "docs/evidence/paper-final-20270102/readiness-tests.json",
+      "sha256": "76261237b30c77f92611a7c8b32532027ea1c72fab983ff81c93b6d362e1d5ad"
+    },
+    {
+      "path": "docs/evidence/paper-final-20270102/regression-run.json",
+      "sha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5"
+    },
+    {
+      "path": "docs/evidence/paper-final-20270102/regression.log",
+      "sha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9"
+    }
+  ]
+}
