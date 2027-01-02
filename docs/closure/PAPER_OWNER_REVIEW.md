@@ -2,7 +2,7 @@
 
 The [recovered historical snapshot](PAPER_PROVENANCE_RECOVERY_20270101.md)
 matches the pinned original manifest's bytes. Its original execution custody
-and the registry discrepancy remain unresolved. This does not change the gate
+remains unresolved. The current registry and pinned manifest agree on the historical hash. This does not change the gate
 disposition below.
 
 Current status is NOT SATISFIED. This sheet records no decision and authorizes no activation.
@@ -15,7 +15,7 @@ Current status is NOT SATISFIED. This sheet records no decision and authorizes n
 | --- | --- | --- |
 | Approved geometry and net vectors | PASS | Local deterministic tests and approved family crosswalk only. |
 | Canonical bytes and validation | PASS | Local approved vectors and rejection tests only. |
-| Historical provenance | NOT SATISFIED | The seventh historical hash lacks a matching authentic snapshot or owner disposition. |
+| Historical provenance | NOT SATISFIED | The seventh snapshot's bytes match the pinned hash. Original execution custody or a signed formal exception remains required. |
 | Atomic persistence and recovery | PASS | Disposable PostgreSQL evidence only. Hosted authority remains blocked. |
 | Deterministic PDF and SVG | PASS | Local artifact tests only. Runtime activation is outside this result. |
 | Security and ownership | PASS | Disposable session, CSRF and ownership tests only. |
@@ -29,7 +29,7 @@ The [January regression](../evidence/acceptance-preauth-20270101.json) reran the
 | Criterion | Disposition and required evidence |
 | --- | --- |
 | Geometry, nets and fit | Local tests passed for the approved families, bounds and invalid inputs. Review the named vectors and numerical contract in the crosswalk. |
-| Canonicalization | Local canonical byte and fingerprint vectors passed. Historical provenance still includes an unresolved seventh hash. Supply the matching authentic snapshot or record a formal disposition. |
+| Canonicalization | Local canonical byte and fingerprint vectors passed. The retained seventh snapshot matches the pinned hash. Record the execution association or a formal exception and the registry reconciliation reference. |
 | Persistence and recovery | Disposable transaction, ownership, replay and recovery tests passed. Hosted clock and authorization remain fenced. Preserve the original recovery evidence. |
 | Exports | Local deterministic PDF and SVG tests passed. Review actual artifact hashes in the historical manifests. General runtime routes remain disabled. |
 | Security | Disposable authenticated and CSRF tests passed. Target ingress and key custody evidence remain outstanding under OR-05 and OR-08. |

@@ -65,6 +65,15 @@ class IntakeTests(unittest.TestCase):
         self.assertEqual(value["submittedSummarySha256"], [])
         self.assertNotIn("private path", report.read_text(encoding="utf8"))
 
+    def test_both_managed_pin_checks_report_the_same_rejection(self):
+        for index, message in enumerate(("Independent managed trust pin mismatch",
+                                         "Independent managed pin mismatch")):
+            report = self.root / f"pin-rejection-{index}.json"
+            write_rejection_report(report, "absent.json", ValueError(message), root=self.root)
+            value = json.loads(report.read_text(encoding="utf8"))
+            self.assertEqual(value["status"], "REJECTED")
+            self.assertEqual(value["reason"], "TRUST_PIN_MISMATCH")
+
     def test_cli_rejection_does_not_create_journal_or_success_report(self):
         import subprocess
         import sys

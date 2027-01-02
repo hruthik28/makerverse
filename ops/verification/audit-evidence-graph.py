@@ -9,6 +9,28 @@ SOURCE_MAPS = ('sourceSha256', 'inspectedSourceSha256')
 MAPS = ('logs', 'samples', 'artifactSha256', *SOURCE_MAPS)
 
 
+def artifact_path(root, manifest, artifact):
+    """Resolve repository paths and manifest-local file references consistently."""
+    if not isinstance(artifact, dict) or ('path' in artifact) == ('file' in artifact):
+        raise ValueError('Ambiguous artifact reference')
+    name = artifact.get('path', artifact.get('file'))
+    if (not isinstance(name, str) or not name or '\\' in name or ':' in name
+            or Path(name).is_absolute() or '..' in Path(name).parts
+            or not isinstance(artifact.get('sha256'), str)
+            or ('bytes' in artifact and (type(artifact['bytes']) is not int or artifact['bytes'] < 0))
+            or not re.fullmatch(r'[0-9a-fA-F]{64}', artifact['sha256'])):
+        raise ValueError('Invalid artifact reference')
+    target = ((root if 'path' in artifact else manifest.parent) / name).resolve()
+    # Older local packages used a bare file name in the path field.
+    # Resolve only existing manifest siblings, never arbitrary alternate paths.
+    if ('path' in artifact and '/' not in name and not target.exists()
+            and (manifest.parent / name).is_file()):
+        target = (manifest.parent / name).resolve()
+    if not target.is_relative_to(root.resolve()):
+        raise ValueError('Artifact outside workspace')
+    return target
+
+
 def audit(root):
     checks, problems = [], []
     identities = {}
@@ -38,7 +60,12 @@ def audit(root):
             for path, digest in data.get(category, {}).items():
                 check(name, category, root / path, digest)
         for artifact in data.get('artifacts', []):
-            check(name, 'artifact', root / artifact['path'], artifact['sha256'])
+            try:
+                target = artifact_path(root, file, artifact)
+            except ValueError:
+                problems.append(f'{name}: invalid artifact reference')
+                continue
+            check(name, 'artifact', target, artifact['sha256'], artifact.get('bytes'))
         for capture in data.get('captures', []):
             check(name, 'capture', file.parent / capture['file'], capture['sha256'], capture.get('bytes'))
         rows = data.get('rows', [])

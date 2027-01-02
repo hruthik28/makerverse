@@ -910,3 +910,10 @@ protected runtime remains disabled.
 The [Paper readiness review](closure/PAPER_V1_ACTIVATION_READINESS_20270102.md)
 records the local decision validators and target prerequisites. Paper remains
 blocked, OD-PAPER-05 is not satisfied and production remains NO_GO.
+## Paper authority reconciliation - 2027-01-02
+
+The [authority operations runbook](closure/PAPER_AUTHORITY_OPERATIONS_20270102.md)
+records the local provenance reconciliation and scoped authority sequence.
+The registry and pinned manifest agree on the retained bytes. Execution
+custody and the signed disposition remain outstanding. Paper stays disabled
+and production remains NO_GO.

@@ -351,6 +351,7 @@ def write_rejection_report(path, evidence_path, error, journal_committed=False, 
     message = str(error)
     reasons = {
         "Independent managed trust pin mismatch": "TRUST_PIN_MISMATCH",
+        "Independent managed pin mismatch": "TRUST_PIN_MISMATCH",
         "Managed trust pin unavailable": "TRUST_PIN_UNAVAILABLE",
         "Invalid authority signature": "INVALID_SIGNATURE",
         "Public key scope mismatch": "SIGNER_SCOPE_MISMATCH",

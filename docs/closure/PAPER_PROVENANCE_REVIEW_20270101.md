@@ -5,7 +5,7 @@ The retained snapshot has SHA-256
 and Git blob ID `7909a59be06d8545f607603c247215f5ea52f406`.
 Both were recomputed from the retained bytes. The original pinned manifest
 matches these bytes. The recovered blob alone does not establish execution
-custody or resolve the separate registry hash discrepancy.
+custody. The current registry agrees with the pinned manifest; the signed disposition must still include the registry reconciliation reference.
 
 The historical audit's workspace search does not recognize the retained
 .snapshot extension as the original Java filename. Its no-match result is
@@ -25,7 +25,7 @@ approval.
 ## Required disposition
 
 The evidence custodian must establish the original execution-to-source
-association and reconcile the registry discrepancy, or the product owner
+association and document registry reconciliation, or the product owner
 must record an explicitly accepted provenance exception under the governing
 process. The product owner must separately assess OD-PAPER-05 against target
 security and resource evidence. Activation requires a further scoped

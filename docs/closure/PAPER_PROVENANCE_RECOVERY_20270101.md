@@ -7,10 +7,9 @@ preserved in [the recovered snapshot](../evidence/paper-provenance-20270101/Pape
 The Git object ID is `7909a59be06d8545f607603c247215f5ea52f406`.
 
 The snapshot matches the pinned manifest's bytes. The audit found no reachable
-commit associating that blob with the recorded source path. The separate
-registry hash differs from the pinned manifest. Original execution custody
+commit associating that blob with the recorded source path. The current registry agrees with the pinned manifest. Original execution custody
 remains unverified. The evidence custodian must establish the execution
-association and resolve the registry discrepancy through the approved process.
+association and record registry reconciliation through the approved process.
 Preserve all original manifests. This recovery does not satisfy OD-PAPER-05.
 
 Recheck the snapshot with `Get-FileHash -Algorithm SHA256 -LiteralPath` and

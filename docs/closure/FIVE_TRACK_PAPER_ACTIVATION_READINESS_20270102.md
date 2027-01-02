@@ -11,7 +11,7 @@ Paper remains in the V1 product scope. No activation was performed.
 | Recovery | Recorded disposable tests cover interrupted admission and lost acknowledgement. Target recovery and clock authority evidence are still required. |
 | Exports | Historical local PDF and SVG tests cover deterministic output. No protected export route was enabled for this review. |
 | Route security | Existing feature-flag tests and disposable-only HTTP tests cover default denial, authentication, CSRF, ownership and replay. No hosted mutation or activation test was run. |
-| Historical provenance | [Recovery record](PAPER_PROVENANCE_RECOVERY_20270101.md) and [review](PAPER_PROVENANCE_REVIEW_20270101.md) distinguish matching retained bytes from unverified original execution custody. The registry discrepancy remains unresolved. |
+| Historical provenance | [Recovery record](PAPER_PROVENANCE_RECOVERY_20270101.md) and [review](PAPER_PROVENANCE_REVIEW_20270101.md) distinguish matching retained bytes from unverified original execution custody. The current registry agrees with the pinned manifest; a reconciliation reference remains required. |
 | Target security | OR-05 key custody and revocation, OR-08 ingress and target security evidence remain open. A local validator pass cannot establish target behavior. |
 | Target capacity | The ten approved OD-07 values remain unchanged. Authorized candidate-bound measurements, cancellation, saturation and recovery evidence are missing. |
 | Product disposition | The evidence custodian must establish original execution custody or the product owner must formally accept a permitted exception. The product owner must then record the OD-PAPER-05 disposition. |
