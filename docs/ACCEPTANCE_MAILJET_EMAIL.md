@@ -155,3 +155,11 @@ verification, reset request, redemption and subsequent login in order. The
 operator must separately confirm receipt and token behavior. Provider acceptance
 or a successful HTTP response alone does not establish mailbox delivery.
 Do not retain tokens or mailbox contents in evidence.
+
+The observer also records the sanitized reset rejection code and session
+endpoint status when the operator exercises replay and old-session checks in
+the observed browser context. A 400 alone is insufficient to identify token
+rejection. The observer never records response bodies, tokens, addresses or
+headers. If the operator uses a different browser context, these responses
+are not observed and must be independently evidenced. Provider acceptance,
+mailbox receipt and token redemption remain distinct observations.

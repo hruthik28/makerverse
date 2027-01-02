@@ -13,11 +13,15 @@ const routes = new Map([
 ]);
 
 // Never retain query strings, tokens, addresses, request bodies or headers.
-export function classifyResponse(url, method, status) {
+export function classifyResponse(url, method, status, problemCode) {
   try {
     const parsed = new URL(url);
-    const route = parsed.origin === origin && method === 'POST' && routes.get(parsed.pathname);
-    return route && Number.isInteger(status) && status >= 100 && status <= 599 ? { route, status } : null;
+    const route = parsed.origin === origin && (method === 'POST' ? routes.get(parsed.pathname)
+      : method === 'GET' && parsed.pathname === '/api/v1/auth/session' ? 'session' : null);
+    if (!route || !Number.isInteger(status) || status < 100 || status > 599) return null;
+    // Record only the known invalid-token code. Other problem details may contain sensitive data.
+    return route === 'reset-redemption' && status === 400 && problemCode === 'RESET_TOKEN_INVALID'
+      ? { route, status, code: 'RESET_TOKEN_INVALID' } : { route, status };
   } catch { return null; }
 }
 
@@ -30,9 +34,15 @@ export function assessObservation(events, confirmations) {
   for (const event of events) {
     if (next < required.length && event.route === required[next][0] && event.status === required[next][1]) next++;
   }
+  const resetIndex = events.findIndex(event => event.route === 'reset-redemption' && event.status === 204);
+  const afterReset = resetIndex < 0 ? [] : events.slice(resetIndex + 1);
+  const securityResponsesObserved = afterReset.some(event => event.route === 'reset-redemption'
+    && event.status === 400 && event.code === 'RESET_TOKEN_INVALID')
+    && afterReset.some(event => event.route === 'session' && event.status === 401);
   const checks = ['verificationReceipt', 'resetReceipt', 'resetReplayRejected', 'oldSessionRevoked'];
   return {
     workflowResponsesObserved: next === required.length,
+    securityResponsesObserved,
     operatorConfirmationsComplete: checks.every(key => confirmations[key] === true),
     deliveryIndependentlyVerified: false,
   };
@@ -52,12 +62,25 @@ async function main() {
     const context = await browser.newContext();
     const page = await context.newPage();
     const events = [];
-    page.on('response', response => {
-      const event = classifyResponse(response.url(), response.request().method(), response.status());
-      if (event && events.length < 256) events.push(event);
+    // Preserve response order even when reading a problem code requires awaiting JSON.
+    let pending = Promise.resolve();
+    context.on('response', response => {
+      pending = pending.then(async () => {
+        const url = response.url();
+        const method = response.request().method();
+        const status = response.status();
+        let code;
+        const event = classifyResponse(url, method, status);
+        if (event?.route === 'reset-redemption' && status === 400) {
+          try { code = (await response.json())?.code; } catch { /* no usable problem code */ }
+        }
+        const sanitized = classifyResponse(url, method, status, code);
+        if (sanitized && events.length < 256) events.push(sanitized);
+      }).catch(() => {});
     });
     await page.goto(origin);
     await terminal.question('Register, verify, reset and log in with the designated account. Check reset replay and the old session in a separate browser context. Press Enter when finished: ');
+    await pending;
     const confirmations = {};
     for (const [key, question] of [
       ['verificationReceipt', 'Did the designated recipient receive the verification message?'],
