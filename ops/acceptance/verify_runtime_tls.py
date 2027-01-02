@@ -35,7 +35,7 @@ def summarize(output):
     if len(rows) != 3 or any(set(row) != {"roleMatches", "primary", "backendPid", "postgresTls"} for row in rows):
         raise ValueError("Unexpected database response")
     identity = all(row["roleMatches"] is True and row["primary"] is True
-                   and type(row["backendPid"]) is int for row in rows)
+                   and type(row["backendPid"]) is int and row["backendPid"] > 0 for row in rows)
     affinity = identity and len({row["backendPid"] for row in rows}) == 1
     encrypted = identity and all(row["postgresTls"] is True for row in rows)
     return {"status": "PASS" if affinity and encrypted else "BLOCKED",

@@ -1,6 +1,7 @@
 """Read-only post-provision clock observations. Never advances the clock."""
 import argparse
 import json
+import math
 import os
 import subprocess
 import uuid
@@ -8,8 +9,18 @@ import uuid
 from verify_runtime_tls import connection_info, statements, summarize
 
 
+def positive_finite(value):
+    try:
+        return type(value) in (int, float) and value > 0 and math.isfinite(value)
+    except OverflowError:
+        return False
+
+
 def clock_sql(lineage, epoch, role):
-    lineage, epoch = str(uuid.UUID(lineage)), str(uuid.UUID(epoch))
+    lineage_id, epoch_id = uuid.UUID(lineage), uuid.UUID(epoch)
+    if (str(lineage_id) != lineage or str(epoch_id) != epoch
+            or not lineage_id.int or not epoch_id.int or lineage_id == epoch_id):
+        raise ValueError('Distinct canonical nonzero clock identities required')
     # Reuse role validation before interpolating the role.
     statements(role)
     sample = f"""SELECT json_build_object(
@@ -30,24 +41,29 @@ def clock_sql(lineage, epoch, role):
 
 
 def assess(output):
-    rows = [json.loads(line) for line in output.splitlines() if line.strip()]
+    rows = [json.loads(line, parse_constant=lambda _: (_ for _ in ()).throw(ValueError('Invalid number')))
+            for line in output.splitlines() if line.strip()]
     if len(rows) != 3 or any(set(r) != {'roleMatches', 'primary', 'backendPid', 'postgresTls',
                                         'clock', 'directUpdate', 'canAdvance'} for r in rows):
         raise ValueError('Invalid observation')
     tls = summarize('\n'.join(json.dumps({k: r[k] for k in
                     ('roleMatches', 'primary', 'backendPid', 'postgresTls')}) for r in rows))
     clocks = [r['clock'] for r in rows]
-    valid = all(isinstance(c, dict) and c.get('state') == 'ACTIVE'
+    valid = all(isinstance(c, dict) and set(c) == {'state', 'lineageMatches', 'epochMatches',
+                    'initialized', 'watermark', 'primaryTime'} and c.get('state') == 'ACTIVE'
                 and c.get('lineageMatches') is True and c.get('epochMatches') is True
                 and c.get('initialized') is True
-                and type(c.get('watermark')) in (int, float)
-                and type(c.get('primaryTime')) in (int, float) for c in clocks)
+                and positive_finite(c.get('watermark')) and positive_finite(c.get('primaryTime')) for c in clocks)
     monotonic = valid and all(a['watermark'] <= b['watermark'] and a['primaryTime'] <= b['primaryTime']
                               for a, b in zip(clocks, clocks[1:]))
+    # A read-only sample may legitimately have an old watermark. A watermark
+    # over 100 ms ahead of the primary exceeds the approved clock bound.
+    not_ahead = valid and all(c['watermark'] - c['primaryTime'] <= 0.1 for c in clocks)
     privileges = all(r['directUpdate'] is False and r['canAdvance'] is True for r in rows)
-    return {'status': 'PASS' if tls['status'] == 'PASS' and monotonic and privileges else 'BLOCKED',
+    return {'status': 'PASS' if tls['status'] == 'PASS' and monotonic and not_ahead and privileges else 'BLOCKED',
             'tlsAndSampledAffinity': tls['status'] == 'PASS', 'activeExpectedIdentity': valid,
-            'nondecreasingSamples': monotonic, 'restrictedRuntimePrivileges': privileges,
+            'nondecreasingSamples': monotonic, 'watermarkWithinFutureBound': not_ahead,
+            'restrictedRuntimePrivileges': privileges,
             'limitation': 'Read-only samples do not prove clock advancement, trusted time, fencing or recovery.'}
 
 

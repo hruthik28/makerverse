@@ -31,13 +31,35 @@ class ClockPostflightTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.assess(self.rows()[:2])
 
+    def test_future_watermark_and_nonfinite_values_are_rejected(self):
+        rows = self.rows()
+        for row in rows:
+            row['clock']['watermark'] = row['clock']['primaryTime'] + 0.2
+        self.assertEqual(self.assess(rows), 'BLOCKED')
+        for value in (float('nan'), float('inf')):
+            rows = self.rows()
+            rows[0]['clock']['watermark'] = value
+            with self.assertRaises(ValueError):
+                self.assess(rows)
+
+    def test_old_readonly_watermark_is_not_mistaken_for_advancement(self):
+        rows = self.rows()
+        for row in rows:
+            row['clock']['watermark'] = 1
+        self.assertEqual(self.assess(rows), 'PASS')
+
     def test_sql_is_readonly_and_rejects_injection(self):
         id = '11111111-1111-4111-8111-111111111111'
-        sql = clock_sql(id, id, 'runtime')
+        epoch = '22222222-2222-4222-8222-222222222222'
+        sql = clock_sql(id, epoch, 'runtime')
         self.assertEqual(sql.count('BEGIN READ ONLY'), 3)
         self.assertNotIn('advance_database_clock_watermark(', sql.replace("'public.advance_database_clock_watermark(uuid,uuid)'", ''))
         with self.assertRaises(ValueError):
-            clock_sql(id, id, "runtime' OR true")
+            clock_sql(id, epoch, "runtime' OR true")
+        with self.assertRaises(ValueError):
+            clock_sql(id, id, 'runtime')
+        with self.assertRaises(ValueError):
+            clock_sql('00000000-0000-0000-0000-000000000000', epoch, 'runtime')
         with self.assertRaises(ValueError):
             clock_sql('bad', id, 'runtime')
 

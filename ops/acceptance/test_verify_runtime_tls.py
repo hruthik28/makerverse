@@ -36,7 +36,7 @@ class RuntimeTlsTests(unittest.TestCase):
     def test_requires_role_primary_and_postgres_tls(self):
         self.assertEqual(summarize(self.rows())["status"], "PASS")
         for change in (dict(roleMatches=False), dict(primary=False), dict(postgresTls=False),
-                       dict(postgresTls=None), dict(backendPid=None)):
+                       dict(postgresTls=None), dict(backendPid=None), dict(backendPid=0), dict(backendPid=-1)):
             self.assertEqual(summarize(self.rows(**change))["status"], "BLOCKED")
 
     def test_rejects_incomplete_and_unstable_samples(self):

@@ -34,7 +34,7 @@ def run_validator(command):
 def validate_migration_report(report, catalog, backup_hash, identity, environment, authorization, observed):
     fields = {'schemaVersion', 'environmentId', 'sourceIdentity', 'authorizationReference', 'observedAt',
               'migrations', 'backupSha256', 'applicationCompatible', 'irreversibleReviewed', 'cleanupVerified'}
-    if (set(report) != fields or report['schemaVersion'] != 1 or report['environmentId'] != environment or
+    if (set(report) != fields or type(report['schemaVersion']) is not int or report['schemaVersion'] != 1 or report['environmentId'] != environment or
             report['sourceIdentity'] != identity or report['authorizationReference'] != authorization or
             timestamp(report['observedAt']) > observed or report['migrations'] != catalog or
             report['backupSha256'] != backup_hash or not re.fullmatch(r'[0-9a-f]{64}', backup_hash) or
@@ -49,7 +49,7 @@ def validate(root, artifacts, gate, identity, environment, verified_at, now, max
     data = load(submission_path)
     fields = {'schemaVersion', 'gate', 'environmentKind', 'environmentId', 'sourceIdentity', 'observedAt',
               'authorizationReference', 'cleanupVerified', 'checks', 'attachments'}
-    if set(data) != fields or data['schemaVersion'] != 1 or data['gate'] != gate:
+    if set(data) != fields or type(data['schemaVersion']) is not int or data['schemaVersion'] != 1 or data['gate'] != gate:
         raise ValueError('Invalid target submission schema or gate')
     if data['environmentKind'] != 'target' or data['environmentId'] != environment or data['sourceIdentity'] != identity:
         raise ValueError('Target submission environment or source mismatch')
@@ -81,7 +81,7 @@ def validate(root, artifacts, gate, identity, environment, verified_at, now, max
         observation = load(attachments[check['attachment']])
         required = {'schemaVersion', 'gate', 'checkId', 'environmentId', 'sourceIdentity', 'authorizationReference',
                     'observedAt', 'result', 'expected', 'observed', 'evidence'}
-        if (set(observation) != required or observation['schemaVersion'] != 1 or observation['gate'] != gate or
+        if (set(observation) != required or type(observation['schemaVersion']) is not int or observation['schemaVersion'] != 1 or observation['gate'] != gate or
                 observation['checkId'] != check['id'] or observation['environmentId'] != environment or
                 observation['sourceIdentity'] != identity or observation['authorizationReference'] != data['authorizationReference'] or
                 observation['result'] != 'PASS' or timestamp(observation['observedAt']) != timestamp(check['observedAt']) or
@@ -140,7 +140,7 @@ def validate(root, artifacts, gate, identity, environment, verified_at, now, max
         migrations(ROOT, catalog)
         backup = load(attachments['backup-report'])
         if (set(backup) != {'schemaVersion', 'environmentId', 'sourceIdentity', 'authorizationReference',
-                            'observedAt', 'backupSha256', 'integrityVerified'} or backup['schemaVersion'] != 1 or
+                            'observedAt', 'backupSha256', 'integrityVerified'} or type(backup['schemaVersion']) is not int or backup['schemaVersion'] != 1 or
                 backup['environmentId'] != environment or backup['sourceIdentity'] != identity or
                 backup['authorizationReference'] != authorization or timestamp(backup['observedAt']) > observed or
                 backup['integrityVerified'] is not True):
@@ -170,7 +170,7 @@ def validate(root, artifacts, gate, identity, environment, verified_at, now, max
             report = load(attachments['rollback-report'])
             if (set(report) != {'schemaVersion', 'environmentId', 'sourceIdentity', 'authorizationReference',
                                 'observedAt', 'backupSha256', 'migrationCatalogSha256', 'irreversibleReviewed',
-                                'rollbackVerified', 'cleanupVerified'} or report['schemaVersion'] != 1 or
+                                'rollbackVerified', 'cleanupVerified'} or type(report['schemaVersion']) is not int or report['schemaVersion'] != 1 or
                     report['environmentId'] != environment or report['sourceIdentity'] != identity or
                     report['authorizationReference'] != authorization or timestamp(report['observedAt']) > observed or
                     report['backupSha256'] != recovery['backupSha256'] or

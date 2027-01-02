@@ -67,6 +67,18 @@ class TargetSubmissionTests(unittest.TestCase):
         attachment['sha256'] = sha(path)
         with self.assertRaises(ValueError): self.validate()
 
+    def test_boolean_is_not_a_schema_version(self):
+        self.data['schemaVersion'] = True
+        with self.assertRaises(ValueError): self.validate()
+        self.data['schemaVersion'] = 1
+        attachment = self.data['attachments'][0]
+        path = self.root / attachment['path']
+        observation = json.loads(path.read_text())
+        observation['schemaVersion'] = True
+        path.write_text(json.dumps(observation))
+        attachment['sha256'] = sha(path)
+        with self.assertRaises(ValueError): self.validate()
+
     def test_migration_catalog_and_backup_binding(self):
         catalog = [dict(file='V1__test.sql', sha256='a'*64)]
         report = dict(schemaVersion=1, environmentId='isolated-test', sourceIdentity=self.identity,
