@@ -1,3 +1,29 @@
+## Hosted readiness diagnosis and Paper review — 2027-01-02
+
+The [read-only hosted observations](evidence/hosted-recovery-20270102.json) identify
+live deployment `dep-dcrra92vcj2c7388vck0` at source `1c36ee312cca2b634372800cfba7688305a06235`.
+Browser readiness returned 502 and 503 before a later 200 response. The older
+December 30 startup errors show an unsupported email transport, a denied SSL
+root-certificate file read, and a separate database authentication rejection.
+Those entries do not establish the cause of the January 2 transient responses.
+The effective secret values were not inspected. The current application-side
+configuration continues to require `verify-full`; zero observed runtime sessions
+do not prove PostgreSQL-facing TLS. Hosted clock remains FENCED, migration V21.
+
+The local email configuration now distinguishes missing required deployment
+profiles from an unknown transport. Versioned studio template application requires
+explicit parameter confirmation, reset when the selection changes. Target evidence
+validation rejects malformed clock observations, invalid backend PIDs and boolean
+schema versions. No hosted settings or runtime activation changed.
+
+The [local campaign](evidence/operational-readiness-5bacfe0a28c0427fa06d0ec1bd090fbb/manifest.json)
+passed 351 backend tests and 42 browser journeys with disposable infrastructure.
+The [unsigned Paper owner matrix](evidence/paper-owner-readiness-20270102.json)
+covers 13 dependencies. The [gate comparison](evidence/hosted-recovery-gates-20270102.json)
+shows no status transitions across the 43 gates. Original execution custody is
+unverified. Paper remains disabled outside its disposable profile and production
+remains NO_GO.
+
 ## Hosted acceptance read-only verification — 2027-01-02
 
 [Observed service and database results](evidence/hosted-acceptance-readonly-20270102.json)

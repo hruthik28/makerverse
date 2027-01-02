@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "kind": "unsigned-technical-readiness-review",
+  "decision": "NOT_SATISFIED",
+  "sourceIdentity": "source-set-sha256:4db0c7b8b1709a156e1196766304dfa0ef82d11d702f3b8e10417b8c531d2c6e",
+  "sourceCommit": "7aa854f1181091666bf5ab9eb2f2ac1dffe57344",
+  "registrySha256": "12c2ad40c15d7fb542551ed9007c682aa622272f7ec6f119d195456ee788dad5",
+  "evaluation": {
+    "path": "docs/evidence/operational-readiness-5bacfe0a28c0427fa06d0ec1bd090fbb/evaluation/evaluation.json",
+    "sha256": "7c77f6d6087d9edd604cdb020fbfc4e34a47c05bd2489dd71ddadbe50b5e8e4d"
+  },
+  "criteria": [
+    {
+      "gate": "paper-four-families-dimensions-and-topology",
+      "evaluatedStatus": "PASS_LOCAL",
+      "scope": "LOCAL_SOFTWARE_ONLY",
+      "evidence": [
+        {
+          "path": "docs/evidence/operational-readiness-5bacfe0a28c0427fa06d0ec1bd090fbb/regression-run.json",
+          "sha256": "8aaefc209ca4ff7babec83cb124abcd97ca2ec2f16843e74763bfa72f702d7cc"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-5bacfe0a28c0427fa06d0ec1bd090fbb/regression.log",
+          "sha256": "03711d02a0d000a79541c361013c99c521be89b79d7d0c430d5836d63c7546c5"
+        }
+      ],
+      "requiredAction": "Review source-bound local evidence"
+    },
+    {
+      "gate": "paper-cuts-folds-labels-and-instructions",
+      "evaluatedStatus": "PASS_LOCAL",
+      "scope": "LOCAL_SOFTWARE_ONLY",
+      "evidence": [
+        {
+          "path": "docs/evidence/operational-readiness-5bacfe0a28c0427fa06d0ec1bd090fbb/regression-run.json",
+          "sha256": "8aaefc209ca4ff7babec83cb124abcd97ca2ec2f16843e74763bfa72f702d7cc"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-5bacfe0a28c0427fa06d0ec1bd090fbb/regression.log",
+          "sha256": "03711d02a0d000a79541c361013c99c521be89b79d7d0c430d5836d63c7546c5"
+        }
+      ],
+      "requiredAction": "Review source-bound local evidence"
+    },
+    {
+      "gate": "paper-sheet-fit-and-estimates",
+      "evaluatedStatus": "PASS_LOCAL",
+      "scope": "LOCAL_SOFTWARE_ONLY",
+      "evidence": [
+        {
+          "path": "docs/evidence/operational-readiness-5bacfe0a28c0427fa06d0ec1bd090fbb/regression-run.json",
+          "sha256": "8aaefc209ca4ff7babec83cb124abcd97ca2ec2f16843e74763bfa72f702d7cc"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-5bacfe0a28c0427fa06d0ec1bd090fbb/regression.log",
+          "sha256": "03711d02a0d000a79541c361013c99c521be89b79d7d0c430d5836d63c7546c5"
+        }
+      ],
+      "requiredAction": "Review source-bound local evidence"
+    },
+    {
+      "gate": "paper-pdf-and-svg-zip",
+      "evaluatedStatus": "PASS_LOCAL",
+      "scope": "LOCAL_SOFTWARE_ONLY",
+      "evidence": [
+        {
+          "path": "docs/evidence/operational-readiness-5bacfe0a28c0427fa06d0ec1bd090fbb/regression-run.json",
+          "sha256": "8aaefc209ca4ff7babec83cb124abcd97ca2ec2f16843e74763bfa72f702d7cc"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-5bacfe0a28c0427fa06d0ec1bd090fbb/regression.log",
+          "sha256": "03711d02a0d000a79541c361013c99c521be89b79d7d0c430d5836d63c7546c5"
+        }
+      ],
+      "requiredAction": "Review source-bound local evidence"
+    },
+    {
+      "gate": "paper-save-and-canonical-identity",
+      "evaluatedStatus": "PASS_LOCAL",
+      "scope": "LOCAL_SOFTWARE_ONLY",
+      "evidence": [
+        {
+          "path": "docs/evidence/operational-readiness-5bacfe0a28c0427fa06d0ec1bd090fbb/regression-run.json",
+          "sha256": "8aaefc209ca4ff7babec83cb124abcd97ca2ec2f16843e74763bfa72f702d7cc"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-5bacfe0a28c0427fa06d0ec1bd090fbb/regression.log",
+          "sha256": "03711d02a0d000a79541c361013c99c521be89b79d7d0c430d5836d63c7546c5"
+        }
+      ],
+      "requiredAction": "Review source-bound local evidence"
+    },
+    {
+      "gate": "paper-persistence-and-security",
+      "evaluatedStatus": "PASS_LOCAL",
+      "scope": "LOCAL_SOFTWARE_ONLY",
+      "evidence": [
+        {
+          "path": "docs/evidence/operational-readiness-5bacfe0a28c0427fa06d0ec1bd090fbb/regression-run.json",
+          "sha256": "8aaefc209ca4ff7babec83cb124abcd97ca2ec2f16843e74763bfa72f702d7cc"
+        },
+        {
+          "path": "docs/evidence/operational-readiness-5bacfe0a28c0427fa06d0ec1bd090fbb/regression.log",
+          "sha256": "03711d02a0d000a79541c361013c99c521be89b79d7d0c430d5836d63c7546c5"
+        }
+      ],
+      "requiredAction": "Review source-bound local evidence"
+    },
+    {
+      "gate": "paper-history",
+      "evaluatedStatus": "NOT_SATISFIED",
+      "scope": "UNSATISFIED_OR_EXTERNAL",
+      "evidence": [],
+      "requiredAction": "Verify original Paper execution custody or a formally approved provenance exception."
+    },
+    {
+      "gate": "cursor-target",
+      "evaluatedStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "scope": "UNSATISFIED_OR_EXTERNAL",
+      "evidence": [],
+      "requiredAction": "Provide target cursor key custody, rotation, revocation and clock evidence."
+    },
+    {
+      "gate": "security-target",
+      "evaluatedStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "scope": "UNSATISFIED_OR_EXTERNAL",
+      "evidence": [],
+      "requiredAction": "Provide target key custody, security behavior and internal findings disposition."
+    },
+    {
+      "gate": "proxy-target",
+      "evaluatedStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "scope": "UNSATISFIED_OR_EXTERNAL",
+      "evidence": [],
+      "requiredAction": "Provide deployed proxy peers, header overwrite, direct access and request-path evidence."
+    },
+    {
+      "gate": "clock-target",
+      "evaluatedStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "scope": "UNSATISFIED_OR_EXTERNAL",
+      "evidence": [],
+      "requiredAction": "Provide approved clock lineage, fencing and restart evidence."
+    },
+    {
+      "gate": "recovery-target",
+      "evaluatedStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "scope": "UNSATISFIED_OR_EXTERNAL",
+      "evidence": [],
+      "requiredAction": "Provide authorized isolated restore, RPO/RTO, monitoring and cleanup evidence."
+    },
+    {
+      "gate": "resource-policy-comparison",
+      "evaluatedStatus": "BLOCKED_EXTERNAL_EVIDENCE",
+      "scope": "UNSATISFIED_OR_EXTERNAL",
+      "evidence": [],
+      "requiredAction": "Provide authenticated target measurements and approved limits, then verify all measurements against those limits."
+    }
+  ],
+  "historicalSnapshot": {
+    "path": "docs/evidence/paper-provenance-20270101/PaperProjectPersistencePostgresIntegrationTest.java.snapshot",
+    "sha256": "3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+    "gitBlob": "7909a59be06d8545f607603c247215f5ea52f406",
+    "executionCustody": "UNVERIFIED"
+  },
+  "ownerDecision": "PENDING_AUTHENTICATED_PRODUCT_OWNER",
+  "activation": "NOT_AUTHORIZED_SEPARATE_DEPLOYMENT_OWNER_DECISION_REQUIRED",
+  "runtime": "DISPOSABLE_PROFILE_AND_FLAG_ONLY"
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2027-01-02 17:30:50 UTC",
+  "scope": "read-only observation; no hosted configuration changes",
+  "render": {
+    "serviceId": "srv-dcnrkh0ae00c73fk19hg",
+    "type": "web_service",
+    "branch": "codex/acceptance-render-tls",
+    "autoDeploy": "no",
+    "deploymentId": "dep-dcrra92vcj2c7388vck0",
+    "commit": "1c36ee312cca2b634372800cfba7688305a06235",
+    "status": "live"
+  },
+  "browser": {
+    "status": 200,
+    "health": "ready"
+  },
+  "database": {
+    "project": "hdvnatsdjsfchpffsyul",
+    "clock_state": "FENCED",
+    "migration": 21,
+    "runtime_sessions": 0,
+    "tls_sessions": 0,
+    "plaintext_sessions": 0
+  },
+  "historicalStartupErrors": [
+    {
+      "timestamp": "2026-12-30T03:38:56.324730588Z",
+      "category": "unsupported-email-profile-or-transport"
+    },
+    {
+      "timestamp": "2026-12-30T03:39:41.421235306Z",
+      "category": "unsupported-email-profile-or-transport"
+    },
+    {
+      "timestamp": "2026-12-30T03:42:00.509185251Z",
+      "category": "ssl-root-certificate-permission-denied"
+    },
+    {
+      "timestamp": "2026-12-30T03:44:30.357597277Z",
+      "category": "database-authentication-rejected"
+    }
+  ],
+  "priorBrowserResponses": [
+    {
+      "timestamp": "2027-01-02T17:05:20.786Z",
+      "status": 502
+    },
+    {
+      "timestamp": "2027-01-02T17:06:04.488Z",
+      "status": 503
+    }
+  ],
+  "limitations": [
+    "Historical startup errors do not establish the cause of the January 2 transient responses.",
+    "An empty runtime-session query provides no TLS or session-affinity proof.",
+    "Effective secret values were not inspected. No hosted writes, configuration changes or deployment."
+  ]
+}

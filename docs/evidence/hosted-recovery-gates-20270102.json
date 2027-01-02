@@ -1,0 +1,14 @@
+{
+  "sourceIdentity": "source-set-sha256:4db0c7b8b1709a156e1196766304dfa0ef82d11d702f3b8e10417b8c531d2c6e",
+  "gateCount": 43,
+  "statuses": {
+    "PASS_LOCAL": 21,
+    "BLOCKED_EXTERNAL_EVIDENCE": 10,
+    "NOT_APPLICABLE": 1,
+    "BLOCKED_OWNER_DECISION": 3,
+    "NOT_AUTHORIZED": 4,
+    "NOT_SATISFIED": 4
+  },
+  "transitions": [],
+  "release": "BLOCKED"
+}

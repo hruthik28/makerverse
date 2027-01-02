@@ -1,0 +1,2 @@
+Command: ["pwsh", "-NoProfile", "-File", "ops/readiness/Test-DisposableCleanup.ps1", "-Project", "makerverse-e2e-99bd913974894d1cbf1c4fe87ffc7163"]
+CleanupVerified {"containers":0,"volumes":0,"networks":0,"removedImages":["makerverse-e2e-99bd913974894d1cbf1c4fe87ffc7163-migrate:latest","makerverse-e2e-99bd913974894d1cbf1c4fe87ffc7163-app:latest","makerverse-e2e-99bd913974894d1cbf1c4fe87ffc7163-backend-tests:latest"],"project":"makerverse-e2e-99bd913974894d1cbf1c4fe87ffc7163"}

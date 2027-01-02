@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "sourceIdentity": "source-set-sha256:4db0c7b8b1709a156e1196766304dfa0ef82d11d702f3b8e10417b8c531d2c6e",
+  "files": [
+    {
+      "path": "docs/evidence/hosted-recovery-20270102.json",
+      "sha256": "686ddf92194381a5761560fca76e63f45e498f9fe71a24aec2f172b237564b5a"
+    },
+    {
+      "path": "docs/evidence/paper-owner-readiness-20270102.json",
+      "sha256": "7c0ffc61b14adc2b04b25b427e3cde6047c874378c0e501b1ef2c9d80c55f908"
+    },
+    {
+      "path": "docs/evidence/hosted-recovery-gates-20270102.json",
+      "sha256": "dde82f1a9de9179b1c398917fdd45b6036a49bcd0ae6df3269bcf7446dc47f39"
+    },
+    {
+      "path": "docs/evidence/operational-readiness-5bacfe0a28c0427fa06d0ec1bd090fbb/manifest.json",
+      "sha256": "aa99dcb9dcff8c456fd9038078c34265cf3d7e486112c6c0be210789419512f4"
+    }
+  ]
+}
