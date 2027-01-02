@@ -55,6 +55,15 @@ class OperationsTests(unittest.TestCase):
             with self.subTest(field=field, value=value), self.assertRaises(ValueError):
                 configuration(config)
 
+    def test_sql_preflight_requires_every_catalog_version(self):
+        import re
+        catalog = load(ROOT / 'ops/readiness/migrations.json')
+        expected = {re.match(r'V([0-9]+)__', item['file']).group(1) for item in catalog}
+        sql = (ROOT / 'ops/postgres/verify-migrations.sql').read_text(encoding='utf-8')
+        actual = re.findall(r"\('([0-9]+)'\)", sql)
+        self.assertEqual(len(actual), len(set(actual)))
+        self.assertEqual(set(actual), expected)
+
     def test_catalog_rejects_changed_and_missing_migrations(self):
         catalog = load(ROOT / 'ops/readiness/migrations.json')
         migrations(ROOT, catalog)
