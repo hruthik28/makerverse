@@ -280,7 +280,7 @@
       }
     },
     "paper-activation": {
-      "evidenceContract": "signed-disposition",
+      "evidenceContract": "paper-activation-scope",
       "kind": "authorization",
       "roles": {
         "authorization": [
@@ -299,7 +299,7 @@
       }
     },
     "paper-owner": {
-      "evidenceContract": "signed-disposition",
+      "evidenceContract": "paper-readiness-disposition",
       "kind": "owner",
       "roles": {
         "owner": [

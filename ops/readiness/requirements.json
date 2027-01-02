@@ -407,7 +407,13 @@
         "paper-pdf-and-svg-zip",
         "paper-save-and-canonical-identity",
         "paper-persistence-and-security",
-        "paper-history"
+        "paper-history",
+        "cursor-target",
+        "security-target",
+        "proxy-target",
+        "clock-target",
+        "recovery-target",
+        "resource-policy-comparison"
       ]
     },
     {
@@ -445,8 +451,8 @@
     {
       "id": "paper-history",
       "kind": "provenance",
-      "requirement": "Supply authentic snapshot matching the seventh historical Paper hash.",
-      "closure": "Supply authentic snapshot matching the seventh historical Paper hash.",
+      "requirement": "Verify original Paper execution custody or a formally approved provenance exception.",
+      "closure": "Verify original Paper execution custody or a formally approved provenance exception.",
       "dependsOn": [],
       "historicalSha256": "3075b2afc8a33a025a6129580f00b79d461bfebf1d2c153e6825dc5d863f65"
     },

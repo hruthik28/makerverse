@@ -163,7 +163,7 @@
       "dependsOn": [],
       "autonomousClosure": false,
       "applicability": "APPLICABLE",
-      "requirementId": "WP13–WP14 / cross-cluster recovery",
+      "requirementId": "WP13\u2013WP14 / cross-cluster recovery",
       "authoritativeSource": "ops/readiness/requirements.json#recovery-target",
       "closureClassification": "EXTERNAL_OR_OWNER"
     },
@@ -173,7 +173,7 @@
       "closure": "Record explicit OD-PAPER-05 readiness disposition.",
       "reason": "OD-PAPER-05 requires owner readiness disposition.",
       "localAction": "Verify private geometry, persistence and disposable security.",
-      "authority": "Owner",
+      "authority": "Product owner",
       "evidence": "Criterion-by-criterion readiness decision with evidence references.",
       "command": "python -B ops/readiness/decision_package.py --evaluation <evaluation.json> --output <new-file>",
       "references": [
@@ -187,7 +187,13 @@
         "paper-pdf-and-svg-zip",
         "paper-save-and-canonical-identity",
         "paper-persistence-and-security",
-        "paper-history"
+        "paper-history",
+        "cursor-target",
+        "security-target",
+        "proxy-target",
+        "clock-target",
+        "recovery-target",
+        "resource-policy-comparison"
       ],
       "autonomousClosure": false,
       "applicability": "APPLICABLE",
@@ -201,7 +207,7 @@
       "closure": "Obtain separate explicit Paper runtime activation authorization.",
       "reason": "Readiness does not authorize runtime activation.",
       "localAction": "Prepare evidence and maintain disabled runtime.",
-      "authority": "Owner",
+      "authority": "Deployment owner",
       "evidence": "Separate explicit scoped activation authorization after prerequisite gates.",
       "command": "python -B ops/readiness/decision_package.py --evaluation <evaluation.json> --output <new-file>",
       "references": [
@@ -269,16 +275,16 @@
     {
       "id": "paper-history",
       "kind": "provenance",
-      "closure": "Supply authentic snapshot matching the seventh historical Paper hash.",
-      "reason": "Seventh historical hash has no matching available snapshot.",
-      "localAction": "Search legitimate workspace snapshots and archives.",
-      "authority": "Evidence custodian",
-      "evidence": "Authentic original bytes matching recorded SHA-256, or formally disposition limitation.",
-      "command": "python -B ops/verification/search-paper-provenance.py",
+      "closure": "Verify original Paper execution custody or a formally approved provenance exception.",
+      "reason": "Retained bytes match the pinned hash, but execution custody and registry reconciliation remain unverified.",
+      "localAction": "Verify the retained snapshot and pinned manifest without changing historical records.",
+      "authority": "Evidence custodian or product owner for formal exception",
+      "evidence": "Original execution association and registry reconciliation, or scoped owner exception with rationale, risk and compensating controls.",
+      "command": "python -B ops/readiness/audit_paper_history.py",
       "references": [
         "docs/evidence/blocker-resolution-20261219/paper-history.json"
       ],
-      "requirement": "Supply authentic snapshot matching the seventh historical Paper hash.",
+      "requirement": "Verify original Paper execution custody or a formally approved provenance exception.",
       "dependsOn": [],
       "autonomousClosure": false,
       "applicability": "APPLICABLE",

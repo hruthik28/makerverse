@@ -62,3 +62,22 @@ Suggested record fields for the controlled owner system
 - Outstanding conditions and scope of any separate authorization
 
 Leave the record unfilled until the authorized owner makes the decision. Satisfying readiness does not authorize ordinary runtime, Paper editor or export endpoints. Production deployment and release require separate decisions and security gates.
+
+## Structured decision intake
+
+The product owner supplies a signed `paper-owner` record with one hash-bound
+JSON document. It contains schemaVersion 1, kind `paper-readiness-disposition`,
+disposition `SATISFIED`, authorityReference, sourceIdentity, registrySha256,
+criteria and unresolvedConditions (empty for a satisfied decision). Each
+criterion contains gate, recordId, artifactSha256 and disposition `SATISFIED`.
+The exact required gates are in `ops/readiness/paper_decisions.py`. Each
+reference must match the evaluated gate record and its artifact. The graph
+requires target security, ingress, clock, recovery and resource-policy evidence
+as well as local Paper evidence and historical custody.
+
+The deployment owner separately supplies a signed `paper-activation` record
+with one hash-bound `paper-activation-scope` JSON document. It binds the
+environment, source, commit, image, registry, time window, projectType PAPER,
+explicit routes, stopConditions and recordId/recordSha256 references to the
+approved limits, rollback evidence and Paper owner disposition. The intake
+validates scope and dependencies only. It does not enable routes or deploy.

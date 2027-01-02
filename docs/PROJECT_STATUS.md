@@ -884,3 +884,9 @@ The [operator checklist](closure/FINAL_AUTHORITY_INTAKE_CHECKLIST.md) describes
 the authority contract and rejection conditions. No genuine authority receipts
 or hosted operations were supplied. Production remains NO_GO and Paper
 protected runtime remains disabled.
+
+## Paper V1 activation readiness
+
+The [Paper readiness review](closure/PAPER_V1_ACTIVATION_READINESS_20270102.md)
+records the local decision validators and target prerequisites. Paper remains
+blocked, OD-PAPER-05 is not satisfied and production remains NO_GO.

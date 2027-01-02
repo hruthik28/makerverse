@@ -578,6 +578,12 @@ def evaluate(root, registry, evidence, identity, now, trusted=None, local_run=No
                         raise ValueError('Attributable owner identity required')
                     if kind == 'authorization' and attestation.get('authorizedAction') != gid:
                         raise ValueError('Explicit scoped authorization required')
+                    if gid == 'paper-owner':
+                        from paper_decisions import validate_owner
+                        validate_owner(root, attestation, records)
+                    if gid == 'paper-activation':
+                        from paper_decisions import validate_activation
+                        validate_activation(root, attestation, trusted)
                     if r['status'] != EXPECTED[kind]:
                         raise ValueError('Evidence status mismatch')
                     checks.append('pinned authority attestation verified')
