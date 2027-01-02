@@ -1,0 +1,147 @@
+[
+  {
+    "path": "docs/evidence/paper-parallel-closure-20270102/gate-ledger.json",
+    "sha256": "203d626a7ef9947440dd34152501c9f8df50d7dc2b331bec44fbb46be899b92e",
+    "basis": "baseline-git-blob"
+  },
+  {
+    "path": "docs/evidence/paper-parallel-closure-20270102/verification.json",
+    "sha256": "e495acfb998bb1a4dc34c911b1796ff5b67a5b621af901b8651fac8999ee1fc0",
+    "basis": "baseline-git-blob"
+  },
+  {
+    "path": "docs/evidence/paper-parallel-closure-20270102/sha256-manifest.json",
+    "sha256": "3a69aa0ab54e100758188e52b7c230d6cca9b602099db2af9385f4c2386bfcad",
+    "basis": "baseline-git-blob"
+  },
+  {
+    "path": "docs/evidence/paper-parallel-closure-20270102/historical-custody-audit.json",
+    "sha256": "0888a9f4587f25b55bf9a8ffcaab89d4ad1ee550d6647b6e08ccb105d2585c6e",
+    "basis": "baseline-git-blob"
+  },
+  {
+    "path": "docs/evidence/paper-provenance-20270101/PaperProjectPersistencePostgresIntegrationTest.java.snapshot",
+    "sha256": "3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+    "basis": "baseline-git-blob"
+  },
+  {
+    "path": "docs/evidence/paper-final-20261218/manifest.json",
+    "sha256": "8ae7e1c5a8030629289f465a83e1534fdc190b97deec17f5647bca7873f8208c",
+    "basis": "baseline-git-blob"
+  },
+  {
+    "path": "ops/readiness/authority-contracts.json",
+    "sha256": "bf34e6215195dac6e742d7af95ab40f386ec0cc685726e7f33d1039693eef34d",
+    "basis": "baseline-git-blob"
+  },
+  {
+    "path": "ops/readiness/supplemental-authorities.json",
+    "sha256": "e6e559546e29bebad48645ed582a3ec4507f0c9506be8624418a4e1de8fff6d6",
+    "basis": "baseline-git-blob"
+  },
+  {
+    "path": "ops/readiness/requirements.json",
+    "sha256": "b6fd4833ed09ba1db910817a5dd0bea71f3739fc2e6ca34615d2b3779a2c3aca",
+    "basis": "baseline-git-blob"
+  },
+  {
+    "path": "docs/closure/OD07_OWNER_APPROVAL_20261229.md",
+    "sha256": "383c2027cc241bf593b51495a5c4b2fdbcd97289e9860c48bc762e4770454902",
+    "basis": "baseline-git-blob"
+  },
+  {
+    "path": "ops/readiness/attestation.schema.json",
+    "sha256": "37d574ea873e3b65210e539b2cb4a341398b5198ea5d825371b715251fde34b6",
+    "basis": "baseline-git-blob"
+  },
+  {
+    "path": "ops/readiness/intake-scope.schema.json",
+    "sha256": "b8acb13a95e3be796d6ba048a78a55b5570dcdb0c647397c8e5553b60d4cae7c",
+    "basis": "baseline-git-blob"
+  },
+  {
+    "path": "ops/readiness/intake-time-proof.schema.json",
+    "sha256": "138d5eee56b88fa3c7bbf6ef007624be955d314ccf83fcdf6ddc921d412f829d",
+    "basis": "baseline-git-blob"
+  },
+  {
+    "path": "ops/readiness/target-submission.schema.json",
+    "sha256": "99bfc2da105cfb6a32820ee3792ab6148969a1560769993bf53d43a7e2c8f2c8",
+    "basis": "baseline-git-blob"
+  },
+  {
+    "path": "ops/readiness/target-observation.schema.json",
+    "sha256": "15f9a706133f39dcc2bb24ec4b37c888d20dbd01370157e8a463566754fca060",
+    "basis": "baseline-git-blob"
+  },
+  {
+    "path": "ops/readiness/trust-policy.schema.json",
+    "sha256": "746328c8aa108b24b40cd0a6a77b9eb2c65e224d19acc1d9e1d508eee73f314f",
+    "basis": "baseline-git-blob"
+  },
+  {
+    "path": "docs/closure/PAPER_AUTHORITY_OPERATIONS_20270102.md",
+    "sha256": "222d4724ad251867529a87ea22efa5730be906543e5dfe68ccb11240486bca94",
+    "basis": "published-runbook-lf"
+  },
+  {
+    "path": "docs/closure/PAPER_TRUST_ADMIN_EXECUTION_CHECKLIST_20270102.md",
+    "sha256": "cbe9e61cfb26dd1f6247215dbfba93c30c14c4b4d8a0ad568fbf4c2d3b6ead64",
+    "basis": "baseline-git-blob"
+  },
+  {
+    "path": "docs/closure/SECURITY_ADMIN_TRUST_BOOTSTRAP_20270102.md",
+    "sha256": "8c36ce21cbcdee7701afc3c718f7c49fc0bc7ab1dd6c7c4ed3ba38012fbfbecf",
+    "basis": "baseline-git-blob"
+  },
+  {
+    "path": "docs/evidence/paper-final-20270102/regression-run.json",
+    "sha256": "e0bd29659bd4049d0524e0db6846a8f490a83d6c66c1f4765bfaeabd18b007f5",
+    "basis": "baseline-git-blob"
+  },
+  {
+    "path": "docs/evidence/paper-final-20270102/regression.log",
+    "sha256": "62eedfc5c7c655d361bd8fa36841d032011cd033432ecbd24d42597e0f94a6a9",
+    "basis": "baseline-git-blob"
+  },
+  {
+    "path": "ops/readiness/evaluate_resource_limits.py",
+    "sha256": "43145b97d66d09986f022697613c1cf9c6e70ff0a47a1d77c077bd4d12aeb894",
+    "basis": "baseline-git-blob"
+  },
+  {
+    "path": "ops/readiness/paper_decisions.py",
+    "sha256": "8cfc02f483b1dfec4acac55fdf9d5b63cc15c4a09dc1f8e74eaa5629980a0fdc",
+    "basis": "baseline-git-blob"
+  },
+  {
+    "path": "docs/closure/PAPER_PROVENANCE_REVIEW_20270101.md",
+    "sha256": "a6b12eeffa29096bc7dc94d91bc3bdd0327d06b0f6015e77f513e29d6d68a3f6",
+    "basis": "baseline-git-blob"
+  },
+  {
+    "path": "docs/closure/PAPER_OWNER_REVIEW.md",
+    "sha256": "b2a188990f0e428e02589a22de956a7b05eaed8ea03a6b2e0aa1a6442254f40c",
+    "basis": "baseline-git-blob"
+  },
+  {
+    "path": "docs/evidence/paper-final-20270102/focused-checks.json",
+    "sha256": "d89a20a47573c46f000b9db83fbecdfdaa1dfefb1b27f8932b2077c4d12e3360",
+    "basis": "baseline-git-blob"
+  },
+  {
+    "path": "docs/evidence/paper-final-20270102/focused-checks.log",
+    "sha256": "696fca5b56be0c25c39d2e5a3c2b49ed8bf7939566b3fd52da78e22f8d017905",
+    "basis": "baseline-git-blob"
+  },
+  {
+    "path": "docs/WP11_VISUAL_EVIDENCE.md",
+    "sha256": "6be8dd734299556fc3b13725bb0e20e9ca0e6f3b133a82fafb2f75be03cf1403",
+    "basis": "baseline-git-blob"
+  },
+  {
+    "path": "docs/closure/visual-review-current.json",
+    "sha256": "300f6554741cd5f7773e5722c04ab9bcbd7cfcab7a52056ae97b1802f872914d",
+    "basis": "baseline-git-blob"
+  }
+]

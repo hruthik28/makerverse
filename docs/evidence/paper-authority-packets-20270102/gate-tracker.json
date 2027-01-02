@@ -1,0 +1,877 @@
+[
+  {
+    "gate": "paper-four-families-dimensions-and-topology",
+    "status": "PASS_LOCAL",
+    "kind": "local",
+    "dependencies": [],
+    "requests": [],
+    "resolveThrough": [],
+    "acceptance": "Run complete regression for Paper four families, dimensions and topology.",
+    "derivedArtifacts": [],
+    "requestedArtifacts": {},
+    "relatedRequests": [],
+    "verification": "No new authority record required"
+  },
+  {
+    "gate": "paper-cuts-folds-labels-and-instructions",
+    "status": "PASS_LOCAL",
+    "kind": "local",
+    "dependencies": [],
+    "requests": [],
+    "resolveThrough": [],
+    "acceptance": "Run complete regression for Paper cuts, folds, labels and instructions.",
+    "derivedArtifacts": [],
+    "requestedArtifacts": {},
+    "relatedRequests": [],
+    "verification": "No new authority record required"
+  },
+  {
+    "gate": "paper-sheet-fit-and-estimates",
+    "status": "PASS_LOCAL",
+    "kind": "local",
+    "dependencies": [],
+    "requests": [],
+    "resolveThrough": [],
+    "acceptance": "Run complete regression for Paper sheet fit and estimates.",
+    "derivedArtifacts": [],
+    "requestedArtifacts": {},
+    "relatedRequests": [],
+    "verification": "No new authority record required"
+  },
+  {
+    "gate": "paper-pdf-and-svg-zip",
+    "status": "PASS_LOCAL",
+    "kind": "local",
+    "dependencies": [],
+    "requests": [],
+    "resolveThrough": [],
+    "acceptance": "Run complete regression for Paper PDF and SVG ZIP.",
+    "derivedArtifacts": [],
+    "requestedArtifacts": {},
+    "relatedRequests": [],
+    "verification": "No new authority record required"
+  },
+  {
+    "gate": "paper-save-and-canonical-identity",
+    "status": "PASS_LOCAL",
+    "kind": "local",
+    "dependencies": [],
+    "requests": [],
+    "resolveThrough": [],
+    "acceptance": "Run complete regression for Paper save and canonical identity.",
+    "derivedArtifacts": [],
+    "requestedArtifacts": {},
+    "relatedRequests": [],
+    "verification": "No new authority record required"
+  },
+  {
+    "gate": "paper-persistence-and-security",
+    "status": "PASS_LOCAL",
+    "kind": "local",
+    "dependencies": [],
+    "requests": [],
+    "resolveThrough": [],
+    "acceptance": "Run complete regression for Paper persistence and security.",
+    "derivedArtifacts": [],
+    "requestedArtifacts": {},
+    "relatedRequests": [],
+    "verification": "No new authority record required"
+  },
+  {
+    "gate": "book-sizes-page-counts-and-signatures",
+    "status": "PASS_LOCAL",
+    "kind": "local",
+    "dependencies": [],
+    "requests": [],
+    "resolveThrough": [],
+    "acceptance": "Run complete regression for Book sizes, page counts and signatures.",
+    "derivedArtifacts": [],
+    "requestedArtifacts": {},
+    "relatedRequests": [],
+    "verification": "No new authority record required"
+  },
+  {
+    "gate": "book-binding-cover-and-fit",
+    "status": "PASS_LOCAL",
+    "kind": "local",
+    "dependencies": [],
+    "requests": [],
+    "resolveThrough": [],
+    "acceptance": "Run complete regression for Book binding, cover and fit.",
+    "derivedArtifacts": [],
+    "requestedArtifacts": {},
+    "relatedRequests": [],
+    "verification": "No new authority record required"
+  },
+  {
+    "gate": "book-saved-revision-and-exports",
+    "status": "PASS_LOCAL",
+    "kind": "local",
+    "dependencies": [],
+    "requests": [],
+    "resolveThrough": [],
+    "acceptance": "Run complete regression for Book saved revision and exports.",
+    "derivedArtifacts": [],
+    "requestedArtifacts": {},
+    "relatedRequests": [
+      "acceptance-owner/acceptance-persistence/authorization",
+      "acceptance-verifier/acceptance-persistence/target"
+    ],
+    "verification": "No new authority record required"
+  },
+  {
+    "gate": "brick-catalogue-placements-and-connection-rules",
+    "status": "PASS_LOCAL",
+    "kind": "local",
+    "dependencies": [],
+    "requests": [],
+    "resolveThrough": [],
+    "acceptance": "Run complete regression for Brick catalogue, placements and connection rules.",
+    "derivedArtifacts": [],
+    "requestedArtifacts": {},
+    "relatedRequests": [],
+    "verification": "No new authority record required"
+  },
+  {
+    "gate": "brick-inventory-instructions-and-preview",
+    "status": "PASS_LOCAL",
+    "kind": "local",
+    "dependencies": [],
+    "requests": [],
+    "resolveThrough": [],
+    "acceptance": "Run complete regression for Brick inventory, instructions and preview.",
+    "derivedArtifacts": [],
+    "requestedArtifacts": {},
+    "relatedRequests": [],
+    "verification": "No new authority record required"
+  },
+  {
+    "gate": "brick-saved-identity-history-and-exports",
+    "status": "PASS_LOCAL",
+    "kind": "local",
+    "dependencies": [],
+    "requests": [],
+    "resolveThrough": [],
+    "acceptance": "Run complete regression for Brick saved identity, history and exports.",
+    "derivedArtifacts": [],
+    "requestedArtifacts": {},
+    "relatedRequests": [
+      "acceptance-owner/acceptance-persistence/authorization",
+      "acceptance-verifier/acceptance-persistence/target"
+    ],
+    "verification": "No new authority record required"
+  },
+  {
+    "gate": "registration-verification-and-reset",
+    "status": "PASS_LOCAL",
+    "kind": "local",
+    "dependencies": [],
+    "requests": [],
+    "resolveThrough": [],
+    "acceptance": "Run complete regression for Registration, verification and reset.",
+    "derivedArtifacts": [],
+    "requestedArtifacts": {},
+    "relatedRequests": [
+      "sender-custodian/mailjet-delivery/authorization",
+      "delivery-verifier/mailjet-delivery/target",
+      "controlled-recipient/mailjet-recipient-authorization/authorization"
+    ],
+    "verification": "No new authority record required"
+  },
+  {
+    "gate": "password-csrf-and-authorization",
+    "status": "PASS_LOCAL",
+    "kind": "local",
+    "dependencies": [],
+    "requests": [],
+    "resolveThrough": [],
+    "acceptance": "Run complete regression for Password, CSRF and authorization.",
+    "derivedArtifacts": [],
+    "requestedArtifacts": {},
+    "relatedRequests": [],
+    "verification": "No new authority record required"
+  },
+  {
+    "gate": "cursor-and-key-lifecycle",
+    "status": "PASS_LOCAL",
+    "kind": "local",
+    "dependencies": [],
+    "requests": [],
+    "resolveThrough": [],
+    "acceptance": "Run complete regression for Cursor and key lifecycle.",
+    "derivedArtifacts": [],
+    "requestedArtifacts": {},
+    "relatedRequests": [],
+    "verification": "No new authority record required"
+  },
+  {
+    "gate": "proxy-trust-and-secret-redaction",
+    "status": "PASS_LOCAL",
+    "kind": "local",
+    "dependencies": [],
+    "requests": [],
+    "resolveThrough": [],
+    "acceptance": "Run complete regression for Proxy trust and secret redaction.",
+    "derivedArtifacts": [],
+    "requestedArtifacts": {},
+    "relatedRequests": [],
+    "verification": "No new authority record required"
+  },
+  {
+    "gate": "project-revisions-and-recovery",
+    "status": "PASS_LOCAL",
+    "kind": "local",
+    "dependencies": [],
+    "requests": [],
+    "resolveThrough": [],
+    "acceptance": "Run complete regression for Project revisions and recovery.",
+    "derivedArtifacts": [],
+    "requestedArtifacts": {},
+    "relatedRequests": [],
+    "verification": "No new authority record required"
+  },
+  {
+    "gate": "schema-and-recovery",
+    "status": "PASS_LOCAL",
+    "kind": "local",
+    "dependencies": [],
+    "requests": [],
+    "resolveThrough": [],
+    "acceptance": "Run complete regression for Schema and recovery.",
+    "derivedArtifacts": [],
+    "requestedArtifacts": {},
+    "relatedRequests": [],
+    "verification": "No new authority record required"
+  },
+  {
+    "gate": "responsive-and-accessible-workflows",
+    "status": "PASS_LOCAL",
+    "kind": "local",
+    "dependencies": [],
+    "requests": [],
+    "resolveThrough": [],
+    "acceptance": "Run complete regression for Responsive and accessible workflows.",
+    "derivedArtifacts": [],
+    "requestedArtifacts": {},
+    "relatedRequests": [],
+    "verification": "No new authority record required"
+  },
+  {
+    "gate": "limits-and-load",
+    "status": "PASS_LOCAL",
+    "kind": "local",
+    "dependencies": [],
+    "requests": [],
+    "resolveThrough": [],
+    "acceptance": "Run complete regression for Limits and load.",
+    "derivedArtifacts": [],
+    "requestedArtifacts": {},
+    "relatedRequests": [],
+    "verification": "No new authority record required"
+  },
+  {
+    "gate": "evidence-and-release",
+    "status": "PASS_LOCAL",
+    "kind": "local",
+    "dependencies": [],
+    "requests": [],
+    "resolveThrough": [],
+    "acceptance": "Run complete regression for Evidence and release.",
+    "derivedArtifacts": [],
+    "requestedArtifacts": {},
+    "relatedRequests": [],
+    "verification": "No new authority record required"
+  },
+  {
+    "gate": "visual-owner",
+    "status": "BLOCKED_OWNER_DECISION",
+    "kind": "owner",
+    "dependencies": [
+      "responsive-and-accessible-workflows"
+    ],
+    "requests": [
+      "product-owner/visual-owner/owner"
+    ],
+    "resolveThrough": [],
+    "acceptance": "Record explicit owner visual disposition against reviewed build.",
+    "derivedArtifacts": [],
+    "requestedArtifacts": {
+      "product-owner/visual-owner/owner": [
+        "signed-disposition"
+      ]
+    },
+    "relatedRequests": [],
+    "verification": "Protected intake, journal-bound export and evaluator; see INTAKE.md"
+  },
+  {
+    "gate": "resource-target",
+    "status": "BLOCKED_EXTERNAL_EVIDENCE",
+    "kind": "target",
+    "dependencies": [
+      "limits-and-load"
+    ],
+    "requests": [
+      "deployment-security-owner/resource-target/authorization",
+      "environment-operator/resource-target/target"
+    ],
+    "resolveThrough": [],
+    "acceptance": "Provide representative target workload, memory and concurrency measurements.",
+    "derivedArtifacts": [],
+    "requestedArtifacts": {
+      "deployment-security-owner/resource-target/authorization": [
+        "execution-scope document"
+      ],
+      "environment-operator/resource-target/target": [
+        "target-identity",
+        "resource-manifest",
+        "per-check observation attachments"
+      ]
+    },
+    "relatedRequests": [],
+    "verification": "Protected intake, journal-bound export and evaluator; see INTAKE.md"
+  },
+  {
+    "gate": "od07-owner",
+    "status": "BLOCKED_OWNER_DECISION",
+    "kind": "owner",
+    "dependencies": [
+      "resource-target"
+    ],
+    "requests": [
+      "product-owner/od07-owner/owner"
+    ],
+    "resolveThrough": [],
+    "acceptance": "Record owner approval of OD-07 numerical limits after target evaluation.",
+    "derivedArtifacts": [],
+    "requestedArtifacts": {
+      "product-owner/od07-owner/owner": [
+        "signed-disposition"
+      ]
+    },
+    "relatedRequests": [],
+    "verification": "Protected intake, journal-bound export and evaluator; see INTAKE.md"
+  },
+  {
+    "gate": "cursor-target",
+    "status": "BLOCKED_EXTERNAL_EVIDENCE",
+    "kind": "target",
+    "dependencies": [],
+    "requests": [
+      "deployment-security-owner/cursor-target/authorization",
+      "key-custodian/cursor-target/target"
+    ],
+    "resolveThrough": [],
+    "acceptance": "Provide target cursor key custody, rotation, revocation and clock evidence.",
+    "derivedArtifacts": [],
+    "requestedArtifacts": {
+      "deployment-security-owner/cursor-target/authorization": [
+        "execution-scope document"
+      ],
+      "key-custodian/cursor-target/target": [
+        "target-identity",
+        "security-manifest",
+        "cursor-observations",
+        "per-check observation attachments"
+      ]
+    },
+    "relatedRequests": [
+      "clock-authority/clock-lineage-authorization/authorization",
+      "database-custodian/clock-provisioning-authorization/authorization"
+    ],
+    "verification": "Protected intake, journal-bound export and evaluator; see INTAKE.md"
+  },
+  {
+    "gate": "proxy-target",
+    "status": "BLOCKED_EXTERNAL_EVIDENCE",
+    "kind": "target",
+    "dependencies": [],
+    "requests": [
+      "deployment-security-owner/proxy-target/authorization",
+      "deployment-security-owner/proxy-target/target"
+    ],
+    "resolveThrough": [],
+    "acceptance": "Provide deployed proxy peers, header overwrite, direct access and request-path evidence.",
+    "derivedArtifacts": [],
+    "requestedArtifacts": {
+      "deployment-security-owner/proxy-target/authorization": [
+        "execution-scope document"
+      ],
+      "deployment-security-owner/proxy-target/target": [
+        "target-identity",
+        "security-manifest",
+        "ingress-policy",
+        "ingress-observations",
+        "per-check observation attachments"
+      ]
+    },
+    "relatedRequests": [],
+    "verification": "Protected intake, journal-bound export and evaluator; see INTAKE.md"
+  },
+  {
+    "gate": "security-target",
+    "status": "BLOCKED_EXTERNAL_EVIDENCE",
+    "kind": "target",
+    "dependencies": [],
+    "requests": [
+      "deployment-security-owner/security-target/authorization",
+      "deployment-security-owner/security-target/target"
+    ],
+    "resolveThrough": [],
+    "acceptance": "Provide target key custody, security behavior and internal findings disposition.",
+    "derivedArtifacts": [],
+    "requestedArtifacts": {
+      "deployment-security-owner/security-target/authorization": [
+        "execution-scope document"
+      ],
+      "deployment-security-owner/security-target/target": [
+        "target-identity",
+        "security-manifest",
+        "security-review",
+        "per-check observation attachments"
+      ]
+    },
+    "relatedRequests": [
+      "acceptance-owner/acceptance-persistence/authorization",
+      "acceptance-verifier/acceptance-persistence/target",
+      "database-custodian/acceptance-ssl/authorization",
+      "independent-database-verifier/acceptance-ssl/target",
+      "sender-custodian/mailjet-delivery/authorization",
+      "delivery-verifier/mailjet-delivery/target"
+    ],
+    "verification": "Protected intake, journal-bound export and evaluator; see INTAKE.md"
+  },
+  {
+    "gate": "clock-target",
+    "status": "BLOCKED_EXTERNAL_EVIDENCE",
+    "kind": "target",
+    "dependencies": [],
+    "requests": [
+      "database-custodian/clock-target/authorization",
+      "clock-authority/clock-target/target"
+    ],
+    "resolveThrough": [],
+    "acceptance": "Provide approved clock lineage, fencing and restart evidence.",
+    "derivedArtifacts": [],
+    "requestedArtifacts": {
+      "database-custodian/clock-target/authorization": [
+        "execution-scope document"
+      ],
+      "clock-authority/clock-target/target": [
+        "target-identity",
+        "security-manifest",
+        "per-check observation attachments"
+      ]
+    },
+    "relatedRequests": [
+      "database-custodian/acceptance-session-affinity/authorization",
+      "independent-database-verifier/acceptance-session-affinity/target",
+      "database-custodian/acceptance-ssl/authorization",
+      "independent-database-verifier/acceptance-ssl/target",
+      "clock-authority/clock-lineage-authorization/authorization",
+      "database-custodian/clock-provisioning-authorization/authorization"
+    ],
+    "verification": "Protected intake, journal-bound export and evaluator; see INTAKE.md"
+  },
+  {
+    "gate": "recovery-target",
+    "status": "BLOCKED_EXTERNAL_EVIDENCE",
+    "kind": "target",
+    "dependencies": [],
+    "requests": [
+      "database-custodian/recovery-target/authorization",
+      "database-custodian/recovery-target/target"
+    ],
+    "resolveThrough": [],
+    "acceptance": "Provide authorized isolated restore, RPO/RTO, monitoring and cleanup evidence.",
+    "derivedArtifacts": [],
+    "requestedArtifacts": {
+      "database-custodian/recovery-target/authorization": [
+        "execution-scope document"
+      ],
+      "database-custodian/recovery-target/target": [
+        "target-identity",
+        "recovery-manifest",
+        "per-check observation attachments"
+      ]
+    },
+    "relatedRequests": [
+      "database-custodian/acceptance-ssl/authorization",
+      "independent-database-verifier/acceptance-ssl/target"
+    ],
+    "verification": "Protected intake, journal-bound export and evaluator; see INTAKE.md"
+  },
+  {
+    "gate": "paper-owner",
+    "status": "BLOCKED_OWNER_DECISION",
+    "kind": "owner",
+    "dependencies": [
+      "paper-four-families-dimensions-and-topology",
+      "paper-cuts-folds-labels-and-instructions",
+      "paper-sheet-fit-and-estimates",
+      "paper-pdf-and-svg-zip",
+      "paper-save-and-canonical-identity",
+      "paper-persistence-and-security",
+      "paper-history",
+      "cursor-target",
+      "security-target",
+      "proxy-target",
+      "clock-target",
+      "recovery-target",
+      "resource-policy-comparison"
+    ],
+    "requests": [
+      "product-owner/paper-owner/owner"
+    ],
+    "resolveThrough": [],
+    "acceptance": "Record explicit OD-PAPER-05 readiness disposition.",
+    "derivedArtifacts": [],
+    "requestedArtifacts": {
+      "product-owner/paper-owner/owner": [
+        "paper-readiness-disposition"
+      ]
+    },
+    "relatedRequests": [],
+    "verification": "Protected intake, journal-bound export and evaluator; see INTAKE.md"
+  },
+  {
+    "gate": "paper-activation",
+    "status": "NOT_AUTHORIZED",
+    "kind": "authorization",
+    "dependencies": [
+      "paper-owner",
+      "cursor-target",
+      "security-target",
+      "proxy-target",
+      "clock-target",
+      "recovery-target",
+      "deployment-configuration",
+      "migration-target",
+      "rollback-target",
+      "resource-policy-comparison"
+    ],
+    "requests": [
+      "deployment-owner/paper-activation/authorization"
+    ],
+    "resolveThrough": [],
+    "acceptance": "Obtain separate explicit Paper runtime activation authorization.",
+    "derivedArtifacts": [],
+    "requestedArtifacts": {
+      "deployment-owner/paper-activation/authorization": [
+        "paper-activation-scope"
+      ]
+    },
+    "relatedRequests": [
+      "database-custodian/clock-provisioning-authorization/authorization"
+    ],
+    "verification": "Protected intake, journal-bound export and evaluator; see INTAKE.md"
+  },
+  {
+    "gate": "shared-assistance",
+    "status": "NOT_AUTHORIZED",
+    "kind": "authorization",
+    "dependencies": [],
+    "requests": [
+      "product-owner/shared-assistance/authorization"
+    ],
+    "resolveThrough": [],
+    "acceptance": "Obtain scoped owner authorization for shared assistance and verify implementation.",
+    "derivedArtifacts": [],
+    "requestedArtifacts": {
+      "product-owner/shared-assistance/authorization": [
+        "signed-disposition"
+      ]
+    },
+    "relatedRequests": [],
+    "verification": "Protected intake, journal-bound export and evaluator; see INTAKE.md"
+  },
+  {
+    "gate": "shared-workflow",
+    "status": "NOT_AUTHORIZED",
+    "kind": "authorization",
+    "dependencies": [],
+    "requests": [
+      "product-owner/shared-workflow/authorization"
+    ],
+    "resolveThrough": [],
+    "acceptance": "Obtain scoped owner authorization for shared recovery and deletion and verify implementation.",
+    "derivedArtifacts": [],
+    "requestedArtifacts": {
+      "product-owner/shared-workflow/authorization": [
+        "signed-disposition"
+      ]
+    },
+    "relatedRequests": [],
+    "verification": "Protected intake, journal-bound export and evaluator; see INTAKE.md"
+  },
+  {
+    "gate": "paper-history",
+    "status": "NOT_SATISFIED",
+    "kind": "provenance",
+    "dependencies": [],
+    "requests": [
+      "evidence-custodian/paper-history/owner",
+      "product-owner/paper-history/owner"
+    ],
+    "resolveThrough": [],
+    "acceptance": "Verify original Paper execution custody or a formally approved provenance exception.",
+    "derivedArtifacts": [],
+    "requestedArtifacts": {
+      "evidence-custodian/paper-history/owner": [
+        "pinned snapshot",
+        "custody disposition",
+        "original execution statement",
+        "original execution evidence"
+      ],
+      "product-owner/paper-history/owner": [
+        "pinned snapshot",
+        "custody disposition",
+        "formal exception"
+      ]
+    },
+    "relatedRequests": [],
+    "verification": "Protected intake, journal-bound export and evaluator; see INTAKE.md"
+  },
+  {
+    "gate": "legacy-data",
+    "status": "NOT_APPLICABLE",
+    "kind": "applicability",
+    "dependencies": [],
+    "requests": [],
+    "resolveThrough": [],
+    "acceptance": "External legacy dataset is outside current V1 scope under the recorded owner decision.",
+    "derivedArtifacts": [],
+    "requestedArtifacts": {},
+    "relatedRequests": [],
+    "verification": "No new authority record required"
+  },
+  {
+    "gate": "release",
+    "status": "NOT_AUTHORIZED",
+    "kind": "authorization",
+    "dependencies": [
+      "paper-four-families-dimensions-and-topology",
+      "paper-cuts-folds-labels-and-instructions",
+      "paper-sheet-fit-and-estimates",
+      "paper-pdf-and-svg-zip",
+      "paper-save-and-canonical-identity",
+      "paper-persistence-and-security",
+      "book-sizes-page-counts-and-signatures",
+      "book-binding-cover-and-fit",
+      "book-saved-revision-and-exports",
+      "brick-catalogue-placements-and-connection-rules",
+      "brick-inventory-instructions-and-preview",
+      "brick-saved-identity-history-and-exports",
+      "registration-verification-and-reset",
+      "password-csrf-and-authorization",
+      "cursor-and-key-lifecycle",
+      "proxy-trust-and-secret-redaction",
+      "project-revisions-and-recovery",
+      "schema-and-recovery",
+      "responsive-and-accessible-workflows",
+      "limits-and-load",
+      "evidence-and-release",
+      "visual-owner",
+      "od07-owner",
+      "cursor-target",
+      "proxy-target",
+      "security-target",
+      "clock-target",
+      "recovery-target",
+      "paper-activation",
+      "shared-assistance",
+      "shared-workflow",
+      "paper-history",
+      "legacy-data",
+      "paper-runtime",
+      "shared-assistance-implementation",
+      "shared-workflow-implementation",
+      "deployment-configuration",
+      "migration-target",
+      "rollback-target",
+      "resource-policy-comparison"
+    ],
+    "requests": [
+      "release-authority/release/authorization"
+    ],
+    "resolveThrough": [],
+    "acceptance": "Obtain separate explicit release authorization after all applicable gates pass.",
+    "derivedArtifacts": [],
+    "requestedArtifacts": {
+      "release-authority/release/authorization": [
+        "signed-disposition"
+      ]
+    },
+    "relatedRequests": [],
+    "verification": "Protected intake, journal-bound export and evaluator; see INTAKE.md"
+  },
+  {
+    "gate": "paper-runtime",
+    "status": "NOT_SATISFIED",
+    "kind": "local",
+    "dependencies": [
+      "paper-activation"
+    ],
+    "requests": [],
+    "resolveThrough": [
+      "paper-activation"
+    ],
+    "acceptance": "Implement and verify separately authorized Paper runtime.",
+    "derivedArtifacts": [
+      "separately authorized implementation and verification"
+    ],
+    "requestedArtifacts": {},
+    "relatedRequests": [],
+    "verification": "Protected intake, journal-bound export and evaluator; see INTAKE.md"
+  },
+  {
+    "gate": "shared-assistance-implementation",
+    "status": "NOT_SATISFIED",
+    "kind": "local",
+    "dependencies": [
+      "shared-assistance"
+    ],
+    "requests": [],
+    "resolveThrough": [
+      "shared-assistance"
+    ],
+    "acceptance": "Implement and verify authorized shared assistance.",
+    "derivedArtifacts": [
+      "separately authorized implementation and verification"
+    ],
+    "requestedArtifacts": {},
+    "relatedRequests": [],
+    "verification": "Protected intake, journal-bound export and evaluator; see INTAKE.md"
+  },
+  {
+    "gate": "shared-workflow-implementation",
+    "status": "NOT_SATISFIED",
+    "kind": "local",
+    "dependencies": [
+      "shared-workflow"
+    ],
+    "requests": [],
+    "resolveThrough": [
+      "shared-workflow"
+    ],
+    "acceptance": "Implement and verify authorized shared recovery and deletion.",
+    "derivedArtifacts": [
+      "separately authorized implementation and verification"
+    ],
+    "requestedArtifacts": {},
+    "relatedRequests": [],
+    "verification": "Protected intake, journal-bound export and evaluator; see INTAKE.md"
+  },
+  {
+    "gate": "deployment-configuration",
+    "status": "BLOCKED_EXTERNAL_EVIDENCE",
+    "kind": "target",
+    "dependencies": [
+      "schema-and-recovery"
+    ],
+    "requests": [
+      "deployment-owner/deployment-configuration/authorization",
+      "deployment-owner/deployment-configuration/target"
+    ],
+    "resolveThrough": [],
+    "acceptance": "Provide authorized target configuration, secret-reference, dependency health and proxy evidence.",
+    "derivedArtifacts": [],
+    "requestedArtifacts": {
+      "deployment-owner/deployment-configuration/authorization": [
+        "execution-scope document"
+      ],
+      "deployment-owner/deployment-configuration/target": [
+        "target-identity",
+        "redacted-config",
+        "per-check observation attachments"
+      ]
+    },
+    "relatedRequests": [
+      "database-custodian/acceptance-session-affinity/authorization",
+      "independent-database-verifier/acceptance-session-affinity/target",
+      "database-custodian/acceptance-ssl/authorization",
+      "independent-database-verifier/acceptance-ssl/target"
+    ],
+    "verification": "Protected intake, journal-bound export and evaluator; see INTAKE.md"
+  },
+  {
+    "gate": "migration-target",
+    "status": "BLOCKED_EXTERNAL_EVIDENCE",
+    "kind": "target",
+    "dependencies": [
+      "schema-and-recovery"
+    ],
+    "requests": [
+      "database-custodian/migration-target/authorization",
+      "database-custodian/migration-target/target"
+    ],
+    "resolveThrough": [],
+    "acceptance": "Provide isolated target migration ordering, compatibility, backup and application verification.",
+    "derivedArtifacts": [],
+    "requestedArtifacts": {
+      "database-custodian/migration-target/authorization": [
+        "execution-scope document"
+      ],
+      "database-custodian/migration-target/target": [
+        "target-identity",
+        "backup-report",
+        "migration-report",
+        "per-check observation attachments"
+      ]
+    },
+    "relatedRequests": [],
+    "verification": "Protected intake, journal-bound export and evaluator; see INTAKE.md"
+  },
+  {
+    "gate": "rollback-target",
+    "status": "BLOCKED_EXTERNAL_EVIDENCE",
+    "kind": "target",
+    "dependencies": [
+      "schema-and-recovery"
+    ],
+    "requests": [
+      "deployment-owner/rollback-target/authorization",
+      "environment-operator/rollback-target/target"
+    ],
+    "resolveThrough": [],
+    "acceptance": "Provide authorized isolated restore or rollback exercise, irreversible-operation review and recovery objectives.",
+    "derivedArtifacts": [],
+    "requestedArtifacts": {
+      "deployment-owner/rollback-target/authorization": [
+        "execution-scope document"
+      ],
+      "environment-operator/rollback-target/target": [
+        "target-identity",
+        "recovery-manifest",
+        "rollback-report",
+        "per-check observation attachments"
+      ]
+    },
+    "relatedRequests": [],
+    "verification": "Protected intake, journal-bound export and evaluator; see INTAKE.md"
+  },
+  {
+    "gate": "resource-policy-comparison",
+    "status": "BLOCKED_EXTERNAL_EVIDENCE",
+    "kind": "resource-policy",
+    "dependencies": [
+      "resource-target",
+      "od07-owner"
+    ],
+    "requests": [],
+    "resolveThrough": [
+      "resource-target",
+      "od07-owner"
+    ],
+    "acceptance": "Provide authenticated target measurements and approved limits, then verify all measurements against those limits.",
+    "derivedArtifacts": [
+      "comparison record",
+      "resource manifest",
+      "approved limits document",
+      "targetAttestation",
+      "limitAttestation"
+    ],
+    "requestedArtifacts": {},
+    "relatedRequests": [],
+    "verification": "Resource comparison record referencing target and limit attestations; run evaluate_resource_limits.py and protected intake"
+  }
+]

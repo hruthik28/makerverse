@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "scope": "local-packet-validation",
+  "implementationCommit": "f54777a5024b72ad6b0e6fe95a02683b9ccb8b77",
+  "command": "python -B ops/readiness/verify_authority_packets.py --directory docs/evidence/paper-authority-packets-20270102",
+  "result": {
+    "authorityContracts": 25,
+    "files": 22,
+    "gates": 43,
+    "releaseAuthorized": false,
+    "requests": 40,
+    "status": "PASS_LOCAL"
+  },
+  "manifestSha256": "9163edc6330d7dad92de1a0190c35d8d97781f2179d39b8b8b30c303dcb0ef9e",
+  "focusedTest": "python -B -m unittest discover -s ops/readiness -p 'test_authority_packets.py'",
+  "focusedTestResult": "1 passed",
+  "contractAudit": "25 contracts; 43 reachable gates; 7 supplemental operations",
+  "limitations": [
+    "Unsigned requests only. No authority response or target evidence received.",
+    "No application regression, hosted operation, deployment, trust provisioning or activation performed."
+  ]
+}
