@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "request": "key-custodian",
+  "authorityRole": "Key custodian",
+  "decision": null,
+  "candidateCommit": null,
+  "sourceIdentity": null,
+  "registrySha256": null,
+  "fields": {
+    "authorityReference": null,
+    "trustPolicySha256": null,
+    "sourceCommit": null,
+    "imageDigest": null,
+    "environmentId": null,
+    "observedAt": null,
+    "expiresAt": null,
+    "keyReference": null,
+    "custodyEvidenceSha256": null,
+    "caseEvidenceHashes": null,
+    "revocationTiming": null,
+    "cleanupEvidenceSha256": null
+  },
+  "evidenceReferences": [],
+  "controlledAttestationReference": null,
+  "verifiedAt": null,
+  "expiresAt": null,
+  "note": "Unsigned template. Independently verify actual authority and signature before accepting."
+}

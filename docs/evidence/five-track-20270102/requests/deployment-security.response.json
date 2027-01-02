@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "request": "deployment-security",
+  "authorityRole": "Deployment/security owner",
+  "decision": null,
+  "candidateCommit": null,
+  "sourceIdentity": null,
+  "registrySha256": null,
+  "fields": {
+    "environmentId": null,
+    "sourceCommit": null,
+    "imageDigest": null,
+    "authorizationReference": null,
+    "observedAt": null,
+    "expiresAt": null,
+    "sourcePolicySha256": null,
+    "sourceObservationsSha256": null,
+    "addressMappingVerified": null,
+    "ingressEvidenceHashes": null,
+    "resourceRunHashes": null,
+    "limitComparisonHash": null,
+    "cleanupEvidenceSha256": null
+  },
+  "evidenceReferences": [],
+  "controlledAttestationReference": null,
+  "verifiedAt": null,
+  "expiresAt": null,
+  "note": "Unsigned template. Independently verify actual authority and signature before accepting."
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "request": "database-custodian",
+  "authorityRole": "Database custodian",
+  "decision": null,
+  "candidateCommit": null,
+  "sourceIdentity": null,
+  "registrySha256": null,
+  "fields": {
+    "databaseIdentityReference": null,
+    "operation": null,
+    "scopeReference": null,
+    "clockAuthorityDecisionReference": null,
+    "recoveryReference": null,
+    "tlsEvidenceSha256": null,
+    "affinityEvidenceSha256": null,
+    "preflightSha256": null,
+    "lineage": null,
+    "epoch": null,
+    "transition": null,
+    "decision": null,
+    "windowStart": null,
+    "windowEnd": null,
+    "authorityReference": null
+  },
+  "evidenceReferences": [],
+  "controlledAttestationReference": null,
+  "verifiedAt": null,
+  "expiresAt": null,
+  "note": "Unsigned template. Independently verify actual authority and signature before accepting."
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "request": "paper-provenance",
+  "authorityRole": "Evidence custodian and product owner",
+  "decision": null,
+  "candidateCommit": null,
+  "sourceIdentity": null,
+  "registrySha256": null,
+  "fields": {
+    "historicalManifestSha256": null,
+    "retainedSnapshotSha256": null,
+    "retainedGitBlob": null,
+    "originalExecutionReference": null,
+    "custodyEvidenceSha256": null,
+    "registryReconciliation": null,
+    "decision": null,
+    "rationale": null,
+    "reviewedAt": null,
+    "authorityReference": null
+  },
+  "evidenceReferences": [],
+  "controlledAttestationReference": null,
+  "verifiedAt": null,
+  "expiresAt": null,
+  "note": "Unsigned template. Independently verify actual authority and signature before accepting."
+}

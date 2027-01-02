@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "request": "clock-authority",
+  "authorityRole": "Clock authority",
+  "decision": null,
+  "candidateCommit": null,
+  "sourceIdentity": null,
+  "registrySha256": null,
+  "fields": {
+    "databaseIdentityReference": null,
+    "lineage": null,
+    "epoch": null,
+    "transition": null,
+    "authorityReference": null,
+    "transitionEvidenceSha256": null,
+    "recoveryReference": null,
+    "skewPolicyReference": null,
+    "decision": null,
+    "approvedAt": null,
+    "expiresAt": null
+  },
+  "evidenceReferences": [],
+  "controlledAttestationReference": null,
+  "verifiedAt": null,
+  "expiresAt": null,
+  "note": "Unsigned template. Independently verify actual authority and signature before accepting."
+}

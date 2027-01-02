@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "request": "paper-activation",
+  "authorityRole": "Product owner and deployment authority",
+  "decision": null,
+  "candidateCommit": null,
+  "sourceIdentity": null,
+  "registrySha256": null,
+  "fields": {
+    "environmentId": null,
+    "candidateCommit": null,
+    "imageDigest": null,
+    "odPaper05DecisionReference": null,
+    "targetEvidenceHashes": null,
+    "approvedRoutes": null,
+    "resourceLimits": null,
+    "activationWindow": null,
+    "rollbackReference": null,
+    "decision": null,
+    "authorityReference": null,
+    "expiresAt": null
+  },
+  "evidenceReferences": [],
+  "controlledAttestationReference": null,
+  "verifiedAt": null,
+  "expiresAt": null,
+  "note": "Unsigned template. Independently verify actual authority and signature before accepting."
+}

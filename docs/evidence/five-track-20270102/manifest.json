@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "scope": "five-track-scoped-local-and-readonly",
+  "implementationCommit": "bb5fff3de0fda923b7552bbd327e8b49cd3e23d1",
+  "artifacts": [
+    {
+      "path": "docs/evidence/five-track-20270102/browser-observation.json",
+      "sha256": "a1a3e8520ac19c52cfca45f8fa56b7ff675a5df8e650a0998d65a6048fe16525"
+    },
+    {
+      "path": "docs/evidence/five-track-20270102/candidate-binding.json",
+      "sha256": "e1a1bef84c3718a132411380ff0eee04b0f46d50c2dd1750afd6e22cca471d8b"
+    },
+    {
+      "path": "docs/evidence/five-track-20270102/evaluation.json",
+      "sha256": "5700a404fd1278618dda5104bb837d41660bf3a11549b7e3359891912402bf7b"
+    },
+    {
+      "path": "docs/evidence/five-track-20270102/gate-ledger.json",
+      "sha256": "7aaf38e84347c429fabba8556c06603ca1b423f75207f7850ce11286773d39b3"
+    },
+    {
+      "path": "docs/evidence/five-track-20270102/requests/clock-authority.md",
+      "sha256": "11d6ca8677033eb2656df69348c25d6c4a39f08e2d47b7f7c5c9b773dfc7bcdd"
+    },
+    {
+      "path": "docs/evidence/five-track-20270102/requests/clock-authority.response.json",
+      "sha256": "b32ac460db4773165f62a212f3b380264321c7a559d663471f7fca19ad766892"
+    },
+    {
+      "path": "docs/evidence/five-track-20270102/requests/database-custodian.md",
+      "sha256": "07ca06d44b136422a42c14402ccfc952c2b2ef660b617d5c88657eda7531dd06"
+    },
+    {
+      "path": "docs/evidence/five-track-20270102/requests/database-custodian.response.json",
+      "sha256": "f6e1f1e0ccae0da37c3238a29ecd5d507e73167dcdb1a4dbec0074ad60bf5687"
+    },
+    {
+      "path": "docs/evidence/five-track-20270102/requests/deployment-security.md",
+      "sha256": "6b028c7d6b576bbdea77ccb7572851ec2c87a564ae80f8b7684943689c338518"
+    },
+    {
+      "path": "docs/evidence/five-track-20270102/requests/deployment-security.response.json",
+      "sha256": "27df532be7e934387a5017c8f048dc523eae29f43e409446225dfdf801926ffa"
+    },
+    {
+      "path": "docs/evidence/five-track-20270102/requests/key-custodian.md",
+      "sha256": "fc3071fcfcd82c81eaa3ea7666adc06f1c8ef350a7f850fa049dac8c85ab8d94"
+    },
+    {
+      "path": "docs/evidence/five-track-20270102/requests/key-custodian.response.json",
+      "sha256": "594d506537b3131b0e3818b2a8662d82f320bfcae4053e8af49a2eb93dab89eb"
+    },
+    {
+      "path": "docs/evidence/five-track-20270102/requests/paper-activation.md",
+      "sha256": "976b43d7f02fa75c5512729d2d04f03aebed730add44a6586ed6b030e688d86f"
+    },
+    {
+      "path": "docs/evidence/five-track-20270102/requests/paper-activation.response.json",
+      "sha256": "7f11b9b4d1b40b69399b73d89a106e9bba87951ef675a25ddfe7b47ec059a5be"
+    },
+    {
+      "path": "docs/evidence/five-track-20270102/requests/paper-provenance.md",
+      "sha256": "ee9a107a4285ef62f7f98110bc1cd4156359cb6a635324dc92dc3cd79aee3a7f"
+    },
+    {
+      "path": "docs/evidence/five-track-20270102/requests/paper-provenance.response.json",
+      "sha256": "55c824740edb93d225d8c890fbcb8d61bcd31e27eb111e81354b2a5fdd582bdf"
+    },
+    {
+      "path": "docs/evidence/five-track-20270102/test-results.json",
+      "sha256": "d3ab29a0232a5778bb35b4820a5582083eee35ce95ffd2dc46961a63146dd511"
+    }
+  ],
+  "note": "Historical regression is referenced, not rerun. No hosted writes or activation."
+}

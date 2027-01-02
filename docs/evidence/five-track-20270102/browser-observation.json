@@ -1,0 +1,12 @@
+{
+  "scope": "hosted-read-only",
+  "url": "https://makerverse-acceptance-tls.onrender.com/",
+  "firstNavigation": "HTTP 503 Render Application loading",
+  "retry": "Your projects | MAKERVERSE",
+  "snapshot": "Prototype preview; application service connected; project features remain prototype-only",
+  "renderService": "srv-dcnrkh0ae00c73fk19hg",
+  "renderDeployment": "dep-dcrra92vcj2c7388vck0",
+  "renderReportedCommit": "1c36ee312cca2b634372800cfba7688305a06235",
+  "renderReportedStatus": "live",
+  "limitation": "Read-only browser observation and provider metadata. Candidate was not deployed; no hosted writes or authentication tests."
+}
