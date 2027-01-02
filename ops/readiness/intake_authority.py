@@ -336,12 +336,58 @@ def validate_intake(root, policy, pin, evidence, registry, expected, now, databa
             "notice": "Receipt does not authorize execution or close dependencies."}
 
 
+def write_rejection_report(path, evidence_path, error, journal_committed=False, root=ROOT):
+    """Write an operator-requested, non-overwriting audit of a failed intake.
+
+    Hashes identify untrusted submitted summaries only. They confer no authority.
+    Error text can contain paths or untrusted values, so retain its hash and
+    expose only a fixed reason category.
+    """
+    from receipt_journal import canonical
+    message = str(error)
+    reasons = {
+        "Independent managed pin mismatch": "TRUST_PIN_MISMATCH",
+        "Managed trust pin unavailable": "TRUST_PIN_UNAVAILABLE",
+        "Invalid authority signature": "INVALID_SIGNATURE",
+        "Public key scope mismatch": "SIGNER_SCOPE_MISMATCH",
+        "Intake scope mismatch": "SCOPE_MISMATCH",
+        "Expired or invalid authority window": "AUTHORITY_WINDOW_INVALID",
+        "Receipt journal differs from independently retained checkpoint": "JOURNAL_HEAD_MISMATCH",
+        "Replayed authority record or signer nonce": "REPLAY_REJECTED",
+        "Time uncertainty or challenge age exceeded": "TIME_PROOF_EXPIRED",
+        "Time proof scope or challenge mismatch": "TIME_PROOF_MISMATCH",
+    }
+    report = {"schemaVersion": 1, "status": "OUTPUT_FAILED_AFTER_JOURNAL_COMMIT" if journal_committed else "REJECTED",
+              "reason": reasons.get(message, "VALIDATION_OR_IO_FAILURE"),
+              "errorSha256": digest(message), "submittedBundleSha256": None,
+              "submittedSummarySha256": []}
+    try:
+        bundle = safe(root, evidence_path)
+        if bundle.is_file() and bundle.stat().st_size <= 16 * 1024 * 1024:
+            data = bundle.read_bytes()
+            report["submittedBundleSha256"] = hashlib.sha256(data).hexdigest()
+            try:
+                document = load(bundle)
+                if isinstance(document, dict) and isinstance(document.get("records"), list):
+                    report["submittedSummarySha256"] = [
+                        hashlib.sha256(canonical(record)).hexdigest() for record in document["records"]]
+            except (ValueError, TypeError, OSError):
+                pass
+    except (ValueError, TypeError, OSError):
+        pass
+    with Path(path).open("x", encoding="utf-8", newline="\n") as stream:
+        json.dump(report, stream, indent=2, sort_keys=True)
+        stream.write("\n")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("trust-policy", "trust-sha256", "evidence", "baseline-evidence", "time-proof",
                  "environment-id", "source-commit", "image-digest", "receipt-db", "journal-head", "output"):
         parser.add_argument("--" + name, required=True)
+    parser.add_argument("--rejection-report", help="New operator-controlled audit file for failures")
     args = parser.parse_args()
+    journal_committed = False
     try:
         if (not re.fullmatch(r"sha256:[0-9a-f]{64}", args.image_digest)
                 or not args.environment_id.strip() or not candidate_source_matches(args.source_commit)):
@@ -370,13 +416,19 @@ def main():
                                  deadline_ns=bounds["deadlineNs"],
                                  time_authority={k: bounds[k] for k in ("authoritySha256", "keyIdSha256")},
                                  journal_head=args.journal_head)
+        journal_committed = True
         with output.open("x", encoding="utf-8", newline="\n") as stream:
             json.dump(report, stream, indent=2, sort_keys=True)
             stream.write("\n")
         print("VERIFIED_FOR_INTAKE")
         return 0
     except (ValueError, KeyError, TypeError, OSError, sqlite3.Error, subprocess.SubprocessError) as error:
-        print("REJECTED:", error)
+        if args.rejection_report:
+            try:
+                write_rejection_report(args.rejection_report, args.evidence, error, journal_committed)
+            except (ValueError, TypeError, OSError):
+                print("Could not write rejection audit; preserve operator diagnostics.")
+        print("OUTPUT_FAILED_AFTER_JOURNAL_COMMIT" if journal_committed else "REJECTED:", error)
         return 1
 
 

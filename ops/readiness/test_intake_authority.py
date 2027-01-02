@@ -7,7 +7,7 @@ import unittest
 from unittest.mock import patch
 
 from intake_authority import (validate_intake, validate_scope,
-                              validate_supplement, validate_target_binding)
+                              validate_supplement, validate_target_binding, write_rejection_report)
 from evaluate import ROOT
 from receipt_journal import append_receipt, known_receipts
 import sqlite3
@@ -38,6 +38,52 @@ class IntakeTests(unittest.TestCase):
         data = json.dumps(self.scope).encode()
         (self.root / "scope.json").write_bytes(data)
         self.record["intakeScope"] = dict(path="scope.json", sha256=hashlib.sha256(data).hexdigest())
+
+    def test_rejection_audit_is_private_hash_bound_and_never_overwrites(self):
+        bundle = self.root / "submitted.json"
+        bundle.write_text(json.dumps({"records": [{"id": "untrusted-personal-value"}]}), encoding="utf8")
+        report = self.root / "rejection.json"
+        write_rejection_report(report, bundle.name, ValueError("Invalid authority signature"), root=self.root)
+        content = report.read_text(encoding="utf8")
+        value = json.loads(content)
+        self.assertEqual(value["status"], "REJECTED")
+        self.assertEqual(value["reason"], "INVALID_SIGNATURE")
+        self.assertEqual(value["submittedBundleSha256"], hashlib.sha256(bundle.read_bytes()).hexdigest())
+        self.assertEqual(len(value["submittedSummarySha256"]), 1)
+        self.assertNotIn("untrusted-personal-value", content)
+        with self.assertRaises(FileExistsError):
+            write_rejection_report(report, bundle.name, ValueError("other"), root=self.root)
+        self.assertEqual(content, report.read_text(encoding="utf8"))
+
+    def test_rejection_audit_handles_missing_bundle_and_committed_journal(self):
+        report = self.root / "output-failure.json"
+        write_rejection_report(report, "../outside.json", OSError("private path"),
+                               journal_committed=True, root=self.root)
+        value = json.loads(report.read_text(encoding="utf8"))
+        self.assertEqual(value["status"], "OUTPUT_FAILED_AFTER_JOURNAL_COMMIT")
+        self.assertIsNone(value["submittedBundleSha256"])
+        self.assertEqual(value["submittedSummarySha256"], [])
+        self.assertNotIn("private path", report.read_text(encoding="utf8"))
+
+    def test_cli_rejection_does_not_create_journal_or_success_report(self):
+        import subprocess
+        import sys
+        journal = self.root / "journal.sqlite"
+        output = self.root / "accepted.json"
+        rejection = self.root / "rejected.json"
+        command = [sys.executable, "-B", str(ROOT / "ops/readiness/intake_authority.py"),
+                   "--trust-policy", "unused", "--trust-sha256", "0" * 64,
+                   "--evidence", "ops/readiness/nonexistent-fixture.json",
+                   "--baseline-evidence", "unused", "--time-proof", "unused",
+                   "--environment-id", "synthetic", "--source-commit", "invalid",
+                   "--image-digest", "invalid", "--receipt-db", str(journal),
+                   "--journal-head", "0" * 64, "--output", str(output),
+                   "--rejection-report", str(rejection)]
+        result = subprocess.run(command, capture_output=True, text=True, timeout=15)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(json.loads(rejection.read_text())["status"], "REJECTED")
+        self.assertFalse(journal.exists())
+        self.assertFalse(output.exists())
 
     def test_rejects_changed_scope_wrong_candidate_and_expiry(self):
         validate_scope(self.root, self.record, self.expected, self.now)

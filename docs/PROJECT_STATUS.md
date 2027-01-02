@@ -1,3 +1,7 @@
+## Paper external authority intake - 2027-01-02
+
+The [operator handoff](closure/PAPER_EXTERNAL_AUTHORITY_OPERATOR_HANDOFF_20270102.md) reconciles the authority workstreams. The [43-gate ledger](evidence/paper-authority-intake-20270102/gate-ledger.json) remains blocked. Rejected intake attempts can now retain a protected hash-only audit. The 85 local authority tests passed. No hosted operation or Paper activation was performed.
+
 ## Paper V1 final readiness — 2027-01-02
 
 Disposable PostgreSQL and browser verification restored. The Paper SVG ZIP
