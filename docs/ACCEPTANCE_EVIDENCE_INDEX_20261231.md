@@ -95,3 +95,9 @@ The disposable PostgreSQL backend suite passed 312/312, frontend unit tests 24/2
 [gate comparison](evidence/shared-recovery-gates-20270102/gate-comparison.json)
 bind the local regression to the updated implementation. All 43 statuses match
 the previous published evaluation. Owner and target evidence remain pending.
+
+## Remaining gate work - 2027-01-02
+
+[Source-bound local evidence](evidence/remaining-gates-20270102/manifest.json)
+and [gate comparison](evidence/remaining-gates-20270102/gate-comparison.json)
+record the latest integrated regression. No target or owner approvals were inferred.

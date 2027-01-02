@@ -973,3 +973,13 @@ includes the [43-gate comparison](evidence/shared-recovery-gates-20270102/gate-c
 No gate status changed. The local disposable run passed 342 backend tests and
 42 Playwright tests. Hosted operations and Paper activation were not performed.
 Production remains NO_GO.
+
+## Remaining gate work - 2027-01-02
+
+The [local evidence](evidence/remaining-gates-20270102/manifest.json) records
+the integrated studio, Mailjet and security regression and the read-only clock
+postflight. The [gate comparison](evidence/remaining-gates-20270102/gate-comparison.json)
+shows no status transitions. WP11 local checks pass; the independently
+authenticated implemented-state owner disposition remains outstanding.
+Hosted writes, live email, deployment and Paper activation were not performed.
+Production remains NO_GO.
