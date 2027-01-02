@@ -1,0 +1,21 @@
+{
+  "artifacts": [
+    {
+      "path": "docs/evidence/paper-authority-intake-20270102/authority-tests.json",
+      "sha256": "c6c80dd63cb7cab6807fb796d3c35a58af1171b21998b735474463f7f8bdd302"
+    },
+    {
+      "path": "docs/evidence/paper-authority-intake-20270102/gate-ledger.json",
+      "sha256": "74fa251a864a926f798138de9439c5501878ed43d51ef55159d8926b25d0bdd0"
+    },
+    {
+      "path": "docs/evidence/paper-authority-intake-20270102/historical-evidence-check.json",
+      "sha256": "f3d219957493020ad7654caac06a37058c6fc9d4edaac7068977d51e74dc8487"
+    },
+    {
+      "path": "docs/evidence/paper-authority-intake-20270102/provenance-audit.json",
+      "sha256": "752155750e05eb069ddcb38428c1c00fd292877a460d57e91a35161291233edb"
+    }
+  ],
+  "schemaVersion": 1
+}

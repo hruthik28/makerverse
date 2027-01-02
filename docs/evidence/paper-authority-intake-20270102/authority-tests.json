@@ -1,0 +1,20 @@
+{
+  "command": [
+    "python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "ops/readiness",
+    "-p",
+    "test_*.py"
+  ],
+  "endUtc": "2027-01-02T07:30:40.427246+00:00",
+  "environment": "local-synthetic",
+  "exitCode": 0,
+  "outputSha256": "30ac7e813797501423bab38f1962f08abb217af9f41e6329716980fca69b9e13",
+  "outputTreatment": "Successful summary only; diagnostics omitted",
+  "startUtc": "2027-01-02T07:30:31.240541+00:00",
+  "tests": 85
+}

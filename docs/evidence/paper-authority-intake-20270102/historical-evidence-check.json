@@ -1,0 +1,7 @@
+{
+  "baselineEvidenceCommit": "157f8d38fbf291b98fb76db8a59b9924361ac0fb",
+  "manifestSha256": "83b75b989003437a592aba02cab7df6b9ff22ad10969a44a0709e8d80379677b",
+  "regression": "Historical disposable regression; not rerun in this campaign",
+  "sourceIdentity": "source-set-sha256:093df4e07f42a7ef334b0ddf5711a658ff27710100605f7c3a4a410cf061d32f",
+  "verifiedArtifacts": 8
+}
