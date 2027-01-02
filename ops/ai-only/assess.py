@@ -17,11 +17,15 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / 'ops/readiness'))
 from evaluate import source_identity
 from automation_identity import automation_identity
+from paper_decisions import OWNER_GATES
 from verify_evidence import verify as verify_canonical
 
 CLASSES = {'AI_EXECUTABLE', 'AI_VERIFIABLE_LOCAL', 'PRODUCT_OWNER_DECISION',
            'ENVIRONMENT_DEPENDENT', 'EXTERNAL_INFRASTRUCTURE_DEPENDENT', 'NOT_APPLICABLE',
            'NOT_AUTHORIZED', 'IMPLEMENTED_UNVERIFIED', 'FAILED'}
+PAPER_LOCAL = {'paper-four-families-dimensions-and-topology', 'paper-cuts-folds-labels-and-instructions',
+               'paper-sheet-fit-and-estimates', 'paper-pdf-and-svg-zip',
+               'paper-save-and-canonical-identity', 'paper-persistence-and-security'}
 
 
 def load(path):
@@ -63,6 +67,21 @@ def visual_evidence(campaign, gates):
             'Selected states only. Manual assistive-technology and physical-device evaluation remain unverified']
 
 
+def paper_readiness(by_id, dependencies):
+    """Require every registered Paper criterion, including provenance and operations."""
+    if len(dependencies) != len(OWNER_GATES) or set(dependencies) != OWNER_GATES:
+        raise ValueError('Incomplete Paper readiness dependency inventory')
+    if not OWNER_GATES <= set(by_id):
+        raise ValueError('Missing Paper readiness gate')
+    missing = []
+    for gate in sorted(OWNER_GATES):
+        expected = ('PASS_LOCAL' if gate in PAPER_LOCAL else
+                    'PASS_OWNER_APPROVED' if gate == 'paper-history' else 'PASS_TARGET')
+        if by_id[gate]['after'] != expected:
+            missing.append(gate)
+    return missing
+
+
 def derive(evaluation, policy, visual_checks):
     gates = evaluation['gates']
     rules = policy['rules']
@@ -102,20 +121,17 @@ def derive(evaluation, policy, visual_checks):
                             reason=reason, closure=closure, checks=checks))
     by_id = {g['id']: g for g in results}
     paper = by_id['paper-owner']
-    private = ('paper-four-families-dimensions-and-topology', 'paper-cuts-folds-labels-and-instructions',
-               'paper-sheet-fit-and-estimates', 'paper-pdf-and-svg-zip', 'paper-save-and-canonical-identity',
-               'paper-persistence-and-security')
-    environment = ('resource-policy-comparison', 'cursor-target', 'security-target')
-    if any(by_id[g]['after'] != 'PASS_LOCAL' for g in private):
+    paper_dependencies = [d['id'] for d in next(g for g in gates if g['id'] == 'paper-owner')['dependencies']]
+    missing = paper_readiness(by_id, paper_dependencies)
+    if PAPER_LOCAL.intersection(missing):
         paper['after'] = 'NOT_SATISFIED'
         paper['classification'] = 'AI_EXECUTABLE'
         paper['checks'] = ['Private Paper criteria need current local verification']
     else:
-        missing = [g for g in environment if by_id[g]['after'] != 'PASS_TARGET']
         paper['after'] = 'BLOCKED_EXTERNAL_EVIDENCE' if missing else 'PASS_TARGET'
         paper['checks'] = ['Private Paper criteria verified locally',
-                           'Missing environment evidence: ' + ', '.join(missing) if missing else 'Environment criteria verified']
-    paper['closure'] = 'Verify all private Paper criteria and the required resource, cursor and security evidence. Obtain separate activation authorization.'
+                           'Missing prerequisite evidence: ' + ', '.join(missing) if missing else 'All registered Paper prerequisites verified']
+    paper['closure'] = 'Verify all registered Paper criteria, including provenance, clock, proxy, recovery and resource evidence. Obtain separate activation authorization.'
     if by_id['visual-owner']['after'] == 'PASS_LOCAL' and by_id['responsive-and-accessible-workflows']['after'] != 'PASS_LOCAL':
         raise ValueError('Visual dependency is unsatisfied')
     return results

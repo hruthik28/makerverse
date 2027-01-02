@@ -29,3 +29,35 @@ The [private Paper crosswalk](PAPER_LOCAL_ACCEPTANCE.md) and disposable integrat
 Local regression is verified. Deployment configuration, target security, recovery, capacity, historical provenance and gated scope remain unresolved. Choose to defer release or explicitly authorize a scoped release after applicable prerequisites pass. The recommendation is to defer. No production deployment or release has been authorized.
 
 Record any actual decision through an explicit user instruction with scope and rationale. Preserve its provenance and evaluate its prerequisites. This pack contains no approvals, signatures or invented dates.
+
+
+## Delegated decisions — 2027-01-02
+
+The user's final-completion directive grants standing authority for technical
+and documented product decisions. This record preserves that instruction's
+scope. It is not a signed infrastructure, custody, activation or release
+attestation.
+
+- WP11: use the approved AI-only implemented-state visual and accessibility
+  checks. The current-source canonical captures and browser assertions
+  determine the local result. Physical-device and manual screen-reader
+  experience remain unverified.
+- OD-07: retain the ten numerical policy values recorded in
+  [the existing approval](closure/OD07_OWNER_APPROVAL_20261229.md). Do not
+  interpret that decision as measured target capacity. Keep the target
+  comparison and final disposition pending.
+- OD-PAPER-05: retain Paper in V1 and keep protected runtime disabled.
+  The registered provenance, clock, recovery, ingress, security, cursor and
+  resource evidence remains necessary. A positive readiness result and
+  separate bounded activation authorization are required before activation.
+- Shared assistance and workflow: preserve the full documented V1 scope.
+  Use existing pinned studio contracts, explicit parameter confirmation,
+  owner-scoped revision identity and the approved retention/deletion policy.
+  The required scoped authorization and verified implementation remain
+  outstanding. No cross-studio conversion or silent defaults are approved.
+- Production: defer release until all mandatory gates and the separate
+  release authorization pass. No deployment or production modification
+  follows from this decision record.
+
+These dispositions record the delegated decision direction. They do not
+supply independently authenticated authority receipts or promote target gates.

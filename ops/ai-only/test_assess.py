@@ -19,6 +19,13 @@ class AssessmentTests(unittest.TestCase):
             pointer = assess.load(assess.ROOT / 'docs/closure/v1-current-baseline.json')
             campaign = assess.ROOT / pointer['campaign']
         self.evaluation = assess.load(campaign / 'evaluation/evaluation.json')
+        if not manifest:
+            # The historical baseline predates the expanded Paper dependency graph.
+            # Exercise the current graph with this local synthetic test fixture.
+            registry = assess.load(assess.ROOT / 'ops/readiness/requirements.json')
+            dependencies = next(g for g in registry['gates'] if g['id'] == 'paper-owner')['dependsOn']
+            paper = next(g for g in self.evaluation['gates'] if g['id'] == 'paper-owner')
+            paper['dependencies'] = [{'id': gate} for gate in dependencies]
 
     def test_only_visual_criterion_changes(self):
         rows = assess.derive(self.evaluation, self.policy, ['Verified current visual evidence'])
@@ -54,6 +61,24 @@ class AssessmentTests(unittest.TestCase):
         next(g for g in evaluation['gates'] if g['id'] == 'paper-pdf-and-svg-zip')['status'] = 'IMPLEMENTED_UNVERIFIED'
         with self.assertRaises(ValueError):
             assess.derive(evaluation, self.policy, ['verified'])
+
+    def test_every_registered_paper_criterion_is_required(self):
+        # Synthetic statuses exercise the decision logic only, never authority intake.
+        dependencies = sorted(assess.OWNER_GATES)
+        gates = {gate: {'after': ('PASS_LOCAL' if gate in assess.PAPER_LOCAL else
+                                  'PASS_OWNER_APPROVED' if gate == 'paper-history' else 'PASS_TARGET')}
+                 for gate in dependencies}
+        self.assertEqual(assess.paper_readiness(gates, dependencies), [])
+        for gate in dependencies:
+            with self.subTest(gate=gate):
+                original = gates[gate]['after']
+                gates[gate]['after'] = 'NOT_SATISFIED'
+                self.assertEqual(assess.paper_readiness(gates, dependencies), [gate])
+                gates[gate]['after'] = original
+        with self.assertRaises(ValueError):
+            assess.paper_readiness(gates, dependencies[:-1])
+        with self.assertRaises(ValueError):
+            assess.paper_readiness(gates, dependencies[:-1] + [dependencies[0]])
 
     def test_manifest_pin_required(self):
         with self.assertRaises(ValueError):

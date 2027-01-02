@@ -1,3 +1,11 @@
+## Delegated completion verification — 2027-01-02
+
+The AI-only evaluator now checks all 13 registered Paper readiness
+prerequisites, including provenance, clock, ingress and recovery. The
+[decision record](AI_ONLY_PRODUCT_OWNER_DECISIONS.md) preserves the scoped
+product direction. Current-source browser captures establish WP11 local
+verification. Paper remains blocked and production remains NO_GO.
+
 ## Autonomous release verification - 2027-01-02
 
 The [new verification record](evidence/autonomous-release-20270102/verification.json)
