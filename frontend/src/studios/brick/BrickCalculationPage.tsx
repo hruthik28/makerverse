@@ -37,9 +37,9 @@ const demoCoordinates: Record<string, Array<[number, number, number, string]>> =
 };
 
 const brickTemplates = [
-  { id: 'House', label: 'House', aliases: ['house'], inputs: 'House layout · red unit and plate2 parts · fixed grid positions · 0° rotation' },
-  { id: 'Bridge', label: 'Bridge', aliases: ['bridge'], inputs: 'Bridge layout · red unit and plate2 parts · fixed grid positions · 0° rotation' },
-  { id: 'Tower', label: 'Tower', aliases: ['tower'], inputs: 'Tower layout · red unit and plate2 parts · fixed grid positions · 0° rotation' },
+  { id: 'House', revision: 1, label: 'House', aliases: ['house'], inputs: 'House layout · red unit and plate2 parts · fixed grid positions · 0° rotation' },
+  { id: 'Bridge', revision: 1, label: 'Bridge', aliases: ['bridge'], inputs: 'Bridge layout · red unit and plate2 parts · fixed grid positions · 0° rotation' },
+  { id: 'Tower', revision: 1, label: 'Tower', aliases: ['tower'], inputs: 'Tower layout · red unit and plate2 parts · fixed grid positions · 0° rotation' },
 ] as const;
 
 export default function BrickCalculationPage() {

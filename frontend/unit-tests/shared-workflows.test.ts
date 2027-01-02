@@ -4,8 +4,8 @@ import { readCurrentRevision } from '../src/studios/RevisionRecovery';
 
 describe('curated template matching', () => {
   const templates = [
-    { id: 'cube', label: 'Cube starter', aliases: ['Paper  Cube'], inputs: 'explicit dimensions' },
-    { id: 'box', label: 'Box starter', aliases: ['Paper Cube'], inputs: 'explicit dimensions' },
+    { id: 'cube', revision: 1, label: 'Cube starter', aliases: ['Paper  Cube'], inputs: 'explicit dimensions' },
+    { id: 'box', revision: 1, label: 'Box starter', aliases: ['Paper Cube'], inputs: 'explicit dimensions' },
   ];
 
   it('normalizes whitespace and case on both sides while preserving ambiguity', () => {

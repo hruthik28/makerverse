@@ -14,6 +14,9 @@ test('Paper template suggestions require confirmation and reject unsupported nam
   await library.getByRole('button', { name: 'Suggest' }).click();
   await expect(library.getByRole('status')).toContainText('No exact match');
   await library.getByLabel('Browse templates').selectOption('SQUARE_PYRAMID');
+  await expect(library.getByText('Template revision 1')).toBeVisible();
+  await expect(library.getByRole('button', { name: 'Confirm and apply' })).toBeDisabled();
+  await library.getByLabel('I have reviewed these parameters').check();
   await library.getByRole('button', { name: 'Confirm and apply' }).click();
   await expect(page.getByRole('img', { name: 'Square pyramid validated net' })).toBeVisible();
 });

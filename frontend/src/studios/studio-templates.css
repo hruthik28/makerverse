@@ -3,8 +3,10 @@
 .studio-templates p { margin: .35rem 0 .65rem; }
 .studio-template-controls { display: flex; flex-wrap: wrap; align-items: end; gap: .65rem; }
 .studio-template-controls label { display: grid; gap: .3rem; }
-.studio-templates input, .studio-templates select, .studio-templates button { font: inherit; border: 1px solid #9db5a8; border-radius: 7px; padding: .55rem .7rem; background: white; color: inherit; }
+.studio-templates input:not([type="checkbox"]), .studio-templates select, .studio-templates button { font: inherit; border: 1px solid #9db5a8; border-radius: 7px; padding: .55rem .7rem; background: white; color: inherit; }
 .studio-templates button:not(:disabled) { cursor: pointer; }
 .studio-template-confirm { border-top: 1px solid #c9d7ce; margin-top: .9rem; padding-top: .8rem; }
 .studio-template-confirm button { margin-right: .5rem; }
+.studio-template-ack { display: flex; align-items: center; gap: .45rem; margin: .6rem 0; }
+.studio-template-ack input { accent-color: #24684f; }
 .studio-templates :focus-visible { outline: 2px solid #24684f; outline-offset: 2px; }

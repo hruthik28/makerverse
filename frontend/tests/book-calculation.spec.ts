@@ -100,6 +100,8 @@ test('authenticated Book calculation displays both bindings, validation, fit and
   await expect(templates.getByText(/32 pages · pamphlet stitch/)).toBeVisible();
   await templates.getByRole('button', { name: 'Cancel' }).click();
   await templates.getByLabel('Browse templates').selectOption('A6');
+  await expect(templates.getByRole('button', { name: 'Confirm and apply' })).toBeDisabled();
+  await templates.getByLabel('I have reviewed these parameters').check();
   await templates.getByRole('button', { name: 'Confirm and apply' }).click();
   await expect(page.getByLabel('Binding', { exact: true })).toHaveValue('PAMPHLET_STITCH');
   await page.getByRole('button', { name: 'A5 saddle notebook' }).click();

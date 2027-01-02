@@ -4,8 +4,8 @@ import { readCurrentRevision } from '../src/studios/RevisionRecovery';
 
 describe('bounded studio suggestions', () => {
   const templates = [
-    { id: 'a', label: 'A5 notebook', aliases: ['a5', 'notebook'], inputs: '24 pages' },
-    { id: 'b', label: 'A6 booklet', aliases: ['a6', 'notebook'], inputs: '32 pages' },
+    { id: 'a', revision: 1, label: 'A5 notebook', aliases: ['a5', 'notebook'], inputs: '24 pages' },
+    { id: 'b', revision: 1, label: 'A6 booklet', aliases: ['a6', 'notebook'], inputs: '32 pages' },
   ];
   it('matches only curated phrases and preserves ambiguity', () => {
     expect(findStudioTemplates(templates, '  A5  ').map(item => item.id)).toEqual(['a']);

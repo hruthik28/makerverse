@@ -15,7 +15,7 @@ const models: Array<{ family: PaperFamily; label: string; dimensions: Record<str
   { family: 'TRIANGULAR_PRISM', label: 'Triangular prism', dimensions: { a: '25', b: '25', c: '25', length: '35' } },
   { family: 'SQUARE_PYRAMID', label: 'Square pyramid', dimensions: { baseEdge: '30', height: '35' } },
 ];
-const paperTemplates = models.map(model => ({ id: model.family, label: model.label, aliases: [],
+const paperTemplates = models.map(model => ({ id: model.family, revision: 1, label: model.label, aliases: [],
   inputs: Object.entries(model.dimensions).map(([name, value]) => `${name}: ${value} mm`).join(' · ') }));
 
 /** Read-only, offline preview of fixed, domain-generated designs. No project mutations. */

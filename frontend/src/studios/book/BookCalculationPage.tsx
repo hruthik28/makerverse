@@ -28,8 +28,8 @@ const demos: Record<'A5' | 'A6', BookCalculationInput> = {
 };
 
 const bookTemplates = [
-  { id: 'A5', label: 'A5 saddle notebook', aliases: ['a5', 'saddle notebook'], inputs: '24 pages · saddle stitch · 148 × 210 mm trim · 320 × 230 mm sheet · 0.10 mm stock · 5 mm margins' },
-  { id: 'A6', label: 'A6 sewn booklet', aliases: ['a6', 'sewn booklet'], inputs: '32 pages · pamphlet stitch · 105 × 148 mm trim · 230 × 170 mm sheet · 0.12 mm stock · 5 mm margins' },
+  { id: 'A5', revision: 1, label: 'A5 saddle notebook', aliases: ['a5', 'saddle notebook'], inputs: '24 pages · saddle stitch · 148 × 210 mm trim · 320 × 230 mm sheet · 0.10 mm stock · 5 mm margins' },
+  { id: 'A6', revision: 1, label: 'A6 sewn booklet', aliases: ['a6', 'sewn booklet'], inputs: '32 pages · pamphlet stitch · 105 × 148 mm trim · 230 × 170 mm sheet · 0.12 mm stock · 5 mm margins' },
 ] as const;
 
 type PendingBookSave = { projectId: string | null; expectedVersion: number; identity: string; deadline: string; input: BookCalculationInput };
