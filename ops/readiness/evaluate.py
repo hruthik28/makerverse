@@ -71,6 +71,15 @@ def load(path):
                       parse_constant=lambda _: (_ for _ in ()).throw(ValueError('Invalid number')))
 
 
+def load_verified(path, digest):
+    """Parse exactly the bytes whose digest was checked, even if the path changes."""
+    data = path.read_bytes()
+    if hashlib.sha256(data).hexdigest() != digest:
+        raise ValueError('Verified JSON digest mismatch')
+    return json.loads(data.decode('utf-8-sig'), object_pairs_hook=unique,
+                      parse_constant=lambda _: (_ for _ in ()).throw(ValueError('Invalid number')))
+
+
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -188,9 +197,7 @@ def trusted_records(root, policy_path, pin):
     if read_managed_trust_pin() != pin:
         raise ValueError('Independent managed trust pin mismatch')
     path = Path(policy_path).resolve()
-    if sha(path) != pin:
-        raise ValueError('Trust policy pin mismatch')
-    policy = load(path)
+    policy = load_verified(path, pin)
     if (set(policy) != {'schemaVersion', 'records', 'keys'} or policy.get('schemaVersion') != 2 or
             not isinstance(policy['records'], list) or not policy['records'] or
             not isinstance(policy['keys'], list) or not policy['keys']):
@@ -205,7 +212,7 @@ def trusted_records(root, policy_path, pin):
         if set(entry) != {'path', 'sha256'}:
             raise ValueError('Invalid trust policy entry')
         artifact = verify_artifact(root, entry)
-        record = load(artifact)
+        record = load_verified(artifact, entry['sha256'])
         required = {'id', 'gate', 'kind', 'status', 'sourceIdentity', 'registrySha256', 'verifiedAt',
                     'authorityReference', 'authorityIdentity', 'keyId', 'signature', 'decision', 'evidence'}
         allowed = required | {'expiresAt', 'environmentId', 'environmentKind', 'authorizedAction', 'authorityIdentity', 'authorizationReference'}
