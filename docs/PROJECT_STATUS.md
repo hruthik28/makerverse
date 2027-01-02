@@ -1,3 +1,14 @@
+## Autonomous release verification - 2027-01-02
+
+The [new verification record](evidence/autonomous-release-20270102/verification.json)
+and [43-gate ledger](evidence/autonomous-release-20270102/gate-ledger.md)
+record the complete disposable regression and read-only hosted observations.
+The selected local source passed 340 backend tests and 42 browser journeys.
+The public demo remains synthetic, and the acceptance deployment runs a
+different commit. No hosted writes, Paper activation or deployment were
+performed. Production remains NO_GO. Independent authority and target evidence
+are still required.
+
 ## Paper critical-path verification - 2027-01-02
 
 The [local verification ledger](evidence/paper-critical-path-20270102/gate-ledger.md)

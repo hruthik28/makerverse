@@ -1,0 +1,13 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "evidence.json": "4336ed1c7fa5c875a47a30e28892aa197b49ec3807102b0477f5e643bebfa3f0",
+    "focused-checks.json": "cb9f05291142fe920c50b9320c847b56eff417534c4824f120e2337abbc921f5",
+    "focused-checks.log": "835285931f17f395cf8cbf4aa4ef8004c00a709038239b519acf1862d6c40618",
+    "gate-ledger.json": "858a341befa344bdf147e8b743317a236d9995968e75f8642dd51de1f4961299",
+    "gate-ledger.md": "51453fb6d1f25cf8c9dc7555643b1a0189175c8f4a87d2afbaed48c42f8a1183",
+    "regression.log": "38d8109352a6b6e6b9dd9ff58cacfd02cdc32e5d3f161ed9416ae8a79a45c27f",
+    "run.json": "6c55906aa53b5b94445514f9b376e8da05aa6e671e743cbed086ff82f8ea7f16",
+    "verification.json": "bb2ba4d6b39c2baf6fcad01a08e847c1482b784ec453862c9ac455d68b353d64"
+  }
+}

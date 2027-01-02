@@ -1,0 +1,54 @@
+{
+  "baselineCommit": "622ba32a40bb5ae61d572acf4aae32011a6a1526",
+  "sourceIdentity": "source-set-sha256:093df4e07f42a7ef334b0ddf5711a658ff27710100605f7c3a4a410cf061d32f",
+  "local": {
+    "completeRegression": {
+      "command": "pwsh -NoProfile -File ops/verification/Invoke-CrossStudioRegression.ps1 -OutputDirectory .local/autonomous-release-regression-20270102 -OperationalProbes",
+      "exitCode": 0,
+      "backendTests": 340,
+      "backendFailures": 0,
+      "browserPassed": 42,
+      "migrations": 21,
+      "operationalProbes": true
+    },
+    "frontendBuild": "npm run build: PASS",
+    "frontendUnit": "npm run test:unit: 25 passed",
+    "focused": "python -B ops/verification/run-current-closure-checks.py: 14 passed",
+    "focusedLogRedaction": "Python executable path replaced with python; original SHA-256 692e724d2240de79b836e413fb0bceab113b8bae3b856242a13e9ec657a3a57d"
+  },
+  "hostedReadOnly": {
+    "observedAt": "2027-01-02",
+    "publicUrl": "https://makerverse-demo.onrender.com/",
+    "publicBrowserResult": "Loaded static synthetic demo without sign-in; no cloud persistence or live studio APIs.",
+    "acceptanceUrl": "https://makerverse-acceptance-tls.onrender.com/",
+    "serviceId": "srv-dcnrkh0ae00c73fk19hg",
+    "deploymentId": "dep-dcrra92vcj2c7388vck0",
+    "deployedCommit": "1c36ee312cca2b634372800cfba7688305a06235",
+    "browserResult": "Initial 503, subsequent root and health endpoints loaded. Project room reported prototype-only features. Paper preview available with protected workspace unavailable; Book and Brick routes require sign-in.",
+    "healthLive": "alive",
+    "healthReady": "ready",
+    "limitations": "Read-only browser and Render service/deployment inspection. No authenticated writes, target resource tests, mailbox delivery or independent attestations."
+  },
+  "authoritySearch": {
+    "uniqueHistoricalEvidenceJsonBlobsInspected": 721,
+    "signedReceiptCandidates": 0,
+    "managedTrustAnchor": "Not supplied or independently verified",
+    "historicalPaperSha256": "3075b2afc8a33a025a6129580f00b79d461bfebf1d2c153e6825dc5d863f65",
+    "custody": "Original execution custody not established"
+  },
+  "gateResult": {
+    "PASS_LOCAL": 21,
+    "BLOCKED_EXTERNAL_EVIDENCE": 10,
+    "NOT_AUTHORIZED": 4,
+    "NOT_SATISFIED": 4,
+    "BLOCKED_OWNER_DECISION": 3,
+    "NOT_APPLICABLE": 1,
+    "release": "NO_GO",
+    "paper": "BLOCKED"
+  },
+  "limitations": [
+    "No application source changes were required.",
+    "No hosted mutations, deployment, Paper activation or new authority approvals.",
+    "Local evidence does not establish target compliance."
+  ]
+}
