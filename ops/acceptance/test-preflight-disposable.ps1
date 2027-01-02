@@ -16,7 +16,9 @@ try {
     if ($LASTEXITCODE -ne 0 -or $container -notmatch '^[0-9a-f]{64}$') { throw 'Disposable container did not start.' }
     $ready = $false
     for ($attempt = 0; $attempt -lt 60; $attempt++) {
-        & docker --context $context exec $container pg_isready -U postgres -d makerverse *> $null
+        # The image's temporary initialization server accepts Unix sockets
+        # before it shuts down. Wait for the final TCP listener instead.
+        & docker --context $context exec $container pg_isready -h 127.0.0.1 -U postgres -d makerverse *> $null
         if ($LASTEXITCODE -eq 0) { $ready = $true; break }
         Start-Sleep -Seconds 1
     }
@@ -48,6 +50,17 @@ try {
     Invoke-ContainerSql @('-v', 'expected_database=makerverse', '-f', '/tmp/makerverse-preflight/clock-preflight-readonly.sql') $false
     Invoke-ContainerSql @('-c', "SELECT advance_database_clock_watermark('11111111-1111-4111-8111-111111111111','22222222-2222-4222-8222-222222222222');")
     Invoke-ContainerSql @('-c', "SELECT advance_database_clock_watermark('11111111-1111-4111-8111-111111111111','44444444-4444-4444-8444-444444444444');") $false
+    # Exercise the exact postflight query as the restricted runtime role.
+    # This socket fixture does not establish TLS.
+    $postflight = & python -B -c "import sys; sys.path.insert(0, 'ops/acceptance'); from verify_clock_postflight import clock_sql; print('SET SESSION AUTHORIZATION makerverse_app;'); print(clock_sql('11111111-1111-4111-8111-111111111111','22222222-2222-4222-8222-222222222222','makerverse_app'))"
+    if ($LASTEXITCODE -ne 0) { throw 'Postflight query generation failed.' }
+    $observations = $postflight | & docker --context $context exec -i $container psql -X -qAt -U postgres -d makerverse -v ON_ERROR_STOP=1
+    if ($LASTEXITCODE -ne 0) { throw 'Postflight SQL failed.' }
+    $rows = @($observations | ForEach-Object { $_ | ConvertFrom-Json })
+    if ($rows.Count -ne 3 -or ($rows | Where-Object {
+        !$_.roleMatches -or !$_.primary -or !$_.clock.lineageMatches -or
+        !$_.clock.epochMatches -or !$_.clock.initialized -or $_.directUpdate -or !$_.canAdvance
+    }).Count) { throw 'Unexpected postflight clock observations.' }
     Write-Output 'PASS: disposable preflight, database mismatch, invalid identity, single-use provisioning, clock advancement and epoch fencing.'
 } finally {
     if ($container -match '^[0-9a-f]{64}$') {
