@@ -18,6 +18,8 @@ const presets: Record<PaperFamily, Record<string, string>> = {
   SQUARE_PYRAMID: { baseEdge: '30.0', height: '35.0' },
 };
 type Draft = { config: PaperConfig; x: number; y: number; rotation: number };
+// The persisted canvas includes placement and fold stage as well as dimensions.
+const canvasKey = (draft: Draft, step: number) => JSON.stringify({ draft, step });
 const initial = (): Draft => ({ config: { studio: 'PAPER', modelFamily: 'CUBE',
   dimensions: { unit: 'mm', parameters: { ...presets.CUBE } } }, x: 105, y: 148.5, rotation: 0 });
 const snap = (n: number) => Math.round(n * 2) / 2;
@@ -167,8 +169,7 @@ export default function PaperWorkspace() {
         configuration: draft.config };
       setProject(saved);
       setSelectedRevision(null);
-      setSavedKey(configKey);
-      localStorage.setItem('makerverse-paper-view:' + saved.projectId, JSON.stringify({ x: draft.x, y: draft.y, rotation: draft.rotation }));
+      setSavedKey(canvasKey(draft, step));
       setNotice('Saved revision ' + saved.version + '. Project ID: ' + saved.projectId);
       setHistoryVersions((await paperCanvasHistory(saved.projectId)).map(item => item.version));
     } catch { setError('Save could not be confirmed. Open the project before retrying to check its current version.'); }
@@ -186,12 +187,10 @@ export default function PaperWorkspace() {
       if (!restoredConfig.modelFamily || !restoredConfig.dimensions) throw new Error();
       let placement = { x: 105, y: 148.5, rotation: 0 };
       if (object) placement = { x: object.centerXUm / 1000, y: object.centerYUm / 1000, rotation: object.quarterTurns * 90 };
-      const stored = localStorage.getItem('makerverse-paper-view:' + p.projectId);
-      if (stored) { const v = JSON.parse(stored) as typeof placement;
-        if ([v.x, v.y, v.rotation].every(Number.isFinite) && [0, 90, 180, 270].includes(v.rotation)) placement = v; }
-      commit({ config: restoredConfig, ...placement }); setProject({ ...p, configuration: restoredConfig }); setName(p.name);
+      const restoredDraft = { config: restoredConfig, ...placement };
+      commit(restoredDraft); setProject({ ...p, configuration: restoredConfig }); setName(p.name);
       setSelectedRevision(null);
-      setSavedKey(JSON.stringify(restoredConfig)); setStep(object?.foldStage ?? 0); setHistoryVersions((await paperCanvasHistory(p.projectId)).map(item => item.version));
+      setSavedKey(canvasKey(restoredDraft, object?.foldStage ?? 0)); setStep(object?.foldStage ?? 0); setHistoryVersions((await paperCanvasHistory(p.projectId)).map(item => item.version));
       setView('net'); setNotice('Opened revision ' + p.version + '.');
     } catch { setError('Project could not be opened. Check the project ID and account.'); }
     finally { setBusy(false); }
@@ -203,8 +202,9 @@ export default function PaperWorkspace() {
       const revision = await openPaperCanvasRevision(project.projectId, version), object = revision.configuration.objects[0];
       if (!object) throw new Error();
       const config: PaperConfig = { studio: 'PAPER', modelFamily: object.modelFamily, dimensions: object.dimensions };
-      commit({ config, x: object.centerXUm / 1000, y: object.centerYUm / 1000, rotation: object.quarterTurns * 90 });
-      setStep(object.foldStage); setSelectedRevision(revision); setSavedKey(JSON.stringify(config));
+      const restoredDraft = { config, x: object.centerXUm / 1000, y: object.centerYUm / 1000, rotation: object.quarterTurns * 90 };
+      commit(restoredDraft);
+      setStep(object.foldStage); setSelectedRevision(revision); setSavedKey(canvasKey(restoredDraft, object.foldStage));
       setNotice('Opened historical revision ' + version + '.');
     } catch { setError('Historical revision could not be opened.'); }
     finally { setBusy(false); }
@@ -221,15 +221,14 @@ export default function PaperWorkspace() {
       setStep(object.foldStage);
       setProject({ ...project, version: restored.version, configuration: config });
       setSelectedRevision(null);
-      setSavedKey(JSON.stringify(config));
-      localStorage.setItem('makerverse-paper-view:' + project.projectId, JSON.stringify(placement));
+      setSavedKey(canvasKey({ config, ...placement }, object.foldStage));
       setHistoryVersions((await paperCanvasHistory(project.projectId)).map(item => item.version));
       setNotice('Restored revision ' + selectedRevision.version + ' as revision ' + restored.version + '.');
     } catch { setError('Restore could not be confirmed. Reopen the project before retrying.'); }
     finally { setBusy(false); }
   }
   async function download(format: 'pdf'|'svg') {
-    if (!project || savedKey !== configKey || assessment?.layout.status !== 'FITS') return;
+    if (!project || savedKey !== canvasKey(draft, step) || assessment?.layout.status !== 'FITS') return;
     setBusy(true); setError('');
     try {
       const version = selectedRevision?.version ?? project.version;
@@ -341,8 +340,8 @@ export default function PaperWorkspace() {
         <label>Project ID<input value={openId} onChange={e=>setOpenId(e.target.value)} /></label>
         <button disabled={busy || !/^[0-9a-f-]{36}$/.test(openId)} onClick={()=>void open()}>Open Paper project</button>
         <p>Print exports use the validated, automatically centered A4 layout of the saved revision. Canvas positioning is a workspace view.</p>
-        <button disabled={!project || busy || savedKey !== configKey || assessment?.layout.status !== 'FITS'} onClick={()=>void download('pdf')}>Download PDF</button>
-        <button disabled={!project || busy || savedKey !== configKey || assessment?.layout.status !== 'FITS'} onClick={()=>void download('svg')}>Download SVG ZIP</button>
+        <button disabled={!project || busy || savedKey !== canvasKey(draft, step) || assessment?.layout.status !== 'FITS'} onClick={()=>void download('pdf')}>Download PDF</button>
+        <button disabled={!project || busy || savedKey !== canvasKey(draft, step) || assessment?.layout.status !== 'FITS'} onClick={()=>void download('svg')}>Download SVG ZIP</button>
         {historyVersions.length > 0 && <div aria-label="Paper revision history"><strong>History</strong>{historyVersions.map(version =>
           <button key={version} disabled={busy} onClick={() => void openHistory(version)}>Revision {version}</button>)}</div>}
         <button disabled={busy} onClick={()=>{setProject(null); setSelectedRevision(null); setHistoryVersions([]); setSavedKey(''); setName('Paper design'); commit(initial()); setStep(0);}}>New project</button>

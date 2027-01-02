@@ -123,6 +123,11 @@ test('disposable Paper workspace validates, saves, reopens, exports and isolates
   const notice = await page.getByRole('status').filter({ hasText: 'Saved revision' }).innerText();
   const id = /Project ID: ([0-9a-f-]{36})/.exec(notice)?.[1];
   expect(id).toBeTruthy();
+  // A changed placement is not part of the saved revision and cannot be exported.
+  await page.getByRole('button', { name: 'Rotate 90°' }).click();
+  await expect(page.getByRole('button', { name: 'Download PDF' })).toBeDisabled();
+  await page.getByRole('button', { name: 'Undo' }).click();
+  await expect(page.getByRole('button', { name: 'Download PDF' })).toBeEnabled();
   await edge.fill('30.0');
   await page.getByRole('button', { name: 'Save Paper project' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Saved revision' })).toContainText('Saved revision 3');
@@ -148,9 +153,13 @@ test('disposable Paper workspace validates, saves, reopens, exports and isolates
   await page.getByRole('button', { name: 'Sign in' }).click();
   await expect(page.getByRole('heading', { name: 'Your account' })).toBeVisible();
   await page.goto('/#/paper-workspace');
+  // Old browser-local view data must not override the server's saved canvas.
+  await page.evaluate(projectId => localStorage.setItem('makerverse-paper-view:' + projectId,
+    JSON.stringify({ x: 11, y: 12, rotation: 180 })), id!);
   await page.getByLabel('Project ID').fill(id!);
   await page.getByRole('button', { name: 'Open Paper project' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Opened revision' })).toContainText('4');
+  await expect(page.getByText(/Position 105, 148.5 mm · 0°/)).toBeVisible();
   await page.reload();
   await page.getByLabel('Project ID').fill(id!);
   await page.getByRole('button', { name: 'Open Paper project' }).click();
