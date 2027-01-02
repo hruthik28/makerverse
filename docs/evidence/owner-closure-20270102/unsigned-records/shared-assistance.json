@@ -1,0 +1,24 @@
+{
+  "templateOnly": true,
+  "requestedKind": "authorization",
+  "requestedStatus": "PASS_OWNER_APPROVED",
+  "requestedDecision": "APPROVED",
+  "requirement": "Obtain scoped owner authorization for shared assistance and verify implementation.",
+  "unsignedRecord": {
+    "id": "request-shared-assistance",
+    "gate": "shared-assistance",
+    "kind": "authorization",
+    "status": null,
+    "sourceIdentity": "source-set-sha256:fbd36b544a342c04c19573d7c28604f10f3cee3ceffea53ca8f03a711d9314b6",
+    "registrySha256": "efe5febdf16b933a5e3a9c89a9b5329dac02433d692155e557ed889dda957d99",
+    "verifiedAt": null,
+    "authorityReference": null,
+    "authorityIdentity": null,
+    "keyId": null,
+    "decision": null,
+    "evidence": [],
+    "signature": null,
+    "authorizedAction": "shared-assistance",
+    "expiresAt": null
+  }
+}

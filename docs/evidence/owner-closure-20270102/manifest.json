@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "scope": "scoped-local-and-hosted-read-only",
+  "artifacts": [
+    {
+      "path": "docs/evidence/owner-closure-20270102/candidate-binding.json",
+      "sha256": "b7bb5ad1e02cdcd3a59db7c15040381794678c21d987e8646ce3c6c898887258"
+    },
+    {
+      "path": "docs/evidence/owner-closure-20270102/evaluation.json",
+      "sha256": "82974ecc97c4726e4de7a66b3ec6984a2d9a91652e32e98ba22c384c9458f8e0"
+    },
+    {
+      "path": "docs/evidence/owner-closure-20270102/gate-ledger.json",
+      "sha256": "b2c60b92667ebc7d51445b54c9997a4e397697575b2aa1f8948b2f0fabb791dd"
+    },
+    {
+      "path": "docs/evidence/owner-closure-20270102/operation-requests.json",
+      "sha256": "380d65d55acbd6eb5a2caee3f4cb054cb795557b6dca6140b88c0029f31394ba"
+    },
+    {
+      "path": "docs/evidence/owner-closure-20270102/provider-observations.json",
+      "sha256": "0a757e519c0cc72b6c63e5ddd54e6c7163df4c23daa91266831cc35811401829"
+    },
+    {
+      "path": "docs/evidence/owner-closure-20270102/README.md",
+      "sha256": "d724aac9234d9e171abafbc6423951ba5cfed4282c7dbc0dabfe12cd45192223"
+    },
+    {
+      "path": "docs/evidence/owner-closure-20270102/test-results.json",
+      "sha256": "32fed917073d9804c0928af7ea34d47872a50c7b9586dfd18397bfc06c6554fa"
+    },
+    {
+      "path": "docs/evidence/owner-closure-20270102/unsigned-records/clock-target.json",
+      "sha256": "9dbadd338fb3056f8b650cdc01ea70b79978185c2779ba88f4dd2528184c19c3"
+    },
+    {
+      "path": "docs/evidence/owner-closure-20270102/unsigned-records/cursor-target.json",
+      "sha256": "736e638f3023dd766de06853a25863e275beccb1bf26bb6ca2e48bb4e4646219"
+    },
+    {
+      "path": "docs/evidence/owner-closure-20270102/unsigned-records/deployment-configuration.json",
+      "sha256": "d0db8f526326ff9c3adf6be3bb7df37bea9bad4f20511b8e18f1bebb9c935dcb"
+    },
+    {
+      "path": "docs/evidence/owner-closure-20270102/unsigned-records/migration-target.json",
+      "sha256": "73a91b8660d0f033aca6d1f47fd91a79e639e5b6333341f30568cf50208cfe25"
+    },
+    {
+      "path": "docs/evidence/owner-closure-20270102/unsigned-records/od07-owner.json",
+      "sha256": "776a63e8c5c8997df4cbd57f31aeeeda28fd88dced5fbc20e8633693374677fb"
+    },
+    {
+      "path": "docs/evidence/owner-closure-20270102/unsigned-records/paper-activation.json",
+      "sha256": "9722e7e01b9473ec248bdf255e611fc004179a3c7d4008547f81aed143d37e2d"
+    },
+    {
+      "path": "docs/evidence/owner-closure-20270102/unsigned-records/paper-history.json",
+      "sha256": "f2b67c602d544703d31882b6caee0121ba14996a95cc7bc576a27c11db8cd596"
+    },
+    {
+      "path": "docs/evidence/owner-closure-20270102/unsigned-records/paper-owner.json",
+      "sha256": "d5e4412a386f73b9108f1dca20ef3a3492b4958979605ff94deee97e82a1577a"
+    },
+    {
+      "path": "docs/evidence/owner-closure-20270102/unsigned-records/proxy-target.json",
+      "sha256": "67be34b2cf4f6d3ec929b0ca782e1733645b998cb643a5041be2bef1046174f3"
+    },
+    {
+      "path": "docs/evidence/owner-closure-20270102/unsigned-records/recovery-target.json",
+      "sha256": "52b858d23ab589227e91e80fea0f5fb23c711bd23947140d46f59f691a69fac2"
+    },
+    {
+      "path": "docs/evidence/owner-closure-20270102/unsigned-records/release.json",
+      "sha256": "93924e841ffb02b123aa01344cb313e7d1f5160bcf47d5c2971fe8d145c990c9"
+    },
+    {
+      "path": "docs/evidence/owner-closure-20270102/unsigned-records/resource-target.json",
+      "sha256": "027cfd62d234b4098ae098c6fb753a9766e200d47d601a13e0e1eeab8f0efac7"
+    },
+    {
+      "path": "docs/evidence/owner-closure-20270102/unsigned-records/rollback-target.json",
+      "sha256": "40fd19ec59ba158adbbd1516910c731335078ab51e2fc478da3fcc771bf7501e"
+    },
+    {
+      "path": "docs/evidence/owner-closure-20270102/unsigned-records/security-target.json",
+      "sha256": "070ef7ba275e31043b3ad7599d702b3bf0d466da12807ffa46c303ef849cd157"
+    },
+    {
+      "path": "docs/evidence/owner-closure-20270102/unsigned-records/shared-assistance.json",
+      "sha256": "a6719315519c7ad0bf917e6b194f2569a4802d7d49cf57ef3fdfd8e21e3ae5d8"
+    },
+    {
+      "path": "docs/evidence/owner-closure-20270102/unsigned-records/shared-workflow.json",
+      "sha256": "3970e3ffff73efebb5154196721769cfae976aa47b14bc452995d0064f26fbbd"
+    },
+    {
+      "path": "docs/evidence/owner-closure-20270102/unsigned-records/visual-owner.json",
+      "sha256": "2f11c9caefe90d3de0ebde3d2fff00299a1153754c3f57a173c89e20ecc7939c"
+    }
+  ]
+}

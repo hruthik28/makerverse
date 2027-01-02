@@ -1,0 +1,26 @@
+{
+  "templateOnly": true,
+  "requestedKind": "target",
+  "requestedStatus": "PASS_TARGET",
+  "requestedDecision": "VERIFIED",
+  "requirement": "Provide target cursor key custody, rotation, revocation and clock evidence.",
+  "unsignedRecord": {
+    "id": "request-cursor-target",
+    "gate": "cursor-target",
+    "kind": "target",
+    "status": null,
+    "sourceIdentity": "source-set-sha256:fbd36b544a342c04c19573d7c28604f10f3cee3ceffea53ca8f03a711d9314b6",
+    "registrySha256": "efe5febdf16b933a5e3a9c89a9b5329dac02433d692155e557ed889dda957d99",
+    "verifiedAt": null,
+    "authorityReference": null,
+    "authorityIdentity": null,
+    "keyId": null,
+    "decision": null,
+    "evidence": [],
+    "signature": null,
+    "environmentId": null,
+    "environmentKind": "target",
+    "expiresAt": null,
+    "authorizationReference": null
+  }
+}

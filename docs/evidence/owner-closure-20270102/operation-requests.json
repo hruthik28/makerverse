@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "templateOnly": true,
+  "requests": [
+    {
+      "operation": "acceptance-ssl-enforcement",
+      "authorityRole": "Database custodian",
+      "scope": "Supabase hdvnatsdjsfchpffsyul only",
+      "prerequisites": [
+        "Protected recovery point",
+        "Verified application connection configuration",
+        "Approved disconnect and reconnect window"
+      ],
+      "verification": [
+        "New application connections with certificate and hostname verification",
+        "PostgreSQL-facing TLS and runtime session evidence",
+        "Readiness and reconnection"
+      ],
+      "stop": "Stop on failed recovery, identity mismatch or reconnect failure. Custodian follows approved rollback procedure.",
+      "decision": null,
+      "authorityIdentity": null,
+      "authorityReference": null,
+      "windowStart": null,
+      "windowEnd": null,
+      "evidenceReferences": [],
+      "signature": null,
+      "state": "PENDING_AUTHENTICATED_DECISION"
+    },
+    {
+      "operation": "clock-lineage-and-epoch",
+      "authorityRole": "Clock authority",
+      "scope": "Acceptance database lineage, epoch and one transition",
+      "prerequisites": [
+        "Verified TLS and session affinity",
+        "Protected recovery",
+        "Independent lineage and skew policy"
+      ],
+      "verification": [
+        "Distinct nonzero lineage, epoch and transition",
+        "Authority decision and recovery reference",
+        "Bounded skew and stale-writer exclusion"
+      ],
+      "stop": "No initialization without separate database custodian authorization.",
+      "decision": null,
+      "authorityIdentity": null,
+      "authorityReference": null,
+      "windowStart": null,
+      "windowEnd": null,
+      "evidenceReferences": [],
+      "signature": null,
+      "state": "PENDING_AUTHENTICATED_DECISION"
+    },
+    {
+      "operation": "clock-provisioning",
+      "authorityRole": "Database custodian",
+      "scope": "One guarded initialization on the isolated acceptance database",
+      "prerequisites": [
+        "Clock authority decision",
+        "Pristine FENCED V21 preflight",
+        "Verified TLS, affinity and recovery",
+        "No active writers"
+      ],
+      "verification": [
+        "Guarded transaction",
+        "Monotonic advancement and fencing",
+        "Durable before and after evidence"
+      ],
+      "stop": "On uncertain commit stop and reconcile durable state. Never retry blindly.",
+      "decision": null,
+      "authorityIdentity": null,
+      "authorityReference": null,
+      "windowStart": null,
+      "windowEnd": null,
+      "evidenceReferences": [],
+      "signature": null,
+      "state": "PENDING_AUTHENTICATED_DECISION"
+    },
+    {
+      "operation": "book-brick-hosted-writes",
+      "authorityRole": "Acceptance owner and deployment owner",
+      "scope": "Book and Brick only, controlled acceptance accounts and bounded window",
+      "prerequisites": [
+        "Verified clock, database and recovery",
+        "Scoped hosted routes and secure sessions",
+        "Explicit account and cleanup authorization"
+      ],
+      "verification": [
+        "Create save reopen after logout and login",
+        "Restore revisions and export",
+        "Cross-account denial and replay recovery"
+      ],
+      "stop": "Stop on identity drift or isolation failure. Preserve data until approved cleanup.",
+      "decision": null,
+      "authorityIdentity": null,
+      "authorityReference": null,
+      "windowStart": null,
+      "windowEnd": null,
+      "evidenceReferences": [],
+      "signature": null,
+      "state": "PENDING_AUTHENTICATED_DECISION"
+    }
+  ]
+}

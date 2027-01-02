@@ -1,0 +1,29 @@
+[
+  {
+    "command": [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "ops/readiness",
+      "-p",
+      "test_*.py"
+    ],
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ".........................................................\n----------------------------------------------------------------------\nRan 57 tests in 7.585s\n\nOK\n"
+  },
+  {
+    "command": [
+      "python",
+      "-B",
+      "ops/readiness/build_current_report.py",
+      "--historical"
+    ],
+    "exitCode": 0,
+    "stdout": "Sealed closure manifest and evaluator verified\n",
+    "stderr": ""
+  }
+]

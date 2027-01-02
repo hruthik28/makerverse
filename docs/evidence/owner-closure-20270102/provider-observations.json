@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2027-01-02T04:30:15.522065+00:00",
+  "scope": "hosted-read-only",
+  "projectId": "hdvnatsdjsfchpffsyul",
+  "projectStatus": "ACTIVE_HEALTHY",
+  "database": {
+    "primary": true,
+    "migration": 21,
+    "clockState": "FENCED",
+    "pristineClock": true,
+    "serverSslEnabled": "on",
+    "observerTls": true,
+    "runtimeSessions": 0,
+    "runtimeTlsSessions": 0,
+    "runtimeScoped": true,
+    "visibleTlsSessions": 4,
+    "visibleSessions": 14
+  },
+  "service": {
+    "id": "srv-dcnrkh0ae00c73fk19hg",
+    "deploymentId": "dep-dcrra92vcj2c7388vck0",
+    "reportedCommit": "1c36ee312cca2b634372800cfba7688305a06235",
+    "status": "live",
+    "autoDeploy": "no"
+  },
+  "browser": {
+    "url": "https://makerverse-acceptance-tls.onrender.com/",
+    "navigationResults": [
+      503,
+      503
+    ]
+  },
+  "limitations": [
+    "Server SSL support and observer TLS do not establish SSL enforcement or application TLS.",
+    "No runtime sessions were visible; runtime TLS and pooler affinity remain unverified.",
+    "No backup, key custody, target workload, hosted write, or owner signature was verified.",
+    "Aggregate total-session counts and runtime-role checks came from separate read-only queries. Role scope covers selected flags and clock-table privileges only."
+  ]
+}

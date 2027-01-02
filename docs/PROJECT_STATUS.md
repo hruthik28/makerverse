@@ -24,6 +24,15 @@ dependencies and next operations. Production remains NO_GO.
 
 # MAKERVERSE Project Status
 
+## Owner-authorized closure — 2027-01-02
+
+Paper provenance now requires a signed custody disposition or formal exception.
+The 57-test readiness suite and sealed historical verification passed.
+Read-only provider checks found a pristine fenced clock and no visible runtime
+sessions. The [owner handoff](closure/OWNER_AUTHORIZED_CLOSURE_20270102.md)
+records pending authenticated decisions and the [43-gate ledger](evidence/owner-closure-20270102/gate-ledger.json).
+Production remains NO_GO. No hosted writes or Paper activation were performed.
+
 ## Five-track closure — 2027-01-02
 
 Scoped security, provenance and disposable clock checks passed. The current
