@@ -1,0 +1,25 @@
+{
+  "commands": [
+    {
+      "command": "python -B -m unittest discover -s ops/readiness -p \"test_*.py\"",
+      "exitCode": 0,
+      "tests": 88
+    },
+    {
+      "command": "python -B ops/readiness/authority_contracts.py",
+      "contracts": 25,
+      "exitCode": 0,
+      "reachableGates": 43
+    },
+    {
+      "command": "python -B ops/readiness/evaluate.py --output <new-directory>",
+      "disposition": "BLOCKED",
+      "exitCode": 2
+    }
+  ],
+  "environment": "local",
+  "managedPinCheck": "Unavailable or rejected on this host",
+  "recordedAt": "2027-01-02T07:51:27.065348+00:00",
+  "schemaChange": "Signer roles now required by public policy schema",
+  "trustScope": "Synthetic rejection tests only; no administrator installation or independent host security attestation"
+}

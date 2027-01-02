@@ -1,0 +1,11 @@
+{
+  "authenticatedReceipts": 0,
+  "directories": 224,
+  "excludedSensitiveNamedOrOversizedFiles": 1,
+  "limitation": "Discovery is scoped to those local directories. A signature-shaped record would still require independent trust and time verification.",
+  "method": "Deduplicate by SHA-256 and inspect JSON for nonempty signature with authorityIdentity or keyId. Exclude sensitive filenames and files over 16 MiB. No external provider or mailbox access.",
+  "nonemptySignatureShapedFiles": 0,
+  "recordedAt": "2027-01-02T07:51:27.065348+00:00",
+  "scope": "Project docs/evidence and docs/closure, plus evidence directories in local project checkouts",
+  "uniqueJsonFilesScanned": 856
+}

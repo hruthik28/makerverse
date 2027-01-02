@@ -1,0 +1,17 @@
+{
+  "artifacts": [
+    {
+      "path": "docs/evidence/paper-trust-bootstrap-20270102/bootstrap-checks.json",
+      "sha256": "9be520a9916d6a21769e9cdc38cda884155027eab1936ef9f739114f2dfc3d99"
+    },
+    {
+      "path": "docs/evidence/paper-trust-bootstrap-20270102/evidence-discovery.json",
+      "sha256": "95b4424dcb6d841f523284c8a87a55ef5b026c74e57ecfcbc4e1a775de0d991e"
+    },
+    {
+      "path": "docs/evidence/paper-trust-bootstrap-20270102/gate-ledger.json",
+      "sha256": "298e1d06f5aa97b70fbf506d4364692e21e02a32dc6f74dbb1820aa89108d22d"
+    }
+  ],
+  "schemaVersion": 1
+}
