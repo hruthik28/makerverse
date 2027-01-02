@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "scope": "local-and-network-disabled-disposable",
+  "implementationCommit": "aad189cf4270187a89b8fc4b1ba63bd510d9f3bc",
+  "sourceIdentity": "source-set-sha256:093df4e07f42a7ef334b0ddf5711a658ff27710100605f7c3a4a410cf061d32f",
+  "results": [
+    {
+      "command": "python -B -m unittest discover -s ops/readiness -p 'test_*.py'",
+      "result": "PASS_LOCAL",
+      "tests": 94
+    },
+    {
+      "command": "python -B ops/readiness/verify_authority_packets.py --directory docs/evidence/paper-authority-packets-20270102",
+      "result": "PASS_LOCAL",
+      "requests": 40,
+      "contracts": 25,
+      "gates": 43
+    },
+    {
+      "command": "pwsh -NoProfile -File ops/readiness/Invoke-SecurityVerification.ps1",
+      "result": "PASS_LOCAL",
+      "scope": "synthetic security and recovery validators"
+    },
+    {
+      "command": "pwsh -NoProfile -File ops/readiness/Invoke-RecoveryVerification.ps1",
+      "result": "PASS_LOCAL",
+      "scope": "synthetic recovery validator, 10 scenarios"
+    },
+    {
+      "command": "pwsh -NoProfile -File ops/acceptance/test-preflight-disposable.ps1",
+      "result": "PASS_LOCAL",
+      "scope": "network-disabled PostgreSQL clock single-use and fencing"
+    },
+    {
+      "command": "python -B ops/acceptance/test_session_affinity_disposable.py",
+      "result": "PASS_LOCAL",
+      "scope": "network-disabled PostgreSQL affinity and mismatch rejection"
+    },
+    {
+      "command": "pwsh -NoProfile -File ops/acceptance/test-recovery-disposable.ps1",
+      "result": "PASS_LOCAL",
+      "scope": "network-disabled synthetic PostgreSQL backup/restore, migration history, data, schema and privileges"
+    },
+    {
+      "command": "pwsh -NoProfile -File ops/acceptance/test-tls-disposable.ps1",
+      "result": "PASS_LOCAL",
+      "scope": "network-disabled PostgreSQL verify-full, wrong hostname and CA rejection, server-visible encryption"
+    },
+    {
+      "command": "python -B ops/ci/audit_paper_git_objects.py",
+      "result": "PASS_LOCAL",
+      "scope": "Git object byte identity; custody not established"
+    },
+    {
+      "command": "python -B ops/readiness/audit_paper_history.py",
+      "result": "PASS_LOCAL",
+      "scope": "historical registry comparison; custody unverified"
+    },
+    {
+      "command": "python -B ops/readiness/authority_contracts.py",
+      "result": "PASS_LOCAL",
+      "scope": "25 contracts, 43 reachable gates, 7 supplemental contracts"
+    },
+    {
+      "command": "python -B ops/readiness/evaluate.py --output <new-directory>",
+      "result": "BLOCKED",
+      "exitCode": 2,
+      "scope": "43-gate offline evaluation"
+    },
+    {
+      "command": "python -B -m unittest discover -s ops/readiness -p test_operations.py",
+      "result": "PASS_LOCAL",
+      "tests": 8
+    },
+    {
+      "command": "pwsh -NoProfile -File ops/acceptance/test-migrations-disposable.ps1",
+      "result": "PASS_LOCAL",
+      "scope": "network-disabled PostgreSQL preflight rejects missing or unsuccessful V20/V21"
+    },
+    {
+      "command": "python -B ops/readiness/verify_migrations.py",
+      "result": "PASS_LOCAL",
+      "scope": "21 catalog entries; target unverified"
+    }
+  ],
+  "discovery": {
+    "scope": "tracked JSON under docs/evidence and ops/readiness, excluding schema/fixture/test/template/example paths",
+    "examined": 869,
+    "unsignedRecordShapes": 22,
+    "nonemptySignatureCandidatePaths": [],
+    "limitation": "Shape scan only; no independently authenticated authority receipts were supplied."
+  },
+  "history": {
+    "sha256": "3075b2afc8a33a025a6129580f00b79d461bfebf1d2c153e6825dc5d863f65",
+    "gitBlob": "7909a59be06d8545f607603c247215f5ea52f406",
+    "manifestSha256": "8ae7e1c5a8030629289f465a83e1534fdc190b97deec17f5647bca7873f8208c",
+    "originalExecutionCustodyEstablished": false
+  },
+  "limitations": [
+    "No hosted operations or target observations.",
+    "Prior full application and browser regression is historical evidence and was not rerun.",
+    "No managed trust bootstrap, owner approval, Paper activation or deployment."
+  ],
+  "correction": "Read-only SQL migration preflight omitted V20 and V21. Updated to match the 21-entry catalog and added unit and disposable PostgreSQL regression checks."
+}

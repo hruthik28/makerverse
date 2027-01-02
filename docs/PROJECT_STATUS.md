@@ -1,3 +1,12 @@
+## Paper critical-path verification - 2027-01-02
+
+The [local verification ledger](evidence/paper-critical-path-20270102/gate-ledger.md)
+records all 43 gates. Disposable PostgreSQL backup/restore, TLS verification,
+clock fencing and affinity passed. Migration preflight now requires V20 and V21
+as well as earlier catalog versions. Historical Paper bytes match the pinned
+hash; original execution custody remains unverified. No target approvals,
+hosted changes or Paper activation occurred. Production remains NO_GO.
+
 ## Paper external authority packets - 2027-01-02
 
 The [unsigned authority packets](evidence/paper-authority-packets-20270102/INDEX.md) map all 43 gates to separate responsible authorities and protected intake. No approvals or target evidence were received. Paper remains blocked and production remains NO_GO.
