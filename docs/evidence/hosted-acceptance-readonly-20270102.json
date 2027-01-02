@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2027-01-02T13:44:23.723874+00:00",
+  "scope": "read-only provider metadata, SQL aggregates and anonymous browser checks; not an authority attestation",
+  "candidateCommit": "4e931809a01506cbef7e6c47901375b70203fe7c",
+  "render": {
+    "serviceId": "srv-dcnrkh0ae00c73fk19hg",
+    "url": "https://makerverse-acceptance-tls.onrender.com/",
+    "deploymentId": "dep-dcrra92vcj2c7388vck0",
+    "deployedCommit": "1c36ee312cca2b634372800cfba7688305a06235",
+    "status": "live",
+    "autoDeploy": false,
+    "type": "web_service",
+    "healthCheck": "/api/v1/health/ready",
+    "configuration": "Environment key names inspected only; no secret values retrieved."
+  },
+  "supabase": {
+    "projectId": "hdvnatsdjsfchpffsyul",
+    "status": "ACTIVE_HEALTHY",
+    "flywayRows": 21,
+    "latestVersion": 21,
+    "allMigrationsSuccessful": true,
+    "runtimeRole": "makerverse_acceptance_app",
+    "runtimeRoleAttributes": {
+      "superuser": false,
+      "createRole": false,
+      "createDatabase": false,
+      "bypassRls": false,
+      "replication": false
+    },
+    "clockPrivileges": {
+      "select": true,
+      "update": false,
+      "insert": false
+    },
+    "postgresVisibleRuntimeSessions": [
+      {
+        "ssl": false,
+        "count": 10
+      }
+    ],
+    "clock": {
+      "state": "FENCED",
+      "lineageUnset": true,
+      "epochUnset": true,
+      "watermarkUnset": true,
+      "transitionUnset": true
+    },
+    "limitations": "PostgreSQL statistics describe the pooler-to-PostgreSQL leg. Client-to-pooler certificate verification and session affinity were not independently verified in this run."
+  },
+  "browser": {
+    "landing": "loaded",
+    "live": "alive",
+    "ready": "ready",
+    "anonymousProjects": 401,
+    "anonymousBrickCatalogue": 401,
+    "anonymousPaperWorkspace": 401
+  },
+  "trust": {
+    "managedPin": "unavailable or unverified",
+    "authenticatedAuthorityReceiptsAccepted": 0
+  },
+  "evaluation": {
+    "gates": 43,
+    "PASS_LOCAL": 22,
+    "BLOCKED_EXTERNAL_EVIDENCE": 11,
+    "BLOCKED_OWNER_DECISION": 1,
+    "NOT_AUTHORIZED": 4,
+    "NOT_SATISFIED": 4,
+    "NOT_APPLICABLE": 1,
+    "release": "BLOCKED"
+  },
+  "actions": {
+    "deployment": false,
+    "hostedWrites": false,
+    "sslChange": false,
+    "clockProvisioning": false,
+    "targetLoad": false,
+    "paperActivation": false
+  },
+  "stopReasons": [
+    "PostgreSQL-facing TLS not verified",
+    "Clock is fenced and independently approved lineage/time/provisioning records are unavailable",
+    "Protected recovery, session affinity, scoped write authorization and target execution evidence remain unverified",
+    "Deployment identity differs from candidate; deployment prerequisites have not passed"
+  ]
+}

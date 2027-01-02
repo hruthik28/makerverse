@@ -1,3 +1,11 @@
+## Hosted acceptance read-only verification — 2027-01-02
+
+[Observed service and database results](evidence/hosted-acceptance-readonly-20270102.json)
+show the live deployment differs from the candidate. PostgreSQL reports ten
+unencrypted runtime sessions and the clock remains FENCED. No deployment,
+hosted writes, clock provisioning or Paper activation occurred. Production
+remains NO_GO.
+
 ## Delegated completion verification — 2027-01-02
 
 The AI-only evaluator now checks all 13 registered Paper readiness
