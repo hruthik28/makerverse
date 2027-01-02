@@ -43,7 +43,19 @@ public final class DatabaseClockWatermark {
         Objects.requireNonNull(work);
         try (Connection connection = dataSource.getConnection()) {
             connection.setAutoCommit(true);
-            acquireSessionFence(connection);
+            try {
+                acquireSessionFence(connection);
+            } catch (SQLException | RuntimeException acquisitionFailure) {
+                // A response can be lost after PostgreSQL acquired the session lock.
+                // Never return that session to the pool as an ordinary clean connection.
+                try {
+                    connection.abort(Runnable::run);
+                } catch (SQLException abortFailure) {
+                    acquisitionFailure.addSuppressed(abortFailure);
+                    throw new OutcomeUnknownException("clock fence acquisition and session cleanup are uncertain", acquisitionFailure);
+                }
+                throw acquisitionFailure;
+            }
             try {
                 verifyClockTrust(connection);
                 Instant eligibilityBoundary = advanceDurably(connection, lineageId, authorityEpoch);
