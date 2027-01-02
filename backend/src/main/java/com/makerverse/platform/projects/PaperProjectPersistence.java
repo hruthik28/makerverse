@@ -584,7 +584,10 @@ public final class PaperProjectPersistence {
     private CanvasInput validateCanvasV2(JsonNode request) {
         if (!request.isObject() || !request.path("requestId").isTextual()
                 || !request.path("expectedVersion").isIntegralNumber()
-                || request.path("studioSchemaVersion").asInt() != 2
+                || !request.path("expectedVersion").canConvertToLong()
+                || !request.path("studioSchemaVersion").isIntegralNumber()
+                || !request.path("studioSchemaVersion").canConvertToInt()
+                || request.path("studioSchemaVersion").intValue() != 2
                 || !PaperCanvasV2Codec.DERIVATION.equals(request.path("derivationVersion").asText()))
             throw new IllegalArgumentException("invalid Paper Canvas V2 envelope");
         requireKeys(request, Set.of("requestId", "expectedVersion", "studioSchemaVersion", "derivationVersion", "configuration"));

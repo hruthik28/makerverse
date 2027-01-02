@@ -23,7 +23,6 @@ import java.util.UUID;
 import java.util.HexFormat;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestHeader;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 import tools.jackson.databind.JsonNode;
 
@@ -67,10 +66,12 @@ public final class PaperWorkspaceController {
     public record AssessmentView(PaperSheetLayout.Assessment layout, PaperDesignDerivation.MaterialEstimate estimate) { }
 
     @PostMapping("/api/v1/paper/workspace/assess")
-    public ResponseEntity<?> assess(@RequestBody JsonNode input, HttpServletRequest request) {
+    public ResponseEntity<?> assess(HttpServletRequest request) {
         if (!calculations.tryAcquire()) return ResponseEntity.status(429).build();
         try {
             if (!request.getParameterMap().isEmpty()) throw PaperProjectController.invalid("", "QUERY_NOT_ALLOWED");
+            JsonNode input = PaperProjectController.readBoundedBody(request);
+            if (input == null) return ResponseEntity.status(413).build();
             var model = parse(input);
             var layout = PaperDesignDerivation.assess(model, sheet()).layout();
             var estimate = layout.status() == PaperSheetLayout.Status.FITS
@@ -81,17 +82,20 @@ public final class PaperWorkspaceController {
         } finally { calculations.release(); }
     }
 
-    public record ExportRequest(Long version) { }
-
     @PostMapping("/api/v1/paper/workspace/projects/{projectId}/export/{format}")
-    public ResponseEntity<?> export(@PathVariable UUID projectId, @PathVariable String format, @RequestBody ExportRequest input, HttpServletRequest request) {
+    public ResponseEntity<?> export(@PathVariable UUID projectId, @PathVariable String format, HttpServletRequest request) {
         UUID owner = admit(request, "paper:export");
         if (!request.getParameterMap().isEmpty() || !Set.of("pdf", "svg").contains(format))
             throw PaperProjectController.invalid("", "INVALID_EXPORT");
+        JsonNode body = PaperProjectController.readBoundedBody(request);
+        if (body == null) return ResponseEntity.status(413).build();
+        if (body.size() != 1 || !body.path("version").isIntegralNumber() || !body.path("version").canConvertToLong()
+                || body.path("version").longValue() < 1)
+            throw PaperProjectController.invalid("/version", "INVALID_VERSION");
         var saved = persistence.get(owner, projectId);
         if (saved.isEmpty()) return ResponseEntity.notFound().build();
         var project = saved.get();
-        if (input == null || input.version() == null || input.version() != project.currentVersion()) return ResponseEntity.status(409).build();
+        if (body.path("version").longValue() != project.currentVersion()) return ResponseEntity.status(409).build();
         return DisposableExports.run(() -> {
         try {
             var model = parse(project.configuration());
@@ -141,11 +145,16 @@ public final class PaperWorkspaceController {
                                      String fingerprint, boolean replayed) { }
 
     @PostMapping("/api/v1/paper/workspace/projects/{projectId}/canvas-v2/revisions")
-    public ResponseEntity<?> saveCanvasV2(@PathVariable UUID projectId, @RequestBody JsonNode body,
+    public ResponseEntity<?> saveCanvasV2(@PathVariable UUID projectId,
                                           @RequestHeader(value = "Mutation-Not-After", required = false) String deadline,
                                           HttpServletRequest request) {
         UUID owner = admit(request, "paper:canvas-save");
         if (!request.getParameterMap().isEmpty()) throw PaperProjectController.invalid("", "QUERY_NOT_ALLOWED");
+        JsonNode body = PaperProjectController.readBoundedBody(request);
+        if (body == null || body.path("configuration").toString().getBytes(java.nio.charset.StandardCharsets.UTF_8).length
+                > PaperRequestBounds.MAX_CONFIGURATION_BYTES) {
+            return ResponseEntity.status(413).cacheControl(CacheControl.noStore()).build();
+        }
         var saved = persistence.saveCanvasV2(owner, projectId, body, deadline,
                 authorityLineage(), authorityEpoch());
         return ResponseEntity.ok().cacheControl(CacheControl.noStore())
@@ -176,6 +185,9 @@ public final class PaperWorkspaceController {
         UUID owner = admit(request, "paper:canvas-export");
         if (!request.getParameterMap().isEmpty() || !Set.of("pdf", "svg").contains(format))
             throw PaperProjectController.invalid("", "INVALID_EXPORT");
+        JsonNode body = PaperProjectController.readBoundedBody(request);
+        if (body == null) return ResponseEntity.status(413).build();
+        if (body.size() != 0) throw PaperProjectController.invalid("", "INVALID_EXPORT");
         var revision = persistence.getCanvasRevision(owner, projectId, version);
         if (revision.isEmpty()) return ResponseEntity.notFound().build();
         byte[] fingerprint = fingerprintBytes(revision.get().fingerprint());
@@ -207,10 +219,12 @@ public final class PaperWorkspaceController {
     }
 
     @PostMapping("/api/v1/paper/workspace/derive")
-    public ResponseEntity<?> derive(@RequestBody JsonNode input, HttpServletRequest request) {
+    public ResponseEntity<?> derive(HttpServletRequest request) {
         if (!calculations.tryAcquire()) return ResponseEntity.status(429).build();
         try {
             if (!request.getParameterMap().isEmpty()) throw PaperProjectController.invalid("", "QUERY_NOT_ALLOWED");
+            JsonNode input = PaperProjectController.readBoundedBody(request);
+            if (input == null) return ResponseEntity.status(413).build();
             var model = parse(input);
             var result = PaperDesignDerivation.derive(model);
             return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(result);

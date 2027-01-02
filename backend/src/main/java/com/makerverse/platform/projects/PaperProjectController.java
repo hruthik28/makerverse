@@ -178,7 +178,7 @@ public final class PaperProjectController {
         if (request.getParameterMap().size() != 0) throw invalid("", "QUERY_NOT_ALLOWED");
     }
 
-    private static JsonNode readBoundedBody(HttpServletRequest request) {
+    static JsonNode readBoundedBody(HttpServletRequest request) {
         String contentType = request.getContentType();
         if (contentType == null || !contentType.split(";", 2)[0].trim().equalsIgnoreCase("application/json"))
             throw invalid("", "JSON_REQUIRED");
