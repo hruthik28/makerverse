@@ -5,8 +5,10 @@ import importlib.util
 import json
 import math
 from pathlib import Path
+import re
 
-from evaluate import ROOT, load, registry_identity, sha, source_identity, timestamp, trusted_records
+from evaluate import (ROOT, load, registry_identity, sha, source_identity, timestamp, trusted_records,
+                      validate_target_authorization)
 
 # Values recorded by the product owner in OD07_OWNER_APPROVAL_20261229.md.
 # This policy is a comparison baseline, not a measurement or release approval.
@@ -51,6 +53,34 @@ def compare(runs, policy):
     return violations
 
 
+def validate_policy_observations(manifest, data, scope):
+    """Require independently hash-bound observations for all ten policy values."""
+    observations = data.get('policyObservations')
+    if not isinstance(observations, dict) or set(observations) != set(APPROVED_VALUES):
+        raise ValueError('All ten target policy observations are required')
+    base = manifest.resolve().parent
+    for key, limit in APPROVED_VALUES.items():
+        ref = observations[key]
+        if not isinstance(ref, dict) or set(ref) != {'file', 'sha256'} or not isinstance(ref['file'], str):
+            raise ValueError('Invalid policy observation reference')
+        path = (base / ref['file']).resolve()
+        if not path.is_relative_to(base) or not path.is_file() or sha(path) != ref['sha256']:
+            raise ValueError('Policy observation hash or path mismatch')
+        detail = load(path)
+        fields = {'schemaVersion', 'policyKey', 'configuredValue', 'observedValue', 'environmentId',
+                  'sourceIdentity', 'sourceCommit', 'imageDigest', 'authorizationReference',
+                  'observedAt', 'originalEvidenceSha256'}
+        if (set(detail) != fields or type(detail['schemaVersion']) is not int or detail['schemaVersion'] != 1 or
+                detail['policyKey'] != key or type(detail['configuredValue']) is not int or
+                type(detail['observedValue']) is not int or detail['configuredValue'] != limit or
+                detail['observedValue'] != limit or
+                any(detail[k] != scope[k] for k in ('environmentId', 'sourceIdentity', 'sourceCommit', 'imageDigest')) or
+                detail['authorizationReference'] != data['authorizationReference'] or
+                not timestamp(scope['windowStart']) <= timestamp(detail['observedAt']) <= timestamp(data['observedAt']) or
+                not re.fullmatch('[0-9a-f]{64}', detail['originalEvidenceSha256'])):
+            raise ValueError('Target policy observation mismatch: ' + key)
+
+
 def validate_comparison(manifest, limits, records, target_id, owner_id, identity, now, registry_sha):
     spec = importlib.util.spec_from_file_location('resource_validate', ROOT / 'ops/closure-resource/validate.py')
     module = importlib.util.module_from_spec(spec)
@@ -66,13 +96,27 @@ def validate_comparison(manifest, limits, records, target_id, owner_id, identity
                 or reference not in record['evidence'] or timestamp(record['verifiedAt']) > now
                 or ('expiresAt' in record and timestamp(record['expiresAt']) < now)):
             raise ValueError('Attestation does not authorize this comparison')
+    if (target.get('status') != 'PASS_TARGET' or target.get('decision') != 'VERIFIED' or
+            not target.get('expiresAt') or timestamp(target['expiresAt']) < now or
+            not target.get('authorizationReference') or not target.get('evidence')):
+        raise ValueError('Current authorized target attestation required')
+    validate_target_authorization(ROOT, {'id': 'resource-target'}, {'artifacts': target['evidence']},
+                                  target, records, identity, registry_sha)
+    from target_submission import validate as validate_target
+    validate_target(ROOT, target['evidence'], 'resource-target', identity, target['environmentId'],
+                    timestamp(target['verifiedAt']), now, authorization=target['authorizationReference'])
     data, policy = load(manifest), load(limits)
+    if data.get('authorizationReference') != target['authorizationReference']:
+        raise ValueError('Resource observations lack the approved execution reference')
     if target['environmentId'] != data['environmentId'] or policy.get('environmentId') != data['environmentId']:
         raise ValueError('Environment mismatch')
     if data.get('memoryAccountingMethod') != 'process-vmrss-vmhwm-effective-cgroup-limit':
         raise ValueError('Application process RSS accounting must match the runtime budget')
     if approved_values(data.get('observedPolicyValues')) != approved_values(policy.get('approvedValues')):
         raise ValueError('Observed target configuration differs from approved policy')
+    authorization, _ = records[target['authorizationReference']]
+    scope = load(ROOT / authorization['evidence'][0]['path'])
+    validate_policy_observations(manifest, data, scope)
     return compare(data['runs'], policy)
 
 

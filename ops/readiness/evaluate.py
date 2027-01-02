@@ -5,8 +5,10 @@ import binascii
 import datetime as dt
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
+import subprocess
 
 ROOT = Path(__file__).resolve().parents[2]
 STATES = {'PASS_LOCAL', 'PASS_TARGET', 'PASS_OWNER_APPROVED', 'IMPLEMENTED_UNVERIFIED',
@@ -114,11 +116,77 @@ def source_identity(root=ROOT):
     return 'source-set-sha256:' + hashlib.sha256(('\n'.join(lines) + '\n').encode()).hexdigest()
 
 
+def read_managed_trust_pin():
+    """Read the independently provisioned, administrator-controlled pin.
+
+    Absence or unverifiable permissions must never fall back to a caller's pin.
+    Provisioning this file is an external security-owner operation.
+    """
+    if os.name == 'nt':
+        import ctypes
+        folder = ctypes.create_unicode_buffer(32768)
+        if ctypes.windll.shell32.SHGetFolderPathW(None, 0x23, None, 0, folder) != 0:
+            raise ValueError('System common-data location unavailable')
+        base = Path(folder.value)
+        path = base / 'MAKERVERSE' / 'trust-policy.sha256'
+        if not path.is_absolute() or not path.is_file() or path.resolve() != path.absolute():
+            raise ValueError('Managed trust pin unavailable')
+        script = r"""
+$ErrorActionPreference = 'Stop'
+$trusted = @('S-1-5-18', 'S-1-5-32-544')
+$rights = [System.Security.AccessControl.FileSystemRights]::Write -bor
+          [System.Security.AccessControl.FileSystemRights]::Delete -bor
+          [System.Security.AccessControl.FileSystemRights]::ChangePermissions -bor
+          [System.Security.AccessControl.FileSystemRights]::TakeOwnership -bor
+          [System.Security.AccessControl.FileSystemRights]::DeleteSubdirectoriesAndFiles
+$file = $env:MAKERVERSE_PIN_CHECK_PATH
+$parent = [System.IO.Path]::GetDirectoryName($file)
+foreach ($p in @($file, $parent)) {
+    if ($p -eq $file) { $acl = [System.IO.File]::GetAccessControl($p) }
+    else { $acl = [System.IO.Directory]::GetAccessControl($p) }
+    $owner = $acl.GetOwner([System.Security.Principal.SecurityIdentifier]).Value
+    if ($owner -notin $trusted) { exit 1 }
+    foreach ($ace in $acl.GetAccessRules($true, $true, [System.Security.Principal.SecurityIdentifier])) {
+        if ($ace.AccessControlType -eq 'Allow' -and ($ace.FileSystemRights -band $rights) -ne 0 -and
+            $ace.IdentityReference.Value -notin $trusted) { exit 1 }
+    }
+}
+"""
+        system = ctypes.create_unicode_buffer(32768)
+        if not ctypes.windll.kernel32.GetSystemDirectoryW(system, len(system)):
+            raise ValueError('System directory unavailable')
+        powershell = Path(system.value) / 'WindowsPowerShell' / 'v1.0' / 'powershell.exe'
+        try:
+            result = subprocess.run([str(powershell), '-NoProfile', '-NonInteractive', '-Command', script],
+                                    env={**os.environ, 'MAKERVERSE_PIN_CHECK_PATH': str(path)},
+                                    capture_output=True, timeout=15, check=False)
+        except (OSError, subprocess.SubprocessError) as error:
+            raise ValueError('Managed trust pin permissions unverified') from error
+        if result.returncode:
+            raise ValueError('Managed trust pin permissions unverified')
+    else:
+        path = Path('/etc/makerverse/trust-policy.sha256')
+        for item in (path, path.parent):
+            if not item.exists() or item.is_symlink():
+                raise ValueError('Managed trust pin unavailable')
+            info = item.stat()
+            if info.st_uid != 0 or info.st_mode & 0o022:
+                raise ValueError('Managed trust pin permissions unverified')
+        if not path.is_file():
+            raise ValueError('Managed trust pin unavailable')
+    pin = path.read_text(encoding='ascii').strip()
+    if not re.fullmatch('[0-9a-f]{64}', pin):
+        raise ValueError('Invalid managed trust pin')
+    return pin
+
+
 def trusted_records(root, policy_path, pin):
     if not policy_path and not pin:
         return {}
     if not policy_path or not pin or not re.fullmatch('[0-9a-f]{64}', pin):
         raise ValueError('Trust policy and independently obtained SHA-256 required')
+    if read_managed_trust_pin() != pin:
+        raise ValueError('Independent managed trust pin mismatch')
     path = Path(policy_path).resolve()
     if sha(path) != pin:
         raise ValueError('Trust policy pin mismatch')
@@ -174,6 +242,49 @@ def trusted_records(root, policy_path, pin):
             raise ValueError('Duplicate attestation identity')
         records[record['id']] = (record, entry)
     return records
+
+
+def validate_target_authorization(root, gate, record, attestation, trusted, identity, registry_hash):
+    """Require a separately signed, candidate-bound execution window."""
+    reference = attestation.get('authorizationReference')
+    if reference not in trusted:
+        raise ValueError('Pinned target execution authorization required')
+    authorization, _ = trusted[reference]
+    if (authorization.get('gate') != gate['id'] or authorization.get('kind') != 'authorization' or
+            authorization.get('authorizedAction') != gate['id'] or
+            authorization.get('status') != 'PASS_OWNER_APPROVED' or authorization.get('decision') != 'APPROVED' or
+            authorization.get('sourceIdentity') != identity or authorization.get('registrySha256') != registry_hash or
+            authorization.get('environmentKind') != 'target' or
+            authorization.get('environmentId') != attestation.get('environmentId') or
+            not authorization.get('authorityIdentity') or not authorization.get('authorityReference') or
+            len(authorization.get('evidence', [])) != 1 or not authorization.get('expiresAt')):
+        raise ValueError('Target execution authorization scope mismatch')
+    scope = load(verify_artifact(root, authorization['evidence'][0]))
+    fields = {'schemaVersion', 'gate', 'sourceIdentity', 'registrySha256', 'environmentId',
+              'sourceCommit', 'imageDigest', 'windowStart', 'windowEnd', 'stopConditions', 'cleanupReference'}
+    if (set(scope) != fields or type(scope['schemaVersion']) is not int or scope['schemaVersion'] != 1 or
+            scope['gate'] != gate['id'] or scope['sourceIdentity'] != identity or
+            scope['registrySha256'] != registry_hash or scope['environmentId'] != attestation['environmentId'] or
+            not isinstance(scope['sourceCommit'], str) or not re.fullmatch('[0-9a-f]{40}', scope['sourceCommit']) or
+            not isinstance(scope['imageDigest'], str) or not re.fullmatch('sha256:[0-9a-f]{64}', scope['imageDigest']) or
+            any(not isinstance(scope[k], str) or not scope[k].strip() for k in ('stopConditions', 'cleanupReference'))):
+        raise ValueError('Invalid target execution scope')
+    start, end = timestamp(scope['windowStart']), timestamp(scope['windowEnd'])
+    submission = load(verify_artifact(root, record['artifacts'][0]))
+    observed = timestamp(submission['observedAt'])
+    if (not timestamp(authorization['verifiedAt']) <= start <= observed <= end <= timestamp(authorization['expiresAt']) or
+            submission.get('authorizationReference') != reference or
+            any(not start <= timestamp(c['observedAt']) <= end for c in submission['checks'])):
+        raise ValueError('Target observation outside authorized window')
+    identities = [a for a in submission['attachments'] if a.get('role') == 'target-identity']
+    if len(identities) != 1:
+        raise ValueError('Candidate target identity required')
+    target = load(verify_artifact(root, identities[0]))
+    if (type(target.get('schemaVersion')) is not int or target['schemaVersion'] != 1 or
+            target.get('authorizationReference') != reference or
+            not start <= timestamp(target['observedAt']) <= observed or
+            any(target.get(k) != scope[k] for k in ('sourceIdentity', 'environmentId', 'sourceCommit', 'imageDigest'))):
+        raise ValueError('Target execution candidate mismatch')
 
 
 def validate_provenance(root, gate, record, trusted, identity, registry_hash, when, now):
@@ -405,6 +516,8 @@ def evaluate(root, registry, evidence, identity, now, trusted=None, local_run=No
                     if kind == 'target':
                         if not attestation.get('expiresAt') or not attestation.get('authorizationReference'):
                             raise ValueError('Bounded target authorization required')
+                        validate_target_authorization(root, gate, r, attestation, trusted, identity,
+                                                      registry_identity(registry))
                         from target_submission import validate
                         validate(root, r['artifacts'], gid, identity, attestation['environmentId'], when, now,
                                  gate.get('maxAgeSeconds'), attestation['authorizationReference'])

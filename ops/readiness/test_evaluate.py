@@ -157,6 +157,7 @@ class EvaluationTests(unittest.TestCase):
         self.assertEqual(self.results({'release-record': (approval, {})})['release'], 'NOT_SATISFIED')
 
     def test_attestations_are_scoped_and_required(self):
+        self.enterContext(patch('evaluate.validate_target_authorization'))
         self.target_validation = patch('target_submission.validate', return_value=True)
         self.target_validation.start()
         self.addCleanup(self.target_validation.stop)
@@ -250,6 +251,59 @@ class EvaluationTests(unittest.TestCase):
         self.record['artifacts'] = [dict(path='../outside',sha256='0'*64)]
         self.assertEqual(self.results()['local'],'FAILED')
 
+    def test_self_asserted_policy_cannot_replace_managed_pin(self):
+        policy = self.root / 'policy.json'
+        policy.write_text('{"schemaVersion":2,"keys":[],"records":[]}')
+        with patch('evaluate.read_managed_trust_pin', return_value='0' * 64):
+            with self.assertRaisesRegex(ValueError, 'Independent managed trust pin mismatch'):
+                trusted_records(self.root, policy, sha(policy))
+        with patch('evaluate.read_managed_trust_pin', side_effect=ValueError('unavailable')):
+            with self.assertRaisesRegex(ValueError, 'unavailable'):
+                trusted_records(self.root, policy, sha(policy))
+
+    def test_target_execution_window_is_separately_bound(self):
+        from evaluate import validate_target_authorization
+        gate = dict(id='cursor-target')
+        rh = registry_identity(self.registry)
+        target = dict(schemaVersion=1, sourceIdentity=self.identity, environmentId='test', sourceCommit='b' * 40,
+                      imageDigest='sha256:' + 'c' * 64, authorizationReference='window', observedAt=self.when)
+        target_path = self.root / 'target.json'
+        target_path.write_text(json.dumps(target))
+        submission = self.root / 'submission.json'
+        submission.write_text(json.dumps(dict(observedAt=self.when, authorizationReference='window',
+            checks=[dict(observedAt=self.when)], attachments=[dict(role='target-identity', path=target_path.name,
+                                                                  sha256=sha(target_path))])))
+        scope = self.root / 'scope.json'
+        scope_data = dict(schemaVersion=1, gate=gate['id'], sourceIdentity=self.identity, registrySha256=rh,
+            environmentId='test', sourceCommit=target['sourceCommit'], imageDigest=target['imageDigest'],
+            windowStart='2026-12-19T10:30:00Z', windowEnd='2026-12-19T11:30:00Z',
+            stopConditions='test-stop', cleanupReference='test-cleanup')
+        def write_scope():
+            scope.write_text(json.dumps(scope_data))
+            authorization['evidence'] = [dict(path=scope.name, sha256=sha(scope))]
+        authorization = dict(gate=gate['id'], kind='authorization', authorizedAction=gate['id'],
+            status='PASS_OWNER_APPROVED', decision='APPROVED', sourceIdentity=self.identity,
+            registrySha256=rh, environmentKind='target', environmentId='test', authorityIdentity='test-owner',
+            authorityReference='test-reference', verifiedAt='2026-12-19T10:00:00Z', expiresAt='2026-12-19T12:00:00Z')
+        write_scope()
+        record = dict(artifacts=[dict(path=submission.name, sha256=sha(submission))])
+        attestation = dict(authorizationReference='window', environmentId='test')
+        def check(trusted):
+            validate_target_authorization(self.root, gate, record, attestation, trusted, self.identity, rh)
+        with self.assertRaises(ValueError): check({})
+        trusted = {'window': (authorization, {})}
+        check(trusted)
+        for field, value in [('windowEnd', '2026-12-19T10:45:00Z'), ('sourceCommit', 'd' * 40),
+                             ('environmentId', 'other')]:
+            previous = scope_data[field]
+            scope_data[field] = value
+            write_scope()
+            with self.subTest(field=field), self.assertRaises(ValueError): check(trusted)
+            scope_data[field] = previous
+        write_scope()
+        authorization['authorizedAction'] = 'other'
+        with self.assertRaises(ValueError): check(trusted)
+
     def test_pinned_malformed_attestation_is_rejected(self):
         att = self.root / 'attestation.json'
         policy = self.root / 'policy.json'
@@ -272,6 +326,7 @@ class EvaluationTests(unittest.TestCase):
         record['signature'] = base64.b64encode(pow(int.from_bytes(encoded, 'big'), private, n).to_bytes(size, 'big')).decode()
         att = self.root / 'att.json'
         policy = self.root / 'policy.json'
+        self.enterContext(patch('evaluate.read_managed_trust_pin', side_effect=lambda: sha(policy)))
         def write_policy():
             att.write_text(json.dumps(record))
             policy.write_text(json.dumps(dict(schemaVersion=2, keys=[key], records=[dict(path=att.name, sha256=sha(att))])))

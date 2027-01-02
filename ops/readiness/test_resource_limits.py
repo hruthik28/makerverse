@@ -1,6 +1,10 @@
+import hashlib
+import json
+from pathlib import Path
+import tempfile
 import unittest
 
-from evaluate_resource_limits import APPROVED_VALUES, approved_values, compare
+from evaluate_resource_limits import APPROVED_VALUES, approved_values, compare, validate_policy_observations
 
 
 class ResourceLimitTests(unittest.TestCase):
@@ -31,6 +35,30 @@ class ResourceLimitTests(unittest.TestCase):
                        dict(schemaVersion=2, approvedValues=dict(APPROVED_VALUES, concurrentExports=True))):
             with self.subTest(policy=policy), self.assertRaises(ValueError):
                 compare([self.run], policy)
+
+    def test_all_policy_observations_are_bound_and_hashed(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            scope = dict(environmentId='synthetic', sourceIdentity='source-set-sha256:' + 'a' * 64,
+                         sourceCommit='b' * 40, imageDigest='sha256:' + 'c' * 64,
+                         windowStart='2026-12-19T10:00:00Z')
+            data = dict(authorizationReference='window', observedAt='2026-12-19T11:00:00Z',
+                        policyObservations={})
+            for key, limit in APPROVED_VALUES.items():
+                detail = dict(schemaVersion=1, policyKey=key, configuredValue=limit, observedValue=limit,
+                              authorizationReference='window', observedAt=data['observedAt'],
+                              originalEvidenceSha256='d' * 64,
+                              **{k: scope[k] for k in ('environmentId', 'sourceIdentity', 'sourceCommit', 'imageDigest')})
+                path = root / (key + '.json')
+                path.write_text(json.dumps(detail))
+                data['policyObservations'][key] = dict(file=path.name, sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+            manifest = root / 'manifest.json'
+            validate_policy_observations(manifest, data, scope)
+            missing = data['policyObservations'].pop('pageDefault')
+            with self.assertRaises(ValueError): validate_policy_observations(manifest, data, scope)
+            data['policyObservations']['pageDefault'] = missing
+            (root / missing['file']).write_text('tampered')
+            with self.assertRaises(ValueError): validate_policy_observations(manifest, data, scope)
 
     def test_rejects_missing_nonfinite_and_empty_measurements(self):
         with self.assertRaises(ValueError):
