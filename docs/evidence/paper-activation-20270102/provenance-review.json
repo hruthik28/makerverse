@@ -1,0 +1,10 @@
+{
+  "retainedSnapshot": {
+    "path": "docs/evidence/paper-provenance-20270101/PaperProjectPersistencePostgresIntegrationTest.java.snapshot",
+    "sha256": "3075b2afc8a33a025a6129580f00b79d461bfebefb1d2c153e6825dc5d863f65",
+    "gitBlob": "7909a59be06d8545f607603c247215f5ea52f406",
+    "custody": "UNVERIFIED"
+  },
+  "disposition": "RETAINED_BYTES_MATCH_CUSTODY_UNVERIFIED",
+  "limitation": "Retained bytes match; original execution custody and registry reconciliation require authority evidence."
+}

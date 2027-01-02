@@ -1,0 +1,47 @@
+{
+  "implementationCommit": "77f4789e55f24c43afb90f5c097b33abd86aa4ee",
+  "tests": [
+    {
+      "command": "mvn -o -B '-Dtest=**/*Paper*Test' test",
+      "workingDirectory": "backend",
+      "result": "PASS_WITH_SKIPS",
+      "run": 97,
+      "passed": 64,
+      "skipped": 33,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "command": "playwright test tests/book-paper-visual.spec.ts --reporter=list",
+      "workingDirectory": "frontend",
+      "result": "PASS",
+      "passed": 2,
+      "scope": "local Chromium, mocked session and API; Paper preview only"
+    },
+    {
+      "command": "python -B -m unittest discover -s ops/readiness -p \"test_*.py\"",
+      "result": "PASS",
+      "passed": 80
+    },
+    {
+      "command": "python -B ops/readiness/audit_paper_history.py",
+      "result": "RETAINED_BYTES_MATCH_CUSTODY_UNVERIFIED"
+    },
+    {
+      "command": "python -B ops/readiness/authority_contracts.py",
+      "result": "PASS",
+      "gates": 43,
+      "reachable": 43
+    },
+    {
+      "command": "python -B ops/readiness/evaluate.py --evidence <baseline-local-evidence> --local-run <baseline-regression-run> --output <new-local-directory>",
+      "result": "BLOCKED",
+      "exitCode": 2
+    }
+  ],
+  "limitations": [
+    "33 PostgreSQL tests skipped because sanctioned disposable Compose database was unavailable.",
+    "Browser verification covered the local preview with mocked session, not protected runtime or hosted persistence.",
+    "No target measurements, authority decisions, activation or deployment were performed."
+  ]
+}

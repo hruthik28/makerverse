@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "implementationCommit": "77f4789e55f24c43afb90f5c097b33abd86aa4ee",
+  "sourceIdentity": "source-set-sha256:fbd36b544a342c04c19573d7c28604f10f3cee3ceffea53ca8f03a711d9314b6",
+  "registrySha256": "dd454be2e47a7718ab82abb8450bd7495c6ba4cd130559a399ce1ad5019393eb",
+  "artifacts": [
+    {
+      "path": "docs/evidence/paper-activation-20270102/gate-ledger.json",
+      "sha256": "fce8e2921d8c896870370c87b9c40ed7172caf12c5bce345cb54bcf83c59c3f0"
+    },
+    {
+      "path": "docs/evidence/paper-activation-20270102/provenance-review.json",
+      "sha256": "80e3c54de6a720d28f2568987de0535f83ff1e9e01783828c84beb72a0475134"
+    },
+    {
+      "path": "docs/evidence/paper-activation-20270102/test-results.json",
+      "sha256": "8ed3158c275671b7c1be3a18c66806b1f4ea8469f0c3e7a5d264b64f5bd972dd"
+    },
+    {
+      "path": "docs/evidence/paper-activation-20270102/paper-preview.png",
+      "sha256": "9c29f62843f7abbe87499057d9cd2401458b65c453aa07a618c2e8dcd62b6319"
+    }
+  ]
+}
