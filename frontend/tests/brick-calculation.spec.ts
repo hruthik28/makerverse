@@ -114,7 +114,12 @@ test('authenticated Brick calculation derives, explicitly saves and reopens an o
   await page.getByRole('link', { name: 'Calculate a Brick design' }).click();
   await expect(page.getByRole('heading', { name: 'Brick calculation' })).toBeVisible();
 
-  await page.getByRole('button', { name: 'New classic design' }).click();
+  const templates = page.getByRole('region', { name: 'Studio templates' });
+  await templates.getByLabel('Template name').fill('house');
+  await templates.getByRole('button', { name: 'Suggest' }).click();
+  await expect(templates.getByText(/red unit and plate2 parts/)).toBeVisible();
+  await templates.getByRole('button', { name: 'Confirm and apply' }).click();
+  await expect(page.getByRole('button', { name: 'New classic design' })).toBeDisabled();
   await expect(page.locator('.brick-part-picker').getByRole('button', { name: /plate2/ })).toBeVisible();
   for (const demo of ['House', 'Bridge', 'Tower']) {
     await page.getByRole('button', { name: `Load ${demo} demo` }).click();

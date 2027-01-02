@@ -251,7 +251,11 @@ export default function BrickCalculationPage() {
         <a className="brick-calc-button" href="#/auth">Sign in</a></section>}
       {sessionState === 'ready' && user && <>
         <p className="brick-calc-account">Signed in as <strong>{user.email}</strong> · <a href="#/auth">Account settings</a></p>
-        <StudioTemplates templates={brickTemplates} onApply={loadDemo} disabled={busy || conflict || !catalogue || catalogueVersion !== 2} />
+        <StudioTemplates templates={brickTemplates} onApply={name => {
+          // Curated templates use the immutable classic catalogue supported by saved revisions.
+          setCatalogueVersion(1);
+          loadDemo(name);
+        }} disabled={busy || saveUnknown || conflict || !catalogue || !catalogues.some(item => item.version === 1)} />
         {conflict && savedProjectId && savedVersion !== null && <RevisionRecovery disabled={busy}
           inspect={async () => {
             // The next revision after this draft may already have been pruned.
@@ -261,12 +265,14 @@ export default function BrickCalculationPage() {
           replace={applySaved} />}
         <div className="studio-layout">
         <div className="studio-stage brick-stage">
-          <div className="brick-calc-downloads brick-starters" aria-label="Demonstration designs">            <button type="button" className="brick-calc-secondary" disabled={busy || catalogueVersion === 2}              onClick={() => { setCatalogueVersion(2); startEmpty(); }}>New expanded design</button>            <button type="button" className="brick-calc-secondary" disabled={busy || catalogueVersion === 1}              onClick={() => { setCatalogueVersion(1); startEmpty(); }}>New classic design</button>
-            <button type="button" className="brick-calc-secondary" onClick={startEmpty} disabled={busy}>Start empty design</button>
+          <div className="brick-calc-downloads brick-starters" aria-label="Demonstration designs">            <button type="button" className="brick-calc-secondary" disabled={busy || saveUnknown || catalogueVersion === 2}
+              onClick={() => { setCatalogueVersion(2); startEmpty(); }}>New expanded design</button>            <button type="button" className="brick-calc-secondary" disabled={busy || saveUnknown || catalogueVersion === 1}
+              onClick={() => { setCatalogueVersion(1); startEmpty(); }}>New classic design</button>
+            <button type="button" className="brick-calc-secondary" onClick={startEmpty} disabled={busy || saveUnknown}>Start empty design</button>
             {Object.keys(demoCoordinates).map((name) => <button type="button" className="brick-calc-secondary"
-              key={name} onClick={() => loadDemo(name)} disabled={busy || !catalogue}>Load {name} demo</button>)}
+              key={name} onClick={() => loadDemo(name)} disabled={busy || saveUnknown || !catalogue}>Load {name} demo</button>)}
           </div>
-          <BrickWorkbench placements={placements} parts={catalogue?.parts ?? []} disabled={busy || historical} result={result}
+          <BrickWorkbench placements={placements} parts={catalogue?.parts ?? []} disabled={busy || saveUnknown || historical} result={result}
             onChange={next => { setPlacements(next); invalidate(); }} />
           <BrickPreview placements={placements} parts={catalogue?.parts ?? []} bounds={result?.bounds} />
           {result && <BrickResults result={result} onDownload={download} busy={busy}
@@ -276,7 +282,7 @@ export default function BrickCalculationPage() {
         {catalogueError && <p role="alert">{catalogueError}</p>}
         {!catalogue && !catalogueError && <p role="status">Loading component catalogue…</p>}
         <form className="brick-calc-card" onSubmit={(event) => void submit(event)}>
-          <fieldset disabled={busy}><legend>Optional inventory</legend>
+          <fieldset disabled={busy || saveUnknown}><legend>Optional inventory</legend>
             {inventoryKeys.length === 0 && <p>No placed part/color combinations yet.</p>}
             {inventoryKeys.map((key) => <label key={key}>Available quantity for {key.replace('|', ' / ')} (leave blank if unknown)
               <input type="number" min="0" step="1" value={inventory[key] ?? ''} onChange={(event) => {
@@ -305,7 +311,7 @@ export default function BrickCalculationPage() {
               onChange={(event) => setReopenProjectId(event.target.value)} /></label>
             <label>Revision number<input aria-label="Brick revision number" type="number" min="1" required value={reopenVersion}
               onChange={(event) => setReopenVersion(event.target.value)} /></label>
-            <button className="brick-calc-secondary" type="submit" disabled={busy}>Reopen saved revision</button>
+            <button className="brick-calc-secondary" type="submit" disabled={busy || saveUnknown}>Reopen saved revision</button>
           </form>
           {saveUnknown && pendingSave.current && <button type="button" disabled={busy} onClick={() => void saveDesign(true)}>Check save outcome</button>}
           {saveNotice && <p role="status">{saveNotice}</p>}

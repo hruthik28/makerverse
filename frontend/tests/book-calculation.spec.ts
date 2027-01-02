@@ -94,6 +94,15 @@ test('authenticated Book calculation displays both bindings, validation, fit and
   await page.getByRole('radio', { name: /Book Studio/ }).check();
   await page.getByRole('button', { name: 'Open studio' }).click();
   await expect(page.getByRole('heading', { name: 'Book calculation' })).toBeVisible();
+  const templates = page.getByRole('region', { name: 'Studio templates' });
+  await templates.getByLabel('Template name').fill('a6');
+  await templates.getByRole('button', { name: 'Suggest' }).click();
+  await expect(templates.getByText(/32 pages · pamphlet stitch/)).toBeVisible();
+  await templates.getByRole('button', { name: 'Cancel' }).click();
+  await templates.getByLabel('Browse templates').selectOption('A6');
+  await templates.getByRole('button', { name: 'Confirm and apply' }).click();
+  await expect(page.getByLabel('Binding', { exact: true })).toHaveValue('PAMPHLET_STITCH');
+  await page.getByRole('button', { name: 'A5 saddle notebook' }).click();
   // Exercise the real authenticated form at narrow and tablet widths.
   for (const viewport of [{ width: 390, height: 844 }, { width: 900, height: 900 }]) {
     await page.setViewportSize(viewport);
