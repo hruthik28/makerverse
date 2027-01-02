@@ -231,12 +231,34 @@ test('Book demonstrations save, reopen, recalculate and export both bindings', a
     await page.getByRole('button', { name: 'Reopen Book' }).click();
     await expect(page.getByRole('status').filter({ hasText: 'Opened revision 1' })).toBeVisible();
     await expect(page.getByRole('region', { name: 'Calculation results' }).getByText(demo.binding)).toBeVisible();
+    const stale = demo.binding === 'Saddle stitch' ? await page.context().newPage() : null;
+    if (stale) {
+      await stale.goto('/#/book-calculation');
+      await stale.getByLabel('Project ID').fill(id);
+      await stale.getByLabel('Revision number').fill('1');
+      await stale.getByRole('button', { name: 'Reopen Book' }).click();
+      await expect(stale.getByRole('status').filter({ hasText: 'Opened revision 1' })).toBeVisible();
+    }
     const thickness = page.getByLabel('Paper thickness (mm)');
     await thickness.fill('0.15');
     await expect(page.getByRole('button', { name: 'Download PDF' })).toBeDisabled();
     await expect(page.getByRole('heading', { name: 'Calculation results' })).toBeVisible();
     await page.getByRole('button', { name: 'Save new revision' }).click();
     await expect(page.getByRole('status').filter({ hasText: 'revision 2' })).toBeVisible();
+    if (stale) {
+      await stale.getByLabel('Paper thickness (mm)').fill('0.2');
+      await expect(stale.getByRole('heading', { name: 'Calculation results' })).toBeVisible();
+      await stale.getByRole('button', { name: 'Save new revision' }).click();
+      const recovery = stale.getByRole('region', { name: 'Revision conflict recovery' });
+      await recovery.getByRole('button', { name: 'Review latest revision' }).click();
+      await expect(recovery.getByText(/Saddle stitch · 24 pages · 148 × 210 mm trim/)).toBeVisible();
+      await recovery.getByRole('button', { name: 'Keep draft' }).click();
+      await expect(stale.getByLabel('Paper thickness (mm)')).toHaveValue('0.2');
+      await recovery.getByRole('button', { name: 'Review latest revision' }).click();
+      await recovery.getByRole('button', { name: 'Replace draft with saved revision' }).click();
+      await expect(stale.getByLabel('Paper thickness (mm)')).toHaveValue('0.15');
+      await stale.close();
+    }
     await page.getByRole('button', { name: 'View revision history' }).click();
     const history = page.getByRole('list', { name: 'Book revision history' });
     await expect(history.getByRole('button', { name: /Revision 2 · current/ })).toBeVisible();

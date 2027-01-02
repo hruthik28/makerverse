@@ -39,7 +39,7 @@ export function StudioTemplates<T extends string>({ templates, onApply, disabled
     <p>Browse curated starting points or enter a listed name for a suggestion.</p>
     <div className="studio-template-controls">
       <label>Template name <input value={query} maxLength={80} disabled={disabled}
-        onChange={event => { setQuery(event.target.value); setFeedback(''); }} /></label>
+        onChange={event => { setQuery(event.target.value); setSelected(null); setFeedback(''); }} /></label>
       <button type="button" disabled={disabled || !query.trim()} onClick={suggest}>Suggest</button>
       <label>Browse templates <select value={selected ?? ''} disabled={disabled}
         onChange={event => { setSelected((event.target.value || null) as T | null); setFeedback(''); }}>

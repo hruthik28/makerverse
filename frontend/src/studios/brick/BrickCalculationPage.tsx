@@ -262,6 +262,7 @@ export default function BrickCalculationPage() {
             const latest = await getBrickRevisionHistory(savedProjectId);
             return readCurrentRevision(version => reopenBrickRevision(savedProjectId, version), latest.currentVersion);
           }}
+          describe={revision => <p>{revision.configuration.placements.length} {revision.configuration.placements.length === 1 ? 'placement' : 'placements'} · {revision.configuration.catalogueRelease}</p>}
           replace={applySaved} />}
         <div className="studio-layout">
         <div className="studio-stage brick-stage">

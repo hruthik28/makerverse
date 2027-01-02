@@ -54,6 +54,12 @@ test('Brick restores a saved configuration as a new revision', async ({ page, re
   const idInput = page.getByLabel('Brick project ID');
   await expect(idInput).toHaveValue(/^[0-9a-f-]{36}$/);
   const id = await idInput.inputValue();
+  const stale = await page.context().newPage();
+  await stale.goto('/#/brick-calculation');
+  await stale.getByLabel('Brick project ID').fill(id);
+  await stale.getByLabel('Brick revision number').fill('1');
+  await stale.getByRole('button', { name: 'Reopen saved revision' }).click();
+  await expect(stale.getByText(/Opened revision 1 using/)).toBeVisible();
   const quantity = page.getByLabel(/Available quantity for unit/);
   await quantity.fill('2');
   await page.getByRole('button', { name: 'Calculate Brick design' }).click();
@@ -66,6 +72,18 @@ test('Brick restores a saved configuration as a new revision', async ({ page, re
     { partCode: 'unit', color: 'red', availableQuantity: 2 },
   ]);
   await expect(page.getByText(`Saved project ${id}, revision 2.`)).toBeVisible();
+  await stale.getByLabel(/Available quantity for unit/).fill('3');
+  await stale.getByRole('button', { name: 'Calculate Brick design' }).click();
+  await stale.getByRole('button', { name: 'Save new revision (current 1)' }).click();
+  const recovery = stale.getByRole('region', { name: 'Revision conflict recovery' });
+  await recovery.getByRole('button', { name: 'Review latest revision' }).click();
+  await expect(recovery.getByText(/1 placement ·/)).toBeVisible();
+  await recovery.getByRole('button', { name: 'Keep draft' }).click();
+  await expect(stale.getByLabel(/Available quantity for unit/)).toHaveValue('3');
+  await recovery.getByRole('button', { name: 'Review latest revision' }).click();
+  await recovery.getByRole('button', { name: 'Replace draft with saved revision' }).click();
+  await expect(stale.getByLabel(/Available quantity for unit/)).toHaveValue('2');
+  await stale.close();
   await page.getByLabel('Brick revision number').fill('1');
   await page.getByRole('button', { name: 'Reopen saved revision' }).click();
   await expect(quantity).toHaveValue('');

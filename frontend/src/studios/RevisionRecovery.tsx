@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import type { ReactNode } from 'react';
 
 type Revision = { current: boolean; currentVersion: number; revisionVersion: number };
 
@@ -19,8 +20,9 @@ export async function readCurrentRevision<T extends Revision>(read: (version: nu
   throw new Error('The project changed again. Try reviewing the latest revision.');
 }
 
-export function RevisionRecovery<T extends Revision>({ inspect, replace, disabled }: {
+export function RevisionRecovery<T extends Revision>({ inspect, replace, disabled, describe }: {
   inspect: () => Promise<T>; replace: (revision: T) => void; disabled: boolean;
+  describe: (revision: T) => ReactNode;
 }) {
   const [revision, setRevision] = useState<T | null>(null);
   const [loading, setLoading] = useState(false);
@@ -36,6 +38,7 @@ export function RevisionRecovery<T extends Revision>({ inspect, replace, disable
     <button type="button" disabled={disabled || loading} onClick={() => void review()}>Review latest revision</button>
     {error && <p role="alert">{error}</p>}
     {revision && <div className="studio-template-confirm"><p role="status">Latest saved revision {revision.revisionVersion}.</p>
+      <div aria-label="Saved revision details">{describe(revision)}</div>
       <p>Replacing the workspace discards the current unsaved draft.</p>
       <button type="button" disabled={disabled || loading} onClick={() => replace(revision)}>Replace draft with saved revision</button>
       <button type="button" disabled={disabled || loading} onClick={() => setRevision(null)}>Keep draft</button></div>}

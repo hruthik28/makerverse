@@ -279,6 +279,8 @@ export default function BookCalculationPage() {
             const latest = await getBookRevisionHistory(saved.projectId);
             return readCurrentRevision(version => reopenBook(saved.projectId, version), latest.currentVersion);
           }}
+          describe={revision => <p>{revision.configuration.bindingType === 'SADDLE_STITCH' ? 'Saddle stitch' : 'Pamphlet stitch'}
+            {' · '}{revision.configuration.printedPageCount} pages · {revision.configuration.trimWidthMm} × {revision.configuration.trimHeightMm} mm trim</p>}
           replace={applyOpenedBook} />}
         <section className="book-calc-card book-calc-actions" aria-label="Book demonstrations">
           <h2>Start with a demonstration</h2>
