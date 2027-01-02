@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { AuthApiError } from '../../api/authClient';
 import type { AuthUser } from '../../api/authClient';
-import { calculateBrick, createSavedBrickConfiguration, exportBrick, exportSavedBrickRevision, getBrickCatalogue, getClassicBrickCatalogue, reopenBrickRevision, saveBrickRevision } from '../../api/brickClient';
+import { calculateBrick, createSavedBrickConfiguration, exportBrick, exportSavedBrickRevision, getBrickCatalogue, getBrickRevisionHistory, getClassicBrickCatalogue, reopenBrickRevision, saveBrickRevision } from '../../api/brickClient';
 import type { BrickCalculation, BrickCalculationInput, BrickCatalogue, BrickPlacementInput, BrickSavedConfiguration } from '../../api/brickClient';
 import { BrickWorkbench } from './BrickWorkbench';
 import { BrickPreview } from './BrickPreview';
@@ -253,7 +253,11 @@ export default function BrickCalculationPage() {
         <p className="brick-calc-account">Signed in as <strong>{user.email}</strong> · <a href="#/auth">Account settings</a></p>
         <StudioTemplates templates={brickTemplates} onApply={loadDemo} disabled={busy || conflict || !catalogue || catalogueVersion !== 2} />
         {conflict && savedProjectId && savedVersion !== null && <RevisionRecovery disabled={busy}
-          inspect={() => readCurrentRevision(version => reopenBrickRevision(savedProjectId, version), savedVersion + 1)}
+          inspect={async () => {
+            // The next revision after this draft may already have been pruned.
+            const latest = await getBrickRevisionHistory(savedProjectId);
+            return readCurrentRevision(version => reopenBrickRevision(savedProjectId, version), latest.currentVersion);
+          }}
           replace={applySaved} />}
         <div className="studio-layout">
         <div className="studio-stage brick-stage">

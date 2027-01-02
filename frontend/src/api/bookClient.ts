@@ -47,11 +47,18 @@ export function saveBookRevision(projectId: string, expectedVersion: number, con
   return authClient.postAuthenticatedJson<SavedBook>(`/api/v1/book/saved-configurations/${encodeURIComponent(projectId)}/revisions`, { requestId, expectedVersion, configuration }, deadline);
 }
 
-export function reopenBook(projectId: string, version: number) {
+export async function reopenBook(projectId: string, version: number): Promise<SavedBook> {
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(projectId) || !Number.isSafeInteger(version) || version < 1) {
     return Promise.reject(new Error('Enter a valid project ID and revision number.'));
   }
-  return authClient.getAuthenticatedJson<SavedBook>(`/api/v1/book/saved-configurations/${encodeURIComponent(projectId)}/revisions/${version}`);
+  const value = await authClient.getAuthenticatedJson<SavedBook>(`/api/v1/book/saved-configurations/${encodeURIComponent(projectId)}/revisions/${version}`);
+  if (!value || value.projectId !== projectId || value.revisionVersion !== version
+    || !Number.isSafeInteger(value.currentVersion) || value.currentVersion < version
+    || value.current !== (value.currentVersion === version)
+    || typeof value.revisionId !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(value.revisionId)) {
+    throw new Error('The selected Book revision could not be verified.');
+  }
+  return value;
 }
 
 export type BookRevisionHistory = {

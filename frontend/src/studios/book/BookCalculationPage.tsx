@@ -274,7 +274,11 @@ export default function BookCalculationPage() {
         <p className="book-calc-account">Signed in as <strong>{user.email}</strong> · <a href="#/auth">Account settings</a></p>
         <StudioTemplates templates={bookTemplates} onApply={loadDemo} disabled={busy || saveUnknown} />
         {conflict && saved && <RevisionRecovery disabled={busy}
-          inspect={() => readCurrentRevision(version => reopenBook(saved.projectId, version), saved.currentVersion + 1)}
+          inspect={async () => {
+            // Old revisions may have been pruned while this draft was open.
+            const latest = await getBookRevisionHistory(saved.projectId);
+            return readCurrentRevision(version => reopenBook(saved.projectId, version), latest.currentVersion);
+          }}
           replace={applyOpenedBook} />}
         <section className="book-calc-card book-calc-actions" aria-label="Book demonstrations">
           <h2>Start with a demonstration</h2>

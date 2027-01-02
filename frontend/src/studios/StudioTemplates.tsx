@@ -10,10 +10,11 @@ export type StudioTemplate<T extends string> = {
 
 /** Only exact, curated phrases are supported. No inputs are inferred. */
 export function findStudioTemplates<T extends string>(templates: readonly StudioTemplate<T>[], query: string) {
-  const phrase = query.trim().toLocaleLowerCase().replace(/\s+/g, ' ');
+  const normalize = (value: string) => value.trim().toLowerCase().replace(/\s+/g, ' ');
+  const phrase = normalize(query);
   if (!phrase) return [];
   return templates.filter(template => [template.label, ...template.aliases]
-    .some(alias => alias.toLocaleLowerCase() === phrase));
+    .some(alias => normalize(alias) === phrase));
 }
 
 export function StudioTemplates<T extends string>({ templates, onApply, disabled = false, preview = false }: {

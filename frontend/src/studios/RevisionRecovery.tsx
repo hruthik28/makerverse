@@ -8,6 +8,10 @@ export async function readCurrentRevision<T extends Revision>(read: (version: nu
   let version = start;
   for (let attempt = 0; attempt < 3; attempt++) {
     const revision = await read(version);
+    if (revision.revisionVersion !== version || !Number.isSafeInteger(revision.currentVersion)
+        || revision.currentVersion < version || revision.current !== (revision.currentVersion === version)) {
+      throw new Error('The selected revision could not be verified.');
+    }
     if (revision.current && revision.revisionVersion === revision.currentVersion) return revision;
     if (!Number.isSafeInteger(revision.currentVersion) || revision.currentVersion <= version) break;
     version = revision.currentVersion;
